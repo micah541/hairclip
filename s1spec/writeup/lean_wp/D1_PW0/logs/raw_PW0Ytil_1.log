@@ -1,0 +1,58 @@
+== 2026-11-27T09:10:02-08:00 SAD1/PW0Ytil.lean run 1
+sha256 start fd3606efd66e05ab45765a6347592f32eb9f858f8a4a4d35c808b3068b449124
+CWFlow.Hairclip.SAD1.PW0Ytil	4204 modules	2925 MB total	mathlib=1655 core=1062 aesop=71 CWFlow=56 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW0Ytil.lean:61:65: warning: This simp argument is unused:
+  Function.comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Yt1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW0Ytil.lean:66:50: warning: This simp argument is unused:
+  Function.comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Yt2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW0Ytil.lean:182:26: error: unsolved goals
+s : ℝ
+this :
+  HasDerivAt (epsF * (Xi1 - fun y => 4 * wA y))
+    (-4 * epsF s * (Xi1 - fun y => 4 * wA y) s + epsF s * (Xi2 s - 4 * Xi1 s)) s
+⊢ -(epsF s * (Xi1 - fun y => wA y * 4) s * 4) + epsF s * Xi2 s - epsF s * Xi1 s * 4 =
+    epsF s * Xi2 s - epsF s * Xi1 s * 8 + epsF s * wA s * 16
+CWFlow/Hairclip/SAD1/PW0Ytil.lean:222:2: error: linarith failed to find a contradiction
+c s : ℝ
+hc : 0 < c
+hT : 0 ≤ Th s
+hK : 0 ≤ K0 s
+hY : 0 ≤ Yt s
+a2 : |Th2 s| ≤ 25 * Th s + K0 s * |rem2 s - 8 * rem1 s|
+a1 : |Th1 s| ≤ 5 * Th s + K0 s * |rem1 s|
+k2 : Yt s * |Th2 s| ≤ Yt s * (25 * Th s + K0 s * |rem2 s - 8 * rem1 s|)
+k1 : |Yt1 s| * |Th1 s| ≤ |Yt1 s| * (5 * Th s + K0 s * |rem1 s|)
+a✝ :
+  Th s * (Yt s ^ 2 / (4 * c) + 25 * Yt s / 2 + 5 * |Yt1 s| + |Yt2 s| / 2) + Yt s * (K0 s * |rem2 s - 8 * rem1 s|) / 2 +
+      |Yt1 s| * (K0 s * |rem1 s|) <
+    Th s * Yt s ^ 2 / (4 * c) + Yt s * |Th2 s| / 2 + |Yt1 s| * |Th1 s| + Th s * |Yt2 s| / 2
+⊢ False
+failed
+'CWFlow.Hairclip.Step3.SA.D1.PW0.lemmaLK_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW0Ytil.lean:227:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.lemmaLK_le' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.lemmaLK_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW0Ytil.lean: rc=1 killed=False time=160s lowest_commit=14779MB
+rc=0
+sha256 end fd3606efd66e05ab45765a6347592f32eb9f858f8a4a4d35c808b3068b449124

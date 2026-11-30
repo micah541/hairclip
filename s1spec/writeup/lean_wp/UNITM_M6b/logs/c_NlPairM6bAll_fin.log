@@ -1,0 +1,117 @@
+structure CWFlow.Hairclip.ModM.S5Reg (D : Step3.SlowData) (B : Finset ℝ) : Prop
+number of parameters: 2
+fields:
+  CWFlow.Hairclip.ModM.S5Reg.s5 : ∀ x ∈ Set.Ioo (-1) 61, x ∉ B → ContDiffAt ℝ 5 D.psi3 x ∧ ContDiffAt ℝ 5 D.h2 x
+  CWFlow.Hairclip.ModM.S5Reg.s5b : ∃ M,
+      ∀ x ∈ Set.Icc 0 60, x ∉ B → |iteratedDeriv 5 D.psi3 x| ≤ M ∧ |iteratedDeriv 5 D.h2 x| ≤ M
+constructor:
+  CWFlow.Hairclip.ModM.S5Reg.mk {D : Step3.SlowData} {B : Finset ℝ}
+    (s5 : ∀ x ∈ Set.Ioo (-1) 61, x ∉ B → ContDiffAt ℝ 5 D.psi3 x ∧ ContDiffAt ℝ 5 D.h2 x)
+    (s5b : ∃ M, ∀ x ∈ Set.Icc 0 60, x ∉ B → |iteratedDeriv 5 D.psi3 x| ≤ M ∧ |iteratedDeriv 5 D.h2 x| ≤ M) : S5Reg D B
+structure CWFlow.Hairclip.ModM.NlIntGam (S : Shrinker) (D : Step3.SlowData) : Prop
+number of parameters: 2
+fields:
+  CWFlow.Hairclip.ModM.NlIntGam.g : ∀ (j : Fin 3) (α : ℝ),
+      |α| ≤ 5e-4 →
+        IntervalIntegrable (gam00 S D (PsiI S D j) α) MeasureTheory.volume S.xChi0 S.xChi1 ∧
+          IntervalIntegrable (gam01 S D (PsiI S D j) α) MeasureTheory.volume S.xChi0 S.xChi1 ∧
+            IntervalIntegrable (gam11 S D (PsiI S D j) α) MeasureTheory.volume S.xChi0 S.xChi1 ∧
+              IntervalIntegrable (gam02 S D (PsiI S D j) α) MeasureTheory.volume S.xChi0 S.xChi1 ∧
+                IntervalIntegrable (gam12 S D (PsiI S D j) α) MeasureTheory.volume S.xChi0 S.xChi1 ∧
+                  IntervalIntegrable (gam22 S D (PsiI S D j) α) MeasureTheory.volume S.xChi0 S.xChi1
+constructor:
+  CWFlow.Hairclip.ModM.NlIntGam.mk {S : Shrinker} {D : Step3.SlowData}
+    (g :
+      ∀ (j : Fin 3) (α : ℝ),
+        |α| ≤ 5e-4 →
+          IntervalIntegrable (gam00 S D (PsiI S D j) α) MeasureTheory.volume S.xChi0 S.xChi1 ∧
+            IntervalIntegrable (gam01 S D (PsiI S D j) α) MeasureTheory.volume S.xChi0 S.xChi1 ∧
+              IntervalIntegrable (gam11 S D (PsiI S D j) α) MeasureTheory.volume S.xChi0 S.xChi1 ∧
+                IntervalIntegrable (gam02 S D (PsiI S D j) α) MeasureTheory.volume S.xChi0 S.xChi1 ∧
+                  IntervalIntegrable (gam12 S D (PsiI S D j) α) MeasureTheory.volume S.xChi0 S.xChi1 ∧
+                    IntervalIntegrable (gam22 S D (PsiI S D j) α) MeasureTheory.volume S.xChi0 S.xChi1) :
+    NlIntGam S D
+structure CWFlow.Hairclip.ModM.ModHyp2 (S : Shrinker) (D : Step3.SlowData) (C : ModC) (CE : EIS.EIC) (C2 : E02S.E02C)
+  (B Bf : Finset ℝ) (α a b β : ℝ) (w : ℝ → ℝ) : Prop
+number of parameters: 12
+fields:
+  CWFlow.Hairclip.ModM.ModHyp2.arith : ModArith C CE C2
+  CWFlow.Hairclip.ModM.ModHyp2.num : NumMod S D C C2
+  CWFlow.Hairclip.ModM.ModHyp2.spec : E02S.NumSpectral S D C2
+  CWFlow.Hairclip.ModM.ModHyp2.e0t : E02S.NumE0T S D C2
+  CWFlow.Hairclip.ModM.ModHyp2.e0n : E02S.NumE0N S D C2
+  CWFlow.Hairclip.ModM.ModHyp2.nl0 : NumNl0 S D C
+  CWFlow.Hairclip.ModM.ModHyp2.f3r : F3Reg D Bf
+  CWFlow.Hairclip.ModM.ModHyp2.tipLo : -2.25 ≤ S.sigmaTip
+  CWFlow.Hairclip.ModM.ModHyp2.tipHi : S.sigmaTip ≤ -2.249
+  CWFlow.Hairclip.ModM.ModHyp2.reg : EIS.EIReg D B w
+  CWFlow.Hairclip.ModM.ModHyp2.tip : E02S.E02Tip w
+  CWFlow.Hairclip.ModM.ModHyp2.f3c : Continuous D.f3
+  CWFlow.Hairclip.ModM.ModHyp2.cons : Step3.Constraints S D w
+  CWFlow.Hairclip.ModM.ModHyp2.modEq : E02S.ModEq S D α a b β w
+  CWFlow.Hairclip.ModM.ModHyp2.valid : Step3.ValidityBox S α w
+  CWFlow.Hairclip.ModM.ModHyp2.e0box : EIS.E0Box α w
+  CWFlow.Hairclip.ModM.ModHyp2.jet16 : E02S.JetBox16 w
+  CWFlow.Hairclip.ModM.ModHyp2.agmin : 0 < C2.AG_MIN
+  CWFlow.Hairclip.ModM.ModHyp2.ebox : EBox S α w
+  CWFlow.Hairclip.ModM.ModHyp2.numT : EIS.NumEIT S D B CE
+  CWFlow.Hairclip.ModM.ModHyp2.d1core : ∀ x ∈ Set.Icc 16.25 S.xChi0, |deriv w x| ≤ 2e-2
+constructor:
+  CWFlow.Hairclip.ModM.ModHyp2.mk {S : Shrinker} {D : Step3.SlowData} {C : ModC} {CE : EIS.EIC} {C2 : E02S.E02C}
+    {B Bf : Finset ℝ} {α a b β : ℝ} {w : ℝ → ℝ} (arith : ModArith C CE C2) (num : NumMod S D C C2)
+    (spec : E02S.NumSpectral S D C2) (e0t : E02S.NumE0T S D C2) (e0n : E02S.NumE0N S D C2) (nl0 : NumNl0 S D C)
+    (f3r : F3Reg D Bf) (tipLo : -2.25 ≤ S.sigmaTip) (tipHi : S.sigmaTip ≤ -2.249) (reg : EIS.EIReg D B w)
+    (tip : E02S.E02Tip w) (f3c : Continuous D.f3) (cons : Step3.Constraints S D w) (modEq : E02S.ModEq S D α a b β w)
+    (valid : Step3.ValidityBox S α w) (e0box : EIS.E0Box α w) (jet16 : E02S.JetBox16 w) (agmin : 0 < C2.AG_MIN)
+    (ebox : EBox S α w) (numT : EIS.NumEIT S D B CE) (d1core : ∀ x ∈ Set.Icc 16.25 S.xChi0, |deriv w x| ≤ 2e-2) :
+    ModHyp2 S D C CE C2 B Bf α a b β w
+def CWFlow.Hairclip.ModM.BDf.BD : Set ℝ → ℝ → ℝ → Finset ℝ → ℕ → (ℝ → ℝ) → Prop :=
+fun O a b E x x_1 => Nat.brecOn (motive := fun x => (ℝ → ℝ) → Prop) x (BDf.BD._f O a b E) x_1
+def CWFlow.Hairclip.ModM.Rfl : Shrinker → Step3.SlowData → (ℝ → ℝ) → ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun S D Ψ α w x =>
+  Blin (fun y => dCf S D 1 α y * Ψ y) (fun y => dCf S D 2 α y * Ψ y) (fun y => dCf S D 3 α y * Ψ y)
+        (fun y => dCf S D 4 α y * Ψ y) w x +
+      YD4 S D Ψ α x (w x) (deriv w x) * iteratedDeriv 3 w x +
+    Pq S D Ψ α x (w x) (deriv w x) (iteratedDeriv 2 w x)
+nlIBP_hair : ∀ (S : Shrinker) (D : Step3.SlowData) {B Bf : Finset ℝ} {C : E02S.E02C},
+  -2.25 ≤ S.sigmaTip → S.sigmaTip ≤ -2.249 → F3Reg D Bf → E02S.NumE0T S D C → 6 * (1 - C.AG_MIN) < 1 → NlIBP S D B
+numNlInt_of : ∀ (S : Shrinker) (D : Step3.SlowData) {B Bf : Finset ℝ} {C : E02S.E02C},
+  -2.25 ≤ S.sigmaTip →
+    S.sigmaTip ≤ -2.249 →
+      S5Reg D B → F3Reg D Bf → E02S.NumE0T S D C → 6 * (1 - C.AG_MIN) < 1 → NlIntGam S D → NumNlInt S D
+nlIntGam_of : ∀ (S : Shrinker) (D : Step3.SlowData) {Bf : Finset ℝ} {C : E02S.E02C},
+  -2.25 ≤ S.sigmaTip → S.sigmaTip ≤ -2.249 → F3Reg D Bf → E02S.NumE0T S D C → 6 * (1 - C.AG_MIN) < 1 → NlIntGam S D
+@nlPair_of_modC2 : ∀ {S : Shrinker} {D : Step3.SlowData} {B Bf : Finset ℝ},
+  -2.25 ≤ S.sigmaTip →
+    S.sigmaTip ≤ -2.249 → NumNl0 S D modC → F3Reg D Bf → E02S.NumE0T S D E02S.e02C → NlIntGam S D → NlPair S D modC B
+@nlPair_of_modC3 : ∀ {S : Shrinker} {D : Step3.SlowData} {B Bf : Finset ℝ},
+  -2.25 ≤ S.sigmaTip →
+    S.sigmaTip ≤ -2.249 → NumNl0 S D modC → F3Reg D Bf → E02S.NumE0T S D E02S.e02C → NlPair S D modC B
+@ModHyp2.toModHyp : ∀ {S : Shrinker} {D : Step3.SlowData} {CE : EIS.EIC} {B Bf : Finset ℝ} {α a b β : ℝ} {w : ℝ → ℝ},
+  ModHyp2 S D modC CE E02S.e02C B Bf α a b β w → ModHyp S D modC CE E02S.e02C B α a b β w
+flux_hasDerivAt : ∀ (S : Shrinker) (D : Step3.SlowData) {Ψ : ℝ → ℝ},
+  ContDiffOn ℝ 3 Ψ (Set.Ioo (-1) 61) →
+    ∀ {w : ℝ → ℝ},
+      ContDiffOn ℝ 4 w (Set.Ioo (-1) 61) →
+        ∀ {α x : ℝ},
+          x ∈ Set.Ioo (-1) 61 →
+            GraphOp.alG (S.k x) (aV D α x 0 + w x) ≠ 0 →
+              GraphOp.alG (S.k x) (aV D α x 0 + 0) ≠ 0 →
+                DerivUpTo (fun y => dCf S D 1 α y * Ψ y) 1 x →
+                  DerivUpTo (fun y => dCf S D 2 α y * Ψ y) 2 x →
+                    DerivUpTo (fun y => dCf S D 3 α y * Ψ y) 3 x →
+                      DerivUpTo (fun y => dCf S D 4 α y * Ψ y) 4 x →
+                        HasDerivAt (Rfl S D Ψ α w)
+                          (Ψ x * GraphOp.NAt S D α w x -
+                            (w x * Lam S D Ψ α x + QR S D Ψ α x (w x) (deriv w x) (iteratedDeriv 2 w x)))
+                          x
+bd_g : ∀ (S : Shrinker) (D : Step3.SlowData) {B Bf : Finset ℝ} {α : ℝ},
+  Set.Icc 0 S.xChi1 ⊆ Oal S D α →
+    S.xChi1 ≤ 60 →
+      S5Reg D B →
+        F3Reg D Bf →
+          ∀ (i : Fin 5) (j : Fin 3), BDf.BD (Oal S D α) 0 S.xChi1 (Ebrk S B Bf) ↑i fun y => dCf S D i α y * PsiI S D j y
+Fgr_reflect : ∀ (k m p q u0 u1 u2 u3 u4 : ℝ),
+  GraphOp.Fgr k (-m) p (-q) u0 (-u1) u2 (-u3) u4 = GraphOp.Fgr k m p q u0 u1 u2 u3 u4
+
+== CWFlow/Hairclip/ModM/NlPairM6bAll.lean: rc=0 killed=False time=20s lowest_commit=14344MB

@@ -1,0 +1,23 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/ModM/NlPairPt.lean:69:13: error: unsolved goals
+f : ℝ → ℝ → ℝ
+r M z0 z1 : ℝ
+hs : Slices f r 1
+h0 : |z0| < r
+h1 : |z1| < r
+hM : ∀ (y0 y1 : ℝ), |y0| ≤ |z0| → |y1| ≤ |z1| → ∀ j ≤ 1, |pd2' f (1 - j) j y0 y1| ≤ M
+h : |f z0 z1 - f 0 0| ≤ M * (|z0| + |z1|)
+⊢ ?m.128 = M * |z0| + M * |z1|
+CWFlow/Hairclip/ModM/NlPairPt.lean:68:13: error: Type mismatch
+  h
+has type
+  |f z0 z1 - f 0 0| ≤ M * (|z0| + |z1|)
+but is expected to have type
+  |f z0 z1 - (0 + f 0 0)| ≤ ?m.128
+
+== CWFlow/Hairclip/ModM/NlPairPt.lean: rc=1 killed=False time=20s lowest_commit=12494MB

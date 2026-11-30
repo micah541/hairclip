@@ -1,0 +1,23 @@
+== 2026-11-25T06:10:00-08:00 K6 compile CWFlow/Hairclip/K6/IBP.lean run 1
+sha256_start ec31c554eccaa8e16eeda4c2abc8d929fda80075307f7388e934af6bb1b4e4d3
+CWFlow.Hairclip.K6.IBP	4132 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/K6/IBP.lean:95:57: error: Ambiguous term
+  integral_const_mul
+Possible interpretations:
+  intervalIntegral.integral_const_mul : ∀ (r : ?m.1070) (f : ℝ → ?m.1070),
+    ∫ (x : ℝ) in ?m.1071..?m.1072, r * f x ∂?m.1073 = r * ∫ (x : ℝ) in ?m.1071..?m.1072, f x ∂?m.1073
+  
+  MeasureTheory.integral_const_mul : ∀ (r : ?m.1073) (f : ?m.1070 → ?m.1073),
+    ∫ (a : ?m.1070), r * f a ∂?m.1072 = r * ∫ (a : ?m.1070), f a ∂?m.1072
+
+== CWFlow/Hairclip/K6/IBP.lean: rc=1 killed=False time=20s lowest_commit=918MB
+sha256_end ec31c554eccaa8e16eeda4c2abc8d929fda80075307f7388e934af6bb1b4e4d3
+== 2026-11-25T06:12:06-08:00 done

@@ -1,0 +1,39 @@
+== 2026-11-26T16:53:13-08:00 WP21a compile CWFlow/Hairclip/EI/L0Nlow.lean run r4
+sha256_start dbb9e77ae183022ac1c870b389c5e4c0b3e5eae102921da9195e63184d1d6de3
+CWFlow.Hairclip.EI.L0Nlow	4185 modules	2900 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=31 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/EI/L0Nlow.lean:98:19: error: Application type mismatch: The argument
+  hB.Bd.right x ⟨not_lt.mp h26, hx.right⟩
+has type
+  |w x| ≤ 1 / 2
+but is expected to have type
+  |w x| ≤ 0.5
+in the application
+  LE.le.trans h0 (hB.Bd.right x ⟨not_lt.mp h26, hx.right⟩)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI/L0Nlow.lean:118:109: error: unsolved goals
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hw : EIReg D B w
+x : ℝ
+hx : x ∈ O61
+h : HasDerivAt (wW * zeta * vOf w) ((-(dpsi x * wW x) * zeta x + wW x * zj 1 x) * vOf w x + (wW * zeta) x * vd1 w x) x
+⊢ -(dpsi x * wW x * zeta x * vOf w x) + wW x * zj 1 x * vOf w x + (wW * zeta) x * vd1 w x =
+    -(dpsi x * wW x * zeta x * vOf w x) + wW x * zeta x * vd1 w x + wW x * zj 1 x * vOf w x
+CWFlow/Hairclip/EI/L0Nlow.lean:128:33: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+== CWFlow/Hairclip/EI/L0Nlow.lean: rc=1 killed=False time=20s lowest_commit=15134MB
+sha256_end dbb9e77ae183022ac1c870b389c5e4c0b3e5eae102921da9195e63184d1d6de3
+== 2026-11-26T16:53:34-08:00 done

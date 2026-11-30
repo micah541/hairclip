@@ -1,0 +1,174 @@
+# 2026-11-24T18:59:04-08:00 compile CWFlow/Hairclip/Gauge/LocalPDE.lean sha256=c16e3b22dead9bc3f0d2007c236fd02743f71fc345c9b849cf0da51f8a517fe9
+# lint: CWFlow.Hairclip.Gauge.LocalPDE	4133 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/Gauge/LocalPDE.lean:143:10: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  eventually_of_mem (IsOpen.mem_nhds hO hxO) fun z hz => dS_curv_graph hO hk3 hz
+has type
+  (𝓝 x).1 {x | (fun x => dS (graphCurve k) (curv (graphCurve k)) x = gOp k x) x}
+which does not have the necessary form.
+CWFlow/Hairclip/Gauge/LocalPDE.lean:209:4: error: linarith failed to find a contradiction
+case h1
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+hγ : IsCDF I γ
+Ψ : ℝ × ℝ → ℝ
+τ x : ℝ
+hτ : τ ∈ I
+hΨ : ContDiffAt ℝ ∞ Ψ (τ, x)
+hF : ∀ᶠ (q : ℝ × ℝ) in 𝓝 (τ, x), (γ (q.1, Ψ q)).re = q.2
+O : Set ℝ
+hO : IsOpen O
+hxO : x ∈ O
+hre : ∀ y ∈ O, (γ (τ, Ψ (τ, y))).re = y
+c : ℝ → ℂ := fun θ => γ (τ, θ)
+hposO : ∀ y ∈ O, 0 < (deriv c (Ψ (τ, y))).re
+hcdef : c = fun θ => γ (τ, θ)
+ψ : ℝ → ℝ := fun y => Ψ (τ, y)
+hψ5 : ContDiffOn ℝ 5 ψ O
+hψdef : ψ = fun y => Ψ (τ, y)
+k : ℝ → ℝ := fun y => locGraph γ Ψ (τ, y)
+hkdef : k = fun y => locGraph γ Ψ (τ, y)
+hc : ContDiff ℝ ∞ c
+hreg : ∀ (θ : ℝ), deriv c θ ≠ 0
+hcd : Differentiable ℝ c
+hψd : ∀ y ∈ O, DifferentiableAt ℝ ψ y
+hcψ : ∀ y ∈ O, HasDerivAt (fun z => c (ψ z)) (deriv ψ y • deriv c (ψ y)) y
+hψ' : ∀ y ∈ O, deriv ψ y * (deriv c (ψ y)).re = 1
+hψpos : ∀ y ∈ O, 0 < deriv ψ y
+hk' : ∀ y ∈ O, HasDerivAt k (deriv ψ y * (deriv c (ψ y)).im) y
+hk5 : ContDiffOn ℝ 5 k O
+hgraph : ∀ y ∈ O, graphCurve k y = c (ψ y)
+hψ2 : ContDiffOn ℝ 2 ψ O
+hcurv : ContDiff ℝ ∞ (curv c)
+hdScurv : ContDiff ℝ ∞ (dS c (curv c))
+r1 : ∀ y ∈ O, curv (graphCurve k) y = curv c (ψ y)
+r2 : ∀ y ∈ O, dS (graphCurve k) (curv (graphCurve k)) y = dS c (curv c) (ψ y)
+hk3 : ContDiffOn ℝ 3 k O
+hkd : DifferentiableAt ℝ k x
+g1 : dS (graphCurve k) (dS (graphCurve k) (curv (graphCurve k))) x = deriv (gOp k) x / √(1 + deriv k x ^ 2)
+α : ℝ := (deriv c (ψ x)).re
+hα : α = (deriv c (ψ x)).re
+β : ℝ := (deriv c (ψ x)).im
+hβ : β = (deriv c (ψ x)).im
+hαpos : 0 < α
+hψx : deriv ψ x = 1 / α
+hslope : deriv k x = β / α
+K : ℝ := dS c (dS c (curv c)) (ψ x)
+r3 : dS (graphCurve k) (dS (graphCurve k) (curv (graphCurve k))) x = K
+hK : K = dS c (dS c (curv c)) (ψ x)
+ρ : ℝ := ‖deriv c (ψ x)‖
+hρ : ρ = ‖deriv c (ψ x)‖
+hρ2 : ρ ^ 2 = α ^ 2 + β ^ 2
+hρpos : 0 < ρ
+hsqrt : √(1 + deriv k x ^ 2) = ρ / α
+hG : deriv (gOp k) x = K * (ρ / α)
+hΨd : DifferentiableAt ℝ Ψ (τ, x)
+a : ℝ := deriv (fun s => Ψ (s, x)) τ
+ha : a = deriv (fun s => Ψ (s, x)) τ
+hΨs : HasDerivAt (fun s => Ψ (s, x)) a τ
+hpath : HasDerivAt (fun s => (s, Ψ (s, x))) (1, a) τ
+q₀ : ℝ × ℝ := (τ, Ψ (τ, x))
+hpos : 0 < (pθ γ q₀).re
+hpθ : pθ γ q₀ = deriv c (ψ x)
+hγd : DifferentiableAt ℝ γ q₀
+hD : HasDerivAt (γ ∘ fun s => (s, Ψ (s, x))) (pt γ q₀ + a • pθ γ q₀) τ
+hlin : (fderiv ℝ γ q₀) (1, a) = pt γ q₀ + a • pθ γ q₀
+hvel : pt γ q₀ = -↑K * (Complex.I * (deriv c (ψ x) / ↑ρ))
+hH : HasDerivAt (fun s => locGraph γ Ψ (s, x)) (pt γ q₀ + a • pθ γ q₀).im τ
+hfun : (fun s => ((γ ∘ fun s => (s, Ψ (s, x))) s).im) = fun s => locGraph γ Ψ (s, x)
+hc' : deriv c (ψ x) = ↑α + ↑β * Complex.I
+hρc : ↑ρ ≠ 0
+hre0 :
+  -K * (0 * ((α + (β * 0 - 0 * 1)) / ρ) - 1 * ((0 + (β * 1 + 0 * 0)) / ρ)) -
+        -0 * (0 * ((0 + (β * 1 + 0 * 0)) / ρ) + 1 * ((α + (β * 0 - 0 * 1)) / ρ)) +
+      a * (α + (β * 0 - 0 * 1)) =
+    0
+a✝ : a * ρ * α < -(K * β)
+⊢ False
+failed
+CWFlow/Hairclip/Gauge/LocalPDE.lean:212:2: error: linarith failed to find a contradiction
+case h1
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+hγ : IsCDF I γ
+Ψ : ℝ × ℝ → ℝ
+τ x : ℝ
+hτ : τ ∈ I
+hΨ : ContDiffAt ℝ ∞ Ψ (τ, x)
+hF : ∀ᶠ (q : ℝ × ℝ) in 𝓝 (τ, x), (γ (q.1, Ψ q)).re = q.2
+O : Set ℝ
+hO : IsOpen O
+hxO : x ∈ O
+hre : ∀ y ∈ O, (γ (τ, Ψ (τ, y))).re = y
+c : ℝ → ℂ := fun θ => γ (τ, θ)
+hposO : ∀ y ∈ O, 0 < (deriv c (Ψ (τ, y))).re
+hcdef : c = fun θ => γ (τ, θ)
+ψ : ℝ → ℝ := fun y => Ψ (τ, y)
+hψ5 : ContDiffOn ℝ 5 ψ O
+hψdef : ψ = fun y => Ψ (τ, y)
+k : ℝ → ℝ := fun y => locGraph γ Ψ (τ, y)
+hkdef : k = fun y => locGraph γ Ψ (τ, y)
+hc : ContDiff ℝ ∞ c
+hreg : ∀ (θ : ℝ), deriv c θ ≠ 0
+hcd : Differentiable ℝ c
+hψd : ∀ y ∈ O, DifferentiableAt ℝ ψ y
+hcψ : ∀ y ∈ O, HasDerivAt (fun z => c (ψ z)) (deriv ψ y • deriv c (ψ y)) y
+hψ' : ∀ y ∈ O, deriv ψ y * (deriv c (ψ y)).re = 1
+hψpos : ∀ y ∈ O, 0 < deriv ψ y
+hk' : ∀ y ∈ O, HasDerivAt k (deriv ψ y * (deriv c (ψ y)).im) y
+hk5 : ContDiffOn ℝ 5 k O
+hgraph : ∀ y ∈ O, graphCurve k y = c (ψ y)
+hψ2 : ContDiffOn ℝ 2 ψ O
+hcurv : ContDiff ℝ ∞ (curv c)
+hdScurv : ContDiff ℝ ∞ (dS c (curv c))
+r1 : ∀ y ∈ O, curv (graphCurve k) y = curv c (ψ y)
+r2 : ∀ y ∈ O, dS (graphCurve k) (curv (graphCurve k)) y = dS c (curv c) (ψ y)
+hk3 : ContDiffOn ℝ 3 k O
+hkd : DifferentiableAt ℝ k x
+g1 : dS (graphCurve k) (dS (graphCurve k) (curv (graphCurve k))) x = deriv (gOp k) x / √(1 + deriv k x ^ 2)
+α : ℝ := (deriv c (ψ x)).re
+hα : α = (deriv c (ψ x)).re
+β : ℝ := (deriv c (ψ x)).im
+hβ : β = (deriv c (ψ x)).im
+hαpos : 0 < α
+hψx : deriv ψ x = 1 / α
+hslope : deriv k x = β / α
+K : ℝ := dS c (dS c (curv c)) (ψ x)
+r3 : dS (graphCurve k) (dS (graphCurve k) (curv (graphCurve k))) x = K
+hK : K = dS c (dS c (curv c)) (ψ x)
+ρ : ℝ := ‖deriv c (ψ x)‖
+hρ : ρ = ‖deriv c (ψ x)‖
+hρ2 : ρ ^ 2 = α ^ 2 + β ^ 2
+hρpos : 0 < ρ
+hsqrt : √(1 + deriv k x ^ 2) = ρ / α
+hG : deriv (gOp k) x = K * (ρ / α)
+hΨd : DifferentiableAt ℝ Ψ (τ, x)
+a : ℝ := deriv (fun s => Ψ (s, x)) τ
+ha : a = deriv (fun s => Ψ (s, x)) τ
+hΨs : HasDerivAt (fun s => Ψ (s, x)) a τ
+hpath : HasDerivAt (fun s => (s, Ψ (s, x))) (1, a) τ
+q₀ : ℝ × ℝ := (τ, Ψ (τ, x))
+hpos : 0 < (pθ γ q₀).re
+hpθ : pθ γ q₀ = deriv c (ψ x)
+hγd : DifferentiableAt ℝ γ q₀
+hD : HasDerivAt (γ ∘ fun s => (s, Ψ (s, x))) (pt γ q₀ + a • pθ γ q₀) τ
+hlin : (fderiv ℝ γ q₀) (1, a) = pt γ q₀ + a • pθ γ q₀
+hvel : pt γ q₀ = -↑K * (Complex.I * (deriv c (ψ x) / ↑ρ))
+hH : HasDerivAt (fun s => locGraph γ Ψ (s, x)) (pt γ q₀ + a • pθ γ q₀).im τ
+hfun : (fun s => ((γ ∘ fun s => (s, Ψ (s, x))) s).im) = fun s => locGraph γ Ψ (s, x)
+hc' : deriv c (ψ x) = ↑α + ↑β * Complex.I
+hρc : ↑ρ ≠ 0
+hre0 :
+  -K * (0 * ((α + (β * 0 - 0 * 1)) / ρ) - 1 * ((0 + (β * 1 + 0 * 0)) / ρ)) -
+        -0 * (0 * ((0 + (β * 1 + 0 * 0)) / ρ) + 1 * ((α + (β * 0 - 0 * 1)) / ρ)) +
+      a * (α + (β * 0 - 0 * 1)) =
+    0
+ha' : a = -(K * β) / (ρ * α)
+a✝ :
+  -(K * ρ ^ 2) <
+    α * (-(K * (0 * (0 + (β + 0 ^ 2)) + (α + 0 * (β - 1)))) + -(0 * (0 * (α + 0 * (β - 1)) - (0 + (β + 0 ^ 2))))) +
+      -(K * β * (0 + (β + 0 ^ 2)))
+⊢ False
+failed
+
+== CWFlow/Hairclip/Gauge/LocalPDE.lean: rc=1 killed=False time=25s lowest_commit=2180MB
+# end 2026-11-24T18:59:29-08:00 source sha256 at end=c16e3b22dead9bc3f0d2007c236fd02743f71fc345c9b849cf0da51f8a517fe9

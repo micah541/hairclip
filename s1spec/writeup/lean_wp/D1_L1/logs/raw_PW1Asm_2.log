@@ -1,0 +1,201 @@
+== 2026-11-27T10:29:24-08:00 SAD1/PW1Asm.lean run 2
+sha256 start 42453f371f421c954963facd53932b8fce985225bfd10bc01a9359df4868ed9d
+CWFlow.Hairclip.SAD1.PW1Asm	4220 modules	2944 MB total	mathlib=1655 core=1062 CWFlow=75 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+CWFlow/Hairclip/SAD1/PW1Asm.lean:44:8: error: Invalid projection: Projections cannot be used on functions, and
+  @integrableOn_Ioc_iff_integrableOn_Ioo ?m.126 ?m.127 ?m.128 ?m.129 ?m.130 ?m.131 ?m.132 ?m.133 ?m.134 ?m.135 ?m.136
+    ?m.137 ?m.138
+has function type
+  autoParam (‖?m.134 ?m.137‖ₑ ≠ ⊤) integrableOn_Ioc_iff_integrableOn_Ioo._auto_1 →
+    (IntegrableOn ?m.134 (Ioc ?m.136 ?m.137) ?m.135 ↔ IntegrableOn ?m.134 (Ioo ?m.136 ?m.137) ?m.135)
+CWFlow/Hairclip/SAD1/PW1Asm.lean:94:92: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+p q YC0 YC1 YC2 U W am : ℝ
+hpq : p ≤ q
+hp : lo ≤ p
+hq : q ≤ hi
+hbc : ContinuousOn (bQ1 B τ' τ) (Icc lo hi)
+hb :
+  ∀ s ∈ Ioo p q,
+    bQ1 B τ' τ s ≤
+      Th s *
+          (YC0 * zJ B τ' τ 0 s ^ 2 + YC1 * zJ B τ' τ 1 s ^ 2 + YC2 * zJ B τ' τ 2 s ^ 2 -
+            (2 * aJ B τ 2 0 s - U) * zJ B τ' τ 3 s ^ 2) +
+        Th s * W * |zJ B τ' τ 2 s| ^ 3
+ham : ∀ s ∈ Ioo p q, am ≤ aJ B τ 2 0 s
+c0 : ContinuousOn (fT B τ' τ 0) (Icc p q)
+c1 : ContinuousOn (fT B τ' τ 1) (Icc p q)
+c2 : ContinuousOn (fT B τ' τ 2) (Icc p q)
+c3 : ContinuousOn (fT B τ' τ 3) (Icc p q)
+cC : ContinuousOn (fC B τ' τ) (Icc p q)
+i0 : IntervalIntegrable (fT B τ' τ 0) volume p q
+i1 : IntervalIntegrable (fT B τ' τ 1) volume p q
+i2 : IntervalIntegrable (fT B τ' τ 2) volume p q
+i3 : IntervalIntegrable (fT B τ' τ 3) volume p q
+iC : IntervalIntegrable (fC B τ' τ) volume p q
+F1 : ℝ → ℝ := fun s => YC0 * fT B τ' τ 0 s
+hF1 : F1 = fun s => YC0 * fT B τ' τ 0 s
+F2 : ℝ → ℝ := fun s => F1 s + YC1 * fT B τ' τ 1 s
+hF2 : F2 = fun s => F1 s + YC1 * fT B τ' τ 1 s
+F3 : ℝ → ℝ := fun s => F2 s + YC2 * fT B τ' τ 2 s
+hF3 : F3 = fun s => F2 s + YC2 * fT B τ' τ 2 s
+F4 : ℝ → ℝ := fun s => F3 s - (2 * am - U) * fT B τ' τ 3 s
+hF4 : F4 = fun s => F3 s - (2 * am - U) * fT B τ' τ 3 s
+j1 : IntervalIntegrable F1 volume p q
+j2 : IntervalIntegrable F2 volume p q
+j3 : IntervalIntegrable F3 volume p q
+j4 : IntervalIntegrable F4 volume p q
+e1 : ∫ (s : ℝ) in p..q, F1 s = YC0 * ∫ (s : ℝ) in p..q, fT B τ' τ 0 s
+⊢ (YC0 * ∫ (x : ℝ) in p..q, fT B τ' τ 0 x) + ∫ (x : ℝ) in p..q, YC1 * fT B τ' τ 1 x =
+    (YC0 * ∫ (x : ℝ) in p..q, fT B τ' τ 0 x) + YC1 * ∫ (s : ℝ) in p..q, fT B τ' τ 1 s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1Asm.lean:109:45: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+p q YC0 YC1 YC2 U W am : ℝ
+hpq : p ≤ q
+hp : lo ≤ p
+hq : q ≤ hi
+hbc : ContinuousOn (bQ1 B τ' τ) (Icc lo hi)
+hb :
+  ∀ s ∈ Ioo p q,
+    bQ1 B τ' τ s ≤
+      Th s *
+          (YC0 * zJ B τ' τ 0 s ^ 2 + YC1 * zJ B τ' τ 1 s ^ 2 + YC2 * zJ B τ' τ 2 s ^ 2 -
+            (2 * aJ B τ 2 0 s - U) * zJ B τ' τ 3 s ^ 2) +
+        Th s * W * |zJ B τ' τ 2 s| ^ 3
+ham : ∀ s ∈ Ioo p q, am ≤ aJ B τ 2 0 s
+c0 : ContinuousOn (fT B τ' τ 0) (Icc p q)
+c1 : ContinuousOn (fT B τ' τ 1) (Icc p q)
+c2 : ContinuousOn (fT B τ' τ 2) (Icc p q)
+c3 : ContinuousOn (fT B τ' τ 3) (Icc p q)
+cC : ContinuousOn (fC B τ' τ) (Icc p q)
+i0 : IntervalIntegrable (fT B τ' τ 0) volume p q
+i1 : IntervalIntegrable (fT B τ' τ 1) volume p q
+i2 : IntervalIntegrable (fT B τ' τ 2) volume p q
+i3 : IntervalIntegrable (fT B τ' τ 3) volume p q
+iC : IntervalIntegrable (fC B τ' τ) volume p q
+F1 : ℝ → ℝ := fun s => YC0 * fT B τ' τ 0 s
+hF1 : F1 = fun s => YC0 * fT B τ' τ 0 s
+F2 : ℝ → ℝ := fun s => F1 s + YC1 * fT B τ' τ 1 s
+hF2 : F2 = fun s => F1 s + YC1 * fT B τ' τ 1 s
+F3 : ℝ → ℝ := fun s => F2 s + YC2 * fT B τ' τ 2 s
+hF3 : F3 = fun s => F2 s + YC2 * fT B τ' τ 2 s
+F4 : ℝ → ℝ := fun s => F3 s - (2 * am - U) * fT B τ' τ 3 s
+hF4 : F4 = fun s => F3 s - (2 * am - U) * fT B τ' τ 3 s
+j1 : IntervalIntegrable F1 volume p q
+j2 : IntervalIntegrable F2 volume p q
+j3 : IntervalIntegrable F3 volume p q
+j4 : IntervalIntegrable F4 volume p q
+e1 : ∫ (s : ℝ) in p..q, F1 s = YC0 * ∫ (s : ℝ) in p..q, fT B τ' τ 0 s
+e2 : ∫ (s : ℝ) in p..q, F2 s = (∫ (s : ℝ) in p..q, F1 s) + YC1 * ∫ (s : ℝ) in p..q, fT B τ' τ 1 s
+e3 : ∫ (s : ℝ) in p..q, F3 s = (∫ (s : ℝ) in p..q, F2 s) + YC2 * ∫ (s : ℝ) in p..q, fT B τ' τ 2 s
+e4 : ∫ (s : ℝ) in p..q, F4 s = (∫ (s : ℝ) in p..q, F3 s) - (2 * am - U) * ∫ (s : ℝ) in p..q, fT B τ' τ 3 s
+e5 : ∫ (s : ℝ) in p..q, F4 s + W * fC B τ' τ s = (∫ (s : ℝ) in p..q, F4 s) + W * ∫ (s : ℝ) in p..q, fC B τ' τ s
+e :
+  ((((YC0 * ∫ (s : ℝ) in p..q, fT B τ' τ 0 s) + YC1 * ∫ (s : ℝ) in p..q, fT B τ' τ 1 s) +
+          YC2 * ∫ (s : ℝ) in p..q, fT B τ' τ 2 s) -
+        (2 * am - U) * ∫ (s : ℝ) in p..q, fT B τ' τ 3 s) +
+      W * ∫ (s : ℝ) in p..q, fC B τ' τ s =
+    ∫ (s : ℝ) in p..q, F4 s + W * fC B τ' τ s
+s : ℝ
+hs : s ∈ Ioo p q
+⊢ ?m.1062 =
+    YC0 * Th s * zJ B τ' τ 0 s ^ 2 + Th s * YC1 * zJ B τ' τ 1 s ^ 2 + Th s * YC2 * zJ B τ' τ 2 s ^ 2 -
+          Th s * am * zJ B τ' τ 3 s ^ 2 * 2 +
+        Th s * U * zJ B τ' τ 3 s ^ 2 +
+      Th s * W * |zJ B τ' τ 2 s| ^ 3
+CWFlow/Hairclip/SAD1/PW1Asm.lean:78:88: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+p q YC0 YC1 YC2 U W am : ℝ
+hpq : p ≤ q
+hp : lo ≤ p
+hq : q ≤ hi
+hbc : ContinuousOn (bQ1 B τ' τ) (Icc lo hi)
+hb :
+  ∀ s ∈ Ioo p q,
+    bQ1 B τ' τ s ≤
+      Th s *
+          (YC0 * zJ B τ' τ 0 s ^ 2 + YC1 * zJ B τ' τ 1 s ^ 2 + YC2 * zJ B τ' τ 2 s ^ 2 -
+            (2 * aJ B τ 2 0 s - U) * zJ B τ' τ 3 s ^ 2) +
+        Th s * W * |zJ B τ' τ 2 s| ^ 3
+ham : ∀ s ∈ Ioo p q, am ≤ aJ B τ 2 0 s
+c0 : ContinuousOn (fT B τ' τ 0) (Icc p q)
+c1 : ContinuousOn (fT B τ' τ 1) (Icc p q)
+c2 : ContinuousOn (fT B τ' τ 2) (Icc p q)
+c3 : ContinuousOn (fT B τ' τ 3) (Icc p q)
+cC : ContinuousOn (fC B τ' τ) (Icc p q)
+i0 : IntervalIntegrable (fT B τ' τ 0) volume p q
+i1 : IntervalIntegrable (fT B τ' τ 1) volume p q
+i2 : IntervalIntegrable (fT B τ' τ 2) volume p q
+i3 : IntervalIntegrable (fT B τ' τ 3) volume p q
+iC : IntervalIntegrable (fC B τ' τ) volume p q
+F1 : ℝ → ℝ := fun s => YC0 * fT B τ' τ 0 s
+hF1 : F1 = fun s => YC0 * fT B τ' τ 0 s
+F2 : ℝ → ℝ := fun s => F1 s + YC1 * fT B τ' τ 1 s
+hF2 : F2 = fun s => F1 s + YC1 * fT B τ' τ 1 s
+F3 : ℝ → ℝ := fun s => F2 s + YC2 * fT B τ' τ 2 s
+hF3 : F3 = fun s => F2 s + YC2 * fT B τ' τ 2 s
+F4 : ℝ → ℝ := fun s => F3 s - (2 * am - U) * fT B τ' τ 3 s
+hF4 : F4 = fun s => F3 s - (2 * am - U) * fT B τ' τ 3 s
+j1 : IntervalIntegrable F1 volume p q
+j2 : IntervalIntegrable F2 volume p q
+j3 : IntervalIntegrable F3 volume p q
+j4 : IntervalIntegrable F4 volume p q
+e1 : ∫ (s : ℝ) in p..q, F1 s = YC0 * ∫ (s : ℝ) in p..q, fT B τ' τ 0 s
+e2 : ∫ (s : ℝ) in p..q, F2 s = (∫ (s : ℝ) in p..q, F1 s) + YC1 * ∫ (s : ℝ) in p..q, fT B τ' τ 1 s
+e3 : ∫ (s : ℝ) in p..q, F3 s = (∫ (s : ℝ) in p..q, F2 s) + YC2 * ∫ (s : ℝ) in p..q, fT B τ' τ 2 s
+e4 : ∫ (s : ℝ) in p..q, F4 s = (∫ (s : ℝ) in p..q, F3 s) - (2 * am - U) * ∫ (s : ℝ) in p..q, fT B τ' τ 3 s
+e5 : ∫ (s : ℝ) in p..q, F4 s + W * fC B τ' τ s = (∫ (s : ℝ) in p..q, F4 s) + W * ∫ (s : ℝ) in p..q, fC B τ' τ s
+e :
+  ((((YC0 * ∫ (s : ℝ) in p..q, fT B τ' τ 0 s) + YC1 * ∫ (s : ℝ) in p..q, fT B τ' τ 1 s) +
+          YC2 * ∫ (s : ℝ) in p..q, fT B τ' τ 2 s) -
+        (2 * am - U) * ∫ (s : ℝ) in p..q, fT B τ' τ 3 s) +
+      W * ∫ (s : ℝ) in p..q, fC B τ' τ s =
+    ∫ (s : ℝ) in p..q, F4 s + W * fC B τ' τ s
+s : ℝ
+hs : s ∈ Ioo p q
+⊢ bQ1 B τ' τ s ≤ F4 s + W * fC B τ' τ s
+CWFlow/Hairclip/SAD1/PW1Asm.lean:144:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW1.W1f_eqOn`:
+  h
+  hlt
+  hτ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h hlt hτ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+== CWFlow/Hairclip/SAD1/PW1Asm.lean: rc=1 killed=False time=30s lowest_commit=14668MB
+rc=0
+sha256 end 42453f371f421c954963facd53932b8fce985225bfd10bc01a9359df4868ed9d

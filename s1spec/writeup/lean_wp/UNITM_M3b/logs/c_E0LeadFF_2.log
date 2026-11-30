@@ -1,0 +1,250 @@
+CWFlow/Hairclip/ModM/E0LeadFF.lean:170:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.FFc.row_setting`:
+  h
+  hf3
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h hf3 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/E0LeadFF.lean:290:4: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+C : ModC
+CE : EIC
+C2 : E02C
+h : ModArith C CE C2
+F : NumModFF S D C
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hf3 : Continuous D.f3
+j : Fin 3
+B : Finset ℝ
+α : ℝ
+w : ℝ → ℝ
+S1 : ℝ
+he : EBox S α w
+hr : EIReg D B w
+hT : NumE0T S D e02C
+h0 : E0Box α w
+hs : ∀ x ∈ Icc S.xChi0 S.xChi1, |deriv w x| ≤ S1
+hc : ipRho S (wTilde S w) (fJ S D j) = 0
+h1 : ContDiffOn ℝ 1 w (Ioo (-1) 61)
+hX0 : 0 ≤ S.xChi0
+hX01 : S.xChi0 ≤ S.xChi1
+dw : ∀ x ∈ Icc 0 S.xChi1, DifferentiableAt ℝ w x
+cw : ContinuousOn w (Icc 0 S.xChi1)
+cdw : ContinuousOn (deriv w) (Icc 0 S.xChi1)
+hg : ∀ x ∈ Icc 0 S.xChi1, AGL ≤ alG (S.k x) (uOf D α w x)
+hX1 : 0 ≤ S.xChi1
+cf : ContinuousOn (fJ S D j) (Icc 0 S.xChi1)
+cq : ContinuousOn S.q (Icc 0 S.xChi1)
+cchi : ContinuousOn S.chi (Icc 0 S.xChi1)
+g : ℝ → ℝ := fun x => alG (S.k x) (uOf D α w x)
+cg : ContinuousOn g (Icc 0 S.xChi1)
+hgdef : g = fun x => alG (S.k x) (uOf D α w x)
+hgne : ∀ x ∈ Icc 0 S.xChi1, g x ≠ 0
+p1 : ℝ → ℝ := fun x => S.chi x * (deriv w x * S.q x / g x)
+hp1 : p1 = fun x => S.chi x * (deriv w x * S.q x / g x)
+cp1 : ContinuousOn p1 (Icc 0 S.xChi1)
+gp1 : GA S.xChi1 p1
+hα : |α| ≤ 25e-5
+gA1 : GA S.xChi1 (chiA1 S D α w)
+gA0 : GA S.xChi1 (chiA0 S D α)
+gwt : GA S.xChi1 (wTilde S w)
+gf : GA S.xChi1 (fJ S D j)
+p2 : ℝ → ℝ := fun x => chiA1 S D α w x - chiA0 S D α x + wTilde S w x - p1 x
+hp2 : p2 = fun x => chiA1 S D α w x - chiA0 S D α x + wTilde S w x - p1 x
+gp2 : GA S.xChi1 p2
+esp :
+  ipRho S (chiA1 S D α w) (fJ S D j) - ipRho S (chiA0 S D α) (fJ S D j) = ipRho S p1 (fJ S D j) + ipRho S p2 (fJ S D j)
+ep1 :
+  ipRho S p1 (fJ S D j) =
+    ∫ (x : ℝ) in 0..S.xChi1, rho x * ((fun x => 0) x + S.chi x * (deriv w x * S.q x / g x)) * fJ S D j x
+n2 : 0 ≤ Pq1V C j
+hW1 : wl2 rho 0 S.xChi0 (deriv w) ≤ (normsOf S w).W1
+hP : (wl2 rho 0 S.xChi0 fun x => S.q x * fJ S D j x / AGL) ≤ Pq1V C j
+hS1 : 0 ≤ S1
+t2 : (wl2 rho 0 S.xChi0 (deriv w) * wl2 rho 0 S.xChi0 fun x => S.q x * fJ S D j x / AGL) ≤ (normsOf S w).W1 * Pq1V C j
+t3 : S1 * ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * |S.q x * fJ S D j x| / AGL ≤ S1 * ISqV C j
+rc :
+  |∫ (x : ℝ) in 0..S.xChi1, rho x * (S.chi x * (deriv w x * S.q x / g x)) * fJ S D j x| ≤
+    (wl2 rho 0 S.xChi0 (deriv w) * wl2 rho 0 S.xChi0 fun x => S.q x * fJ S D j x / AGL) +
+      S1 * ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * |S.q x * fJ S D j x| / AGL
+a✝ :
+  Pq1V C j * (normsOf S w).W1 + ISqV C j * S1 <
+    |∫ (x : ℝ) in 0..S.xChi1, rho x * ((fun x => 0) x + S.chi x * (deriv w x * S.q x / g x)) * fJ S D j x|
+⊢ False
+failed
+CWFlow/Hairclip/ModM/E0LeadFF.lean:374:4: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+C : ModC
+CE : EIC
+C2 : E02C
+h : ModArith C CE C2
+F : NumModFF S D C
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hf3 : Continuous D.f3
+j : Fin 3
+B : Finset ℝ
+α : ℝ
+w : ℝ → ℝ
+S1 : ℝ
+he : EBox S α w
+hr : EIReg D B w
+hT : NumE0T S D e02C
+h0 : E0Box α w
+hs : ∀ x ∈ Icc S.xChi0 S.xChi1, |deriv w x| ≤ S1
+h1 : ContDiffOn ℝ 1 w (Ioo (-1) 61)
+hX0 : 0 ≤ S.xChi0
+hX01 : S.xChi0 ≤ S.xChi1
+dw : ∀ x ∈ Icc 0 S.xChi1, DifferentiableAt ℝ w x
+cw : ContinuousOn w (Icc 0 S.xChi1)
+cdw : ContinuousOn (deriv w) (Icc 0 S.xChi1)
+hg : ∀ x ∈ Icc 0 S.xChi1, AGL ≤ alG (S.k x) (uOf D α w x)
+cf : ContinuousOn (fJ S D j) (Icc 0 S.xChi1)
+cc : ContinuousOn (cosTh S) (Icc 0 S.xChi1)
+cchi : ContinuousOn S.chi (Icc 0 S.xChi1)
+g : ℝ → ℝ := fun x => alG (S.k x) (uOf D α w x)
+cg : ContinuousOn g (Icc 0 S.xChi1)
+hgdef : g = fun x => alG (S.k x) (uOf D α w x)
+hgne : ∀ x ∈ Icc 0 S.xChi1, g x ≠ 0
+p1 : ℝ → ℝ := fun x => S.chi x * (deriv w x * cosTh S x / g x)
+hp1 : p1 = fun x => S.chi x * (deriv w x * cosTh S x / g x)
+cp1 : ContinuousOn p1 (Icc 0 S.xChi1)
+gp1 : GA S.xChi1 p1
+hα : |α| ≤ 25e-5
+gB1 : GA S.xChi1 (chiB1 S D α w)
+gB0 : GA S.xChi1 (chiB0 S D α)
+gwt : GA S.xChi1 (wTilde S w)
+gf : GA S.xChi1 (fJ S D j)
+p2 : ℝ → ℝ := fun x => chiB1 S D α w x - chiB0 S D α x - p1 x
+hp2 : p2 = fun x => chiB1 S D α w x - chiB0 S D α x - p1 x
+gp2 : GA S.xChi1 p2
+esp :
+  ipRho S (chiB1 S D α w) (fJ S D j) - ipRho S (chiB0 S D α) (fJ S D j) = ipRho S p1 (fJ S D j) + ipRho S p2 (fJ S D j)
+ep1 :
+  ipRho S p1 (fJ S D j) =
+    ∫ (x : ℝ) in 0..S.xChi1, rho x * ((fun x => 0) x + S.chi x * (deriv w x * cosTh S x / g x)) * fJ S D j x
+n2 : 0 ≤ Pc1V C j
+hW1 : wl2 rho 0 S.xChi0 (deriv w) ≤ (normsOf S w).W1
+hP : (wl2 rho 0 S.xChi0 fun x => cosTh S x * fJ S D j x / AGL) ≤ Pc1V C j
+hS1 : 0 ≤ S1
+t2 :
+  (wl2 rho 0 S.xChi0 (deriv w) * wl2 rho 0 S.xChi0 fun x => cosTh S x * fJ S D j x / AGL) ≤ (normsOf S w).W1 * Pc1V C j
+t3 : S1 * ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * |cosTh S x * fJ S D j x| / AGL ≤ S1 * IScV C j
+rc :
+  |∫ (x : ℝ) in 0..S.xChi1, rho x * (S.chi x * (deriv w x * cosTh S x / g x)) * fJ S D j x| ≤
+    (wl2 rho 0 S.xChi0 (deriv w) * wl2 rho 0 S.xChi0 fun x => cosTh S x * fJ S D j x / AGL) +
+      S1 * ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * |cosTh S x * fJ S D j x| / AGL
+a✝ :
+  Pc1V C j * (normsOf S w).W1 + IScV C j * S1 <
+    |∫ (x : ℝ) in 0..S.xChi1, rho x * ((fun x => 0) x + S.chi x * (deriv w x * cosTh S x / g x)) * fJ S D j x|
+⊢ False
+failed
+CWFlow/Hairclip/ModM/E0LeadFF.lean:400:6: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+C : ModC
+CE : EIC
+C2 : E02C
+h : ModArith C CE C2
+F : NumModFF S D C
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hf3 : Continuous D.f3
+j : Fin 3
+B : Finset ℝ
+α : ℝ
+w : ℝ → ℝ
+S1 : ℝ
+he : EBox S α w
+hr : EIReg D B w
+hT : NumE0T S D e02C
+h0 : E0Box α w
+hs : ∀ x ∈ Icc S.xChi0 S.xChi1, |deriv w x| ≤ S1
+h1 : ContDiffOn ℝ 1 w (Ioo (-1) 61)
+hX0 : 0 ≤ S.xChi0
+hX01 : S.xChi0 ≤ S.xChi1
+dw : ∀ x ∈ Icc 0 S.xChi1, DifferentiableAt ℝ w x
+cw : ContinuousOn w (Icc 0 S.xChi1)
+cdw : ContinuousOn (deriv w) (Icc 0 S.xChi1)
+hg : ∀ x ∈ Icc 0 S.xChi1, AGL ≤ alG (S.k x) (uOf D α w x)
+cf : ContinuousOn (fJ S D j) (Icc 0 S.xChi1)
+cc : ContinuousOn (cosTh S) (Icc 0 S.xChi1)
+cchi : ContinuousOn S.chi (Icc 0 S.xChi1)
+g : ℝ → ℝ := fun x => alG (S.k x) (uOf D α w x)
+cg : ContinuousOn g (Icc 0 S.xChi1)
+hgdef : g = fun x => alG (S.k x) (uOf D α w x)
+hgne : ∀ x ∈ Icc 0 S.xChi1, g x ≠ 0
+p1 : ℝ → ℝ := fun x => S.chi x * (deriv w x * cosTh S x / g x)
+hp1 : p1 = fun x => S.chi x * (deriv w x * cosTh S x / g x)
+cp1 : ContinuousOn p1 (Icc 0 S.xChi1)
+gp1 : GA S.xChi1 p1
+hα : |α| ≤ 25e-5
+gB1 : GA S.xChi1 (chiB1 S D α w)
+gB0 : GA S.xChi1 (chiB0 S D α)
+gwt : GA S.xChi1 (wTilde S w)
+gf : GA S.xChi1 (fJ S D j)
+p2 : ℝ → ℝ := fun x => chiB1 S D α w x - chiB0 S D α x - p1 x
+hp2 : p2 = fun x => chiB1 S D α w x - chiB0 S D α x - p1 x
+gp2 : GA S.xChi1 p2
+esp :
+  ipRho S (chiB1 S D α w) (fJ S D j) - ipRho S (chiB0 S D α) (fJ S D j) = ipRho S p1 (fJ S D j) + ipRho S p2 (fJ S D j)
+rc :
+  |∫ (x : ℝ) in 0..S.xChi1, rho x * (0 + S.chi x * (deriv w x * cosTh S x / g x)) * fJ S D j x| ≤
+    ((|0| * ∫ (x : ℝ) in 0..S.xChi1, rho x * |fJ S D j x| * 0) +
+        wl2 rho 0 S.xChi0 (deriv w) * wl2 rho 0 S.xChi0 fun x => cosTh S x * fJ S D j x / AGL) +
+      S1 * ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * |cosTh S x * fJ S D j x| / AGL
+ep1 :
+  ipRho S p1 (fJ S D j) =
+    ∫ (x : ℝ) in 0..S.xChi1, rho x * ((fun x => 0) x + S.chi x * (deriv w x * cosTh S x / g x)) * fJ S D j x
+n2 : 0 ≤ Pc1V C j
+hW1 : wl2 rho 0 S.xChi0 (deriv w) ≤ (normsOf S w).W1
+hP : (wl2 rho 0 S.xChi0 fun x => cosTh S x * fJ S D j x / AGL) ≤ Pc1V C j
+hS1 : 0 ≤ S1
+t2 :
+  (wl2 rho 0 S.xChi0 (deriv w) * wl2 rho 0 S.xChi0 fun x => cosTh S x * fJ S D j x / AGL) ≤ (normsOf S w).W1 * Pc1V C j
+t3 : S1 * ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * |cosTh S x * fJ S D j x| / AGL ≤ S1 * IScV C j
+b1 : |ipRho S p1 (fJ S D j)| ≤ Pc1V C j * (normsOf S w).W1 + IScV C j * S1
+x : ℝ
+hx : x ∈ Icc 0 S.xChi1
+e0 : u0d D α x 0 = u0 D α x
+e1 : u0d D α x 1 = deriv (u0 D α) x
+ag : ℝ := 1 - |S.k x| * (|u0 D α x| + 2e-2)
+hd : e02C.AG_MIN ≤ ag
+hCB0 : |deriv (u0 D α) x| * |S.k x| / ag ^ 2 ≤ e02C.CB0
+hagd : ag = 1 - |S.k x| * (|u0 D α x| + 2e-2)
+hagm : 0 < e02C.AG_MIN
+hag : 0 < ag
+hw : |w x| ≤ 2e-2
+g1 : 1 - |S.k x| * (|u0 D α x| + 2e-2) ≤ alG (S.k x) (u0 D α x + w x)
+g0' : 1 - |S.k x| * (|u0 D α x| + 2e-2) ≤ alG (S.k x) (u0 D α x)
+hdu : deriv (uOf D α w) x = deriv (u0 D α) x + deriv w x
+ep :
+  p2 x =
+    S.chi x *
+      (deriv (u0 D α) x * cosTh S x / alG (S.k x) (u0 D α x + w x) -
+        deriv (u0 D α) x * cosTh S x / alG (S.k x) (u0 D α x))
+cr :
+  |deriv (u0 D α) x * cosTh S x / alG (S.k x) (u0 D α x + w x) -
+        deriv (u0 D α) x * cosTh S x / alG (S.k x) (u0 D α x)| ≤
+    |cosTh S x| * |deriv (u0 D α) x| * |S.k x| / ag ^ 2 * |w x|
+hc0 : 0 ≤ |S.chi x|
+hcs : |cosTh S x| ≤ 1
+this : 0 ≤ |deriv (u0 D α) x| * |S.k x| / ag ^ 2 * |w x|
+a✝ : |deriv (u0 D α) x| * |S.k x| / ag ^ 2 * |w x| < |cosTh S x| * |deriv (u0 D α) x| * |S.k x| / ag ^ 2 * |w x|
+⊢ False
+failed
+'CWFlow.Hairclip.ModM.EAw_of_FF' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/E0LeadFF.lean:419:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.EAw_of_FF' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.EAw_of_FF' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.ModM.EBw_of_FF' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/E0LeadFF.lean:422:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.EBw_of_FF' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.EBw_of_FF' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/E0LeadFF.lean: rc=1 killed=False time=35s lowest_commit=13812MB

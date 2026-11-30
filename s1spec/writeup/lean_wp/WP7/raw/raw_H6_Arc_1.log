@@ -1,0 +1,98 @@
+# 2026-11-24T21:58:28-08:00 compile CWFlow/Hairclip/H6/Arc.lean sha256=78bacde94c17bdf5c184a5bb34bf616c71eb7969fb2068c9e0cc552bf6bc376b
+# lint: CWFlow.Hairclip.H6.Arc	4171 modules	2894 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=25 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/H6/Arc.lean:39:48: error: linarith failed to find a contradiction
+case inl.inr.inl
+G : ℝ → ℝ
+a b a' b' : ℝ
+h : ∀ u ∈ Icc a b, 0 < G u
+h' : ∀ u ∈ Icc a' b', 0 < G u
+hmeet : max a a' ≤ min b b'
+u : ℝ
+hu : u ∈ Icc (min a a') (max b b')
+ha : a ≤ max a a'
+ha' : a' ≤ max a a'
+hb : min b b' ≤ b
+hb' : min b b' ≤ b'
+hub : u ≤ b
+hau : u ≤ a
+h1 : a ≤ u
+a✝ : u < a'
+⊢ False
+failed
+CWFlow/Hairclip/H6/Arc.lean:42:6: error: linarith failed to find a contradiction
+case inr.inl
+G : ℝ → ℝ
+a b a' b' : ℝ
+h : ∀ u ∈ Icc a b, 0 < G u
+h' : ∀ u ∈ Icc a' b', 0 < G u
+hmeet : max a a' ≤ min b b'
+u : ℝ
+hu : u ∈ Icc (min a a') (max b b')
+ha : a ≤ max a a'
+ha' : a' ≤ max a a'
+hb : min b b' ≤ b
+hb' : min b b' ≤ b'
+hub : b ≤ u
+h1 : u ≤ b
+a✝ : b' < u
+⊢ False
+failed
+CWFlow/Hairclip/H6/Arc.lean:85:95: error: unsolved goals
+γ : ℝ × ℝ → ℂ
+C : Cyl
+ta a b : ℝ
+um up : ℝ → ℝ
+hm : um ta = a
+hp : up ta = b
+y : ℝ
+⊢ (Gauge.stdCurve γ C ta (0, invCoord (Gauge.stdXi γ C ta) (Gauge.stdEnd C ta um) (Gauge.stdEnd C ta up) 0 y)).im =
+    (Gauge.stdCurve γ C ta
+        (0, invCoord (Gauge.stdXi γ C ta) (Gauge.stdEnd C ta fun x => a) (Gauge.stdEnd C ta fun x => b) 0 y)).im
+CWFlow/Hairclip/H6/Arc.lean:86:38: warning: This simp argument is unused:
+  Gauge.stdEnd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [graphFn, Gauge.stdParam, mul_zero, add_zero, hm, hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/H6/Arc.lean:86:52: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [graphFn, Gauge.stdParam, Gauge.stdEnd, add_zero, hm, hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/H6/Arc.lean:86:62: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [graphFn, Gauge.stdParam, Gauge.stdEnd, mul_zero, hm, hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/H6/Arc.lean:86:72: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [graphFn, Gauge.stdParam, Gauge.stdEnd, mul_zero, add_zero, hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/H6/Arc.lean:86:76: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [graphFn, Gauge.stdParam, Gauge.stdEnd, mul_zero, add_zero, hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/H6/Arc.lean:142:40: error(lean.invalidField): Invalid field `slice`: The environment does not contain `CWFlow.Hairclip.Chart.MonoArc.slice`, so it is not possible to project the field `slice` from an expression
+  hJ
+of type
+  MonoArc (Gauge.xiOf C γ) (-(C.X * C.L)) (C.X * C.L) t₁ t um up
+CWFlow/Hairclip/H6/Arc.lean:150:9: error: Type mismatch: After simplification, term
+  hI0.fifth
+ has type
+  @LE.le ℝ Real.instLE (∫ (x : ℝ) in -P.X..P.X, dx P.X (h0Fn γ C t₁ a b) 5 0 x ^ 2) (P.M ^ 2)
+but is expected to have type
+  @LE.le ℝ Real.instLE (∫ (x : ℝ) in -P.X..P.X, dx P.X (graphFn γ C t₁ (fun x => a) fun x => b) 5 0 x ^ 2) (P.M ^ 2)
+
+== CWFlow/Hairclip/H6/Arc.lean: rc=1 killed=False time=20s lowest_commit=2141MB
+# end 2026-11-24T21:58:48-08:00 source sha256 at end=78bacde94c17bdf5c184a5bb34bf616c71eb7969fb2068c9e0cc552bf6bc376b

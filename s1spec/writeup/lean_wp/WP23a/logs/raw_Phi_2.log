@@ -1,0 +1,54 @@
+== 2026-11-26T22:13:42-08:00 SAProof/Phi.lean run 2
+sha256 start 4fd2545cb89d6c66affe446f0506b97c20970bcbdaf3b92765a9cffd2f38ef0c
+CWFlow.Hairclip.SAProof.Phi	4138 modules	2877 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=8 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+CWFlow/Hairclip/SAProof/Phi.lean:103:77: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?b * ?c
+in the target expression
+  √(F σ) * (√2 * (√(F σ) * √(√(F σ) * √(G σ)))) ≤ √2 * (√Fmax * (√(F σ) * √(√(F σ) * √(G σ))))
+
+q F G e : ℝ → ℝ
+a b m ℓ Fmax JF JG : ℝ
+hab : a ≤ b
+hm : 0 < m
+hℓ : 0 < ℓ
+hJF : 0 < JF
+hJG : 0 < JG
+hq : ∀ σ ∈ Icc a b, q σ ≤ (√(F σ) ^ 3 / √ℓ + √2 * (√(F σ) ^ 2 * √(√(F σ) * √(G σ)))) / √m
+hF0 : ∀ σ ∈ Icc a b, 0 ≤ F σ
+hFm : ∀ σ ∈ Icc a b, F σ ≤ Fmax
+hG0 : ∀ σ ∈ Icc a b, 0 ≤ G σ
+he0 : ∀ σ ∈ Icc a b, 0 ≤ e σ
+iq : IntervalIntegrable (fun σ => e σ * q σ) volume a b
+iF : IntervalIntegrable (fun σ => e σ * F σ) volume a b
+iG : IntervalIntegrable (fun σ => e σ * G σ) volume a b
+iM : IntervalIntegrable (fun σ => e σ * (√(F σ) * √(√(F σ) * √(G σ)))) volume a b
+hJFb : ∫ (σ : ℝ) in a..b, e σ * F σ ≤ JF
+hJGb : ∫ (σ : ℝ) in a..b, e σ * G σ ≤ JG
+hFm0 : 0 ≤ Fmax
+l : ℝ := √√JG / √√JF
+hl : 0 < l
+c1 : ℝ := √Fmax / √ℓ / √m
+c2 : ℝ := √Fmax * √2 / √m
+hc1 : 0 ≤ c1
+hc2 : 0 ≤ c2
+σ : ℝ
+hσ : σ ∈ Icc a b
+hF : 0 ≤ F σ
+hs : √(F σ) ≤ √Fmax
+h3 : √(F σ) ^ 3 = √(F σ) * F σ
+h2 : √(F σ) ^ 2 = F σ
+hmix : 0 ≤ √(F σ) * √(√(F σ) * √(G σ))
+k1 : √(F σ) * F σ / √ℓ ≤ √Fmax * F σ / √ℓ
+this : F σ * √(√(F σ) * √(G σ)) = √(F σ) * (√(F σ) * √(√(F σ) * √(G σ)))
+⊢ √(F σ) * (√2 * (√(F σ) * √(√(F σ) * √(G σ)))) ≤ √2 * (√Fmax * (√(F σ) * √(√(F σ) * √(G σ))))
+'CWFlow.Hairclip.Step3.SA.phi_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAProof/Phi.lean:142:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.phi_le' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.phi_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAProof/Phi.lean: rc=1 killed=False time=20s lowest_commit=14693MB
+rc=0
+sha256 end 4fd2545cb89d6c66affe446f0506b97c20970bcbdaf3b92765a9cffd2f38ef0c

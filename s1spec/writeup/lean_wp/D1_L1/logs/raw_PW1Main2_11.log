@@ -1,0 +1,484 @@
+== 2026-11-27T10:47:25-08:00 SAD1/PW1Main2.lean run 11
+sha256 start 6267a509a831078e474962c66175640c06f1e7386fa25aab54c1ad4cb2b146eb
+CWFlow.Hairclip.SAD1.PW1Main2	4222 modules	2946 MB total	mathlib=1655 core=1062 CWFlow=77 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW1Main2.lean:321:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (s : ℝ) in lo..hi, fW B τ' τ 1 s
+in the target expression
+  (Asm0.cbar0 * ∫ (s : ℝ) in lo..l28, om s * rem1 s * zJ B τ' τ 1 s ^ 2) +
+      (((∫ (s : ℝ) in lo..l28, bQ1 B τ' τ s) + ∫ (s : ℝ) in lo..l28, cQ1 B τ' τ s) +
+                    ((∫ (s : ℝ) in l28..log 40, bQ1 B τ' τ s) + 0) +
+                  ((∫ (s : ℝ) in log 40..log 50, bQ1 B τ' τ s) + 0) +
+                ((∫ (s : ℝ) in log 50..log 60, bQ1 B τ' τ s) + 0) +
+              ((∫ (s : ℝ) in log 60..log 175, bQ1 B τ' τ s) + 0) +
+            ((∫ (s : ℝ) in log 175..log 250, bQ1 B τ' τ s) + 0) +
+          ((∫ (s : ℝ) in log 250..l350, bQ1 B τ' τ s) + 0) +
+        ((∫ (s : ℝ) in l350..hi, bQ1 B τ' τ s) + ∫ (s : ℝ) in l350..hi, cQ1 B τ' τ s)) ≤
+    (((e28 * Asm1.Gh11 * ∫ (s : ℝ) in lo..hi, fW B τ' τ (↑1) s) -
+            rExp 1 * ac * ∫ (s : ℝ) in l28..l350, epsOm s * zJ B τ' τ 3 s ^ 2) +
+          (((((((Asm0.cbar0 * ∫ (s : ℝ) in lo..l28, Asm0.Finf (rexp s) * zJ B τ' τ 1 s ^ 2) +
+                      ∫ (s : ℝ) in lo..l28, Asm1.Fq10 (rexp s) * zJ B τ' τ 0 s ^ 2) +
+                    ∫ (s : ℝ) in lo..l28, Asm1.Fq11 (rexp s) * zJ B τ' τ 1 s ^ 2) +
+                  ∫ (s : ℝ) in lo..l28, Asm1.Ftop1 (rexp s) * zJ B τ' τ 2 s ^ 2) +
+                ∫ (s : ℝ) in lo..l28, Asm1.F12 (rexp s) * |zJ B τ' τ 1 s * zJ B τ' τ 2 s|) +
+              Asm1.Ky13 * ∫ (s : ℝ) in lo..l28, Asm1.Fy13 (rexp s) * zJ B τ' τ 1 s ^ 2) +
+            Asm1.footw1 * ∫ (s : ℝ) in lo..l28, NumD1.epsOmY (rexp s) * zJ B τ' τ 2 s ^ 2) +
+        G10 * e28 * ∫ (s : ℝ) in lo..hi, fW B τ' τ (↑0) s) +
+      (kap10 * N2 0 + kap11 * N2 1 + kap12 * N2 2)
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+YC0C YC1C YC2C UC YC0S YC1S YC2S US YC0O YC1O YC2O UO LYC LYS LYO of : ℝ
+LY LU : ℝ → ℝ
+hSum : SumSpec
+hBC : BaseSpec 14 60 YC0C YC1C YC2C UC WC1
+hBS : BaseSpec 60 350 YC0S YC1S YC2S US WS1
+hBO : BaseSpec 350 700 YC0O YC1O YC2O UO WO1
+hL4 : L4Spec LY LU of
+hLint :
+  ∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : Fin 3 → ℝ),
+    SAHypT S D B τ' N2 → B.τ₁ < τ' → ∀ τ ∈ Icc B.τ₁ τ', IntervalIntegrable (fL LY LU B τ' τ) volume lo hi
+hLC : ∀ s ∈ Ioo lo (log 60), LY s ≤ LYC ∧ LU s ≤ ac / 10
+hLS : ∀ s ∈ Ioo (log 60) (log 250), LY s ≤ LYS ∧ LU s ≤ ac / 10 * (61 / 52) ^ 2
+hLM :
+  ∀ s ∈ Ioo (log 250) l350, YC2S + LY s ≤ 858.52715389352 ∧ LU s ≤ ac / 10 * (61 / 52) ^ 2 + aO / 10 * (610 / 1166) ^ 2
+hLO : ∀ s ∈ Ioo l350 hi, LY s ≤ LYO ∧ LU s ≤ aO / 10
+hCR : CutRampSpec
+hCO : CutOutSpec
+hn : Nums YC0C YC1C YC2C UC YC0S YC1S YC2S US YC0O YC1O YC2O UO LYC LYS LYO of
+hN : NumD1.NumD1
+h : SAHypT S D B τ' N2
+τ : ℝ
+hτo : τ ∈ Ioo B.τ₁ τ'
+hlt : B.τ₁ < τ'
+hτ : τ ∈ Icc B.τ₁ τ'
+hsum :
+  (((∫ (s : ℝ) in lo..hi, CZ_1_0 (epsF s) (fun m => XiJ m s) (fun r => aJ B τ 0 r s) fun k => zJ B τ' τ k s) +
+        ∫ (s : ℝ) in lo..hi, CZ_1_1 (epsF s) (fun m => XiJ m s) (fun r => aJ B τ 1 r s) fun k => zJ B τ' τ k s) +
+      ∫ (s : ℝ) in lo..hi, CZ_1_2 (epsF s) (fun m => XiJ m s) (fun r => aJ B τ 2 r s) fun k => zJ B τ' τ k s) =
+    ∫ (s : ℝ) in lo..hi, Qs1 B τ' τ s
+hQi : IntervalIntegrable (Qs1 B τ' τ) volume lo hi
+hbc : ContinuousOn (bQ1 B τ' τ) (Icc lo hi)
+L : ∀ {a b : ℝ}, 0 < a → a ≤ b → log a ≤ log b
+inn : ∀ {a b : ℝ}, 14 ≤ a → b ≤ 700 → 0 < b → ∀ s ∈ Ioo (log a) (log b), s ∈ Ioo lo hi
+yS : ∀ {a b a' b' : ℝ}, 0 < a → 0 < b → a' ≤ a → b ≤ b' → ∀ s ∈ Ioo (log a) (log b), rexp s ∈ Icc a' b'
+sQ :
+  ∫ (s : ℝ) in lo..hi, Qs1 B τ' τ s =
+    (((((((∫ (s : ℝ) in lo..l28, Qs1 B τ' τ s) + ∫ (s : ℝ) in l28..log 40, Qs1 B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, Qs1 B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, Qs1 B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, Qs1 B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, Qs1 B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, Qs1 B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, Qs1 B τ' τ s
+PQ :
+  ∀ {a b : ℝ},
+    14 ≤ a →
+      a ≤ b →
+        b ≤ 700 →
+          IntervalIntegrable (cQ1 B τ' τ) volume (log a) (log b) ∧
+            ∫ (s : ℝ) in log a..log b, Qs1 B τ' τ s =
+              (∫ (s : ℝ) in log a..log b, bQ1 B τ' τ s) + ∫ (s : ℝ) in log a..log b, cQ1 B τ' τ s
+CZ : ∀ {a b : ℝ}, 28 ≤ a → a ≤ b → b ≤ 350 → ∫ (s : ℝ) in log a..log b, cQ1 B τ' τ s = 0
+bC :
+  ∀ {a b : ℝ},
+    14 ≤ a →
+      a ≤ b →
+        b ≤ 60 →
+          ∀ {am : ℝ},
+            (∀ s ∈ Ioo (log a) (log b), am ≤ aJ B τ 2 0 s) →
+              ∫ (s : ℝ) in log a..log b, bQ1 B τ' τ s ≤
+                ((((YC0C * ∫ (s : ℝ) in log a..log b, fT B τ' τ 0 s) +
+                        YC1C * ∫ (s : ℝ) in log a..log b, fT B τ' τ 1 s) +
+                      YC2C * ∫ (s : ℝ) in log a..log b, fT B τ' τ 2 s) -
+                    (2 * am - UC) * ∫ (s : ℝ) in log a..log b, fT B τ' τ 3 s) +
+                  WC1 * ∫ (s : ℝ) in log a..log b, fC B τ' τ s
+bS :
+  ∀ {a b : ℝ},
+    60 ≤ a →
+      a ≤ b →
+        b ≤ 350 →
+          ∫ (s : ℝ) in log a..log b, bQ1 B τ' τ s ≤
+            ((((YC0S * ∫ (s : ℝ) in log a..log b, fT B τ' τ 0 s) + YC1S * ∫ (s : ℝ) in log a..log b, fT B τ' τ 1 s) +
+                  YC2S * ∫ (s : ℝ) in log a..log b, fT B τ' τ 2 s) -
+                (2 * aS - US) * ∫ (s : ℝ) in log a..log b, fT B τ' τ 3 s) +
+              WS1 * ∫ (s : ℝ) in log a..log b, fC B τ' τ s
+b0 :
+  ∫ (s : ℝ) in lo..l28, bQ1 B τ' τ s ≤
+    ((((YC0C * ∫ (s : ℝ) in lo..l28, fT B τ' τ 0 s) + YC1C * ∫ (s : ℝ) in lo..l28, fT B τ' τ 1 s) +
+          YC2C * ∫ (s : ℝ) in lo..l28, fT B τ' τ 2 s) -
+        (2 * Asm0.aminR - UC) * ∫ (s : ℝ) in lo..l28, fT B τ' τ 3 s) +
+      WC1 * ∫ (s : ℝ) in lo..l28, fC B τ' τ s
+bcore : ∀ {a b : ℝ}, 28 ≤ a → a ≤ b → b ≤ 60 → ∀ s ∈ Ioo (log a) (log b), ac ≤ aJ B τ 2 0 s
+b1 :
+  ∫ (s : ℝ) in l28..log 40, bQ1 B τ' τ s ≤
+    ((((YC0C * ∫ (s : ℝ) in l28..log 40, fT B τ' τ 0 s) + YC1C * ∫ (s : ℝ) in l28..log 40, fT B τ' τ 1 s) +
+          YC2C * ∫ (s : ℝ) in l28..log 40, fT B τ' τ 2 s) -
+        (2 * ac - UC) * ∫ (s : ℝ) in l28..log 40, fT B τ' τ 3 s) +
+      WC1 * ∫ (s : ℝ) in l28..log 40, fC B τ' τ s
+b2 :
+  ∫ (s : ℝ) in log 40..log 50, bQ1 B τ' τ s ≤
+    ((((YC0C * ∫ (s : ℝ) in log 40..log 50, fT B τ' τ 0 s) + YC1C * ∫ (s : ℝ) in log 40..log 50, fT B τ' τ 1 s) +
+          YC2C * ∫ (s : ℝ) in log 40..log 50, fT B τ' τ 2 s) -
+        (2 * ac - UC) * ∫ (s : ℝ) in log 40..log 50, fT B τ' τ 3 s) +
+      WC1 * ∫ (s : ℝ) in log 40..log 50, fC B τ' τ s
+b3 :
+  ∫ (s : ℝ) in log 50..log 60, bQ1 B τ' τ s ≤
+    ((((YC0C * ∫ (s : ℝ) in log 50..log 60, fT B τ' τ 0 s) + YC1C * ∫ (s : ℝ) in log 50..log 60, fT B τ' τ 1 s) +
+          YC2C * ∫ (s : ℝ) in log 50..log 60, fT B τ' τ 2 s) -
+        (2 * ac - UC) * ∫ (s : ℝ) in log 50..log 60, fT B τ' τ 3 s) +
+      WC1 * ∫ (s : ℝ) in log 50..log 60, fC B τ' τ s
+b4 :
+  ∫ (s : ℝ) in log 60..log 175, bQ1 B τ' τ s ≤
+    ((((YC0S * ∫ (s : ℝ) in log 60..log 175, fT B τ' τ 0 s) + YC1S * ∫ (s : ℝ) in log 60..log 175, fT B τ' τ 1 s) +
+          YC2S * ∫ (s : ℝ) in log 60..log 175, fT B τ' τ 2 s) -
+        (2 * aS - US) * ∫ (s : ℝ) in log 60..log 175, fT B τ' τ 3 s) +
+      WS1 * ∫ (s : ℝ) in log 60..log 175, fC B τ' τ s
+b5 :
+  ∫ (s : ℝ) in log 175..log 250, bQ1 B τ' τ s ≤
+    ((((YC0S * ∫ (s : ℝ) in log 175..log 250, fT B τ' τ 0 s) + YC1S * ∫ (s : ℝ) in log 175..log 250, fT B τ' τ 1 s) +
+          YC2S * ∫ (s : ℝ) in log 175..log 250, fT B τ' τ 2 s) -
+        (2 * aS - US) * ∫ (s : ℝ) in log 175..log 250, fT B τ' τ 3 s) +
+      WS1 * ∫ (s : ℝ) in log 175..log 250, fC B τ' τ s
+b6 :
+  ∫ (s : ℝ) in log 250..l350, bQ1 B τ' τ s ≤
+    ((((YC0S * ∫ (s : ℝ) in log 250..l350, fT B τ' τ 0 s) + YC1S * ∫ (s : ℝ) in log 250..l350, fT B τ' τ 1 s) +
+          YC2S * ∫ (s : ℝ) in log 250..l350, fT B τ' τ 2 s) -
+        (2 * aS - US) * ∫ (s : ℝ) in log 250..l350, fT B τ' τ 3 s) +
+      WS1 * ∫ (s : ℝ) in log 250..l350, fC B τ' τ s
+b7 :
+  ∫ (s : ℝ) in l350..hi, bQ1 B τ' τ s ≤
+    ((((YC0O * ∫ (s : ℝ) in l350..hi, fT B τ' τ 0 s) + YC1O * ∫ (s : ℝ) in l350..hi, fT B τ' τ 1 s) +
+          YC2O * ∫ (s : ℝ) in l350..hi, fT B τ' τ 2 s) -
+        (2 * aO - UO) * ∫ (s : ℝ) in l350..hi, fT B τ' τ 3 s) +
+      WO1 * ∫ (s : ℝ) in l350..hi, fC B τ' τ s
+hW :
+  ∫ (s : ℝ) in lo..hi, Th s * W1f s * |zJ B τ' τ 2 s| ^ 3 =
+    (((((((WC1 * ∫ (s : ℝ) in Pp 0..Pp 1, fC B τ' τ s) + WC1 * ∫ (s : ℝ) in Pp 1..Pp 2, fC B τ' τ s) +
+                WC1 * ∫ (s : ℝ) in Pp 2..Pp 3, fC B τ' τ s) +
+              WC1 * ∫ (s : ℝ) in Pp 3..Pp 4, fC B τ' τ s) +
+            WS1 * ∫ (s : ℝ) in Pp 4..Pp 5, fC B τ' τ s) +
+          WS1 * ∫ (s : ℝ) in Pp 5..Pp 6, fC B τ' τ s) +
+        WS1 * ∫ (s : ℝ) in Pp 6..Pp 7, fC B τ' τ s) +
+      WO1 * ∫ (s : ℝ) in Pp 7..Pp 8, fC B τ' τ s
+hl4 :
+  (((((((WC1 * ∫ (s : ℝ) in Pp 0..Pp 1, fC B τ' τ s) + WC1 * ∫ (s : ℝ) in Pp 1..Pp 2, fC B τ' τ s) +
+                WC1 * ∫ (s : ℝ) in Pp 2..Pp 3, fC B τ' τ s) +
+              WC1 * ∫ (s : ℝ) in Pp 3..Pp 4, fC B τ' τ s) +
+            WS1 * ∫ (s : ℝ) in Pp 4..Pp 5, fC B τ' τ s) +
+          WS1 * ∫ (s : ℝ) in Pp 5..Pp 6, fC B τ' τ s) +
+        WS1 * ∫ (s : ℝ) in Pp 6..Pp 7, fC B τ' τ s) +
+      WO1 * ∫ (s : ℝ) in Pp 7..Pp 8, fC B τ' τ s ≤
+    (((((((((∫ (s : ℝ) in lo..l28, fL LY LU B τ' τ s) + ∫ (s : ℝ) in l28..log 40, fL LY LU B τ' τ s) +
+                    ∫ (s : ℝ) in log 40..log 50, fL LY LU B τ' τ s) +
+                  ∫ (s : ℝ) in log 50..log 60, fL LY LU B τ' τ s) +
+                ∫ (s : ℝ) in log 60..log 175, fL LY LU B τ' τ s) +
+              ∫ (s : ℝ) in log 175..log 250, fL LY LU B τ' τ s) +
+            ∫ (s : ℝ) in log 250..l350, fL LY LU B τ' τ s) +
+          ∫ (s : ℝ) in l350..hi, fL LY LU B τ' τ s) +
+        Asm1.footw1 * ∫ (s : ℝ) in lo..l28, NumD1.epsOmY (rexp s) * zJ B τ' τ 2 s ^ 2) +
+      of * N2 2
+hLi : IntervalIntegrable (fL LY LU B τ' τ) volume lo hi
+sL :
+  ∫ (s : ℝ) in lo..hi, fL LY LU B τ' τ s =
+    (((((((∫ (s : ℝ) in lo..l28, fL LY LU B τ' τ s) + ∫ (s : ℝ) in l28..log 40, fL LY LU B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, fL LY LU B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, fL LY LU B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, fL LY LU B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, fL LY LU B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, fL LY LU B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, fL LY LU B τ' τ s
+eL :
+  ∫ (s : ℝ) in lo..hi, Th s * (LY s * zJ B τ' τ 2 s ^ 2 + LU s * zJ B τ' τ 3 s ^ 2) =
+    ∫ (s : ℝ) in lo..hi, fL LY LU B τ' τ s
+LI : ∀ {a b : ℝ}, 14 ≤ a → a ≤ b → b ≤ 700 → IntervalIntegrable (fL LY LU B τ' τ) volume (log a) (log b)
+Yp :
+  ∀ {a b YC2 LUk : ℝ},
+    14 ≤ a →
+      a ≤ b →
+        b ≤ 700 →
+          (∀ s ∈ Ioo (log a) (log b), YC2 + LY s ≤ YL s) →
+            (∀ s ∈ Ioo (log a) (log b), LU s ≤ LUk) →
+              (YC2 * ∫ (s : ℝ) in log a..log b, fT B τ' τ 2 s) + ∫ (s : ℝ) in log a..log b, fL LY LU B τ' τ s ≤
+                (∫ (s : ℝ) in log a..log b, fY1 B τ' τ s) + LUk * ∫ (s : ℝ) in log a..log b, fT B τ' τ 3 s
+inC : ∀ {a b : ℝ}, 14 ≤ a → b ≤ 60 → 0 < b → ∀ s ∈ Ioo (log a) (log b), s ∈ Ioo lo (log 60)
+yCk : ∀ {a b : ℝ}, 14 ≤ a → b ≤ 60 → 0 < b → ∀ s ∈ Ioo (log a) (log b), YC2C + LY s ≤ YL s
+uCk : ∀ {a b : ℝ}, 14 ≤ a → b ≤ 60 → 0 < b → ∀ s ∈ Ioo (log a) (log b), LU s ≤ ac / 10
+y0 :
+  (YC2C * ∫ (s : ℝ) in lo..l28, fT B τ' τ 2 s) + ∫ (s : ℝ) in lo..l28, fL LY LU B τ' τ s ≤
+    (∫ (s : ℝ) in lo..l28, fY1 B τ' τ s) + ac / 10 * ∫ (s : ℝ) in lo..l28, fT B τ' τ 3 s
+y1 :
+  (YC2C * ∫ (s : ℝ) in l28..log 40, fT B τ' τ 2 s) + ∫ (s : ℝ) in l28..log 40, fL LY LU B τ' τ s ≤
+    (∫ (s : ℝ) in l28..log 40, fY1 B τ' τ s) + ac / 10 * ∫ (s : ℝ) in l28..log 40, fT B τ' τ 3 s
+y2 :
+  (YC2C * ∫ (s : ℝ) in log 40..log 50, fT B τ' τ 2 s) + ∫ (s : ℝ) in log 40..log 50, fL LY LU B τ' τ s ≤
+    (∫ (s : ℝ) in log 40..log 50, fY1 B τ' τ s) + ac / 10 * ∫ (s : ℝ) in log 40..log 50, fT B τ' τ 3 s
+y3 :
+  (YC2C * ∫ (s : ℝ) in log 50..log 60, fT B τ' τ 2 s) + ∫ (s : ℝ) in log 50..log 60, fL LY LU B τ' τ s ≤
+    (∫ (s : ℝ) in log 50..log 60, fY1 B τ' τ s) + ac / 10 * ∫ (s : ℝ) in log 50..log 60, fT B τ' τ 3 s
+inS : ∀ {a b : ℝ}, 60 ≤ a → b ≤ 250 → 0 < b → ∀ s ∈ Ioo (log a) (log b), s ∈ Ioo (log 60) (log 250)
+yS4 : ∀ {a b : ℝ}, 60 ≤ a → b ≤ 250 → 0 < b → ∀ s ∈ Ioo (log a) (log b), YC2S + LY s ≤ YL s
+y4 :
+  (YC2S * ∫ (s : ℝ) in log 60..log 175, fT B τ' τ 2 s) + ∫ (s : ℝ) in log 60..log 175, fL LY LU B τ' τ s ≤
+    (∫ (s : ℝ) in log 60..log 175, fY1 B τ' τ s) + ac / 10 * (61 / 52) ^ 2 * ∫ (s : ℝ) in log 60..log 175, fT B τ' τ 3 s
+y5 :
+  (YC2S * ∫ (s : ℝ) in log 175..log 250, fT B τ' τ 2 s) + ∫ (s : ℝ) in log 175..log 250, fL LY LU B τ' τ s ≤
+    (∫ (s : ℝ) in log 175..log 250, fY1 B τ' τ s) +
+      ac / 10 * (61 / 52) ^ 2 * ∫ (s : ℝ) in log 175..log 250, fT B τ' τ 3 s
+y6 :
+  (YC2S * ∫ (s : ℝ) in log 250..l350, fT B τ' τ 2 s) + ∫ (s : ℝ) in log 250..l350, fL LY LU B τ' τ s ≤
+    (∫ (s : ℝ) in log 250..l350, fY1 B τ' τ s) +
+      (ac / 10 * (61 / 52) ^ 2 + aO / 10 * (610 / 1166) ^ 2) * ∫ (s : ℝ) in log 250..l350, fT B τ' τ 3 s
+y7 :
+  (YC2O * ∫ (s : ℝ) in l350..hi, fT B τ' τ 2 s) + ∫ (s : ℝ) in l350..hi, fL LY LU B τ' τ s ≤
+    (∫ (s : ℝ) in l350..hi, fY1 B τ' τ s) + aO / 10 * ∫ (s : ℝ) in l350..hi, fT B τ' τ 3 s
+sY :
+  ∫ (s : ℝ) in lo..hi, fY1 B τ' τ s =
+    (((((((∫ (s : ℝ) in lo..l28, fY1 B τ' τ s) + ∫ (s : ℝ) in l28..log 40, fY1 B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, fY1 B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, fY1 B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, fY1 B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, fY1 B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, fY1 B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, fY1 B τ' τ s
+hL :
+  (((((((∫ (s : ℝ) in lo..l28, fY1 B τ' τ s) + ∫ (s : ℝ) in l28..log 40, fY1 B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, fY1 B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, fY1 B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, fY1 B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, fY1 B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, fY1 B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, fY1 B τ' τ s ≤
+    ((cp1 0 * ∫ (s : ℝ) in lo..l28, fT B τ' τ 3 s) + ∫ (s : ℝ) in lo..l28, fK1 (cp1 0) B τ' τ s) +
+                  ((cp1 1 * ∫ (s : ℝ) in l28..log 40, fT B τ' τ 3 s) + ∫ (s : ℝ) in l28..log 40, fK1 (cp1 1) B τ' τ s) +
+                ((cp1 2 * ∫ (s : ℝ) in log 40..log 50, fT B τ' τ 3 s) +
+                  ∫ (s : ℝ) in log 40..log 50, fK1 (cp1 2) B τ' τ s) +
+              ((cp1 3 * ∫ (s : ℝ) in log 50..log 60, fT B τ' τ 3 s) +
+                ∫ (s : ℝ) in log 50..log 60, fK1 (cp1 3) B τ' τ s) +
+            ((cp1 4 * ∫ (s : ℝ) in log 60..log 175, fT B τ' τ 3 s) +
+              ∫ (s : ℝ) in log 60..log 175, fK1 (cp1 4) B τ' τ s) +
+          ((cp1 5 * ∫ (s : ℝ) in log 175..log 250, fT B τ' τ 3 s) +
+            ∫ (s : ℝ) in log 175..log 250, fK1 (cp1 5) B τ' τ s) +
+        ((cp1 6 * ∫ (s : ℝ) in log 250..l350, fT B τ' τ 3 s) + ∫ (s : ℝ) in log 250..l350, fK1 (cp1 6) B τ' τ s) +
+      ((cp1 7 * ∫ (s : ℝ) in l350..hi, fT B τ' τ 3 s) + ∫ (s : ℝ) in l350..hi, fK1 (cp1 7) B τ' τ s)
+cpos : ∀ k < 8, 0 < cp1 k
+r0 :
+  ((YC1C * ∫ (s : ℝ) in lo..l28, fT B τ' τ 1 s) + ∫ (s : ℝ) in lo..l28, fK1 (3 / 2 * Asm0.aminR) B τ' τ s) +
+      ∫ (s : ℝ) in lo..l28, K0 s * NumD1.prof NumD1.DR NumD1.c_F2_ramp_1_q_1_1 (tin s) * zJ B τ' τ 1 s ^ 2 ≤
+    ∫ (s : ℝ) in lo..l28, Asm1.Fq11 (rexp s) * zJ B τ' τ 1 s ^ 2
+r0z :
+  (YC0C * ∫ (s : ℝ) in lo..l28, fT B τ' τ 0 s) +
+      ∫ (s : ℝ) in lo..l28, K0 s * NumD1.prof NumD1.DR NumD1.c_F2_ramp_1_q_0_0 (tin s) * zJ B τ' τ 0 s ^ 2 ≤
+    ∫ (s : ℝ) in lo..l28, Asm1.Fq10 (rexp s) * zJ B τ' τ 0 s ^ 2
+n0C : 0 ≤ YC0C
+n1C : 0 ≤ YC1C
+n0S : 0 ≤ YC0S
+n1S : 0 ≤ YC1S
+n0O : 0 ≤ YC0O
+n1O : 0 ≤ YC1O
+hYa0 : 0 ≤ YaL
+hY10 : 0 ≤ Y1L
+hY20 : 0 ≤ Y2L
+hPa : 0 ≤ P1a ∧ 0 ≤ P2a
+hPb : 0 ≤ P1b ∧ 0 ≤ P2b
+r1 :
+  (YC1C * ∫ (s : ℝ) in l28..log 40, fT B τ' τ 1 s) + ∫ (s : ℝ) in l28..log 40, fK1 (cp1 1) B τ' τ s ≤
+    e28 * Asm1.Gh11 * ∫ (s : ℝ) in l28..log 40, fW B τ' τ 1 s
+r2 :
+  (YC1C * ∫ (s : ℝ) in log 40..log 50, fT B τ' τ 1 s) + ∫ (s : ℝ) in log 40..log 50, fK1 (cp1 2) B τ' τ s ≤
+    e28 * Asm1.Gh11 * ∫ (s : ℝ) in log 40..log 50, fW B τ' τ 1 s
+r3 :
+  (YC1C * ∫ (s : ℝ) in log 50..log 60, fT B τ' τ 1 s) + ∫ (s : ℝ) in log 50..log 60, fK1 (cp1 3) B τ' τ s ≤
+    e28 * Asm1.Gh11 * ∫ (s : ℝ) in log 50..log 60, fW B τ' τ 1 s
+r4 :
+  (YC1S * ∫ (s : ℝ) in log 60..log 175, fT B τ' τ 1 s) + ∫ (s : ℝ) in log 60..log 175, fK1 (cp1 4) B τ' τ s ≤
+    e28 * Asm1.Gh11 * ∫ (s : ℝ) in log 60..log 175, fW B τ' τ 1 s
+r5 :
+  (YC1S * ∫ (s : ℝ) in log 175..log 250, fT B τ' τ 1 s) + ∫ (s : ℝ) in log 175..log 250, fK1 (cp1 5) B τ' τ s ≤
+    e28 * Asm1.Gh11 * ∫ (s : ℝ) in log 175..log 250, fW B τ' τ 1 s
+r6 :
+  (YC1S * ∫ (s : ℝ) in log 250..l350, fT B τ' τ 1 s) + ∫ (s : ℝ) in log 250..l350, fK1 (cp1 6) B τ' τ s ≤
+    e28 * Asm1.Gh11 * ∫ (s : ℝ) in log 250..l350, fW B τ' τ 1 s
+r7 :
+  (YC1O * ∫ (s : ℝ) in l350..hi, fT B τ' τ 1 s) + ∫ (s : ℝ) in l350..hi, fK1 (cp1 7) B τ' τ s ≤
+    (e28 * Asm1.Gh11 * ∫ (s : ℝ) in l350..hi, fW B τ' τ 1 s) +
+      Y2L * 25701748939521e-24 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 1 s ^ 2
+R0 :
+  ∀ {a b ya YC0 : ℝ},
+    14 ≤ a →
+      a ≤ b →
+        b ≤ 700 →
+          0 < ya →
+            ya ≤ a →
+              0 ≤ YC0 →
+                (ya ^ 4)⁻¹ * YC0 ≤ e28 * G10 →
+                  YC0 * ∫ (s : ℝ) in log a..log b, fT B τ' τ 0 s ≤ e28 * G10 * ∫ (s : ℝ) in log a..log b, fW B τ' τ 0 s
+c1 : YC0C * ∫ (s : ℝ) in l28..log 40, fT B τ' τ 0 s ≤ e28 * G10 * ∫ (s : ℝ) in l28..log 40, fW B τ' τ 0 s
+c2 : YC0C * ∫ (s : ℝ) in log 40..log 50, fT B τ' τ 0 s ≤ e28 * G10 * ∫ (s : ℝ) in log 40..log 50, fW B τ' τ 0 s
+c3 : YC0C * ∫ (s : ℝ) in log 50..log 60, fT B τ' τ 0 s ≤ e28 * G10 * ∫ (s : ℝ) in log 50..log 60, fW B τ' τ 0 s
+c4 : YC0S * ∫ (s : ℝ) in log 60..log 175, fT B τ' τ 0 s ≤ e28 * G10 * ∫ (s : ℝ) in log 60..log 175, fW B τ' τ 0 s
+c5 : YC0S * ∫ (s : ℝ) in log 175..log 250, fT B τ' τ 0 s ≤ e28 * G10 * ∫ (s : ℝ) in log 175..log 250, fW B τ' τ 0 s
+c6 : YC0S * ∫ (s : ℝ) in log 250..l350, fT B τ' τ 0 s ≤ e28 * G10 * ∫ (s : ℝ) in log 250..l350, fW B τ' τ 0 s
+c7 : YC0O * ∫ (s : ℝ) in l350..hi, fT B τ' τ 0 s ≤ e28 * G10 * ∫ (s : ℝ) in l350..hi, fW B τ' τ 0 s
+cr :
+  ∫ (s : ℝ) in lo..l28, cQ1 B τ' τ s ≤
+    (((((∫ (s : ℝ) in lo..l28, K0 s * NumD1.prof NumD1.DR NumD1.c_F2_ramp_1_q_0_0 (tin s) * zJ B τ' τ 0 s ^ 2) +
+              ∫ (s : ℝ) in lo..l28, K0 s * NumD1.prof NumD1.DR NumD1.c_F2_ramp_1_q_1_1 (tin s) * zJ B τ' τ 1 s ^ 2) +
+            ∫ (s : ℝ) in lo..l28, Asm1.Ftop1 (rexp s) * zJ B τ' τ 2 s ^ 2) +
+          ∫ (s : ℝ) in lo..l28, Asm1.F12 (rexp s) * |zJ B τ' τ 1 s * zJ B τ' τ 2 s|) +
+        Asm1.Ky13 * ∫ (s : ℝ) in lo..l28, Asm1.Fy13 (rexp s) * zJ B τ' τ 1 s ^ 2) +
+      Asm1.delta13 * Asm0.aminR * ∫ (s : ℝ) in lo..l28, Th s * zJ B τ' τ 3 s ^ 2
+co :
+  ∫ (s : ℝ) in l350..hi, cQ1 B τ' τ s ≤
+    (((((70470436154686e-24 * ∫ (s : ℝ) in l350..hi, |zJ B τ' τ 0 s * zJ B τ' τ 1 s|) +
+              67151082527503e-23 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 1 s ^ 2) +
+            38528625322374e-22 * ∫ (s : ℝ) in l350..hi, |zJ B τ' τ 1 s * zJ B τ' τ 2 s|) +
+          29212808881278e-23 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2) +
+        11022700354831e-23 / (4 * (249750000 / 10 ^ 9) * aO) * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 1 s ^ 2) +
+      249750000 / 10 ^ 9 * aO * ∫ (s : ℝ) in l350..hi, Th s * zJ B τ' τ 3 s ^ 2
+nn : ∀ {p q : ℝ} {f : ℝ → ℝ}, p ≤ q → (∀ (s : ℝ), 0 ≤ f s) → 0 ≤ ∫ (s : ℝ) in p..q, f s
+fTn : ∀ (k : ℕ) (s : ℝ), 0 ≤ fT B τ' τ k s
+fWn : ∀ (k : ℕ) (s : ℝ), 0 ≤ fW B τ' τ k s
+T3 : ∀ {a b : ℝ}, 0 < a → a ≤ b → 0 ≤ ∫ (s : ℝ) in log a..log b, fT B τ' τ 3 s
+hc : ∀ (k : ℕ), cp1 k = cp1 k
+D0 :
+  ((3 / 2 + Asm1.delta13) * Asm0.aminR + UC + ac / 10) * ∫ (s : ℝ) in lo..l28, fT B τ' τ 3 s ≤
+    2 * Asm0.aminR * ∫ (s : ℝ) in lo..l28, fT B τ' τ 3 s
+DM :
+  ∀ {a b X : ℝ},
+    28 ≤ a →
+      a ≤ b →
+        b ≤ 350 →
+          rExp 1 * ac ≤ X →
+            rExp 1 * ac * ∫ (s : ℝ) in log a..log b, epsOm s * zJ B τ' τ 3 s ^ 2 ≤
+              X * ∫ (s : ℝ) in log a..log b, fT B τ' τ 3 s
+D1 :
+  rExp 1 * ac * ∫ (s : ℝ) in l28..log 40, epsOm s * zJ B τ' τ 3 s ^ 2 ≤
+    (2 * ac - UC - ac / 10 - cp1 1) * ∫ (s : ℝ) in l28..log 40, fT B τ' τ 3 s
+D2 :
+  rExp 1 * ac * ∫ (s : ℝ) in log 40..log 50, epsOm s * zJ B τ' τ 3 s ^ 2 ≤
+    (2 * ac - UC - ac / 10 - cp1 2) * ∫ (s : ℝ) in log 40..log 50, fT B τ' τ 3 s
+D3 :
+  rExp 1 * ac * ∫ (s : ℝ) in log 50..log 60, epsOm s * zJ B τ' τ 3 s ^ 2 ≤
+    (2 * ac - UC - ac / 10 - cp1 3) * ∫ (s : ℝ) in log 50..log 60, fT B τ' τ 3 s
+D4 :
+  rExp 1 * ac * ∫ (s : ℝ) in log 60..log 175, epsOm s * zJ B τ' τ 3 s ^ 2 ≤
+    (2 * aS - US - ac / 10 * (61 / 52) ^ 2 - cp1 4) * ∫ (s : ℝ) in log 60..log 175, fT B τ' τ 3 s
+D5 :
+  rExp 1 * ac * ∫ (s : ℝ) in log 175..log 250, epsOm s * zJ B τ' τ 3 s ^ 2 ≤
+    (2 * aS - US - ac / 10 * (61 / 52) ^ 2 - cp1 5) * ∫ (s : ℝ) in log 175..log 250, fT B τ' τ 3 s
+D6 :
+  rExp 1 * ac * ∫ (s : ℝ) in log 250..l350, epsOm s * zJ B τ' τ 3 s ^ 2 ≤
+    (2 * aS - US - (ac / 10 * (61 / 52) ^ 2 + aO / 10 * (610 / 1166) ^ 2) - cp1 6) *
+      ∫ (s : ℝ) in log 250..l350, fT B τ' τ 3 s
+D7 : 0 ≤ (2 * aO - UO - aO / 10 - cp1 7 - dl13 * aO) * ∫ (s : ℝ) in l350..hi, fT B τ' τ 3 s
+hE1 : EA B 1 τ = ∫ (s : ℝ) in lo..hi, fW B τ' τ (↑1) s
+hE0 : EA B 0 τ = ∫ (s : ℝ) in lo..hi, fW B τ' τ (↑0) s
+sW1 :
+  ∫ (s : ℝ) in lo..hi, fW B τ' τ 1 s =
+    (((((((∫ (s : ℝ) in lo..l28, fW B τ' τ 1 s) + ∫ (s : ℝ) in l28..log 40, fW B τ' τ 1 s) +
+                ∫ (s : ℝ) in log 40..log 50, fW B τ' τ 1 s) +
+              ∫ (s : ℝ) in log 50..log 60, fW B τ' τ 1 s) +
+            ∫ (s : ℝ) in log 60..log 175, fW B τ' τ 1 s) +
+          ∫ (s : ℝ) in log 175..log 250, fW B τ' τ 1 s) +
+        ∫ (s : ℝ) in log 250..l350, fW B τ' τ 1 s) +
+      ∫ (s : ℝ) in l350..hi, fW B τ' τ 1 s
+sW0 :
+  ∫ (s : ℝ) in lo..hi, fW B τ' τ 0 s =
+    (((((((∫ (s : ℝ) in lo..l28, fW B τ' τ 0 s) + ∫ (s : ℝ) in l28..log 40, fW B τ' τ 0 s) +
+                ∫ (s : ℝ) in log 40..log 50, fW B τ' τ 0 s) +
+              ∫ (s : ℝ) in log 50..log 60, fW B τ' τ 0 s) +
+            ∫ (s : ℝ) in log 60..log 175, fW B τ' τ 0 s) +
+          ∫ (s : ℝ) in log 175..log 250, fW B τ' τ 0 s) +
+        ∫ (s : ℝ) in log 250..l350, fW B τ' τ 0 s) +
+      ∫ (s : ℝ) in l350..hi, fW B τ' τ 0 s
+W10 : 0 ≤ ∫ (s : ℝ) in lo..l28, fW B τ' τ 1 s
+W00 : 0 ≤ ∫ (s : ℝ) in lo..l28, fW B τ' τ 0 s
+hX : XA B 1 τ = ∫ (s : ℝ) in l28..l350, epsOm s * zJ B τ' τ 3 s ^ 2
+cE : ContinuousOn (fun s => epsOm s * zJ B τ' τ 3 s ^ 2) (Icc l28 l350)
+sX :
+  ∫ (s : ℝ) in l28..l350, epsOm s * zJ B τ' τ 3 s ^ 2 =
+    (((((∫ (s : ℝ) in l28..log 40, epsOm s * zJ B τ' τ 3 s ^ 2) +
+              ∫ (s : ℝ) in log 40..log 50, epsOm s * zJ B τ' τ 3 s ^ 2) +
+            ∫ (s : ℝ) in log 50..log 60, epsOm s * zJ B τ' τ 3 s ^ 2) +
+          ∫ (s : ℝ) in log 60..log 175, epsOm s * zJ B τ' τ 3 s ^ 2) +
+        ∫ (s : ℝ) in log 175..log 250, epsOm s * zJ B τ' τ 3 s ^ 2) +
+      ∫ (s : ℝ) in log 250..l350, epsOm s * zJ B τ' τ 3 s ^ 2
+o0 : ∫ (s : ℝ) in l350..hi, zJ B τ' τ 0 s ^ 2 ≤ N2 0
+o1 : ∫ (s : ℝ) in l350..hi, zJ B τ' τ 1 s ^ 2 ≤ N2 1
+o2 : ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2 ≤ N2 2
+hsub7 : Icc l350 hi ⊆ Icc lo hi
+N0n : 0 ≤ ∫ (s : ℝ) in l350..hi, zJ B τ' τ 0 s ^ 2
+N1n : 0 ≤ ∫ (s : ℝ) in l350..hi, zJ B τ' τ 1 s ^ 2
+N2n : 0 ≤ ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2
+amgm :
+  ∀ (i j : ℕ) {mu : ℝ},
+    0 < mu →
+      ∫ (s : ℝ) in l350..hi, |zJ B τ' τ i s * zJ B τ' τ j s| ≤
+        (mu / 2 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ i s ^ 2) + 1 / (2 * mu) * ∫ (s : ℝ) in l350..hi, zJ B τ' τ j s ^ 2
+am01 :
+  ∫ (s : ℝ) in l350..hi, |zJ B τ' τ 0 s * zJ B τ' τ 1 s| ≤
+    (mu01 / 2 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 0 s ^ 2) + 1 / (2 * mu01) * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 1 s ^ 2
+am12 :
+  ∫ (s : ℝ) in l350..hi, |zJ B τ' τ 1 s * zJ B τ' τ 2 s| ≤
+    (mu12 / 2 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 1 s ^ 2) + 1 / (2 * mu12) * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2
+hoh : ohOf SAlit.kap N2 1 = kap10 * N2 0 + kap11 * N2 1 + kap12 * N2 2
+kk0 : 0 ≤ kap10
+kk1 : 0 ≤ kap11
+kk2 : 0 ≤ kap12
+hN2 : ∀ (k : Fin 3), 0 ≤ N2 k
+A0n : 0 ≤ s01 * (mu01 / 2)
+A1n : 0 ≤ s01 * (1 / (2 * mu01)) + s11 + s12 * (mu12 / 2) + s13 / (4 * dl13 * aO) + Y2L * supRho
+A2n : 0 ≤ s12 * (1 / (2 * mu12)) + s22
+O0 : s01 * (mu01 / 2) * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 0 s ^ 2 ≤ s01 * (mu01 / 2) * N2 0
+O1 :
+  (s01 * (1 / (2 * mu01)) + s11 + s12 * (mu12 / 2) + s13 / (4 * dl13 * aO) + Y2L * supRho) *
+      ∫ (s : ℝ) in l350..hi, zJ B τ' τ 1 s ^ 2 ≤
+    (s01 * (1 / (2 * mu01)) + s11 + s12 * (mu12 / 2) + s13 / (4 * dl13 * aO) + Y2L * supRho) * N2 1
+O2 : (s12 * (1 / (2 * mu12)) + s22) * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2 ≤ (s12 * (1 / (2 * mu12)) + s22) * N2 2
+K0' : s01 * (mu01 / 2) * N2 0 ≤ kap10 * N2 0
+K1' : (s01 * (1 / (2 * mu01)) + s11 + s12 * (mu12 / 2) + s13 / (4 * dl13 * aO) + Y2L * supRho) * N2 1 ≤ kap11 * N2 1
+K2' : (s12 * (1 / (2 * mu12)) + s22 + of) * N2 2 ≤ kap12 * N2 2
+hsrc :
+  Asm1.src1 B τ =
+    ((((((Asm0.cbar0 * ∫ (s : ℝ) in lo..l28, Asm0.Finf (rexp s) * zJ B τ' τ 1 s ^ 2) +
+                ∫ (s : ℝ) in lo..l28, Asm1.Fq10 (rexp s) * zJ B τ' τ 0 s ^ 2) +
+              ∫ (s : ℝ) in lo..l28, Asm1.Fq11 (rexp s) * zJ B τ' τ 1 s ^ 2) +
+            ∫ (s : ℝ) in lo..l28, Asm1.Ftop1 (rexp s) * zJ B τ' τ 2 s ^ 2) +
+          ∫ (s : ℝ) in lo..l28, Asm1.F12 (rexp s) * |zJ B τ' τ 1 s * zJ B τ' τ 2 s|) +
+        Asm1.Ky13 * ∫ (s : ℝ) in lo..l28, Asm1.Fy13 (rexp s) * zJ B τ' τ 1 s ^ 2) +
+      Asm1.footw1 * ∫ (s : ℝ) in lo..l28, NumD1.epsOmY (rexp s) * zJ B τ' τ 2 s ^ 2
+hinf :
+  Asm0.cbar0 * ∫ (s : ℝ) in lo..l28, om s * rem1 s * zJ B τ' τ 1 s ^ 2 ≤
+    Asm0.cbar0 * ∫ (s : ℝ) in lo..l28, Asm0.Finf (rexp s) * zJ B τ' τ 1 s ^ 2
+hcb : 1 / 4 + abar + abar / 14 = Asm0.cbar0
+hcoup : coupOf SAlit.Gh (fun i => EA B i τ) 1 = G10 * e28 * EA B 0 τ
+⊢ (Asm0.cbar0 * ∫ (s : ℝ) in lo..l28, om s * rem1 s * zJ B τ' τ 1 s ^ 2) +
+      (((∫ (s : ℝ) in lo..l28, bQ1 B τ' τ s) + ∫ (s : ℝ) in lo..l28, cQ1 B τ' τ s) +
+                    ((∫ (s : ℝ) in l28..log 40, bQ1 B τ' τ s) + 0) +
+                  ((∫ (s : ℝ) in log 40..log 50, bQ1 B τ' τ s) + 0) +
+                ((∫ (s : ℝ) in log 50..log 60, bQ1 B τ' τ s) + 0) +
+              ((∫ (s : ℝ) in log 60..log 175, bQ1 B τ' τ s) + 0) +
+            ((∫ (s : ℝ) in log 175..log 250, bQ1 B τ' τ s) + 0) +
+          ((∫ (s : ℝ) in log 250..l350, bQ1 B τ' τ s) + 0) +
+        ((∫ (s : ℝ) in l350..hi, bQ1 B τ' τ s) + ∫ (s : ℝ) in l350..hi, cQ1 B τ' τ s)) ≤
+    (((e28 * Asm1.Gh11 * ∫ (s : ℝ) in lo..hi, fW B τ' τ (↑1) s) -
+            rExp 1 * ac * ∫ (s : ℝ) in l28..l350, epsOm s * zJ B τ' τ 3 s ^ 2) +
+          (((((((Asm0.cbar0 * ∫ (s : ℝ) in lo..l28, Asm0.Finf (rexp s) * zJ B τ' τ 1 s ^ 2) +
+                      ∫ (s : ℝ) in lo..l28, Asm1.Fq10 (rexp s) * zJ B τ' τ 0 s ^ 2) +
+                    ∫ (s : ℝ) in lo..l28, Asm1.Fq11 (rexp s) * zJ B τ' τ 1 s ^ 2) +
+                  ∫ (s : ℝ) in lo..l28, Asm1.Ftop1 (rexp s) * zJ B τ' τ 2 s ^ 2) +
+                ∫ (s : ℝ) in lo..l28, Asm1.F12 (rexp s) * |zJ B τ' τ 1 s * zJ B τ' τ 2 s|) +
+              Asm1.Ky13 * ∫ (s : ℝ) in lo..l28, Asm1.Fy13 (rexp s) * zJ B τ' τ 1 s ^ 2) +
+            Asm1.footw1 * ∫ (s : ℝ) in lo..l28, NumD1.epsOmY (rexp s) * zJ B τ' τ 2 s ^ 2) +
+        G10 * e28 * ∫ (s : ℝ) in lo..hi, fW B τ' τ (↑0) s) +
+      (kap10 * N2 0 + kap11 * N2 1 + kap12 * N2 2)
+
+== CWFlow/Hairclip/SAD1/PW1Main2.lean: rc=1 killed=False time=50s lowest_commit=9873MB
+rc=0
+sha256 end 6267a509a831078e474962c66175640c06f1e7386fa25aab54c1ad4cb2b146eb

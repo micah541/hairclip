@@ -1,0 +1,170 @@
+== 2026-11-28T08:38:32-08:00 SAD1/PW2Phi.lean run f1
+sha256 start ad02a8c1b210358bc4ddffe1a890708af267132b8b34b1b9bfd4a920a9443226
+CWFlow.Hairclip.SAD1.PW2Phi	4217 modules	2938 MB total	mathlib=1656 core=1062 aesop=71 CWFlow=68 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW2Phi.lean:74:38: error: linarith failed to find a contradiction
+case left
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+σ : ℝ
+hσ : σ ∈ Icc B.τ₁ τ'
+hE : 0 ≤ energyE S (B.w D σ)
+h0 : 0 ≤ VSq (B.w D σ) 0
+h2 : 0 ≤ VSq (B.w D σ) 2
+hL : energyE S (B.w D σ) + muL * (VSq (B.w D σ) 0 + epsI * VSq (B.w D σ) 2) ≤ peak ^ 2
+hmu : 0 < muL
+heI : 0 < epsI
+a✝ : peak ^ 2 < VSq (B.w D σ) 0 * muL
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW2Phi.lean:182:4: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hN : NumD1.NumD1
+σ : ℝ
+hσ : σ ∈ Icc B.τ₁ τ'
+ρc : ℝ := rhoT (-S.sigmaTip)
+hρc : 0 ≤ 1 + rhoT (-S.sigmaTip)
+hρM : 1 + ρc ≤ 1 + rhoM
+hG : ∀ (i : ℕ), 0 ≤ NumD1.Glit i
+hcK2 : convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 2 = convK FR (Vf B D σ) NumD1.Glit 2
+hcK3 : convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 3 ≤ convK FR (Vf B D σ) NumD1.Glit 3
+a0 : ℝ := (1 + ρc) * convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 2
+g0 : ℝ := 2 * ((1 + ρc) * convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 3) + 25 / 2 * a0
+hc :
+  rampC3 B σ ≤
+    (1 + etaP) ^ 2 * (1 + b22R) ^ 3 * (√((1 + kapP) * a0 / ellLo + 2 * ((1 + kapP) * √(a0 * g0))) / √mLo) * a0 +
+      (1 + etaP⁻¹) ^ 2 * (dRamp 2 + chiRamp 2) * convDg ρc dW XRamp FR 2
+ha0 : 0 ≤ a0
+ha : a0 ≤ K2f B D σ
+this : (1 + ρc) * convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 3 ≤ (1 + rhoM) * convK FR (Vf B D σ) NumD1.Glit 3
+a✝ : 2 * ((1 + rhoM) * convK FR (Vf B D σ) NumD1.Glit 3) + 25 / 2 * K2f B D σ < g0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW2Phi.lean:190:28: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/SAD1/PW2Phi.lean:203:53: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hN : NumD1.NumD1
+σ : ℝ
+hσ : σ ∈ Icc B.τ₁ τ'
+ρc : ℝ := rhoT (-S.sigmaTip)
+hρc : 0 ≤ 1 + rhoT (-S.sigmaTip)
+hρM : 1 + ρc ≤ 1 + rhoM
+hG : ∀ (i : ℕ), 0 ≤ NumD1.Glit i
+hcK2 : convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 2 = convK FR (Vf B D σ) NumD1.Glit 2
+hcK3 : convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 3 ≤ convK FR (Vf B D σ) NumD1.Glit 3
+a0 : ℝ := (1 + ρc) * convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 2
+g0 : ℝ := 2 * ((1 + ρc) * convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 3) + 25 / 2 * a0
+hc :
+  rampC3 B σ ≤
+    (1 + etaP) ^ 2 * (1 + b22R) ^ 3 * (√((1 + kapP) * a0 / ellLo + 2 * ((1 + kapP) * √(a0 * g0))) / √mLo) * a0 +
+      (1 + etaP⁻¹) ^ 2 * (dRamp 2 + chiRamp 2) * convDg ρc dW XRamp FR 2
+ha0 : 0 ≤ a0
+ha : a0 ≤ K2f B D σ
+hg : g0 ≤ GGf B D σ
+hK2n : 0 ≤ K2f B D σ
+hGGn : 0 ≤ GGf B D σ
+hκ : 0 ≤ 1 + kapP
+hS :
+  √((1 + kapP) * a0 / ellLo + 2 * ((1 + kapP) * √(a0 * g0))) / √mLo * a0 ≤
+    √((1 + kapP) * K2f B D σ / ellLo + 2 * ((1 + kapP) * √(K2f B D σ * GGf B D σ))) / √mLo * K2f B D σ
+hlin :
+  √((1 + kapP) * K2f B D σ / ellLo + 2 * ((1 + kapP) * √(K2f B D σ * GGf B D σ))) / √mLo * K2f B D σ ≤
+    √(1 + kapP) / √mLo * √Fm *
+      ((1 / √ellLo + √2 * (3 / 4 * lamP)) * K2f B D σ + √2 * (1 / 4 * (lamP ^ 3)⁻¹) * GGf B D σ)
+hC0 : (1 + etaP⁻¹) ^ 2 * (dRamp 2 + chiRamp 2) * convDg ρc dW XRamp FR 2 ≤ C0
+this : 0 ≤ b22R
+⊢ 0 ≤ (1 + etaP) ^ 2 * (1 + b22R) ^ 3
+CWFlow/Hairclip/SAD1/PW2Phi.lean:151:57: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hN : NumD1.NumD1
+σ : ℝ
+hσ : σ ∈ Icc B.τ₁ τ'
+ρc : ℝ := rhoT (-S.sigmaTip)
+hρc : 0 ≤ 1 + rhoT (-S.sigmaTip)
+hρM : 1 + ρc ≤ 1 + rhoM
+hG : ∀ (i : ℕ), 0 ≤ NumD1.Glit i
+hcK2 : convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 2 = convK FR (Vf B D σ) NumD1.Glit 2
+hcK3 : convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 3 ≤ convK FR (Vf B D σ) NumD1.Glit 3
+a0 : ℝ := (1 + ρc) * convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 2
+g0 : ℝ := 2 * ((1 + ρc) * convK FR (fun m => VSq (B.w D σ) m) NumD1.Glit 3) + 25 / 2 * a0
+hc :
+  rampC3 B σ ≤
+    (1 + etaP) ^ 2 * (1 + b22R) ^ 3 * (√((1 + kapP) * a0 / ellLo + 2 * ((1 + kapP) * √(a0 * g0))) / √mLo) * a0 +
+      (1 + etaP⁻¹) ^ 2 * (dRamp 2 + chiRamp 2) * convDg ρc dW XRamp FR 2
+ha0 : 0 ≤ a0
+ha : a0 ≤ K2f B D σ
+hg : g0 ≤ GGf B D σ
+hK2n : 0 ≤ K2f B D σ
+hGGn : 0 ≤ GGf B D σ
+hκ : 0 ≤ 1 + kapP
+hS :
+  √((1 + kapP) * a0 / ellLo + 2 * ((1 + kapP) * √(a0 * g0))) / √mLo * a0 ≤
+    √((1 + kapP) * K2f B D σ / ellLo + 2 * ((1 + kapP) * √(K2f B D σ * GGf B D σ))) / √mLo * K2f B D σ
+hlin :
+  √((1 + kapP) * K2f B D σ / ellLo + 2 * ((1 + kapP) * √(K2f B D σ * GGf B D σ))) / √mLo * K2f B D σ ≤
+    √(1 + kapP) / √mLo * √Fm *
+      ((1 / √ellLo + √2 * (3 / 4 * lamP)) * K2f B D σ + √2 * (1 / 4 * (lamP ^ 3)⁻¹) * GGf B D σ)
+hC0 : (1 + etaP⁻¹) ^ 2 * (dRamp 2 + chiRamp 2) * convDg ρc dW XRamp FR 2 ≤ C0
+hpre : 0 ≤ (1 + etaP) ^ 2 * (1 + b22R) ^ 3
+⊢ rampC3 B σ ≤ cA * K2f B D σ + cB * GGf B D σ + C0
+CWFlow/Hairclip/SAD1/PW2Phi.lean:204:55: error: unexpected identifier; expected command
+CWFlow/Hairclip/SAD1/PW2Phi.lean:240:24: error: unsolved goals
+γ C τ₁ τ' : ℝ
+hγ : 0 < γ
+hC : 0 ≤ C
+τ : ℝ
+hτ : τ ∈ Icc τ₁ τ'
+τa T : ℝ
+x✝² : τ₁ ≤ τa
+x✝¹ : 0 ≤ T
+x✝ : τa + T ≤ τ
+⊢ T * C ≤ C * T
+CWFlow/Hairclip/SAD1/PW2Phi.lean:242:2: error: unsolved goals
+case refine_2
+γ C τ₁ τ' : ℝ
+hγ : 0 < γ
+hC : 0 ≤ C
+τa T : ℝ
+x✝ : Window τ₁ τ' τa T
+⊢ T * C ≤ C * T
+CWFlow/Hairclip/SAD1/PW2Phi.lean:335:13: error: typeclass instance problem is stuck
+  IsLocallyFiniteMeasure ?m.411
+
+Note: Lean will not try to resolve this typeclass instance problem because the fourth type argument to `IsLocallyFiniteMeasure` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+'CWFlow.Hairclip.Step3.SA.D1.PW2.D2.rampC3_pt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Phi.lean:342:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D2.rampC3_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D2.rampC3_pt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.D2.rampC3_tr' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Phi.lean:344:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D2.rampC3_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D2.rampC3_tr' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2Phi.lean: rc=1 killed=False time=20s lowest_commit=14357MB
+rc=0
+sha256 end ad02a8c1b210358bc4ddffe1a890708af267132b8b34b1b9bfd4a920a9443226

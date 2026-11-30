@@ -1,0 +1,91 @@
+# 2026-11-25T06:43:21-08:00 compile CWFlow/Hairclip/K5JoinV2.lean sha256=f017acc92c722f5d273801063266e3fb9bb7efd5c9215cfb70d64d1e7aad506f
+# lint: CWFlow.Hairclip.K5JoinV2	4163 modules	2893 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=24 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/K5JoinV2.lean:59:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  u (τ, y)
+in the target expression
+  Lop (S.k y) (S.m y) (S.p y) (S.q y) (wPath D α' u' τ y) (deriv (wPath D α' u' τ) y)
+            (iteratedDeriv 2 (wPath D α' u' τ) y) (iteratedDeriv 3 (wPath D α' u' τ) y)
+            (iteratedDeriv 4 (wPath D α' u' τ) y) +
+          PhiF S D (α τ) y +
+        Nop (S.k y) (S.m y) (S.p y) (S.q y) (u0 D (α τ) y) (deriv (u0 D (α τ)) y) (iteratedDeriv 2 (u0 D (α τ)) y)
+          (iteratedDeriv 3 (u0 D (α τ)) y) (iteratedDeriv 4 (u0 D (α τ)) y) (wPath D α' u' τ y)
+          (deriv (wPath D α' u' τ) y) (iteratedDeriv 2 (wPath D α' u' τ) y) (iteratedDeriv 3 (wPath D α' u' τ) y)
+          (iteratedDeriv 4 (wPath D α' u' τ) y) +
+      (-β τ * D.psi3 y - 2 * α τ * β τ * D.h2 y - a τ * S.p y - bg τ * psi2 S y +
+          a τ * A1 (S.k y) (S.q y) ((fun y' => u (τ, y')) y) (deriv (fun y' => u (τ, y')) y) +
+        bg τ * B1 (S.k y) (cosTh S y) ((fun y' => u (τ, y')) y) (deriv (fun y' => u (τ, y')) y)) =
+    Lop (S.k y) (S.m y) (S.p y) (S.q y) (wPath D α' u' τ y) (deriv (wPath D α' u' τ) y)
+            (iteratedDeriv 2 (wPath D α' u' τ) y) (iteratedDeriv 3 (wPath D α' u' τ) y)
+            (iteratedDeriv 4 (wPath D α' u' τ) y) +
+          PhiF S D (α' τ) y +
+        Nop (S.k y) (S.m y) (S.p y) (S.q y) (u0 D (α' τ) y) (deriv (u0 D (α' τ)) y) (iteratedDeriv 2 (u0 D (α' τ)) y)
+          (iteratedDeriv 3 (u0 D (α' τ)) y) (iteratedDeriv 4 (u0 D (α' τ)) y) (wPath D α' u' τ y)
+          (deriv (wPath D α' u' τ) y) (iteratedDeriv 2 (wPath D α' u' τ) y) (iteratedDeriv 3 (wPath D α' u' τ) y)
+          (iteratedDeriv 4 (wPath D α' u' τ) y) +
+      (-β' τ * D.psi3 y - 2 * α' τ * β' τ * D.h2 y - a' τ * S.p y - bg' τ * psi2 S y +
+          a' τ * A1 (S.k y) (S.q y) ((fun y' => u' (τ, y')) y) (deriv (fun y' => u' (τ, y')) y) +
+        bg' τ * B1 (S.k y) (cosTh S y) ((fun y' => u' (τ, y')) y) (deriv (fun y' => u' (τ, y')) y))
+
+S : Shrinker
+D : SlowData
+α a bg β α' a' bg' β' : ℝ → ℝ
+u u' : ℝ × ℝ → ℝ
+τ : ℝ
+O : Set ℝ
+hO : IsOpen O
+hα : α τ = α' τ
+ha : a τ = a' τ
+hb : bg τ = bg' τ
+hβ : β τ = β' τ
+hu : ∀ y ∈ O, u (τ, y) = u' (τ, y)
+y : ℝ
+hy : y ∈ O
+hw : wPath D α u τ =ᶠ[𝓝 y] wPath D α' u' τ
+hu1 : (fun z => u (τ, z)) =ᶠ[𝓝 y] fun z => u' (τ, z)
+e0 : wPath D α u τ y = wPath D α' u' τ y
+e1 : deriv (wPath D α u τ) y = deriv (wPath D α' u' τ) y
+e2 : iteratedDeriv 2 (wPath D α u τ) y = iteratedDeriv 2 (wPath D α' u' τ) y
+e3 : iteratedDeriv 3 (wPath D α u τ) y = iteratedDeriv 3 (wPath D α' u' τ) y
+e4 : iteratedDeriv 4 (wPath D α u τ) y = iteratedDeriv 4 (wPath D α' u' τ) y
+f0 : u (τ, y) = u' (τ, y)
+f1 : deriv (fun z => u (τ, z)) y = deriv (fun z => u' (τ, z)) y
+⊢ Lop (S.k y) (S.m y) (S.p y) (S.q y) (wPath D α' u' τ y) (deriv (wPath D α' u' τ) y)
+            (iteratedDeriv 2 (wPath D α' u' τ) y) (iteratedDeriv 3 (wPath D α' u' τ) y)
+            (iteratedDeriv 4 (wPath D α' u' τ) y) +
+          PhiF S D (α τ) y +
+        Nop (S.k y) (S.m y) (S.p y) (S.q y) (u0 D (α τ) y) (deriv (u0 D (α τ)) y) (iteratedDeriv 2 (u0 D (α τ)) y)
+          (iteratedDeriv 3 (u0 D (α τ)) y) (iteratedDeriv 4 (u0 D (α τ)) y) (wPath D α' u' τ y)
+          (deriv (wPath D α' u' τ) y) (iteratedDeriv 2 (wPath D α' u' τ) y) (iteratedDeriv 3 (wPath D α' u' τ) y)
+          (iteratedDeriv 4 (wPath D α' u' τ) y) +
+      (-β τ * D.psi3 y - 2 * α τ * β τ * D.h2 y - a τ * S.p y - bg τ * psi2 S y +
+          a τ * A1 (S.k y) (S.q y) ((fun y' => u (τ, y')) y) (deriv (fun y' => u (τ, y')) y) +
+        bg τ * B1 (S.k y) (cosTh S y) ((fun y' => u (τ, y')) y) (deriv (fun y' => u (τ, y')) y)) =
+    Lop (S.k y) (S.m y) (S.p y) (S.q y) (wPath D α' u' τ y) (deriv (wPath D α' u' τ) y)
+            (iteratedDeriv 2 (wPath D α' u' τ) y) (iteratedDeriv 3 (wPath D α' u' τ) y)
+            (iteratedDeriv 4 (wPath D α' u' τ) y) +
+          PhiF S D (α' τ) y +
+        Nop (S.k y) (S.m y) (S.p y) (S.q y) (u0 D (α' τ) y) (deriv (u0 D (α' τ)) y) (iteratedDeriv 2 (u0 D (α' τ)) y)
+          (iteratedDeriv 3 (u0 D (α' τ)) y) (iteratedDeriv 4 (u0 D (α' τ)) y) (wPath D α' u' τ y)
+          (deriv (wPath D α' u' τ) y) (iteratedDeriv 2 (wPath D α' u' τ) y) (iteratedDeriv 3 (wPath D α' u' τ) y)
+          (iteratedDeriv 4 (wPath D α' u' τ) y) +
+      (-β' τ * D.psi3 y - 2 * α' τ * β' τ * D.h2 y - a' τ * S.p y - bg' τ * psi2 S y +
+          a' τ * A1 (S.k y) (S.q y) ((fun y' => u' (τ, y')) y) (deriv (fun y' => u' (τ, y')) y) +
+        bg' τ * B1 (S.k y) (cosTh S y) ((fun y' => u' (τ, y')) y) (deriv (fun y' => u' (τ, y')) y))
+'CWFlow.Hairclip.K5.k5_join_v2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/K5JoinV2.lean:203:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.K5.k5_join_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.K5.k5_join_v2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.K5.k5_join_v2_GSo' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/K5JoinV2.lean:206:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.K5.k5_join_v2_GSo' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.K5.k5_join_v2_GSo' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.K5.k5_join_v2_graphSign' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/K5JoinV2.lean:209:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.K5.k5_join_v2_graphSign' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.K5.k5_join_v2_graphSign' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/K5JoinV2.lean: rc=1 killed=False time=20s lowest_commit=819MB
+# end 2026-11-25T06:43:42-08:00 source sha256 at end=f017acc92c722f5d273801063266e3fb9bb7efd5c9215cfb70d64d1e7aad506f

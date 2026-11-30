@@ -1,0 +1,84 @@
+{
+ "args": {
+  "argv": [
+   "tools/audit_outer_L2.py"
+  ],
+  "env": {
+   "PYTHONDONTWRITEBYTECODE": "1",
+   "PYTHONHASHSEED": "0"
+  },
+  "inputs": {
+   "/home/claude/s1spec/step3nl_v4c_d1export_L2/tools/audit_outer_L2.py": "7018d3e262c7913cf1ac77d85b55313fd740b94daa7fce564f0734bff88c022a",
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/base_ibp/rigor/tables_exact.pkl": "861e3ac8b0bab6edec62221b299e3f80d543a8263fc83baa7fe6804c30e0ce17",
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/base_ibp/rigor/weights_exact.py": "ef601afc24d08bda72e979a31e2edb0c8d9d202b56093a87e6df56bc3f569989",
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/rigor/arlib.py": "1140e6939a4edd97bd51fd84c84f2c7c7824d3d321da567c16ab719993d4fa92",
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/rigor/outer_L2.py": "1e6a39995ae0ac8effdca9724b9e9f42677653fb7e96b4ae3fb2f4140af22317",
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/rigor/ramp_rep.py": "461caab008f922152b370bec971b0aaf82634a0c43806c06024cdcad067343c2"
+  },
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4"
+ },
+ "levels": {
+  "0": {
+   "classes_with_weight_nonzero_at_350": {
+    "[0, 1]|direct|(0, 1)": [
+     [
+      3,
+      0
+     ]
+    ]
+   }
+  },
+  "1": {
+   "classes_with_weight_nonzero_at_350": {
+    "[1, 2]|direct|(1, 2)": [
+     [
+      3,
+      0
+     ]
+    ]
+   }
+  },
+  "2": {
+   "classes_with_weight_nonzero_at_350": {
+    "[2, 2]|P(i): IBP (j,j+1)|(2, 2)": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "[2, 2]|P(i): IBP top pair|(2, 2)": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   "pointterm_coef_350": {
+    "P_upper": 5.76295381369028e-09,
+    "eps_om_350": 5.331112036651395e-12,
+    "jet_monomials_with_rem_nonzero_at_350": 0,
+    "note": "|point coefficient| per unit z_2(350)^2 if the sign argument of Lemma P(i) were not used (jet-free parts, |co| tables)",
+    "pair23_part": 1.9209846045634267e-09,
+    "top_part": 3.8419692091268535e-09
+   }
+  }
+ },
+ "verdict": "no omission of the R_L1 F-2 kind in outer_L2.py: every class weight (cutoff part, m >= 1) and every auxiliary weight (theta_*, e, rho, h_f, h_s) vanishes off O = [350,700], where the O box and the O data are used; T4/T7 have no boundary term at 350 (asserted). The only P2 = [250,700] terms (the base halves of the outer-foot splits) are in weights_t2.py, the kill-check item."
+}

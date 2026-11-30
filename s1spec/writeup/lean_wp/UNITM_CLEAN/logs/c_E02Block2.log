@@ -1,0 +1,47 @@
+CWFlow/Hairclip/ModM/E02Block2.lean:23:98: warning: The syntax is now `structure S : Type extends P` rather than `structure S extends P : Type`
+
+Note: The purpose of this change is to accommodate `structure S extends toP : P` syntax for naming parent projections.
+def CWFlow.Hairclip.ModM.E02_hair_block2_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B Bf : (Finset ℝ)) (α a b β : ℝ) (w : (ℝ → ℝ)) (P : EISup) (R : E02Sup),
+  ((E02Common S D B eiC e02C α a b β w P R) →
+    ((NumEIW S eiC) →
+      ((E02Num S D e02C) →
+        ((E0Box α w) →
+          ((H8Box α w) →
+            ((E2Box α w) →
+              ((JetBox16 w) →
+                ((ModHairNum2 S D B Bf) →
+                  (((pairE0 S D α a b β w) ≤
+                      (((-(neg0 e02C (normsOf S w))) + (R0p e02C eiC |α| (normsOf S w) P R)) +
+                        (forcE0 e02C eiC |α| (normsOf S w)))) ∧
+                    ((pairE2 S D α a b β w) ≤
+                      (((-(neg2 (normsOf S w))) + (R2p e02C eiC |α| (normsOf S w) P R)) +
+                        (forcE2 e02C eiC |α| (normsOf S w)))))))))))))
+def CWFlow.Hairclip.ModM.E0_mod_hair2_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : (Finset ℝ)) (α a b β : ℝ) (w : (ℝ → ℝ)) (P : EISup),
+  ((ModHyp S D modC eiC e02C B α a b β w) →
+    ((NumModE0 S D modC) →
+      ((NumModFF S D modC) →
+        ((SupHyp w P) →
+          ((EIBox S α w) →
+            (((ipRho S (pMod S D α a b β w) (wTilde S w)) + (ipRho S (pForc S D α) (wTilde S w))) ≤
+              (rhsE0mod e02C eiC |α| (normsOf S w) P)))))))
+structure CWFlow.Hairclip.ModM.ModHairNum2 (S : Shrinker) (D : SlowData) (B Bf : Finset ℝ) : Prop
+number of parameters: 4
+parents:
+  CWFlow.Hairclip.ModM.ModHairNum2.toModHairNum : ModHairNum S D B Bf
+fields:
+  CWFlow.Hairclip.ModM.ModHairNum.num : NumMod S D modC e02C
+  CWFlow.Hairclip.ModM.ModHairNum.nl0 : NumNl0 S D modC
+  CWFlow.Hairclip.ModM.ModHairNum.f3r : F3Reg D Bf
+  CWFlow.Hairclip.ModM.ModHairNum.e0m : NumModE0 S D modC
+  CWFlow.Hairclip.ModM.ModHairNum.numT : NumEIT S D B eiC
+  CWFlow.Hairclip.ModM.ModHairNum.f3c : Continuous D.f3
+  CWFlow.Hairclip.ModM.ModHairNum2.ff : NumModFF S D modC
+constructor:
+  CWFlow.Hairclip.ModM.ModHairNum2.mk {S : Shrinker} {D : SlowData} {B Bf : Finset ℝ}
+    (toModHairNum : ModHairNum S D B Bf) (ff : NumModFF S D modC) : ModHairNum2 S D B Bf
+field notation resolution order:
+  CWFlow.Hairclip.ModM.ModHairNum2, CWFlow.Hairclip.ModM.ModHairNum
+
+== CWFlow/Hairclip/ModM/E02Block2.lean: rc=0 killed=False time=20s lowest_commit=14087MB

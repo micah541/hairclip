@@ -1,0 +1,305 @@
+# 2026-11-28T18:58:25-08:00 compile CWFlow/Hairclip/U1P/GS4B.lean sha256=6125988f8d82c960016c9f6cbc2a38dcd130d3bb94dd6460cf22a7d22d670eb5
+# lint: CWFlow.Hairclip.U1P.GS4B	4183 modules	2902 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=30 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+CWFlow/Hairclip/U1P/GS4B.lean:68:4: error: linarith failed to find a contradiction
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+θtip : ℝ
+htip : (c θtip).im = 0
+c0 Kb C1 ρ ε : ℝ
+hc0 : 0 < c0
+hlow : ∀ (θ : ℝ), c0 ≤ ‖deriv c θ‖
+hρ : 0 < ρ
+hρ1 : ρ ≤ 1
+hε : 0 < ε
+hε1 : ε ≤ c0 / 40
+cn : ℝ → ℂ
+hcn : Differentiable ℝ cn
+hcl : ∀ (θ : ℝ), ‖cn θ - c θ‖ ≤ ε ∧ ‖deriv cn θ - deriv c θ‖ ≤ ε
+un θn : ℝ → ℝ
+hch : IsTipChart S cn XS un θn
+h0 : θn 0 = θtip
+Ic : Set ℝ := Icc (-XS) XS
+hKb : ∀ x ∈ Ic, |S.k x| ≤ Kb
+hk : ∀ x ∈ Ic, |S.k x * un x| ≤ 1 / 2
+hd : ∀ x ∈ Ic, |derivWithin un Ic x| ≤ 1
+hIc : Ic = Icc (-XS) XS
+R : ℝ := 300 / c0 + 1
+hR : R = 300 / c0 + 1
+J : Set ℝ := Icc (θtip - R) (θtip + R)
+hC1 : ∀ θ ∈ J, ‖deriv c θ‖ ≤ C1
+huc : ∀ a ∈ J, ∀ b ∈ J, |a - b| ≤ ρ → ‖deriv c a - deriv c b‖ ≤ c0 / 40
+hJ : J = Icc (θtip - R) (θtip + R)
+δ : ℝ := 40 * ε / c0
+hε2 : 40 * ε ≤ ρ / 4 * c0
+hε3 : Kb * (C1 * δ + ε) ≤ 1 / 4
+hδ : δ = 40 * ε / c0
+hL : 0 < XS
+hcd : Differentiable ℝ c
+hδ0 : 0 < δ
+hθnd : DifferentiableOn ℝ θn Ic
+hund : DifferentiableOn ℝ un Ic
+hcnl : ∀ (θ : ℝ), c0 / 2 ≤ ‖deriv cn θ‖
+hal : ∀ x ∈ Ic, 1 / 2 ≤ alG (S.k x) (un x) ∧ alG (S.k x) (un x) ≤ 3 / 2
+hchT :
+  ∀ x ∈ Ic,
+    derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.T x⟫ = alG (S.k x) (un x) ∧
+      derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.nu x⟫ = derivWithin un (Icc (-XS) XS) x ∧
+        |derivWithin θn (Icc (-XS) XS) x| * ‖deriv cn (θn x)‖ ≤ |alG (S.k x) (un x)| + |derivWithin un (Icc (-XS) XS) x|
+x : ℝ
+hx : x ∈ Ic
+h3 : |derivWithin θn (Icc (-XS) XS) x| * ‖deriv cn (θn x)‖ ≤ |alG (S.k x) (un x)| + |derivWithin un (Icc (-XS) XS) x|
+h4 : c0 / 2 ≤ ‖deriv cn (θn x)‖
+hal' : 1 / 2 ≤ alG (S.k x) (un x) ∧ alG (S.k x) (un x) ≤ 3 / 2
+h5 : |derivWithin θn Ic x| * (c0 / 2) ≤ 5 / 2
+a✝ : 5 / c0 < |derivWithin θn Ic x|
+⊢ False
+failed
+CWFlow/Hairclip/U1P/GS4B.lean:77:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Hairclip/U1P/GS4B.lean:135:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (fun y => s * footF S c x y) θ
+in the target expression
+  c0 / 40 ≤ deriv ((fun x => s) * footF S c x) θ
+
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+θtip : ℝ
+htip : (c θtip).im = 0
+c0 Kb C1 ρ ε : ℝ
+hc0 : 0 < c0
+hlow : ∀ (θ : ℝ), c0 ≤ ‖deriv c θ‖
+hρ : 0 < ρ
+hρ1 : ρ ≤ 1
+hε : 0 < ε
+hε1 : ε ≤ c0 / 40
+cn : ℝ → ℂ
+hcn : Differentiable ℝ cn
+hcl : ∀ (θ : ℝ), ‖cn θ - c θ‖ ≤ ε ∧ ‖deriv cn θ - deriv c θ‖ ≤ ε
+un θn : ℝ → ℝ
+hch : IsTipChart S cn XS un θn
+h0 : θn 0 = θtip
+Ic : Set ℝ := Icc (-XS) XS
+hKb : ∀ x ∈ Ic, |S.k x| ≤ Kb
+hk : ∀ x ∈ Ic, |S.k x * un x| ≤ 1 / 2
+hd : ∀ x ∈ Ic, |derivWithin un Ic x| ≤ 1
+hIc : Ic = Icc (-XS) XS
+R : ℝ := 300 / c0 + 1
+hR : R = 300 / c0 + 1
+J : Set ℝ := Icc (θtip - R) (θtip + R)
+hC1 : ∀ θ ∈ J, ‖deriv c θ‖ ≤ C1
+huc : ∀ a ∈ J, ∀ b ∈ J, |a - b| ≤ ρ → ‖deriv c a - deriv c b‖ ≤ c0 / 40
+hJ : J = Icc (θtip - R) (θtip + R)
+δ : ℝ := 40 * ε / c0
+hε2 : δ ≤ ρ / 4
+hε3 : Kb * (C1 * δ + ε) ≤ 1 / 4
+hδ : δ = 40 * ε / c0
+hL : 0 < XS
+hcd : Differentiable ℝ c
+hδ0 : 0 < δ
+hθnd : DifferentiableOn ℝ θn Ic
+hund : DifferentiableOn ℝ un Ic
+hcnl : ∀ (θ : ℝ), c0 / 2 ≤ ‖deriv cn θ‖
+hal : ∀ x ∈ Ic, 1 / 2 ≤ alG (S.k x) (un x) ∧ alG (S.k x) (un x) ≤ 3 / 2
+hchT :
+  ∀ x ∈ Ic,
+    derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.T x⟫ = alG (S.k x) (un x) ∧
+      derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.nu x⟫ = derivWithin un (Icc (-XS) XS) x ∧
+        |derivWithin θn (Icc (-XS) XS) x| * ‖deriv cn (θn x)‖ ≤ |alG (S.k x) (un x)| + |derivWithin un (Icc (-XS) XS) x|
+hθ' : ∀ x ∈ Ic, |derivWithin θn Ic x| ≤ 5 / c0
+hX0 : ∀ x ∈ Ic, c0 / 10 ≤ |⟪deriv cn (θn x), S.T x⟫|
+hrange : ∀ x ∈ Ic, |θn x - θtip| ≤ 300 / c0
+hwinJ : ∀ x ∈ Ic, ∀ (θ : ℝ), |θ - θn x| ≤ ρ → θ ∈ J
+hnJ : ∀ x ∈ Ic, θn x ∈ J
+hslope : ∀ x ∈ Ic, ∃ s, (s = 1 ∨ s = -1) ∧ ∀ (θ : ℝ), |θ - θn x| ≤ ρ → c0 / 40 ≤ s * ⟪deriv c θ, S.T x⟫
+hFd : ∀ (x θ : ℝ), HasDerivAt (footF S c x) ⟪deriv c θ, S.T x⟫ θ
+hFc : ∀ (x : ℝ), Continuous (footF S c x)
+x : ℝ
+hx : x ∈ Ic
+s : ℝ
+hs : s = 1 ∨ s = -1
+hsl : ∀ (θ : ℝ), |θ - θn x| ≤ ρ → c0 / 40 ≤ s * ⟪deriv c θ, S.T x⟫
+hs0 : s ≠ 0
+W : Set ℝ := Icc (θn x - ρ) (θn x + ρ)
+θ : ℝ
+hθ : θ ∈ interior (Icc (θn x - ρ) (θn x + ρ))
+⊢ c0 / 40 ≤ deriv ((fun x => s) * footF S c x) θ
+CWFlow/Hairclip/U1P/GS4B.lean:151:58: error: No goals to be solved
+CWFlow/Hairclip/U1P/GS4B.lean:206:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.4720 ∈ ball ?m.4719 ?m.4721
+in the target expression
+  dist (φ x) (φ x0) < ρ / 4
+
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+θtip : ℝ
+htip : (c θtip).im = 0
+c0 Kb C1 ρ ε : ℝ
+hc0 : 0 < c0
+hlow : ∀ (θ : ℝ), c0 ≤ ‖deriv c θ‖
+hρ : 0 < ρ
+hρ1 : ρ ≤ 1
+hε : 0 < ε
+hε1 : ε ≤ c0 / 40
+cn : ℝ → ℂ
+hcn : Differentiable ℝ cn
+hcl : ∀ (θ : ℝ), ‖cn θ - c θ‖ ≤ ε ∧ ‖deriv cn θ - deriv c θ‖ ≤ ε
+un θn : ℝ → ℝ
+hch : IsTipChart S cn XS un θn
+h0 : θn 0 = θtip
+Ic : Set ℝ := Icc (-XS) XS
+hKb : ∀ x ∈ Ic, |S.k x| ≤ Kb
+hk : ∀ x ∈ Ic, |S.k x * un x| ≤ 1 / 2
+hd : ∀ x ∈ Ic, |derivWithin un Ic x| ≤ 1
+hIc : Ic = Icc (-XS) XS
+R : ℝ := 300 / c0 + 1
+hR : R = 300 / c0 + 1
+J : Set ℝ := Icc (θtip - R) (θtip + R)
+hC1 : ∀ θ ∈ J, ‖deriv c θ‖ ≤ C1
+huc : ∀ a ∈ J, ∀ b ∈ J, |a - b| ≤ ρ → ‖deriv c a - deriv c b‖ ≤ c0 / 40
+hJ : J = Icc (θtip - R) (θtip + R)
+δ : ℝ := 40 * ε / c0
+hε2 : δ ≤ ρ / 4
+hε3 : Kb * (C1 * δ + ε) ≤ 1 / 4
+hδ : δ = 40 * ε / c0
+hL : 0 < XS
+hcd : Differentiable ℝ c
+hδ0 : 0 < δ
+hθnd : DifferentiableOn ℝ θn Ic
+hund : DifferentiableOn ℝ un Ic
+hcnl : ∀ (θ : ℝ), c0 / 2 ≤ ‖deriv cn θ‖
+hal : ∀ x ∈ Ic, 1 / 2 ≤ alG (S.k x) (un x) ∧ alG (S.k x) (un x) ≤ 3 / 2
+hchT :
+  ∀ x ∈ Ic,
+    derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.T x⟫ = alG (S.k x) (un x) ∧
+      derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.nu x⟫ = derivWithin un (Icc (-XS) XS) x ∧
+        |derivWithin θn (Icc (-XS) XS) x| * ‖deriv cn (θn x)‖ ≤ |alG (S.k x) (un x)| + |derivWithin un (Icc (-XS) XS) x|
+hθ' : ∀ x ∈ Ic, |derivWithin θn Ic x| ≤ 5 / c0
+hX0 : ∀ x ∈ Ic, c0 / 10 ≤ |⟪deriv cn (θn x), S.T x⟫|
+hrange : ∀ x ∈ Ic, |θn x - θtip| ≤ 300 / c0
+hwinJ : ∀ x ∈ Ic, ∀ (θ : ℝ), |θ - θn x| ≤ ρ → θ ∈ J
+hnJ : ∀ x ∈ Ic, θn x ∈ J
+hslope : ∀ x ∈ Ic, ∃ s, (s = 1 ∨ s = -1) ∧ ∀ (θ : ℝ), |θ - θn x| ≤ ρ → c0 / 40 ≤ s * ⟪deriv c θ, S.T x⟫
+hFd : ∀ (x θ : ℝ), HasDerivAt (footF S c x) ⟪deriv c θ, S.T x⟫ θ
+hFc : ∀ (x : ℝ), Continuous (footF S c x)
+hroot :
+  ∀ x ∈ Ic,
+    (∃ θ ∈ Icc (θn x - δ) (θn x + δ), footF S c x θ = 0) ∧
+      ∀ (θ₁ θ₂ : ℝ), |θ₁ - θn x| ≤ ρ → |θ₂ - θn x| ≤ ρ → footF S c x θ₁ = 0 → footF S c x θ₂ = 0 → θ₁ = θ₂
+θs : ℝ → ℝ := rootIn (footF S c) θn ρ
+hθs✝ : θs = rootIn (footF S c) θn ρ
+hθs : ∀ x ∈ Ic, footF S c x (θs x) = 0 ∧ |θs x - θn x| ≤ δ ∧ ∀ (θ : ℝ), |θ - θn x| ≤ ρ → footF S c x θ = 0 → θ = θs x
+hnear : ∀ x ∈ Ic, |θs x - θn x| ≤ ρ
+hslopes : ∀ x ∈ Ic, ⟪deriv c (θs x), S.T x⟫ ≠ 0
+hG : ContDiff ℝ ∞ fun p => footF S c p.1 p.2
+hθnc : ContinuousOn θn Ic
+x0 : ℝ
+hx0 : x0 ∈ Ic
+hpz : pz (fun p => footF S c p.1 p.2) (x0, θs x0) ≠ 0
+φ : ℝ → ℝ
+hφ : ContDiffAt ℝ ∞ φ x0
+hφ0 : φ x0 = θs x0
+hφe : ∀ᶠ (p : ℝ) in 𝓝 x0, footF S c (p, φ p).1 (p, φ p).2 = footF S c (x0, θs x0).1 (x0, θs x0).2
+hφc : ContinuousAt φ x0
+this : ∀ᶠ (x : ℝ) in 𝓝 x0, dist (φ x) (φ x0) < ρ / 4
+x : ℝ
+hx : dist (φ x) (φ x0) < ρ / 4
+⊢ |φ x - φ x0| < ρ / 4
+CWFlow/Hairclip/U1P/GS4B.lean:209:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.4821 ∈ ball ?m.4820 ?m.4822
+in the target expression
+  dist (θn x) (θn x0) < ρ / 4
+
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+θtip : ℝ
+htip : (c θtip).im = 0
+c0 Kb C1 ρ ε : ℝ
+hc0 : 0 < c0
+hlow : ∀ (θ : ℝ), c0 ≤ ‖deriv c θ‖
+hρ : 0 < ρ
+hρ1 : ρ ≤ 1
+hε : 0 < ε
+hε1 : ε ≤ c0 / 40
+cn : ℝ → ℂ
+hcn : Differentiable ℝ cn
+hcl : ∀ (θ : ℝ), ‖cn θ - c θ‖ ≤ ε ∧ ‖deriv cn θ - deriv c θ‖ ≤ ε
+un θn : ℝ → ℝ
+hch : IsTipChart S cn XS un θn
+h0 : θn 0 = θtip
+Ic : Set ℝ := Icc (-XS) XS
+hKb : ∀ x ∈ Ic, |S.k x| ≤ Kb
+hk : ∀ x ∈ Ic, |S.k x * un x| ≤ 1 / 2
+hd : ∀ x ∈ Ic, |derivWithin un Ic x| ≤ 1
+hIc : Ic = Icc (-XS) XS
+R : ℝ := 300 / c0 + 1
+hR : R = 300 / c0 + 1
+J : Set ℝ := Icc (θtip - R) (θtip + R)
+hC1 : ∀ θ ∈ J, ‖deriv c θ‖ ≤ C1
+huc : ∀ a ∈ J, ∀ b ∈ J, |a - b| ≤ ρ → ‖deriv c a - deriv c b‖ ≤ c0 / 40
+hJ : J = Icc (θtip - R) (θtip + R)
+δ : ℝ := 40 * ε / c0
+hε2 : δ ≤ ρ / 4
+hε3 : Kb * (C1 * δ + ε) ≤ 1 / 4
+hδ : δ = 40 * ε / c0
+hL : 0 < XS
+hcd : Differentiable ℝ c
+hδ0 : 0 < δ
+hθnd : DifferentiableOn ℝ θn Ic
+hund : DifferentiableOn ℝ un Ic
+hcnl : ∀ (θ : ℝ), c0 / 2 ≤ ‖deriv cn θ‖
+hal : ∀ x ∈ Ic, 1 / 2 ≤ alG (S.k x) (un x) ∧ alG (S.k x) (un x) ≤ 3 / 2
+hchT :
+  ∀ x ∈ Ic,
+    derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.T x⟫ = alG (S.k x) (un x) ∧
+      derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.nu x⟫ = derivWithin un (Icc (-XS) XS) x ∧
+        |derivWithin θn (Icc (-XS) XS) x| * ‖deriv cn (θn x)‖ ≤ |alG (S.k x) (un x)| + |derivWithin un (Icc (-XS) XS) x|
+hθ' : ∀ x ∈ Ic, |derivWithin θn Ic x| ≤ 5 / c0
+hX0 : ∀ x ∈ Ic, c0 / 10 ≤ |⟪deriv cn (θn x), S.T x⟫|
+hrange : ∀ x ∈ Ic, |θn x - θtip| ≤ 300 / c0
+hwinJ : ∀ x ∈ Ic, ∀ (θ : ℝ), |θ - θn x| ≤ ρ → θ ∈ J
+hnJ : ∀ x ∈ Ic, θn x ∈ J
+hslope : ∀ x ∈ Ic, ∃ s, (s = 1 ∨ s = -1) ∧ ∀ (θ : ℝ), |θ - θn x| ≤ ρ → c0 / 40 ≤ s * ⟪deriv c θ, S.T x⟫
+hFd : ∀ (x θ : ℝ), HasDerivAt (footF S c x) ⟪deriv c θ, S.T x⟫ θ
+hFc : ∀ (x : ℝ), Continuous (footF S c x)
+hroot :
+  ∀ x ∈ Ic,
+    (∃ θ ∈ Icc (θn x - δ) (θn x + δ), footF S c x θ = 0) ∧
+      ∀ (θ₁ θ₂ : ℝ), |θ₁ - θn x| ≤ ρ → |θ₂ - θn x| ≤ ρ → footF S c x θ₁ = 0 → footF S c x θ₂ = 0 → θ₁ = θ₂
+θs : ℝ → ℝ := rootIn (footF S c) θn ρ
+hθs✝ : θs = rootIn (footF S c) θn ρ
+hθs : ∀ x ∈ Ic, footF S c x (θs x) = 0 ∧ |θs x - θn x| ≤ δ ∧ ∀ (θ : ℝ), |θ - θn x| ≤ ρ → footF S c x θ = 0 → θ = θs x
+hnear : ∀ x ∈ Ic, |θs x - θn x| ≤ ρ
+hslopes : ∀ x ∈ Ic, ⟪deriv c (θs x), S.T x⟫ ≠ 0
+hG : ContDiff ℝ ∞ fun p => footF S c p.1 p.2
+hθnc : ContinuousOn θn Ic
+x0 : ℝ
+hx0 : x0 ∈ Ic
+hpz : pz (fun p => footF S c p.1 p.2) (x0, θs x0) ≠ 0
+φ : ℝ → ℝ
+hφ : ContDiffAt ℝ ∞ φ x0
+hφ0 : φ x0 = θs x0
+hφe : ∀ᶠ (p : ℝ) in 𝓝 x0, footF S c (p, φ p).1 (p, φ p).2 = footF S c (x0, θs x0).1 (x0, θs x0).2
+hφc : ContinuousAt φ x0
+e1 : ∀ᶠ (x : ℝ) in 𝓝[Ic] x0, |φ x - φ x0| < ρ / 4
+this : ∀ᶠ (x : ℝ) in 𝓝[Ic] x0, dist (θn x) (θn x0) < ρ / 4
+x : ℝ
+hx : dist (θn x) (θn x0) < ρ / 4
+⊢ |θn x - θn x0| < ρ / 4
+'CWFlow.Hairclip.U1P.chart_near' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/GS4B.lean:286:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.chart_near' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.chart_near' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/U1P/GS4B.lean: rc=1 killed=False time=30s lowest_commit=14085MB
+# end 2026-11-28T18:59:11-08:00 source sha256 at end=6125988f8d82c960016c9f6cbc2a38dcd130d3bb94dd6460cf22a7d22d670eb5

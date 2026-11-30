@@ -2,7 +2,9 @@
 
 Micah Warren (University of Oregon).
 
-**Status: work in progress. The proof is NOT complete; see "Status" below.**
+**Status: work in progress. The proof is NOT complete.** For the current state (Nov 30, 2026), what is
+formalised in Lean and what it assumes, known errata, and where to start reading, see **[`STATUS.md`](STATUS.md)**.
+The "Status" section below is the Nov 24 snapshot and is superseded by `STATUS.md`.
 **License:** code under the MIT License (`LICENSE`); the mathematical texts (.tex, .pdf, .md write-ups) are all rights reserved by the authors until publication.
 
 ## What this is
@@ -27,7 +29,7 @@ Main-theorem drafts: `s1spec/writeup/main/main.tex/.pdf` (older; conditional on 
 The reviews are kept next to
 their subjects (`*REVIEW*.md`, `CHECK*.md`, `DELTA_CHECK*.md`, `AUDIT*.md`).
 
-## Status (Nov 24, 2026)
+## Status (Nov 24, 2026; superseded by `STATUS.md`)
 
 - Steps 1, 2 and 4 are complete as certified computations with pinned manifests.
 - **Step 3 is NOT closed.** The certified chain (verifier fin13v4c, (A) chain v37, flux lemma v2)
@@ -66,6 +68,8 @@ Final pinned manifests (sha256):
 - v3.3 (21 stages): `s1spec/step4/p2/out_v33/FINAL_manifest_v33.json` 8bc47e83…
 - **v38 (29 stages, current; pins the step-3 v4c/v37 objects)**: `s1spec/step4/p2/out_v38/FINAL_manifest_v38.json` be909bbf…
   (driver `s1spec/step4/p2/v38/final_tail_v38.py`; documented exceptions `EXCEPTION_*.json` there and in `p2/v33/`).
+- **v39 (38 stages, added Nov 29; v38 plus the sliver, (H4)/chi32 audits, d1 exports and outer2 addendum stages)**:
+  `s1spec/step4/p2/out_v39/FINAL_manifest_v39.json` 72bf1de5… (driver `s1spec/step4/p2/v39/final_tail_v39.py`; see `STATUS.md` §7).
 
 ## Reproducing (kits)
 

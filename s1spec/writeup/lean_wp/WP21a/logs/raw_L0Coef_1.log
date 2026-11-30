@@ -1,0 +1,652 @@
+== 2026-11-25T09:05:04-08:00 WP21a compile CWFlow/Hairclip/EI/L0Coef.lean run 1
+sha256_start ca4f5a4dcdbe80d7f46438479d1bd1dce236c8aca245cac584b5b4a4348ba047
+CWFlow.Hairclip.EI.L0Coef	4179 modules	2897 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=28 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI/L0Coef.lean:27:55: error: unsolved goals
+k U0 U1 : ℝ
+hQ : Qc k U0 U1 ≠ 0
+dQ : HasDerivAt (fun t => Qc t U0 U1) (2 * (1 - k * U0) * -(1 * U0)) k
+h :
+  HasDerivAt (fun x => 1 - ((fun t => Qc t U0 U1) ^ 2)⁻¹ x)
+    (-(-(↑2 * Qc k U0 U1 ^ (2 - 1) * (2 * (1 - k * U0) * -(1 * U0))) / ((fun t => Qc t U0 U1) ^ 2) k ^ 2)) k
+⊢ -(Qc k U0 U1 ^ 4 * U0 * 2) + Qc k U0 U1 ^ 4 * U0 ^ 2 * k * 2 =
+    -(U0 * ((fun t => Qc t U0 U1) ^ 2) k ^ 2 * 2) + U0 ^ 2 * k * ((fun t => Qc t U0 U1) ^ 2) k ^ 2 * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI/L0Coef.lean:37:56: error: unsolved goals
+k U0 U1 : ℝ
+hQ : Qc k U0 U1 ≠ 0
+dQ : HasDerivAt (fun t => Qc k t U1) (2 * (1 - k * U0) * -(k * 1)) U0
+h :
+  HasDerivAt (fun x => 1 - ((fun t => Qc k t U1) ^ 2)⁻¹ x)
+    (-(-(↑2 * Qc k U0 U1 ^ (2 - 1) * (2 * (1 - k * U0) * -(k * 1))) / ((fun t => Qc k t U1) ^ 2) U0 ^ 2)) U0
+⊢ -(Qc k U0 U1 ^ 4 * k * 2) + Qc k U0 U1 ^ 4 * k ^ 2 * U0 * 2 =
+    -(k * ((fun t => Qc k t U1) ^ 2) U0 ^ 2 * 2) + k ^ 2 * U0 * ((fun t => Qc k t U1) ^ 2) U0 ^ 2 * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI/L0Coef.lean:47:56: error: unsolved goals
+k U0 U1 : ℝ
+hQ : Qc k U0 U1 ≠ 0
+dQ : HasDerivAt (fun t => Qc k U0 t) (2 * U1) U1
+h :
+  HasDerivAt (fun x => 1 - ((fun t => Qc k U0 t) ^ 2)⁻¹ x)
+    (-(-(↑2 * Qc k U0 U1 ^ (2 - 1) * (2 * U1)) / ((fun t => Qc k U0 t) ^ 2) U1 ^ 2)) U1
+⊢ Qc k U0 U1 ^ 4 * U1 * 2 = U1 * ((fun t => Qc k U0 t) ^ 2) U1 ^ 2 * 2
+CWFlow/Hairclip/EI/L0Coef.lean:60:47: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [deriv_const', zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI/L0Coef.lean:99:38: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+hT : NumEIT S D B eiC
+hA : EIArith eiC
+α ω0 ω1 : ℝ
+hα : |α| ≤ 25e-5
+h1 : |ω1| ≤ 1e-3
+hx : xIR1 ∈ Icc xIR0 xIR1
+h : xIR1 ≤ xIR1
+h0 : |ω0| ≤ 1 / 1000
+a✝ : (if xIR1 < 26 then 1 / 50 else 1 / 2) < |ω0|
+⊢ False
+failed
+CWFlow/Hairclip/EI/L0Coef.lean:113:38: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+hT : NumEIT S D B eiC
+hA : EIArith eiC
+α ω0 ω1 : ℝ
+hα : |α| ≤ 25e-5
+h1 : |ω1| ≤ 2e-2
+hx : xIR1 ∈ Icc xIR1 34.25
+hxx : xIR1 ∈ Icc xIR0 xOR1
+h : xIR1 ≤ xIR1
+h0 : |ω0| ≤ if xIR1 < 26 then 1 / 50 else 1 / 2
+a✝ : 1 / 1000 < |ω0|
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI/L0Coef.lean:141:96: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+α : ℝ
+w : ℝ → ℝ
+hw : EIReg D B w
+x : ℝ
+hx : x ∈ O61
+hQ : (1 - S.k x * (u0j D α x 0 + w x)) ^ 2 + (u0j D α x 1 + deriv w x) ^ 2 ≠ 0
+he : cAt S D α w = fun y => cQ (S.k y) (u0j D α y 0 + w y) (u0j D α y 1 + deriv w y)
+dk : HasDerivAt S.k (S.m x) x
+dU0 : HasDerivAt (fun y => u0j D α y 0 + w y) (u0j D α x 1 + deriv w x) x
+dU1 : HasDerivAt (fun y => u0j D α y 1 + deriv w y) (u0j D α x 2 + iteratedDeriv 2 w x) x
+dQ :
+  HasDerivAt ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2)
+    (↑2 * (1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ (2 - 1) *
+        -(S.m x * (u0j D α x 0 + w x) + S.k x * (u0j D α x 1 + deriv w x)) +
+      ↑2 * (u0j D α x 1 + deriv w x) ^ (2 - 1) * (u0j D α x 2 + iteratedDeriv 2 w x))
+    x
+dc :
+  HasDerivAt
+    (fun x =>
+      1 - (((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2) ^ 2)⁻¹ x)
+    (-(-(↑2 *
+              ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2) x ^
+                (2 - 1) *
+            (↑2 * (1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ (2 - 1) *
+                -(S.m x * (u0j D α x 0 + w x) + S.k x * (u0j D α x 1 + deriv w x)) +
+              ↑2 * (u0j D α x 1 + deriv w x) ^ (2 - 1) * (u0j D α x 2 + iteratedDeriv 2 w x))) /
+        (((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2) ^ 2) x ^ 2))
+    x
+⊢ ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2) x *
+                                  (S.k * fun y => u0j D α y 0 + w y) x *
+                                S.m x *
+                              u0j D α x 0 *
+                            4 +
+                          ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 +
+                                      (fun y => u0j D α y 1 + deriv w y) ^ 2)
+                                    x *
+                                  (S.k * fun y => u0j D α y 0 + w y) x *
+                                S.m x *
+                              w x *
+                            4 +
+                        ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 +
+                                    (fun y => u0j D α y 1 + deriv w y) ^ 2)
+                                  x *
+                                (S.k * fun y => u0j D α y 0 + w y) x *
+                              S.k x *
+                            u0j D α x 1 *
+                          4 +
+                      ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2)
+                                x *
+                              (S.k * fun y => u0j D α y 0 + w y) x *
+                            S.k x *
+                          deriv w x *
+                        4 -
+                    ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2)
+                            x *
+                          S.m x *
+                        u0j D α x 0 *
+                      4 -
+                  ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2) x *
+                        S.m x *
+                      w x *
+                    4 -
+                ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2) x *
+                      S.k x *
+                    u0j D α x 1 *
+                  4 -
+              ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2) x *
+                    S.k x *
+                  deriv w x *
+                4 +
+            ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2) x *
+                  u0j D α x 1 *
+                u0j D α x 2 *
+              4 +
+          ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2) x *
+                u0j D α x 1 *
+              iteratedDeriv 2 w x *
+            4 +
+        ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2) x *
+              deriv w x *
+            u0j D α x 2 *
+          4 +
+      ((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 + (fun y => u0j D α y 1 + deriv w y) ^ 2) x * deriv w x *
+          iteratedDeriv 2 w x *
+        4 =
+    S.m x * u0j D α x 0 * w x * S.k x *
+                                      (((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 +
+                                              (fun y => u0j D α y 1 + deriv w y) ^ 2) ^
+                                            2)
+                                          x ^
+                                        2 *
+                                    (⋯ + ⋯ + ⋯ * 12 + ⋯ * u0j D α x 1 ^ 2 * 18 + ⋯ * u0j D α x 1 ^ 2 * ⋯ ^ 2 * 18 +
+                                                                                                w x ^ 2 * S.k x ^ 2 *
+                                                                                                      u0j D α x 1 ^ 3 *
+                                                                                                    deriv w x *
+                                                                                                  12 +
+                                                                                              w x ^ 2 * S.k x ^ 2 *
+                                                                                                  u0j D α x 1 ^ 4 *
+                                                                                                3 +
+                                                                                            w x ^ 2 * S.k x ^ 2 *
+                                                                                                deriv w x ^ 2 *
+                                                                                              18 +
+                                                                                          w x ^ 2 * S.k x ^ 2 *
+                                                                                              deriv w x ^ 4 *
+                                                                                            3 -
+                                                                                        w x ^ 3 * S.k x ^ 3 * 20 -
+                                                                                      w x ^ 3 * S.k x ^ 3 *
+                                                                                            u0j D α x 1 *
+                                                                                          deriv w x *
+                                                                                        24 -
+                                                                                    w x ^ 3 * S.k x ^ 3 *
+                                                                                        u0j D α x 1 ^ 2 *
+                                                                                      12 -
+                                                                                  w x ^ 3 * S.k x ^ 3 * deriv w x ^ 2 *
+                                                                                    12 +
+                                                                                w x ^ 4 * S.k x ^ 4 * 15 +
+                                                                              w x ^ 4 * S.k x ^ 4 * u0j D α x 1 *
+                                                                                  deriv w x *
+                                                                                6 +
+                                                                            w x ^ 4 * S.k x ^ 4 * u0j D α x 1 ^ 2 * 3 +
+                                                                          w x ^ 4 * S.k x ^ 4 * deriv w x ^ 2 * 3 -
+                                                                        w x ^ 5 * S.k x ^ 5 * 6 +
+                                                                      w x ^ 6 * S.k x ^ 6 +
+                                                                    u0j D α x 1 * deriv w x * 6 +
+                                                                  u0j D α x 1 * deriv w x ^ 3 * 12 +
+                                                                u0j D α x 1 * deriv w x ^ 5 * 6 +
+                                                              u0j D α x 1 ^ 2 * 3 +
+                                                            u0j D α x 1 ^ 2 * deriv w x ^ 2 * 18 +
+                                                          u0j D α x 1 ^ 2 * deriv w x ^ 4 * 15 +
+                                                        u0j D α x 1 ^ 3 * deriv w x * 12 +
+                                                      u0j D α x 1 ^ 3 * deriv w x ^ 3 * 20 +
+                                                    u0j D α x 1 ^ 4 * 3 +
+                                                  u0j D α x 1 ^ 4 * deriv w x ^ 2 * 15 +
+                                                u0j D α x 1 ^ 5 * deriv w x * 6 +
+                                              u0j D α x 1 ^ 6 +
+                                            deriv w x ^ 2 * 3 +
+                                          deriv w x ^ 4 * 3 +
+                                        deriv w x ^ 6)⁻¹ *
+                                  8 -
+                                S.m x * u0j D α x 0 *
+                                      (((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 +
+                                              (fun y => u0j D α y 1 + deriv w y) ^ 2) ^
+                                            2)
+                                          x ^
+                                        2 *
+                                    (⋯ + ⋯ + ⋯ * 12 + ⋯ * u0j D α x 1 ^ 2 * 18 + ⋯ * u0j D α x 1 ^ 2 * ⋯ ^ 2 * 18 +
+                                                                                                w x ^ 2 * S.k x ^ 2 *
+                                                                                                      u0j D α x 1 ^ 3 *
+                                                                                                    deriv w x *
+                                                                                                  12 +
+                                                                                              w x ^ 2 * S.k x ^ 2 *
+                                                                                                  u0j D α x 1 ^ 4 *
+                                                                                                3 +
+                                                                                            w x ^ 2 * S.k x ^ 2 *
+                                                                                                deriv w x ^ 2 *
+                                                                                              18 +
+                                                                                          w x ^ 2 * S.k x ^ 2 *
+                                                                                              deriv w x ^ 4 *
+                                                                                            3 -
+                                                                                        w x ^ 3 * S.k x ^ 3 * 20 -
+                                                                                      w x ^ 3 * S.k x ^ 3 *
+                                                                                            u0j D α x 1 *
+                                                                                          deriv w x *
+                                                                                        24 -
+                                                                                    w x ^ 3 * S.k x ^ 3 *
+                                                                                        u0j D α x 1 ^ 2 *
+                                                                                      12 -
+                                                                                  w x ^ 3 * S.k x ^ 3 * deriv w x ^ 2 *
+                                                                                    12 +
+                                                                                w x ^ 4 * S.k x ^ 4 * 15 +
+                                                                              w x ^ 4 * S.k x ^ 4 * u0j D α x 1 *
+                                                                                  deriv w x *
+                                                                                6 +
+                                                                            w x ^ 4 * S.k x ^ 4 * u0j D α x 1 ^ 2 * 3 +
+                                                                          w x ^ 4 * S.k x ^ 4 * deriv w x ^ 2 * 3 -
+                                                                        w x ^ 5 * S.k x ^ 5 * 6 +
+                                                                      w x ^ 6 * S.k x ^ 6 +
+                                                                    u0j D α x 1 * deriv w x * 6 +
+                                                                  u0j D α x 1 * deriv w x ^ 3 * 12 +
+                                                                u0j D α x 1 * deriv w x ^ 5 * 6 +
+                                                              u0j D α x 1 ^ 2 * 3 +
+                                                            u0j D α x 1 ^ 2 * deriv w x ^ 2 * 18 +
+                                                          u0j D α x 1 ^ 2 * deriv w x ^ 4 * 15 +
+                                                        u0j D α x 1 ^ 3 * deriv w x * 12 +
+                                                      u0j D α x 1 ^ 3 * deriv w x ^ 3 * 20 +
+                                                    u0j D α x 1 ^ 4 * 3 +
+                                                  u0j D α x 1 ^ 4 * deriv w x ^ 2 * 15 +
+                                                u0j D α x 1 ^ 5 * deriv w x * 6 +
+                                              u0j D α x 1 ^ 6 +
+                                            deriv w x ^ 2 * 3 +
+                                          deriv w x ^ 4 * 3 +
+                                        deriv w x ^ 6)⁻¹ *
+                                  4 +
+                              S.m x * u0j D α x 0 ^ 2 * S.k x *
+                                    (((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 +
+                                            (fun y => u0j D α y 1 + deriv w y) ^ 2) ^
+                                          2)
+                                        x ^
+                                      2 *
+                                  (⋯ + ⋯ + ⋯ * 36 + ⋯ * ⋯ * 12 + w x ^ 2 * S.k x ^ 2 * u0j D α x 1 ^ 2 * 18 +
+                                                                                                w x ^ 2 * S.k x ^ 2 *
+                                                                                                      u0j D α x 1 ^ 2 *
+                                                                                                    deriv w x ^ 2 *
+                                                                                                  18 +
+                                                                                              w x ^ 2 * S.k x ^ 2 *
+                                                                                                    u0j D α x 1 ^ 3 *
+                                                                                                  deriv w x *
+                                                                                                12 +
+                                                                                            w x ^ 2 * S.k x ^ 2 *
+                                                                                                u0j D α x 1 ^ 4 *
+                                                                                              3 +
+                                                                                          w x ^ 2 * S.k x ^ 2 *
+                                                                                              deriv w x ^ 2 *
+                                                                                            18 +
+                                                                                        w x ^ 2 * S.k x ^ 2 *
+                                                                                            deriv w x ^ 4 *
+                                                                                          3 -
+                                                                                      w x ^ 3 * S.k x ^ 3 * 20 -
+                                                                                    w x ^ 3 * S.k x ^ 3 * u0j D α x 1 *
+                                                                                        deriv w x *
+                                                                                      24 -
+                                                                                  w x ^ 3 * S.k x ^ 3 *
+                                                                                      u0j D α x 1 ^ 2 *
+                                                                                    12 -
+                                                                                w x ^ 3 * S.k x ^ 3 * deriv w x ^ 2 *
+                                                                                  12 +
+                                                                              w x ^ 4 * S.k x ^ 4 * 15 +
+                                                                            w x ^ 4 * S.k x ^ 4 * u0j D α x 1 *
+                                                                                deriv w x *
+                                                                              6 +
+                                                                          w x ^ 4 * S.k x ^ 4 * u0j D α x 1 ^ 2 * 3 +
+                                                                        w x ^ 4 * S.k x ^ 4 * deriv w x ^ 2 * 3 -
+                                                                      w x ^ 5 * S.k x ^ 5 * 6 +
+                                                                    w x ^ 6 * S.k x ^ 6 +
+                                                                  u0j D α x 1 * deriv w x * 6 +
+                                                                u0j D α x 1 * deriv w x ^ 3 * 12 +
+                                                              u0j D α x 1 * deriv w x ^ 5 * 6 +
+                                                            u0j D α x 1 ^ 2 * 3 +
+                                                          u0j D α x 1 ^ 2 * deriv w x ^ 2 * 18 +
+                                                        u0j D α x 1 ^ 2 * deriv w x ^ 4 * 15 +
+                                                      u0j D α x 1 ^ 3 * deriv w x * 12 +
+                                                    u0j D α x 1 ^ 3 * deriv w x ^ 3 * 20 +
+                                                  u0j D α x 1 ^ 4 * 3 +
+                                                u0j D α x 1 ^ 4 * deriv w x ^ 2 * 15 +
+                                              u0j D α x 1 ^ 5 * deriv w x * 6 +
+                                            u0j D α x 1 ^ 6 +
+                                          deriv w x ^ 2 * 3 +
+                                        deriv w x ^ 4 * 3 +
+                                      deriv w x ^ 6)⁻¹ *
+                                4 -
+                            S.m x * w x *
+                                  (((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 +
+                                          (fun y => u0j D α y 1 + deriv w y) ^ 2) ^
+                                        2)
+                                      x ^
+                                    2 *
+                                (⋯ - ⋯ + ⋯ * 15 + ⋯ * ⋯ * 36 + ⋯ * u0j D α x 1 * ⋯ ^ 3 * 12 +
+                                                                                                w x ^ 2 * S.k x ^ 2 *
+                                                                                                    u0j D α x 1 ^ 2 *
+                                                                                                  18 +
+                                                                                              w x ^ 2 * S.k x ^ 2 *
+                                                                                                    u0j D α x 1 ^ 2 *
+                                                                                                  deriv w x ^ 2 *
+                                                                                                18 +
+                                                                                            w x ^ 2 * S.k x ^ 2 *
+                                                                                                  u0j D α x 1 ^ 3 *
+                                                                                                deriv w x *
+                                                                                              12 +
+                                                                                          w x ^ 2 * S.k x ^ 2 *
+                                                                                              u0j D α x 1 ^ 4 *
+                                                                                            3 +
+                                                                                        w x ^ 2 * S.k x ^ 2 *
+                                                                                            deriv w x ^ 2 *
+                                                                                          18 +
+                                                                                      w x ^ 2 * S.k x ^ 2 *
+                                                                                          deriv w x ^ 4 *
+                                                                                        3 -
+                                                                                    w x ^ 3 * S.k x ^ 3 * 20 -
+                                                                                  w x ^ 3 * S.k x ^ 3 * u0j D α x 1 *
+                                                                                      deriv w x *
+                                                                                    24 -
+                                                                                w x ^ 3 * S.k x ^ 3 * u0j D α x 1 ^ 2 *
+                                                                                  12 -
+                                                                              w x ^ 3 * S.k x ^ 3 * deriv w x ^ 2 * 12 +
+                                                                            w x ^ 4 * S.k x ^ 4 * 15 +
+                                                                          w x ^ 4 * S.k x ^ 4 * u0j D α x 1 *
+                                                                              deriv w x *
+                                                                            6 +
+                                                                        w x ^ 4 * S.k x ^ 4 * u0j D α x 1 ^ 2 * 3 +
+                                                                      w x ^ 4 * S.k x ^ 4 * deriv w x ^ 2 * 3 -
+                                                                    w x ^ 5 * S.k x ^ 5 * 6 +
+                                                                  w x ^ 6 * S.k x ^ 6 +
+                                                                u0j D α x 1 * deriv w x * 6 +
+                                                              u0j D α x 1 * deriv w x ^ 3 * 12 +
+                                                            u0j D α x 1 * deriv w x ^ 5 * 6 +
+                                                          u0j D α x 1 ^ 2 * 3 +
+                                                        u0j D α x 1 ^ 2 * deriv w x ^ 2 * 18 +
+                                                      u0j D α x 1 ^ 2 * deriv w x ^ 4 * 15 +
+                                                    u0j D α x 1 ^ 3 * deriv w x * 12 +
+                                                  u0j D α x 1 ^ 3 * deriv w x ^ 3 * 20 +
+                                                u0j D α x 1 ^ 4 * 3 +
+                                              u0j D α x 1 ^ 4 * deriv w x ^ 2 * 15 +
+                                            u0j D α x 1 ^ 5 * deriv w x * 6 +
+                                          u0j D α x 1 ^ 6 +
+                                        deriv w x ^ 2 * 3 +
+                                      deriv w x ^ 4 * 3 +
+                                    deriv w x ^ 6)⁻¹ *
+                              4 +
+                          S.m x * w x ^ 2 * S.k x *
+                                (((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 +
+                                        (fun y => u0j D α y 1 + deriv w y) ^ 2) ^
+                                      2)
+                                    x ^
+                                  2 *
+                              (⋯ - ⋯ - ⋯ * 6 + w x ^ 2 * S.k x ^ 2 * 15 + ⋯ * u0j D α x 1 * deriv w x * 36 +
+                                                                                                w x ^ 2 * S.k x ^ 2 *
+                                                                                                      u0j D α x 1 *
+                                                                                                    deriv w x ^ 3 *
+                                                                                                  12 +
+                                                                                              w x ^ 2 * S.k x ^ 2 *
+                                                                                                  u0j D α x 1 ^ 2 *
+                                                                                                18 +
+                                                                                            w x ^ 2 * S.k x ^ 2 *
+                                                                                                  u0j D α x 1 ^ 2 *
+                                                                                                deriv w x ^ 2 *
+                                                                                              18 +
+                                                                                          w x ^ 2 * S.k x ^ 2 *
+                                                                                                u0j D α x 1 ^ 3 *
+                                                                                              deriv w x *
+                                                                                            12 +
+                                                                                        w x ^ 2 * S.k x ^ 2 *
+                                                                                            u0j D α x 1 ^ 4 *
+                                                                                          3 +
+                                                                                      w x ^ 2 * S.k x ^ 2 *
+                                                                                          deriv w x ^ 2 *
+                                                                                        18 +
+                                                                                    w x ^ 2 * S.k x ^ 2 *
+                                                                                        deriv w x ^ 4 *
+                                                                                      3 -
+                                                                                  w x ^ 3 * S.k x ^ 3 * 20 -
+                                                                                w x ^ 3 * S.k x ^ 3 * u0j D α x 1 *
+                                                                                    deriv w x *
+                                                                                  24 -
+                                                                              w x ^ 3 * S.k x ^ 3 * u0j D α x 1 ^ 2 *
+                                                                                12 -
+                                                                            w x ^ 3 * S.k x ^ 3 * deriv w x ^ 2 * 12 +
+                                                                          w x ^ 4 * S.k x ^ 4 * 15 +
+                                                                        w x ^ 4 * S.k x ^ 4 * u0j D α x 1 * deriv w x *
+                                                                          6 +
+                                                                      w x ^ 4 * S.k x ^ 4 * u0j D α x 1 ^ 2 * 3 +
+                                                                    w x ^ 4 * S.k x ^ 4 * deriv w x ^ 2 * 3 -
+                                                                  w x ^ 5 * S.k x ^ 5 * 6 +
+                                                                w x ^ 6 * S.k x ^ 6 +
+                                                              u0j D α x 1 * deriv w x * 6 +
+                                                            u0j D α x 1 * deriv w x ^ 3 * 12 +
+                                                          u0j D α x 1 * deriv w x ^ 5 * 6 +
+                                                        u0j D α x 1 ^ 2 * 3 +
+                                                      u0j D α x 1 ^ 2 * deriv w x ^ 2 * 18 +
+                                                    u0j D α x 1 ^ 2 * deriv w x ^ 4 * 15 +
+                                                  u0j D α x 1 ^ 3 * deriv w x * 12 +
+                                                u0j D α x 1 ^ 3 * deriv w x ^ 3 * 20 +
+                                              u0j D α x 1 ^ 4 * 3 +
+                                            u0j D α x 1 ^ 4 * deriv w x ^ 2 * 15 +
+                                          u0j D α x 1 ^ 5 * deriv w x * 6 +
+                                        u0j D α x 1 ^ 6 +
+                                      deriv w x ^ 2 * 3 +
+                                    deriv w x ^ 4 * 3 +
+                                  deriv w x ^ 6)⁻¹ *
+                            4 +
+                        u0j D α x 0 * S.k x ^ 2 * u0j D α x 1 *
+                              (((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 +
+                                      (fun y => u0j D α y 1 + deriv w y) ^ 2) ^
+                                    2)
+                                  x ^
+                                2 *
+                            (⋯ - ⋯ - ⋯ * 12 - w x * S.k x * ⋯ * 6 + w x ^ 2 * S.k x ^ 2 * 15 +
+                                                                                                w x ^ 2 * S.k x ^ 2 *
+                                                                                                      u0j D α x 1 *
+                                                                                                    deriv w x *
+                                                                                                  36 +
+                                                                                              w x ^ 2 * S.k x ^ 2 *
+                                                                                                    u0j D α x 1 *
+                                                                                                  deriv w x ^ 3 *
+                                                                                                12 +
+                                                                                            w x ^ 2 * S.k x ^ 2 *
+                                                                                                u0j D α x 1 ^ 2 *
+                                                                                              18 +
+                                                                                          w x ^ 2 * S.k x ^ 2 *
+                                                                                                u0j D α x 1 ^ 2 *
+                                                                                              deriv w x ^ 2 *
+                                                                                            18 +
+                                                                                        w x ^ 2 * S.k x ^ 2 *
+                                                                                              u0j D α x 1 ^ 3 *
+                                                                                            deriv w x *
+                                                                                          12 +
+                                                                                      w x ^ 2 * S.k x ^ 2 *
+                                                                                          u0j D α x 1 ^ 4 *
+                                                                                        3 +
+                                                                                    w x ^ 2 * S.k x ^ 2 *
+                                                                                        deriv w x ^ 2 *
+                                                                                      18 +
+                                                                                  w x ^ 2 * S.k x ^ 2 * deriv w x ^ 4 *
+                                                                                    3 -
+                                                                                w x ^ 3 * S.k x ^ 3 * 20 -
+                                                                              w x ^ 3 * S.k x ^ 3 * u0j D α x 1 *
+                                                                                  deriv w x *
+                                                                                24 -
+                                                                            w x ^ 3 * S.k x ^ 3 * u0j D α x 1 ^ 2 * 12 -
+                                                                          w x ^ 3 * S.k x ^ 3 * deriv w x ^ 2 * 12 +
+                                                                        w x ^ 4 * S.k x ^ 4 * 15 +
+                                                                      w x ^ 4 * S.k x ^ 4 * u0j D α x 1 * deriv w x *
+                                                                        6 +
+                                                                    w x ^ 4 * S.k x ^ 4 * u0j D α x 1 ^ 2 * 3 +
+                                                                  w x ^ 4 * S.k x ^ 4 * deriv w x ^ 2 * 3 -
+                                                                w x ^ 5 * S.k x ^ 5 * 6 +
+                                                              w x ^ 6 * S.k x ^ 6 +
+                                                            u0j D α x 1 * deriv w x * 6 +
+                                                          u0j D α x 1 * deriv w x ^ 3 * 12 +
+                                                        u0j D α x 1 * deriv w x ^ 5 * 6 +
+                                                      u0j D α x 1 ^ 2 * 3 +
+                                                    u0j D α x 1 ^ 2 * deriv w x ^ 2 * 18 +
+                                                  u0j D α x 1 ^ 2 * deriv w x ^ 4 * 15 +
+                                                u0j D α x 1 ^ 3 * deriv w x * 12 +
+                                              u0j D α x 1 ^ 3 * deriv w x ^ 3 * 20 +
+                                            u0j D α x 1 ^ 4 * 3 +
+                                          u0j D α x 1 ^ 4 * deriv w x ^ 2 * 15 +
+                                        u0j D α x 1 ^ 5 * deriv w x * 6 +
+                                      u0j D α x 1 ^ 6 +
+                                    deriv w x ^ 2 * 3 +
+                                  deriv w x ^ 4 * 3 +
+                                deriv w x ^ 6)⁻¹ *
+                          4 +
+                      u0j D α x 0 * S.k x ^ 2 * deriv w x *
+                            (((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 +
+                                    (fun y => u0j D α y 1 + deriv w y) ^ 2) ^
+                                  2)
+                                x ^
+                              2 *
+                          (⋯ - ⋯ - ⋯ * 6 - w x * S.k x * ⋯ * 12 - w x * S.k x * ⋯ ^ 4 * 6 + w x ^ 2 * S.k x ^ 2 * 15 +
+                                                                                              w x ^ 2 * S.k x ^ 2 *
+                                                                                                    u0j D α x 1 *
+                                                                                                  deriv w x *
+                                                                                                36 +
+                                                                                            w x ^ 2 * S.k x ^ 2 *
+                                                                                                  u0j D α x 1 *
+                                                                                                deriv w x ^ 3 *
+                                                                                              12 +
+                                                                                          w x ^ 2 * S.k x ^ 2 *
+                                                                                              u0j D α x 1 ^ 2 *
+                                                                                            18 +
+                                                                                        w x ^ 2 * S.k x ^ 2 *
+                                                                                              u0j D α x 1 ^ 2 *
+                                                                                            deriv w x ^ 2 *
+                                                                                          18 +
+                                                                                      w x ^ 2 * S.k x ^ 2 *
+                                                                                            u0j D α x 1 ^ 3 *
+                                                                                          deriv w x *
+                                                                                        12 +
+                                                                                    w x ^ 2 * S.k x ^ 2 *
+                                                                                        u0j D α x 1 ^ 4 *
+                                                                                      3 +
+                                                                                  w x ^ 2 * S.k x ^ 2 * deriv w x ^ 2 *
+                                                                                    18 +
+                                                                                w x ^ 2 * S.k x ^ 2 * deriv w x ^ 4 *
+                                                                                  3 -
+                                                                              w x ^ 3 * S.k x ^ 3 * 20 -
+                                                                            w x ^ 3 * S.k x ^ 3 * u0j D α x 1 *
+                                                                                deriv w x *
+                                                                              24 -
+                                                                          w x ^ 3 * S.k x ^ 3 * u0j D α x 1 ^ 2 * 12 -
+                                                                        w x ^ 3 * S.k x ^ 3 * deriv w x ^ 2 * 12 +
+                                                                      w x ^ 4 * S.k x ^ 4 * 15 +
+                                                                    w x ^ 4 * S.k x ^ 4 * u0j D α x 1 * deriv w x * 6 +
+                                                                  w x ^ 4 * S.k x ^ 4 * u0j D α x 1 ^ 2 * 3 +
+                                                                w x ^ 4 * S.k x ^ 4 * deriv w x ^ 2 * 3 -
+                                                              w x ^ 5 * S.k x ^ 5 * 6 +
+                                                            w x ^ 6 * S.k x ^ 6 +
+                                                          u0j D α x 1 * deriv w x * 6 +
+                                                        u0j D α x 1 * deriv w x ^ 3 * 12 +
+                                                      u0j D α x 1 * deriv w x ^ 5 * 6 +
+                                                    u0j D α x 1 ^ 2 * 3 +
+                                                  u0j D α x 1 ^ 2 * deriv w x ^ 2 * 18 +
+                                                u0j D α x 1 ^ 2 * deriv w x ^ 4 * 15 +
+                                              u0j D α x 1 ^ 3 * deriv w x * 12 +
+                                            u0j D α x 1 ^ 3 * deriv w x ^ 3 * 20 +
+                                          u0j D α x 1 ^ 4 * 3 +
+                                        u0j D α x 1 ^ 4 * deriv w x ^ 2 * 15 +
+                                      u0j D α x 1 ^ 5 * deriv w x * 6 +
+                                    u0j D α x 1 ^ 6 +
+                                  deriv w x ^ 2 * 3 +
+                                deriv w x ^ 4 * 3 +
+                              deriv w x ^ 6)⁻¹ *
+                        4 +
+                    w x * S.k x ^ 2 * u0j D α x 1 *
+                          (((fun x => 1 - (S.k * fun y => u0j D α y 0 + w y) x) ^ 2 +
+                                  (fun y => u0j D α y 1 + deriv w y) ^ 2) ^
+                                2)
+                              x ^
+                            2 *
+                        (⋯ - ⋯ - ⋯ * 24 - w x * S.k x * u0j D α x 1 ^ 4 * 6 - w x * S.k x * ⋯ ^ 2 * 12 -
+                                                                                                w x * S.k x *
+                                                                                                    deriv w x ^ 4 *
+                                                                                                  6 +
+                                                                                              w x ^ 2 * S.k x ^ 2 * 15 +
+                                                                                            w x ^ 2 * S.k x ^ 2 *
+                                                                                                  u0j D α x 1 *
+                                                                                                deriv w x *
+                                                                                              36 +
+                                                                                          w x ^ 2 * S.k x ^ 2 *
+                                                                                                u0j D α x 1 *
+                                                                                              ⋯ *
+                                                                                            ⋯ +
+                                                                                        ⋯ +
+                                                                                      ⋯ +
+                                                                                    ⋯ +
+                                                                                  ⋯ +
+                                                                                ⋯ +
+                                                                              ⋯ -
+                                                                            ⋯ -
+                                                                          ⋯ -
+                                                                        ⋯ -
+                                                                      ⋯ +
+                                                                    ⋯ +
+                                                                  ⋯ +
+                                                                ⋯ +
+                                                              ⋯ -
+                                                            ⋯ +
+                                                          ⋯ +
+                                                        ⋯ +
+                                                      ⋯ +
+                                                    ⋯ +
+                                                  ⋯ +
+                                                ⋯ +
+                                              ⋯ +
+                                            ⋯ +
+                                          ⋯ +
+                                        ⋯ +
+                                      ⋯ +
+                                    ⋯ +
+                                  ⋯ +
+                                ⋯ +
+                              ⋯ +
+                            ⋯)⁻¹ *
+                      ⋯ +
+                  ⋯ -
+                ⋯ -
+              ⋯ +
+            ⋯ +
+          ⋯ +
+        ⋯ +
+      ⋯
+
+== CWFlow/Hairclip/EI/L0Coef.lean: rc=1 killed=False time=165s lowest_commit=1590MB
+sha256_end ca4f5a4dcdbe80d7f46438479d1bd1dce236c8aca245cac584b5b4a4348ba047
+== 2026-11-25T09:07:51-08:00 done

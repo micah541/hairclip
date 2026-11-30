@@ -1,0 +1,91 @@
+# 2026-11-24T18:42:57-08:00 compile CWFlow/Hairclip/Gauge/Reparam.lean sha256=5259d8ea2686ebf715531fcc3b305dc1f07ea306ba77055edb2246d651c618b8
+# lint: CWFlow.Hairclip.Gauge.Reparam	4132 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+CWFlow/Hairclip/Gauge/Reparam.lean:31:24: error: Application type mismatch: The argument
+  φ
+has type
+  ℝ → ℝ
+but is expected to have type
+  ℝ → ℂ
+in the application
+  deriv φ
+CWFlow/Hairclip/Gauge/Reparam.lean:38:13: error: Application type mismatch: The argument
+  φ
+has type
+  ℝ → ℝ
+but is expected to have type
+  ℝ → ℂ
+in the application
+  deriv φ
+CWFlow/Hairclip/Gauge/Reparam.lean:60:53: error(lean.unknownIdentifier): Unknown identifier `deriv_reparam`
+CWFlow/Hairclip/Gauge/Reparam.lean:57:33: error: unsolved goals
+c c' : ℝ → ℂ
+φ : ℝ → ℝ
+O : Set ℝ
+hc : ContDiff ℝ ∞ c
+hO : IsOpen O
+hφd : ∀ y ∈ O, DifferentiableAt ℝ φ y
+hφp : ∀ y ∈ O, 0 < deriv φ y
+hcc : ∀ y ∈ O, c' y = c (φ y)
+f f' : ℝ → ℝ
+hf : Differentiable ℝ f
+hff : ∀ y ∈ O, f' y = f (φ y)
+y : ℝ
+hy : y ∈ O
+hev : f' =ᶠ[𝓝 y] f ∘ φ
+⊢ deriv φ y • deriv f (φ y) / ‖deriv c' y‖ = deriv f (φ y) / ‖deriv c (φ y)‖
+CWFlow/Hairclip/Gauge/Reparam.lean:70:6: error(lean.unknownIdentifier): Unknown identifier `deriv_reparam`
+CWFlow/Hairclip/Gauge/Reparam.lean:66:32: error: unsolved goals
+c c' : ℝ → ℂ
+φ : ℝ → ℝ
+O : Set ℝ
+hc : ContDiff ℝ ∞ c
+hO : IsOpen O
+hφ : ContDiffOn ℝ 2 φ O
+hφp : ∀ y ∈ O, 0 < deriv φ y
+hcc : ∀ y ∈ O, c' y = c (φ y)
+y : ℝ
+hy : y ∈ O
+hφd : ∀ z ∈ O, DifferentiableAt ℝ φ z
+⊢ ⟪deriv (deriv c') y, Complex.I * deriv c' y⟫ / ‖deriv c' y‖ ^ 3 =
+    ⟪deriv (deriv c) (φ y), Complex.I * deriv c (φ y)⟫ / ‖deriv c (φ y)‖ ^ 3
+CWFlow/Hairclip/Gauge/Reparam.lean:95:54: error: Application type mismatch: The argument
+  k
+has type
+  ℝ → ℝ
+but is expected to have type
+  ℝ → ℂ
+in the application
+  deriv k
+CWFlow/Hairclip/Gauge/Reparam.lean:109:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `?m.47` is a value of type
+  ?m.46
+CWFlow/Hairclip/Gauge/Reparam.lean:119:59: error(lean.unknownIdentifier): Unknown identifier `hasDerivAt_graphCurve`
+CWFlow/Hairclip/Gauge/Reparam.lean:118:74: error: Application type mismatch: The argument
+  k
+has type
+  ℝ → ℝ
+but is expected to have type
+  ℝ → ℂ
+in the application
+  deriv k
+CWFlow/Hairclip/Gauge/Reparam.lean:164:39: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/Gauge/Reparam.lean:165:4: error: Type mismatch: After simplification, term
+  this
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ
+    DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (deriv (deriv k) / (fun z => √(1 + deriv k z ^ 2)) ^ 3)
+    ((deriv (deriv (deriv k)) y * √(1 + deriv k y ^ 2) ^ 3 -
+        deriv (deriv k) y * (3 * √(1 + deriv k y ^ 2) ^ 2 * (2 * p * deriv (deriv k) y / (2 * √(1 + p ^ 2))))) /
+      (√(1 + deriv k y ^ 2) ^ 3) ^ 2)
+    y
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun z => deriv (deriv k) z / √(1 + deriv k z ^ 2) ^ 3)
+    ((deriv (deriv (deriv k)) y * √(1 + p ^ 2) ^ 3 -
+        deriv (deriv k) y * (3 * √(1 + p ^ 2) ^ 2 * (2 * p * deriv (deriv k) y / (2 * √(1 + p ^ 2))))) /
+      (√(1 + p ^ 2) ^ 3) ^ 2)
+    y
+
+== CWFlow/Hairclip/Gauge/Reparam.lean: rc=1 killed=False time=20s lowest_commit=2339MB
+# end 2026-11-24T18:43:32-08:00 source sha256 at end=5259d8ea2686ebf715531fcc3b305dc1f07ea306ba77055edb2246d651c618b8

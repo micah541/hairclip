@@ -1,0 +1,5 @@
+# WP-18a log (Toolkit I)
+
+2026-11-25T07:23:46-08:00 START. Read PLAN_CORE_v2 §1-3 (WP-18a row l.59), PLAN.md §1 R1-R6, ei_lemma_v4c_v44.tex l.25-170, c4_hardy.py, agent_sob/SOB_NOTES.md + sob_constants_P2.json, c1_cut_sups.py l.80-91, constants_v4.json keys (c1W/KWIR/KAP_*/RWR/HD), K6/IBP+EIStatement, LemmaO/OneD. Files go to CWFlow/Hairclip/Toolkit/ (new dir, own).
+2026-11-25T07:39:06-08:00 Written + compiled iteratively (runs 1-3): WL2 (1 run), Interp (2: rw on .neg form; int_lint unary-minus false positive -> parenthesised body), Sobolev (3: FTC f-argument explicit, Pi.pow normalisation), CutoffIBP (2: Pi.mul normalisation), HairKWIR (2: WJet2.toWJet1 lives in Toolkit namespace). sympy flux check logs/flux_check_18a.txt: interp, I10, sobolev residuals 0.
+2026-11-25T07:39:06-08:00 Final run F, dependency order WL2, Interp, Sobolev, CutoffIBP, HairKWIR, All: all rc=0, sha256_start = sha256_end, heavy=[] (<= 2879 MB), int_lint 0, token scan 0, 25 #guard_msgs axiom guards pass ([propext, Classical.choice, Quot.sound]). Snapshot snap/ + SHA256SUMS. No existing file edited, no commit. END (~0.6 h).

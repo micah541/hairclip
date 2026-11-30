@@ -1,0 +1,25 @@
+CWFlow/Hairclip/P3/UniformShift.lean:40:21: error: Type mismatch
+  H
+has type
+  P3Hyp a b t₀ T Sg K E h
+but is expected to have type
+  P3Hyp a b t₀ (t₀ + (t₀ + (T - t₀) - t₀)) Sg K E h
+CWFlow/Hairclip/P3/UniformShift.lean:40:37: error: Type mismatch
+  ht
+has type
+  t ∈ Ico t₀ T
+but is expected to have type
+  t ∈ Ico t₀ (t₀ + (t₀ + (T - t₀) - t₀))
+def CWFlow.Hairclip.P3.P3_uniform_shift_statement : Prop :=
+∀ (a b Sg K E τ : ℝ) (h₀ : (ℝ → ℝ)) (c d : ℝ),
+  ((a < c) →
+    ((c ≤ d) →
+      ((d < b) →
+        (∀ (m : ℕ),
+          (∃ C,
+            (∀ (t0 : ℝ) (h : ((ℝ × ℝ) → ℝ)),
+              ((P3Hyp a b t0 (t0 + τ) Sg K E h) →
+                ((∀ x ∈ (Icc a b), ((h (t0, x)) = (h₀ x))) →
+                  (∀ t ∈ (Ico t0 (t0 + τ)), (∀ x ∈ (Icc c d), (|(phi a b h m t x)| ≤ C)))))))))))
+
+== CWFlow/Hairclip/P3/UniformShift.lean: rc=1 killed=False time=20s lowest_commit=14655MB

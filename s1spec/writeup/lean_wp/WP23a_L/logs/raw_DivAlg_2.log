@@ -1,0 +1,432 @@
+== 2026-11-26T23:32:24-08:00 SAD1/DivAlg.lean run 2
+sha256 start e8f077b1448c5331fca92e71b4b69b9a2455e0bca1203cc78e43a4e469c8624c
+CWFlow.Hairclip.SAD1.DivAlg	4132 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/DivAlg.lean:105:2: error: unsolved goals
+case refine_2
+e : ℝ → ℝ
+X a z : ℕ → ℝ → ℝ
+s : ℝ
+he : HasDerivAt e (-4 * e s) s
+hX : ∀ m < 2, HasDerivAt (X m) (X (m + 1) s) s
+ha : ∀ r < 2, HasDerivAt (a r) (a (r + 1) s) s
+hz : ∀ k < 3, HasDerivAt (z k) (z (k + 1) s) s
+H :
+  HasDerivAt
+    (((((fun y => 1 * (X 0 * a 0 * e * z 1 * z 1) y) + fun y => -2 * (X 0 * a 0 * e * z 0 * z 2) y) + fun y =>
+          -2 * (X 0 * a 1 * e * z 0 * z 1) y) +
+        fun y => 2 * (X 0 * a 0 * e * z 0 * z 1) y) +
+      fun y => 2 * (X 1 * a 0 * e * z 0 * z 1) y)
+    (1 *
+              ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 1 s +
+                    (X 0 * a 0 * e) s * z 2 s) *
+                  z 1 s +
+                (X 0 * a 0 * e * z 1) s * z 2 s) +
+            -2 *
+              ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 0 s +
+                    (X 0 * a 0 * e) s * z 1 s) *
+                  z 2 s +
+                (X 0 * a 0 * e * z 0) s * z 3 s) +
+          -2 *
+            ((((X 1 s * a 1 s + X 0 s * a 2 s) * e s + (X 0 * a 1) s * (-4 * e s)) * z 0 s +
+                  (X 0 * a 1 * e) s * z 1 s) *
+                z 1 s +
+              (X 0 * a 1 * e * z 0) s * z 2 s) +
+        2 *
+          ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 0 s + (X 0 * a 0 * e) s * z 1 s) *
+              z 1 s +
+            (X 0 * a 0 * e * z 0) s * z 2 s) +
+      2 *
+        ((((X 2 s * a 0 s + X 1 s * a 1 s) * e s + (X 1 * a 0) s * (-4 * e s)) * z 0 s + (X 1 * a 0 * e) s * z 1 s) *
+            z 1 s +
+          (X 1 * a 0 * e * z 0) s * z 2 s))
+    s
+t : ℝ
+⊢ X 0 t * a 0 t * e t * z 0 t * z 1 t * 2 - X 0 t * a 0 t * e t * z 0 t * z 2 t * 2 + X 0 t * a 0 t * e t * z 1 t ^ 2 -
+        X 0 t * e t * z 0 t * z 1 t * a 1 t * 2 +
+      a 0 t * e t * z 0 t * z 1 t * X 1 t * 2 =
+    (((((fun y => X 0 y * a 0 y * e y * z 1 y ^ 2) + fun y => -(X 0 y * a 0 y * e y * z 0 y * z 2 y * 2)) + fun y =>
+            -(X 0 y * a 1 y * e y * z 0 y * z 1 y * 2)) +
+          fun y => X 0 y * a 0 y * e y * z 0 y * z 1 y * 2) +
+        fun y => X 1 y * a 0 y * e y * z 0 y * z 1 y * 2)
+      t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/DivAlg.lean:152:2: error: unsolved goals
+case refine_2
+e : ℝ → ℝ
+X a z : ℕ → ℝ → ℝ
+s : ℝ
+he : HasDerivAt e (-4 * e s) s
+hX : ∀ m < 3, HasDerivAt (X m) (X (m + 1) s) s
+ha : ∀ r < 2, HasDerivAt (a r) (a (r + 1) s) s
+hz : ∀ k < 4, HasDerivAt (z k) (z (k + 1) s) s
+H :
+  HasDerivAt
+    ((((((((((fun y => -2 * (X 1 * a 0 * e * z 1 * z 1) y) + fun y => 3 * (X 0 * a 0 * e * z 1 * z 1) y) + fun y =>
+                    -4 * (X 0 * a 0 * e * z 0 * z 1) y) +
+                  fun y => -2 * (X 0 * a 0 * e * z 0 * z 3) y) +
+                fun y => -2 * (X 0 * a 1 * e * z 0 * z 2) y) +
+              fun y => -2 * (X 2 * a 0 * e * z 0 * z 1) y) +
+            fun y => 2 * (X 0 * a 0 * e * z 0 * z 2) y) +
+          fun y => 2 * (X 0 * a 0 * e * z 1 * z 2) y) +
+        fun y => 2 * (X 1 * a 0 * e * z 0 * z 2) y) +
+      fun y => 6 * (X 1 * a 0 * e * z 0 * z 1) y)
+    (-2 *
+                        ((((X 2 s * a 0 s + X 1 s * a 1 s) * e s + (X 1 * a 0) s * (-4 * e s)) * z 1 s +
+                              (X 1 * a 0 * e) s * z 2 s) *
+                            z 1 s +
+                          (X 1 * a 0 * e * z 1) s * z 2 s) +
+                      3 *
+                        ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 1 s +
+                              (X 0 * a 0 * e) s * z 2 s) *
+                            z 1 s +
+                          (X 0 * a 0 * e * z 1) s * z 2 s) +
+                    -4 *
+                      ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 0 s +
+                            (X 0 * a 0 * e) s * z 1 s) *
+                          z 1 s +
+                        (X 0 * a 0 * e * z 0) s * z 2 s) +
+                  -2 *
+                    ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 0 s +
+                          (X 0 * a 0 * e) s * z 1 s) *
+                        z 3 s +
+                      (X 0 * a 0 * e * z 0) s * z 4 s) +
+                -2 *
+                  ((((X 1 s * a 1 s + X 0 s * a 2 s) * e s + (X 0 * a 1) s * (-4 * e s)) * z 0 s +
+                        (X 0 * a 1 * e) s * z 1 s) *
+                      z 2 s +
+                    (X 0 * a 1 * e * z 0) s * z 3 s) +
+              -2 *
+                ((((X 3 s * a 0 s + X 2 s * a 1 s) * e s + (X 2 * a 0) s * (-4 * e s)) * z 0 s +
+                      (X 2 * a 0 * e) s * z 1 s) *
+                    z 1 s +
+                  (X 2 * a 0 * e * z 0) s * z 2 s) +
+            2 *
+              ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 0 s +
+                    (X 0 * a 0 * e) s * z 1 s) *
+                  z 2 s +
+                (X 0 * a 0 * e * z 0) s * z 3 s) +
+          2 *
+            ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 1 s +
+                  (X 0 * a 0 * e) s * z 2 s) *
+                z 2 s +
+              (X 0 * a 0 * e * z 1) s * z 3 s) +
+        2 *
+          ((((X 2 s * a 0 s + X 1 s * a 1 s) * e s + (X 1 * a 0) s * (-4 * e s)) * z 0 s + (X 1 * a 0 * e) s * z 1 s) *
+              z 2 s +
+            (X 1 * a 0 * e * z 0) s * z 3 s) +
+      6 *
+        ((((X 2 s * a 0 s + X 1 s * a 1 s) * e s + (X 1 * a 0) s * (-4 * e s)) * z 0 s + (X 1 * a 0 * e) s * z 1 s) *
+            z 1 s +
+          (X 1 * a 0 * e * z 0) s * z 2 s))
+    s
+t : ℝ
+⊢ -(X 0 t * a 0 t * e t * z 0 t * z 1 t * 4) + X 0 t * a 0 t * e t * z 0 t * z 2 t * 2 -
+                    X 0 t * a 0 t * e t * z 0 t * z 3 t * 2 +
+                  X 0 t * a 0 t * e t * z 1 t * z 2 t * 2 +
+                X 0 t * a 0 t * e t * z 1 t ^ 2 * 3 -
+              X 0 t * e t * z 0 t * z 2 t * a 1 t * 2 +
+            a 0 t * e t * z 0 t * z 1 t * X 1 t * 6 -
+          a 0 t * e t * z 0 t * z 1 t * X 2 t * 2 +
+        a 0 t * e t * z 0 t * z 2 t * X 1 t * 2 -
+      a 0 t * e t * z 1 t ^ 2 * X 1 t * 2 =
+    ((((((((((fun y => -(X 1 y * a 0 y * e y * z 1 y ^ 2 * 2)) + fun y => X 0 y * a 0 y * e y * z 1 y ^ 2 * 3) +
+                      fun y => -(X 0 y * a 0 y * e y * z 0 y * z 1 y * 4)) +
+                    fun y => -(X 0 y * a 0 y * e y * z 0 y * z 3 y * 2)) +
+                  fun y => -(X 0 y * a 1 y * e y * z 0 y * z 2 y * 2)) +
+                fun y => -(X 2 y * a 0 y * e y * z 0 y * z 1 y * 2)) +
+              fun y => X 0 y * a 0 y * e y * z 0 y * z 2 y * 2) +
+            fun y => X 0 y * a 0 y * e y * z 1 y * z 2 y * 2) +
+          fun y => X 1 y * a 0 y * e y * z 0 y * z 2 y * 2) +
+        fun y => X 1 y * a 0 y * e y * z 0 y * z 1 y * 6)
+      t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/DivAlg.lean:195:2: error: unsolved goals
+case refine_2
+e : ℝ → ℝ
+X a z : ℕ → ℝ → ℝ
+s : ℝ
+he : HasDerivAt e (-4 * e s) s
+hX : ∀ m < 1, HasDerivAt (X m) (X (m + 1) s) s
+ha : ∀ r < 3, HasDerivAt (a r) (a (r + 1) s) s
+hz : ∀ k < 3, HasDerivAt (z k) (z (k + 1) s) s
+H :
+  HasDerivAt
+    ((((((fun y => -4 * (X 0 * a 1 * e * z 1 * z 1) y) + fun y => 10 * (X 0 * a 0 * e * z 1 * z 1) y) + fun y =>
+            -12 * (X 0 * a 0 * e * z 0 * z 1) y) +
+          fun y => -2 * (X 0 * a 0 * e * z 1 * z 2) y) +
+        fun y => -2 * (X 0 * a 2 * e * z 0 * z 1) y) +
+      fun y => 10 * (X 0 * a 1 * e * z 0 * z 1) y)
+    (-4 *
+                ((((X 1 s * a 1 s + X 0 s * a 2 s) * e s + (X 0 * a 1) s * (-4 * e s)) * z 1 s +
+                      (X 0 * a 1 * e) s * z 2 s) *
+                    z 1 s +
+                  (X 0 * a 1 * e * z 1) s * z 2 s) +
+              10 *
+                ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 1 s +
+                      (X 0 * a 0 * e) s * z 2 s) *
+                    z 1 s +
+                  (X 0 * a 0 * e * z 1) s * z 2 s) +
+            -12 *
+              ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 0 s +
+                    (X 0 * a 0 * e) s * z 1 s) *
+                  z 1 s +
+                (X 0 * a 0 * e * z 0) s * z 2 s) +
+          -2 *
+            ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 1 s +
+                  (X 0 * a 0 * e) s * z 2 s) *
+                z 2 s +
+              (X 0 * a 0 * e * z 1) s * z 3 s) +
+        -2 *
+          ((((X 1 s * a 2 s + X 0 s * a 3 s) * e s + (X 0 * a 2) s * (-4 * e s)) * z 0 s + (X 0 * a 2 * e) s * z 1 s) *
+              z 1 s +
+            (X 0 * a 2 * e * z 0) s * z 2 s) +
+      10 *
+        ((((X 1 s * a 1 s + X 0 s * a 2 s) * e s + (X 0 * a 1) s * (-4 * e s)) * z 0 s + (X 0 * a 1 * e) s * z 1 s) *
+            z 1 s +
+          (X 0 * a 1 * e * z 0) s * z 2 s))
+    s
+t : ℝ
+⊢ -(X 0 t * a 0 t * e t * z 0 t * z 1 t * 12) - X 0 t * a 0 t * e t * z 1 t * z 2 t * 2 +
+            X 0 t * a 0 t * e t * z 1 t ^ 2 * 10 +
+          X 0 t * e t * z 0 t * z 1 t * a 1 t * 10 -
+        X 0 t * e t * z 0 t * z 1 t * a 2 t * 2 -
+      X 0 t * e t * z 1 t ^ 2 * a 1 t * 4 =
+    ((((((fun y => -(X 0 y * a 1 y * e y * z 1 y ^ 2 * 4)) + fun y => X 0 y * a 0 y * e y * z 1 y ^ 2 * 10) + fun y =>
+              -(X 0 y * a 0 y * e y * z 0 y * z 1 y * 12)) +
+            fun y => -(X 0 y * a 0 y * e y * z 1 y * z 2 y * 2)) +
+          fun y => -(X 0 y * a 2 y * e y * z 0 y * z 1 y * 2)) +
+        fun y => X 0 y * a 1 y * e y * z 0 y * z 1 y * 10)
+      t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/DivAlg.lean:240:2: error: unsolved goals
+case refine_2
+e : ℝ → ℝ
+X a z : ℕ → ℝ → ℝ
+s : ℝ
+he : HasDerivAt e (-4 * e s) s
+hX : ∀ m < 2, HasDerivAt (X m) (X (m + 1) s) s
+ha : ∀ r < 3, HasDerivAt (a r) (a (r + 1) s) s
+hz : ∀ k < 4, HasDerivAt (z k) (z (k + 1) s) s
+H :
+  HasDerivAt
+    ((((((((fun y => 1 * (X 0 * a 0 * e * z 2 * z 2) y) + fun y => -12 * (X 0 * a 0 * e * z 1 * z 1) y) + fun y =>
+                -2 * (X 0 * a 2 * e * z 1 * z 1) y) +
+              fun y => 10 * (X 0 * a 1 * e * z 1 * z 1) y) +
+            fun y => -4 * (X 0 * a 1 * e * z 1 * z 2) y) +
+          fun y => -2 * (X 0 * a 0 * e * z 1 * z 3) y) +
+        fun y => 2 * (X 1 * a 0 * e * z 1 * z 2) y) +
+      fun y => 10 * (X 0 * a 0 * e * z 1 * z 2) y)
+    (1 *
+                    ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 2 s +
+                          (X 0 * a 0 * e) s * z 3 s) *
+                        z 2 s +
+                      (X 0 * a 0 * e * z 2) s * z 3 s) +
+                  -12 *
+                    ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 1 s +
+                          (X 0 * a 0 * e) s * z 2 s) *
+                        z 1 s +
+                      (X 0 * a 0 * e * z 1) s * z 2 s) +
+                -2 *
+                  ((((X 1 s * a 2 s + X 0 s * a 3 s) * e s + (X 0 * a 2) s * (-4 * e s)) * z 1 s +
+                        (X 0 * a 2 * e) s * z 2 s) *
+                      z 1 s +
+                    (X 0 * a 2 * e * z 1) s * z 2 s) +
+              10 *
+                ((((X 1 s * a 1 s + X 0 s * a 2 s) * e s + (X 0 * a 1) s * (-4 * e s)) * z 1 s +
+                      (X 0 * a 1 * e) s * z 2 s) *
+                    z 1 s +
+                  (X 0 * a 1 * e * z 1) s * z 2 s) +
+            -4 *
+              ((((X 1 s * a 1 s + X 0 s * a 2 s) * e s + (X 0 * a 1) s * (-4 * e s)) * z 1 s +
+                    (X 0 * a 1 * e) s * z 2 s) *
+                  z 2 s +
+                (X 0 * a 1 * e * z 1) s * z 3 s) +
+          -2 *
+            ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 1 s +
+                  (X 0 * a 0 * e) s * z 2 s) *
+                z 3 s +
+              (X 0 * a 0 * e * z 1) s * z 4 s) +
+        2 *
+          ((((X 2 s * a 0 s + X 1 s * a 1 s) * e s + (X 1 * a 0) s * (-4 * e s)) * z 1 s + (X 1 * a 0 * e) s * z 2 s) *
+              z 2 s +
+            (X 1 * a 0 * e * z 1) s * z 3 s) +
+      10 *
+        ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 1 s + (X 0 * a 0 * e) s * z 2 s) *
+            z 2 s +
+          (X 0 * a 0 * e * z 1) s * z 3 s))
+    s
+t : ℝ
+⊢ X 0 t * a 0 t * e t * z 1 t * z 2 t * 10 - X 0 t * a 0 t * e t * z 1 t * z 3 t * 2 -
+                X 0 t * a 0 t * e t * z 1 t ^ 2 * 12 +
+              X 0 t * a 0 t * e t * z 2 t ^ 2 -
+            X 0 t * e t * z 1 t * z 2 t * a 1 t * 4 +
+          X 0 t * e t * z 1 t ^ 2 * a 1 t * 10 -
+        X 0 t * e t * z 1 t ^ 2 * a 2 t * 2 +
+      a 0 t * e t * z 1 t * z 2 t * X 1 t * 2 =
+    ((((((((fun y => X 0 y * a 0 y * e y * z 2 y ^ 2) + fun y => -(X 0 y * a 0 y * e y * z 1 y ^ 2 * 12)) + fun y =>
+                  -(X 0 y * a 2 y * e y * z 1 y ^ 2 * 2)) +
+                fun y => X 0 y * a 1 y * e y * z 1 y ^ 2 * 10) +
+              fun y => -(X 0 y * a 1 y * e y * z 1 y * z 2 y * 4)) +
+            fun y => -(X 0 y * a 0 y * e y * z 1 y * z 3 y * 2)) +
+          fun y => X 1 y * a 0 y * e y * z 1 y * z 2 y * 2) +
+        fun y => X 0 y * a 0 y * e y * z 1 y * z 2 y * 10)
+      t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/DivAlg.lean:291:2: error: unsolved goals
+case refine_2
+e : ℝ → ℝ
+X a z : ℕ → ℝ → ℝ
+s : ℝ
+he : HasDerivAt e (-4 * e s) s
+hX : ∀ m < 3, HasDerivAt (X m) (X (m + 1) s) s
+ha : ∀ r < 3, HasDerivAt (a r) (a (r + 1) s) s
+hz : ∀ k < 5, HasDerivAt (z k) (z (k + 1) s) s
+H :
+  HasDerivAt
+    ((((((((((((((fun y => 1 * (X 0 * a 1 * e * z 2 * z 2) y) + fun y => -1 * (X 0 * a 0 * e * z 2 * z 2) y) + fun y =>
+                            -2 * (X 1 * a 0 * e * z 2 * z 2) y) +
+                          fun y => -12 * (X 0 * a 0 * e * z 1 * z 2) y) +
+                        fun y => -4 * (X 0 * a 1 * e * z 1 * z 3) y) +
+                      fun y => -2 * (X 0 * a 0 * e * z 1 * z 4) y) +
+                    fun y => -2 * (X 0 * a 2 * e * z 1 * z 2) y) +
+                  fun y => -2 * (X 1 * a 0 * e * z 1 * z 2) y) +
+                fun y => -2 * (X 2 * a 0 * e * z 1 * z 2) y) +
+              fun y => 2 * (X 0 * a 0 * e * z 2 * z 3) y) +
+            fun y => 2 * (X 1 * a 0 * e * z 1 * z 3) y) +
+          fun y => 2 * (X 1 * a 1 * e * z 1 * z 2) y) +
+        fun y => 10 * (X 0 * a 0 * e * z 1 * z 3) y) +
+      fun y => 10 * (X 0 * a 1 * e * z 1 * z 2) y)
+    (1 *
+                                ((((X 1 s * a 1 s + X 0 s * a 2 s) * e s + (X 0 * a 1) s * (-4 * e s)) * z 2 s +
+                                      (X 0 * a 1 * e) s * z 3 s) *
+                                    z 2 s +
+                                  (X 0 * a 1 * e * z 2) s * z 3 s) +
+                              -1 *
+                                ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 2 s +
+                                      (X 0 * a 0 * e) s * z 3 s) *
+                                    z 2 s +
+                                  (X 0 * a 0 * e * z 2) s * z 3 s) +
+                            -2 *
+                              ((((X 2 s * a 0 s + X 1 s * a 1 s) * e s + (X 1 * a 0) s * (-4 * e s)) * z 2 s +
+                                    (X 1 * a 0 * e) s * z 3 s) *
+                                  z 2 s +
+                                (X 1 * a 0 * e * z 2) s * z 3 s) +
+                          -12 *
+                            ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 1 s +
+                                  (X 0 * a 0 * e) s * z 2 s) *
+                                z 2 s +
+                              (X 0 * a 0 * e * z 1) s * z 3 s) +
+                        -4 *
+                          ((((X 1 s * a 1 s + X 0 s * a 2 s) * e s + (X 0 * a 1) s * (-4 * e s)) * z 1 s +
+                                (X 0 * a 1 * e) s * z 2 s) *
+                              z 3 s +
+                            (X 0 * a 1 * e * z 1) s * z 4 s) +
+                      -2 *
+                        ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 1 s +
+                              (X 0 * a 0 * e) s * z 2 s) *
+                            z 4 s +
+                          (X 0 * a 0 * e * z 1) s * z 5 s) +
+                    -2 *
+                      ((((X 1 s * a 2 s + X 0 s * a 3 s) * e s + (X 0 * a 2) s * (-4 * e s)) * z 1 s +
+                            (X 0 * a 2 * e) s * z 2 s) *
+                          z 2 s +
+                        (X 0 * a 2 * e * z 1) s * z 3 s) +
+                  -2 *
+                    ((((X 2 s * a 0 s + X 1 s * a 1 s) * e s + (X 1 * a 0) s * (-4 * e s)) * z 1 s +
+                          (X 1 * a 0 * e) s * z 2 s) *
+                        z 2 s +
+                      (X 1 * a 0 * e * z 1) s * z 3 s) +
+                -2 *
+                  ((((X 3 s * a 0 s + X 2 s * a 1 s) * e s + (X 2 * a 0) s * (-4 * e s)) * z 1 s +
+                        (X 2 * a 0 * e) s * z 2 s) *
+                      z 2 s +
+                    (X 2 * a 0 * e * z 1) s * z 3 s) +
+              2 *
+                ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 2 s +
+                      (X 0 * a 0 * e) s * z 3 s) *
+                    z 3 s +
+                  (X 0 * a 0 * e * z 2) s * z 4 s) +
+            2 *
+              ((((X 2 s * a 0 s + X 1 s * a 1 s) * e s + (X 1 * a 0) s * (-4 * e s)) * z 1 s +
+                    (X 1 * a 0 * e) s * z 2 s) *
+                  z 3 s +
+                (X 1 * a 0 * e * z 1) s * z 4 s) +
+          2 *
+            ((((X 2 s * a 1 s + X 1 s * a 2 s) * e s + (X 1 * a 1) s * (-4 * e s)) * z 1 s +
+                  (X 1 * a 1 * e) s * z 2 s) *
+                z 2 s +
+              (X 1 * a 1 * e * z 1) s * z 3 s) +
+        10 *
+          ((((X 1 s * a 0 s + X 0 s * a 1 s) * e s + (X 0 * a 0) s * (-4 * e s)) * z 1 s + (X 0 * a 0 * e) s * z 2 s) *
+              z 3 s +
+            (X 0 * a 0 * e * z 1) s * z 4 s) +
+      10 *
+        ((((X 1 s * a 1 s + X 0 s * a 2 s) * e s + (X 0 * a 1) s * (-4 * e s)) * z 1 s + (X 0 * a 1 * e) s * z 2 s) *
+            z 2 s +
+          (X 0 * a 1 * e * z 1) s * z 3 s))
+    s
+t : ℝ
+⊢ -(X 0 t * a 0 t * e t * z 1 t * z 2 t * 12) + X 0 t * a 0 t * e t * z 1 t * z 3 t * 10 -
+                            X 0 t * a 0 t * e t * z 1 t * z 4 t * 2 +
+                          X 0 t * a 0 t * e t * z 2 t * z 3 t * 2 -
+                        X 0 t * a 0 t * e t * z 2 t ^ 2 +
+                      X 0 t * e t * z 1 t * z 2 t * a 1 t * 10 -
+                    X 0 t * e t * z 1 t * z 2 t * a 2 t * 2 -
+                  X 0 t * e t * z 1 t * z 3 t * a 1 t * 4 +
+                X 0 t * e t * z 2 t ^ 2 * a 1 t -
+              a 0 t * e t * z 1 t * z 2 t * X 1 t * 2 -
+            a 0 t * e t * z 1 t * z 2 t * X 2 t * 2 +
+          a 0 t * e t * z 1 t * z 3 t * X 1 t * 2 -
+        a 0 t * e t * z 2 t ^ 2 * X 1 t * 2 +
+      e t * z 1 t * z 2 t * a 1 t * X 1 t * 2 =
+    ((((((((((((((fun y => X 0 y * a 1 y * e y * z 2 y ^ 2) + fun y => -(X 0 y * a 0 y * e y * z 2 y ^ 2)) + fun y =>
+                              -(X 1 y * a 0 y * e y * z 2 y ^ 2 * 2)) +
+                            fun y => -(X 0 y * a 0 y * e y * z 1 y * z 2 y * 12)) +
+                          fun y => -(X 0 y * a 1 y * e y * z 1 y * z 3 y * 4)) +
+                        fun y => -(X 0 y * a 0 y * e y * z 1 y * z 4 y * 2)) +
+                      fun y => -(X 0 y * a 2 y * e y * z 1 y * z 2 y * 2)) +
+                    fun y => -(X 1 y * a 0 y * e y * z 1 y * z 2 y * 2)) +
+                  fun y => -(X 2 y * a 0 y * e y * z 1 y * z 2 y * 2)) +
+                fun y => X 0 y * a 0 y * e y * z 2 y * z 3 y * 2) +
+              fun y => X 1 y * a 0 y * e y * z 1 y * z 3 y * 2) +
+            fun y => X 1 y * a 1 y * e y * z 1 y * z 2 y * 2) +
+          fun y => X 0 y * a 0 y * e y * z 1 y * z 3 y * 10) +
+        fun y => X 0 y * a 1 y * e y * z 1 y * z 2 y * 10)
+      t
+'CWFlow.Hairclip.Step3.SA.D1.Div.hasDerivAt_Phi_1_2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/DivAlg.lean:295:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Div.hasDerivAt_Phi_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Div.hasDerivAt_Phi_1_2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/DivAlg.lean: rc=1 killed=False time=25s lowest_commit=14494MB
+rc=0
+sha256 end e8f077b1448c5331fca92e71b4b69b9a2455e0bca1203cc78e43a4e469c8624c

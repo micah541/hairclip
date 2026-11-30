@@ -1,0 +1,30 @@
+# 2026-11-28T17:42:48-08:00 compile CWFlow/Hairclip/U1P/U1W.lean sha256=b01635435b9a7b91b58c8e0f656ced2d5f312cf447390a142c5e7aa7086c9ab7
+# lint: CWFlow.Hairclip.U1P.U1W	4177 modules	2899 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=28 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+CWFlow/Hairclip/U1P/U1W.lean:44:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  derivWithin (fun x => 2 * θtip - (θ ∘ Neg.neg) x) (Icc (-X) X) x
+in the target expression
+  derivWithin (fun x => 2 * θtip - θ (-x)) (Icc (-X) X) x = derivWithin θ (Icc (-X) X) (-x)
+
+S : Shrinker
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+hsym : SymAbout I γ θtip
+P : FramePt
+hP : P.t ∈ I
+X : ℝ
+hX : 0 < X
+u θ : ℝ → ℝ
+hc : IsTipChart S (P.curve γ) X u θ
+hmap : MapsTo (fun x => -x) (Icc (-X) X) (Icc (-X) X)
+hθd : DifferentiableOn ℝ θ (Icc (-X) X)
+x : ℝ
+hx : x ∈ Icc (-X) X
+h1 : HasDerivWithinAt θ (derivWithin θ (Icc (-X) X) (-x)) (Icc (-X) X) (-x)
+h2 : HasDerivWithinAt (fun y => -y) (-1) (Icc (-X) X) x
+h3 : HasDerivWithinAt (fun x => 2 * θtip - (θ ∘ Neg.neg) x) (-(derivWithin θ (Icc (-X) X) (-x) * -1)) (Icc (-X) X) x
+⊢ derivWithin (fun x => 2 * θtip - θ (-x)) (Icc (-X) X) x = derivWithin θ (Icc (-X) X) (-x)
+
+== CWFlow/Hairclip/U1P/U1W.lean: rc=1 killed=False time=20s lowest_commit=14351MB
+# end 2026-11-28T17:43:23-08:00 source sha256 at end=b01635435b9a7b91b58c8e0f656ced2d5f312cf447390a142c5e7aa7086c9ab7

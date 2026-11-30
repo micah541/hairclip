@@ -1,0 +1,25 @@
+--- pre/ProofsA.lean	2026-11-28 22:53:41.267103405 -0800
++++ /mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/E02S/ProofsA.lean	2026-11-28 22:57:05.588056100 -0800
+@@ -42,11 +42,11 @@
+ /-- **E0 block from its pieces.** -/
+ theorem E0_block_of_pieces (hs : E0_split_statement) (hl : E0_lin_statement) (hc : E0_comm_statement)
+     (hn : E0_nl_statement) (hm : E0_mod_statement) : E0_block_statement := by
+-  intro S D B CE C α a b β w P R hC hN h0 h8 hJ
++  intro S D B CE C α a b β w P R hC hW hN h0 h8 hJ
+   have hag : 0 < C.AG_MIN := hC.arith.2.2.2.2.2.2.1
+   rw [hs S D B C α a b β w hC.tipLo hC.tipHi hC.reg hC.tip hN.t hag h0]
+   have e1 := hl S D B CE C α a b β w P R hC
+-  have e2 := hc S D B CE C α a b β w P R hC hN.t
++  have e2 := hc S D B CE C α a b β w P R hC hW hN.t
+   have e3 := hn S D B CE C α a b β w P R hC hN.t h0 h8 hJ
+   have e4 := hm S D B CE C α a b β w P R hC hN.t hN.n h0
+   rw [← E0_rhs_sum]; linarith
+@@ -65,7 +65,7 @@
+ 
+ /-- **The closed arithmetic holds for the verifier's constants.** -/
+ theorem e02Arith_hair : E02Arith eiC e02C := by
+-  unfold E02Arith
++  unfold E02Arith E02Signs
+   norm_num [e02C, eiC]
+ 
+ /-- info: 'CWFlow.Hairclip.E02S.E0_rhs_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/

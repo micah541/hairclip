@@ -1,0 +1,263 @@
+== 2026-11-25T08:32:30-08:00 RC1_FIX compile CWFlow/Hairclip/SA/Statement.lean run 1
+sha256_start 3f171d410007926e0d52d0e3da73f9a92bf64f28a94d299b0e7c9d160c05a410
+CWFlow.Hairclip.SA.Statement	4147 modules	2880 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=11 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+def CWFlow.Hairclip.Step3.SA.SA_level_statement : SAConsts → Prop :=
+fun K =>
+  (∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+    ((SAHyp S D B τ' N2) →
+      (∀ (j : (Fin 3)),
+        (∃ E' 𝔰,
+          ((∀ τ ∈ (Ioo B.τ₁ τ'), (HasDerivAt (EA B j) (E' τ) τ)) ∧
+            ((IntervalIntegrable E' volume B.τ₁ τ') ∧
+              ((IntervalIntegrable (XA B j) volume B.τ₁ τ') ∧
+                ((IntervalIntegrable 𝔰 volume B.τ₁ τ') ∧
+                  ((∀ τ ∈ (Icc B.τ₁ τ'), (0 ≤ (𝔰 τ))) ∧
+                    ((∀ τ ∈ (Ioo B.τ₁ τ'),
+                        ((((E' τ) + ((K.gp j) * (EA B j τ))) + (((rExp j) * ac) * (XA B j τ))) ≤
+                          ((((𝔰 τ) + ((2 * √(EA B j τ)) * √(K.F2 j))) + (coupOf K.Gh (fun i => (EA B i τ)) j)) +
+                            (ohOf K.kap N2 j)))) ∧
+                      ((∀ τ ∈ (Icc B.τ₁ τ'), ((damped (K.gp j) 𝔰 B.τ₁ τ) ≤ (K.Dsrc j))) ∧
+                        (∀ (τa T : ℝ),
+                          ((Window B.τ₁ τ' τa T) →
+                            ((∫ (τ : ℝ) in τa..(τa + T), (𝔰 τ)) ≤ ((K.Dsrc j) + ((K.Ds j) * T))))))))))))))))
+def CWFlow.Hairclip.Step3.SA.SA_int_statement : Prop :=
+∀ (τ₁ τ' : ℝ) (E E' 𝔰 q : (ℝ → ℝ)) (γ F2 Dsrc chat oh E0 : ℝ),
+  ((τ₁ ≤ τ') →
+    ((0 < γ) →
+      ((0 ≤ F2) →
+        ((0 ≤ (chat + oh)) →
+          ((ContinuousOn E (Icc τ₁ τ')) →
+            ((∀ τ ∈ (Ioo τ₁ τ'), (HasDerivAt E (E' τ) τ)) →
+              ((IntervalIntegrable E' volume τ₁ τ') →
+                ((∀ τ ∈ (Icc τ₁ τ'), (0 ≤ (E τ))) →
+                  ((IntervalIntegrable 𝔰 volume τ₁ τ') →
+                    ((IntervalIntegrable q volume τ₁ τ') →
+                      ((∀ τ ∈ (Ioo τ₁ τ'), (((E' τ) + (γ * (E τ))) ≤ (((𝔰 τ) + ((2 * √(E τ)) * √F2)) + (q τ)))) →
+                        ((∀ τ ∈ (Icc τ₁ τ'), ((q τ) ≤ (chat + oh))) →
+                          ((∀ τ ∈ (Icc τ₁ τ'), ((damped γ 𝔰 τ₁ τ) ≤ Dsrc)) →
+                            (((E τ₁) ≤ E0) →
+                              (∀ τ ∈ (Icc τ₁ τ'), ((E τ) ≤ (rsup γ F2 ((E0 + Dsrc) + ((chat + oh) / γ)))))))))))))))))))
+def CWFlow.Hairclip.Step3.SA.SA_lemmaD_statement : Prop :=
+∀ (τ₁ τ' : ℝ) (E E' : ((Fin 3) → (ℝ → ℝ))) (x 𝔰 : (ℝ → ℝ)) (k : (Fin 3)) (Gh kap : ((Fin 3) → ((Fin 3) → ℝ)))
+  (N2 Eh : ((Fin 3) → ℝ)) (γ r a F2 Dsrc Ds : ℝ),
+  ((τ₁ ≤ τ') →
+    ((0 < γ) →
+      ((0 < r) →
+        ((0 < a) →
+          ((0 ≤ F2) →
+            ((∀ (i l : (Fin 3)), (0 ≤ (Gh i l))) →
+              ((ContinuousOn (E k) (Icc τ₁ τ')) →
+                ((∀ τ ∈ (Ioo τ₁ τ'), (HasDerivAt (E k) (E' k τ) τ)) →
+                  ((IntervalIntegrable (E' k) volume τ₁ τ') →
+                    ((∀ τ ∈ (Icc τ₁ τ'), (0 ≤ (E k τ))) →
+                      ((∀ (i : (Fin 3)), (IntervalIntegrable (E i) volume τ₁ τ')) →
+                        ((IntervalIntegrable x volume τ₁ τ') →
+                          ((IntervalIntegrable 𝔰 volume τ₁ τ') →
+                            ((∀ τ ∈ (Ioo τ₁ τ'),
+                                ((((E' k τ) + (γ * (E k τ))) + ((r * a) * (x τ))) ≤
+                                  ((((𝔰 τ) + ((2 * √(E k τ)) * √F2)) + (coupOf Gh (fun i => (E i τ)) k)) +
+                                    (ohOf kap N2 k)))) →
+                              ((∀ (τa T : ℝ),
+                                  ((Window τ₁ τ' τa T) → ((∫ (τ : ℝ) in τa..(τa + T), (𝔰 τ)) ≤ (Dsrc + (Ds * T))))) →
+                                ((∀ i ≤ k, (∀ τ ∈ (Icc τ₁ τ'), ((E i τ) ≤ (Eh i)))) →
+                                  (∀ (τa T : ℝ),
+                                    ((Window τ₁ τ' τa T) →
+                                      ((∫ (τ : ℝ) in τa..(τa + T), (x τ)) ≤
+                                        ((((Eh k) + Dsrc) / (r * a)) +
+                                          (((((((2 * F2) / γ) + (coupOf Gh Eh k)) + (ohOf kap N2 k)) + Ds) / (r * a)) *
+                                            T)))))))))))))))))))))
+def CWFlow.Hairclip.Step3.SA.SA_coreSobolev_statement : Prop :=
+∀ (v : (ℝ → ℝ)) (E : ((Fin 3) → ℝ)),
+  ((ContDiffOn ℝ 2 (fun s => (v (rexp s))) (Ioo (log 14) (log 700))) →
+    ((∀ (j : (Fin 3)), ((∫ (s : ℝ) in (log 28)..(log 60), ((28 / (rexp s)) * ((sDer (↑j) v s) ^ 2))) ≤ (E j))) →
+      (∀ y ∈ (Icc 28 60), ((|(v y)| ≤ (S0core E)) ∧ (|(sDer 1 v (log y))| ≤ (S1core E))))))
+def CWFlow.Hairclip.Step3.SA.SA_theorem_statement : SAConsts → Prop :=
+fun K =>
+  (∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+    ((SAHyp S D B τ' N2) →
+      ((∀ (j : (Fin 3)), ((shellE (B.vA B.τ₁) (↑j) 14 60) ≤ (H2thr ↑j))) →
+        ((∀ (j : (Fin 3)), ((shellE (B.vA B.τ₁) (↑j) 60 700) ≤ (H2fthr ↑j))) →
+          ((∀ (j : (Fin 3)), (∀ τ ∈ (Icc B.τ₁ τ'), ((EA B j τ) ≤ (K.EhVec N2 HOdat j)))) ∧
+            ((∀ (k : (Fin 3)),
+                ((IntervalIntegrable (XA B k) volume B.τ₁ τ') ∧
+                  (∀ (τa T : ℝ),
+                    ((Window B.τ₁ τ' τa T) →
+                      ((∫ (τ : ℝ) in τa..(τa + T), (XA B k τ)) ≤
+                        ((K.C0of N2 HOdat k) + ((K.C1of N2 HOdat k) * T))))))) ∧
+              ((∀ τ ∈ (Icc B.τ₁ τ'),
+                  (∀ y ∈ (Icc 28 60),
+                    ((|(B.vA τ y)| ≤ (S0core (K.EhVec N2 HOdat))) ∧
+                      (|(sDer 1 (B.vA τ) (log y))| ≤ (S1core (K.EhVec N2 HOdat)))))) ∧
+                (∀ τ ∈ (Icc B.τ₁ τ'),
+                  ((CoreChart D B τ) →
+                    (∀ x ∈ (Icc 34.25 60),
+                      (((yOf x) * |(wD2 (B.w D τ) x)|) ≤ (((S1core (K.EhVec N2 HOdat)) + (dCore 1)) + chiC1))))))))))))
+def CWFlow.Hairclip.Step3.SA.SA_rampBox_statement : Prop :=
+∀ (D : SlowData) (B : BSData) (τ : ℝ),
+  ((ContDiffOn ℝ 2 (fun s => (B.f τ (rexp s))) (Icc (log 14) (log 700))) →
+    ((700 ≤ (B.Ymax τ)) →
+      ((|(B.alpha τ)| ≤ alpha1) →
+        ((DProfFacts D) →
+          ((RampChart D B τ) →
+            ((∀ x ∈ (Icc ((14 - ws19) + yShift) ((28 + ws19) + yShift)),
+                ((|(deriv (B.w D τ) x)| ≤ sI1) ∧ (|(iteratedDeriv 2 (B.w D τ) x)| ≤ (M1ver / 28)))) →
+              (∀ y ∈ (Icc 14 28), (BoxAtStrict B (1 / 20) (52 / 100) (1 / 50) (52 / 100) τ y))))))))
+def CWFlow.Hairclip.Step3.SA.SA_F1_statement : SAConsts → Prop :=
+fun K =>
+  (∀ (B : BSData) (KB : BSConsts) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+    ((∀ (k : (Fin 3)), ((↑k ≠ 0) → (((KB.C0 ↑k) = (K.C0of N2 HOdat k)) ∧ ((KB.C1 ↑k) = (K.C1of N2 HOdat k))))) →
+      ((∀ (k : (Fin 3)) (τa T : ℝ),
+          ((Window B.τ₁ τ' τa T) →
+            ((∫ (τ : ℝ) in τa..(τa + T), (XA B k τ)) ≤ ((K.C0of N2 HOdat k) + ((K.C1of N2 HOdat k) * T))))) →
+        (∀ τ ∈ (Icc B.τ₁ τ'),
+          ((MemF1 B KB τ) ∧
+            (∀ (k : ℕ),
+              (((k = 1) ∨ (k = 2)) →
+                (∀ (τa T : ℝ),
+                  ((B.τ₁ ≤ τa) →
+                    ((0 ≤ T) →
+                      (((τa + T) ≤ τ) →
+                        ((∫ (τ'' : ℝ) in τa..(τa + T),
+                            (∫ (s : ℝ) in (log 28)..(log 350),
+                              (((rexp (-(4 * s))) * (28 / (rexp s))) * ((sDer (k + 2) (B.vA τ'') s) ^ 2)))) ≤
+                          ((KB.C0 k) + ((KB.C1 k) * T))))))))))))))
+def CWFlow.Hairclip.Step3.SA.SA_leaf_statement : Prop :=
+(∀ (N2 : ((Fin 3) → ℝ)),
+    ((∀ (k : (Fin 3)), (0 ≤ (N2 k))) →
+      ((∀ (k : (Fin 3)), ((N2 k) ≤ (N2sup k))) →
+        ((∀ (j : (Fin 3)), ((SAlit.EhVec N2 HOdat j) ≤ (Ehdisp j))) ∧
+          (((SAlit.C0of N2 HOdat 0) ≤ 11328e-10) ∧
+            (((SAlit.C0of N2 HOdat 1) ≤ 16626e-8) ∧
+              (((SAlit.C1of N2 HOdat 0) ≤ 15226e-13) ∧ ((SAlit.C1of N2 HOdat 1) ≤ 55258e-12)))))))) ∧
+  ((∀ (N2 : ((Fin 3) → ℝ)),
+      ((∀ (k : (Fin 3)), (0 ≤ (N2 k))) →
+        ((∀ (k : (Fin 3)), ((N2 k) ≤ (4 * (N2ref k)))) →
+          (((SAlit.C0of N2 HOdat 2) ≤ 116.3593) ∧ ((SAlit.C1of N2 HOdat 2) ≤ 0.2605999))))) ∧
+    ((∀ (k : (Fin 3)), ((N2sup k) ≤ (4 * (N2ref k)))) ∧
+      ((((S0core Ehdisp) + (dCore 0)) < 153e-4) ∧
+        (((((S1core Ehdisp) + (dCore 1)) + chiC1) < 0.6) ∧
+          (((((cU * alpha1) * (60 ^ pExp)) + (S0core Ehdisp)) < 0.11) ∧
+            ((((pExp * ((cU * alpha1) * (60 ^ pExp))) + (S1core Ehdisp)) < 0.52) ∧
+              (((S1core fun j => (2 * (Ehdisp j))) < 0.148) ∧
+                (((((sI1 + ((cU * alpha1) * (28 ^ pExp))) + (dRamp 0)) + (chiRamp 0)) < (1 / 20)) ∧
+                  ((((sI1 + (dRamp 0)) + (chiRamp 0)) < (1 / 50)) ∧
+                    ((((((M1ver * (28 + ws19)) / 28) + (dRamp 1)) + (chiRamp 1)) < (52 / 100)) ∧
+                      ((((((M1ver * (28 + ws19)) / 28) + (dRamp 1)) + (chiRamp 1)) +
+                          (pExp * ((cU * alpha1) * (28 ^ pExp)))) <
+                        (52 / 100))))))))))))
+structure CWFlow.Hairclip.Step3.SA.SAHyp (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)) : Prop
+number of parameters: 5
+fields:
+  CWFlow.Hairclip.Step3.SA.SAHyp.le : B.τ₁ ≤ τ'
+  CWFlow.Hairclip.Step3.SA.SAHyp.smooth : ContDiffOn ℝ (↑⊤) (fun q => (B.f q.1 (rexp q.2)))
+      ((Icc B.τ₁ τ') ×ˢ (Icc (log 14) (log 700)))
+  CWFlow.Hairclip.Step3.SA.SAHyp.u_smooth : ContDiffOn ℝ (↑⊤) B.u ((Icc B.τ₁ τ') ×ˢ (Icc (-XS) XS))
+  CWFlow.Hairclip.Step3.SA.SAHyp.alpha_smooth : ContDiffOn ℝ (↑⊤) B.alpha (Icc B.τ₁ τ')
+  CWFlow.Hairclip.Step3.SA.SAHyp.alpha_le : ∀ τ ∈ (Icc B.τ₁ τ'), (|(B.alpha τ)| ≤ alpha1)
+  CWFlow.Hairclip.Step3.SA.SAHyp.alpha_mod : ∃ lt,
+      ((|(lt + (pExp / 4))| ≤ DL) ∧ (∀ τ ∈ (Ioo B.τ₁ τ'), (|((deriv B.alpha τ) - (lt * (B.alpha τ)))| ≤ betabar)))
+  CWFlow.Hairclip.Step3.SA.SAHyp.ab : ∀ τ ∈ (Icc B.τ₁ τ'), ((|(B.a τ)| ≤ abar) ∧ (|(B.b τ)| ≤ abar))
+  CWFlow.Hairclip.Step3.SA.SAHyp.slope : ∃ cθ,
+      ((|cθ| ≤ 1) ∧
+        (∀ τ ∈ (Ioo B.τ₁ τ'),
+          (∀ s ∈ (Ioo (log 14) (log 700)), (SlopeEqAt (B.a τ) (B.b τ) cθ (fun q => (B.f q.1 (rexp q.2))) τ s))))
+  CWFlow.Hairclip.Step3.SA.SAHyp.box_ramp : ∀ τ ∈ (Icc B.τ₁ τ'),
+      (∀ y ∈ (Icc 14 28), (BoxAt B (1 / 20) (52 / 100) (1 / 50) (52 / 100) τ y))
+  CWFlow.Hairclip.Step3.SA.SAHyp.box_core : ∀ τ ∈ (Icc B.τ₁ τ'),
+      (∀ y ∈ (Icc 28 60), (BoxAt B (11 / 100) (52 / 100) (1 / 50) (52 / 100) τ y))
+  CWFlow.Hairclip.Step3.SA.SAHyp.box_seg : ∀ τ ∈ (Icc B.τ₁ τ'),
+      (∀ y ∈ (Icc 60 350), (BoxAt B (3 / 20) (13 / 25) (161 / 1000) (61 / 100) τ y))
+  CWFlow.Hairclip.Step3.SA.SAHyp.box_out : ∀ τ ∈ (Icc B.τ₁ τ'),
+      (∀ y ∈ (Icc 350 700), (BoxAt B (1 / 2) 1 (331 / 500) (1166 / 1000) τ y))
+  CWFlow.Hairclip.Step3.SA.SAHyp.outer : ∀ τ ∈ (Icc B.τ₁ τ'), (∀ (k : (Fin 3)), ((outerL2 (B.vA τ) ↑k) ≤ (N2 k)))
+  CWFlow.Hairclip.Step3.SA.SAHyp.hjw_int : ∀ m ∈ {0, 1, 2, 4},
+      (IntervalIntegrable (fun τ => (VSq (B.w D τ) m)) volume B.τ₁ τ')
+  CWFlow.Hairclip.Step3.SA.SAHyp.hjw : ∀ m ∈ {0, 1, 2, 4},
+      (∀ (τa T : ℝ),
+        ((Window B.τ₁ τ' τa T) →
+          ((∫ (τ : ℝ) in τa..(τa + T), (VSq (B.w D τ) m)) ≤ (((Jm m) * (1 + kappaJ)) + ((sm m) * T)))))
+  CWFlow.Hairclip.Step3.SA.SAHyp.sigmaTip : S.sigmaTip ≤ 32
+  CWFlow.Hairclip.Step3.SA.SAHyp.lam_peak : ∀ τ ∈ (Icc B.τ₁ τ'), ((LamOf S D (B.alpha τ) (B.uAt τ)) ≤ (peak ^ 2))
+  CWFlow.Hairclip.Step3.SA.SAHyp.interp : ∀ τ ∈ (Icc B.τ₁ τ'),
+      (∀ m ∈ {1, 3},
+        ((VSq (B.w D τ) m) ≤ (√((VSq (B.w D τ) (m - 1)) * (VSq (B.w D τ) (m + 1))) + (c1W * (VSq (B.w D τ) (m - 1))))))
+  CWFlow.Hairclip.Step3.SA.SAHyp.chart : ∀ τ ∈ (Icc B.τ₁ τ'), (RampChart D B τ)
+  CWFlow.Hairclip.Step3.SA.SAHyp.dprof : DProfFacts D
+constructor:
+  CWFlow.Hairclip.Step3.SA.SAHyp.mk {S : Shrinker} {D : SlowData} {B : BSData} {τ' : ℝ} {N2 : ((Fin 3) → ℝ)}
+    (le : (B.τ₁ ≤ τ'))
+    (smooth : (ContDiffOn ℝ (↑⊤) (fun q => (B.f q.1 (rexp q.2))) ((Icc B.τ₁ τ') ×ˢ (Icc (log 14) (log 700)))))
+    (u_smooth : (ContDiffOn ℝ (↑⊤) B.u ((Icc B.τ₁ τ') ×ˢ (Icc (-XS) XS))))
+    (alpha_smooth : (ContDiffOn ℝ (↑⊤) B.alpha (Icc B.τ₁ τ')))
+    (alpha_le : (∀ τ ∈ (Icc B.τ₁ τ'), (|(B.alpha τ)| ≤ alpha1)))
+    (alpha_mod :
+      (∃ lt,
+        ((|(lt + (pExp / 4))| ≤ DL) ∧ (∀ τ ∈ (Ioo B.τ₁ τ'), (|((deriv B.alpha τ) - (lt * (B.alpha τ)))| ≤ betabar)))))
+    (ab : (∀ τ ∈ (Icc B.τ₁ τ'), ((|(B.a τ)| ≤ abar) ∧ (|(B.b τ)| ≤ abar))))
+    (slope :
+      (∃ cθ,
+        ((|cθ| ≤ 1) ∧
+          (∀ τ ∈ (Ioo B.τ₁ τ'),
+            (∀ s ∈ (Ioo (log 14) (log 700)), (SlopeEqAt (B.a τ) (B.b τ) cθ (fun q => (B.f q.1 (rexp q.2))) τ s))))))
+    (box_ramp : (∀ τ ∈ (Icc B.τ₁ τ'), (∀ y ∈ (Icc 14 28), (BoxAt B (1 / 20) (52 / 100) (1 / 50) (52 / 100) τ y))))
+    (box_core : (∀ τ ∈ (Icc B.τ₁ τ'), (∀ y ∈ (Icc 28 60), (BoxAt B (11 / 100) (52 / 100) (1 / 50) (52 / 100) τ y))))
+    (box_seg : (∀ τ ∈ (Icc B.τ₁ τ'), (∀ y ∈ (Icc 60 350), (BoxAt B (3 / 20) (13 / 25) (161 / 1000) (61 / 100) τ y))))
+    (box_out : (∀ τ ∈ (Icc B.τ₁ τ'), (∀ y ∈ (Icc 350 700), (BoxAt B (1 / 2) 1 (331 / 500) (1166 / 1000) τ y))))
+    (outer : (∀ τ ∈ (Icc B.τ₁ τ'), (∀ (k : (Fin 3)), ((outerL2 (B.vA τ) ↑k) ≤ (N2 k)))))
+    (hjw_int : (∀ m ∈ {0, 1, 2, 4}, (IntervalIntegrable (fun τ => (VSq (B.w D τ) m)) volume B.τ₁ τ')))
+    (hjw :
+      (∀ m ∈ {0, 1, 2, 4},
+        (∀ (τa T : ℝ),
+          ((Window B.τ₁ τ' τa T) →
+            ((∫ (τ : ℝ) in τa..(τa + T), (VSq (B.w D τ) m)) ≤ (((Jm m) * (1 + kappaJ)) + ((sm m) * T)))))))
+    (sigmaTip : (S.sigmaTip ≤ 32)) (lam_peak : (∀ τ ∈ (Icc B.τ₁ τ'), ((LamOf S D (B.alpha τ) (B.uAt τ)) ≤ (peak ^ 2))))
+    (interp :
+      (∀ τ ∈ (Icc B.τ₁ τ'),
+        (∀ m ∈ {1, 3},
+          ((VSq (B.w D τ) m) ≤
+            (√((VSq (B.w D τ) (m - 1)) * (VSq (B.w D τ) (m + 1))) + (c1W * (VSq (B.w D τ) (m - 1))))))))
+    (chart : (∀ τ ∈ (Icc B.τ₁ τ'), (RampChart D B τ))) (dprof : (DProfFacts D)) : (SAHyp S D B τ' N2)
+def CWFlow.Hairclip.Step3.SA.RampChart : SlowData → (BSData → (ℝ → Prop)) :=
+fun D B τ =>
+  (∃ W,
+    ((∀ y ∈ (Icc 14 28), (∃ σ ∈ (Icc (14 - ws19) (28 + ws19)), ((W.Y σ) = y))) ∧
+      ((∀ σ ∈ (Icc (14 - ws19) (28 + ws19)),
+          ((HasDerivAt W.Y (W.dY σ) σ) ∧
+            ((0 < (W.dY σ)) ∧
+              ((ChartIdAt D B τ W σ) ∧
+                ((|((W.Y σ) - σ)| ≤ eR) ∧
+                  ((|(((W.Y σ) / (σ * (W.dY σ))) - 1)| ≤ epsR) ∧
+                    ((∀ m ≤ 3,
+                        (((((W.dY σ) * ((σ / (W.Y σ)) ^ (2 * m))) * (wW ((W.Y σ) + yShift))) / (wW (σ + yShift))) ≤
+                          (1 + rhoR))) ∧
+                      ((∀ (k : (Fin 4)), (|(W.χ k σ)| ≤ (chiRamp k))) ∧
+                        ((|(W.β22 σ)| ≤ b22R) ∧
+                          ((|(W.β32 σ)| ≤ b32R) ∧
+                            ((|(W.β33 σ)| ≤ b33R) ∧ (|(sDer 1 W.β22 (log σ))| ≤ db22R)))))))))))) ∧
+        (∀ (k : (Fin 4)),
+          ((∫ (σ : ℝ) in (14 - ws19)..(28 + ws19), ((wW (σ + yShift)) * ((W.χ k σ) ^ 2))) ≤ (XRamp k))))))
+def CWFlow.Hairclip.Step3.SA.ChartIdAt : SlowData → (BSData → (ℝ → (ChartW → (ℝ → Prop)))) :=
+fun D B τ W σ =>
+  ((14 < (W.Y σ)) →
+    (((sDer 0 (B.vA τ) (log (W.Y σ))) = ((sDer 0 (wdS D B τ) (log σ)) + (W.χ 0 σ))) ∧
+      (((sDer 1 (B.vA τ) (log (W.Y σ))) = ((sDer 1 (wdS D B τ) (log σ)) + (W.χ 1 σ))) ∧
+        (((sDer 2 (B.vA τ) (log (W.Y σ))) =
+            (((sDer 2 (wdS D B τ) (log σ)) + (W.χ 2 σ)) + ((W.β22 σ) * (sDer 2 (wpS D B τ) (log σ))))) ∧
+          ((sDer 3 (B.vA τ) (log (W.Y σ))) =
+            ((((sDer 3 (wdS D B τ) (log σ)) + (W.χ 3 σ)) + ((W.β32 σ) * (sDer 2 (wpS D B τ) (log σ)))) +
+              ((W.β33 σ) * (sDer 3 (wpS D B τ) (log σ)))))))))
+def CWFlow.Hairclip.Step3.SA.SAConsts.EhVec : SAConsts → (((Fin 3) → ℝ) → (((Fin 3) → ℝ) → ((Fin 3) → ℝ))) :=
+fun K N2 HO =>
+  (have e0 := (K.EhStep N2 HO (fun x => 0) 0);
+  (have e1 := (K.EhStep N2 HO ![e0, 0, 0] 1);
+  (have e2 := (K.EhStep N2 HO ![e0, e1, 0] 2);
+  ![e0, e1, e2])))
+def CWFlow.Hairclip.Step3.SA.SAConsts.C1of : SAConsts → (((Fin 3) → ℝ) → (((Fin 3) → ℝ) → ((Fin 3) → ℝ))) :=
+fun K N2 HO k =>
+  ((((((2 * (K.F2 k)) / (K.gp k)) + (coupOf K.Gh (K.EhVec N2 HO) k)) + (ohOf K.kap N2 k)) + (K.Ds k)) / ((rExp k) * ac))
+
+== CWFlow/Hairclip/SA/Statement.lean: rc=0 killed=False time=20s lowest_commit=1765MB
+sha256_end 3f171d410007926e0d52d0e3da73f9a92bf64f28a94d299b0e7c9d160c05a410
+== 2026-11-25T08:32:51-08:00 done

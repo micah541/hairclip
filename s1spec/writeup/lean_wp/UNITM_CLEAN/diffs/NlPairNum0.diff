@@ -1,0 +1,12 @@
+--- /home/claude/s1spec/writeup/lean_wp/UNITM_CLEAN/pre/NlPairNum0.lean	2026-11-29 12:50:45.138272700 -0800
++++ ModM/NlPairNum0.lean	2026-11-29 15:57:34.440125600 -0800
+@@ -73,7 +73,8 @@
+   sm1 : ∀ α : ℝ, |α| ≤ 5e-4 → RemL1 S D (PsiI S D 1) α C.sM1_1 C.sM1_2 C.sM1_3
+   sm2 : ∀ α : ℝ, |α| ≤ 5e-4 → RemL1 S D (PsiI S D 2) α C.sM2_1 C.sM2_2 C.sM2_3
+ 
+-/-- The integrability facts of one dual test function `Ψ` (qualitative; [hand], owed from regularity). -/
++/-- The integrability facts of one dual test function `Ψ` (qualitative; now derived from regularity: `numNlInt_of`,
++`NlPairFinal2.lean`, with `NlIntGam` from `nlIntGam_of`). -/
+ structure NlIntPsi (Ψ : ℝ → ℝ) (α : ℝ) : Prop where
+   lam : IntervalIntegrable (Lam S D Ψ α) volume 0 S.xChi1
+   lamSq : IntervalIntegrable (fun x => Lam S D Ψ α x ^ 2 / rho x) volume 0 S.xChi0

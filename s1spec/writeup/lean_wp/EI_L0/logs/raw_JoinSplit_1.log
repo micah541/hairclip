@@ -1,0 +1,218 @@
+sha_start 91e42f5520e951af406cb5d8a728411c8b56f8549d086f09f6fd5c387b51e8aa  CWFlow/Hairclip/EI/JoinSplit.lean
+CWFlow/Hairclip/EI/JoinSplit.lean:92:38: error: unsolved goals
+x : ℝ
+hx : x ∈ Ioo xIR1 xOR0
+hI : x ∈ Icc xIR1 xOR0
+hev : zj 3 =ᶠ[𝓝 x] fun x => 0
+⊢ deriv (iteratedDeriv 3 zeta) x = deriv (zj 3) x
+CWFlow/Hairclip/EI/JoinSplit.lean:186:35: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+α : ℝ
+w : ℝ → ℝ
+hT : NumEIT S D B C
+hA : EIArith C
+hb : EIBox S α w
+hr : EIReg D B w
+a b β x : ℝ
+hx : x ∈ Ioo xIR0 xOR1
+hB : x ∉ B
+hxI : x ∈ Icc xIR0 xOR1
+hO : x ∈ Ioo (-1) 61
+h5 : ContDiffAt ℝ 5 w x
+hw4 : HasDerivAt (iteratedDeriv 4 w) (iteratedDeriv 5 w x) x
+hw0 : HasDerivAt w (deriv w x) x
+hw1 : HasDerivAt (deriv w) (iteratedDeriv 2 w x) x
+hw2 : HasDerivAt (iteratedDeriv 2 w) (iteratedDeriv (2 + 1) w x) x
+hw3 : HasDerivAt (iteratedDeriv 3 w) (iteratedDeriv (3 + 1) w x) x
+hk : HasDerivAt S.k (S.m x) x
+hm : HasDerivAt S.m (S.p x / 4) x
+hp : HasDerivAt S.p (-(S.k x * S.q x)) x
+hq : HasDerivAt S.q (1 + S.k x * S.p x) x
+hl1 :
+  HasDerivAt ((fun y => 5 * S.k y) * S.m + fun x => S.q x / 4)
+    (5 * S.m x * S.m x + 5 * S.k x * (S.p x / 4) + (1 + S.k x * S.p x) / 4) x
+hc0 :
+  HasDerivAt ((fun x => 1 / 4 - 3 * (S.m ^ 2) x) - S.k * S.p)
+    (-(3 * (↑2 * S.m x ^ (2 - 1) * (S.p x / 4))) - (S.m x * S.p x + S.k x * -(S.k x * S.q x))) x
+hLraw :
+  HasDerivAt
+    (-iteratedDeriv 4 w - S.k ^ 2 * iteratedDeriv 2 w - ((fun y => 5 * S.k y) * S.m + fun x => S.q x / 4) * deriv w +
+      ((fun x => 1 / 4 - 3 * (S.m ^ 2) x) - S.k * S.p) * w)
+    (-iteratedDeriv 5 w x -
+          (↑2 * S.k x ^ (2 - 1) * S.m x * iteratedDeriv 2 w x + (S.k ^ 2) x * iteratedDeriv (2 + 1) w x) -
+        ((5 * S.m x * S.m x + 5 * S.k x * (S.p x / 4) + (1 + S.k x * S.p x) / 4) * deriv w x +
+          ((fun y => 5 * S.k y) * S.m + fun x => S.q x / 4) x * iteratedDeriv 2 w x) +
+      ((-(3 * (↑2 * S.m x ^ (2 - 1) * (S.p x / 4))) - (S.m x * S.p x + S.k x * -(S.k x * S.q x))) * w x +
+        ((fun x => 1 / 4 - 3 * (S.m ^ 2) x) - S.k * S.p) x * deriv w x))
+    x
+hL :
+  HasDerivAt (LAt S w)
+    (-iteratedDeriv 5 w x -
+          (↑2 * S.k x ^ (2 - 1) * S.m x * iteratedDeriv 2 w x + (S.k ^ 2) x * iteratedDeriv (2 + 1) w x) -
+        ((5 * S.m x * S.m x + 5 * S.k x * (S.p x / 4) + (1 + S.k x * S.p x) / 4) * deriv w x +
+          ((fun y => 5 * S.k y) * S.m + fun x => S.q x / 4) x * iteratedDeriv 2 w x) +
+      ((-(3 * (↑2 * S.m x ^ (2 - 1) * (S.p x / 4))) - (S.m x * S.p x + S.k x * -(S.k x * S.q x))) * w x +
+        ((fun x => 1 / 4 - 3 * (S.m ^ 2) x) - S.k * S.p) x * deriv w x))
+    x
+hcA :
+  HasDerivAt (cAt S D α w)
+    (cA (S.k x) (S.m x) (u0j D α x 0 + w x) (u0j D α x 1 + deriv w x) (u0j D α x 2) +
+      cU1 (S.k x) (u0j D α x 0 + w x) (u0j D α x 1 + deriv w x) * iteratedDeriv 2 w x)
+    x
+hNl : HasDerivAt (NlowAt S D α w) (deriv (NlowAt S D α w) x) x
+y : ℝ
+⊢ cAt S D α w y * iteratedDeriv 4 w y + NlowAt S D α w y = (cAt S D α w * iteratedDeriv 4 w + NlowAt S D α w) y
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI/JoinSplit.lean:165:32: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+α : ℝ
+w : ℝ → ℝ
+hT : NumEIT S D B C
+hA : EIArith C
+hb : EIBox S α w
+hr : EIReg D B w
+a b β x : ℝ
+hx : x ∈ Ioo xIR0 xOR1
+hB : x ∉ B
+hxI : x ∈ Icc xIR0 xOR1
+hO : x ∈ Ioo (-1) 61
+h5 : ContDiffAt ℝ 5 w x
+hw4 : HasDerivAt (iteratedDeriv 4 w) (iteratedDeriv 5 w x) x
+hw0 : HasDerivAt w (deriv w x) x
+hw1 : HasDerivAt (deriv w) (iteratedDeriv 2 w x) x
+hw2 : HasDerivAt (iteratedDeriv 2 w) (iteratedDeriv (2 + 1) w x) x
+hw3 : HasDerivAt (iteratedDeriv 3 w) (iteratedDeriv (3 + 1) w x) x
+hk : HasDerivAt S.k (S.m x) x
+hm : HasDerivAt S.m (S.p x / 4) x
+hp : HasDerivAt S.p (-(S.k x * S.q x)) x
+hq : HasDerivAt S.q (1 + S.k x * S.p x) x
+hl1 :
+  HasDerivAt ((fun y => 5 * S.k y) * S.m + fun x => S.q x / 4)
+    (5 * S.m x * S.m x + 5 * S.k x * (S.p x / 4) + (1 + S.k x * S.p x) / 4) x
+hc0 :
+  HasDerivAt ((fun x => 1 / 4 - 3 * (S.m ^ 2) x) - S.k * S.p)
+    (-(3 * (↑2 * S.m x ^ (2 - 1) * (S.p x / 4))) - (S.m x * S.p x + S.k x * -(S.k x * S.q x))) x
+hLraw :
+  HasDerivAt
+    (-iteratedDeriv 4 w - S.k ^ 2 * iteratedDeriv 2 w - ((fun y => 5 * S.k y) * S.m + fun x => S.q x / 4) * deriv w +
+      ((fun x => 1 / 4 - 3 * (S.m ^ 2) x) - S.k * S.p) * w)
+    (-iteratedDeriv 5 w x -
+          (↑2 * S.k x ^ (2 - 1) * S.m x * iteratedDeriv 2 w x + (S.k ^ 2) x * iteratedDeriv (2 + 1) w x) -
+        ((5 * S.m x * S.m x + 5 * S.k x * (S.p x / 4) + (1 + S.k x * S.p x) / 4) * deriv w x +
+          ((fun y => 5 * S.k y) * S.m + fun x => S.q x / 4) x * iteratedDeriv 2 w x) +
+      ((-(3 * (↑2 * S.m x ^ (2 - 1) * (S.p x / 4))) - (S.m x * S.p x + S.k x * -(S.k x * S.q x))) * w x +
+        ((fun x => 1 / 4 - 3 * (S.m ^ 2) x) - S.k * S.p) x * deriv w x))
+    x
+hL :
+  HasDerivAt (LAt S w)
+    (-iteratedDeriv 5 w x -
+          (↑2 * S.k x ^ (2 - 1) * S.m x * iteratedDeriv 2 w x + (S.k ^ 2) x * iteratedDeriv (2 + 1) w x) -
+        ((5 * S.m x * S.m x + 5 * S.k x * (S.p x / 4) + (1 + S.k x * S.p x) / 4) * deriv w x +
+          ((fun y => 5 * S.k y) * S.m + fun x => S.q x / 4) x * iteratedDeriv 2 w x) +
+      ((-(3 * (↑2 * S.m x ^ (2 - 1) * (S.p x / 4))) - (S.m x * S.p x + S.k x * -(S.k x * S.q x))) * w x +
+        ((fun x => 1 / 4 - 3 * (S.m ^ 2) x) - S.k * S.p) x * deriv w x))
+    x
+hcA :
+  HasDerivAt (cAt S D α w)
+    (cA (S.k x) (S.m x) (u0j D α x 0 + w x) (u0j D α x 1 + deriv w x) (u0j D α x 2) +
+      cU1 (S.k x) (u0j D α x 0 + w x) (u0j D α x 1 + deriv w x) * iteratedDeriv 2 w x)
+    x
+hNl : HasDerivAt (NlowAt S D α w) (deriv (NlowAt S D α w) x) x
+hN :
+  HasDerivAt (NAt S D α w)
+    ((cA (S.k x) (S.m x) (u0j D α x 0 + w x) (u0j D α x 1 + deriv w x) (u0j D α x 2) +
+            cU1 (S.k x) (u0j D α x 0 + w x) (u0j D α x 1 + deriv w x) * iteratedDeriv 2 w x) *
+          iteratedDeriv 4 w x +
+        cAt S D α w x * iteratedDeriv 5 w x +
+      deriv (NlowAt S D α w) x)
+    x
+hP : HasDerivAt (PhiF S D α) (deriv (PhiF S D α) x) x
+hM : HasDerivAt (MAt S D α a b β (uOf D α w)) (deriv (MAt S D α a b β (uOf D α w)) x) x
+hR :
+  HasDerivAt (wRHS1 S D α a b β w)
+    (-iteratedDeriv 5 w x -
+                (↑2 * S.k x ^ (2 - 1) * S.m x * iteratedDeriv 2 w x + (S.k ^ 2) x * iteratedDeriv (2 + 1) w x) -
+              ((5 * S.m x * S.m x + 5 * S.k x * (S.p x / 4) + (1 + S.k x * S.p x) / 4) * deriv w x +
+                ((fun y => 5 * S.k y) * S.m + fun x => S.q x / 4) x * iteratedDeriv 2 w x) +
+            ((-(3 * (↑2 * S.m x ^ (2 - 1) * (S.p x / 4))) - (S.m x * S.p x + S.k x * -(S.k x * S.q x))) * w x +
+              ((fun x => 1 / 4 - 3 * (S.m ^ 2) x) - S.k * S.p) x * deriv w x) +
+          deriv (PhiF S D α) x +
+        ((cA (S.k x) (S.m x) (u0j D α x 0 + w x) (u0j D α x 1 + deriv w x) (u0j D α x 2) +
+                cU1 (S.k x) (u0j D α x 0 + w x) (u0j D α x 1 + deriv w x) * iteratedDeriv 2 w x) *
+              iteratedDeriv 4 w x +
+            cAt S D α w x * iteratedDeriv 5 w x +
+          deriv (NlowAt S D α w) x) +
+      deriv (MAt S D α a b β (uOf D α w)) x)
+    x
+⊢ -(wW x * zeta x ^ 2 * deriv w x * iteratedDeriv 5 w x) +
+                                  wW x * zeta x ^ 2 * deriv w x * iteratedDeriv 5 w x * cAt S D α w x -
+                                wW x * zeta x ^ 2 * deriv w x * S.k x * S.m x * iteratedDeriv 2 w x * 2 +
+                              wW x * zeta x ^ 2 * deriv w x * S.k x ^ 2 * S.q x * w x +
+                            wW x * zeta x ^ 2 * deriv w x * S.m x * S.p x * w x * (-5 / 2) -
+                          wW x * zeta x ^ 2 * deriv w x * iteratedDeriv 2 w x *
+                            ((fun y => S.k y * 5) * S.m + fun x => S.q x * (1 / 4)) x +
+                        wW x * zeta x ^ 2 * deriv w x * iteratedDeriv 2 w x *
+                            cU1 (S.k x) (w x + u0j D α x 0) (deriv w x + u0j D α x 1) *
+                          iteratedDeriv 4 w x -
+                      wW x * zeta x ^ 2 * deriv w x * (S.k ^ 2) x * iteratedDeriv 3 w x +
+                    wW x * zeta x ^ 2 * deriv w x * deriv (PhiF S D α) x +
+                  wW x * zeta x ^ 2 * deriv w x *
+                      cA (S.k x) (S.m x) (w x + u0j D α x 0) (deriv w x + u0j D α x 1) (u0j D α x 2) *
+                    iteratedDeriv 4 w x +
+                wW x * zeta x ^ 2 * deriv w x * deriv (NlowAt S D α w) x +
+              wW x * zeta x ^ 2 * deriv w x * deriv (MAt S D α a b β (uOf D α w)) x +
+            wW x * zeta x ^ 2 * deriv w x ^ 2 * (-1 / 4) +
+          wW x * zeta x ^ 2 * deriv w x ^ 2 * S.k x * S.p x * (-3 / 2) -
+        wW x * zeta x ^ 2 * deriv w x ^ 2 * S.m x ^ 2 * 5 +
+      wW x * zeta x ^ 2 * deriv w x ^ 2 * ((fun x => 1 / 4 - (S.m ^ 2) x * 3) - S.k * S.p) x =
+    -(wW x * zeta x ^ 2 * deriv w x * iteratedDeriv 5 w x) +
+                              wW x * zeta x ^ 2 * deriv w x * iteratedDeriv 5 w x * cAt S D α w x -
+                            wW x * zeta x ^ 2 * deriv w x * S.k x * S.m x * iteratedDeriv 2 w x * 7 -
+                          wW x * zeta x ^ 2 * deriv w x * S.k x ^ 2 * iteratedDeriv 3 w x +
+                        wW x * zeta x ^ 2 * deriv w x * S.k x ^ 2 * S.q x * w x +
+                      wW x * zeta x ^ 2 * deriv w x * S.m x * S.p x * w x * (-5 / 2) +
+                    wW x * zeta x ^ 2 * deriv w x * iteratedDeriv 2 w x * S.q x * (-1 / 4) +
+                  wW x * zeta x ^ 2 * deriv w x * iteratedDeriv 2 w x *
+                      cU1 (S.k x) (w x + u0j D α x 0) (deriv w x + u0j D α x 1) *
+                    iteratedDeriv 4 w x +
+                wW x * zeta x ^ 2 * deriv w x * deriv (PhiF S D α) x +
+              wW x * zeta x ^ 2 * deriv w x *
+                  cA (S.k x) (S.m x) (w x + u0j D α x 0) (deriv w x + u0j D α x 1) (u0j D α x 2) *
+                iteratedDeriv 4 w x +
+            wW x * zeta x ^ 2 * deriv w x * deriv (NlowAt S D α w) x +
+          wW x * zeta x ^ 2 * deriv w x * deriv (MAt S D α a b β (uOf D α w)) x +
+        wW x * zeta x ^ 2 * deriv w x ^ 2 * S.k x * S.p x * (-5 / 2) -
+      wW x * zeta x ^ 2 * deriv w x ^ 2 * S.m x ^ 2 * 8
+CWFlow/Hairclip/EI/JoinSplit.lean:203:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.EIJoin.cont_base`:
+  hT
+  hA
+  hb
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hT hA hb in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/EI/JoinSplit.lean:321:4: error: No goals to be solved
+'CWFlow.Hairclip.EIJoin.pointwise' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/JoinSplit.lean:329:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EIJoin.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EIJoin.pointwise' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.EIJoin.ii_orMod' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/JoinSplit.lean:331:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EIJoin.ii_orMod' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EIJoin.ii_orMod' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI/JoinSplit.lean: rc=1 killed=False time=20s lowest_commit=14753MB
+sha_end 91e42f5520e951af406cb5d8a728411c8b56f8549d086f09f6fd5c387b51e8aa  CWFlow/Hairclip/EI/JoinSplit.lean

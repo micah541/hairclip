@@ -1,0 +1,59 @@
+== 2026-11-26T22:08:22-08:00 SAProof/ThmAB.lean run 1
+sha256 start 2610eeda658f67dfc3dfc571962a603a20465d15e5036785e42cbbf8667dd019
+CWFlow.Hairclip.SAProof.ThmAB	4151 modules	2881 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=12 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/SAProof/ThmAB.lean:61:70: error: Expected type must not contain free variables
+  ¬k < 0
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+CWFlow/Hairclip/SAProof/ThmAB.lean:59:2: error: unsolved goals
+case «0»
+K : SAConsts
+N2 HO : Fin 3 → ℝ
+⊢ rsup (K.gp 0) (K.F2 0) (HO 0 + K.Dsrc 0 + (coupOf K.Gh (K.EhVec N2 HO) 0 + ohOf K.kap N2 0) / K.gp 0) =
+    rsup (K.gp ((fun i => i) ⟨0, ⋯⟩)) (K.F2 ((fun i => i) ⟨0, ⋯⟩))
+      (HO ((fun i => i) ⟨0, ⋯⟩) + K.Dsrc ((fun i => i) ⟨0, ⋯⟩) +
+        (coupOf K.Gh (K.EhVec N2 HO) ((fun i => i) ⟨0, ⋯⟩) + ohOf K.kap N2 ((fun i => i) ⟨0, ⋯⟩)) /
+          K.gp ((fun i => i) ⟨0, ⋯⟩))
+CWFlow/Hairclip/SAProof/ThmAB.lean:62:2: error: unsolved goals
+case «1»
+K : SAConsts
+N2 HO : Fin 3 → ℝ
+⊢ rsup (K.gp 1) (K.F2 1) (HO 1 + K.Dsrc 1 + (coupOf K.Gh (K.EhVec N2 HO) 1 + ohOf K.kap N2 1) / K.gp 1) =
+    rsup (K.gp ((fun i => i) ⟨1, ⋯⟩)) (K.F2 ((fun i => i) ⟨1, ⋯⟩))
+      (HO ((fun i => i) ⟨1, ⋯⟩) + K.Dsrc ((fun i => i) ⟨1, ⋯⟩) +
+        (coupOf K.Gh (K.EhVec N2 HO) ((fun i => i) ⟨1, ⋯⟩) + ohOf K.kap N2 ((fun i => i) ⟨1, ⋯⟩)) /
+          K.gp ((fun i => i) ⟨1, ⋯⟩))
+CWFlow/Hairclip/SAProof/ThmAB.lean:69:2: error: unsolved goals
+case «2»
+K : SAConsts
+N2 HO : Fin 3 → ℝ
+⊢ rsup (K.gp 2) (K.F2 2) (HO 2 + K.Dsrc 2 + (coupOf K.Gh (K.EhVec N2 HO) 2 + ohOf K.kap N2 2) / K.gp 2) =
+    rsup (K.gp ((fun i => i) ⟨2, ⋯⟩)) (K.F2 ((fun i => i) ⟨2, ⋯⟩))
+      (HO ((fun i => i) ⟨2, ⋯⟩) + K.Dsrc ((fun i => i) ⟨2, ⋯⟩) +
+        (coupOf K.Gh (K.EhVec N2 HO) ((fun i => i) ⟨2, ⋯⟩) + ohOf K.kap N2 ((fun i => i) ⟨2, ⋯⟩)) /
+          K.gp ((fun i => i) ⟨2, ⋯⟩))
+CWFlow/Hairclip/SAProof/ThmAB.lean:100:11: error: typeclass instance problem is stuck
+  ContinuousAdd ?m.274
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, and third type arguments to `ContinuousAdd` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+CWFlow/Hairclip/SAProof/ThmAB.lean:119:2: error: No goals to be solved
+CWFlow/Hairclip/SAProof/ThmAB.lean:132:44: error: Expected type must not contain free variables
+  ¬i < 0
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+CWFlow/Hairclip/SAProof/ThmAB.lean:150:2: error: No goals to be solved
+'CWFlow.Hairclip.Step3.SA.SA_theorem_ab_of_level' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAProof/ThmAB.lean:153:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.SA_theorem_ab_of_level' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.SA_theorem_ab_of_level' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAProof/ThmAB.lean: rc=1 killed=False time=20s lowest_commit=14747MB
+rc=0
+sha256 end 2610eeda658f67dfc3dfc571962a603a20465d15e5036785e42cbbf8667dd019

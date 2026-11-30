@@ -1,0 +1,10 @@
+- 2026-11-27 00:02 start (WP23a_L2). Read CLAUDE.md, PLAN_CORE_v2 §1, DESIGN_D1, U0_REPORT, L_REPORT/L_LOG, SAD1 sources.
+- 00:09 SAD1/Xi3.lean rc=0 (run 2), sha 246b909f. sstep3, eta3, Xi3, hasDerivAt_Xi2 off brk, integrableOn_Xi3.
+- 00:12 SAD1/DivCut.lean rc=0 (run 3), sha c50276e4 (generated, tools/gen_divcut.py): XiJ, epsF, JetOn, divCut_j_i (6) with the real cutoff; czSplit_0_2/1_2.
+- 00:15 SAD1/DivCut.lean rc=0 (run 4), sha 79960f57: + tInt_j_i (T integrability).
+- 00:21 SAD1/EnergyId.lean rc=0 (run 5), sha f145380c: jetOn_within, lop_of_jets, P/hasDerivAt_P, A_iW + AW_smooth, aJ/zJ/Gj, calG_jets, zetaT0_eq, zetaT1_eq, Rforc_contDiff, energy_id_0, energy_id_1. Finding: elaboration of comp_contDiffOn with Coef.dqB inline times out (isDefEq); fixed by the abstract comp2_contDiffOn (F explicit).
+- 00:23 SAD1/LevelBound.lean rc=0 (run 2), sha f28eafd2: eta_mem, wA_le_om, forcing_le (field-parametric F2), level_bound_0/1 (Step 1 + Step 6 on energy_id_j).
+- 00:29 SAD1/ConvStatement.lean rc=0 (run 1), sha d228cfa2: ConvRampStatement (statement only, G1). tools/int_plus_lint.py: 0 hits on SAD1+SAProof (23 files), 0 on all Hairclip (250).
+- 00:29 SAD1/TimeInt.lean rc=0 (run 1), sha 9502d452: TrBound, tr_quad, tr_prod, tr_add.
+- 00:32 Final pass F (dependency order Xi3, DivCut, EnergyId, LevelBound, ConvStatement, TimeInt, All2): all rc=0, 0 errors, 0 warnings. All2 heavy=[], 2901 MB. int_lint 0/7, token scan 0, int_plus_lint 0 (SAD1+SAProof), numerics_table --strict --lean-dir SAD1: 0 rows 0 FAIL. Existing SAD1 files = WP23a_L snap hashes (unchanged). snap/ + SHA256SUMS.
+- 00:33 L2_REPORT.md written. Next: G1 review of ConvRampStatement; Num-free field-parametric U6 pieces (Lemma L(ii) with Xi, L4 identity); rest waits for d1_export.

@@ -1,0 +1,86 @@
+== 2026-11-28T07:55:44-08:00 SAD1/PW2S33Gen.lean run c2c
+sha256 start 30406dffdd56f205d215f6d8131e448691e89aa06c41e95eff55eb00a805e09d
+CWFlow.Hairclip.SAD1.PW2S33Gen	4235 modules	2953 MB total	mathlib=1665 core=1062 CWFlow=74 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/SAD1/PW2S33Gen.lean:102:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ψ b * w b * X b - ψ a * w a * X a
+in the target expression
+  ∫ (x : ℝ) in a..b,
+      (ψd x * w x + ψ x * wd x - F x) * X x + F x * X x +
+        (ψ x * w x * (2 * (|z2 x| * z3 x ^ 2)) + ψ x * w x * (z2 x * |z2 x| * z4 x)) =
+    (ψ * w * X) b - (ψ * w * X) a
+
+a b : ℝ
+E : Set ℝ
+hab : a ≤ b
+hE : E.Countable
+ψ ψd w wd F Fd k z2 z3 z4 : ℝ → ℝ
+Cw K : ℝ
+cψ : Continuous ψ
+cψd : Continuous ψd
+hψd : ∀ (s : ℝ), HasDerivAt ψ (ψd s) s
+hψ0 : ∀ (s : ℝ), 0 ≤ ψ s
+hψa : ψ a = 0
+hψb : ψ b = 0
+cw : Continuous w
+hw0 : ∀ (s : ℝ), 0 ≤ w s
+hwd : ∀ s ∈ Ioo a b \ E, HasDerivAt w (wd s) s
+mwd : Measurable wd
+hCw : ∀ (s : ℝ), |wd s| ≤ Cw
+cF : Continuous F
+cFd : Continuous Fd
+hFd : ∀ (s : ℝ), HasDerivAt F (Fd s) s
+hFa : F a = 0
+hFb : F b = 0
+mk : Measurable k
+hK : ∀ (s : ℝ), |k s| ≤ K
+hk0 : ∀ (s : ℝ), 0 ≤ k s
+hA : ∀ s ∈ Ioo a b, |ψd s * w s + ψ s * wd s - F s| ≤ √(ψ s) * k s
+hz2c : ContinuousOn z2 (Icc a b)
+hz3c : ContinuousOn z3 (Icc a b)
+hz4c : ContinuousOn z4 (Icc a b)
+hz2d : ∀ s ∈ Ioo a b, HasDerivAt z2 (z3 s) s
+hz3d : ∀ s ∈ Ioo a b, HasDerivAt z3 (z4 s) s
+cma : Continuous fun x => x * |x|
+cz2a : ContinuousOn (fun s => z2 s * |z2 s|) (Icc a b)
+X : ℝ → ℝ := fun s => z2 s * |z2 s| * z3 s
+hXdef : X = fun s => z2 s * |z2 s| * z3 s
+cX : ContinuousOn X (Icc a b)
+iAX : IntervalIntegrable (fun s => (ψd s * w s + ψ s * wd s - F s) * X s) volume a b
+cB : ContinuousOn (fun s => ψ s * w s * (2 * (|z2 s| * z3 s ^ 2)) + ψ s * w s * (z2 s * |z2 s| * z4 s)) (Icc a b)
+iFX : IntervalIntegrable (fun s => F s * X s) volume a b
+hD1 :
+  ∀ s ∈ Ioo a b \ E,
+    HasDerivAt (fun s => ψ s * w s * X s)
+      ((ψd s * w s + ψ s * wd s - F s) * X s + F s * X s +
+        (ψ s * w s * (2 * (|z2 s| * z3 s ^ 2)) + ψ s * w s * (z2 s * |z2 s| * z4 s)))
+      s
+iD1 :
+  IntervalIntegrable
+    (fun s =>
+      (ψd s * w s + ψ s * wd s - F s) * X s + F s * X s +
+        (ψ s * w s * (2 * (|z2 s| * z3 s ^ 2)) + ψ s * w s * (z2 s * |z2 s| * z4 s)))
+    volume a b
+FTC1 :
+  ∫ (x : ℝ) in a..b,
+      (ψd x * w x + ψ x * wd x - F x) * X x + F x * X x +
+        (ψ x * w x * (2 * (|z2 x| * z3 x ^ 2)) + ψ x * w x * (z2 x * |z2 x| * z4 x)) =
+    (ψ * w * X) b - (ψ * w * X) a
+e0 : ψ b * w b * X b - ψ a * w a * X a = 0
+⊢ ∫ (s : ℝ) in a..b, ψ s * w s * (|z2 s| * z3 s ^ 2) ≤
+    1 / 2 * √(∫ (s : ℝ) in a..b, ψ s * z2 s ^ 4) *
+        (√(∫ (s : ℝ) in a..b, k s ^ 2 * z3 s ^ 2) + √(∫ (s : ℝ) in a..b, ψ s * w s ^ 2 * z4 s ^ 2)) +
+      1 / 6 * ∫ (s : ℝ) in a..b, |Fd s| * |z2 s| ^ 3
+'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.s33_gen' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2S33Gen.lean:184:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.s33_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.s33_gen' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2S33Gen.lean: rc=1 killed=False time=20s lowest_commit=14309MB
+rc=0
+sha256 end 30406dffdd56f205d215f6d8131e448691e89aa06c41e95eff55eb00a805e09d

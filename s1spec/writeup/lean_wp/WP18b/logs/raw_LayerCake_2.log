@@ -1,0 +1,43 @@
+== 2026-11-26T21:46:59-08:00 Toolkit2/LayerCake.lean run 2
+sha256 start cb5578756c8088255bd9174d56b2b3017f1fea48381921b69f8c04e16e412bb9
+CWFlow.Hairclip.Toolkit2.LayerCake	4133 modules	2875 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+CWFlow/Hairclip/Toolkit2/LayerCake.lean:135:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in 0..Ts, rexp (-(γ * (b - (b - x)))) * V (b - x)
+in the target expression
+  ∫ (T : ℝ) in 0..Ts, rexp (-(γ * T)) * V (b - T) = ∫ (σ : ℝ) in a..b, rexp (-(γ * (b - σ))) * V σ
+
+V : ℝ → ℝ
+a b γ J s : ℝ
+hab : a ≤ b
+hγ : 0 < γ
+hs : 0 ≤ s
+hV : IntervalIntegrable V volume a b
+hwin : ∀ (τa T : ℝ), a ≤ τa → 0 ≤ T → τa + T ≤ b → ∫ (τ : ℝ) in τa..τa + T, V τ ≤ J + s * T
+Ts : ℝ := b - a
+hTs : 0 ≤ Ts
+x : ℝ → ℝ := fun T => V (b - T)
+hx : IntervalIntegrable x volume 0 Ts
+hwin' : ∀ T ∈ Icc 0 Ts, ∫ (t : ℝ) in 0..T, x t ≤ J + s * T
+hm0 : ∀ T ∈ Icc 0 Ts, 0 ≤ rexp (-(γ * T))
+hmd : ∀ T ∈ Ioo 0 Ts, deriv (fun T => rexp (-(γ * T))) T ≤ 0
+hlc : ∫ (T : ℝ) in 0..Ts, rexp (-(γ * T)) * x T ≤ rexp (-(γ * 0)) * J + s * ∫ (T : ℝ) in 0..Ts, rexp (-(γ * T))
+this : ∫ (x : ℝ) in 0..Ts, rexp (-(γ * (b - (b - x)))) * V (b - x) = ∫ (x : ℝ) in b - Ts..b, rexp (-(γ * (b - x))) * V x
+⊢ ∫ (T : ℝ) in 0..Ts, rexp (-(γ * T)) * V (b - T) = ∫ (σ : ℝ) in a..b, rexp (-(γ * (b - σ))) * V σ
+CWFlow/Hairclip/Toolkit2/LayerCake.lean:110:15: warning: This simp argument is unused:
+  sub_sub_cancel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_self] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.Toolkit2.exp_window_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Toolkit2/LayerCake.lean:157:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Toolkit2.exp_window_le' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Toolkit2.exp_window_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/Toolkit2/LayerCake.lean: rc=1 killed=False time=20s lowest_commit=14756MB
+rc=0
+sha256 end cb5578756c8088255bd9174d56b2b3017f1fea48381921b69f8c04e16e412bb9

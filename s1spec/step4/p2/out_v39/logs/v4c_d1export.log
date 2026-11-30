@@ -1,0 +1,79 @@
+--- ['d1_export.py']: rc 0 (11.5s)
+maxrss MB 85.578125
+re-imported replay v2 == CONV_FIX2 d1_tree_v2.json (targets, fields, nodes, zones, FC-2, deltas, bc): OK
+F1 note: F1/O/a0 export lit 1.0000027902444e0 != replay lit 1.0000027902445e0 (the replay rounded arb(v) at prec 45 first: its literal is one 14th digit higher)
+F1 note: F1/ramp/a2 export lit 4.0000005000115e0 != replay lit 4.0000005000116e0 (the replay rounded arb(v) at prec 45 first: its literal is one 14th digit higher)
+F1 note: F1/ramp/b1 export lit 3.0000003750029e0 != replay lit 3.000000375003e0 (the replay rounded arb(v) at prec 45 first: its literal is one 14th digit higher)
+F1: 32 fields
+ramp cells built: N = 1200
+F2 ramp: 20 fields
+F3 side a: A 1.0450335166041e2 Af/log2 2.3534577907201e0 B 9.8724707387757e-1 C 9.8724707378767e-2
+F3 side b: A 7.6454044284114e2 Af/log2 0 B 3.9376093442052e0 C 3.9376093439017e-1
+F3 point fidelity (201 points, Lean decomposition vs replay cellvals, exact ln 2): rel in [1.118e-14, 9.165e-12]
+F3 sup: 512 cells [858.527153893518 +/- 1.39e-13] ; 64 cells (chain cover) [928.450021963782 +/- 4.37e-13]
+F3: 8.5852715389352e2 Ytilde_O 9.2845002681298e2 {'ok': True, 'room': '8.1445e-02'}
+F4: 9 fields
+families {'F1': 32, 'F2': 25, 'F3': 1, 'F4': 9, 'F5': 4, 'F6': 3, 'F7': 3}  worst margin vs U0 v2 literal: 0.999999999999909 (F4/outer/1/cls13/sup_w2_over_Theta)
+inputs: 44, pinned in manifest_v38 (asserted): 17, unpinned: 27
+maxrss MB 108.578125
+wrote /home/claude/s1spec/step4/p2/v39/scratch/v4c_d1export/out/d1_export.json
+
+--- ['d1_replay_v3.py']: rc 0 (2.4s)
+': True, 'ratio': 0.001820091306681093, 'Yo_over_Ytilde_O': 0.9315761510413552}
+ramp coefficient excess delta (Lean / chain - 1): {'q/0/0': '2.61e-13', 'topJ/0': '1.60e-13', 'cls/0/(0, 1)': '1.14e-13', 'cls/0/(0, 2)': '1.12e-13', 'q/1/0': '2.88e-13', 'q/1/1': '1.34e-11', 'topJ/1': '1.36e-13', 'cls/1/(1, 2)': '1.44e-13', 'cls/1/(1, 3)': '5.30e-14'}
+v2 eR(Lean) - e_need(n1 ramp.e) = 7.000e-26
+v2 F5 G (restricted Lean domain): {0: '1.9538373523638e-14', 1: '1.1862371793419e-9', 2: '5.4012672378048e-5', 3: '1.6394134304207e0'}  ratio to G_old: ['1.000006239', '1.000004680', '1.000003118', '1.000001560']
+d1_export substitution: 77 fields (F1 via sup_lit, F2-F7 via field); all tree fields = export literals
+target gp0                        >=  ok=True replay 2.429264248820644e-01 lit 2.42926424639e-1 margin 1.000000001001
+target Dsrc0                      <=  ok=True replay 1.808649164264519e-07 lit 1.80864916607e-7 margin 1.000000000998
+target Ds0                        <=  ok=True replay 8.738272649235761e-10 lit 8.73827265793e-10 margin 1.000000000995
+target D_window_const0<=Dsrc0     <=  ok=True replay 1.772688755915253e-07 lit 1.80864916607e-7 margin 1.020285800333
+target F2_0                       <=  ok=True replay 3.593123915418098e-13 lit 3.59312391902e-13 margin 1.000000001002
+target retained0>=rExp            >=  ok=True replay 1.249999999999886e+00 lit 1.249e0 margin 1.000800640512
+target gp1                        >=  ok=True replay 2.410645469955028e-01 lit 2.41064546754e-1 margin 1.000000001002
+target Dsrc1                      <=  ok=True replay 9.829939347202887e-05 lit 9.82993935697e-5 margin 1.000000000994
+target Ds1                        <=  ok=True replay 5.260200362039223e-08 lit 5.26020036728e-8 margin 1.000000000996
+target D_window_const1<=Dsrc1     <=  ok=True replay 9.808141149763791e-05 lit 9.82993935697e-5 margin 1.002222460594
+target F2_1                       <=  ok=True replay 3.819774929110465e-13 lit 3.81977493293e-13 margin 1.000000001000
+target retained1>=rExp            >=  ok=True replay 1.249999999999716e+00 lit 1.249e0 margin 1.000800640512
+target G10                        <=  ok=True replay 5.917778133461979e-01 lit 5.91777813938e-1 margin 1.000000001000
+target kap00                      <=  ok=True replay 5.842510557866120e-09 lit 5.84251056371e-9 margin 1.000000001000
+target kap01                      <=  ok=True replay 1.702823514828258e-09 lit 1.70282351654e-9 margin 1.000000001005
+target kap02                      <=  ok=True replay 0.000000000000000e+00 lit 1.0e-20 margin None
+target kap10                      <=  ok=True replay 4.983012327815538e-11 lit 4.9830123328e-11 margin 1.000000001000
+target kap11                      <=  ok=True replay 3.436377380468874e-08 lit 3.43637738391e-8 margin 1.000000001001
+target kap12                      <=  ok=True replay 6.787048553723181e-10 lit 6.78704856051e-10 margin 1.000000001000
+target F7_U60<=5.0e-2             <=  ok=True replay 1.299556517395107e-02 lit 5.0e-2 margin 3.847466372622
+target F7_U350<=8.0e-2            <=  ok=True replay 7.916870092930578e-02 lit 8.0e-2 margin 1.010500350024
+target F7_U700<=1.62e-1           <=  ok=True replay 1.610604292673312e-01 lit 1.62e-1 margin 1.005833653474
+G0 targets: {'0': True, '1': True}  crude zones: {'0': {'rise_40_50': True, 'S33_50_60': True, 'rise_175_250': True, 'chi_250_350': True, 'plateau_60_175': True, 'O_350_700': True}, '1': {'rise_40_50': True, 'S33_50_60': True, 'rise_175_250': True, 'chi_250_350': False, 'plateau_60_175': True, 'O_350_700': True}}  crude or F3 field: {'0': {'rise_40_50': True, 'S33_50_60': True, 'rise_175_250': True, 'chi_250_350': True, 'plateau_60_175': True, 'O_350_700': True}, '1': {'rise_40_50': True, 'S33_50_60': True, 'rise_175_250': True, 'chi_250_350': True, 'plateau_60_175': True, 'O_350_700': True}}
+FC-2 max |rel| replay vs chain: 3.819e-10 (asm/1/foot)
+maxrss MB 85.6015625
+wrote /home/claude/s1spec/step4/p2/v39/scratch/v4c_d1export/out/d1_tree_v3.json
+
+--- check ['tools_tagcheck.py'] (original script, original outputs): rc 0 (0.1s)
+tags checked: 77, bad: 0
+
+--- check ['tools_margins.py'] (original script, original outputs): rc 0 (0.0s)
+-02  change +0.000e+00  room/pad 10500350.0240 ok=True
+F7_U60<=5.0e-2           <=  room v3 2.8475e+00  room v2 2.8475e+00  change +0.000e+00  room/pad 2847466372.6220 ok=True
+F7_U700<=1.62e-1         <=  room v3 5.8337e-03  room v2 5.8337e-03  change +0.000e+00  room/pad 5833653.4740 ok=True
+G10                      <=  room v3 1.0000e-09  room v2 1.0000e-09  change +0.000e+00  room/pad 1.0000 ok=True
+gp0                      >=  room v3 1.0010e-09  room v2 1.0010e-09  change +0.000e+00  room/pad 1.0010 ok=True
+gp1                      >=  room v3 1.0020e-09  room v2 1.0020e-09  change +0.000e+00  room/pad 1.0020 ok=True
+kap00                    <=  room v3 1.0000e-09  room v2 1.0000e-09  change -7.257e-14  room/pad 1.0000 ok=True
+kap01                    <=  room v3 1.0050e-09  room v2 1.0050e-09  change -1.556e-13  room/pad 1.0050 ok=True
+kap02                    replay 0.000000000000000e+00 (lit 1.0e-20) ok=True
+kap10                    <=  room v3 1.0000e-09  room v2 1.0000e-09  change -3.311e-14  room/pad 1.0000 ok=True
+kap11                    <=  room v3 1.0010e-09  room v2 1.0010e-09  change -9.865e-14  room/pad 1.0010 ok=True
+kap12                    <=  room v3 1.0000e-09  room v2 1.0000e-09  change -1.560e-13  room/pad 1.0000 ok=True
+retained0>=rExp          >=  room v3 8.0064e-04  room v2 8.0064e-04  change +0.000e+00  room/pad 800640.5120 ok=True
+retained1>=rExp          >=  room v3 8.0064e-04  room v2 8.0064e-04  change +0.000e+00  room/pad 800640.5120 ok=True
+
+out/work/d1_tree_v2_reimport.json: REPRODUCED; scratch raw sha 19831ae8f526da28cbb873e5760469b34da110e195500686e857e6b14c781b8b; accepted timing leaves 0; other 0
+   accepted (timing / sort order): []
+out/d1_export.json: REPRODUCED; scratch raw sha 85aa640d16b2a40093aeaa935237c90a63964fdae310286ae6a468f20f613d40; accepted timing leaves 1; other 0
+   accepted (timing / sort order): ['pins/unpinned/<sorted path list: order only>']
+out/d1_tree_v3.json: REPRODUCED; scratch raw sha 5db977f4bb2e438bca5f2524488d89eeb3154af21a7f90b12856b526294013e9; accepted timing leaves 0; other 0
+   accepted (timing / sort order): []
+STAGE v4c_d1export REPRODUCED (inputs match: True)

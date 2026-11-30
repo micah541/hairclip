@@ -1,0 +1,250 @@
+== 2026-11-25T07:44:06-08:00 WP21S compile CWFlow/Hairclip/EIS/Print.lean run 1
+sha256_start 1b8dbbf406ee6c59df333163ea0f28ede7b25536b43acbe7e8157a91b43359cd
+CWFlow.Hairclip.EIS.Print	4162 modules	2890 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=21 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+def CWFlow.Hairclip.EIS.sZ : EIC → (EISup → ℝ) :=
+fun C P => (max P.sI2r (C.S1V / 32))
+def CWFlow.Hairclip.EIS.sOR : EIC → ℝ :=
+fun C => ((C.S1V / 54.75) + ((35 / 48) * C.S0V))
+def CWFlow.Hairclip.EIS.sg1 : EIC → (EISup → ℝ) :=
+fun C P => (max (sZ C P) P.S2r)
+def CWFlow.Hairclip.EIS.sG : EIC → (EISup → ℝ) :=
+fun C P => (max (max (sZ C P) (sOR C)) (P.S2r + ((35 / 96) * P.S1r)))
+def CWFlow.Hairclip.EIS.S1z : EIC → (EINorms → (EISup → ℝ)) :=
+fun C N P => (√(N.V1 * ((2 * C.KWIR) * N.V2)) + ((35 / 96) * P.S1r))
+def CWFlow.Hairclip.EIS.S2z : EIC → (EINorms → (EISup → ℝ)) :=
+fun C N P => ((√(N.V2 * ((2 * C.KWIR) * N.V3)) + ((2 * (35 / 96)) * P.S2r)) + (C.Z2i * P.S1r))
+def CWFlow.Hairclip.EIS.DV : EIC → (EINorms → ℝ) :=
+fun C N => ((N.V4 + (C.two_PSI1 * N.V3)) + (C.PSI2 * N.V2))
+def CWFlow.Hairclip.EIS.cbar : EIC → ℝ :=
+fun C => (max (max C.ZA_c C.ZB_c) C.IR_c)
+def CWFlow.Hairclip.EIS.C1 : EIC → (EISup → ℝ) :=
+fun C P => ((max (max C.ZA_c_a C.ZB_c_a) C.IR_c_a) + ((max (max C.ZA_c_b C.ZB_c_b) C.IR_c_b) * (sg1 C P)))
+def CWFlow.Hairclip.EIS.RQ : EIC → (EINorms → (EISup → ℝ)) :=
+fun C N P =>
+  ((C.IR_c * ((((C.k4_1 * N.D4) + (C.k4_2 * N.W3)) + (C.k4_3 * N.B)) + (C.k4_4 * N.W1))) +
+    ((C.IR_c_a + (C.IR_c_b * P.S2r)) * (((C.k3_1 * N.W3) + (C.k3_2 * N.B)) + (C.k3_3 * N.W1))))
+def CWFlow.Hairclip.EIS.C0W : EIC → (EINorms → (EISup → ℝ)) :=
+fun C N P => ((C.C0P * P.Sall34) + (C.C0Hb * N.V0))
+def CWFlow.Hairclip.EIS.Fn : EIC → (ℝ → ℝ) :=
+fun C al => (((C.FN0 * al) + (C.FN1 * (al ^ 2))) + (C.C3 * (al ^ 3)))
+def CWFlow.Hairclip.EIS.FnW : EIC → (ℝ → ℝ) :=
+fun C al => (((C.FNW0 * al) + (C.FNW1 * (al ^ 2))) + (C.FNW2 * (al ^ 3)))
+def CWFlow.Hairclip.EIS.FnWd : EIC → (ℝ → ℝ) :=
+fun C al => (((C.FNWd0 * al) + (C.FNWd1 * (al ^ 2))) + (C.FNWd2 * (al ^ 3)))
+def CWFlow.Hairclip.EIS.ABs : EIC → (ℝ → (EISup → ℝ)) :=
+fun C al P =>
+  (((((C.SF_ab_0 + (C.SF_ab_al * al)) * P.S0s) + (C.SF_ab_1 * P.sI1r)) + (C.SF_ab_2 * P.sI2r)) + (C.SF_ab_3 * P.supv2))
+def CWFlow.Hairclip.EIS.BTs : EIC → (ℝ → (EISup → ℝ)) :=
+fun C al P =>
+  (((((C.SF_beta_0 + (C.SF_beta_al * al)) * P.S0s) + (C.SF_beta_1 * P.sI1r)) + (C.SF_beta_2 * P.sI2r)) +
+    (C.SF_beta_3 * P.supv2))
+def CWFlow.Hairclip.EIS.ABx : EIC → (ℝ → (EINorms → (EISup → ℝ))) :=
+fun C al N P => (((((C.CAB0 + C.CAB0_dlead) + (C.MAB * al)) * N.A) + (C.QAB * (Qs N))) + (ABs C al P))
+def CWFlow.Hairclip.EIS.BTx : EIC → (ℝ → (EINorms → (EISup → ℝ))) :=
+fun C al N P => (((((C.BETA0 + C.BETA0_dlead) + (C.BETA1 * al)) * N.A) + (C.QB * (Qs N))) + (BTs C al P))
+def CWFlow.Hairclip.EIS.ABc : EIC → (ℝ → ℝ) :=
+fun C al => (C.PHIAB * (Fn C al))
+def CWFlow.Hairclip.EIS.BTc : EIC → (ℝ → ℝ) :=
+fun C al => (C.BETAF * (Fn C al))
+def CWFlow.Hairclip.EIS.AB : EIC → (ℝ → (EINorms → (EISup → ℝ))) :=
+fun C al N P => ((ABx C al N P) + (ABc C al))
+def CWFlow.Hairclip.EIS.np3 : EIC → (ℝ → ℝ) :=
+fun C al => (C.NP3 + ((2 * al) * C.NH2))
+def CWFlow.Hairclip.EIS.EAt : EIC → (EINorms → (EISup → ℝ)) :=
+fun C N P =>
+  (((((max (max C.ZA_EA0 C.ZB_EA0) C.IR_EA0) * N.V0) + ((C.RWR * C.IR_EA1) * N.A)) + (C.hEA1 * P.sw16)) +
+    (C.HEA1 * N.V0))
+def CWFlow.Hairclip.EIS.I0 : EIC → (ℝ → (EINorms → (EISup → ℝ))) :=
+fun C al N P =>
+  ((((((((((((((((C.AF * (N.W1 ^ 2)) + (C.BF * (N.B ^ 2))) + ((cbar C) * (N.V2 ^ 2))) +
+                            (((C1 C P) + (C.two_PSI1 * (cbar C))) * (N.V1 * N.V2))) +
+                          (((C.PSI1 * (C1 C P)) + (C.PSI2 * (cbar C))) * (N.V0 * N.V2))) +
+                        (N.V0 * (RQ C N P))) +
+                      ((N.V1 + (C.KAP_Z1 * N.V0)) *
+                        (((((((((max C.ZA_d010 C.ZB_d010) * N.V2) + ((max C.ZA_d100 C.ZB_d100) * N.V1)) +
+                                    ((max C.ZA_A1 C.ZB_A1) * N.V0)) +
+                                  (((max C.ZA_d200 C.ZB_d200) * (sZ C P)) * N.V1)) +
+                                (((max C.ZA_d110 C.ZB_d110) * (sZ C P)) * N.V2)) +
+                              (((max C.ZA_d300 C.ZB_d300) * ((sZ C P) ^ 2)) * N.V1)) +
+                            (C.hA0 * P.sw16)) +
+                          (C.HA0 * N.V0)))) +
+                    (((N.V1 + (C.KAP_IR * N.V0)) * C.RWR) *
+                      (((((((C.IR_d010 * N.W3) + (C.IR_d100 * N.B)) + (C.IR_A1 * N.W1)) + (C.IR_A0 * N.A)) +
+                            ((C.IR_d200 * P.S2r) * N.B)) +
+                          ((C.IR_d110 * P.S2r) * N.W3)) +
+                        ((C.IR_d300 * (P.S2r ^ 2)) * N.B)))) +
+                  (N.V0 * (C0W C N P))) +
+                (((AB C al N P) * C.T0) * (N.V0 ^ 2))) +
+              ((((AB C al N P) * C.TC0) * C.QUF) * (N.W1 ^ 2))) +
+            ((((ABx C al N P) * al) * C.NAB) * N.V0)) +
+          (((BTx C al N P) * (np3 C al)) * N.V0)) +
+        (((ABx C al N P) * C.NP12) * N.V0)) +
+      ((AB C al N P) *
+        (((max (max C.ZA_DQ0 C.ZB_DQ0) C.IR_DQ0) * (N.V0 * N.V1)) +
+          ((max (max C.ZA_DQ1 C.ZB_DQ1) C.IR_DQ1) * (N.V0 ^ 2))))) +
+    (((AB C al N P) * N.V0) * (EAt C N P)))
+def CWFlow.Hairclip.EIS.L0 : EIC → (ℝ → (EINorms → ℝ)) :=
+fun C al N =>
+  (((((FnW C al) * (N.V1 + (C.KAP * N.V0))) + ((((ABc C al) * al) * C.NAB) * N.V0)) +
+      (((BTc C al) * (np3 C al)) * N.V0)) +
+    (((ABc C al) * C.NP12) * N.V0))
+def CWFlow.Hairclip.EIS.SigmaZ : EIC → (EINorms → (EISup → ℝ)) :=
+fun C N P =>
+  ((((((((((((((((((((max C.ZA_d010 C.ZB_d010) * N.V3) +
+                                      (((max C.ZA_d010_a C.ZB_d010_a) + (max C.ZA_d100 C.ZB_d100)) * N.V2)) +
+                                    (((max C.ZA_d010_b C.ZB_d010_b) * (sZ C P)) * N.V2)) +
+                                  ((max C.ZA_d100_a C.ZB_d100_a) * N.V1)) +
+                                (((max C.ZA_d100_b C.ZB_d100_b) * (sZ C P)) * N.V1)) +
+                              (((2 * (max C.ZA_d200 C.ZB_d200)) * (sZ C P)) * N.V2)) +
+                            (((max C.ZA_d200_a C.ZB_d200_a) * (sZ C P)) * N.V1)) +
+                          (((max C.ZA_d200_b C.ZB_d200_b) * ((sZ C P) ^ 2)) * N.V1)) +
+                        (((max C.ZA_d110 C.ZB_d110) * (sG C P)) * ((3 * N.V3) + (C.PSI1 * N.V2)))) +
+                      (((max C.ZA_d110 C.ZB_d110) * (sZ C P)) * N.V3)) +
+                    (((max C.ZA_d110_a C.ZB_d110_a) * (sZ C P)) * N.V2)) +
+                  (((max C.ZA_d110_b C.ZB_d110_b) * ((sZ C P) ^ 2)) * N.V2)) +
+                (((3 * (max C.ZA_d300 C.ZB_d300)) * ((sZ C P) ^ 2)) * N.V2)) +
+              (((max C.ZA_d300_a C.ZB_d300_a) * ((sZ C P) ^ 2)) * N.V1)) +
+            (((max C.ZA_d300_b C.ZB_d300_b) * ((sZ C P) ^ 3)) * N.V1)) +
+          ((max C.ZA_A1 C.ZB_A1) * N.V1)) +
+        ((max C.ZA_B1 C.ZB_B1) * N.V0)) +
+      (C.hB0 * P.sw16)) +
+    (C.HB0 * N.V0))
+def CWFlow.Hairclip.EIS.R5 : EIC → (EINorms → (EISup → ℝ)) :=
+fun C N P =>
+  (((((((((((((((((C.IR_d010 * N.D4) + ((C.IR_d010_a + C.IR_d100) * N.W3)) + ((C.IR_d010_b * P.S2r) * N.W3)) +
+                              (C.IR_d100_a * N.B)) +
+                            ((C.IR_d100_b * P.S2r) * N.B)) +
+                          (((2 * C.IR_d200) * P.S2r) * N.W3)) +
+                        ((C.IR_d200_a * P.S2r) * N.B)) +
+                      ((C.IR_d200_b * (P.S2r ^ 2)) * N.B)) +
+                    (C.IR_d110 * (((S1z C N P) * N.D4) + ((S2z C N P) * N.W3)))) +
+                  ((C.IR_d110_a * P.S2r) * N.W3)) +
+                ((C.IR_d110_b * (P.S2r ^ 2)) * N.W3)) +
+              (((3 * C.IR_d300) * (P.S2r ^ 2)) * N.W3)) +
+            ((C.IR_d300_a * (P.S2r ^ 2)) * N.B)) +
+          ((C.IR_d300_b * (P.S2r ^ 3)) * N.B)) +
+        (C.IR_A1 * N.B)) +
+      (C.IR_B1 * N.W1)) +
+    (C.IR_B0 * N.A))
+def CWFlow.Hairclip.EIS.I2 : EIC → (ℝ → (EINorms → (EISup → ℝ))) :=
+fun C al N P =>
+  ((((((((((((((((C.E1 * (N.V1 * N.V2)) + (C.E0 * (N.V0 * N.V2))) +
+                              (((((C.CF0 * N.D4) + (C.CF1 * N.W3)) + (C.CF2 * N.B)) + (C.CF3 * N.W1)) * (DV C N))) +
+                            (((cbar C) * N.V4) * (DV C N))) +
+                          (((C1 C P) * N.V3) * (DV C N))) +
+                        ((RQ C N P) * (DV C N))) +
+                      ((SigmaZ C N P) * (DV C N))) +
+                    ((C.RWR * (R5 C N P)) * (DV C N))) +
+                  ((C0W C N P) * (DV C N))) +
+                ((AB C al N P) *
+                  (((C.T2 * (N.V2 ^ 2)) + ((2 * C.Q2B) * (N.V1 * N.V2))) +
+                    ((C.Q2B * N.V0) * (N.V3 + (C.PSI1 * N.V2)))))) +
+              (((((AB C al N P) * C.TC2) * C.QUF) * N.W1) * (DV C N))) +
+            ((((ABx C al N P) * al) * C.NAB) * (DV C N))) +
+          (((BTx C al N P) * (np3 C al)) * (DV C N))) +
+        (((ABx C al N P) * C.NP12) * (DV C N))) +
+      (((AB C al N P) *
+          (((max (max C.ZA_DQ0 C.ZB_DQ0) C.IR_DQ0) * N.V1) + ((max (max C.ZA_DQ1 C.ZB_DQ1) C.IR_DQ1) * N.V0))) *
+        (DV C N))) +
+    (((AB C al N P) * (EAt C N P)) * (DV C N)))
+def CWFlow.Hairclip.EIS.L2 : EIC → (ℝ → (EINorms → ℝ)) :=
+fun C al N =>
+  (((((FnWd C al) + (((ABc C al) * al) * C.NAB)) + ((BTc C al) * (np3 C al))) + ((ABc C al) * C.NP12)) * (DV C N))
+def CWFlow.Hairclip.EIS.ModBounds : EIC → (ℝ → (ℝ → (ℝ → (ℝ → (EINorms → (EISup → Prop)))))) :=
+fun C α a b β N P => ((√((a ^ 2) + (b ^ 2)) ≤ (AB C |α| N P)) ∧ (|β| ≤ ((BTx C |α| N P) + (BTc C |α|))))
+def CWFlow.Hairclip.EIS.wRHS1 : Shrinker → (Step3.SlowData → (ℝ → (ℝ → (ℝ → (ℝ → ((ℝ → ℝ) → (ℝ → ℝ))))))) :=
+fun S D α a b β w y =>
+  ((((GraphOp.LAt S w y) + (GraphOp.PhiF S D α y)) + (GraphOp.NAt S D α w y)) + (GraphOp.MAt S D α a b β (uOf D α w) y))
+def CWFlow.Hairclip.EIS.vtau : Shrinker → (Step3.SlowData → (ℝ → (ℝ → (ℝ → (ℝ → ((ℝ → ℝ) → (ℝ → ℝ))))))) :=
+fun S D α a b β w x => ((Step3.zeta x) * (deriv (wRHS1 S D α a b β w) x))
+def CWFlow.Hairclip.EIS.D2v : (ℝ → ℝ) → (ℝ → ℝ) :=
+fun w x =>
+  (((iteratedDeriv 4 (Step3.vOf w) x) - ((2 * (Step3.dpsi x)) * (iteratedDeriv 3 (Step3.vOf w) x))) +
+    ((((Step3.dpsi x) ^ 2) - (K6.psiP2 x)) * (iteratedDeriv 2 (Step3.vOf w) x)))
+def CWFlow.Hairclip.EIS.pair0 : Shrinker → (Step3.SlowData → (ℝ → (ℝ → (ℝ → (ℝ → ((ℝ → ℝ) → ℝ)))))) :=
+fun S D α a b β w => (∫ (x : ℝ) in Step3.xIR0..Step3.xOR1, (((Step3.wW x) * (Step3.vOf w x)) * (vtau S D α a b β w x)))
+def CWFlow.Hairclip.EIS.pair2 : Shrinker → (Step3.SlowData → (ℝ → (ℝ → (ℝ → (ℝ → ((ℝ → ℝ) → ℝ)))))) :=
+fun S D α a b β w => (∫ (x : ℝ) in Step3.xIR0..Step3.xOR1, (((Step3.wW x) * (D2v w x)) * (vtau S D α a b β w x)))
+def CWFlow.Hairclip.EIS.orRest : Shrinker → (Step3.SlowData → (ℝ → (ℝ → (ℝ → ((ℝ → ℝ) → (ℝ → ℝ)))))) :=
+fun S D α a b w x =>
+  ((((((-(commG S w x)) - ((GraphOp.cAt S D α w x) * (K4 w x))) - ((deriv (GraphOp.cAt S D α w) x) * (K3 w x))) -
+        (((zj 1 x) * ((a * (Qu S D α w x)) + (b * (Cu S D α w x)))) * (gj w 0 x))) +
+      (((Step3.zeta x) * (c0x' S x)) * (w x))) +
+    (((Step3.zeta x) * ((a * (deriv (EAx S D α w) x)) + (b * (deriv (EBx S D α w) x)))) * (w x)))
+def CWFlow.Hairclip.EIS.K0OR : Shrinker → (Step3.SlowData → (ℝ → (ℝ → (ℝ → ((ℝ → ℝ) → ℝ))))) :=
+fun S D α a b w =>
+  ((∫ (x : ℝ) in Step3.xOR0..Step3.xOR1, (((Step3.wW x) * (Step3.vOf w x)) * (orRest S D α a b w x))) -
+    (∫ (x : ℝ) in Step3.xOR0..Step3.xOR1,
+      ((deriv (fun y => (((Step3.wW y) * (Step3.zeta y)) * (Step3.vOf w y))) x) * (GraphOp.NlowAt S D α w x))))
+def CWFlow.Hairclip.EIS.K2OR : Shrinker → (Step3.SlowData → (ℝ → (ℝ → (ℝ → ((ℝ → ℝ) → ℝ))))) :=
+fun S D α a b w =>
+  (∫ (x : ℝ) in Step3.xOR0..Step3.xOR1,
+    (((Step3.wW x) * (D2v w x)) * ((orRest S D α a b w x) + ((Step3.zeta x) * (deriv (GraphOp.NlowAt S D α w) x)))))
+def CWFlow.Hairclip.EIS.supsV : EIC → (EINorms → EISup) :=
+fun C N =>
+  { S0r := (max (sset0 C N C.K12) (sset0 C N KR16)), S1r := (max (sset1 C N C.K12) (sset1 C N KR16)),
+    S2r := (max (sset2 C N C.K12) (sset2 C N KR16)), sI1r := (sI1V C N), sI2r := (sI2V C N), sw16 := (sset0 C N KR16),
+    S0s := (S0sV C N), supv2 := (supv2V C N),
+    Sall34 :=
+      (max
+        (max
+          (max (max (max (max (sset0 C N C.KREG01) (sset0 C N C.KREG12)) (sset0 C N C.KREG24)) (sset0 C N C.KREG48))
+            (sset0 C N C.KREG812))
+          (sset0 C N KR16))
+        (S0sV C N)) }
+def CWFlow.Hairclip.EIS.EI_hair_statement : Prop :=
+∀ (S : Shrinker) (D : Step3.SlowData) (B : (Finset ℝ)),
+  ((NumEI S D B) →
+    (((-2.25) ≤ S.sigmaTip) →
+      ((S.sigmaTip ≤ (-2.249)) →
+        (∀ (α a b β : ℝ) (w : (ℝ → ℝ)) (P : EISup),
+          ((EIReg D B w) →
+            ((SupHyp w P) →
+              ((EIBox S α w) →
+                ((BeBox eiC w) →
+                  ((KUBox S D α w) →
+                    ((ModBounds eiC α a b β (normsOf S w) P) →
+                      (((pair0 S D α a b β w) ≤
+                          (((((-(eiC.MU1 * ((normsOf S w).V0 ^ 2))) - ((1 / 2) * ((normsOf S w).V2 ^ 2))) +
+                                (I0 eiC |α| (normsOf S w) P)) +
+                              (L0 eiC |α| (normsOf S w))) +
+                            (K0OR S D α a b w))) ∧
+                        ((pair2 S D α a b β w) ≤
+                          (((((-((1 / 2) * ((normsOf S w).V4 ^ 2))) - (eiC.MU2 * ((normsOf S w).V2 ^ 2))) +
+                                (I2 eiC |α| (normsOf S w) P)) +
+                              (L2 eiC |α| (normsOf S w))) +
+                            (K2OR S D α a b w))))))))))))))
+def CWFlow.Hairclip.EIS.interp_statement : Prop :=
+∀ (S : Shrinker) (D : Step3.SlowData) (B : (Finset ℝ)) (C : EIC) (w : (ℝ → ℝ)),
+  ((NumEIW S C) →
+    ((EIReg D B w) →
+      (((-2.25) ≤ S.sigmaTip) →
+        ((S.sigmaTip ≤ (-2.249)) →
+          (((normsOf S w).W1 ≤ √((normsOf S w).A * ((normsOf S w).B + (C.c1 * (normsOf S w).A)))) ∧
+            (((normsOf S w).W3 ≤ √((normsOf S w).B * ((normsOf S w).D4 + (C.c1 * (normsOf S w).B)))) ∧
+              (((normsOf S w).V1 ≤ √((normsOf S w).V0 * ((normsOf S w).V2 + (C.C1W * (normsOf S w).V0)))) ∧
+                ((normsOf S w).V3 ≤ √((normsOf S w).V2 * ((normsOf S w).V4 + (C.C1W * (normsOf S w).V2)))))))))))
+def CWFlow.Hairclip.EIS.derivedSups_statement : Prop :=
+∀ (S : Shrinker) (D : Step3.SlowData) (B : (Finset ℝ)) (C : EIC) (w : (ℝ → ℝ)),
+  ((NumEIW S C) →
+    ((EIReg D B w) → (((-2.25) ≤ S.sigmaTip) → ((S.sigmaTip ≤ (-2.249)) → (SupHyp w (supsV C (normsOf S w)))))))
+def CWFlow.Hairclip.EIS.I3p : EIC → ((Set ℝ) → ((ℝ → ℝ) → ((ℝ → ℝ) → ((ℝ → ℝ) → (ℝ → (ℝ → (ℝ → Prop))))))) :=
+fun C I K0 K2 φ s Cp Sp =>
+  ((0 < s) ∧
+    ((Sp ≤ s) ∧
+      ((∀ τ ∈ I, (0 ≤ (φ τ))) ∧
+        ((∀ᵐ (τ : ℝ),
+            ((τ ∈ I) →
+              (((Step3.muL * (K0 τ)) + ((Step3.muL * Step3.epsI) * (K2 τ))) ≤
+                (((Step3.muL * (C.FLUX0 + (Step3.epsI * C.FLUX2))) - s) + (φ τ))))) ∧
+          (∀ σ ∈ I,
+            (∀ τ ∈ I,
+              ((σ ≤ τ) →
+                ((IntervalIntegrable φ MeasureTheory.volume σ τ) ∧
+                  ((∫ (t : ℝ) in σ..τ, (φ t)) ≤ (Cp + (Sp * (τ - σ))))))))))))
+
+== CWFlow/Hairclip/EIS/Print.lean: rc=0 killed=False time=20s lowest_commit=1756MB
+sha256_end 1b8dbbf406ee6c59df333163ea0f28ede7b25536b43acbe7e8157a91b43359cd
+== 2026-11-25T07:44:27-08:00 done

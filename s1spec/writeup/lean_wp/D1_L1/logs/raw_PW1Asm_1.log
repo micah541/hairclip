@@ -1,0 +1,216 @@
+== 2026-11-27T10:27:48-08:00 SAD1/PW1Asm.lean run 1
+sha256 start 471a1ddb0d3b0eba8c45df57cf0428bc94746c1ff21b37f51d5bee32ebe804a1
+CWFlow.Hairclip.SAD1.PW1Asm	4220 modules	2944 MB total	mathlib=1655 core=1062 CWFlow=75 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/SAD1/PW1Asm.lean:68:2: error(lean.unknownIdentifier): Unknown identifier `continuous_Th.continuousOn.mul`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1Asm.lean:100:45: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+p q YC0 YC1 YC2 U W am : ℝ
+hpq : p ≤ q
+hp : lo ≤ p
+hq : q ≤ hi
+hbc : ContinuousOn (bQ1 B τ' τ) (Icc lo hi)
+hb :
+  ∀ s ∈ Ioo p q,
+    bQ1 B τ' τ s ≤
+      Th s *
+          (YC0 * zJ B τ' τ 0 s ^ 2 + YC1 * zJ B τ' τ 1 s ^ 2 + YC2 * zJ B τ' τ 2 s ^ 2 -
+            (2 * aJ B τ 2 0 s - U) * zJ B τ' τ 3 s ^ 2) +
+        Th s * W * |zJ B τ' τ 2 s| ^ 3
+ham : ∀ s ∈ Ioo p q, am ≤ aJ B τ 2 0 s
+c0 : ContinuousOn (fT B τ' τ 0) (Icc p q)
+c1 : ContinuousOn (fT B τ' τ 1) (Icc p q)
+c2 : ContinuousOn (fT B τ' τ 2) (Icc p q)
+c3 : ContinuousOn (fT B τ' τ 3) (Icc p q)
+cC : ContinuousOn (fC B τ' τ) (Icc p q)
+i0 : IntervalIntegrable (fT B τ' τ 0) volume p q
+i1 : IntervalIntegrable (fT B τ' τ 1) volume p q
+i2 : IntervalIntegrable (fT B τ' τ 2) volume p q
+i3 : IntervalIntegrable (fT B τ' τ 3) volume p q
+iC : IntervalIntegrable (fC B τ' τ) volume p q
+e :
+  ((((YC0 * ∫ (s : ℝ) in p..q, fT B τ' τ 0 s) + YC1 * ∫ (s : ℝ) in p..q, fT B τ' τ 1 s) +
+          YC2 * ∫ (s : ℝ) in p..q, fT B τ' τ 2 s) -
+        (2 * am - U) * ∫ (s : ℝ) in p..q, fT B τ' τ 3 s) +
+      W * ∫ (s : ℝ) in p..q, fC B τ' τ s =
+    ∫ (s : ℝ) in p..q,
+      YC0 * fT B τ' τ 0 s + YC1 * fT B τ' τ 1 s + YC2 * fT B τ' τ 2 s - (2 * am - U) * fT B τ' τ 3 s + W * fC B τ' τ s
+s : ℝ
+hs : s ∈ Ioo p q
+⊢ ?m.940 =
+    YC0 * Th s * zJ B τ' τ 0 s ^ 2 + Th s * YC1 * zJ B τ' τ 1 s ^ 2 + Th s * YC2 * zJ B τ' τ 2 s ^ 2 -
+          Th s * am * zJ B τ' τ 3 s ^ 2 * 2 +
+        Th s * U * zJ B τ' τ 3 s ^ 2 +
+      Th s * W * |zJ B τ' τ 2 s| ^ 3
+CWFlow/Hairclip/SAD1/PW1Asm.lean:78:88: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+p q YC0 YC1 YC2 U W am : ℝ
+hpq : p ≤ q
+hp : lo ≤ p
+hq : q ≤ hi
+hbc : ContinuousOn (bQ1 B τ' τ) (Icc lo hi)
+hb :
+  ∀ s ∈ Ioo p q,
+    bQ1 B τ' τ s ≤
+      Th s *
+          (YC0 * zJ B τ' τ 0 s ^ 2 + YC1 * zJ B τ' τ 1 s ^ 2 + YC2 * zJ B τ' τ 2 s ^ 2 -
+            (2 * aJ B τ 2 0 s - U) * zJ B τ' τ 3 s ^ 2) +
+        Th s * W * |zJ B τ' τ 2 s| ^ 3
+ham : ∀ s ∈ Ioo p q, am ≤ aJ B τ 2 0 s
+c0 : ContinuousOn (fT B τ' τ 0) (Icc p q)
+c1 : ContinuousOn (fT B τ' τ 1) (Icc p q)
+c2 : ContinuousOn (fT B τ' τ 2) (Icc p q)
+c3 : ContinuousOn (fT B τ' τ 3) (Icc p q)
+cC : ContinuousOn (fC B τ' τ) (Icc p q)
+i0 : IntervalIntegrable (fT B τ' τ 0) volume p q
+i1 : IntervalIntegrable (fT B τ' τ 1) volume p q
+i2 : IntervalIntegrable (fT B τ' τ 2) volume p q
+i3 : IntervalIntegrable (fT B τ' τ 3) volume p q
+iC : IntervalIntegrable (fC B τ' τ) volume p q
+e :
+  ((((YC0 * ∫ (s : ℝ) in p..q, fT B τ' τ 0 s) + YC1 * ∫ (s : ℝ) in p..q, fT B τ' τ 1 s) +
+          YC2 * ∫ (s : ℝ) in p..q, fT B τ' τ 2 s) -
+        (2 * am - U) * ∫ (s : ℝ) in p..q, fT B τ' τ 3 s) +
+      W * ∫ (s : ℝ) in p..q, fC B τ' τ s =
+    ∫ (s : ℝ) in p..q,
+      YC0 * fT B τ' τ 0 s + YC1 * fT B τ' τ 1 s + YC2 * fT B τ' τ 2 s - (2 * am - U) * fT B τ' τ 3 s + W * fC B τ' τ s
+s : ℝ
+hs : s ∈ Ioo p q
+⊢ bQ1 B τ' τ s ≤
+    YC0 * fT B τ' τ 0 s + YC1 * fT B τ' τ 1 s + YC2 * fT B τ' τ 2 s - (2 * am - U) * fT B τ' τ 3 s + W * fC B τ' τ s
+CWFlow/Hairclip/SAD1/PW1Asm.lean:115:13: error: don't know how to synthesize implicit argument `u`
+  @ContinuousOn.intervalIntegrable_of_Icc ℝ normedAddCommGroup volume locallyFinite_volume
+    ((fun x => ?m.221) * fT B τ' τ 2) p q hpq (ContinuousOn.mul continuousOn_const c2)
+context:
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+LY LU : ℝ → ℝ
+p q YC2 LUk : ℝ
+hpq : p ≤ q
+hp : lo ≤ p
+hq : q ≤ hi
+hLi : IntervalIntegrable (fL LY LU B τ' τ) volume p q
+hY : ∀ s ∈ Ioo p q, YC2 * zJ B τ' τ 2 s ^ 2 + LY s * zJ B τ' τ 2 s ^ 2 ≤ YL s * zJ B τ' τ 2 s ^ 2
+hU : ∀ s ∈ Ioo p q, LU s ≤ LUk
+c2 : ContinuousOn (fT B τ' τ 2) (Icc p q)
+c3 : ContinuousOn (fT B τ' τ 3) (Icc p q)
+cY : ContinuousOn (fY1 B τ' τ) (Icc p q)
+⊢ ℝ → ℝ
+CWFlow/Hairclip/SAD1/PW1Asm.lean:115:14: error: don't know how to synthesize implicit argument `f`
+  @ContinuousOn.mul ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace instMul
+    instIsTopologicalRingReal.toContinuousMul ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => ?m.221)
+    (fT B τ' τ 2) (Icc p q) continuousOn_const c2
+context:
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+LY LU : ℝ → ℝ
+p q YC2 LUk : ℝ
+hpq : p ≤ q
+hp : lo ≤ p
+hq : q ≤ hi
+hLi : IntervalIntegrable (fL LY LU B τ' τ) volume p q
+hY : ∀ s ∈ Ioo p q, YC2 * zJ B τ' τ 2 s ^ 2 + LY s * zJ B τ' τ 2 s ^ 2 ≤ YL s * zJ B τ' τ 2 s ^ 2
+hU : ∀ s ∈ Ioo p q, LU s ≤ LUk
+c2 : ContinuousOn (fT B τ' τ 2) (Icc p q)
+c3 : ContinuousOn (fT B τ' τ 3) (Icc p q)
+cY : ContinuousOn (fY1 B τ' τ) (Icc p q)
+⊢ ℝ → ℝ
+CWFlow/Hairclip/SAD1/PW1Asm.lean:115:33: error: don't know how to synthesize placeholder
+context:
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+LY LU : ℝ → ℝ
+p q YC2 LUk : ℝ
+hpq : p ≤ q
+hp : lo ≤ p
+hq : q ≤ hi
+hLi : IntervalIntegrable (fL LY LU B τ' τ) volume p q
+hY : ∀ s ∈ Ioo p q, YC2 * zJ B τ' τ 2 s ^ 2 + LY s * zJ B τ' τ 2 s ^ 2 ≤ YL s * zJ B τ' τ 2 s ^ 2
+hU : ∀ s ∈ Ioo p q, LU s ≤ LUk
+c2 : ContinuousOn (fT B τ' τ 2) (Icc p q)
+c3 : ContinuousOn (fT B τ' τ 3) (Icc p q)
+cY : ContinuousOn (fY1 B τ' τ) (Icc p q)
+⊢ ℝ
+CWFlow/Hairclip/SAD1/PW1Asm.lean:115:7: error: failed to infer `have` declaration type
+CWFlow/Hairclip/SAD1/PW1Asm.lean:112:74: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+LY LU : ℝ → ℝ
+p q YC2 LUk : ℝ
+hpq : p ≤ q
+hp : lo ≤ p
+hq : q ≤ hi
+hLi : IntervalIntegrable (fL LY LU B τ' τ) volume p q
+hY : ∀ s ∈ Ioo p q, YC2 * zJ B τ' τ 2 s ^ 2 + LY s * zJ B τ' τ 2 s ^ 2 ≤ YL s * zJ B τ' τ 2 s ^ 2
+hU : ∀ s ∈ Ioo p q, LU s ≤ LUk
+c2 : ContinuousOn (fT B τ' τ 2) (Icc p q)
+c3 : ContinuousOn (fT B τ' τ 3) (Icc p q)
+cY : ContinuousOn (fY1 B τ' τ) (Icc p q)
+⊢ (YC2 * ∫ (s : ℝ) in p..q, fT B τ' τ 2 s) + ∫ (s : ℝ) in p..q, fL LY LU B τ' τ s ≤
+    (∫ (s : ℝ) in p..q, fY1 B τ' τ s) + LUk * ∫ (s : ℝ) in p..q, fT B τ' τ 3 s
+CWFlow/Hairclip/SAD1/PW1Asm.lean:128:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW1.W1f_eqOn`:
+  h
+  hlt
+  hτ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h hlt hτ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+== CWFlow/Hairclip/SAD1/PW1Asm.lean: rc=1 killed=False time=30s lowest_commit=14763MB
+rc=0
+sha256 end 471a1ddb0d3b0eba8c45df57cf0428bc94746c1ff21b37f51d5bee32ebe804a1

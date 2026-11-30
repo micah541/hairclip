@@ -1,0 +1,168 @@
+=== Statement 11:22:40
+
+== CWFlow/Hairclip/ModM/Statement.lean: rc=0 killed=False time=20s lowest_commit=9656MB
+=== rc=0 Statement 11:23:00
+=== Exports 11:23:00
+
+== CWFlow/Hairclip/ModM/Exports.lean: rc=0 killed=False time=25s lowest_commit=9417MB
+=== rc=0 Exports 11:23:25
+=== Pieces 11:23:25
+
+== CWFlow/Hairclip/ModM/Pieces.lean: rc=0 killed=False time=25s lowest_commit=9284MB
+=== rc=0 Pieces 11:23:50
+=== Bridges 11:23:50
+
+== CWFlow/Hairclip/ModM/Bridges.lean: rc=0 killed=False time=30s lowest_commit=9490MB
+=== rc=0 Bridges 11:24:20
+=== E0Facts 11:24:20
+
+== CWFlow/Hairclip/ModM/E0Facts.lean: rc=0 killed=False time=25s lowest_commit=9603MB
+=== rc=0 E0Facts 11:24:46
+=== FromHyp 11:24:46
+
+== CWFlow/Hairclip/ModM/FromHyp.lean: rc=0 killed=False time=25s lowest_commit=9621MB
+=== rc=0 FromHyp 11:25:11
+=== E02Hair 11:25:11
+def CWFlow.Hairclip.ModM.E0_mod_hair_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : Finset ℝ) (α a b β : ℝ) (w : ℝ → ℝ) (P : EISup),
+  ModHyp S D modC eiC e02C B α a b β w →
+    NumModE0 S D modC →
+      SupHyp w P →
+        EIBox S α w →
+          ipRho S (pMod S D α a b β w) (wTilde S w) + ipRho S (pForc S D α) (wTilde S w) ≤
+            rhsE0mod e02C eiC |α| (normsOf S w) P
+def CWFlow.Hairclip.ModM.E2_mod_hair_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : Finset ℝ) (α a b β : ℝ) (w : ℝ → ℝ) (P : EISup),
+  ModHyp S D modC eiC e02C B α a b β w →
+    NumModE0 S D modC →
+      SupHyp w P →
+        EIBox S α w →
+          ipRho S (pMod S D α a b β w) (Drho (wTilde S w)) + ipRho S (pForc S D α) (Drho (wTilde S w)) ≤
+            rhsE2mod e02C eiC |α| (normsOf S w) P
+structure CWFlow.Hairclip.ModM.NumModE0 (S : Shrinker) (D : SlowData) (C : ModC) : Prop
+number of parameters: 3
+fields:
+  CWFlow.Hairclip.ModM.NumModE0.qfull : ∀ (v : ℝ → ℝ),
+      SpecClass S v →
+        Perp123 S D v →
+          ∀ (y1 y2 : ℝ),
+            y1 * ipRho S (f1 S) (f1 S) + y2 * ipRho S (f2 S) (f1 S) = ipRho S (LAt S v) (f1 S) →
+              y1 * ipRho S (f1 S) (f2 S) + y2 * ipRho S (f2 S) (f2 S) = ipRho S (LAt S v) (f2 S) →
+                ∀ (c13 c23 : ℝ),
+                  Mem c13 C.c13lo C.c13hi →
+                    Mem c23 C.c23lo C.c23hi →
+                      |-(y1 * ipRho S (E02S.gA S D) v) + y2 * ipRho S (gB S D) v + c13 * y1 * ipRho S (g0 S D) v +
+                            c23 * y2 * ipRho S (g0 S D) v| ≤
+                        C.Qfull * normRhoSq S v
+  CWFlow.Hairclip.ModM.NumModE0.h2c : |ipRho S (chiH2 S D) D.f3| ≤ C.h2chi
+constructor:
+  CWFlow.Hairclip.ModM.NumModE0.mk {S : Shrinker} {D : SlowData} {C : ModC}
+    (qfull :
+      ∀ (v : ℝ → ℝ),
+        SpecClass S v →
+          Perp123 S D v →
+            ∀ (y1 y2 : ℝ),
+              y1 * ipRho S (f1 S) (f1 S) + y2 * ipRho S (f2 S) (f1 S) = ipRho S (LAt S v) (f1 S) →
+                y1 * ipRho S (f1 S) (f2 S) + y2 * ipRho S (f2 S) (f2 S) = ipRho S (LAt S v) (f2 S) →
+                  ∀ (c13 c23 : ℝ),
+                    Mem c13 C.c13lo C.c13hi →
+                      Mem c23 C.c23lo C.c23hi →
+                        |-(y1 * ipRho S (E02S.gA S D) v) + y2 * ipRho S (gB S D) v + c13 * y1 * ipRho S (g0 S D) v +
+                              c23 * y2 * ipRho S (g0 S D) v| ≤
+                          C.Qfull * normRhoSq S v)
+    (h2c : |ipRho S (chiH2 S D) D.f3| ≤ C.h2chi) : NumModE0 S D C
+
+== CWFlow/Hairclip/ModM/E02Hair.lean: rc=0 killed=False time=20s lowest_commit=9400MB
+=== rc=0 E02Hair 11:25:31
+=== ContSetM 11:25:31
+def CWFlow.Hairclip.ModM.BmodM : Shrinker → SlowData → Set ℝ → (ℝ × ℝ → ℂ) → ℝ → ℝ → Set P4 :=
+fun S D I γ θtip Λbar =>
+  {P |
+    P ∈ BmodSet S D γ θtip Λbar ∧
+      P.1 ∈ I ∧ 0 < P.2.1 ∧ (∀ (j : Fin 3), cMod S D γ θtip j P = 0) ∧ CoreBoxes S P.2.2.2 (wAt S D γ θtip P)}
+structure CWFlow.Hairclip.ModM.CoreBoxes (S : Shrinker) (α : ℝ) (w : ℝ → ℝ) : Prop
+number of parameters: 3
+fields:
+  CWFlow.Hairclip.ModM.CoreBoxes.e0box : E0Box α w
+  CWFlow.Hairclip.ModM.CoreBoxes.jet16 : JetBox16 w
+  CWFlow.Hairclip.ModM.CoreBoxes.d1core : ∀ x ∈ Icc 16.25 S.xChi0, |deriv w x| ≤ 2e-2
+  CWFlow.Hairclip.ModM.CoreBoxes.ebox : EBox S α w
+constructor:
+  CWFlow.Hairclip.ModM.CoreBoxes.mk {S : Shrinker} {α : ℝ} {w : ℝ → ℝ} (e0box : E0Box α w) (jet16 : JetBox16 w)
+    (d1core : ∀ x ∈ Icc 16.25 S.xChi0, |deriv w x| ≤ 2e-2) (ebox : EBox S α w) : CoreBoxes S α w
+structure CWFlow.Hairclip.ModM.ModNum (S : Shrinker) (D : SlowData) (B : Finset ℝ) : Prop
+number of parameters: 3
+fields:
+  CWFlow.Hairclip.ModM.ModNum.arith : ModArith modC eiC e02C
+  CWFlow.Hairclip.ModM.ModNum.num : NumMod S D modC e02C
+  CWFlow.Hairclip.ModM.ModNum.spec : NumSpectral S D e02C
+  CWFlow.Hairclip.ModM.ModNum.e0t : NumE0T S D e02C
+  CWFlow.Hairclip.ModM.ModNum.e0n : NumE0N S D e02C
+  CWFlow.Hairclip.ModM.ModNum.nl : NlPair S D modC B
+  CWFlow.Hairclip.ModM.ModNum.tip : SigmaTipBox S
+  CWFlow.Hairclip.ModM.ModNum.f3c : Continuous D.f3
+  CWFlow.Hairclip.ModM.ModNum.agmin : 0 < e02C.AG_MIN
+  CWFlow.Hairclip.ModM.ModNum.numT : NumEIT S D B eiC
+constructor:
+  CWFlow.Hairclip.ModM.ModNum.mk {S : Shrinker} {D : SlowData} {B : Finset ℝ} (arith : ModArith modC eiC e02C)
+    (num : NumMod S D modC e02C) (spec : NumSpectral S D e02C) (e0t : NumE0T S D e02C) (e0n : NumE0N S D e02C)
+    (nl : NlPair S D modC B) (tip : SigmaTipBox S) (f3c : Continuous D.f3) (agmin : 0 < e02C.AG_MIN)
+    (numT : NumEIT S D B eiC) : ModNum S D B
+def CWFlow.Hairclip.ModM.cbarM : ℝ → ℝ :=
+fun Bbar => max (cbarBeta Bbar) (cbarAB Bbar)
+def CWFlow.Hairclip.ModM.bridgeM_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (I : Set ℝ) (γ : ℝ × ℝ → ℂ) (θtip : ℝ) (B : Finset ℝ) (P : P4),
+  IsCDF I γ →
+    SymAbout I γ θtip →
+      SigmaTipBox S →
+        Continuous D.f3 →
+          P ∈ OMod S D I γ θtip →
+            EIReg D B (wAt S D γ θtip P) →
+              ModEq S D P.2.2.2 (AMod S D γ θtip P 0) (-AMod S D γ θtip P 1) (AMod S D γ θtip P 2) (wAt S D γ θtip P)
+def CWFlow.Hairclip.ModM.subM_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (I : Set ℝ) (γ : ℝ × ℝ → ℂ) (θtip Λbar : ℝ) (B : Finset ℝ),
+  IsCDF I γ →
+    SymAbout I γ θtip →
+      ModNum S D B →
+        (∀ P ∈ BmodM S D I γ θtip Λbar, EIReg D B (wAt S D γ θtip P) ∧ E02Tip (wAt S D γ θtip P)) →
+          BmodM S D I γ θtip Λbar ⊆ OMod S D I γ θtip
+def CWFlow.Hairclip.ModM.contSetM_modBound_statement : ℝ → Prop :=
+fun Bbar =>
+  ∀ (S : Shrinker) (D : SlowData) (I : Set ℝ) (γ : ℝ × ℝ → ℂ) (θtip Λbar : ℝ) (B : Finset ℝ),
+    ModNum S D B →
+      0 ≤ Bbar →
+        Λbar ≤ epsE * Bbar ^ 2 →
+          (∀ P ∈ BmodM S D I γ θtip Λbar,
+              EIReg D B (wAt S D γ θtip P) ∧
+                E02Tip (wAt S D γ θtip P) ∧
+                  ModEq S D P.2.2.2 (AMod S D γ θtip P 0) (-AMod S D γ θtip P 1) (AMod S D γ θtip P 2)
+                    (wAt S D γ θtip P)) →
+            ∀ P ∈ BmodM S D I γ θtip Λbar, ∀ (i : Fin 3), |AMod S D γ θtip P i| ≤ cbarM Bbar
+
+== CWFlow/Hairclip/ModM/ContSetM.lean: rc=0 killed=False time=25s lowest_commit=9525MB
+=== rc=0 ContSetM 11:25:56
+=== FFields 11:25:56
+
+== CWFlow/Hairclip/ModM/FFields.lean: rc=0 killed=False time=25s lowest_commit=9448MB
+=== rc=0 FFields 11:26:21
+=== FFDerive 11:26:21
+CWFlow/Hairclip/ModM/FFDerive.lean:157:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.row_setting`:
+  h
+  hf3
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h hf3 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/FFDerive.lean:412:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.SU_of_FF`:
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+== CWFlow/Hairclip/ModM/FFDerive.lean: rc=0 killed=False time=25s lowest_commit=9214MB
+=== rc=0 FFDerive 11:26:46
+=== All 11:26:46
+
+== CWFlow/Hairclip/ModM/All.lean: rc=0 killed=False time=20s lowest_commit=9407MB
+=== rc=0 All 11:27:07

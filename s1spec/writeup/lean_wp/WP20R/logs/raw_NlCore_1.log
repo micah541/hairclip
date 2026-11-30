@@ -1,0 +1,76 @@
+CWFlow/Hairclip/E02S/NlCore.lean:41:97: error: unexpected identifier; expected '⟩'
+CWFlow/Hairclip/E02S/NlCore.lean:41:48: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : E02C
+α : ℝ
+w : ℝ → ℝ
+h : NlHyp S D C α
+j : ℕ
+hj : j ≤ 3
+hx0 : 0 ≤ S.xChi0
+hx : S.xChi0 ≤ S.xChi0
+this : 32 - S.sigmaTip ≤ 34.25
+⊢ S.xChi0 < 61
+CWFlow/Hairclip/E02S/NlCore.lean:40:2: error: unsolved goals
+case inr
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : E02C
+α : ℝ
+w : ℝ → ℝ
+h : NlHyp S D C α
+j : ℕ
+hj : j ≤ 3
+hx0 : 0 ≤ S.xChi0
+hx : S.xChi0 ≤ S.xChi0
+hO : S.xChi0 ∈ EI.O61
+⊢ iteratedDeriv j (wTilde S w) S.xChi0 = iteratedDeriv j w S.xChi0
+CWFlow/Hairclip/E02S/NlCore.lean:48:26: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/E02S/NlCore.lean:53:41: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/E02S/NlCore.lean:63:4: error: `simp` made no progress
+CWFlow/Hairclip/E02S/NlCore.lean:67:80: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 2
+  a - b ≥ 1
+where
+ a := ↑j
+ b := ↑3
+CWFlow/Hairclip/E02S/NlCore.lean:97:10: error: Type mismatch: After simplification, term
+  core_norm h
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 0))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)) (Eq.refl true))
+    hlo hlh hhi
+ has type
+  @LE.le ℝ Real.instLE (wl2 rho lo hi w) (wl2 rho 0 S.xChi1 (wTilde S w))
+but is expected to have type
+  @LE.le ℝ Real.instLE (wl2 rho lo hi w) (normsOf S w).A
+CWFlow/Hairclip/E02S/NlCore.lean:98:10: error: Type mismatch: After simplification, term
+  core_norm h
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 1))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)) (Eq.refl true))
+    hlo hlh hhi
+ has type
+  wl2 rho lo hi (deriv w) ≤ wl2 rho 0 S.xChi1 (deriv (wTilde S w))
+but is expected to have type
+  wl2 rho lo hi (deriv w) ≤ (normsOf S w).W1
+CWFlow/Hairclip/E02S/NlCore.lean:121:13: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/E02S/NlCore.lean:121:36: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/E02S/NlCore.lean:121:51: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/E02S/NlCore.lean:121:66: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/E02S/NlCore.lean:121:81: error: failed to prove positivity/nonnegativity/nonzeroness
+
+== CWFlow/Hairclip/E02S/NlCore.lean: rc=1 killed=False time=20s lowest_commit=14226MB

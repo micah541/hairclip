@@ -1,0 +1,189 @@
+--- /home/claude/s1spec/writeup/lean_wp/UNITM_CLEAN/pre/E0LeadFF.lean	2026-11-29 15:00:17.239057500 -0800
++++ E0LeadFF.lean	2026-11-29 15:56:33.239366400 -0800
+@@ -1,5 +1,6 @@
+ import CWFlow.Hairclip.ModM.E2Mod
+ import CWFlow.Hairclip.ModM.FFields
++import CWFlow.Hairclip.ModM.FFDerive
+ 
+ /-!
+ # Unit M (M3b, RM5 F-1): lead-exact `E`-row pieces from `NumModFF`
+@@ -26,179 +27,6 @@
+ open CWFlow.Hairclip.Step3 CWFlow.Hairclip.GraphOp CWFlow.Hairclip.EIS CWFlow.Hairclip.E02S CWFlow.Hairclip.K6
+   CWFlow.Hairclip.Toolkit
+ 
+-/-! ### Copies of `FFDerive` helpers (namespace `FFc`)
+-
+-`FFDerive` and `E2Mod` cannot be imported together (both declare `ModM.cont_u0'`); neither may be edited now. The
+-helpers below are verbatim copies of `FFDerive.lean` (section "Small facts" through `deriv_uOf_eq`) in the
+-namespace `ModM.FFc`. -/
+-
+-namespace FFc
+-
+-variable {S : Shrinker} {D : SlowData}
+-
+-/-! ### Small facts -/
+-
+-theorem chi_mem01 (x : ℝ) : 0 ≤ S.chi x ∧ S.chi x ≤ 1 := ⟨chi32_nonneg _, chi32_le_one _⟩
+-
+-theorem cont_dpsi3 : Continuous (deriv D.psi3) := D.psi3_contDiff.continuous_deriv (by norm_num)
+-theorem cont_dh2 : Continuous (deriv D.h2) := D.h2_contDiff.continuous_deriv (by norm_num)
+-
+-theorem deriv_u0_eq (α x : ℝ) : deriv (u0 D α) x = α * deriv D.psi3 x + α ^ 2 * deriv D.h2 x := by
+-  have h1 : DifferentiableAt ℝ D.psi3 x := D.psi3_contDiff.differentiable (by norm_num) x
+-  have h2 : DifferentiableAt ℝ D.h2 x := D.h2_contDiff.differentiable (by norm_num) x
+-  show deriv (fun y => α * D.psi3 y + α ^ 2 * D.h2 y) x = _
+-  exact ((h1.hasDerivAt.const_mul α).add (h2.hasDerivAt.const_mul (α ^ 2))).deriv
+-
+-theorem cont_du0 (α : ℝ) : Continuous (deriv (u0 D α)) := by
+-  have e : deriv (u0 D α) = fun x => α * deriv D.psi3 x + α ^ 2 * deriv D.h2 x := funext (deriv_u0_eq α)
+-  rw [e]; exact (continuous_const.mul cont_dpsi3).add (continuous_const.mul cont_dh2)
+-
+-theorem cont_u0' (α : ℝ) : Continuous (u0 D α) := (u0_contDiff D α).continuous
+-
+-theorem abs_lin_le {α a b : ℝ} (hα : |α| ≤ 1e-3) : |α * a + α ^ 2 * b| ≤ |α| * (|a| + 1e-3 * |b|) := by
+-  have h1 : |α * a + α ^ 2 * b| ≤ |α| * |a| + |α| ^ 2 * |b| := by
+-    calc _ ≤ |α * a| + |α ^ 2 * b| := abs_add_le _ _
+-      _ = _ := by rw [abs_mul, abs_mul, abs_pow]
+-  have h2 : |α| ^ 2 * |b| ≤ |α| * (1e-3 * |b|) := by
+-    have := mul_le_mul_of_nonneg_left hα (abs_nonneg α)
+-    nlinarith [abs_nonneg b, abs_nonneg α]
+-  nlinarith
+-
+-theorem abs_lin_le' {α a b : ℝ} (hα : |α| ≤ 1e-3) : |α * a + α ^ 2 * b| ≤ 1e-3 * |a| + 1e-6 * |b| := by
+-  have h := abs_lin_le (a := a) (b := b) hα
+-  have h3 : |α| * (|a| + 1e-3 * |b|) ≤ 1e-3 * (|a| + 1e-3 * |b|) :=
+-    mul_le_mul_of_nonneg_right hα (by positivity)
+-  linarith
+-
+-/-- `α_g ≥ AGL` on `[0, x_χ₁]` (`agC`, `agS`, `EBox`). -/
+-theorem alG_ge {C : ModC} (F : NumModFF S D C) {α : ℝ} {w : ℝ → ℝ} (he : EBox S α w) {x : ℝ}
+-    (hx : x ∈ Icc (0 : ℝ) S.xChi1) : AGL ≤ alG (S.k x) (uOf D α w x) := by
+-  have hu : |u0 D α x| ≤ 1e-3 * |D.psi3 x| + 1e-6 * |D.h2 x| := abs_lin_le' he.1
+-  have hk := abs_nonneg (S.k x)
+-  have key : ∀ η : ℝ, |w x| ≤ η → |S.k x| * (1e-3 * |D.psi3 x| + 1e-6 * |D.h2 x| + η) ≤ 1 - AGL →
+-      AGL ≤ alG (S.k x) (uOf D α w x) := by
+-    intro η hw hb
+-    have : S.k x * (u0 D α x + w x) ≤ |S.k x| * (1e-3 * |D.psi3 x| + 1e-6 * |D.h2 x| + η) := by
+-      calc S.k x * (u0 D α x + w x) ≤ |S.k x * (u0 D α x + w x)| := le_abs_self _
+-        _ = |S.k x| * |u0 D α x + w x| := abs_mul _ _
+-        _ ≤ _ := mul_le_mul_of_nonneg_left ((abs_add_le _ _).trans (by linarith)) hk
+-    unfold alG uOf; linarith
+-  rcases le_total x S.xChi0 with h | h
+-  · exact key 0.01 (he.2.1 x ⟨hx.1, h⟩) (F.agC x ⟨hx.1, h⟩)
+-  · exact key 0.02 (he.2.2 x ⟨h, hx.2⟩) (F.agS x ⟨h, hx.2⟩)
+-
+-theorem iteratedDeriv_chi_left {x : ℝ} (hx : x < S.xChi0) {k : ℕ} (hk : 1 ≤ k) : iteratedDeriv k S.chi x = 0 := by
+-  have he : S.chi =ᶠ[𝓝 x] fun _ => (1 : ℝ) :=
+-    Filter.eventuallyEq_of_mem (Iio_mem_nhds hx) fun z hz => S.chi_of_le (le_of_lt hz)
+-  rw [he.iteratedDeriv_eq k, iteratedDeriv_const, if_neg (by omega)]
+-
+-theorem deriv_chi_le {x : ℝ} (hx : x ≤ S.xChi0) : deriv S.chi x = 0 := by
+-  rcases lt_or_eq_of_le hx with hl | he
+-  · simpa [iteratedDeriv_one] using iteratedDeriv_chi_left hl (k := 1) le_rfl
+-  · subst he
+-    have := chi_jet_zero_left (S := S) (k := 1) le_rfl (by norm_num)
+-    simpa [iteratedDeriv_one] using this
+-
+-theorem ga_abs {b : ℝ} {f : ℝ → ℝ} (hf : GA b f) : GA b fun x => |f x| := by
+-  obtain ⟨hm, M, hM⟩ := hf
+-  refine ⟨?_, M, ?_⟩
+-  · have := hm.norm; simpa [Real.norm_eq_abs] using this
+-  · filter_upwards [hM] with x hx; rwa [abs_abs]
+-
+-/-! ### `W₁` dominates `‖w′‖_{ρ,[0,x_χ₀]}` -/
+-
+-theorem wl2_dw_le_W1 (hlo : -2.25 ≤ S.sigmaTip) (hhi : S.sigmaTip ≤ -2.249) {w : ℝ → ℝ}
+-    (h1 : ContDiffOn ℝ 1 w (Ioo (-1) 61)) : wl2 rho 0 S.xChi0 (deriv w) ≤ (normsOf S w).W1 := by
+-  have hX0 : 0 ≤ S.xChi0 := by unfold Shrinker.xChi0; linarith
+-  have hX01 : S.xChi0 ≤ S.xChi1 := by unfold Shrinker.xChi0 Shrinker.xChi1; linarith
+-  have hX1 : S.xChi1 ≤ 34.25 := by unfold Shrinker.xChi1; linarith
+-  have sub : Icc (0 : ℝ) S.xChi1 ⊆ Ioo (-1) 61 := fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩
+-  have hwt : ContDiffOn ℝ 1 (wTilde S w) (Ioo (-1) 61) :=
+-    ((EI.contDiff_chi S).of_le (by norm_num)).contDiffOn.mul h1
+-  have cdt : ContinuousOn (iteratedDeriv 1 (wTilde S w)) (Icc 0 S.xChi1) :=
+-    (EI.continuousOn_iteratedDeriv_of isOpen_Ioo hwt (j := 1) le_rfl).mono sub
+-  have eq : ∀ x ∈ Icc (0 : ℝ) S.xChi0, iteratedDeriv 1 (wTilde S w) x = deriv w x := by
+-    intro x hx
+-    have hxo : x ∈ Ioo (-1 : ℝ) 61 := sub ⟨hx.1, hx.2.trans hX01⟩
+-    have dw : DifferentiableAt ℝ w x := (h1.differentiableOn (by norm_num)).differentiableAt (isOpen_Ioo.mem_nhds hxo)
+-    have dc : DifferentiableAt ℝ S.chi x := (EI.contDiff_chi S).differentiable (by norm_num) x
+-    rw [iteratedDeriv_one]
+-    show deriv (fun y => S.chi y * w y) x = _
+-    have hd : HasDerivAt (fun y => S.chi y * w y) (deriv S.chi x * w x + S.chi x * deriv w x) x :=
+-      dc.hasDerivAt.mul dw.hasDerivAt
+-    rw [hd.deriv, deriv_chi_le hx.2, S.chi_of_le hx.2]; ring
+-  have e1 : wl2 rho 0 S.xChi0 (deriv w) = wl2 rho 0 S.xChi0 (iteratedDeriv 1 (wTilde S w)) := by
+-    unfold wl2; congr 1
+-    refine intervalIntegral.integral_congr fun x hx => ?_
+-    rw [uIcc_of_le hX0] at hx
+-    simp only [eq x hx]
+-  rw [e1]
+-  have hii : IntervalIntegrable (fun x => rho x * iteratedDeriv 1 (wTilde S w) x ^ 2) volume 0 S.xChi1 :=
+-    ii_of_cont (xChi1_nonneg' hhi) (continuous_rhoE.continuousOn.mul (cdt.pow 2))
+-  exact wl2_mono_interval (W := rho) (f := iteratedDeriv 1 (wTilde S w)) (a := 0) (b := S.xChi0) (c := 0)
+-    (d := S.xChi1) le_rfl hX0 hX01 (fun x _ => (rho_pos' x).le) hii
+-
+-/-! ### The `E` rows -/
+-
+-section rows
+-
+-variable {C : ModC} {CE : EIC} {C2 : E02C} (h : ModArith C CE C2) (F : NumModFF S D C)
+-  (hlo : -2.25 ≤ S.sigmaTip) (hhi : S.sigmaTip ≤ -2.249) (hf3 : Continuous D.f3)
+-
+-include h F hlo hhi hf3
+-
+-omit h F hlo hhi in
+-theorem cont_fJ (j : Fin 3) : Continuous (fJ S D j) := by
+-  fin_cases j
+-  · exact cont_chi.mul (EIMod.continuous_p S)
+-  · exact cont_chi.mul continuous_psi2
+-  · exact hf3
+-
+-omit F hlo hhi hf3 in
+-theorem vec_nn (j : Fin 3) :
+-    0 ≤ e1V C j ∧ 0 ≤ Pq1V C j ∧ 0 ≤ Pq0V C j ∧ 0 ≤ ISqV C j ∧ 0 ≤ ISqkV C j ∧
+-      0 ≤ e2V C j ∧ 0 ≤ Pc1V C j ∧ 0 ≤ Pc0V C j ∧ 0 ≤ IScV C j ∧ 0 ≤ ISckV C j := by
+-  fin_cases j
+-  · exact ⟨h.e1_0_nn, h.Pq1_0_nn, h.Pq0_0_nn, h.ISq_0_nn, h.ISqk_0_nn, h.e2_0_nn, h.Pc1_0_nn, h.Pc0_0_nn,
+-      h.ISc_0_nn, h.ISck_0_nn⟩
+-  · exact ⟨h.e1_1_nn, h.Pq1_1_nn, h.Pq0_1_nn, h.ISq_1_nn, h.ISqk_1_nn, h.e2_1_nn, h.Pc1_1_nn, h.Pc0_1_nn,
+-      h.ISc_1_nn, h.ISck_1_nn⟩
+-  · exact ⟨h.e1_2_nn, h.Pq1_2_nn, h.Pq0_2_nn, h.ISq_2_nn, h.ISqk_2_nn, h.e2_2_nn, h.Pc1_2_nn, h.Pc0_2_nn,
+-      h.ISc_2_nn, h.ISck_2_nn⟩
+-
+-/-- The common setting of the two rows: `X₀ ≤ X₁`, `w` differentiable on `[0, X₁]`, `α_g ≥ AGL`. -/
+-theorem row_setting {α : ℝ} {w : ℝ → ℝ} (he : EBox S α w) (h1 : ContDiffOn ℝ 1 w (Ioo (-1) 61)) :
+-    0 ≤ S.xChi0 ∧ S.xChi0 ≤ S.xChi1 ∧ (∀ x ∈ Icc (0 : ℝ) S.xChi1, DifferentiableAt ℝ w x) ∧
+-      ContinuousOn w (Icc 0 S.xChi1) ∧ ContinuousOn (deriv w) (Icc 0 S.xChi1) ∧
+-      ContinuousOn (fun x => alG (S.k x) (uOf D α w x)) (Icc 0 S.xChi1) ∧
+-      (∀ x ∈ Icc (0 : ℝ) S.xChi1, AGL ≤ alG (S.k x) (uOf D α w x)) := by
+-  have hX0 : 0 ≤ S.xChi0 := by unfold Shrinker.xChi0; linarith
+-  have hX01 : S.xChi0 ≤ S.xChi1 := by unfold Shrinker.xChi0 Shrinker.xChi1; linarith
+-  have hX1 : S.xChi1 ≤ 34.25 := by unfold Shrinker.xChi1; linarith
+-  have sub : Icc (0 : ℝ) S.xChi1 ⊆ Ioo (-1) 61 := fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩
+-  have cw : ContinuousOn w (Icc 0 S.xChi1) := h1.continuousOn.mono sub
+-  have cdw : ContinuousOn (deriv w) (Icc 0 S.xChi1) := by
+-    have := (EI.continuousOn_iteratedDeriv_of isOpen_Ioo h1 (j := 1) le_rfl).mono sub
+-    simpa [iteratedDeriv_one] using this
+-  refine ⟨hX0, hX01, fun x hx => (h1.differentiableOn (by norm_num)).differentiableAt (isOpen_Ioo.mem_nhds (sub hx)),
+-    cw, cdw, ?_, fun x hx => alG_ge F he hx⟩
+-  unfold alG uOf
+-  exact continuousOn_const.sub ((EIMod.continuous_k S).continuousOn.mul ((cont_u0' α).continuousOn.add cw))
+-
+-omit h F hlo hhi hf3 in
+-theorem deriv_uOf_eq {α : ℝ} {w : ℝ → ℝ} {x : ℝ} (hw : DifferentiableAt ℝ w x) :
+-    deriv (uOf D α w) x = deriv (u0 D α) x + deriv w x := by
+-  have h0 : DifferentiableAt ℝ (u0 D α) x := (u0_contDiff D α).differentiable (by norm_num) x
+-  show deriv (fun y => u0 D α y + w y) x = _
+-  exact deriv_add h0 hw
+-
+-
+-end rows
+-
+-end FFc
+-
+-open FFc
+-
+ variable {S : Shrinker} {D : SlowData}
+ 
+ /-- The two denominators dominate `ag = 1 − |k|(|u₀| + 0.02)` where `|w| ≤ 0.02`. -/

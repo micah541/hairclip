@@ -1,0 +1,45 @@
+== 2026-11-25T08:27:53-08:00 RC1_FIX compile CWFlow/Hairclip/EIS/EIStatement.lean run 1
+sha256_start 76f99bbc99c9592a1c616c27134e715d377cd198c8aafe4d5eac52900bb87a41
+CWFlow.Hairclip.EIS.EIStatement	4163 modules	2889 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=20 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+def CWFlow.Hairclip.EIS.EI_level0_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : (Finset ℝ)) (C : EIC),
+  ((NumEIW S C) →
+    ((NumEIT S D B C) →
+      ((EIArith C) →
+        (((-2.25) ≤ S.sigmaTip) →
+          ((S.sigmaTip ≤ (-2.249)) →
+            (∀ (α a b β : ℝ) (w : (ℝ → ℝ)) (P : EISup),
+              ((EIReg D B w) →
+                ((SupHyp w P) →
+                  ((EIBox S α w) →
+                    ((BeBox C w) →
+                      ((ModBounds C α a b β (normsOf S w) P) →
+                        ((pair0 S D α a b β w) ≤
+                          (((((-(C.MU1 * ((normsOf S w).V0 ^ 2))) - ((1 / 2) * ((normsOf S w).V2 ^ 2))) +
+                                (I0 C |α| (normsOf S w) P)) +
+                              (L0 C |α| (normsOf S w))) +
+                            (K0OR S D α a b w))))))))))))))
+def CWFlow.Hairclip.EIS.EI_level2_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : (Finset ℝ)) (C : EIC),
+  ((NumEIW S C) →
+    ((NumEIT S D B C) →
+      ((EIArith C) →
+        (((-2.25) ≤ S.sigmaTip) →
+          ((S.sigmaTip ≤ (-2.249)) →
+            (∀ (α a b β : ℝ) (w : (ℝ → ℝ)) (P : EISup),
+              ((EIReg D B w) →
+                ((SupHyp w P) →
+                  ((EIBox S α w) →
+                    ((BeBox C w) →
+                      ((ModBounds C α a b β (normsOf S w) P) →
+                        ((pair2 S D α a b β w) ≤
+                          (((((-((1 / 2) * ((normsOf S w).V4 ^ 2))) - (C.MU2 * ((normsOf S w).V2 ^ 2))) +
+                                (I2 C |α| (normsOf S w) P)) +
+                              (L2 C |α| (normsOf S w))) +
+                            (K2OR S D α a b w))))))))))))))
+
+== CWFlow/Hairclip/EIS/EIStatement.lean: rc=0 killed=False time=20s lowest_commit=2003MB
+sha256_end 76f99bbc99c9592a1c616c27134e715d377cd198c8aafe4d5eac52900bb87a41
+== 2026-11-25T08:28:14-08:00 done

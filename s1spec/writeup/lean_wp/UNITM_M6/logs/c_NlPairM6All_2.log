@@ -1,0 +1,352 @@
+def CWFlow.Hairclip.ModM.nlPair_reduction_statement : Prop :=
+∀ (S : Shrinker) (D : Step3.SlowData) (C : ModC) (B : Finset ℝ),
+  -2.25 ≤ S.sigmaTip → S.sigmaTip ≤ -2.249 → 0 ≤ C.mI2 → NumNl S D C → NlIBP S D B → QRAlg S D → NlPair S D C B
+structure CWFlow.Hairclip.ModM.F3Reg (D : Step3.SlowData) (Bf : Finset ℝ) : Prop
+number of parameters: 2
+fields:
+  CWFlow.Hairclip.ModM.F3Reg.even : ∀ x ∈ Set.Ioo (-1) 1, D.f3 (-x) = D.f3 x
+  CWFlow.Hairclip.ModM.F3Reg.c3 : ContDiffOn ℝ 3 D.f3 (Set.Ioo (-1) 61)
+  CWFlow.Hairclip.ModM.F3Reg.c4 : ∀ x ∈ Set.Ioo (-1) 61, x ∉ Bf → ContDiffAt ℝ 4 D.f3 x
+  CWFlow.Hairclip.ModM.F3Reg.c4b : ∃ M, ∀ x ∈ Set.Icc 0 60, x ∉ Bf → |iteratedDeriv 4 D.f3 x| ≤ M
+constructor:
+  CWFlow.Hairclip.ModM.F3Reg.mk {D : Step3.SlowData} {Bf : Finset ℝ} (even : ∀ x ∈ Set.Ioo (-1) 1, D.f3 (-x) = D.f3 x)
+    (c3 : ContDiffOn ℝ 3 D.f3 (Set.Ioo (-1) 61)) (c4 : ∀ x ∈ Set.Ioo (-1) 61, x ∉ Bf → ContDiffAt ℝ 4 D.f3 x)
+    (c4b : ∃ M, ∀ x ∈ Set.Icc 0 60, x ∉ Bf → |iteratedDeriv 4 D.f3 x| ≤ M) : F3Reg D Bf
+def CWFlow.Hairclip.ModM.EJq : ℝ → ℝ → ℝ → ℝ :=
+fun k u0 u1 => GraphOp.alG k u0 ^ 2 + u1 ^ 2
+def CWFlow.Hairclip.ModM.AF : Shrinker → Step3.SlowData → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun S D Ψ α y s r => Th S D Ψ α y s r 0
+def CWFlow.Hairclip.ModM.BF : Shrinker → Step3.SlowData → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun S D Ψ α y s r => Th S D Ψ α y s r 1 - Th S D Ψ α y s r 0
+def CWFlow.Hairclip.ModM.R1c : Shrinker → Step3.SlowData → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun S D α x z0 z1 =>
+  cS S D GraphOp.c100 α x z0 z1 + cS S D GraphOp.c110 α x z0 z1 * aV D α x 3 +
+        2 * cS S D GraphOp.c200 α x z0 z1 * aV D α x 2 +
+      3 * cS S D GraphOp.c300 α x z0 z1 * aV D α x 2 ^ 2 -
+    dFX S 2 x (aV D α x)
+def CWFlow.Hairclip.ModM.R2c : Shrinker → Step3.SlowData → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun S D α x z0 z1 => cS S D GraphOp.c200 α x z0 z1 + 3 * cS S D GraphOp.c300 α x z0 z1 * aV D α x 2
+def CWFlow.Hairclip.ModM.qc0 : Shrinker → Step3.SlowData → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun S D Ψ α x z0 z1 => Ψ x * Rr S D α x z0 z1 0
+def CWFlow.Hairclip.ModM.qc1 : Shrinker → Step3.SlowData → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun S D Ψ α x z0 z1 =>
+  Ψ x * R1c S D α x z0 z1 - (deriv (fun y => AF S D Ψ α y z0 z1) x + z1 * deriv (fun s => AF S D Ψ α x s z1) z0)
+def CWFlow.Hairclip.ModM.qc2 : Shrinker → Step3.SlowData → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun S D Ψ α x z0 z1 =>
+  Ψ x * R2c S D α x z0 z1 -
+    (deriv (fun y => BF S D Ψ α y z0 z1) x / 2 + z1 * (deriv (fun s => BF S D Ψ α x s z1) z0 / 2) +
+      deriv (fun r => AF S D Ψ α x z0 r) z1)
+structure CWFlow.Hairclip.ModM.ABDiff (S : Shrinker) (D : Step3.SlowData) (Ψ : ℝ → ℝ) (α x z0 z1 : ℝ) : Prop
+number of parameters: 7
+fields:
+  CWFlow.Hairclip.ModM.ABDiff.Ay : DifferentiableAt ℝ (fun y => AF S D Ψ α y z0 z1) x
+  CWFlow.Hairclip.ModM.ABDiff.By : DifferentiableAt ℝ (fun y => BF S D Ψ α y z0 z1) x
+  CWFlow.Hairclip.ModM.ABDiff.A0 : DifferentiableAt ℝ (fun s => AF S D Ψ α x s z1) z0
+  CWFlow.Hairclip.ModM.ABDiff.B0 : DifferentiableAt ℝ (fun s => BF S D Ψ α x s z1) z0
+  CWFlow.Hairclip.ModM.ABDiff.A1 : DifferentiableAt ℝ (fun r => AF S D Ψ α x z0 r) z1
+constructor:
+  CWFlow.Hairclip.ModM.ABDiff.mk {S : Shrinker} {D : Step3.SlowData} {Ψ : ℝ → ℝ} {α x z0 z1 : ℝ}
+    (Ay : DifferentiableAt ℝ (fun y => AF S D Ψ α y z0 z1) x) (By : DifferentiableAt ℝ (fun y => BF S D Ψ α y z0 z1) x)
+    (A0 : DifferentiableAt ℝ (fun s => AF S D Ψ α x s z1) z0) (B0 : DifferentiableAt ℝ (fun s => BF S D Ψ α x s z1) z0)
+    (A1 : DifferentiableAt ℝ (fun r => AF S D Ψ α x z0 r) z1) : ABDiff S D Ψ α x z0 z1
+structure CWFlow.Hairclip.ModM.QRHyp (S : Shrinker) (D : Step3.SlowData) (Ψ : ℝ → ℝ) (α x : ℝ) : Prop
+number of parameters: 5
+fields:
+  CWFlow.Hairclip.ModM.QRHyp.al : ∀ z0 ∈ Set.Ioo (-(1 / 40)) (1 / 40), GraphOp.alG (S.k x) (aV D α x 0 + z0) ≠ 0
+  CWFlow.Hairclip.ModM.QRHyp.ab : ∀ z0 ∈ Set.Ioo (-(1 / 40)) (1 / 40),
+      ∀ z1 ∈ Set.Ioo (-(1 / 40)) (1 / 40), ABDiff S D Ψ α x z0 z1
+  CWFlow.Hairclip.ModM.QRHyp.f0 : DifferentiableAt ℝ (fun s => FX S x (shift3 (aV D α x) s 0 0)) 0
+  CWFlow.Hairclip.ModM.QRHyp.f1 : DifferentiableAt ℝ (fun r => FX S x (shift3 (aV D α x) 0 r 0)) 0
+  CWFlow.Hairclip.ModM.QRHyp.s0 : ∀ z0 ∈ Set.Ioo (-(1 / 40)) (1 / 40),
+      ContDiffOn ℝ 3 (fun t => qc0 S D Ψ α x z0 t) (Set.Ioo (-(1 / 40)) (1 / 40))
+  CWFlow.Hairclip.ModM.QRHyp.s0j : ∀ j ≤ 3,
+      ContDiffOn ℝ (↑(3 - j)) (fun s => iteratedDeriv j (fun t => qc0 S D Ψ α x s t) 0) (Set.Ioo (-(1 / 40)) (1 / 40))
+  CWFlow.Hairclip.ModM.QRHyp.s1 : ∀ z0 ∈ Set.Ioo (-(1 / 40)) (1 / 40),
+      ContDiffOn ℝ 2 (fun t => qc1 S D Ψ α x z0 t) (Set.Ioo (-(1 / 40)) (1 / 40))
+  CWFlow.Hairclip.ModM.QRHyp.s1j : ∀ j ≤ 2,
+      ContDiffOn ℝ (↑(2 - j)) (fun s => iteratedDeriv j (fun t => qc1 S D Ψ α x s t) 0) (Set.Ioo (-(1 / 40)) (1 / 40))
+  CWFlow.Hairclip.ModM.QRHyp.s2 : ∀ z0 ∈ Set.Ioo (-(1 / 40)) (1 / 40),
+      ContDiffOn ℝ 1 (fun t => qc2 S D Ψ α x z0 t) (Set.Ioo (-(1 / 40)) (1 / 40))
+  CWFlow.Hairclip.ModM.QRHyp.s2j : ∀ j ≤ 1,
+      ContDiffOn ℝ (↑(1 - j)) (fun s => iteratedDeriv j (fun t => qc2 S D Ψ α x s t) 0) (Set.Ioo (-(1 / 40)) (1 / 40))
+constructor:
+  CWFlow.Hairclip.ModM.QRHyp.mk {S : Shrinker} {D : Step3.SlowData} {Ψ : ℝ → ℝ} {α x : ℝ}
+    (al : ∀ z0 ∈ Set.Ioo (-(1 / 40)) (1 / 40), GraphOp.alG (S.k x) (aV D α x 0 + z0) ≠ 0)
+    (ab : ∀ z0 ∈ Set.Ioo (-(1 / 40)) (1 / 40), ∀ z1 ∈ Set.Ioo (-(1 / 40)) (1 / 40), ABDiff S D Ψ α x z0 z1)
+    (f0 : DifferentiableAt ℝ (fun s => FX S x (shift3 (aV D α x) s 0 0)) 0)
+    (f1 : DifferentiableAt ℝ (fun r => FX S x (shift3 (aV D α x) 0 r 0)) 0)
+    (s0 :
+      ∀ z0 ∈ Set.Ioo (-(1 / 40)) (1 / 40), ContDiffOn ℝ 3 (fun t => qc0 S D Ψ α x z0 t) (Set.Ioo (-(1 / 40)) (1 / 40)))
+    (s0j :
+      ∀ j ≤ 3,
+        ContDiffOn ℝ (↑(3 - j)) (fun s => iteratedDeriv j (fun t => qc0 S D Ψ α x s t) 0)
+          (Set.Ioo (-(1 / 40)) (1 / 40)))
+    (s1 :
+      ∀ z0 ∈ Set.Ioo (-(1 / 40)) (1 / 40), ContDiffOn ℝ 2 (fun t => qc1 S D Ψ α x z0 t) (Set.Ioo (-(1 / 40)) (1 / 40)))
+    (s1j :
+      ∀ j ≤ 2,
+        ContDiffOn ℝ (↑(2 - j)) (fun s => iteratedDeriv j (fun t => qc1 S D Ψ α x s t) 0)
+          (Set.Ioo (-(1 / 40)) (1 / 40)))
+    (s2 :
+      ∀ z0 ∈ Set.Ioo (-(1 / 40)) (1 / 40), ContDiffOn ℝ 1 (fun t => qc2 S D Ψ α x z0 t) (Set.Ioo (-(1 / 40)) (1 / 40)))
+    (s2j :
+      ∀ j ≤ 1,
+        ContDiffOn ℝ (↑(1 - j)) (fun s => iteratedDeriv j (fun t => qc2 S D Ψ α x s t) 0)
+          (Set.Ioo (-(1 / 40)) (1 / 40))) :
+    QRHyp S D Ψ α x
+structure CWFlow.Hairclip.ModM.NumNl0 (S : Shrinker) (D : Step3.SlowData) (C : ModC) : Prop
+number of parameters: 3
+fields:
+  CWFlow.Hairclip.ModM.NumNl0.lin0 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 → ∫ (x : ℝ) in 0..S.xChi0, Lam S D (PsiI S D 0) α x ^ 2 / Step3.rho x ≤ (C.mI0 * α) ^ 2
+  CWFlow.Hairclip.ModM.NumNl0.lin1 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 → ∫ (x : ℝ) in 0..S.xChi0, Lam S D (PsiI S D 1) α x ^ 2 / Step3.rho x ≤ (C.mI1 * α) ^ 2
+  CWFlow.Hairclip.ModM.NumNl0.lin2 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 → ∫ (x : ℝ) in 0..S.xChi0, Lam S D (PsiI S D 2) α x ^ 2 / Step3.rho x ≤ (C.mI2 * α) ^ 2
+  CWFlow.Hairclip.ModM.NumNl0.off : ∀ (α : ℝ),
+      |α| ≤ 5e-4 →
+        |∫ (x : ℝ) in 0..S.xChi0, Lam S D (PsiI S D 0) α x * Lam S D (PsiI S D 1) α x / Step3.rho x| ≤ C.offab * α ^ 2
+  CWFlow.Hairclip.ModM.NumNl0.sl0 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 → ∫ (x : ℝ) in S.xChi0..S.xChi1, |Lam S D (PsiI S D 0) α x| ≤ C.sl0 * |α|
+  CWFlow.Hairclip.ModM.NumNl0.sl1 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 → ∫ (x : ℝ) in S.xChi0..S.xChi1, |Lam S D (PsiI S D 1) α x| ≤ C.sl1 * |α|
+  CWFlow.Hairclip.ModM.NumNl0.sl2 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 → ∫ (x : ℝ) in S.xChi0..S.xChi1, |Lam S D (PsiI S D 2) α x| ≤ C.sl2 * |α|
+  CWFlow.Hairclip.ModM.NumNl0.gq0 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 →
+        ∀ x ∈ Set.Icc 0 S.xChi0,
+          GamPt S D (PsiI S D 0) α x (C.gq0_00 * Step3.rho x) (C.gq0_01 * Step3.rho x) (C.gq0_11 * Step3.rho x)
+            (C.gq0_02 * Step3.rho x) (C.gq0_12 * Step3.rho x) (C.gq0_22 * Step3.rho x)
+  CWFlow.Hairclip.ModM.NumNl0.gq1 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 →
+        ∀ x ∈ Set.Icc 0 S.xChi0,
+          GamPt S D (PsiI S D 1) α x (C.gq1_00 * Step3.rho x) (C.gq1_01 * Step3.rho x) (C.gq1_11 * Step3.rho x)
+            (C.gq1_02 * Step3.rho x) (C.gq1_12 * Step3.rho x) (C.gq1_22 * Step3.rho x)
+  CWFlow.Hairclip.ModM.NumNl0.gq2 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 →
+        ∀ x ∈ Set.Icc 0 S.xChi0,
+          GamPt S D (PsiI S D 2) α x (C.gq2_00 * Step3.rho x) (C.gq2_01 * Step3.rho x) (C.gq2_11 * Step3.rho x)
+            (C.gq2_02 * Step3.rho x) (C.gq2_12 * Step3.rho x) (C.gq2_22 * Step3.rho x)
+  CWFlow.Hairclip.ModM.NumNl0.mc0 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 →
+        ∀ x ∈ Set.Icc 0 S.xChi0,
+          RemBox S D (PsiI S D 0) α x (C.Mc0_1 * Step3.rho x) (C.Mc0_2 * Step3.rho x) (C.Mc0_3 * Step3.rho x)
+  CWFlow.Hairclip.ModM.NumNl0.mc1 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 →
+        ∀ x ∈ Set.Icc 0 S.xChi0,
+          RemBox S D (PsiI S D 1) α x (C.Mc1_1 * Step3.rho x) (C.Mc1_2 * Step3.rho x) (C.Mc1_3 * Step3.rho x)
+  CWFlow.Hairclip.ModM.NumNl0.mc2 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 →
+        ∀ x ∈ Set.Icc 0 S.xChi0,
+          RemBox S D (PsiI S D 2) α x (C.Mc2_1 * Step3.rho x) (C.Mc2_2 * Step3.rho x) (C.Mc2_3 * Step3.rho x)
+  CWFlow.Hairclip.ModM.NumNl0.sg0 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 →
+        ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam00 S D (PsiI S D 0) α x| ≤ C.sg0_00 ∧
+          ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam01 S D (PsiI S D 0) α x| ≤ C.sg0_01 ∧
+            ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam11 S D (PsiI S D 0) α x| ≤ C.sg0_11 ∧
+              ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam02 S D (PsiI S D 0) α x| ≤ C.sg0_02 ∧
+                ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam12 S D (PsiI S D 0) α x| ≤ C.sg0_12 ∧
+                  ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam22 S D (PsiI S D 0) α x| ≤ C.sg0_22
+  CWFlow.Hairclip.ModM.NumNl0.sg1 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 →
+        ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam00 S D (PsiI S D 1) α x| ≤ C.sg1_00 ∧
+          ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam01 S D (PsiI S D 1) α x| ≤ C.sg1_01 ∧
+            ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam11 S D (PsiI S D 1) α x| ≤ C.sg1_11 ∧
+              ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam02 S D (PsiI S D 1) α x| ≤ C.sg1_02 ∧
+                ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam12 S D (PsiI S D 1) α x| ≤ C.sg1_12 ∧
+                  ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam22 S D (PsiI S D 1) α x| ≤ C.sg1_22
+  CWFlow.Hairclip.ModM.NumNl0.sg2 : ∀ (α : ℝ),
+      |α| ≤ 5e-4 →
+        ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam00 S D (PsiI S D 2) α x| ≤ C.sg2_00 ∧
+          ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam01 S D (PsiI S D 2) α x| ≤ C.sg2_01 ∧
+            ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam11 S D (PsiI S D 2) α x| ≤ C.sg2_11 ∧
+              ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam02 S D (PsiI S D 2) α x| ≤ C.sg2_02 ∧
+                ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam12 S D (PsiI S D 2) α x| ≤ C.sg2_12 ∧
+                  ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam22 S D (PsiI S D 2) α x| ≤ C.sg2_22
+  CWFlow.Hairclip.ModM.NumNl0.sm0 : ∀ (α : ℝ), |α| ≤ 5e-4 → RemL1 S D (PsiI S D 0) α C.sM0_1 C.sM0_2 C.sM0_3
+  CWFlow.Hairclip.ModM.NumNl0.sm1 : ∀ (α : ℝ), |α| ≤ 5e-4 → RemL1 S D (PsiI S D 1) α C.sM1_1 C.sM1_2 C.sM1_3
+  CWFlow.Hairclip.ModM.NumNl0.sm2 : ∀ (α : ℝ), |α| ≤ 5e-4 → RemL1 S D (PsiI S D 2) α C.sM2_1 C.sM2_2 C.sM2_3
+constructor:
+  CWFlow.Hairclip.ModM.NumNl0.mk {S : Shrinker} {D : Step3.SlowData} {C : ModC}
+    (lin0 :
+      ∀ (α : ℝ), |α| ≤ 5e-4 → ∫ (x : ℝ) in 0..S.xChi0, Lam S D (PsiI S D 0) α x ^ 2 / Step3.rho x ≤ (C.mI0 * α) ^ 2)
+    (lin1 :
+      ∀ (α : ℝ), |α| ≤ 5e-4 → ∫ (x : ℝ) in 0..S.xChi0, Lam S D (PsiI S D 1) α x ^ 2 / Step3.rho x ≤ (C.mI1 * α) ^ 2)
+    (lin2 :
+      ∀ (α : ℝ), |α| ≤ 5e-4 → ∫ (x : ℝ) in 0..S.xChi0, Lam S D (PsiI S D 2) α x ^ 2 / Step3.rho x ≤ (C.mI2 * α) ^ 2)
+    (off :
+      ∀ (α : ℝ),
+        |α| ≤ 5e-4 →
+          |∫ (x : ℝ) in 0..S.xChi0, Lam S D (PsiI S D 0) α x * Lam S D (PsiI S D 1) α x / Step3.rho x| ≤
+            C.offab * α ^ 2)
+    (sl0 : ∀ (α : ℝ), |α| ≤ 5e-4 → ∫ (x : ℝ) in S.xChi0..S.xChi1, |Lam S D (PsiI S D 0) α x| ≤ C.sl0 * |α|)
+    (sl1 : ∀ (α : ℝ), |α| ≤ 5e-4 → ∫ (x : ℝ) in S.xChi0..S.xChi1, |Lam S D (PsiI S D 1) α x| ≤ C.sl1 * |α|)
+    (sl2 : ∀ (α : ℝ), |α| ≤ 5e-4 → ∫ (x : ℝ) in S.xChi0..S.xChi1, |Lam S D (PsiI S D 2) α x| ≤ C.sl2 * |α|)
+    (gq0 :
+      ∀ (α : ℝ),
+        |α| ≤ 5e-4 →
+          ∀ x ∈ Set.Icc 0 S.xChi0,
+            GamPt S D (PsiI S D 0) α x (C.gq0_00 * Step3.rho x) (C.gq0_01 * Step3.rho x) (C.gq0_11 * Step3.rho x)
+              (C.gq0_02 * Step3.rho x) (C.gq0_12 * Step3.rho x) (C.gq0_22 * Step3.rho x))
+    (gq1 :
+      ∀ (α : ℝ),
+        |α| ≤ 5e-4 →
+          ∀ x ∈ Set.Icc 0 S.xChi0,
+            GamPt S D (PsiI S D 1) α x (C.gq1_00 * Step3.rho x) (C.gq1_01 * Step3.rho x) (C.gq1_11 * Step3.rho x)
+              (C.gq1_02 * Step3.rho x) (C.gq1_12 * Step3.rho x) (C.gq1_22 * Step3.rho x))
+    (gq2 :
+      ∀ (α : ℝ),
+        |α| ≤ 5e-4 →
+          ∀ x ∈ Set.Icc 0 S.xChi0,
+            GamPt S D (PsiI S D 2) α x (C.gq2_00 * Step3.rho x) (C.gq2_01 * Step3.rho x) (C.gq2_11 * Step3.rho x)
+              (C.gq2_02 * Step3.rho x) (C.gq2_12 * Step3.rho x) (C.gq2_22 * Step3.rho x))
+    (mc0 :
+      ∀ (α : ℝ),
+        |α| ≤ 5e-4 →
+          ∀ x ∈ Set.Icc 0 S.xChi0,
+            RemBox S D (PsiI S D 0) α x (C.Mc0_1 * Step3.rho x) (C.Mc0_2 * Step3.rho x) (C.Mc0_3 * Step3.rho x))
+    (mc1 :
+      ∀ (α : ℝ),
+        |α| ≤ 5e-4 →
+          ∀ x ∈ Set.Icc 0 S.xChi0,
+            RemBox S D (PsiI S D 1) α x (C.Mc1_1 * Step3.rho x) (C.Mc1_2 * Step3.rho x) (C.Mc1_3 * Step3.rho x))
+    (mc2 :
+      ∀ (α : ℝ),
+        |α| ≤ 5e-4 →
+          ∀ x ∈ Set.Icc 0 S.xChi0,
+            RemBox S D (PsiI S D 2) α x (C.Mc2_1 * Step3.rho x) (C.Mc2_2 * Step3.rho x) (C.Mc2_3 * Step3.rho x))
+    (sg0 :
+      ∀ (α : ℝ),
+        |α| ≤ 5e-4 →
+          ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam00 S D (PsiI S D 0) α x| ≤ C.sg0_00 ∧
+            ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam01 S D (PsiI S D 0) α x| ≤ C.sg0_01 ∧
+              ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam11 S D (PsiI S D 0) α x| ≤ C.sg0_11 ∧
+                ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam02 S D (PsiI S D 0) α x| ≤ C.sg0_02 ∧
+                  ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam12 S D (PsiI S D 0) α x| ≤ C.sg0_12 ∧
+                    ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam22 S D (PsiI S D 0) α x| ≤ C.sg0_22)
+    (sg1 :
+      ∀ (α : ℝ),
+        |α| ≤ 5e-4 →
+          ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam00 S D (PsiI S D 1) α x| ≤ C.sg1_00 ∧
+            ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam01 S D (PsiI S D 1) α x| ≤ C.sg1_01 ∧
+              ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam11 S D (PsiI S D 1) α x| ≤ C.sg1_11 ∧
+                ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam02 S D (PsiI S D 1) α x| ≤ C.sg1_02 ∧
+                  ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam12 S D (PsiI S D 1) α x| ≤ C.sg1_12 ∧
+                    ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam22 S D (PsiI S D 1) α x| ≤ C.sg1_22)
+    (sg2 :
+      ∀ (α : ℝ),
+        |α| ≤ 5e-4 →
+          ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam00 S D (PsiI S D 2) α x| ≤ C.sg2_00 ∧
+            ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam01 S D (PsiI S D 2) α x| ≤ C.sg2_01 ∧
+              ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam11 S D (PsiI S D 2) α x| ≤ C.sg2_11 ∧
+                ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam02 S D (PsiI S D 2) α x| ≤ C.sg2_02 ∧
+                  ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam12 S D (PsiI S D 2) α x| ≤ C.sg2_12 ∧
+                    ∫ (x : ℝ) in S.xChi0..S.xChi1, |gam22 S D (PsiI S D 2) α x| ≤ C.sg2_22)
+    (sm0 : ∀ (α : ℝ), |α| ≤ 5e-4 → RemL1 S D (PsiI S D 0) α C.sM0_1 C.sM0_2 C.sM0_3)
+    (sm1 : ∀ (α : ℝ), |α| ≤ 5e-4 → RemL1 S D (PsiI S D 1) α C.sM1_1 C.sM1_2 C.sM1_3)
+    (sm2 : ∀ (α : ℝ), |α| ≤ 5e-4 → RemL1 S D (PsiI S D 2) α C.sM2_1 C.sM2_2 C.sM2_3) : NumNl0 S D C
+structure CWFlow.Hairclip.ModM.NlIntPsi (S : Shrinker) (D : Step3.SlowData) (Ψ : ℝ → ℝ) (α : ℝ) : Prop
+number of parameters: 4
+fields:
+  CWFlow.Hairclip.ModM.NlIntPsi.lam : IntervalIntegrable (Lam S D Ψ α) MeasureTheory.volume 0 S.xChi1
+  CWFlow.Hairclip.ModM.NlIntPsi.lamSq : IntervalIntegrable (fun x => Lam S D Ψ α x ^ 2 / Step3.rho x)
+      MeasureTheory.volume 0 S.xChi0
+  CWFlow.Hairclip.ModM.NlIntPsi.g00 : IntervalIntegrable (gam00 S D Ψ α) MeasureTheory.volume S.xChi0 S.xChi1
+  CWFlow.Hairclip.ModM.NlIntPsi.g01 : IntervalIntegrable (gam01 S D Ψ α) MeasureTheory.volume S.xChi0 S.xChi1
+  CWFlow.Hairclip.ModM.NlIntPsi.g11 : IntervalIntegrable (gam11 S D Ψ α) MeasureTheory.volume S.xChi0 S.xChi1
+  CWFlow.Hairclip.ModM.NlIntPsi.g02 : IntervalIntegrable (gam02 S D Ψ α) MeasureTheory.volume S.xChi0 S.xChi1
+  CWFlow.Hairclip.ModM.NlIntPsi.g12 : IntervalIntegrable (gam12 S D Ψ α) MeasureTheory.volume S.xChi0 S.xChi1
+  CWFlow.Hairclip.ModM.NlIntPsi.g22 : IntervalIntegrable (gam22 S D Ψ α) MeasureTheory.volume S.xChi0 S.xChi1
+constructor:
+  CWFlow.Hairclip.ModM.NlIntPsi.mk {S : Shrinker} {D : Step3.SlowData} {Ψ : ℝ → ℝ} {α : ℝ}
+    (lam : IntervalIntegrable (Lam S D Ψ α) MeasureTheory.volume 0 S.xChi1)
+    (lamSq : IntervalIntegrable (fun x => Lam S D Ψ α x ^ 2 / Step3.rho x) MeasureTheory.volume 0 S.xChi0)
+    (g00 : IntervalIntegrable (gam00 S D Ψ α) MeasureTheory.volume S.xChi0 S.xChi1)
+    (g01 : IntervalIntegrable (gam01 S D Ψ α) MeasureTheory.volume S.xChi0 S.xChi1)
+    (g11 : IntervalIntegrable (gam11 S D Ψ α) MeasureTheory.volume S.xChi0 S.xChi1)
+    (g02 : IntervalIntegrable (gam02 S D Ψ α) MeasureTheory.volume S.xChi0 S.xChi1)
+    (g12 : IntervalIntegrable (gam12 S D Ψ α) MeasureTheory.volume S.xChi0 S.xChi1)
+    (g22 : IntervalIntegrable (gam22 S D Ψ α) MeasureTheory.volume S.xChi0 S.xChi1) : NlIntPsi S D Ψ α
+structure CWFlow.Hairclip.ModM.NumNlInt (S : Shrinker) (D : Step3.SlowData) : Prop
+number of parameters: 2
+fields:
+  CWFlow.Hairclip.ModM.NumNlInt.p0 : ∀ (α : ℝ), |α| ≤ 5e-4 → NlIntPsi S D (PsiI S D 0) α
+  CWFlow.Hairclip.ModM.NumNlInt.p1 : ∀ (α : ℝ), |α| ≤ 5e-4 → NlIntPsi S D (PsiI S D 1) α
+  CWFlow.Hairclip.ModM.NumNlInt.p2 : ∀ (α : ℝ), |α| ≤ 5e-4 → NlIntPsi S D (PsiI S D 2) α
+  CWFlow.Hairclip.ModM.NumNlInt.off : ∀ (α : ℝ),
+      |α| ≤ 5e-4 →
+        IntervalIntegrable (fun x => Lam S D (PsiI S D 0) α x * Lam S D (PsiI S D 1) α x / Step3.rho x)
+          MeasureTheory.volume 0 S.xChi0
+constructor:
+  CWFlow.Hairclip.ModM.NumNlInt.mk {S : Shrinker} {D : Step3.SlowData}
+    (p0 : ∀ (α : ℝ), |α| ≤ 5e-4 → NlIntPsi S D (PsiI S D 0) α)
+    (p1 : ∀ (α : ℝ), |α| ≤ 5e-4 → NlIntPsi S D (PsiI S D 1) α)
+    (p2 : ∀ (α : ℝ), |α| ≤ 5e-4 → NlIntPsi S D (PsiI S D 2) α)
+    (off :
+      ∀ (α : ℝ),
+        |α| ≤ 5e-4 →
+          IntervalIntegrable (fun x => Lam S D (PsiI S D 0) α x * Lam S D (PsiI S D 1) α x / Step3.rho x)
+            MeasureTheory.volume 0 S.xChi0) :
+    NumNlInt S D
+def CWFlow.Hairclip.ModM.Blin : (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun g1 g2 g3 g4 w y =>
+  g1 y * w y + (g2 y * iteratedDeriv 1 w y - iteratedDeriv 1 g2 y * w y) +
+      (g3 y * iteratedDeriv 2 w y - iteratedDeriv 1 g3 y * iteratedDeriv 1 w y + iteratedDeriv 2 g3 y * w y) +
+    (g4 y * iteratedDeriv 3 w y - iteratedDeriv 1 g4 y * iteratedDeriv 2 w y +
+        iteratedDeriv 2 g4 y * iteratedDeriv 1 w y -
+      iteratedDeriv 3 g4 y * w y)
+def CWFlow.Hairclip.ModM.DerivUpTo : (ℝ → ℝ) → ℕ → ℝ → Prop :=
+fun f n x => ∀ j < n, HasDerivAt (iteratedDeriv j f) (iteratedDeriv (j + 1) f x) x
+def CWFlow.Hairclip.ModM.Box2 : Set (ℝ × ℝ) :=
+{p | p.1 ∈ Set.Ioo (-(1 / 40)) (1 / 40) ∧ p.2 ∈ Set.Ioo (-(1 / 40)) (1 / 40)}
+lin_ibp_pt : ∀ (S : Shrinker) (D : Step3.SlowData) (Ψ : ℝ → ℝ) (α : ℝ) {w : ℝ → ℝ} {x : ℝ},
+  DerivUpTo (fun y => dCf S D 1 α y * Ψ y) 1 x →
+    DerivUpTo (fun y => dCf S D 2 α y * Ψ y) 2 x →
+      DerivUpTo (fun y => dCf S D 3 α y * Ψ y) 3 x →
+        DerivUpTo (fun y => dCf S D 4 α y * Ψ y) 4 x →
+          DerivUpTo w 4 x →
+            HasDerivAt
+              (Blin (fun y => dCf S D 1 α y * Ψ y) (fun y => dCf S D 2 α y * Ψ y) (fun y => dCf S D 3 α y * Ψ y)
+                (fun y => dCf S D 4 α y * Ψ y) w)
+              (dCf S D 0 α x * Ψ x * w x + dCf S D 1 α x * Ψ x * iteratedDeriv 1 w x +
+                      dCf S D 2 α x * Ψ x * iteratedDeriv 2 w x +
+                    dCf S D 3 α x * Ψ x * iteratedDeriv 3 w x +
+                  dCf S D 4 α x * Ψ x * iteratedDeriv 4 w x -
+                w x * Lam S D Ψ α x)
+              x
+qrHyp_s0j : ∀ (S : Shrinker) (D : Step3.SlowData) {Ψ : ℝ → ℝ} {α x : ℝ},
+  (∀ z0 ∈ Set.Ioo (-(1 / 40)) (1 / 40), GraphOp.alG (S.k x) (aV D α x 0 + z0) ≠ 0) →
+    ∀ j ≤ 3,
+      ContDiffOn ℝ (↑(3 - j)) (fun s => iteratedDeriv j (fun t => qc0 S D Ψ α x s t) 0) (Set.Ioo (-(1 / 40)) (1 / 40))
+contDiffOn_PsiI : ∀ (S : Shrinker) (D : Step3.SlowData) {Bf : Finset ℝ},
+  F3Reg D Bf → ∀ (i : Fin 3), ContDiffOn ℝ 3 (PsiI S D i) (Set.Ioo (-1) 61)
+nlPair_reduction : nlPair_reduction_statement
+@ku_bound : ∀ {S : Shrinker} {D : Step3.SlowData} {C : E02S.E02C},
+  E02S.NumE0T S D C →
+    ∀ {x : ℝ},
+      x ∈ Set.Icc 0 S.xChi1 → ∀ {α : ℝ}, |α| ≤ 5e-4 → |S.k x| * (|Step3.u0 D α x| + 1 / 40) ≤ 6 * (1 - C.AG_MIN)
+@al_pos_of : ∀ {S : Shrinker} {D : Step3.SlowData} {C : E02S.E02C},
+  E02S.NumE0T S D C →
+    ∀ {x : ℝ},
+      x ∈ Set.Icc 0 S.xChi1 →
+        ∀ {α z0 : ℝ}, |α| ≤ 5e-4 → |z0| < 1 / 40 → 1 - 6 * (1 - C.AG_MIN) ≤ GraphOp.alG (S.k x) (Step3.u0 D α x + z0)
+cubic_cancel : ∀ (S : Shrinker) (D : Step3.SlowData) (Ψ : ℝ → ℝ) (α x z0 z1 : ℝ),
+  GraphOp.alG (S.k x) (aV D α x 0 + z0) ≠ 0 →
+    Ψ x * cS S D GraphOp.c300 α x z0 z1 - deriv (fun r => BF S D Ψ α x z0 r) z1 / 2 = 0
+QR_quad : ∀ (S : Shrinker) (D : Step3.SlowData) {Ψ : ℝ → ℝ} {α x z0 z1 : ℝ},
+  GraphOp.alG (S.k x) (aV D α x 0 + z0) ≠ 0 →
+    ABDiff S D Ψ α x z0 z1 →
+      ∀ (t : ℝ), QR S D Ψ α x z0 z1 t = qc0 S D Ψ α x z0 z1 + qc1 S D Ψ α x z0 z1 * t + qc2 S D Ψ α x z0 z1 * t ^ 2
+qrAt_of : ∀ (S : Shrinker) (D : Step3.SlowData) {Ψ : ℝ → ℝ} {α x : ℝ}, QRHyp S D Ψ α x → QRAt S D Ψ α x
+qrAlg_of : ∀ (S : Shrinker) (D : Step3.SlowData),
+  (∀ (i : Fin 3) (α : ℝ), |α| ≤ 5e-4 → ∀ x ∈ Set.Icc 0 S.xChi1, QRHyp S D (PsiI S D i) α x) → QRAlg S D
+qrHyp_al : ∀ (S : Shrinker) (D : Step3.SlowData) {C : E02S.E02C},
+  E02S.NumE0T S D C →
+    6 * (1 - C.AG_MIN) < 1 →
+      ∀ {x : ℝ},
+        x ∈ Set.Icc 0 S.xChi1 →
+          ∀ {α : ℝ}, |α| ≤ 5e-4 → ∀ z0 ∈ Set.Ioo (-(1 / 40)) (1 / 40), GraphOp.alG (S.k x) (aV D α x 0 + z0) ≠ 0
+numNl_of : ∀ (S : Shrinker) (D : Step3.SlowData) {C : ModC},
+  -2.25 ≤ S.sigmaTip → S.sigmaTip ≤ -2.249 → NumNl0 S D C → NumNlInt S D → NumNl S D C
+
+== CWFlow/Hairclip/ModM/NlPairM6All.lean: rc=0 killed=False time=20s lowest_commit=14187MB

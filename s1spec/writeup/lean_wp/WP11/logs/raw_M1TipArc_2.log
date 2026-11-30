@@ -1,0 +1,231 @@
+# lint: CWFlow.Hairclip.M1TipArc	4138 modules	2876 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=7 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+# 2026-11-24T21:57:30-08:00 compile CWFlow/Hairclip/M1TipArc.lean sha256=2630f4bfc76002639a4b37e988172867fad74f21f5742b990f12c5b0b08ebc9f
+CWFlow/Hairclip/M1TipArc.lean:85:48: warning: Variable name `hc₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/M1TipArc.lean:215:4: error: `simp` made no progress
+CWFlow/Hairclip/M1TipArc.lean:252:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |derivWithin θ (Icc (-XS) XS) x| * ‖deriv c (θ x)‖
+in the target expression
+  |derivWithin θ I60 x| * |‖deriv c (θ x)‖| ≤ M
+
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+hreg : ∀ (θ : ℝ), deriv c θ ≠ 0
+hper : Periodic c (2 * π)
+θ₀ c₁ c₂ X M : ℝ
+hc₁ : c₁ < 1
+hX0 : 0 ≤ X
+hX : X < 60
+hM : 0 ≤ M
+hM2 : (1 + c₁) ^ 2 + c₂ ^ 2 ≤ M ^ 2
+hk0 : 0 < S.k 0
+hfar : ∃ θ, 2 * X * M + (S.D + X + c₁ / S.k 0 + c₂ * X) < ‖c θ‖
+u θ : ℝ → ℝ
+hch : IsTipChart S c XS u θ
+hθ0 : θ 0 = θ₀
+I60 : Set ℝ := Icc (-XS) XS
+hku : ∀ x ∈ I60, |S.k x * u x| ≤ c₁
+hu' : ∀ x ∈ I60, |derivWithin u I60 x| ≤ c₂
+hI60 : I60 = Icc (-XS) XS
+hXS : XS = 60
+hsubX : Icc (-X) X ⊆ Ioo (-XS) XS
+hsub60 : Ioo (-XS) XS ⊆ I60
+hu60 : uIcc (-X) X = Icc (-X) X
+hcd1 : ContDiff ℝ 1 c
+hdc : Continuous (deriv c)
+hnc : Continuous fun y => ‖deriv c y‖
+hg : Continuous fun y => curv c y * ‖deriv c y‖
+hθc : ContinuousOn θ I60
+hθ'c : ContinuousOn (derivWithin θ I60) I60
+hu'c : ContinuousOn (derivWithin u I60) I60
+huc : ContinuousOn u I60
+hρc : ContinuousOn (rhoChart S u) I60
+hre : ∀ x ∈ I60, 1 - c₁ ≤ (rhoChart S u x).re
+hδ : ∀ x ∈ I60, |(rhoChart S u x).arg| ≤ c₂ / (1 - c₁)
+hargc : ContinuousOn (fun x => (rhoChart S u x).arg) I60
+U : ℝ → ℂ := fun y => deriv c y / ↑‖deriv c y‖
+hU : U = fun y => deriv c y / ↑‖deriv c y‖
+φ : ℝ → ℝ := fun y => ∫ (z : ℝ) in θ₀..y, curv c z * ‖deriv c z‖
+hφ : φ = fun y => ∫ (z : ℝ) in θ₀..y, curv c z * ‖deriv c z‖
+hUφ : ∀ (y : ℝ), U y = Complex.exp (Complex.I * ↑(φ y)) * U θ₀
+hφc : Continuous φ
+htc : Continuous S.turning
+hU0 : U θ₀ ≠ 0
+f : ℝ → ℝ := fun x => φ (θ x) - S.turning x - (rhoChart S u x).arg
+hf : f = fun x => φ (θ x) - S.turning x - (rhoChart S u x).arg
+key : ∀ x ∈ Ioo (-XS) XS, Complex.exp (Complex.I * ↑(2 * f x)) * U θ₀ ^ 2 = S.T 0 ^ 2
+hfc : ContinuousOn f (Icc (-X) X)
+hfend : ∀ b ∈ Icc (-X) X, f b = f 0
+hfX : f X = f 0
+hfmX : f (-X) = f 0
+hint : ∫ (y : ℝ) in θ (-X)..θ X, curv c y * ‖deriv c y‖ = φ (θ X) - φ (θ (-X))
+hturn : 2 * |S.turning X| - 2 * (c₂ / (1 - c₁)) ≤ |∫ (y : ℝ) in θ (-X)..θ X, curv c y * ‖deriv c y‖|
+hsubst :
+  ∫ (x : ℝ) in -X..X, ((fun y => ‖deriv c y‖) ∘ θ) x * derivWithin θ I60 x = ∫ (u : ℝ) in θ (-X)..θ X, ‖deriv c u‖
+x : ℝ
+hx : x ∈ uIoc (-X) X
+hx' : x ∈ Icc (-X) X
+hx60 : x ∈ Ioo (-XS) XS
+⊢ |derivWithin θ I60 x| * |‖deriv c (θ x)‖| ≤ M
+CWFlow/Hairclip/M1TipArc.lean:278:66: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |S.k 0|
+in the target expression
+  |S.k 0 * u 0| ≤ c₁
+
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+hreg : ∀ (θ : ℝ), deriv c θ ≠ 0
+hper : Periodic c (2 * π)
+θ₀ c₁ c₂ X M : ℝ
+hc₁ : c₁ < 1
+hX0 : 0 ≤ X
+hX : X < 60
+hM : 0 ≤ M
+hM2 : (1 + c₁) ^ 2 + c₂ ^ 2 ≤ M ^ 2
+hk0 : 0 < S.k 0
+hfar : ∃ θ, 2 * X * M + (S.D + X + c₁ / S.k 0 + c₂ * X) < ‖c θ‖
+u θ : ℝ → ℝ
+hch : IsTipChart S c XS u θ
+hθ0 : θ 0 = θ₀
+I60 : Set ℝ := Icc (-XS) XS
+hku : ∀ x ∈ I60, |S.k x * u x| ≤ c₁
+hu' : ∀ x ∈ I60, |derivWithin u I60 x| ≤ c₂
+hI60 : I60 = Icc (-XS) XS
+hXS : XS = 60
+hsubX : Icc (-X) X ⊆ Ioo (-XS) XS
+hsub60 : Ioo (-XS) XS ⊆ I60
+hu60 : uIcc (-X) X = Icc (-X) X
+hcd1 : ContDiff ℝ 1 c
+hdc : Continuous (deriv c)
+hnc : Continuous fun y => ‖deriv c y‖
+hg : Continuous fun y => curv c y * ‖deriv c y‖
+hθc : ContinuousOn θ I60
+hθ'c : ContinuousOn (derivWithin θ I60) I60
+hu'c : ContinuousOn (derivWithin u I60) I60
+huc : ContinuousOn u I60
+hρc : ContinuousOn (rhoChart S u) I60
+hre : ∀ x ∈ I60, 1 - c₁ ≤ (rhoChart S u x).re
+hδ : ∀ x ∈ I60, |(rhoChart S u x).arg| ≤ c₂ / (1 - c₁)
+hargc : ContinuousOn (fun x => (rhoChart S u x).arg) I60
+U : ℝ → ℂ := fun y => deriv c y / ↑‖deriv c y‖
+hU : U = fun y => deriv c y / ↑‖deriv c y‖
+φ : ℝ → ℝ := fun y => ∫ (z : ℝ) in θ₀..y, curv c z * ‖deriv c z‖
+hφ : φ = fun y => ∫ (z : ℝ) in θ₀..y, curv c z * ‖deriv c z‖
+hUφ : ∀ (y : ℝ), U y = Complex.exp (Complex.I * ↑(φ y)) * U θ₀
+hφc : Continuous φ
+htc : Continuous S.turning
+hU0 : U θ₀ ≠ 0
+f : ℝ → ℝ := fun x => φ (θ x) - S.turning x - (rhoChart S u x).arg
+hf : f = fun x => φ (θ x) - S.turning x - (rhoChart S u x).arg
+key : ∀ x ∈ Ioo (-XS) XS, Complex.exp (Complex.I * ↑(2 * f x)) * U θ₀ ^ 2 = S.T 0 ^ 2
+hfc : ContinuousOn f (Icc (-X) X)
+hfend : ∀ b ∈ Icc (-X) X, f b = f 0
+hfX : f X = f 0
+hfmX : f (-X) = f 0
+hint : ∫ (y : ℝ) in θ (-X)..θ X, curv c y * ‖deriv c y‖ = φ (θ X) - φ (θ (-X))
+hturn : 2 * |S.turning X| - 2 * (c₂ / (1 - c₁)) ≤ |∫ (y : ℝ) in θ (-X)..θ X, curv c y * ‖deriv c y‖|
+hlen : |∫ (y : ℝ) in θ (-X)..θ X, ‖deriv c y‖| ≤ 2 * X * M
+x : ℝ
+hx : x ∈ Icc (-X) X
+hy : θ x ∈ uIcc (θ (-X)) (θ X)
+hx60 : x ∈ I60
+h0 : 0 ∈ I60
+hΓ : ‖S.Γ x‖ ≤ S.D + |x|
+hu1 : |u x| ≤ |u 0| + c₂ * |x|
+⊢ |S.k 0 * u 0| ≤ c₁
+CWFlow/Hairclip/M1TipArc.lean:283:18: error: linarith failed to find a contradiction
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+hreg : ∀ (θ : ℝ), deriv c θ ≠ 0
+hper : Periodic c (2 * π)
+θ₀ c₁ c₂ X M : ℝ
+hc₁ : c₁ < 1
+hX0 : 0 ≤ X
+hX : X < 60
+hM : 0 ≤ M
+hM2 : (1 + c₁) ^ 2 + c₂ ^ 2 ≤ M ^ 2
+hk0 : 0 < S.k 0
+hfar : ∃ θ, 2 * X * M + (S.D + X + c₁ / S.k 0 + c₂ * X) < ‖c θ‖
+u θ : ℝ → ℝ
+hch : IsTipChart S c XS u θ
+hθ0 : θ 0 = θ₀
+I60 : Set ℝ := Icc (-XS) XS
+hku : ∀ x ∈ I60, |S.k x * u x| ≤ c₁
+hu' : ∀ x ∈ I60, |derivWithin u I60 x| ≤ c₂
+hI60 : I60 = Icc (-XS) XS
+hXS : XS = 60
+hsubX : Icc (-X) X ⊆ Ioo (-XS) XS
+hsub60 : Ioo (-XS) XS ⊆ I60
+hu60 : uIcc (-X) X = Icc (-X) X
+hcd1 : ContDiff ℝ 1 c
+hdc : Continuous (deriv c)
+hnc : Continuous fun y => ‖deriv c y‖
+hg : Continuous fun y => curv c y * ‖deriv c y‖
+hθc : ContinuousOn θ I60
+hθ'c : ContinuousOn (derivWithin θ I60) I60
+hu'c : ContinuousOn (derivWithin u I60) I60
+huc : ContinuousOn u I60
+hρc : ContinuousOn (rhoChart S u) I60
+hre : ∀ x ∈ I60, 1 - c₁ ≤ (rhoChart S u x).re
+hδ : ∀ x ∈ I60, |(rhoChart S u x).arg| ≤ c₂ / (1 - c₁)
+hargc : ContinuousOn (fun x => (rhoChart S u x).arg) I60
+U : ℝ → ℂ := fun y => deriv c y / ↑‖deriv c y‖
+hU : U = fun y => deriv c y / ↑‖deriv c y‖
+φ : ℝ → ℝ := fun y => ∫ (z : ℝ) in θ₀..y, curv c z * ‖deriv c z‖
+hφ : φ = fun y => ∫ (z : ℝ) in θ₀..y, curv c z * ‖deriv c z‖
+hUφ : ∀ (y : ℝ), U y = Complex.exp (Complex.I * ↑(φ y)) * U θ₀
+hφc : Continuous φ
+htc : Continuous S.turning
+hU0 : U θ₀ ≠ 0
+f : ℝ → ℝ := fun x => φ (θ x) - S.turning x - (rhoChart S u x).arg
+hf : f = fun x => φ (θ x) - S.turning x - (rhoChart S u x).arg
+key : ∀ x ∈ Ioo (-XS) XS, Complex.exp (Complex.I * ↑(2 * f x)) * U θ₀ ^ 2 = S.T 0 ^ 2
+hfc : ContinuousOn f (Icc (-X) X)
+hfend : ∀ b ∈ Icc (-X) X, f b = f 0
+hfX : f X = f 0
+hfmX : f (-X) = f 0
+hint : ∫ (y : ℝ) in θ (-X)..θ X, curv c y * ‖deriv c y‖ = φ (θ X) - φ (θ (-X))
+hturn : 2 * |S.turning X| - 2 * (c₂ / (1 - c₁)) ≤ |∫ (y : ℝ) in θ (-X)..θ X, curv c y * ‖deriv c y‖|
+hlen : |∫ (y : ℝ) in θ (-X)..θ X, ‖deriv c y‖| ≤ 2 * X * M
+x : ℝ
+hx : x ∈ Icc (-X) X
+hy : θ x ∈ uIcc (θ (-X)) (θ X)
+hx60 : x ∈ I60
+h0 : 0 ∈ I60
+hΓ : ‖S.Γ x‖ ≤ S.D + |x|
+hu1 : |u x| ≤ |u 0| + c₂ * |x|
+hu0 : |u 0| ≤ c₁ / S.k 0
+hx' : |x| ≤ X
+a✝ : S.D + X + c₁ / S.k 0 + c₂ * X < ‖S.Γ x‖ + |u x|
+⊢ False
+failed
+CWFlow/Hairclip/M1TipArc.lean:291:81: error: Application type mismatch: The argument
+  hfar
+has type
+  ∃ θ, 2 * X * M + (S.D + X + c₁ / S.k 0 + c₂ * X) < ‖c θ‖
+but is expected to have type
+  ‖c (∫ (y : ℝ) in a..b, ‖deriv c y‖)‖ ≤ ?m.3373
+in the application
+  sub_le_two_pi_of_far hcd1 hper hL ?m.3383 hfar
+CWFlow/Hairclip/M1TipArc.lean:251:44: warning: This simp argument is unused:
+  norm_norm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp, norm_mul, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.M1.tipArc_of_GS' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/M1TipArc.lean:296:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.M1.tipArc_of_GS' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.M1.tipArc_of_GS' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/M1TipArc.lean: rc=1 killed=False time=25s lowest_commit=1777MB
+# end 2026-11-24T21:57:55-08:00 source sha256 at end=2630f4bfc76002639a4b37e988172867fad74f21f5742b990f12c5b0b08ebc9f

@@ -1,0 +1,94 @@
+def CWFlow.Hairclip.E02S.E0_block_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : (Finset ℝ)) (CE : EIC) (C : E02C) (α a b β : ℝ) (w : (ℝ → ℝ)) (P : EISup)
+  (R : E02Sup),
+  ((E02Common S D B CE C α a b β w P R) →
+    ((NumEIW S CE) →
+      ((E02Num S D C) →
+        ((E0Box α w) →
+          ((H8Box α w) →
+            ((JetBox16 w) →
+              ((pairE0 S D α a b β w) ≤
+                (((-(neg0 C (normsOf S w))) + (R0p C CE |α| (normsOf S w) P R)) +
+                  (forcE0 C CE |α| (normsOf S w))))))))))
+def CWFlow.Hairclip.E02S.E2_block_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : (Finset ℝ)) (CE : EIC) (C : E02C) (α a b β : ℝ) (w : (ℝ → ℝ)) (P : EISup)
+  (R : E02Sup),
+  ((E02Common S D B CE C α a b β w P R) →
+    ((E02Num S D C) →
+      ((E0Box α w) →
+        ((E2Box α w) →
+          ((JetBox16 w) →
+            ((pairE2 S D α a b β w) ≤
+              (((-(neg2 (normsOf S w))) + (R2p C CE |α| (normsOf S w) P R)) + (forcE2 C CE |α| (normsOf S w)))))))))
+def CWFlow.Hairclip.E02S.E02_hair_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : (Finset ℝ)) (α a b β : ℝ) (w : (ℝ → ℝ)) (P : EISup) (R : E02Sup),
+  ((E02Common S D B eiC e02C α a b β w P R) →
+    ((NumEIW S eiC) →
+      ((E02Num S D e02C) →
+        ((E0Box α w) →
+          ((H8Box α w) →
+            ((E2Box α w) →
+              ((JetBox16 w) →
+                (((pairE0 S D α a b β w) ≤
+                    (((-(neg0 e02C (normsOf S w))) + (R0p e02C eiC |α| (normsOf S w) P R)) +
+                      (forcE0 e02C eiC |α| (normsOf S w)))) ∧
+                  ((pairE2 S D α a b β w) ≤
+                    (((-(neg2 (normsOf S w))) + (R2p e02C eiC |α| (normsOf S w) P R)) +
+                      (forcE2 e02C eiC |α| (normsOf S w))))))))))))
+structure CWFlow.Hairclip.E02S.NumSpectral (S : Shrinker) (D : SlowData) (C : E02C) : Prop
+number of parameters: 3
+fields:
+  CWFlow.Hairclip.E02S.NumSpectral.theta : ∀ (v : (ℝ → ℝ)),
+      ((SpecClass S v) →
+        ((Perp123 S D v) →
+          (((ipRho S (LAt S v) v) + ((1 - (1 / C.thFM)) * (normRhoSq S (iteratedDeriv 2 v)))) ≤
+            (-(C.thOmega * (normRhoSq S v))))))
+  CWFlow.Hairclip.E02S.NumSpectral.proj123 : ∀ (v : (ℝ → ℝ)),
+      ((SpecClass S v) → ((Perp123 S D v) → (|(ipRho S (g0 S D) v)| ≤ (C.N3P * (nrm S v)))))
+  CWFlow.Hairclip.E02S.NumSpectral.g0norm : (nrm S (g0 S D)) ≤ C.N3E2
+  CWFlow.Hairclip.E02S.NumSpectral.u3res : ∃ u3,
+      ((∀ (v : (ℝ → ℝ)),
+          ((SpecClass S v) → ((ipRho S (LAt S v) D.f3) = ((ipRho S v u3) + (D.lamt * (ipRho S v D.f3)))))) ∧
+        (((nrm S u3) ≤ C.EPS1) ∧ (|(ipRho S u3 (g0 S D))| ≤ C.XU3)))
+  CWFlow.Hairclip.E02S.NumSpectral.nf12 : ∀ (y1 y2 : ℝ),
+      ((nrm S fun x => ((y1 * (f1 S x)) + (y2 * (f2 S x)))) ≤ (C.NF12 * √((y1 ^ 2) + (y2 ^ 2))))
+  CWFlow.Hairclip.E02S.NumSpectral.q2lead : ∀ (v : (ℝ → ℝ)),
+      ((SpecClass S v) →
+        (((ipRho S v (f1 S)) = 0) →
+          (((ipRho S v (f2 S)) = 0) →
+            (∀ (y1 y2 : ℝ),
+              ((((y1 * (ipRho S (f1 S) (f1 S))) + (y2 * (ipRho S (f2 S) (f1 S)))) = (ipRho S (LAt S v) (f1 S))) →
+                ((((y1 * (ipRho S (f1 S) (f2 S))) + (y2 * (ipRho S (f2 S) (f2 S)))) = (ipRho S (LAt S v) (f2 S))) →
+                  (((-(y1 * (ipRho S (f1 S) (Drho v)))) - (y2 * (ipRho S (f2 S) (Drho v)))) ≤
+                    (C.MODE2 * (normRhoSq S v)))))))))
+  CWFlow.Hairclip.E02S.NumSpectral.lamt : D.lamt = (-C.LAMTabs)
+constructor:
+  CWFlow.Hairclip.E02S.NumSpectral.mk {S : Shrinker} {D : SlowData} {C : E02C}
+    (theta :
+      (∀ (v : (ℝ → ℝ)),
+        ((SpecClass S v) →
+          ((Perp123 S D v) →
+            (((ipRho S (LAt S v) v) + ((1 - (1 / C.thFM)) * (normRhoSq S (iteratedDeriv 2 v)))) ≤
+              (-(C.thOmega * (normRhoSq S v))))))))
+    (proj123 :
+      (∀ (v : (ℝ → ℝ)), ((SpecClass S v) → ((Perp123 S D v) → (|(ipRho S (g0 S D) v)| ≤ (C.N3P * (nrm S v)))))))
+    (g0norm : ((nrm S (g0 S D)) ≤ C.N3E2))
+    (u3res :
+      (∃ u3,
+        ((∀ (v : (ℝ → ℝ)),
+            ((SpecClass S v) → ((ipRho S (LAt S v) D.f3) = ((ipRho S v u3) + (D.lamt * (ipRho S v D.f3)))))) ∧
+          (((nrm S u3) ≤ C.EPS1) ∧ (|(ipRho S u3 (g0 S D))| ≤ C.XU3)))))
+    (nf12 : (∀ (y1 y2 : ℝ), ((nrm S fun x => ((y1 * (f1 S x)) + (y2 * (f2 S x)))) ≤ (C.NF12 * √((y1 ^ 2) + (y2 ^ 2))))))
+    (q2lead :
+      (∀ (v : (ℝ → ℝ)),
+        ((SpecClass S v) →
+          (((ipRho S v (f1 S)) = 0) →
+            (((ipRho S v (f2 S)) = 0) →
+              (∀ (y1 y2 : ℝ),
+                ((((y1 * (ipRho S (f1 S) (f1 S))) + (y2 * (ipRho S (f2 S) (f1 S)))) = (ipRho S (LAt S v) (f1 S))) →
+                  ((((y1 * (ipRho S (f1 S) (f2 S))) + (y2 * (ipRho S (f2 S) (f2 S)))) = (ipRho S (LAt S v) (f2 S))) →
+                    (((-(y1 * (ipRho S (f1 S) (Drho v)))) - (y2 * (ipRho S (f2 S) (Drho v)))) ≤
+                      (C.MODE2 * (normRhoSq S v)))))))))))
+    (lamt : (D.lamt = (-C.LAMTabs))) : (NumSpectral S D C)
+
+== CWFlow/Hairclip/E02S/Statement.lean: rc=0 killed=False time=20s lowest_commit=14389MB

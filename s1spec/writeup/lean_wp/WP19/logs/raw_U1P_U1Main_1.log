@@ -1,0 +1,156 @@
+# 2026-11-28T17:57:31-08:00 compile CWFlow/Hairclip/U1P/U1Main.lean sha256=bd97e1610f2d4b1d74a50dbbc4a215da2e6d1fba59e85ffd6dfebdeb5495f152
+# lint: CWFlow.Hairclip.U1P.U1Main	4231 modules	2919 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=47 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+structure CWFlow.Hairclip.U1P.U1ConclX (S : Shrinker) (D : SlowData5) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ)
+  (Aa Ab Aβ : (P4 → ℝ)) (t lam xi α : (ℝ → ℝ)) (τ₁ τ' : ℝ) (W : (Set (ℝ × ℝ))) (uC : ((ℝ × ℝ) → ℝ)) : Prop
+number of parameters: 15
+parents:
+  CWFlow.Hairclip.U1P.U1ConclX.toU1Concl : U1Concl S D γ θtip Aa Ab Aβ t lam xi α τ₁ τ' W uC
+fields:
+  CWFlow.Hairclip.U1.U1Concl.path_smooth : (ContDiffOn ℝ ∞ t (Icc τ₁ τ')) ∧
+      ((ContDiffOn ℝ ∞ lam (Icc τ₁ τ')) ∧ ((ContDiffOn ℝ ∞ xi (Icc τ₁ τ')) ∧ (ContDiffOn ℝ ∞ α (Icc τ₁ τ'))))
+  CWFlow.Hairclip.U1.U1Concl.mod_smooth : (ContDiffOn ℝ ∞ (fun τ => (Aa (K5.framePt4 t lam xi α τ))) (Icc τ₁ τ')) ∧
+      ((ContDiffOn ℝ ∞ (fun τ => (Ab (K5.framePt4 t lam xi α τ))) (Icc τ₁ τ')) ∧
+        (ContDiffOn ℝ ∞ (fun τ => (Aβ (K5.framePt4 t lam xi α τ))) (Icc τ₁ τ')))
+  CWFlow.Hairclip.U1.U1Concl.W_open : IsOpen W
+  CWFlow.Hairclip.U1.U1Concl.rect_sub : (rect τ₁ τ') ⊆ W
+  CWFlow.Hairclip.U1.U1Concl.u_smooth : ContDiffOn ℝ ∞ uC W
+  CWFlow.Hairclip.U1.U1Concl.u_chart : ∀ τ ∈ (Icc τ₁ τ'),
+      (∀ (u' θ' : (ℝ → ℝ)),
+        ((IsTipChart S ({ t := (t τ), lam := (lam τ), xi := (xi τ), alpha := (α τ) }.curve γ) XS u' θ') →
+          (((θ' 0) = θtip) →
+            ((∀ x ∈ (Icc (-XS) XS), (|((S.k x) * (u' x))| < 1)) → (∀ x ∈ (Icc (-XS) XS), ((u' x) = (uC (τ, x))))))))
+  CWFlow.Hairclip.U1.U1Concl.u_gsU : ∀ τ ∈ (Icc τ₁ τ'),
+      (∀ x ∈ (Icc (-XS) XS),
+        ((gsU S γ θtip { t := (t τ), lam := (lam τ), xi := (xi τ), alpha := (α τ) } x) = (uC (τ, x))))
+  CWFlow.Hairclip.U1.U1Concl.u_even : ∀ p ∈ (rect τ₁ τ'), ((uC (p.1, (-p.2))) = (uC p))
+  CWFlow.Hairclip.U1.U1Concl.w_cont : ∀ k ≤ 4,
+      ((ContinuousOn (dxk k (wFun D.toSlowData α uC)) (rect τ₁ τ')) ∧
+        (ContinuousOn (dxk k (tauD τ₁ τ' (wFun D.toSlowData α uC))) (rect τ₁ τ')))
+  CWFlow.Hairclip.U1.U1Concl.w_tau : ∀ k ≤ 4,
+      (∀ p ∈ (rect τ₁ τ'),
+        (HasDerivWithinAt (fun σ => (dxk k (wFun D.toSlowData α uC) (σ, p.2)))
+          (dxk k (tauD τ₁ τ' (wFun D.toSlowData α uC)) p) (Icc τ₁ τ') p.1))
+  CWFlow.Hairclip.U1.U1Concl.w_d5 : ∀ τ ∈ (Icc τ₁ τ'),
+      (∀ x ∈ (Ioo (-XS) XS),
+        ((x ∉ (BU1 S)) →
+          (HasDerivAt (fun y => (dxk 4 (wFun D.toSlowData α uC) (τ, y))) (dxk 5 (wFun D.toSlowData α uC) (τ, x)) x)))
+  CWFlow.Hairclip.U1.U1Concl.w_d5_cont : ContinuousOn (dxk 5 (wFun D.toSlowData α uC))
+      ((rect τ₁ τ') ∩ {p | (p.2 ∉ (BU1 S))})
+  CWFlow.Hairclip.U1.U1Concl.w_d5_bdd : ∃ M,
+      (∀ p ∈ (rect τ₁ τ'), ((p.2 ∉ (BU1 S)) → (|(dxk 5 (wFun D.toSlowData α uC) p)| ≤ M)))
+  CWFlow.Hairclip.U1.U1Concl.w_lip : ∃ L,
+      (∀ τ ∈ (Icc τ₁ τ'), (LipschitzOnWith L (fun y => (dxk 4 (wFun D.toSlowData α uC) (τ, y))) (Icc (-XS) XS)))
+  CWFlow.Hairclip.U1.U1Concl.w_far : ∀ (l : ℕ),
+      (ContinuousOn (dxk l (wFun D.toSlowData α uC)) ((Icc τ₁ τ') ×ˢ (Ioc 28 XS)))
+  CWFlow.Hairclip.U1.U1Concl.w_eq : ∀ τ ∈ (Icc τ₁ τ'),
+      (∀ x ∈ (Icc (-XS) XS),
+        (HasDerivWithinAt (fun σ => (wFun D.toSlowData α uC (σ, x)))
+          (K5.wRHS S D.toSlowData α (fun σ => (Aa (K5.framePt4 t lam xi α σ)))
+            (fun σ => (-(Ab (K5.framePt4 t lam xi α σ)))) (fun σ => (Aβ (K5.framePt4 t lam xi α σ))) uC τ x)
+          (Icc τ₁ τ') τ))
+  CWFlow.Hairclip.U1.U1Concl.w_eq_x : ∀ τ ∈ (Icc τ₁ τ'),
+      (∀ x ∈ (Ioo (-XS) XS),
+        (HasDerivAt
+          (K5.wRHS S D.toSlowData α (fun σ => (Aa (K5.framePt4 t lam xi α σ)))
+            (fun σ => (-(Ab (K5.framePt4 t lam xi α σ)))) (fun σ => (Aβ (K5.framePt4 t lam xi α σ))) uC τ)
+          (dxk 1 (tauD τ₁ τ' (wFun D.toSlowData α uC)) (τ, x)) x))
+  CWFlow.Hairclip.U1.U1Concl.v_jet4 : ∀ τ ∈ (Icc τ₁ τ'),
+      (K6.Jet4 xIR0 xOR1 (BU1 S) (fun x => (dxk 0 (vFun (wFun D.toSlowData α uC)) (τ, x)))
+        (fun x => (dxk 1 (vFun (wFun D.toSlowData α uC)) (τ, x)))
+        (fun x => (dxk 2 (vFun (wFun D.toSlowData α uC)) (τ, x)))
+        (fun x => (dxk 3 (vFun (wFun D.toSlowData α uC)) (τ, x))) fun x =>
+        (dxk 4 (vFun (wFun D.toSlowData α uC)) (τ, x)))
+  CWFlow.Hairclip.U1.U1Concl.v_ends : ∀ τ ∈ (Icc τ₁ τ'),
+      (∀ j ≤ 3,
+        (((dxk j (vFun (wFun D.toSlowData α uC)) (τ, xIR0)) = 0) ∧
+          ((dxk j (vFun (wFun D.toSlowData α uC)) (τ, xOR1)) = 0)))
+  CWFlow.Hairclip.U1.U1Concl.v4_bdd : ∃ M,
+      (∀ τ ∈ (Icc τ₁ τ'),
+        (∀ x ∈ (Icc xIR0 xOR1), ((x ∉ (BU1 S)) → (|(dxk 4 (vFun (wFun D.toSlowData α uC)) (τ, x))| ≤ M))))
+  CWFlow.Hairclip.U1.U1Concl.A_deriv : ∀ τ ∈ (Icc τ₁ τ'),
+      (HasDerivWithinAt (fun σ => (shapeRhoSq S (fun y => (wFun D.toSlowData α uC (σ, y))) 0))
+        (rhsA S (wFun D.toSlowData α uC) (tauD τ₁ τ' (wFun D.toSlowData α uC)) τ) (Icc τ₁ τ') τ)
+  CWFlow.Hairclip.U1.U1Concl.A_cont : ContinuousOn
+      (rhsA S (wFun D.toSlowData α uC) (tauD τ₁ τ' (wFun D.toSlowData α uC))) (Icc τ₁ τ')
+  CWFlow.Hairclip.U1.U1Concl.B_deriv : ∀ τ ∈ (Icc τ₁ τ'),
+      (HasDerivWithinAt (fun σ => (shapeRhoSq S (fun y => (wFun D.toSlowData α uC (σ, y))) 2))
+        (rhsB S (wFun D.toSlowData α uC) (tauD τ₁ τ' (wFun D.toSlowData α uC)) τ) (Icc τ₁ τ') τ)
+  CWFlow.Hairclip.U1.U1Concl.B_cont : ContinuousOn
+      (rhsB S (wFun D.toSlowData α uC) (tauD τ₁ τ' (wFun D.toSlowData α uC))) (Icc τ₁ τ')
+  CWFlow.Hairclip.U1.U1Concl.V0_deriv : ∀ τ ∈ (Icc τ₁ τ'),
+      (HasDerivWithinAt (fun σ => (VSq (fun y => (wFun D.toSlowData α uC (σ, y))) 0))
+        (rhsV0 (wFun D.toSlowData α uC) (tauD τ₁ τ' (wFun D.toSlowData α uC)) τ) (Icc τ₁ τ') τ)
+  CWFlow.Hairclip.U1.U1Concl.V0_cont : ContinuousOn
+      (rhsV0 (wFun D.toSlowData α uC) (tauD τ₁ τ' (wFun D.toSlowData α uC))) (Icc τ₁ τ')
+  CWFlow.Hairclip.U1.U1Concl.V2_deriv : ∀ τ ∈ (Icc τ₁ τ'),
+      (HasDerivWithinAt (fun σ => (VSq (fun y => (wFun D.toSlowData α uC (σ, y))) 2))
+        (rhsV2 (wFun D.toSlowData α uC) (tauD τ₁ τ' (wFun D.toSlowData α uC)) τ) (Icc τ₁ τ') τ)
+  CWFlow.Hairclip.U1.U1Concl.V2_cont : ContinuousOn
+      (rhsV2 (wFun D.toSlowData α uC) (tauD τ₁ τ' (wFun D.toSlowData α uC))) (Icc τ₁ τ')
+  CWFlow.Hairclip.U1.U1Concl.Lam_deriv : ∀ τ ∈ (Icc τ₁ τ'),
+      (HasDerivWithinAt (fun σ => (Lam S fun y => (wFun D.toSlowData α uC (σ, y))))
+        (((rhsA S (wFun D.toSlowData α uC) (tauD τ₁ τ' (wFun D.toSlowData α uC)) τ) +
+            (epsE * (rhsB S (wFun D.toSlowData α uC) (tauD τ₁ τ' (wFun D.toSlowData α uC)) τ))) +
+          (muL *
+            ((rhsV0 (wFun D.toSlowData α uC) (tauD τ₁ τ' (wFun D.toSlowData α uC)) τ) +
+              (epsI * (rhsV2 (wFun D.toSlowData α uC) (tauD τ₁ τ' (wFun D.toSlowData α uC)) τ)))))
+        (Icc τ₁ τ') τ)
+  CWFlow.Hairclip.U1.U1Concl.ibp0 : ∀ τ ∈ (Icc τ₁ τ'),
+      (∀ (f f' : (ℝ → ℝ)),
+        ((K6.C1J xIR0 xOR1 f f') →
+          ((∫ (x : ℝ) in xIR0..xOR1, (((wW x) * (vFun (wFun D.toSlowData α uC) (τ, x))) * ((zeta x) * (f' x)))) =
+            (-(∫ (x : ℝ) in xIR0..xOR1,
+                ((deriv (fun y => (((wW y) * (zeta y)) * (vFun (wFun D.toSlowData α uC) (τ, y)))) x) * (f x)))))))
+  CWFlow.Hairclip.U1P.U1ConclX.W_full : ((Icc τ₁ τ') ×ˢ univ) ⊆ W
+  CWFlow.Hairclip.U1P.U1ConclX.ku : ∀ τ ∈ (Icc τ₁ τ'), (∀ x ∈ (Icc (-XS) XS), (|((S.k x) * (uC (τ, x)))| < 1))
+constructor:
+  CWFlow.Hairclip.U1P.U1ConclX.mk {S : Shrinker} {D : SlowData5} {γ : ((ℝ × ℝ) → ℂ)} {θtip : ℝ} {Aa Ab Aβ : (P4 → ℝ)}
+    {t lam xi α : (ℝ → ℝ)} {τ₁ τ' : ℝ} {W : (Set (ℝ × ℝ))} {uC : ((ℝ × ℝ) → ℝ)}
+    (toU1Concl : (U1Concl S D γ θtip Aa Ab Aβ t lam xi α τ₁ τ' W uC)) (W_full : (((Icc τ₁ τ') ×ˢ univ) ⊆ W))
+    (ku : (∀ τ ∈ (Icc τ₁ τ'), (∀ x ∈ (Icc (-XS) XS), (|((S.k x) * (uC (τ, x)))| < 1)))) :
+    (U1ConclX S D γ θtip Aa Ab Aβ t lam xi α τ₁ τ' W uC)
+field notation resolution order:
+  CWFlow.Hairclip.U1P.U1ConclX, CWFlow.Hairclip.U1.U1Concl
+def CWFlow.Hairclip.U1P.U1X_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData5) (I : (Set ℝ)) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ),
+  ((IsCDF I γ) →
+    ((SymAbout I γ θtip) →
+      ((SigmaTipBox S) →
+        (∀ (𝒪 : (Set P4)) (Aa Ab Aβ : (P4 → ℝ)),
+          ((IsOpen 𝒪) →
+            ((ContDiffOn ℝ ∞ Aa 𝒪) →
+              ((ContDiffOn ℝ ∞ Ab 𝒪) →
+                ((ContDiffOn ℝ ∞ Aβ 𝒪) →
+                  (∀ (t lam xi α : (ℝ → ℝ)) (τ₁ τ' : ℝ),
+                    ((τ₁ < τ') →
+                      ((∀ τ ∈ (Icc τ₁ τ'),
+                          (((K5.framePt4 t lam xi α τ) ∈ 𝒪) ∧
+                            (((t τ) ∈ I) ∧
+                              ((0 < (lam τ)) ∧
+                                ((HasDerivWithinAt t ((lam τ) ^ 4) (Icc τ₁ τ') τ) ∧
+                                  ((HasDerivWithinAt lam ((-((1 / 4) - (Aa (K5.framePt4 t lam xi α τ)))) * (lam τ))
+                                      (Icc τ₁ τ') τ) ∧
+                                    ((HasDerivWithinAt xi (-((lam τ) * (Ab (K5.framePt4 t lam xi α τ)))) (Icc τ₁ τ')
+                                        τ) ∧
+                                      (HasDerivWithinAt α ((D.lamt * (α τ)) + (Aβ (K5.framePt4 t lam xi α τ)))
+                                        (Icc τ₁ τ') τ)))))))) →
+                        ((∀ τ ∈ (Icc τ₁ τ'),
+                            (GSoAt S γ θtip { t := (t τ), lam := (lam τ), xi := (xi τ), alpha := (α τ) })) →
+                          (∃ W uC, (U1ConclX S D γ θtip Aa Ab Aβ t lam xi α τ₁ τ' W uC))))))))))))))
+CWFlow/Hairclip/U1P/U1Main.lean:124:4: error: Type mismatch
+  ContDiffAt.sub
+    (ContDiffAt.sub (ContDiffAt.of_le (hsl x) (Lift.natCast_le_infty 4))
+      (ContDiffAt.mul contDiffAt_const (ContDiff.contDiffAt D.psi3_contDiff)))
+    (ContDiffAt.mul contDiffAt_const (ContDiff.contDiffAt D.h2_contDiff))
+has type
+  ContDiffAt ℝ (↑4) (fun x => uC (τ, x) - ?m.129 * D.psi3 x - ?m.175 * D.h2 x) x
+but is expected to have type
+  ContDiffAt ℝ 4 (fun y => wFun D.toSlowData α uC (τ, y)) x
+'CWFlow.Hairclip.U1P.eiReg_of_U1ConclX' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/U1Main.lean:186:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.eiReg_of_U1ConclX' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.eiReg_of_U1ConclX' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/U1P/U1Main.lean: rc=1 killed=False time=20s lowest_commit=14211MB
+# end 2026-11-28T17:57:51-08:00 source sha256 at end=bd97e1610f2d4b1d74a50dbbc4a215da2e6d1fba59e85ffd6dfebdeb5495f152

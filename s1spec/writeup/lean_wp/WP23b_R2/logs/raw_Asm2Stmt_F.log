@@ -1,0 +1,82 @@
+== 2026-11-28T00:46:40-08:00 SAD1/Asm2Stmt.lean run F
+sha256 start cda142a0620604ded9274f5ba04eea8e28bce573f93b1f2fa16271db5f0192c4
+CWFlow.Hairclip.SAD1.Asm2Stmt	4204 modules	2925 MB total	mathlib=1655 core=1062 aesop=71 CWFlow=56 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+def CWFlow.Hairclip.Step3.SA.D1.Asm2.PW2 : BSData → (ℝ → (((Fin 3) → ℝ) → ((ℝ → ℝ) → Prop))) :=
+fun B τ' N2 𝔰 =>
+  (∀ τ ∈ (Ioo B.τ₁ τ'),
+    (((((((1 / 4) + abar) + (abar / 14)) *
+            (∫ (s : ℝ) in lo..l28, (((Cut.om s) * (Cut.rem1 s)) * ((zJ B τ' τ 2 s) ^ 2)))) +
+          (((∫ (s : ℝ) in lo..hi,
+                (Div.CZ_2_0 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 0 r s)) fun k => (zJ B τ' τ k s))) +
+              (∫ (s : ℝ) in lo..hi,
+                (Div.CZ_2_1 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 1 r s)) fun k => (zJ B τ' τ k s)))) +
+            (∫ (s : ℝ) in lo..hi,
+              (Div.CZ_2_2 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 2 r s)) fun k => (zJ B τ' τ k s))))) +
+        (xterm2 B τ' τ)) ≤
+      (((((((e28 * Gh22) * (EA B 2 τ)) + ((abar / 14) * (EA B 2 τ))) - (((rExp 2) * ac) * (XA B 2 τ))) + (𝔰 τ)) +
+          (coupOf SAlit.Gh (fun i => (EA B i τ)) 2)) +
+        (ohOf SAlit.kap N2 2))))
+def CWFlow.Hairclip.Step3.SA.D1.Asm2.Src2 : BSData → (ℝ → ((ℝ → ℝ) → Prop)) :=
+fun B τ' 𝔰 =>
+  ((IntervalIntegrable 𝔰 volume B.τ₁ τ') ∧
+    ((∀ τ ∈ (Icc B.τ₁ τ'), (0 ≤ (𝔰 τ))) ∧
+      ((∀ τ ∈ (Icc B.τ₁ τ'), ((damped (SAlit.gp 2) 𝔰 B.τ₁ τ) ≤ (SAlit.Dsrc 2))) ∧
+        (∀ (τa T : ℝ),
+          ((Window B.τ₁ τ' τa T) → ((∫ (τ : ℝ) in τa..(τa + T), (𝔰 τ)) ≤ ((SAlit.Dsrc 2) + ((SAlit.Ds 2) * T))))))))
+def CWFlow.Hairclip.Step3.SA.D1.Asm2.src2 : BSData → (ℝ → ℝ) :=
+fun B τ =>
+  (((((((((((cbar0 * (rampG B Finf 2 τ)) + (rampG B Fq20 0 τ)) + (rampG B Fq21 1 τ)) + (rampG B Fq22 2 τ)) +
+                (Ktop * (rampG B FtopY 2 τ))) +
+              (rampG B Ftop2 2 τ)) +
+            (rampG B F22 2 τ)) +
+          (rampCS2 B F23 2 3 τ)) +
+        (Ky24 * (rampG B Fy24 2 τ))) +
+      (Kphi * (rampC3 B NumD1.epsOmY τ))) +
+    (footw2 * (rampG B Ffrm 2 τ)))
+def CWFlow.Hairclip.Step3.SA.D1.Asm2.xterm2 : BSData → (ℝ → (ℝ → ℝ)) :=
+fun B τ' τ => ((2 * abar) * (∫ (s : ℝ) in lo..hi, (((wA s) * (rexp (-s))) * |((zJ B τ' τ 1 s) * (zJ B τ' τ 2 s))|)))
+def CWFlow.Hairclip.Step3.SA.D1.Asm2.Kphi : ℝ :=
+((243.99891990225 + 151.66793824103) +
+    ((((16.761677059161 + 50.285031177416) + 33.523354118321) + 18.856886691531) / 3)) +
+  ((W33 * 15.835312516429) / 3)
+def CWFlow.Hairclip.Step3.SA.D1.Asm2.LevelBound2Spec : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+  ((SAHypT S D B τ' N2) →
+    (∀ (cθ : ℝ),
+      ((|cθ| ≤ 1) →
+        ((∀ τ ∈ (Ioo B.τ₁ τ'),
+            (∀ s ∈ (Ioo lo hi), (SlopeEqAt (B.a τ) (B.b τ) cθ (fun q => (B.f q.1 (rexp q.2))) τ s))) →
+          (∀ τ ∈ (Ioo B.τ₁ τ'),
+            (∀ (F2 : ℝ),
+              (((∫ (s : ℝ) in lo..hi, ((Cut.om s) * ((iteratedDeriv 2 (Rforc B cθ τ) s) ^ 2))) ≤ F2) →
+                ((EAd B τ' 2 τ) ≤
+                  ((((((-((((1 / 4) - abar) - (abar / 14)) - (3 * (abar / 14)))) * (EA B 2 τ)) +
+                          ((((1 / 4) + abar) + (abar / 14)) *
+                            (∫ (s : ℝ) in lo..l28, (((Cut.om s) * (Cut.rem1 s)) * ((zJ B τ' τ 2 s) ^ 2))))) +
+                        (((∫ (s : ℝ) in lo..hi,
+                              (Div.CZ_2_0 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 0 r s)) fun k =>
+                                (zJ B τ' τ k s))) +
+                            (∫ (s : ℝ) in lo..hi,
+                              (Div.CZ_2_1 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 1 r s)) fun k =>
+                                (zJ B τ' τ k s)))) +
+                          (∫ (s : ℝ) in lo..hi,
+                            (Div.CZ_2_2 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 2 r s)) fun k =>
+                              (zJ B τ' τ k s))))) +
+                      (xterm2 B τ' τ)) +
+                    ((2 * √(EA B 2 τ)) * √F2))))))))))
+def CWFlow.Hairclip.Step3.SA.D1.Asm2.Forcing2Spec : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+  ((SAHypT S D B τ' N2) →
+    (NumD1.NumForc →
+      (NumD1L2.NumForc2 →
+        (∀ (cθ : ℝ),
+          ((|cθ| ≤ 1) →
+            (∀ τ ∈ (Ioo B.τ₁ τ'),
+              ((∫ (s : ℝ) in lo..hi, ((Cut.om s) * ((iteratedDeriv 2 (Rforc B cθ τ) s) ^ 2))) ≤ (SAlit.F2 2))))))))
+
+== CWFlow/Hairclip/SAD1/Asm2Stmt.lean: rc=0 killed=False time=20s lowest_commit=14450MB
+rc=0
+sha256 end cda142a0620604ded9274f5ba04eea8e28bce573f93b1f2fa16271db5f0192c4

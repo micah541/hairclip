@@ -1,0 +1,26 @@
+== 2026-11-27T00:26:21-08:00 SAD1/ConvStatement.lean run 1
+sha256 start d228cfa2f2e56d83cbe8f3c1328f820cdef877b1561e889f1f151a8a1a9c65bc
+CWFlow.Hairclip.SAD1.ConvStatement	4163 modules	2887 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=18 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+def CWFlow.Hairclip.Step3.SA.D1.Conv.ConvRampStatement : Prop :=
+∀ (D : SlowData) (B : BSData) (τ : ℝ) (k : (Fin 4)) (F : (ℝ → ℝ)) (tab G : (ℕ → ℝ)) (η : ℝ),
+  ((∀ y ∈ (Icc 14 28), (0 ≤ (F y))) →
+    ((ContinuousOn F (Icc 14 28)) →
+      ((∀ y ∈ (Icc 14 28), (∀ m ≤ 3, ((((F y) * (y ^ ((2 * ↑m) - 1))) / (wW (y + yShift))) ≤ (tab m)))) →
+        ((∀ i ≤ 3,
+            (∀ σ ∈ (Icc (14 - ws19) (28 + ws19)),
+              (|((sDer i (fun σ' => (Step3.zeta (σ' + yShift))⁻¹) (log σ)) - (if (i = 0) then 1 else 0))| ≤ (G i)))) →
+          ((RampChart D B τ) →
+            ((DProfFacts D) →
+              ((|(B.alpha τ)| ≤ alpha1) →
+                ((ContDiffOn ℝ ∞ (B.w D τ) (Ioo xIR0 xOR1)) →
+                  ((ContDiffOn ℝ ∞ (dProf D (B.alpha τ)) (Ioo 13 29)) →
+                    ((0 < η) →
+                      ((∫ (s : ℝ) in (log 14)..(log 28), ((F (rexp s)) * ((sDer (↑k) (B.vA τ) s) ^ 2))) ≤
+                        (((1 + η) * (convW tab (fun m => (VSq (B.w D τ) m)) G ↑k)) +
+                          ((1 + η⁻¹) * (convD tab k))))))))))))))
+
+== CWFlow/Hairclip/SAD1/ConvStatement.lean: rc=0 killed=False time=20s lowest_commit=14557MB
+rc=0
+sha256 end d228cfa2f2e56d83cbe8f3c1328f820cdef877b1561e889f1f151a8a1a9c65bc

@@ -1,0 +1,110 @@
+# 2026-11-28T17:40:16-08:00 compile CWFlow/Hairclip/U1P/U1W.lean sha256=efd3aa2eccf4fa11b6e891906a6b9c3df9b06c4d3083fa2933ad16a660d732e5
+# lint: CWFlow.Hairclip.U1P.U1W	4177 modules	2899 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=28 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/U1P/U1W.lean:32:83: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.99 ≤ ?m.99
+but is expected to have type
+  1 ≠ 0
+in the application
+  ContDiffOn.differentiableOn hc.θ_contDiffOn le_rfl
+CWFlow/Hairclip/U1P/U1W.lean:76:2: error: `simp` made no progress
+CWFlow/Hairclip/U1P/U1W.lean:83:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.U1P.PathChart.framePt4_eq`:
+  H
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit H in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/U1P/U1W.lean:103:33: error(lean.unknownIdentifier): Unknown identifier `wPath`
+CWFlow/Hairclip/U1P/U1W.lean:113:87: error: Application type mismatch: The argument
+  hτ
+has type
+  τ ∈ Icc τ₁ τ'
+but is expected to have type
+  U1Hyp S D I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ'
+in the application
+  @framePt4_eq S D I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ' C hτ
+CWFlow/Hairclip/U1P/U1W.lean:113:62: error: `simp` made no progress
+CWFlow/Hairclip/U1P/U1W.lean:114:35: error: Application type mismatch: The argument
+  hτ
+has type
+  τ ∈ Icc τ₁ τ'
+but is expected to have type
+  U1Hyp S D I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ'
+in the application
+  @framePt4_eq S D I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ' C hτ
+CWFlow/Hairclip/U1P/U1W.lean:114:10: error: `simp` made no progress
+CWFlow/Hairclip/U1P/U1W.lean:114:69: error: Application type mismatch: The argument
+  hτ
+has type
+  τ ∈ Icc τ₁ τ'
+but is expected to have type
+  U1Hyp S D I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ'
+in the application
+  @framePt4_eq S D I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ' C hτ
+CWFlow/Hairclip/U1P/U1W.lean:114:44: error: `simp` made no progress
+CWFlow/Hairclip/U1P/U1W.lean:117:64: error(lean.unknownIdentifier): Unknown identifier `wPath`
+CWFlow/Hairclip/U1P/U1W.lean:120:21: error(lean.unknownIdentifier): Unknown identifier `wPath`
+CWFlow/Hairclip/U1P/U1W.lean:117:99: error: unsolved goals
+S : Shrinker
+D : SlowData5
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+𝒪 : Set P4
+Aa Ab Aβ : P4 → ℝ
+t lam xi α : ℝ → ℝ
+τ₁ τ' : ℝ
+C : PathChart S D.toSlowData I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ'
+H : U1Hyp S D I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ'
+τ : ℝ
+hτ : τ ∈ Icc τ₁ τ'
+x : ℝ
+hx : x ∈ Icc (-XS) XS
+hτJ : τ ∈ Ioo (τ₁ - C.ε) (τ' + C.ε)
+hT : HasDerivAt C.t' (C.lam' τ ^ 4) τ
+hL : HasDerivAt C.lam' (-(1 / 4 - Aa (C.t' τ, C.lam' τ, C.xi' τ, C.α' τ)) * C.lam' τ) τ
+hXi : HasDerivAt C.xi' (-(C.lam' τ * Ab (C.t' τ, C.lam' τ, C.xi' τ, C.α' τ))) τ
+hA : HasDerivAt C.α' (D.lamt * C.α' τ + Aβ (C.t' τ, C.lam' τ, C.xi' τ, C.α' τ)) τ
+hlam : 0 < C.lam' τ
+htI : C.t' τ ∈ I
+hpW : (τ, x) ∈ C.W0
+hal : alG (S.k x) (C.𝒰 (τ, x)) ≠ 0
+hch : NormalGraphChartAt S (frameCurve γ C.t' C.lam' C.xi') C.𝒰 C.Θ τ x
+hw :
+  HasDerivAt (fun σ => sorry)
+    (K5.wRHS S D.toSlowData C.α' (fun σ => Aa (C.Pt σ)) (fun σ => -Ab (C.Pt σ)) (fun σ => Aβ (C.Pt σ)) C.𝒰 τ x) τ
+hO : x ∈ Ioo (-XS - C.δ / 3) (XS + C.δ / 3)
+hR :
+  K5.wRHS S D.toSlowData α (fun σ => Aa (K5.framePt4 t lam xi α σ)) (fun σ => -Ab (K5.framePt4 t lam xi α σ))
+      (fun σ => Aβ (K5.framePt4 t lam xi α σ)) C.uC τ x =
+    K5.wRHS S D.toSlowData C.α' (fun σ => Aa (C.Pt σ)) (fun σ => -Ab (C.Pt σ)) (fun σ => Aβ (C.Pt σ)) C.𝒰 τ x
+σ : ℝ
+hσ : σ ∈ Icc τ₁ τ'
+hu : C.uC (σ, x) = C.𝒰 (σ, x)
+⊢ C.𝒰 (σ, x) - α σ * D.psi3 x - α σ ^ 2 * D.h2 x = sorry
+CWFlow/Hairclip/U1P/U1W.lean:120:28: warning: This simp argument is unused:
+  wOf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wFun, wPath, hu, (C.eq σ hσ).2.2.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/U1P/U1W.lean:120:37: warning: This simp argument is unused:
+  (C.eq σ hσ).2.2.2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wFun, wPath, wOf, hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+== CWFlow/Hairclip/U1P/U1W.lean: rc=1 killed=False time=20s lowest_commit=14373MB
+# end 2026-11-28T17:42:37-08:00 source sha256 at end=efd3aa2eccf4fa11b6e891906a6b9c3df9b06c4d3083fa2933ad16a660d732e5

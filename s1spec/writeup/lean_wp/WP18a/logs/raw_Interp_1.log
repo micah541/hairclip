@@ -1,0 +1,57 @@
+== 2026-11-25T07:26:10-08:00 WP18a compile CWFlow/Hairclip/Toolkit/Interp.lean run 1
+sha256_start 6e13eb0d881ec844f7035b699c2a3a42c70bf8c43159e671027e2d5e80a70db0
+CWFlow.Hairclip.Toolkit.Interp	4135 modules	2875 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 CWFlow=6 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: rc=1
+/mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/Toolkit/Interp.lean:40: integral body followed by top-level +/- at line 41: parenthesise
+/mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/Toolkit/Interp.lean:72: integral body followed by top-level +/- at line 73: parenthesise
+int_lint: 2 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/Toolkit/Interp.lean:47:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (∫ (x : ℝ) in a..b, (-fun x => W x * f x * f2 x) x) + ∫ (x : ℝ) in a..b, W x * (P1 x ^ 2 - P2 x) * f x ^ 2 / 2
+in the target expression
+  ∫ (x : ℝ) in a..b, W x * f1 x ^ 2 =
+    (∫ (x : ℝ) in a..b, -(W x * f x * f2 x)) + ∫ (x : ℝ) in a..b, W x * (P1 x ^ 2 - P2 x) * f x ^ 2 / 2
+
+a b : ℝ
+B : Finset ℝ
+W P1 P2 f f1 f2 : ℝ → ℝ
+hab : a ≤ b
+hW : WJet2 a b W P1 P2
+hf : ContinuousOn f (Icc a b)
+hf1 : ContinuousOn f1 (Icc a b)
+df : ∀ x ∈ Ioo a b, HasDerivAt f (f1 x) x
+df1 : ∀ x ∈ Ioo a b, x ∉ B → HasDerivAt f1 (f2 x) x
+hf2 : IntervalIntegrable f2 volume a b
+hRa : interpFlux W P1 f f1 a = 0
+hRb : interpFlux W P1 f f1 b = 0
+cW : ContinuousOn W (Icc a b)
+cP1 : ContinuousOn P1 (Icc a b)
+cP2 : ContinuousOn P2 (Icc a b)
+iWff2 : IntervalIntegrable (fun x => W x * f x * f2 x) volume a b
+i3 : IntervalIntegrable (fun x => W x * (P1 x ^ 2 - P2 x) * f x ^ 2 / 2) volume a b
+⊢ ∫ (x : ℝ) in a..b, W x * f1 x ^ 2 =
+    (∫ (x : ℝ) in a..b, -(W x * f x * f2 x)) + ∫ (x : ℝ) in a..b, W x * (P1 x ^ 2 - P2 x) * f x ^ 2 / 2
+'CWFlow.Hairclip.Toolkit.interp_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Toolkit/Interp.lean:124:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Toolkit.interp_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Toolkit.interp_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Toolkit.interp_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Toolkit/Interp.lean:126:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Toolkit.interp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Toolkit.interp_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Toolkit.interp_level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Toolkit/Interp.lean:128:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Toolkit.interp_level0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Toolkit.interp_level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Toolkit.interp_level2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Toolkit/Interp.lean:130:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Toolkit.interp_level2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Toolkit.interp_level2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/Toolkit/Interp.lean: rc=1 killed=False time=20s lowest_commit=1560MB
+sha256_end 6e13eb0d881ec844f7035b699c2a3a42c70bf8c43159e671027e2d5e80a70db0
+== 2026-11-25T07:26:30-08:00 done

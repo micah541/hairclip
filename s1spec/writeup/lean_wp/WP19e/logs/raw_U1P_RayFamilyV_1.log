@@ -1,0 +1,123 @@
+# 2026-11-28T23:36:17-08:00 compile CWFlow/Hairclip/U1P/RayFamilyV.lean sha256=b14139129add65a7a853b857e9ef84cdde5fc9f280a2cfb28cb7bfcf0ad9d72e
+# lint: CWFlow.Hairclip.U1P.RayFamilyV	4183 modules	2903 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=31 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/U1P/RayFamilyV.lean:42:14: error: don't know how to synthesize implicit argument `t`
+  @ContinuousOn.preimage_isClosed_of_isClosed (ℝ × ℝ) (ℝ × ℝ) instTopologicalSpaceProd instTopologicalSpaceProd
+    (fun p => (p.2 - Y₀, Yt p.1 - p.2)) (Icc ta tb ×ˢ univ) (Ici ?m.206 ×ˢ Ici ?m.217) hf
+    (IsClosed.prod isClosed_Icc isClosed_univ) (IsClosed.prod isClosed_Ici isClosed_Ici)
+context:
+ta tb Y₀ : ℝ
+Yt : ℝ → ℝ
+hYc : ContinuousOn Yt (Icc ta tb)
+M : ℝ
+hM : M ∈ upperBounds (Yt '' Icc ta tb)
+hsub : regionV ta tb Y₀ Yt ⊆ Icc ta tb ×ˢ Icc Y₀ M
+hf : ContinuousOn (fun p => (p.2 - Y₀, Yt p.1 - p.2)) (Icc ta tb ×ˢ univ)
+⊢ Set (ℝ × ℝ)
+CWFlow/Hairclip/U1P/RayFamilyV.lean:42:82: error: don't know how to synthesize implicit argument `s₂`
+  @IsClosed.prod ℝ ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (Ici ?m.206) (Ici ?m.217) isClosed_Ici isClosed_Ici
+context:
+ta tb Y₀ : ℝ
+Yt : ℝ → ℝ
+hYc : ContinuousOn Yt (Icc ta tb)
+M : ℝ
+hM : M ∈ upperBounds (Yt '' Icc ta tb)
+hsub : regionV ta tb Y₀ Yt ⊆ Icc ta tb ×ˢ Icc Y₀ M
+hf : ContinuousOn (fun p => (p.2 - Y₀, Yt p.1 - p.2)) (Icc ta tb ×ˢ univ)
+⊢ Set ℝ
+CWFlow/Hairclip/U1P/RayFamilyV.lean:42:82: error: don't know how to synthesize implicit argument `s₁`
+  @IsClosed.prod ℝ ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (Ici ?m.206) (Ici ?m.217) isClosed_Ici isClosed_Ici
+context:
+ta tb Y₀ : ℝ
+Yt : ℝ → ℝ
+hYc : ContinuousOn Yt (Icc ta tb)
+M : ℝ
+hM : M ∈ upperBounds (Yt '' Icc ta tb)
+hsub : regionV ta tb Y₀ Yt ⊆ Icc ta tb ×ˢ Icc Y₀ M
+hf : ContinuousOn (fun p => (p.2 - Y₀, Yt p.1 - p.2)) (Icc ta tb ×ˢ univ)
+⊢ Set ℝ
+CWFlow/Hairclip/U1P/RayFamilyV.lean:42:100: error: don't know how to synthesize implicit argument `a`
+  @isClosed_Ici ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instPreorder instClosedIciTopology ?m.217
+context:
+ta tb Y₀ : ℝ
+Yt : ℝ → ℝ
+hYc : ContinuousOn Yt (Icc ta tb)
+M : ℝ
+hM : M ∈ upperBounds (Yt '' Icc ta tb)
+hsub : regionV ta tb Y₀ Yt ⊆ Icc ta tb ×ˢ Icc Y₀ M
+hf : ContinuousOn (fun p => (p.2 - Y₀, Yt p.1 - p.2)) (Icc ta tb ×ˢ univ)
+⊢ ℝ
+CWFlow/Hairclip/U1P/RayFamilyV.lean:42:95: error: don't know how to synthesize placeholder
+context:
+ta tb Y₀ : ℝ
+Yt : ℝ → ℝ
+hYc : ContinuousOn Yt (Icc ta tb)
+M : ℝ
+hM : M ∈ upperBounds (Yt '' Icc ta tb)
+hsub : regionV ta tb Y₀ Yt ⊆ Icc ta tb ×ˢ Icc Y₀ M
+hf : ContinuousOn (fun p => (p.2 - Y₀, Yt p.1 - p.2)) (Icc ta tb ×ˢ univ)
+⊢ ℝ
+CWFlow/Hairclip/U1P/RayFamilyV.lean:42:7: error: failed to infer `have` declaration type
+CWFlow/Hairclip/U1P/RayFamilyV.lean:35:39: error: unsolved goals
+ta tb Y₀ : ℝ
+Yt : ℝ → ℝ
+hYc : ContinuousOn Yt (Icc ta tb)
+M : ℝ
+hM : M ∈ upperBounds (Yt '' Icc ta tb)
+hsub : regionV ta tb Y₀ Yt ⊆ Icc ta tb ×ˢ Icc Y₀ M
+hf : ContinuousOn (fun p => (p.2 - Y₀, Yt p.1 - p.2)) (Icc ta tb ×ˢ univ)
+⊢ IsCompact (regionV ta tb Y₀ Yt)
+CWFlow/Hairclip/U1P/RayFamilyV.lean:247:6: error(lean.unknownIdentifier): Unknown identifier `derivWithin_Icc_restrict`
+CWFlow/Hairclip/U1P/RayFamilyV.lean:243:64: error: unsolved goals
+S : Shrinker
+Y₀ : ℝ
+c : ℝ → ℂ
+Y₁ Y : ℝ
+h' ϑ' : ℝ → ℝ
+hr : IsRayChart S c Y₀ Y₁ h' ϑ'
+hY : Y₀ < Y
+hYm : Y ≤ Y₁
+hsub : Icc Y₀ Y ⊆ Icc Y₀ Y₁
+y : ℝ
+hy : y ∈ Icc Y₀ Y
+⊢ derivWithin ϑ' (Icc Y₀ Y) y ≠ 0
+'CWFlow.Hairclip.U1P.rayChart_familyV' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/RayFamilyV.lean:371:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.rayChart_familyV' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.rayChart_familyV' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.U1P.rayFamilyV_of_tip' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/RayFamilyV.lean:374:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.rayFamilyV_of_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.rayFamilyV_of_tip' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/U1P/RayFamilyV.lean: rc=1 killed=False time=20s lowest_commit=14234MB
+# end 2026-11-28T23:43:07-08:00 source sha256 at end=b14139129add65a7a853b857e9ef84cdde5fc9f280a2cfb28cb7bfcf0ad9d72e

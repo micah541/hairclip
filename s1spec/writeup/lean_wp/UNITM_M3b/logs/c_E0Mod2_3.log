@@ -1,0 +1,78 @@
+CWFlow/Hairclip/ModM/E0Mod2.lean:70:41: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [eRow, hn.1, hn.2, mul_zero, add_zero] at a0 a1 b0 b1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ModM/E0Mod2.lean:193:67: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Fn eiC |α|
+in the target expression
+  |β - Lin2 (gvOf S D G') (mOf S D α a b β w P) - la +
+        ELoop (gvOf S D G') (mOf S D α a b β w P) (-ipRho S (chiA0 S D α) (f1 S)) (-ipRho S (chiA0 S D α) (f2 S))
+          (-ipRho S (chiA0 S D α) D.f3) (-ipRho S (chiB0 S D α) (f1 S)) (-ipRho S (chiB0 S D α) (f2 S))
+          (-ipRho S (chiB0 S D α) D.f3)| ≤
+    eiC.BETA0_dlead * A + eiC.QB * Qs (normsOf S w) + BTs eiC al P + eiC.BETAF * Fn eiC al
+
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+α a b β : ℝ
+w : ℝ → ℝ
+P : EISup
+H : ModHyp S D modC eiC e02C B α a b β w
+E : NumModE0 S D modC
+F : NumModFF S D modC
+hP : SupHyp w P
+a✝ : EIBox S α w
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+ht : E02Tip w
+hT : NumE0T S D e02C
+hag : 0 < e02C.AG_MIN
+h0 : E0Box α w
+hα : |α| ≤ 25e-5
+h : ModArith modC eiC e02C
+gG : GA S.xChi1 (wTilde S w)
+sc : SpecClass S (wTilde S w)
+hc : Constraints S D w
+gc : ∀ (c : ℝ), GA S.xChi1 fun x => c
+gf1 : GA S.xChi1 (f1 S)
+gf2 : GA S.xChi1 (f2 S)
+gf3 : GA S.xChi1 D.f3
+gh : GA S.xChi1 (chiH2 S D)
+gA1 : GA S.xChi1 (chiA1 S D α w)
+gB1 : GA S.xChi1 (chiB1 S D α w)
+gA0 : GA S.xChi1 (chiA0 S D α)
+gB0 : GA S.xChi1 (chiB0 S D α)
+ggA : GA S.xChi1 (E02S.gA S D)
+ggB : GA S.xChi1 (gB S D)
+G' : ℝ × ℝ × ℝ
+sp : StatePieces S D modC e02C α a b β w (min P.S0s 2e-2) (min P.sI1r 2e-2) (min P.sI2r 2e-2) P.supv2 G'
+la : ℝ
+o : ChainOut modC (gvOf S D G')
+A : ℝ
+sqG : normRhoSq S (wTilde S w) = A ^ 2
+nG : nrm S (wTilde S w) = A
+hA0 : 0 ≤ A
+hAd : A = (normsOf S w).A
+al : ℝ
+hal0 : 0 ≤ al
+hR :
+  |β - Lin2 (gvOf S D G') (mOf S D α a b β w P) - la +
+        ELoop (gvOf S D G') (mOf S D α a b β w P) (-ipRho S (chiA0 S D α) (f1 S)) (-ipRho S (chiA0 S D α) (f2 S))
+          (-ipRho S (chiA0 S D α) D.f3) (-ipRho S (chiB0 S D α) (f1 S)) (-ipRho S (chiB0 S D α) (f2 S))
+          (-ipRho S (chiB0 S D α) D.f3)| ≤
+    eiC.BETA0_dlead * A + eiC.QB * Qs (normsOf S w) + BTs eiC al P + eiC.BETAF * Fn eiC al
+hla : |la| ≤ modC.mI2 * (al * A)
+hald : al = |α|
+q0 : ℝ
+hq0d : q0 = ipRho S (g0 S D) (wTilde S w)
+Fn0 : ℝ
+hFnd : Fn0 = Fn eiC |α|
+hFn : nrm S (pForc S D α) ≤ Fn0
+hFn0 : 0 ≤ Fn0
+⊢ ipRho S (pMod S D α a b β w) (wTilde S w) + ipRho S (pForc S D α) (wTilde S w) ≤ rhsE0mod e02C eiC |α| (normsOf S w) P
+
+== CWFlow/Hairclip/ModM/E0Mod2.lean: rc=1 killed=False time=25s lowest_commit=14116MB

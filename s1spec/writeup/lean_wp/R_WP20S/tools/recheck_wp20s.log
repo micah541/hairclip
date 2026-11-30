@@ -1,0 +1,27 @@
+PASS E02Arith.1  PI3T + (NEEDE-MODA)*2.5e-4 <= PI3 lhs=0.013816149852 PI3=0.01607 slack=0.00225385 margin=x1.656948
+PASS E02Arith.2  MODA <= NEEDE 
+PASS E02Arith.3  FNEED <= f572 margin x1.070370
+PASS E02Arith.4  N3P <= b752 
+PASS E02Arith.5  PI3 < thOmega omega-PI3=0.01518
+PASS PI3T literal >= cert T3_sym_lemmaG33_eps1 
+PASS NEEDE literal >= cert need_total(2.5e-4) 
+PASS FNEED literal >= cert forcing total 
+PASS N3P literal >= cert n3_123_lemmaG33 
+PASS true n3 > 7.52 (typed 7.52 is NOT ||g0||; only n3_123 <= 7.52 is used) 
+PASS PI3T recomputed from parts <= literal recomputed=0.0103853595075061 literal=0.0103853595075061
+PASS theta cert ok, form_mult 9/8, omega 1/32 theta=1-1/thFM=1/9  Schur S=[-0.000492663783191341, -0.0001729770362571742]
+PASS N3E2 >= n3_true.hi 
+PASS EPS1 >= cert eps1 slack=4.932e-10
+PASS XU3 >= cert X_direct slack=8.647e-11
+PASS NF12 >= sqrt(lambda_max(Gram f1,f2)) [from mod_forms Gram_8x8 enclosure] sqrt(lmax) in [2.061959546059,2.061961416155] NF12=2.061961890736084  1/lmin<=2.000382
+PASS MODE2 >= L2max_upper L2max_upper=43.327097178333574 witness>=43.31761395931244
+PASS Q2 (Lean sign/index convention) float lambda_max in [witness, upper] float eigs=[-0.1887, -0.0075, 0.0024, 43.3242]
+PASS R143 >= max over regions of -mu2 max=14.343002687671 lit=14.343002687670674 regions=['3<x<=12', '1<x<=3', 'x<=1', '12<x<=34.25']
+PASS R163 >= max over regions of |e1| max=16.276330901647 lit=16.3 regions=['3<x<=12', '1<x<=3', 'x<=1', '12<x<=34.25']
+PASS R107 >= max over regions of |e0| max=10.668646301554 lit=10.7 regions=['3<x<=12', '1<x<=3', 'x<=1', '12<x<=34.25']
+PASS t22 >= sup 2|phi'| on [0,34.25] (own arb, 34250 boxes) sup<=2.164449022
+PASS t12 >= sup |phi'^2-phi''| on [0,34.25] (own arb) sup<=1.160661195
+lamt shift |LAMT_ver - lamt_res| = 2.245775e-08;  shift of ||u3|| <= dl*||f3|| = 4.374e-10 (EPS1 slack 4.932e-10);  shift of |<u3,g0>| <= dl*|<f3,g0>| <= dl*G33_hi = 7.547e-10 (XU3 slack 8.647e-11)
+PASS EPS1 covers the lamt shift 
+NOTE XU3 covers the lamt shift (only needed if D.lamt := -0.2561532 instead of the certificate double)
+ALL PASS

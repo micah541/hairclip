@@ -1,0 +1,26 @@
+# 2026-11-28T17:29:16-08:00 compile CWFlow/Hairclip/U1P/Slice.lean sha256=6601966cdc8b00da7698aa4d0fbf326d5e965baf9c7de617438b8d029097904f
+# lint: CWFlow.Hairclip.U1P.Slice	4145 modules	2877 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=8 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/U1P/Slice.lean:92:2: error: Type mismatch
+  fun {τ} {x} hq => ?m.45
+has type
+  {τ : (τ✝, x✝) ∈ Ω} → {x : ?m.46} → (hq : ?m.47) → ?m.48 hq
+but is expected to have type
+  (τ✝, x✝) ∈ Ω → iteratedDeriv (k + 1) (fun y => F (τ✝, y)) x✝ = pxk (k + 1) F (τ✝, x✝)
+CWFlow/Hairclip/U1P/Slice.lean:93:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedDeriv (?m.69 + 1) ?m.70
+in the target expression
+  ?m.48 hq
+
+Ω : Set (ℝ × ℝ)
+hΩ : IsOpen Ω
+F : ℝ × ℝ → ℝ
+hF : ContDiffOn ℝ ∞ F Ω
+τ✝ x✝ : ℝ
+k : ℕ
+τ : (τ✝, x✝) ∈ Ω
+x : ?m.46
+hq : ?m.47
+⊢ ?m.48 hq
+
+== CWFlow/Hairclip/U1P/Slice.lean: rc=1 killed=False time=20s lowest_commit=13972MB
+# end 2026-11-28T17:29:36-08:00 source sha256 at end=6601966cdc8b00da7698aa4d0fbf326d5e965baf9c7de617438b8d029097904f

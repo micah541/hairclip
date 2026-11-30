@@ -1,0 +1,12 @@
+PASS xChi0 in [31.249, 31.25]
+PASS xChi1 <= 34.25 (E0Box, SupHyp, H8Box domains)
+PASS 16.25 < xChi0 (region 6 nonempty, core contains [0,16.25])
+PASS alpha: E0Box 2.5e-4 <= cf 1e-3
+PASS JetBox16 1e-3 <= cf 0.01 on [0,16.25] (regions 0-5)
+PASS H8Box 0.01 <= cf 0.01 on [16.25,31.25] >= [16.25,xChi0] (region 6)
+PASS c3s box: ValidityBox.strip radius 0.02 <= 0.02, alpha EIBox.Ba 2.5e-4 <= 2.5e-4
+PASS drift domain [0,xChi1] subset E0Box [0,34.25]
+PASS cf regions 0-5 = RegSupHyp regions
+PASS cf regions contiguous cover [0, xChi0]
+PASS region 6 inside SupHyp domain [xIR1, 34.25]
+ALL PASS

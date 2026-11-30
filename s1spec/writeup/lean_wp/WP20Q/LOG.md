@@ -1,0 +1,32 @@
+# WP-20Q log
+## 2026-11-28 23:43 start
+- Read WP20P report/log.
+## 2026-11-28 23:44 task 1 done
+- Cells/E02SLink.lean: pre-copy pre/E02SLink.lean (+SHA256SUMS). Edits: import E02S.LamtLink; LAMTabs_eq restated with exact 52-digit literal (old rfl to 0.2561532224577463 false; not weakenable — the old statement is false, the new one is the exact value, := E02S.LAMTabs_eq_exact); neg_LAMTabs_le := E02S.neg_LAMTabs_le_lamtAbs (statement unchanged); lamtRes_near_LAMTabs by rw [lamtRes_eq_neg_LAMTabs]; norm_num (statement unchanged); added axiom guard for neg_LAMTabs_le; docstring X-1 updated.
+- lq.sh rc=0 (20 s). No module imports E02SLink (grep), so nothing else to recompile.
+## 2026-11-28 23:48 task 2 route decision: (b) half-line
+- The T1L2 flux is R = W*QT1 (EI2/T1.lean). At x=0 with v'(0)=v'''(0)=0 (SpecClass.even on (-1,1)) the surviving terms are -(P1 a0 + a0') v v'' + (P1^3/2 - 3/2 P1P2 - P1 a2 + P3/2 - a1/2) v''^2, which vanish by POINT facts only: P1(0)=dphi 0=0, P3(0)=(dphi2)'(0)=0 (dphi2 even, explicit formula), a1(0)=-(5km+q/4)(0)=0, a0'(0)=(-5/2 mp + k^2 q)(0)=0, using m(0)=0 (k even, Shrinker.k_neg) and q(0)=0 (sym + tip_tangent). At x=xChi1: v''=v'''=0 (v=0 on [xChi1,inf), C^3 there). No global parity lemmas or symmetric-interval Jet4 needed -> (b) is cheaper than (a).
+- Plan: new file E02S/Gard2.lean: T1L2_identity_flux / t1_level2_flux (copy of EI2 proofs with boundary hyp W*QT1=0 at ends), operator-L coefficients a1R,a0R + C1J, rho_wJet4, point facts, specClass_jet4, garding2 : garding2_statement, E2_lin : E2_lin_statement.
+## 2026-11-28 23:55 task 2 done
+- E02S/Gard2.lean (new, ~410 lines) rc=0 (2nd compile; 1st: 3 small errors fixed: Pi.pow_apply in c1j_a0R', comp_neg -> scomp, integrability form in hmu). Proved: T1L2_identity_flux, t1_level2_flux (generic, boundary flux hyps), c1j_a1R/a1R'/a0R/a0R', mu2R_eq, e1R_eq, rho_wJet4, deriv_zero_of_even, m_zero, q_zero, dphi2_even, P3_zero, a1R_zero, a0R'_zero, iteratedDeriv_odd_zero, iteratedDeriv_zero_of_zero_right, specClass_jet4, **garding2 : garding2_statement** (statement unchanged), **E2_lin : E2_lin_statement** (= E2_lin_of_garding2 garding2). Guards std. int_lint/int_plus_lint 0 hits (Gard2, E02SLink).
+## 2026-11-28 23:56 records for tasks 1-2
+- E02S/All.lean: pre-copy pre/All.lean; added import E02S.Gard2 + docstring line. lq.sh rc=0.
+- numerics_table --strict: E02S 227/227 OK rc=0; Cells 101/101 OK rc=0 (logs/numerics_table_{E02S,Cells}.txt). Whole tree rc=1: 21 FAIL all in ModM/Const.lean (another agent's in-progress dir; not touched by WP20Q) (logs/numerics_table_all.txt).
+## 2026-11-28 23:56 task 3 start: E0_nl scoping
+## 2026-11-29 00:02 task 3 (E0_nl) progress
+- tools/precheck_e0nl.py (exact Fractions): box/domain nodes of E0_nl (cf box 0.01/1e-3 via JetBox16 [0,16.25] + H8Box [16.25,31.25] ⊇ region 6 = [16.25,xChi0]; c3s box 0.02 on [xChi0,xChi1] via EIBox.Bf = ValidityBox.strip; drift/cdr/mstrip alpha 2.5e-4, |w|<=0.02 on [0,xChi1] ⊂ E0Box; cf regions 0-5 = RegSupHyp regions, contiguous; region 6 ⊂ SupHyp domain): ALL PASS (logs/precheck_e0nl.log).
+- tools/route_check.py (sympy exact): Lean GraphOp.Fcore (c000..c300 parsed from GraphOpDefs.lean, sha d4237518) at Ji=1/J equals -(1/al) D(D(kap)/J) — residual 0; tip facts D(kap)=0 at U1=U3=m=0, D(R X/al)=0 at U1=m=phi1=X1=0 (logs/route_check.log). => E0_nl curvature part needs NO giant flux: two IBPs.
+- E02S/NlIBP.lean (new): ibp_two (generic two integrations by parts, ∫F G1 = ∫H1 κ with vanishing boundary products) rc=0, guard std. Added to E02S/All.lean.
+- Run Z (NlIBP, Gard2, All, E02SLink) rc=0, sources unchanged during run; snap/ + SHA256SUMS; numerics_table --strict E02S 227/227 OK.
+## PLAN for successor (E0_nl, then E2_nl) — units, in order
+- N2 (functional F_curv): from GraphOp.graphGeom (kss(g) = -(al/J) FcurvAt) and kss = dS(dS curv) (RescaledFrameStatement), get FcurvAt S u x = -(1/al x) * deriv (fun y => deriv κ y / J y) x with κ y = curv(graphCurve S u) y, on [0,xChi1] for u = u0+w (al>=AG_MIN>0 from drift+E0Box; ContDiffOn 4 from EIReg). Needs graphGeom at all y near x (open O). Also κ = (al u'' + kJ² + u'(m u + k u'))/J³ (GraphOpKssStages kap0_eq / graphGeom docstring).
+- N3 (hair IBP): ibp_two with F = Φw, Φ = ρX/al(u), G = κ'/J, H = F'/J, X = χ² (C³, = 1 on core); boundary: tip via w'(0)=0, κ'(0)=0 (u0+w even: needs D.psi3, D.h2 even + E02Tip; route_check (2)), Φ'(0)=0; right end X=X'=0. Result ∫ρXw F_curv(u) = ∫ -(H')κ.
+- N4 (pointwise Tc): -(H')κ = ρ(TcC0 w + TcC1 w' + TcC2 w'') (E0TDefs, generated from tc_weighted.pkl). Algebra with sqrt: generate with sympy the expanded H' from HasDerivAt chain (J' = (al al' + u'u'')/J), then field_simp + linear_combination (J²=al²+u'²). Size risk: TcC0 ~4k chars; split per coefficient (W0, W1, W2) as E0Comm did; no maxHeartbeats.
+- N5 (linear part): the same for Lcurv w (polynomial; flux identity like E0Comm, sympy-generated, ring) so that ∫ρXw Lcurv w = ∫ρ Σ tco(0)_ij w_i w_j; plus Fquar split: drift part D(u) = -(q/4)u'G(u), G = ku/(1-ku) (tc_weighted (3)), c_dr IBP (one IBP, polynomial/rational, sympy flux).
+- N6 (Taylor/chain rule): deriv in e of TcXat(u0 + e h)[h] = Σ_i tco(u0)_i·h_i (HasFDerivAt or explicit partials; TcXat smooth where al≠0, J>0); then pointwise TcX(u0+w)[w] − TcX(u0)[w] − tco(0)[w,w] = R3 + Σ acoef_ij w_i w_j (definitional + N6).
+- N7 (core bounds): on each cf region r: |R3| ≤ ½cfSum r (field cf; boxes from precheck) then ∫_region ρ|w|^a|w'|^b|w''|^c ≤ monomial bound with R.rs r / sFar (sups) × norms (A,W1,B) via Cauchy–Schwarz (Toolkit WL2); sum = cubE0. alin: field alin + quadratic-form bound → alinE0. Core drift: cdr → C_DR_CORE|α|A².
+- N8 (strip): mstrip + c3s with X = χ² on [xChi0,xChi1], ρ/W ≤ RW, integrals IR, IRW (field strip) → h8E0 and R0nlAdd strip part; cubic drift with CD1, CD0, ‖χw'‖ ≤ W1X → R0nlAdd second line.
+- N9 (assembly): ipRho (pNl) (wTilde) = curvature part + drift part (Fgr = Fcurv + Fquar, NAt def) and sum of bounds ≤ rhsE0nl (linarith); sign conjuncts from E02Signs (E02Arith). Pre-check each numeric node exactly before its proof (rule).
+- E2_nl afterwards: NumE02T tables (atB coefficients) against D_ρ w̃ pairing; same N2 machinery for the pointwise N(w) (no IBP needed there? rhs_iv uses ND form = pointwise bound of χN(w) in ρ-norm times D_q → Cauchy–Schwarz + drho); est. smaller than E0_nl.
+- Est. [est]: N2 150-300 lines, N3 200-400, N4 300-800 (+generator), N5 300-600, N6 200-400, N7 600-1200, N8 400-800, N9 200-400.
+## 2026-11-29 00:02 report WP20Q_REPORT.md written. STOP.

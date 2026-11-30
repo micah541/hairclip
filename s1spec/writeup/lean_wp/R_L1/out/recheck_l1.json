@@ -1,0 +1,498 @@
+{
+ "sha": {
+  "SAD1/PW0Num.lean": "fb2801d5817c646ab406ad675d0735ece5d500760936c9aead6ead2b41d82adf",
+  "SAD1/NumD1.lean": "a3dc2e872b4cbee5436150972736b40590e64cf71e6ab299c45125ee27d47416",
+  "SAD1/NumD1Comps.lean": "03bb8f0701b9327853cab00f18f16e9a0e9b694f2ed7250a0632f7567d8f5995",
+  "SA/Consts.lean": "9767f67c589d1e71190dc723aef27b97ab63048e7ac1a9c4c2ca3b95464a0e09",
+  "SAD1/Asm1Stmt.lean": "a628ca272df0e7cb69b41f0649d3324a96431c1ea8c6a3abd6c11498ad462b9c",
+  "SAD1/PW1Ytil.lean": "6efd0eda4b6384f527b1fc701348674e055cf4dd60e9cc0f9df6bf9f09d714cc",
+  "SAD1/PW1Main.lean": "7beed0b170971105eb8075c73e98695c604f855cb4f516080885321251444205",
+  "SAD1/PW1Split.lean": "65dba44a0437444f6cc7a23ca51bd43159246b37d7ff1a5606ebd99b7094cae8",
+  "SAD1/PW1L4Defs.lean": "a181314be9da2bb9d1571c31f4eb5a8475c8558f81535adbf00b7b51a736faf9",
+  "SAD1/PW1CutNum.lean": "c5fc29fdb0acfaa3d9991c37eeec81455e783f76234f79f9173418cecd0399c2",
+  "SAD1/PW1Final.lean": "a870ac1c98b4fa7bda3a9e6c476d2dd1335861f3f82b8a6b19670f0550e836dd",
+  "SAD1/PW1Spec.lean": "2f12a1e13faf1bf44e291e1b59ba9d5b4104ce9518615e0ff9fa874a802ae77e",
+  "SAD1/PW1Base.lean": "2494a57cd6bc444e86a35277deb1cec4b04b2fb05b6860cb67c91adc4f9fb94b",
+  "SAD1/PW1Coef.lean": "0f1b96cae43f7bc514253764394c602a1824135f20c52966112450cf35c18248"
+ },
+ "checks": [
+  {
+   "name": "yC  YC2C + L4YC <= YaL (Ytilde_a, true ln2)",
+   "ok": true,
+   "kind": "arb",
+   "rel_room": 8.634278793115075e-12,
+   "note": ""
+  },
+  {
+   "name": "yC  same with ln2 >= d9 (Lean route)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 3.0112301523392513e-13,
+   "note": ""
+  },
+  {
+   "name": "yS  YC2S + L4YS <= Y1L (true ln2)",
+   "ok": true,
+   "kind": "arb",
+   "rel_room": 1.326818527384083e-11,
+   "note": ""
+  },
+  {
+   "name": "yS  same with d9 (Lean route)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.4671156888740191e-12,
+   "note": ""
+  },
+  {
+   "name": "yO  YC2O + L4YO <= Y2L",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.06842384895906993,
+   "note": ""
+  },
+  {
+   "name": "yM  F3 field literal <= Y2L",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.07531140169115773,
+   "note": ""
+  },
+  {
+   "name": "r0  Ghat_ramp11(YaL) <= q_1_1 Ghat literal",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.9034126114221426e-12,
+   "note": ""
+  },
+  {
+   "name": "q0  YC0C <= q_0_0 Ghat literal (Ghat_ramp10)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 2.401056576762626e-13,
+   "note": ""
+  },
+  {
+   "name": "r1  [28,40] 28^-4 Ghat_core11(YaL) <= e28 Gh11",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 2.0840573387891404e-12,
+   "note": "same 28^-4 both sides: = Ghat_core <= Gh11"
+  },
+  {
+   "name": "r2  [40,50] rise",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.5392311689086882,
+   "note": ""
+  },
+  {
+   "name": "r3  [50,60]",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.8561436271701256,
+   "note": ""
+  },
+  {
+   "name": "r4  [60,175]",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.9192862796742526,
+   "note": ""
+  },
+  {
+   "name": "r5  [175,250] rise",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.9222173187243367,
+   "note": ""
+  },
+  {
+   "name": "r6  [250,350]",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.9819796591171555,
+   "note": ""
+  },
+  {
+   "name": "r7  O [350,700]",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.9981799086933194,
+   "note": ""
+  },
+  {
+   "name": "c1  28^-4 YC0C <= e28 G10",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.0003113926523292e-09,
+   "note": ""
+  },
+  {
+   "name": "c4  60^-4 YC0S <= e28 G10",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.87414282833706,
+   "note": ""
+  },
+  {
+   "name": "c7  350^-4 YC0O <= e28 G10",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.9992091726796074,
+   "note": ""
+  },
+  {
+   "name": "d0  ramp (3/2+d13)a_r + UC + a_c/10 <= 2a_r",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.00013207318508589298,
+   "note": ""
+  },
+  {
+   "name": "dC  r1 a_c <= 2a_c - UC - a_c/10 - cp1",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.0008,
+   "note": ""
+  },
+  {
+   "name": "dS  r1 a_c <= 2a_S - US - a_c/10(61/52)^2 - cp4",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.0008002251129428444,
+   "note": ""
+  },
+  {
+   "name": "dM  r1 a_c <= 2a_S - US - (..+a_O/10(610/1166)^2) - cp6",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.001122472222138304,
+   "note": ""
+  },
+  {
+   "name": "dO  0 <= 2a_O - UO - a_O/10 - cp7 - dl13 a_O",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.0,
+   "note": ""
+  },
+  {
+   "name": "k0  s01 mu01/2 <= kap10",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.000356257031933e-09,
+   "note": ""
+  },
+  {
+   "name": "k1  s01/(2mu01)+s11+s12 mu12/2+s13/(4 dl13 aO)+Y2L supRho <= kap11",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.0014544266367514e-09,
+   "note": ""
+  },
+  {
+   "name": "k2  s12/(2mu12) + s22 + ofoot1 <= kap12",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.000054174921418e-09,
+   "note": ""
+  },
+  {
+   "name": "k2 with the superseded muo (must FAIL-> shown as negative room)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 2.5279900746661285e-09,
+   "note": "i.e. old muo violates k2: consistent with LOG CORRECTION"
+  },
+  {
+   "name": "footw: (13/25)(15/8) WC1/ln2 <= footw1 (true ln2)",
+   "ok": true,
+   "kind": "arb",
+   "rel_room": 3.7521977722792335e-10,
+   "note": ""
+  },
+  {
+   "name": "footw: same with d9 (Lean route cf_footw)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.9796842940967451e-13,
+   "note": ""
+  },
+  {
+   "name": "n_mixA  side a plateau <= A_a (F3 side a)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 3.00491731562564e-13,
+   "note": ""
+  },
+  {
+   "name": "n_mixB  side b (segment data + outer-foot half) <= A_b",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.6439715092414033,
+   "note": ""
+  },
+  {
+   "name": "foot_a  (13/25)(15/8) WS1^2/WC1 <= Af_a",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 7.174617361039199e-11,
+   "note": ""
+  },
+  {
+   "name": "B_a  10 (61/100)^2/(2 mu1)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 9.117173135441691e-11,
+   "note": ""
+  },
+  {
+   "name": "C_a  (61/100)^2/(2 mu1)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.1043334834279622e-13,
+   "note": ""
+  },
+  {
+   "name": "B_b  10 (61/100)^2/(2 mu2)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.7263077063605462,
+   "note": ""
+  },
+  {
+   "name": "C_b  (61/100)^2/(2 mu2)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 0.7263077063394507,
+   "note": ""
+  },
+  {
+   "name": "field NumZone Yz",
+   "certified": true,
+   "cells": 177,
+   "sample_max": 848.2080342333182,
+   "argmax": 0.6888,
+   "lit": 858.52715389352
+  },
+  {
+   "name": "field NumOuter1.cls01_sup_w",
+   "certified": true,
+   "sample_over_lit": 0.9971109116411899
+  },
+  {
+   "name": "field NumOuter1.cls11_sup_w",
+   "certified": true,
+   "sample_over_lit": 0.997110911641189
+  },
+  {
+   "name": "field NumOuter1.cls12_sup_w",
+   "certified": true,
+   "sample_over_lit": 0.9971726675896652
+  },
+  {
+   "name": "field NumOuter1.cls22_sup_w",
+   "certified": true,
+   "sample_over_lit": 0.9971032939269979
+  },
+  {
+   "name": "field NumOuter1.cls13_sup_w2_over_Theta",
+   "certified": true,
+   "sample_over_lit": 0.9930072834245514
+  },
+  {
+   "name": "field NumOuter.HF",
+   "certified": true,
+   "sample_over_lit": 0.9916276889314208
+  },
+  {
+   "name": "comps outer cls01 (1,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.7133136401220639e-13,
+   "note": ""
+  },
+  {
+   "name": "comps outer cls11 (1,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.5513368771950374e-13,
+   "note": ""
+  },
+  {
+   "name": "comps outer cls12 (1,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.2671088641578496e-13,
+   "note": ""
+  },
+  {
+   "name": "comps outer cls12 (2,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.301821631004833e-13,
+   "note": ""
+  },
+  {
+   "name": "comps outer cls12 (3,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.4999958146448533e-13,
+   "note": ""
+  },
+  {
+   "name": "comps outer cls22 (1,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.7743368642068547e-13,
+   "note": ""
+  },
+  {
+   "name": "comps outer cls22 (2,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.4999958146448533e-13,
+   "note": ""
+  },
+  {
+   "name": "comps outer cls13 (1,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.611790161119449e-13,
+   "note": ""
+  },
+  {
+   "name": "comps ramp q_0_0 (1,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.7267949663338532e-13,
+   "note": ""
+  },
+  {
+   "name": "comps ramp q_1_1 (1,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.4517200467672378e-13,
+   "note": ""
+  },
+  {
+   "name": "comps ramp q_1_1 (1,1)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.1018480431899378e-13,
+   "note": ""
+  },
+  {
+   "name": "comps ramp q_1_1 (2,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 8.780743969459225e-14,
+   "note": ""
+  },
+  {
+   "name": "comps ramp q_1_1 (2,1)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 3.907761498217553e-14,
+   "note": ""
+  },
+  {
+   "name": "comps ramp topJ (1,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 3.969696863562784e-14,
+   "note": ""
+  },
+  {
+   "name": "comps ramp topJ (2,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 4.9999998611072535e-14,
+   "note": ""
+  },
+  {
+   "name": "comps ramp cls12 (1,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 1.3536032612428502e-13,
+   "note": ""
+  },
+  {
+   "name": "comps ramp cls12 (1,1)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 5.223911014743946e-14,
+   "note": ""
+  },
+  {
+   "name": "comps ramp cls12 (2,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 5.223911014743946e-14,
+   "note": ""
+  },
+  {
+   "name": "comps ramp cls12 (3,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 4.9999998611072535e-14,
+   "note": ""
+  },
+  {
+   "name": "comps ramp cls13 (1,0)",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 5.223911014743946e-14,
+   "note": ""
+  },
+  {
+   "name": "gp1 <= 1/4 - abar - 2 abar/14 - e28 Gh11",
+   "ok": true,
+   "kind": "exact",
+   "rel_room": 6.442280646202583e-08,
+   "note": ""
+  }
+ ],
+ "YCbase": {
+  "YC0C": 0.591777813346038,
+  "YC1C": 59.60414475461192,
+  "YC2C": 69.94626349752384,
+  "YC0S": 1.570397239463831,
+  "YC1S": 67.82194268887845,
+  "YC2S": 78.14302410489141,
+  "YC0O": 11.425636300400042,
+  "YC1O": 213.63857950351576,
+  "YC2O": 199.7629191425698
+ },
+ "rExp_src": [
+  "/mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/SA/Defs.lean:40:def rExp : Fin 3 \u2192 \u211d := ![1249 / 1000, 1249 / 1000, 1 / 1000]",
+  "/mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/SA/Defs.lean-41-",
+  "/mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/SA/Defs.lean-42-/-- `28\u207b\u2074 = \u03b5(28)` (`SA:125`, `C/t2_A/rigor/assembly_rep.py:210` `eps_core`). -/",
+  "/mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/SA/Defs.lean-43-def e28 : \u211d := ((28 : \u211d) ^ 4)\u207b\u00b9",
+  "/mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/SA/Defs.lean-44-"
+ ],
+ "muo": {
+  "lean": 15.097908824347929,
+  "chain_formula": 15.097908824347929
+ },
+ "F3_sides": {
+  "side_a": 104.5033516603786,
+  "side_b": 272.1981799886402,
+  "side_b_without_half": 242.88542217631604,
+  "half": 29.312757812324186,
+  "A_a": 104.50335166041,
+  "A_b": 764.54044284114,
+  "ratio_b": 2.80876397804367,
+  "ratio_Bb": 3.653738242689951,
+  "ratio_Cb": 3.653738242408331
+ },
+ "F1_whatif": {
+  "sideb_Odata_nohalf": 764.5404428410179,
+  "sideb_Odata_half": 864.9219024123029,
+  "Y2L": 928.450026813,
+  "YO_plateau": 864.9219024123029
+ },
+ "tree_keys_sample": [],
+ "ok_all": true
+}

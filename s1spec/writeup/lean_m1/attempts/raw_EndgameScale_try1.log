@@ -1,0 +1,64 @@
+CWFlow/Curve/EndgameScale.lean:56:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Curve/EndgameScale.lean:73:23: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+CWFlow/Curve/EndgameScale.lean:99:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Curve/EndgameScale.lean:120:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Curve/EndgameScale.lean:183:75: warning: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Curve/EndgameScale.lean:281:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  4 - 1
+in the target expression
+  Real.instAddCommGroup = Real.normedCommRing.toCommRing.toAddCommGroup
+
+case e'_4
+D : Set ℝ
+lam : ℝ → ℝ
+p : ℝ → ℂ
+abar Cb : ℝ
+h : FrameLaw D lam p abar Cb
+hD : D.OrdConnected
+s : ℝ
+hs : s ∈ D
+t : ℝ
+ht : t ∈ D
+hst : s ≤ t
+a : ℝ → ℝ
+ha : ∀ t ∈ D, |a t| ≤ abar ∧ HasDerivWithinAt lam (-(1 / 4 - a t) / lam t ^ 3) D t
+hsub : Icc s t ⊆ D
+hcont : ContinuousOn lam (Icc s t)
+x : ℝ
+hx : x ∈ Ico s t
+hxD : x ∈ D
+hd : HasDerivWithinAt (fun x => lam x ^ 4) (↑4 * lam x ^ (4 - 1) * (-(1 / 4 - a x) / lam x ^ 3)) (Ici x) x
+hl : lam x ^ 3 ≠ 0
+⊢ Real.instAddCommGroup = Real.normedCommRing.toCommRing.toAddCommGroup
+CWFlow/Curve/EndgameScale.lean:335:6: error: `ring_nf` made no progress on the goal
+CWFlow/Curve/EndgameScale.lean:384:45: warning: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+== CWFlow/Curve/EndgameScale.lean: rc=1 killed=False time=25s lowest_commit=3250MB

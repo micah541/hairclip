@@ -1,0 +1,28 @@
+CWFlow/Hairclip/ModM/NlPairLin.lean:59:98: warning: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/ModM/NlPairLin.lean:134:68: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?a * ?b) ^ ?n
+in the target expression
+  A ^ 2 * (m ^ 2 * al ^ 2) = m ^ 2 * (|al| ^ 2 * A ^ 2)
+
+a b A al : ℝ
+w L0 : ℝ → ℝ
+m : ℝ
+hm : 0 ≤ m
+hab : a ≤ b
+hw : ContinuousOn w (Icc a b)
+hA : 0 ≤ A
+hwA : ∫ (x : ℝ) in a..b, rho x * w x ^ 2 ≤ A ^ 2
+c0 : IntervalIntegrable L0 volume a b
+i0 : IntervalIntegrable (fun x => L0 x ^ 2 / rho x) volume a b
+b0 : ∫ (x : ℝ) in a..b, L0 x ^ 2 / rho x ≤ (m * al) ^ 2
+hs : (∫ (x : ℝ) in a..b, w x * L0 x) ^ 2 ≤ (∫ (x : ℝ) in a..b, rho x * w x ^ 2) * ∫ (x : ℝ) in a..b, L0 x ^ 2 / rho x
+hwA0 : 0 ≤ ∫ (x : ℝ) in a..b, rho x * w x ^ 2
+hL0 : 0 ≤ ∫ (x : ℝ) in a..b, L0 x ^ 2 / rho x
+⊢ A ^ 2 * (m ^ 2 * al ^ 2) = m ^ 2 * (|al| ^ 2 * A ^ 2)
+
+== CWFlow/Hairclip/ModM/NlPairLin.lean: rc=1 killed=False time=25s lowest_commit=2940MB

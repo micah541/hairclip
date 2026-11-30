@@ -1,0 +1,56 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI2/EnergyV2.lean:35:2: error: unsolved goals
+case refine_3
+W P1 P2 : ℝ → ℝ
+B : Finset ℝ
+u0 u1 u2 u3 u4 Q Q1 Q2 : ℝ → ℝ
+a b : ℝ
+hab : a ≤ b
+hW : WJet2 a b W P1 P2
+hv : Jet4 a b B u0 u1 u2 u3 u4
+hq : C1J a b Q Q1
+hq1 : C1J a b Q1 Q2
+ha : Q a = 0 ∧ Q1 a = 0 ∨ u2 a = 0 ∧ u3 a = 0
+hb : Q b = 0 ∧ Q1 b = 0 ∨ u2 b = 0 ∧ u3 b = 0
+cW : ContinuousOn W (Icc a b)
+cP1 : ContinuousOn P1 (Icc a b)
+cP2 : ContinuousOn P2 (Icc a b)
+c2 : ContinuousOn u2 (Icc a b)
+c3 : ContinuousOn u3 (Icc a b)
+cq : ContinuousOn Q (Icc a b)
+cq1 : ContinuousOn Q1 (Icc a b)
+cq2 : ContinuousOn Q2 (Icc a b)
+uI : uIcc a b = Icc a b
+x : ℝ
+hx : x ∈ Ioo a b
+hxB : x ∉ B
+dW : HasDerivAt W (-(P1 x * W x)) x
+dP1 : HasDerivAt P1 (P2 x) x
+d2 : HasDerivAt u2 (u3 x) x
+d3 : HasDerivAt u3 (u4 x) x
+dq : HasDerivAt Q (Q1 x) x
+dq1 : HasDerivAt Q1 (Q2 x) x
+⊢ -(P1 x * W x * u2 x * Q1 x) + P1 x * W x * u3 x * Q x + P1 x * W x * (u3 - P1 * u2) x * Q x +
+              W x * u2 x * P2 x * Q x +
+            W x * u3 x * Q1 x -
+          W x * u4 x * Q x -
+        Q1 x * (W * (-(P1 * u2) + u3)) x +
+      (W * u2) x * Q2 x =
+    P1 x * W x * u3 x * Q x * 2 - P1 x ^ 2 * W x * u2 x * Q x + W x * u2 x * Q2 x + W x * u2 x * P2 x * Q x -
+      W x * u4 x * Q x
+'CWFlow.Hairclip.EI2.energyV2_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/EnergyV2.lean:64:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.energyV2_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.energyV2_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI2/EnergyV2.lean: rc=1 killed=False time=20s lowest_commit=14937MB

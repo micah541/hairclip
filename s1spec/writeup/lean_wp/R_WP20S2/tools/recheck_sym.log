@@ -1,0 +1,14 @@
+(a) Lean TcC0..2, cdrF vs tc_weighted.pkl: worst rel diff [float 40 dps] 0
+     sample: Tc -2.04286153262  d2 -18.68950535620869852343531  T2 -18.68950535620869852343531
+     sample: Tc -0.108898014658  d2 -0.3813419898585133736230083  T2 -0.3813419898585133736230083
+     sample: Tc 0.0444055655013  d2 -1.160614310505187594937981  T2 -1.160614310505187594937981
+     sample: Tc -0.214308318989  d2 1.54709067876748857989521  T2 1.54709067876748857989521
+     sample: Tc -1.03885613881  d2 -0.05115886895944712339300599  T2 -0.05115886895944712339300599
+(b) X=1: sum C_l W_l vs nlin_E0.pkl Tc [float] 0 ;  d^2/de^2 Tc(U+eH)[W] vs pkl T2 [float, mp.diff] 0
+    d^3 T2/dU2^3 == 0 [exact]: True
+    T2 quadratic in H and linear in W [exact]: True
+(c) Lean comA, comB, comCoef0..3 == coup_common AB_poly(5), coef_poly(5) (re-derived here) [exact]: True
+    [L,chi]g == -sum_j coef_j g^(j) [exact]: True
+(d) Gard.lean c1tR, c1tR', c0tR, e1R, e0R == garding_cert.py (operator L, a1 = -(5km+q/4)) [exact]: True
+    mu2R (K6.mu1Form with P_j = phi^(j), a2H, a2H', a2H'', c1tR, c1tR', c0tR) vs garding_cert forms(a2, c1t, c0t) [float 40 dps]: 0
+    L_1 (v = w'): a1 = -7*k*m - q/4 ;  level-2 c1t for L_1 = -11*k*m - q/4 (EIS.c1t = -11km - q/4);  c0t = -7*k*p - 24*m**2 - 1/2

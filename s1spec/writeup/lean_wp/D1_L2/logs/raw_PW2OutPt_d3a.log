@@ -1,0 +1,599 @@
+== 2026-11-28T08:25:50-08:00 SAD1/PW2OutPt.lean run d3a
+sha256 start 383fb94aeb640d52bfef7ba4c2e59431922b803934062a66133a91a84db6ba95
+CWFlow.Hairclip.SAD1.PW2OutPt	4231 modules	2959 MB total	mathlib=1655 core=1062 CWFlow=90 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:242:26: error: could not establish the nonnegativity of - -18 * ca02_2
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:248:26: error: could not establish the nonnegativity of - -18 * cr12_2
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:274:26: error: could not establish the nonnegativity of - -10 * ca11_2
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:295:26: error: could not establish the nonnegativity of - -2 * ca02_2
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:301:26: error: could not establish the nonnegativity of - -2 * cr12_2
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:307:26: error: could not establish the nonnegativity of 2 * ca02_2
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:314:26: error: could not establish the nonnegativity of 2 * ca03_2
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:323:26: error: could not establish the nonnegativity of 2 * ca13_2
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:329:26: error: could not establish the nonnegativity of 2 * cr12_2
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:350:26: error: could not establish the nonnegativity of 6 * ca02_2
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:366:26: error: could not establish the nonnegativity of 10 * ca11_2
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:392:26: error: could not establish the nonnegativity of 52 * ca11_2
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:410:26: error: could not establish the nonnegativity of - -18 * ccB_0
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:416:26: error: could not establish the nonnegativity of - -2 * ccB_0
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:422:26: error: could not establish the nonnegativity of 2 * ccB_0
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:575:13: error: don't know how to synthesize implicit argument `z2`
+  @mono_0 a00 k ?m.6843 ?m.6844 hk ha00
+context:
+a00 a01 a02 a03 a10 a11 a13 a20 a21 a22 cA cA2 cB cB1 k p10 p11 p12 p20 p21 p22 p30 p31 r12 r23 v1 z0 z1 z2 z3 z4 : ℝ
+ha00 : |a00| ≤ ca00_0
+ha01 : |a01| ≤ ca01_0
+ha02 : |a02| ≤ ca02_0 + ca02_2 * |z2|
+ha03 : |a03| ≤ ca03_0 + ca03_2 * |z2| + ca03_3 * |z3|
+ha10 : |a10| ≤ ca10_0
+ha11 : |a11| ≤ ca11_0 + ca11_2 * |z2|
+hr12 : |r12| ≤ cr12_0 + cr12_2 * |z2|
+ha13 : |a13| ≤ ca13_0 + ca13_2 * |z2| + ca13_3 * |z3| + ca13_4 * |z4| + ca13_22 * |z2| * |z2|
+ha20 : |a20| ≤ ca20_0
+ha21 : |a21| ≤ ca21_0
+ha22 : |a22| ≤ ca22_0 + ca22_2 * |z2|
+hr23 : |r23| ≤ cr23_0 + cr23_2 * |z2|
+hcB : |cB| ≤ ccB_0
+hcA : |cA| ≤ ccA_0
+hcB1 : |cB1| ≤ ccBv_0
+hcA2 : |cA2| ≤ ccAv_0
+hv1 : |v1| ≤ 1
+hz0 : |z0| ≤ 331 / 500
+hz1 : |z1| ≤ 583 / 500
+hk : 0 ≤ k
+e :
+  ⋯ + ⋯ + 6 * ⋯ + 7 * (k * a10 * p11 * z2 * z2) + 8 * (k * a10 * p10 * z2 * z2) + 18 * (k * a21 * p11 * z2 * z2) +
+                                                                                              24 *
+                                                                                                (k * a20 * p20 * z2 *
+                                                                                                  z2) +
+                                                                                            32 *
+                                                                                              (k * a20 * p10 * z2 *
+                                                                                                z2) +
+                                                                                          -5 / 6 *
+                                                                                            (k * cB * p11 * z2 * z2 *
+                                                                                              z2) +
+                                                                                        -4 / 3 *
+                                                                                          (k * cA * p10 * z2 * z2 *
+                                                                                            z2) +
+                                                                                      -3 / 2 *
+                                                                                        (k * a10 * p12 * z2 * z2) +
+                                                                                    1 / 3 *
+                                                                                      (k * cA * p11 * z2 * z2 * z2) +
+                                                                                  5 / 2 *
+                                                                                    (k * (r12 + cB * z3) * p10 * z2 *
+                                                                                      z2) +
+                                                                                7 / 2 * (k * a20 * p12 * z2 * z2) +
+                                                                              10 / 3 * (k * cB * p10 * z2 * z2 * z2) +
+                                                                            21 / 2 * (k * a22 * p10 * z2 * z2) +
+                                                                          1 * (k * cA * p10 * z2 * z2 * z3) +
+                                                                        -48 * (k * a00 * p10 * z0 * z2) +
+                                                                      -48 * (k * a10 * p10 * z1 * z2) +
+                                                                    -36 * (k * a01 * p10 * z1 * z2) +
+                                                                  -18 * (k * a02 * p10 * z0 * z2) +
+                                                                -18 * (k * (r12 + cB * z3) * p10 * z1 * z2) +
+                                                              -12 * (k * a00 * p20 * z0 * z2) +
+                                                            -12 * (k * a10 * p20 * z1 * z2) +
+                                                          -10 * (k * a00 * p11 * z1 * z2) +
+                                                        -10 * (k * a01 * p11 * z0 * z2) +
+                                                      -10 * (k * a11 * p11 * z1 * z2) +
+                                                    -7 * (k * a20 * p10 * z2 * z4) +
+                                                  -4 * (k * a01 * p20 * z1 * z2) +
+                                                -4 * (k * a20 * p20 * z2 * z4) +
+                                              -2 * (k * a02 * p20 * z0 * z2) +
+                                            -2 * (k * (r12 + cB * z3) * p20 * z1 * z2) +
+                                          2 * (k * a02 * p11 * z0 * z2) +
+                                        2 * (k * a03 * p10 * z0 * z2) +
+                                      2 * (k * (r12 + cB * z3) * p11 * z1 * z2) +
+                                    2 * (k * a13 * p10 * z1 * z2) +
+                                  3 * (k * a10 * p10 * z2 * z4) +
+                                4 * (k * a01 * p11 * z1 * z2) +
+                              4 * (k * a21 * p10 * z2 * z4) +
+                            6 * (k * a02 * p10 * z1 * z2) +
+                          10 * (k * a00 * p20 * z1 * z2) +
+                        10 * (k * a01 * p20 * z0 * z2) +
+                      10 * (k * a11 * p20 * z1 * z2) +
+                    12 * (k * a00 * p11 * z0 * z2) +
+                  12 * (k * a10 * p11 * z1 * z2) +
+                52 * (k * a00 * p10 * z1 * z2) +
+              52 * (k * a01 * p10 * z0 * z2) +
+            52 * (k * a11 * p10 * z1 * z2) +
+          -5 / 2 * (k * cB * p10 * z2 * z2 * z3) +
+        -5 / 6 * (k * v1 * cB1 * p10 * z2 * z2 * z2) +
+      1 / 3 * (k * v1 * cA2 * p10 * z2 * z2 * z2) =
+    ⋯ + 6 * (k * (p20 * (a10 * (z2 * z2)))) + 7 * (k * (p11 * (a10 * (z2 * z2)))) +
+                                                                                                    8 *
+                                                                                                      (k *
+                                                                                                        (p10 *
+                                                                                                          (a10 *
+                                                                                                            (z2 *
+                                                                                                              z2)))) +
+                                                                                                  18 *
+                                                                                                    (k *
+                                                                                                      (p11 *
+                                                                                                        (a21 *
+                                                                                                          (z2 * z2)))) +
+                                                                                                24 *
+                                                                                                  (k *
+                                                                                                    (p20 *
+                                                                                                      (a20 *
+                                                                                                        (z2 * z2)))) +
+                                                                                              32 *
+                                                                                                (k *
+                                                                                                  (p10 *
+                                                                                                    (a20 *
+                                                                                                      (z2 * z2)))) +
+                                                                                            -5 / 6 *
+                                                                                              (k *
+                                                                                                (p11 *
+                                                                                                  (cB *
+                                                                                                    (z2 * z2 * z2)))) +
+                                                                                          -4 / 3 *
+                                                                                            (k *
+                                                                                              (p10 *
+                                                                                                (cA *
+                                                                                                  (z2 * z2 * z2)))) +
+                                                                                        -3 / 2 *
+                                                                                          (k *
+                                                                                            (p12 * (a10 * (z2 * z2)))) +
+                                                                                      1 / 3 *
+                                                                                        (k *
+                                                                                          (p11 *
+                                                                                            (cA * (z2 * z2 * z2)))) +
+                                                                                    5 / 2 *
+                                                                                      (k * (p10 * (r12 * (z2 * z2)))) +
+                                                                                  7 / 2 *
+                                                                                    (k * (p12 * (a20 * (z2 * z2)))) +
+                                                                                10 / 3 *
+                                                                                  (k * (p10 * (cB * (z2 * z2 * z2)))) +
+                                                                              21 / 2 * (k * (p10 * (a22 * (z2 * z2)))) +
+                                                                            -48 * (k * (p10 * (a00 * (z0 * z2)))) +
+                                                                          -48 * (k * (p10 * (a10 * (z1 * z2)))) +
+                                                                        -36 * (k * (p10 * (a01 * (z1 * z2)))) +
+                                                                      -18 * (k * (p10 * (a02 * (z0 * z2)))) +
+                                                                    -18 * (k * (p10 * (r12 * (z1 * z2)))) +
+                                                                  -12 * (k * (p20 * (a00 * (z0 * z2)))) +
+                                                                -12 * (k * (p20 * (a10 * (z1 * z2)))) +
+                                                              -10 * (k * (p11 * (a00 * (z1 * z2)))) +
+                                                            -10 * (k * (p11 * (a01 * (z0 * z2)))) +
+                                                          -10 * (k * (p11 * (a11 * (z1 * z2)))) +
+                                                        -7 * (k * (p10 * (a20 * (z2 * z4)))) +
+                                                      -4 * (k * (p20 * (a01 * (z1 * z2)))) +
+                                                    -4 * (k * (p20 * (a20 * (z2 * z4)))) +
+                                                  -2 * (k * (p20 * (a02 * (z0 * z2)))) +
+                                                -2 * (k * (p20 * (r12 * (z1 * z2)))) +
+                                              2 * (k * (p11 * (a02 * (z0 * z2)))) +
+                                            2 * (k * (p10 * (a03 * (z0 * z2)))) +
+                                          2 * (k * (p10 * (a13 * (z1 * z2)))) +
+                                        2 * (k * (p11 * (r12 * (z1 * z2)))) +
+                                      3 * (k * (p10 * (a10 * (z2 * z4)))) +
+                                    4 * (k * (p11 * (a01 * (z1 * z2)))) +
+                                  4 * (k * (p10 * (a21 * (z2 * z4)))) +
+                                6 * (k * (p10 * (a02 * (z1 * z2)))) +
+                              10 * (k * (p20 * (a00 * (z1 * z2)))) +
+                            10 * (k * (p20 * (a01 * (z0 * z2)))) +
+                          10 * (k * (p20 * (a11 * (z1 * z2)))) +
+                        12 * (k * (p11 * (a00 * (z0 * z2)))) +
+                      12 * (k * (p11 * (a10 * (z1 * z2)))) +
+                    52 * (k * (p10 * (a00 * (z1 * z2)))) +
+                  52 * (k * (p10 * (a01 * (z0 * z2)))) +
+                52 * (k * (p10 * (a11 * (z1 * z2)))) +
+              -5 / 6 * (k * (p10 * (cB1 * v1 * (z2 * z2 * z2)))) +
+            1 / 3 * (k * (p10 * (cA2 * v1 * (z2 * z2 * z2)))) +
+          -18 * (k * (p10 * (cB * (z1 * z2 * z3)))) +
+        -2 * (k * (p20 * (cB * (z1 * z2 * z3)))) +
+      2 * (k * (p11 * (cB * (z1 * z2 * z3))))
+⊢ ℝ
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:575:13: error: don't know how to synthesize implicit argument `p11`
+  @mono_0 a00 k ?m.6843 ?m.6844 hk ha00
+context:
+a00 a01 a02 a03 a10 a11 a13 a20 a21 a22 cA cA2 cB cB1 k p10 p11 p12 p20 p21 p22 p30 p31 r12 r23 v1 z0 z1 z2 z3 z4 : ℝ
+ha00 : |a00| ≤ ca00_0
+ha01 : |a01| ≤ ca01_0
+ha02 : |a02| ≤ ca02_0 + ca02_2 * |z2|
+ha03 : |a03| ≤ ca03_0 + ca03_2 * |z2| + ca03_3 * |z3|
+ha10 : |a10| ≤ ca10_0
+ha11 : |a11| ≤ ca11_0 + ca11_2 * |z2|
+hr12 : |r12| ≤ cr12_0 + cr12_2 * |z2|
+ha13 : |a13| ≤ ca13_0 + ca13_2 * |z2| + ca13_3 * |z3| + ca13_4 * |z4| + ca13_22 * |z2| * |z2|
+ha20 : |a20| ≤ ca20_0
+ha21 : |a21| ≤ ca21_0
+ha22 : |a22| ≤ ca22_0 + ca22_2 * |z2|
+hr23 : |r23| ≤ cr23_0 + cr23_2 * |z2|
+hcB : |cB| ≤ ccB_0
+hcA : |cA| ≤ ccA_0
+hcB1 : |cB1| ≤ ccBv_0
+hcA2 : |cA2| ≤ ccAv_0
+hv1 : |v1| ≤ 1
+hz0 : |z0| ≤ 331 / 500
+hz1 : |z1| ≤ 583 / 500
+hk : 0 ≤ k
+e :
+  ⋯ + ⋯ + 6 * ⋯ + 7 * (k * a10 * p11 * z2 * z2) + 8 * (k * a10 * p10 * z2 * z2) + 18 * (k * a21 * p11 * z2 * z2) +
+                                                                                              24 *
+                                                                                                (k * a20 * p20 * z2 *
+                                                                                                  z2) +
+                                                                                            32 *
+                                                                                              (k * a20 * p10 * z2 *
+                                                                                                z2) +
+                                                                                          -5 / 6 *
+                                                                                            (k * cB * p11 * z2 * z2 *
+                                                                                              z2) +
+                                                                                        -4 / 3 *
+                                                                                          (k * cA * p10 * z2 * z2 *
+                                                                                            z2) +
+                                                                                      -3 / 2 *
+                                                                                        (k * a10 * p12 * z2 * z2) +
+                                                                                    1 / 3 *
+                                                                                      (k * cA * p11 * z2 * z2 * z2) +
+                                                                                  5 / 2 *
+                                                                                    (k * (r12 + cB * z3) * p10 * z2 *
+                                                                                      z2) +
+                                                                                7 / 2 * (k * a20 * p12 * z2 * z2) +
+                                                                              10 / 3 * (k * cB * p10 * z2 * z2 * z2) +
+                                                                            21 / 2 * (k * a22 * p10 * z2 * z2) +
+                                                                          1 * (k * cA * p10 * z2 * z2 * z3) +
+                                                                        -48 * (k * a00 * p10 * z0 * z2) +
+                                                                      -48 * (k * a10 * p10 * z1 * z2) +
+                                                                    -36 * (k * a01 * p10 * z1 * z2) +
+                                                                  -18 * (k * a02 * p10 * z0 * z2) +
+                                                                -18 * (k * (r12 + cB * z3) * p10 * z1 * z2) +
+                                                              -12 * (k * a00 * p20 * z0 * z2) +
+                                                            -12 * (k * a10 * p20 * z1 * z2) +
+                                                          -10 * (k * a00 * p11 * z1 * z2) +
+                                                        -10 * (k * a01 * p11 * z0 * z2) +
+                                                      -10 * (k * a11 * p11 * z1 * z2) +
+                                                    -7 * (k * a20 * p10 * z2 * z4) +
+                                                  -4 * (k * a01 * p20 * z1 * z2) +
+                                                -4 * (k * a20 * p20 * z2 * z4) +
+                                              -2 * (k * a02 * p20 * z0 * z2) +
+                                            -2 * (k * (r12 + cB * z3) * p20 * z1 * z2) +
+                                          2 * (k * a02 * p11 * z0 * z2) +
+                                        2 * (k * a03 * p10 * z0 * z2) +
+                                      2 * (k * (r12 + cB * z3) * p11 * z1 * z2) +
+                                    2 * (k * a13 * p10 * z1 * z2) +
+                                  3 * (k * a10 * p10 * z2 * z4) +
+                                4 * (k * a01 * p11 * z1 * z2) +
+                              4 * (k * a21 * p10 * z2 * z4) +
+                            6 * (k * a02 * p10 * z1 * z2) +
+                          10 * (k * a00 * p20 * z1 * z2) +
+                        10 * (k * a01 * p20 * z0 * z2) +
+                      10 * (k * a11 * p20 * z1 * z2) +
+                    12 * (k * a00 * p11 * z0 * z2) +
+                  12 * (k * a10 * p11 * z1 * z2) +
+                52 * (k * a00 * p10 * z1 * z2) +
+              52 * (k * a01 * p10 * z0 * z2) +
+            52 * (k * a11 * p10 * z1 * z2) +
+          -5 / 2 * (k * cB * p10 * z2 * z2 * z3) +
+        -5 / 6 * (k * v1 * cB1 * p10 * z2 * z2 * z2) +
+      1 / 3 * (k * v1 * cA2 * p10 * z2 * z2 * z2) =
+    ⋯ + 6 * (k * (p20 * (a10 * (z2 * z2)))) + 7 * (k * (p11 * (a10 * (z2 * z2)))) +
+                                                                                                    8 *
+                                                                                                      (k *
+                                                                                                        (p10 *
+                                                                                                          (a10 *
+                                                                                                            (z2 *
+                                                                                                              z2)))) +
+                                                                                                  18 *
+                                                                                                    (k *
+                                                                                                      (p11 *
+                                                                                                        (a21 *
+                                                                                                          (z2 * z2)))) +
+                                                                                                24 *
+                                                                                                  (k *
+                                                                                                    (p20 *
+                                                                                                      (a20 *
+                                                                                                        (z2 * z2)))) +
+                                                                                              32 *
+                                                                                                (k *
+                                                                                                  (p10 *
+                                                                                                    (a20 *
+                                                                                                      (z2 * z2)))) +
+                                                                                            -5 / 6 *
+                                                                                              (k *
+                                                                                                (p11 *
+                                                                                                  (cB *
+                                                                                                    (z2 * z2 * z2)))) +
+                                                                                          -4 / 3 *
+                                                                                            (k *
+                                                                                              (p10 *
+                                                                                                (cA *
+                                                                                                  (z2 * z2 * z2)))) +
+                                                                                        -3 / 2 *
+                                                                                          (k *
+                                                                                            (p12 * (a10 * (z2 * z2)))) +
+                                                                                      1 / 3 *
+                                                                                        (k *
+                                                                                          (p11 *
+                                                                                            (cA * (z2 * z2 * z2)))) +
+                                                                                    5 / 2 *
+                                                                                      (k * (p10 * (r12 * (z2 * z2)))) +
+                                                                                  7 / 2 *
+                                                                                    (k * (p12 * (a20 * (z2 * z2)))) +
+                                                                                10 / 3 *
+                                                                                  (k * (p10 * (cB * (z2 * z2 * z2)))) +
+                                                                              21 / 2 * (k * (p10 * (a22 * (z2 * z2)))) +
+                                                                            -48 * (k * (p10 * (a00 * (z0 * z2)))) +
+                                                                          -48 * (k * (p10 * (a10 * (z1 * z2)))) +
+                                                                        -36 * (k * (p10 * (a01 * (z1 * z2)))) +
+                                                                      -18 * (k * (p10 * (a02 * (z0 * z2)))) +
+                                                                    -18 * (k * (p10 * (r12 * (z1 * z2)))) +
+                                                                  -12 * (k * (p20 * (a00 * (z0 * z2)))) +
+                                                                -12 * (k * (p20 * (a10 * (z1 * z2)))) +
+                                                              -10 * (k * (p11 * (a00 * (z1 * z2)))) +
+                                                            -10 * (k * (p11 * (a01 * (z0 * z2)))) +
+                                                          -10 * (k * (p11 * (a11 * (z1 * z2)))) +
+                                                        -7 * (k * (p10 * (a20 * (z2 * z4)))) +
+                                                      -4 * (k * (p20 * (a01 * (z1 * z2)))) +
+                                                    -4 * (k * (p20 * (a20 * (z2 * z4)))) +
+                                                  -2 * (k * (p20 * (a02 * (z0 * z2)))) +
+                                                -2 * (k * (p20 * (r12 * (z1 * z2)))) +
+                                              2 * (k * (p11 * (a02 * (z0 * z2)))) +
+                                            2 * (k * (p10 * (a03 * (z0 * z2)))) +
+                                          2 * (k * (p10 * (a13 * (z1 * z2)))) +
+                                        2 * (k * (p11 * (r12 * (z1 * z2)))) +
+                                      3 * (k * (p10 * (a10 * (z2 * z4)))) +
+                                    4 * (k * (p11 * (a01 * (z1 * z2)))) +
+                                  4 * (k * (p10 * (a21 * (z2 * z4)))) +
+                                6 * (k * (p10 * (a02 * (z1 * z2)))) +
+                              10 * (k * (p20 * (a00 * (z1 * z2)))) +
+                            10 * (k * (p20 * (a01 * (z0 * z2)))) +
+                          10 * (k * (p20 * (a11 * (z1 * z2)))) +
+                        12 * (k * (p11 * (a00 * (z0 * z2)))) +
+                      12 * (k * (p11 * (a10 * (z1 * z2)))) +
+                    52 * (k * (p10 * (a00 * (z1 * z2)))) +
+                  52 * (k * (p10 * (a01 * (z0 * z2)))) +
+                52 * (k * (p10 * (a11 * (z1 * z2)))) +
+              -5 / 6 * (k * (p10 * (cB1 * v1 * (z2 * z2 * z2)))) +
+            1 / 3 * (k * (p10 * (cA2 * v1 * (z2 * z2 * z2)))) +
+          -18 * (k * (p10 * (cB * (z1 * z2 * z3)))) +
+        -2 * (k * (p20 * (cB * (z1 * z2 * z3)))) +
+      2 * (k * (p11 * (cB * (z1 * z2 * z3))))
+⊢ ℝ
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:575:7: error: failed to infer `have` declaration type
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:503:98: error: unsolved goals
+a00 a01 a02 a03 a10 a11 a13 a20 a21 a22 cA cA2 cB cB1 k p10 p11 p12 p20 p21 p22 p30 p31 r12 r23 v1 z0 z1 z2 z3 z4 : ℝ
+ha00 : |a00| ≤ ca00_0
+ha01 : |a01| ≤ ca01_0
+ha02 : |a02| ≤ ca02_0 + ca02_2 * |z2|
+ha03 : |a03| ≤ ca03_0 + ca03_2 * |z2| + ca03_3 * |z3|
+ha10 : |a10| ≤ ca10_0
+ha11 : |a11| ≤ ca11_0 + ca11_2 * |z2|
+hr12 : |r12| ≤ cr12_0 + cr12_2 * |z2|
+ha13 : |a13| ≤ ca13_0 + ca13_2 * |z2| + ca13_3 * |z3| + ca13_4 * |z4| + ca13_22 * |z2| * |z2|
+ha20 : |a20| ≤ ca20_0
+ha21 : |a21| ≤ ca21_0
+ha22 : |a22| ≤ ca22_0 + ca22_2 * |z2|
+hr23 : |r23| ≤ cr23_0 + cr23_2 * |z2|
+hcB : |cB| ≤ ccB_0
+hcA : |cA| ≤ ccA_0
+hcB1 : |cB1| ≤ ccBv_0
+hcA2 : |cA2| ≤ ccAv_0
+hv1 : |v1| ≤ 1
+hz0 : |z0| ≤ 331 / 500
+hz1 : |z1| ≤ 583 / 500
+hk : 0 ≤ k
+e :
+  ⋯ + ⋯ + 6 * ⋯ + 7 * (k * a10 * p11 * z2 * z2) + 8 * (k * a10 * p10 * z2 * z2) + 18 * (k * a21 * p11 * z2 * z2) +
+                                                                                              24 *
+                                                                                                (k * a20 * p20 * z2 *
+                                                                                                  z2) +
+                                                                                            32 *
+                                                                                              (k * a20 * p10 * z2 *
+                                                                                                z2) +
+                                                                                          -5 / 6 *
+                                                                                            (k * cB * p11 * z2 * z2 *
+                                                                                              z2) +
+                                                                                        -4 / 3 *
+                                                                                          (k * cA * p10 * z2 * z2 *
+                                                                                            z2) +
+                                                                                      -3 / 2 *
+                                                                                        (k * a10 * p12 * z2 * z2) +
+                                                                                    1 / 3 *
+                                                                                      (k * cA * p11 * z2 * z2 * z2) +
+                                                                                  5 / 2 *
+                                                                                    (k * (r12 + cB * z3) * p10 * z2 *
+                                                                                      z2) +
+                                                                                7 / 2 * (k * a20 * p12 * z2 * z2) +
+                                                                              10 / 3 * (k * cB * p10 * z2 * z2 * z2) +
+                                                                            21 / 2 * (k * a22 * p10 * z2 * z2) +
+                                                                          1 * (k * cA * p10 * z2 * z2 * z3) +
+                                                                        -48 * (k * a00 * p10 * z0 * z2) +
+                                                                      -48 * (k * a10 * p10 * z1 * z2) +
+                                                                    -36 * (k * a01 * p10 * z1 * z2) +
+                                                                  -18 * (k * a02 * p10 * z0 * z2) +
+                                                                -18 * (k * (r12 + cB * z3) * p10 * z1 * z2) +
+                                                              -12 * (k * a00 * p20 * z0 * z2) +
+                                                            -12 * (k * a10 * p20 * z1 * z2) +
+                                                          -10 * (k * a00 * p11 * z1 * z2) +
+                                                        -10 * (k * a01 * p11 * z0 * z2) +
+                                                      -10 * (k * a11 * p11 * z1 * z2) +
+                                                    -7 * (k * a20 * p10 * z2 * z4) +
+                                                  -4 * (k * a01 * p20 * z1 * z2) +
+                                                -4 * (k * a20 * p20 * z2 * z4) +
+                                              -2 * (k * a02 * p20 * z0 * z2) +
+                                            -2 * (k * (r12 + cB * z3) * p20 * z1 * z2) +
+                                          2 * (k * a02 * p11 * z0 * z2) +
+                                        2 * (k * a03 * p10 * z0 * z2) +
+                                      2 * (k * (r12 + cB * z3) * p11 * z1 * z2) +
+                                    2 * (k * a13 * p10 * z1 * z2) +
+                                  3 * (k * a10 * p10 * z2 * z4) +
+                                4 * (k * a01 * p11 * z1 * z2) +
+                              4 * (k * a21 * p10 * z2 * z4) +
+                            6 * (k * a02 * p10 * z1 * z2) +
+                          10 * (k * a00 * p20 * z1 * z2) +
+                        10 * (k * a01 * p20 * z0 * z2) +
+                      10 * (k * a11 * p20 * z1 * z2) +
+                    12 * (k * a00 * p11 * z0 * z2) +
+                  12 * (k * a10 * p11 * z1 * z2) +
+                52 * (k * a00 * p10 * z1 * z2) +
+              52 * (k * a01 * p10 * z0 * z2) +
+            52 * (k * a11 * p10 * z1 * z2) +
+          -5 / 2 * (k * cB * p10 * z2 * z2 * z3) +
+        -5 / 6 * (k * v1 * cB1 * p10 * z2 * z2 * z2) +
+      1 / 3 * (k * v1 * cA2 * p10 * z2 * z2 * z2) =
+    ⋯ + 6 * (k * (p20 * (a10 * (z2 * z2)))) + 7 * (k * (p11 * (a10 * (z2 * z2)))) +
+                                                                                                    8 *
+                                                                                                      (k *
+                                                                                                        (p10 *
+                                                                                                          (a10 *
+                                                                                                            (z2 *
+                                                                                                              z2)))) +
+                                                                                                  18 *
+                                                                                                    (k *
+                                                                                                      (p11 *
+                                                                                                        (a21 *
+                                                                                                          (z2 * z2)))) +
+                                                                                                24 *
+                                                                                                  (k *
+                                                                                                    (p20 *
+                                                                                                      (a20 *
+                                                                                                        (z2 * z2)))) +
+                                                                                              32 *
+                                                                                                (k *
+                                                                                                  (p10 *
+                                                                                                    (a20 *
+                                                                                                      (z2 * z2)))) +
+                                                                                            -5 / 6 *
+                                                                                              (k *
+                                                                                                (p11 *
+                                                                                                  (cB *
+                                                                                                    (z2 * z2 * z2)))) +
+                                                                                          -4 / 3 *
+                                                                                            (k *
+                                                                                              (p10 *
+                                                                                                (cA *
+                                                                                                  (z2 * z2 * z2)))) +
+                                                                                        -3 / 2 *
+                                                                                          (k *
+                                                                                            (p12 * (a10 * (z2 * z2)))) +
+                                                                                      1 / 3 *
+                                                                                        (k *
+                                                                                          (p11 *
+                                                                                            (cA * (z2 * z2 * z2)))) +
+                                                                                    5 / 2 *
+                                                                                      (k * (p10 * (r12 * (z2 * z2)))) +
+                                                                                  7 / 2 *
+                                                                                    (k * (p12 * (a20 * (z2 * z2)))) +
+                                                                                10 / 3 *
+                                                                                  (k * (p10 * (cB * (z2 * z2 * z2)))) +
+                                                                              21 / 2 * (k * (p10 * (a22 * (z2 * z2)))) +
+                                                                            -48 * (k * (p10 * (a00 * (z0 * z2)))) +
+                                                                          -48 * (k * (p10 * (a10 * (z1 * z2)))) +
+                                                                        -36 * (k * (p10 * (a01 * (z1 * z2)))) +
+                                                                      -18 * (k * (p10 * (a02 * (z0 * z2)))) +
+                                                                    -18 * (k * (p10 * (r12 * (z1 * z2)))) +
+                                                                  -12 * (k * (p20 * (a00 * (z0 * z2)))) +
+                                                                -12 * (k * (p20 * (a10 * (z1 * z2)))) +
+                                                              -10 * (k * (p11 * (a00 * (z1 * z2)))) +
+                                                            -10 * (k * (p11 * (a01 * (z0 * z2)))) +
+                                                          -10 * (k * (p11 * (a11 * (z1 * z2)))) +
+                                                        -7 * (k * (p10 * (a20 * (z2 * z4)))) +
+                                                      -4 * (k * (p20 * (a01 * (z1 * z2)))) +
+                                                    -4 * (k * (p20 * (a20 * (z2 * z4)))) +
+                                                  -2 * (k * (p20 * (a02 * (z0 * z2)))) +
+                                                -2 * (k * (p20 * (r12 * (z1 * z2)))) +
+                                              2 * (k * (p11 * (a02 * (z0 * z2)))) +
+                                            2 * (k * (p10 * (a03 * (z0 * z2)))) +
+                                          2 * (k * (p10 * (a13 * (z1 * z2)))) +
+                                        2 * (k * (p11 * (r12 * (z1 * z2)))) +
+                                      3 * (k * (p10 * (a10 * (z2 * z4)))) +
+                                    4 * (k * (p11 * (a01 * (z1 * z2)))) +
+                                  4 * (k * (p10 * (a21 * (z2 * z4)))) +
+                                6 * (k * (p10 * (a02 * (z1 * z2)))) +
+                              10 * (k * (p20 * (a00 * (z1 * z2)))) +
+                            10 * (k * (p20 * (a01 * (z0 * z2)))) +
+                          10 * (k * (p20 * (a11 * (z1 * z2)))) +
+                        12 * (k * (p11 * (a00 * (z0 * z2)))) +
+                      12 * (k * (p11 * (a10 * (z1 * z2)))) +
+                    52 * (k * (p10 * (a00 * (z1 * z2)))) +
+                  52 * (k * (p10 * (a01 * (z0 * z2)))) +
+                52 * (k * (p10 * (a11 * (z1 * z2)))) +
+              -5 / 6 * (k * (p10 * (cB1 * v1 * (z2 * z2 * z2)))) +
+            1 / 3 * (k * (p10 * (cA2 * v1 * (z2 * z2 * z2)))) +
+          -18 * (k * (p10 * (cB * (z1 * z2 * z3)))) +
+        -2 * (k * (p20 * (cB * (z1 * z2 * z3)))) +
+      2 * (k * (p11 * (cB * (z1 * z2 * z3))))
+⊢ ⋯ + ⋯ + 7 * ⋯ + 8 * (k * a10 * p10 * z2 * z2) + 18 * (k * a21 * p11 * z2 * z2) + 24 * (k * a20 * p20 * z2 * z2) +
+                                                                                            32 *
+                                                                                              (k * a20 * p10 * z2 *
+                                                                                                z2) +
+                                                                                          -5 / 6 *
+                                                                                            (k * cB * p11 * z2 * z2 *
+                                                                                              z2) +
+                                                                                        -4 / 3 *
+                                                                                          (k * cA * p10 * z2 * z2 *
+                                                                                            z2) +
+                                                                                      -3 / 2 *
+                                                                                        (k * a10 * p12 * z2 * z2) +
+                                                                                    1 / 3 *
+                                                                                      (k * cA * p11 * z2 * z2 * z2) +
+                                                                                  5 / 2 *
+                                                                                    (k * (r12 + cB * z3) * p10 * z2 *
+                                                                                      z2) +
+                                                                                7 / 2 * (k * a20 * p12 * z2 * z2) +
+                                                                              10 / 3 * (k * cB * p10 * z2 * z2 * z2) +
+                                                                            21 / 2 * (k * a22 * p10 * z2 * z2) +
+                                                                          1 * (k * cA * p10 * z2 * z2 * z3) +
+                                                                        -48 * (k * a00 * p10 * z0 * z2) +
+                                                                      -48 * (k * a10 * p10 * z1 * z2) +
+                                                                    -36 * (k * a01 * p10 * z1 * z2) +
+                                                                  -18 * (k * a02 * p10 * z0 * z2) +
+                                                                -18 * (k * (r12 + cB * z3) * p10 * z1 * z2) +
+                                                              -12 * (k * a00 * p20 * z0 * z2) +
+                                                            -12 * (k * a10 * p20 * z1 * z2) +
+                                                          -10 * (k * a00 * p11 * z1 * z2) +
+                                                        -10 * (k * a01 * p11 * z0 * z2) +
+                                                      -10 * (k * a11 * p11 * z1 * z2) +
+                                                    -7 * (k * a20 * p10 * z2 * z4) +
+                                                  -4 * (k * a01 * p20 * z1 * z2) +
+                                                -4 * (k * a20 * p20 * z2 * z4) +
+                                              -2 * (k * a02 * p20 * z0 * z2) +
+                                            -2 * (k * (r12 + cB * z3) * p20 * z1 * z2) +
+                                          2 * (k * a02 * p11 * z0 * z2) +
+                                        2 * (k * a03 * p10 * z0 * z2) +
+                                      2 * (k * (r12 + cB * z3) * p11 * z1 * z2) +
+                                    2 * (k * a13 * p10 * z1 * z2) +
+                                  3 * (k * a10 * p10 * z2 * z4) +
+                                4 * (k * a01 * p11 * z1 * z2) +
+                              4 * (k * a21 * p10 * z2 * z4) +
+                            6 * (k * a02 * p10 * z1 * z2) +
+                          10 * (k * a00 * p20 * z1 * z2) +
+                        10 * (k * a01 * p20 * z0 * z2) +
+                      10 * (k * a11 * p20 * z1 * z2) +
+                    12 * (k * a00 * p11 * z0 * z2) +
+                  12 * (k * a10 * p11 * z1 * z2) +
+                52 * (k * a00 * p10 * z1 * z2) +
+              52 * (k * a01 * p10 * z0 * z2) +
+            52 * (k * a11 * p10 * z1 * z2) +
+          -5 / 2 * (k * cB * p10 * z2 * z2 * z3) +
+        -5 / 6 * (k * v1 * cB1 * p10 * z2 * z2 * z2) +
+      1 / 3 * (k * v1 * cA2 * p10 * z2 * z2 * z2) ≤
+    k * (125.0304941755 * |p10| + 11.425636300402 * |p11| + 11.425636300402 * |p20|) * (|z0| * |z2|) +
+                  k * (890.47130483753 * |p10| + 108.8745703877 * |p11| + 108.8745703877 * |p20|) * (|z1| * |z2|) +
+                k *
+                    (1164.6397951993 * |p10| + 174.53529086328 * |p11| + 8.4411835464623 * |p12| +
+                              186.013468453 * |p20| +
+                            24.104138461839 * |p21| +
+                          2.0000055804889 * |p22| +
+                        5.0390952993265 * |p30| +
+                      1.0000027902445 * |p31|) *
+                  (|z2| * |z2|) +
+              k * (18.699725251983 * |p10| + 4.0000111609777 * |p20|) * (|z2| * |z4|) +
+            k * (48.277457222319 * |p10| + 1.8173581590581 * |p11| + 1.8173581590581 * |p20|) * (|z2| * |z3|) +
+          k * (171.83294102188 * |p10| + 9.0919862128799 * |p11| + 9.0919862128799 * |p20|) * (|z2| * |z2| * |z2|) +
+        k * (24.46915972978 * |p10| + 3.1172524150462 * |p11|) / 3 * (|z2| * |z2| * |z2|) +
+      k * (33.645094616641 * |p10| + 4.2862220732496 * |p11|) / 3 * (|z2| * |z2| * |z2|)
+'CWFlow.Hairclip.Step3.SA.D1.PW2.D3.fo_pt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2OutPt.lean:779:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D3.fo_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D3.fo_pt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2OutPt.lean: rc=1 killed=False time=20s lowest_commit=14427MB
+rc=0
+sha256 end 383fb94aeb640d52bfef7ba4c2e59431922b803934062a66133a91a84db6ba95

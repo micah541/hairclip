@@ -1,0 +1,25 @@
+CWFlow/Hairclip/E02S/Drho.lean:71:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Hairclip/E02S/Drho.lean:139:13: error(lean.invalidField): Invalid field `abs`: The environment does not contain `Function.abs`, so it is not possible to project the field `abs` from an expression
+  hfm
+of type
+  ∀ ⦃t : Set ℝ⦄, MeasurableSet t → MeasurableSet (f ⁻¹' t)
+CWFlow/Hairclip/E02S/Drho.lean:142:2: error: Type mismatch: After simplification, term
+  mul hf hf
+ has type
+  BM b Bv fun x => f x * f x
+but is expected to have type
+  BM b Bv fun x => f x ^ 2
+CWFlow/Hairclip/E02S/Drho.lean:204:93: error: `ring_nf` made no progress on the goal
+'CWFlow.Hairclip.E02S.drho' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/Drho.lean:227:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.drho' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.drho' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/Drho.lean: rc=1 killed=False time=25s lowest_commit=14414MB

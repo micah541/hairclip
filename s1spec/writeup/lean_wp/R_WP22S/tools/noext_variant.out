@@ -1,0 +1,42 @@
+(F) no-extension variant (alpha fixed point at the barrier value, verifier rr, N = anchor lo):
+    FAIL A15 1:a_end<=verifier alpha_next
+    FAIL A15 2:a_end<=verifier alpha_next
+    FAIL A15 3:a_end<=verifier alpha_next
+    FAIL A15 4:a_end<=verifier alpha_next
+    FAIL A15 5:a_end<=verifier alpha_next
+    FAIL A15 6:a_end<=verifier alpha_next
+    FAIL A15 7:a_end<=verifier alpha_next
+    FAIL A15 8:a_end<=verifier alpha_next
+    FAIL A15 9:a_end<=verifier alpha_next
+    FAIL A15 tail:aN
+  A15 NEXP=8: all ok = False;  a_end/a* - 1 = +1.032e-11 (aN^2 room x(1+-2.065e-11));  N/L* - 1 = -2.626e-16;  kappa/kappa_v - 1 = -2.891e-17
+     min ratios: {'C2': '1.00101', 'C3': '1547.54', 'C4': '1.01', 'C5': '1554.46', 'L_end<=N': '1', 'aN': '1', 'a_end<=verifier alpha_next': '1', 'fixpt max(a0,c)<=au<=aup': '1.00696', 'lo': '1.001', 'sqrtL_end<=verifier': '1'}
+    FAIL A125 1:a_end<=verifier alpha_next
+    FAIL A125 2:a_end<=verifier alpha_next
+    FAIL A125 3:a_end<=verifier alpha_next
+    FAIL A125 4:a_end<=verifier alpha_next
+    FAIL A125 5:a_end<=verifier alpha_next
+    FAIL A125 6:a_end<=verifier alpha_next
+    FAIL A125 7:a_end<=verifier alpha_next
+    FAIL A125 8:a_end<=verifier alpha_next
+    FAIL A125 tail:aN
+  A125 NEXP=8: all ok = False;  a_end/a* - 1 = +9.058e-12 (aN^2 room x(1+-1.812e-11));  N/L* - 1 = -2.778e-16;  kappa/kappa_v - 1 = +8.462e-17
+     min ratios: {'C2': '1.001', 'C3': '2236.27', 'C4': '1.01', 'C5': '1512.16', 'L_end<=N': '1', 'aN': '1', 'a_end<=verifier alpha_next': '1', 'fixpt max(a0,c)<=au<=aup': '1.02695', 'lo': '1.001', 'sqrtL_end<=verifier': '1'}
+  A15 NEXP=10: all ok = True;  a_end/a* - 1 = -1.164e-12 (aN^2 room x(1+2.328e-12));  N/L* - 1 = -2.626e-16;  kappa/kappa_v - 1 = -2.891e-17
+     min ratios: {'C2': '1.00101', 'C3': '1547.54', 'C4': '1.01', 'C5': '1554.46', 'L_end<=N': '1', 'aN': '1', 'a_end<=verifier alpha_next': '1', 'fixpt max(a0,c)<=au<=aup': '1.00696', 'lo': '1.001', 'sqrtL_end<=verifier': '1'}
+  A125 NEXP=10: all ok = True;  a_end/a* - 1 = -1.154e-12 (aN^2 room x(1+2.307e-12));  N/L* - 1 = -2.778e-16;  kappa/kappa_v - 1 = +8.462e-17
+     min ratios: {'C2': '1.001', 'C3': '2236.27', 'C4': '1.01', 'C5': '1512.16', 'L_end<=N': '1', 'aN': '1', 'a_end<=verifier alpha_next': '1', 'fixpt max(a0,c)<=au<=aup': '1.02695', 'lo': '1.001', 'sqrtL_end<=verifier': '1'}
+  A15 NEXP=12: all ok = True;  a_end/a* - 1 = -1.166e-12 (aN^2 room x(1+2.333e-12));  N/L* - 1 = -2.626e-16;  kappa/kappa_v - 1 = -2.891e-17
+     min ratios: {'C2': '1.00101', 'C3': '1547.54', 'C4': '1.01', 'C5': '1554.46', 'L_end<=N': '1', 'aN': '1', 'a_end<=verifier alpha_next': '1', 'fixpt max(a0,c)<=au<=aup': '1.00696', 'lo': '1.001', 'sqrtL_end<=verifier': '1'}
+  A125 NEXP=12: all ok = True;  a_end/a* - 1 = -1.156e-12 (aN^2 room x(1+2.312e-12));  N/L* - 1 = -2.778e-16;  kappa/kappa_v - 1 = +8.462e-17
+     min ratios: {'C2': '1.001', 'C3': '2236.27', 'C4': '1.01', 'C5': '1512.16', 'L_end<=N': '1', 'aN': '1', 'a_end<=verifier alpha_next': '1', 'fixpt max(a0,c)<=au<=aup': '1.02695', 'lo': '1.001', 'sqrtL_end<=verifier': '1'}
+(D) unc.qbl_sup() = 102637.09877316578  Lean literal 1.0263709877316579e5 >= it: True
+    K.BETA0 0.002439769584071159 K.LAMT -0.2561532 K.STRIP_BETA 7.786633689656624e-11 K.QB 5.526373957889095  v4_level(1.6e-4) = 0.00025  FIX True STRIP_ON True
+(G) unconditional integrals, alpha1 = 1.5e-4 [est for the Lean-barrier increase; cert for the reserves]:
+    V0sq: const 6.0244189814e-12 -> 5-digit 6.0245e-12: rounding reserve 1.345e-05
+    V1sq: const 8.4667387981e-12 -> 5-digit 8.4668e-12: rounding reserve 7.229e-06
+    V2sq: const 1.8737934700e-12 -> 5-digit 1.8738e-12: rounding reserve 3.485e-06
+    V4sq: const 6.2462238955e-08 -> 5-digit 6.2463e-08: rounding reserve 1.218e-05
+    Phi(a*) = 2.3986e-18 (tail_Phi_over_rho*rho = 2.3986e-18), Phi(5e-5; delta=0.2) = 4.5694e-18
+    X_const = 3.747734e-15;  Lean-barrier increase: slab at cell level >= 2.604e-19 (rel 6.947e-05);  slab at barrier level ~ 3.188e-20 (rel 8.506e-06)
+    kappa_J pad 1e-9 (absolute, relative to X_const);  F0 * 0.05 / X_const = 1.751e-08  (extra F0*sum D_k term of H-J-W kappa_J)

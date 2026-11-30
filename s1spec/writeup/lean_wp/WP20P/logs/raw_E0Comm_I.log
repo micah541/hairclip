@@ -1,0 +1,161 @@
+CWFlow/Hairclip/E02S/E0Comm.lean:169:16: error: don't know how to synthesize implicit argument `f`
+  @Continuous.continuousOn ℝ ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (Shrinker.chi ?m.1697) (Icc S.xChi0 S.xChi1) cont_chi
+context:
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+CE : EIC
+C : E02C
+α a b β : ℝ
+w : ℝ → ℝ
+P : EISup
+R : E02Sup
+hC : E02Common S D B CE C α a b β w P R
+hN : NumEIW S CE
+hT : NumE0T S D C
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+ht : E02Tip w
+hX0 : 0 ≤ S.xChi1
+hx0X : S.xChi0 ≤ S.xChi1
+hx0lo : 31.249 ≤ S.xChi0
+hXhi : S.xChi1 ≤ 34.25
+h0x0 : 0 ≤ S.xChi0
+gr : GA S.xChi1 rho
+gw : ∀ j ≤ 4, GA S.xChi1 (iteratedDeriv j w)
+gC : GA S.xChi1 (pComm S w)
+gwt : GA S.xChi1 (wTilde S w)
+gc0 : GA S.xChi1 S.chi
+gc1 : GA S.xChi1 (iteratedDeriv (0 + 1) S.chi)
+gc2 : GA S.xChi1 (iteratedDeriv (1 + 1) S.chi)
+gc3 : GA S.xChi1 (iteratedDeriv (2 + 1) S.chi)
+gc4 : GA S.xChi1 (iteratedDeriv (3 + 1) S.chi)
+cP2 : Continuous (iteratedDeriv 1 dphi)
+cP3 : Continuous (iteratedDeriv 2 dphi)
+gP1 : GA S.xChi1 dphi
+gP2 : GA S.xChi1 (iteratedDeriv 1 dphi)
+gP3 : GA S.xChi1 (iteratedDeriv 2 dphi)
+gk : GA S.xChi1 S.k
+gm : GA S.xChi1 S.m
+gp : GA S.xChi1 S.p
+gq : GA S.xChi1 S.q
+gA : GA S.xChi1 (comAt S comA)
+gB : GA S.xChi1 (comAt S comB)
+gw0 : GA S.xChi1 w
+gw1 : GA S.xChi1 (iteratedDeriv 1 w)
+ii0 : ∀ (f : ℝ → ℝ), GA S.xChi1 f → IntervalIntegrable f volume 0 S.xChi1
+iiS : ∀ (f : ℝ → ℝ), GA S.xChi1 f → IntervalIntegrable f volume S.xChi0 S.xChi1
+iiL : ∀ (f : ℝ → ℝ), GA S.xChi1 f → IntervalIntegrable f volume 0 S.xChi0
+h1 : -ipRho S (pComm S w) (wTilde S w) = ∫ (x : ℝ) in S.xChi0..S.xChi1, -(rho x * pComm S w x * wTilde S w x)
+Gf : ℝ → ℝ := ⋯
+hGf :
+  Gf = fun y =>
+    e0G (S.chi y) (iteratedDeriv 1 S.chi y) (iteratedDeriv 2 S.chi y) (iteratedDeriv 3 S.chi y) (dphi y)
+      (iteratedDeriv 1 dphi y) (S.k y) (w y) (iteratedDeriv 1 w y) (iteratedDeriv 2 w y)
+fp : ℝ → ℝ := ⋯
+hfp :
+  fp = fun x =>
+    -(rho x * pComm S w x * wTilde S w x) -
+      rho x * (comAt S comA x * w x ^ 2 + comAt S comB x * iteratedDeriv 1 w x ^ 2)
+hderiv : ∀ x ∈ Ioo S.xChi0 S.xChi1, HasDerivAt (fun y => rho y * Gf y) (fp x) x
+hsub : Icc S.xChi0 S.xChi1 ⊆ Icc 0 S.xChi1
+cw0 : ContinuousOn w (Icc S.xChi0 S.xChi1)
+cw1 : ContinuousOn (iteratedDeriv 1 w) (Icc S.xChi0 S.xChi1)
+cw2 : ContinuousOn (iteratedDeriv 2 w) (Icc S.xChi0 S.xChi1)
+cc1 : ContinuousOn (iteratedDeriv 1 S.chi) (Icc S.xChi0 S.xChi1)
+cc2 : ContinuousOn (iteratedDeriv 2 S.chi) (Icc S.xChi0 S.xChi1)
+cc3 : ContinuousOn (iteratedDeriv 3 S.chi) (Icc S.xChi0 S.xChi1)
+⊢ ℝ → ℝ
+CWFlow/Hairclip/E02S/E0Comm.lean:169:25: error: don't know how to synthesize placeholder
+context:
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+CE : EIC
+C : E02C
+α a b β : ℝ
+w : ℝ → ℝ
+P : EISup
+R : E02Sup
+hC : E02Common S D B CE C α a b β w P R
+hN : NumEIW S CE
+hT : NumE0T S D C
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+ht : E02Tip w
+hX0 : 0 ≤ S.xChi1
+hx0X : S.xChi0 ≤ S.xChi1
+hx0lo : 31.249 ≤ S.xChi0
+hXhi : S.xChi1 ≤ 34.25
+h0x0 : 0 ≤ S.xChi0
+gr : GA S.xChi1 rho
+gw : ∀ j ≤ 4, GA S.xChi1 (iteratedDeriv j w)
+gC : GA S.xChi1 (pComm S w)
+gwt : GA S.xChi1 (wTilde S w)
+gc0 : GA S.xChi1 S.chi
+gc1 : GA S.xChi1 (iteratedDeriv (0 + 1) S.chi)
+gc2 : GA S.xChi1 (iteratedDeriv (1 + 1) S.chi)
+gc3 : GA S.xChi1 (iteratedDeriv (2 + 1) S.chi)
+gc4 : GA S.xChi1 (iteratedDeriv (3 + 1) S.chi)
+cP2 : Continuous (iteratedDeriv 1 dphi)
+cP3 : Continuous (iteratedDeriv 2 dphi)
+gP1 : GA S.xChi1 dphi
+gP2 : GA S.xChi1 (iteratedDeriv 1 dphi)
+gP3 : GA S.xChi1 (iteratedDeriv 2 dphi)
+gk : GA S.xChi1 S.k
+gm : GA S.xChi1 S.m
+gp : GA S.xChi1 S.p
+gq : GA S.xChi1 S.q
+gA : GA S.xChi1 (comAt S comA)
+gB : GA S.xChi1 (comAt S comB)
+gw0 : GA S.xChi1 w
+gw1 : GA S.xChi1 (iteratedDeriv 1 w)
+ii0 : ∀ (f : ℝ → ℝ), GA S.xChi1 f → IntervalIntegrable f volume 0 S.xChi1
+iiS : ∀ (f : ℝ → ℝ), GA S.xChi1 f → IntervalIntegrable f volume S.xChi0 S.xChi1
+iiL : ∀ (f : ℝ → ℝ), GA S.xChi1 f → IntervalIntegrable f volume 0 S.xChi0
+h1 : -ipRho S (pComm S w) (wTilde S w) = ∫ (x : ℝ) in S.xChi0..S.xChi1, -(rho x * pComm S w x * wTilde S w x)
+Gf : ℝ → ℝ := ⋯
+hGf :
+  Gf = fun y =>
+    e0G (S.chi y) (iteratedDeriv 1 S.chi y) (iteratedDeriv 2 S.chi y) (iteratedDeriv 3 S.chi y) (dphi y)
+      (iteratedDeriv 1 dphi y) (S.k y) (w y) (iteratedDeriv 1 w y) (iteratedDeriv 2 w y)
+fp : ℝ → ℝ := ⋯
+hfp :
+  fp = fun x =>
+    -(rho x * pComm S w x * wTilde S w x) -
+      rho x * (comAt S comA x * w x ^ 2 + comAt S comB x * iteratedDeriv 1 w x ^ 2)
+hderiv : ∀ x ∈ Ioo S.xChi0 S.xChi1, HasDerivAt (fun y => rho y * Gf y) (fp x) x
+hsub : Icc S.xChi0 S.xChi1 ⊆ Icc 0 S.xChi1
+cw0 : ContinuousOn w (Icc S.xChi0 S.xChi1)
+cw1 : ContinuousOn (iteratedDeriv 1 w) (Icc S.xChi0 S.xChi1)
+cw2 : ContinuousOn (iteratedDeriv 2 w) (Icc S.xChi0 S.xChi1)
+cc1 : ContinuousOn (iteratedDeriv 1 S.chi) (Icc S.xChi0 S.xChi1)
+cc2 : ContinuousOn (iteratedDeriv 2 S.chi) (Icc S.xChi0 S.xChi1)
+cc3 : ContinuousOn (iteratedDeriv 3 S.chi) (Icc S.xChi0 S.xChi1)
+⊢ Shrinker
+CWFlow/Hairclip/E02S/E0Comm.lean:169:9: error: failed to infer `have` declaration type
+CWFlow/Hairclip/E02S/E0Comm.lean:258:15: error: Application type mismatch: The argument
+  add_le_add_left (mul_le_mul_of_nonneg_left hV hsq0) ?m.3464
+has type
+  √(hardyPhi wW xIR1 x) * wl2 wW xIR1 S.xChi1 (deriv w) + ?m.3464 ≤ √(hardyPhi wW xIR1 x) * (normsOf S w).V0 + ?m.3464
+but is expected to have type
+  |w xIR1| + √(hardyPhi wW xIR1 x) * wl2 wW xIR1 S.xChi1 (deriv w) ≤ |w xIR1| + √(hardyPhi wW xIR1 x) * (normsOf S w).V0
+in the application
+  LE.le.trans hh (add_le_add_left (mul_le_mul_of_nonneg_left hV hsq0) ?m.3464)
+CWFlow/Hairclip/E02S/E0Comm.lean:157:20: warning: This simp argument is unused:
+  hGf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hfp, pComm_eq hr hxO hx.1.ne' hx.2.ne, comAt, iteratedDeriv_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.E02S.E0_comm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/E0Comm.lean:334:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.E0_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.E0_comm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/E0Comm.lean: rc=1 killed=False time=35s lowest_commit=14019MB

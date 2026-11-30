@@ -1,0 +1,53 @@
+== A15: tableCheck (re-implemented) = True;  156 checks, 0 fail
+     tight: 0:bb<=lam c                            ratio x1.000000000
+     tight: 0:junction L                           ratio x1.000000000
+     tight: 0:junction a                           ratio x1.000000000
+     tight: 1:bb<=lam c                            ratio x1.000000000
+     tight: 1:junction L                           ratio x1.000000000
+     tight: 1:junction a                           ratio x1.000000000
+     tight: 2:bb<=lam c                            ratio x1.000000000
+     tight: 2:junction L                           ratio x1.000000000
+     max(a0,c)<aup    min ratio x1.00696116  at 5:max(a0,c)<aup
+     (C2)             min ratio x1.0010098  at 8:(C2) max(L0,L0 eUp)+2C<hi
+     (C3)             min ratio x1547.54403  at 0:(C3) pad
+     (C4)             min ratio x1.00997701  at tail:(C4) N(LF+2C)<hi LF
+     (C5)             min ratio x1554.43388  at tail:(C5)
+     tail:lo<=N       min ratio x1.00002271  at tail:lo<=N
+     tail:aN          min ratio x1.02593735  at tail:aN
+   literals vs JSON: 0 bad (cells 10, anchor row floors=False, slack path unused: rate_U == U for all)
+   anchor lo/L* -1 = -2.626e-16;  N/L* - 1 = 2.270986e-05;  N/lo - 1 = 2.270986e-05
+   a(march end, Lean, before ext) = 3.6845983237e-05  vs a* = 3.6845925284e-05  rel +1.573e-06;  aN/a* - 1 = -1.2722e-02
+   L(march end, Lean, before ext) / L* - 1 = -1.000e-12
+   kappa Lean / verifier - 1 = -1.1355e-05;  rho Lean/verifier - 1 = +1.976e-17;  LF Lean / verifier - 1 = -1.000e-12
+   [float] tail barrier Lean/verifier: Lambda x(1+1.5668e-04), alpha x(1+6.6983e-05)  (above the floor; tail starts 0.05 later)
+== A125: tableCheck (re-implemented) = True;  143 checks, 0 fail
+     tight: 0:bb<=lam c                            ratio x1.000000000
+     tight: 0:junction L                           ratio x1.000000000
+     tight: 0:junction a                           ratio x1.000000000
+     tight: 1:bb<=lam c                            ratio x1.000000000
+     tight: 1:junction L                           ratio x1.000000000
+     tight: 1:junction a                           ratio x1.000000000
+     tight: 2:bb<=lam c                            ratio x1.000000000
+     tight: 2:junction L                           ratio x1.000000000
+     max(a0,c)<aup    min ratio x1.0269456  at 7:max(a0,c)<aup
+     (C2)             min ratio x1.00097045  at 9:(C2) max(L0,L0 eUp)+2C<hi
+     (C3)             min ratio x2236.27064  at 0:(C3) pad
+     (C4)             min ratio x1.00996904  at tail:(C4) N(LF+2C)<hi LF
+     (C5)             min ratio x1512.13453  at tail:(C5)
+     tail:lo<=N       min ratio x1.0000306  at tail:lo<=N
+     tail:aN          min ratio x1.02593732  at tail:aN
+   literals vs JSON: 0 bad (cells 9, anchor row floors=False, slack path unused: rate_U == U for all)
+   anchor lo/L* -1 = -2.778e-16;  N/L* - 1 = 3.059937e-05;  N/lo - 1 = 3.059937e-05
+   a(march end, Lean, before ext) = 3.5805672951e-05  vs a* = 3.5805615552e-05  rel +1.603e-06;  aN/a* - 1 = -1.2722e-02
+   L(march end, Lean, before ext) / L* - 1 = -1.000e-12
+   kappa Lean / verifier - 1 = -1.5299e-05;  rho Lean/verifier - 1 = -1.139e-17;  LF Lean / verifier - 1 = -1.001e-12
+   [float] tail barrier Lean/verifier: Lambda x(1+1.7316e-04), alpha x(1+7.1276e-05)  (above the floor; tail starts 0.05 later)
+  flux2_cert res.two_Cp.up = 5.303784773756775e-26  Lean twoC = 5.304e-26  ok True
+  flux2_cert keys res: ['C6', 'C7', 'Cp', 'Cpp', 'D_pt', 'F0', 'K0_parts', 'K0bar', 'K2pt', 'K2pt_vs_FLUX2_record', 'Sp', 'Spp', 'X_pt', 'lam1', 'lam2', 'margin_K0_vs_FLUX0', 'margin_combined', 'slack_s', 'stop_rules_triggered', 'strictness_pad_C3', 'two_Cp']
+   res.Sp {'arb': '[1.0550217192908658720e-28 +/- 2.94e-48]', 'label': 'cert', 'up': 1.055021719290866e-28}
+   res.Cp {'arb': '[2.6518923868783868489e-26 +/- 3.01e-47]', 'label': 'cert', 'note': "C' = mu eps_I C''", 'up': 2.6518923868783874e-26}
+   res.F0 {'arb': '[1.3121920000000000000e-21 +/- 3e-45]', 'label': 'cert', 'up': 1.3121920000000001e-21}
+  F0 Lean = 1.3121919999986879e-21  exact mu(FLUX0+epsI FLUX2) = 1.312192e-21  rate table F0 = 1.3121920000000001e-21
+  alpha-eq constants vs JSON: bad = 0 ; lamtAbs = 640383/2500000 ; residual lamt double -0.2561532224577463 <= -lamtAbs: True
+  qblSup literal 102637.0987731658
+SUMMARY {'A15': {'ok': True, 'bad': 0}, 'A125': {'ok': True, 'bad': 0}} const_bad 0

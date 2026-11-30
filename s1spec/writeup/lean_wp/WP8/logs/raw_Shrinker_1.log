@@ -1,0 +1,30 @@
+# lint: CWFlow.Hairclip.Shrinker	4132 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+# 2026-11-24T18:31:17-08:00 compile CWFlow/Hairclip/Shrinker.lean sha256=1455c6053e1b50c89d0aa19c2323bc1e5f0f655d727eb5ab51a2326464057bd8
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/Shrinker.lean:144:12: error: Application type mismatch: The argument
+  DifferentiableAt.hasDerivAt (differentiable_Γ S (-x))
+has type
+  HasDerivAt S.Γ (deriv S.Γ (-x)) (-x)
+but is expected to have type
+  HasDerivAt ?m.44 ?m.46 ((-id) x)
+in the application
+  HasDerivAt.comp x (DifferentiableAt.hasDerivAt (differentiable_Γ S (-x)))
+CWFlow/Hairclip/Shrinker.lean:147:54: error(lean.invalidField): Invalid field `star`: The environment does not contain `HasFDerivAtFilter.star`, so it is not possible to project the field `star` from an expression
+  DifferentiableAt.hasDerivAt (differentiable_Γ S x)
+of type
+  HasFDerivAtFilter S.Γ (ContinuousLinearMap.toSpanSingleton ℝ (deriv S.Γ x)) (𝓝 x ×ˢ pure x)
+
+== CWFlow/Hairclip/Shrinker.lean: rc=1 killed=False time=20s lowest_commit=2463MB
+# end 2026-11-24T18:34:52-08:00 source sha256 at end=1455c6053e1b50c89d0aa19c2323bc1e5f0f655d727eb5ab51a2326464057bd8

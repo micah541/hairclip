@@ -1,0 +1,69 @@
+lock busy, waiting
+structure CWFlow.Hairclip.P3.P3Hyp (a b t0 T Sg K E : ℝ) (h : ((ℝ × ℝ) → ℝ)) : Prop
+number of parameters: 8
+fields:
+  CWFlow.Hairclip.P3.P3Hyp.hab : a < b
+  CWFlow.Hairclip.P3.P3Hyp.hT : t0 < T
+  CWFlow.Hairclip.P3.P3Hyp.smooth : ContDiffOn ℝ ∞ h ((Ico t0 T) ×ˢ (Icc a b))
+  CWFlow.Hairclip.P3.P3Hyp.eqn : ∀ t ∈ (Ico t0 T),
+      (∀ x ∈ (Icc a b),
+        ((dth t0 T h t x) =
+          (-(derivWithin (fun y => ((gv a b h t y)⁻¹ * (derivWithin (fun z => (kap a b h t z)) (Icc a b) y))) (Icc a b)
+              x))))
+  CWFlow.Hairclip.P3.P3Hyp.slope : ∀ t ∈ (Ico t0 T), (∀ x ∈ (Icc a b), (|(dxk a b h 1 t x)| ≤ Sg))
+  CWFlow.Hairclip.P3.P3Hyp.curv : ∀ t ∈ (Ico t0 T), (∀ x ∈ (Icc a b), (|(kap a b h t x)| ≤ K))
+  CWFlow.Hairclip.P3.P3Hyp.energy : ∀ t ∈ (Ico t0 T), ((∫ (x : ℝ) in a..b, ((phi a b h 1 t x) ^ 2)) ≤ E)
+constructor:
+  CWFlow.Hairclip.P3.P3Hyp.mk {a b t0 T Sg K E : ℝ} {h : ((ℝ × ℝ) → ℝ)} (hab : (a < b)) (hT : (t0 < T))
+    (smooth : (ContDiffOn ℝ ∞ h ((Ico t0 T) ×ˢ (Icc a b))))
+    (eqn :
+      (∀ t ∈ (Ico t0 T),
+        (∀ x ∈ (Icc a b),
+          ((dth t0 T h t x) =
+            (-(derivWithin (fun y => ((gv a b h t y)⁻¹ * (derivWithin (fun z => (kap a b h t z)) (Icc a b) y)))
+                (Icc a b) x))))))
+    (slope : (∀ t ∈ (Ico t0 T), (∀ x ∈ (Icc a b), (|(dxk a b h 1 t x)| ≤ Sg))))
+    (curv : (∀ t ∈ (Ico t0 T), (∀ x ∈ (Icc a b), (|(kap a b h t x)| ≤ K))))
+    (energy : (∀ t ∈ (Ico t0 T), ((∫ (x : ℝ) in a..b, ((phi a b h 1 t x) ^ 2)) ≤ E))) : (P3Hyp a b t0 T Sg K E h)
+def CWFlow.Hairclip.P3.P3_statement : Prop :=
+∀ (a b t0 T Sg K E : ℝ) (h : ((ℝ × ℝ) → ℝ)),
+  ((P3Hyp a b t0 T Sg K E h) →
+    (∀ (c d : ℝ),
+      ((a < c) →
+        ((c ≤ d) →
+          ((d < b) →
+            ((∀ (m : ℕ), (∃ C, (∀ t ∈ (Ico t0 T), (∀ x ∈ (Icc c d), (|(phi a b h m t x)| ≤ C))))) ∧
+              ((∀ (j : ℕ), ((1 ≤ j) → (∃ C, (∀ t ∈ (Ico t0 T), (∀ x ∈ (Icc c d), (|(dxk a b h j t x)| ≤ C)))))) ∧
+                ((∀ (j : ℕ),
+                    (∃ C,
+                      (∀ t ∈ (Ico t0 T),
+                        (∀ x ∈ (Icc c d), (|(iteratedDerivWithin j (fun y => (dth t0 T h t y)) (Icc a b) x)| ≤ C))))) ∧
+                  (∀ (j : ℕ), (∃ g, (TendstoUniformlyOn (fun t x => (dxk a b h j t x)) g (𝓝[<] T) (Icc c d))))))))))))
+def CWFlow.Hairclip.P3.P3_uniform_statement : Prop :=
+∀ (a b t0 T Sg K E : ℝ) (h₀ : (ℝ → ℝ)) (c d : ℝ),
+  ((a < c) →
+    ((c ≤ d) →
+      ((d < b) →
+        (∀ (m : ℕ),
+          (∃ C,
+            (∀ (h : ((ℝ × ℝ) → ℝ)),
+              ((P3Hyp a b t0 T Sg K E h) →
+                ((∀ x ∈ (Icc a b), ((h (t0, x)) = (h₀ x))) →
+                  (∀ t ∈ (Ico t0 T), (∀ x ∈ (Icc c d), (|(phi a b h m t x)| ≤ C)))))))))))
+def CWFlow.Hairclip.P3.P3_corA_statement : Prop :=
+∀ (X t0 T K₂ K₃ : ℝ) (h : ((ℝ × ℝ) → ℝ)),
+  ((0 < X) →
+    ((t0 < T) →
+      ((ContDiffOn ℝ ∞ h ((Ico t0 T) ×ˢ (Icc (-X) X))) →
+        ((∀ t ∈ (Ico t0 T),
+            (∀ x ∈ (Icc (-X) X),
+              ((dth t0 T h t x) =
+                (-(derivWithin
+                    (fun y => ((gv (-X) X h t y)⁻¹ * (derivWithin (fun z => (kap (-X) X h t z)) (Icc (-X) X) y)))
+                    (Icc (-X) X) x))))) →
+          ((∀ t ∈ (Ico t0 T), (∀ x ∈ (Icc (-X) X), (|(dxk (-X) X h 1 t x)| ≤ (1 / 4)))) →
+            ((∀ t ∈ (Ico t0 T), (∀ x ∈ (Icc (-X) X), (|(dxk (-X) X h 2 t x)| ≤ K₂))) →
+              ((∀ t ∈ (Ico t0 T), ((∫ (x : ℝ) in (-X)..X, ((dxk (-X) X h 3 t x) ^ 2)) ≤ (K₃ ^ 2))) →
+                (P3Hyp (-X) X t0 T (1 / 4) K₂ ((2 * (K₃ ^ 2)) + (((9 / 4) * X) * (K₂ ^ 4))) h))))))))
+
+== CWFlow/Hairclip/P3/P3Statement.lean: rc=0 killed=False time=20s lowest_commit=14732MB

@@ -1,0 +1,57 @@
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/EI/ModT7.lean:148:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (vOf w) x
+in the target expression
+  ((-(dpsi x * wW x) * zeta x + wW x * zj 1 x) * vOf w x +
+          (wW * zeta) x * (zj 1 x * deriv w x + zeta x * iteratedDeriv 2 w x)) *
+        PhiF S D α x +
+      (wW * zeta * vOf w) x * deriv (PhiF S D α) x =
+    wW x * vOf w x * (zeta x * deriv (PhiF S D α) x) -
+      -(wW x * cutoffDer dpsi zeta (zj 1) (vOf w) (deriv (vOf w)) x * PhiF S D α x)
+
+case refine_1
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+α : ℝ
+w : ℝ → ℝ
+hW : NumEIW S C
+hT : NumEIT S D B C
+hA : EIArith C
+hb : EIBox S α w
+hr : EIReg D B w
+hab : xIR0 ≤ xOR1
+hFN : √(∫ (x : ℝ) in xIR0..xOR1, wW x * PhiF S D α x ^ 2) ≤ C.FNW0 * |α| + C.FNW1 * α ^ 2 + C.FNW2 * |α| ^ 3
+hFn : wl2 wW xIR0 xOR1 (PhiF S D α) ≤ FnW C |α|
+hFn0 : 0 ≤ FnW C |α|
+hKAP0 : 0 ≤ C.KAP
+hR0 : 0 ≤ FnW C |α| * (wl2 wW xIR0 xOR1 (deriv (vOf w)) + C.KAP * wl2 wW xIR0 xOR1 (vOf w))
+hI : IntervalIntegrable (fun x => wW x * vOf w x * (zeta x * deriv (PhiF S D α) x)) volume xIR0 xOR1
+cΦ : ContinuousOn (PhiF S D α) II
+cv : ContinuousOn (vOf w) II
+cv1 : ContinuousOn (deriv (vOf w)) II
+cz : Continuous zeta
+cz1 : Continuous (zj 1)
+cW : Continuous wW
+cP : Continuous dpsi
+x : ℝ
+hx : x ∈ Ioo xIR0 xOR1
+hxB : x ∉ B
+hO : x ∈ Ow
+h :
+  HasDerivAt (wW * zeta * vOf w * PhiF S D α)
+    (((-(dpsi x * wW x) * zeta x + wW x * zj 1 x) * vOf w x +
+          (wW * zeta) x * (zj 1 x * deriv w x + zeta x * iteratedDeriv 2 w x)) *
+        PhiF S D α x +
+      (wW * zeta * vOf w) x * deriv (PhiF S D α) x)
+    x
+⊢ ((-(dpsi x * wW x) * zeta x + wW x * zj 1 x) * vOf w x +
+          (wW * zeta) x * (zj 1 x * deriv w x + zeta x * iteratedDeriv 2 w x)) *
+        PhiF S D α x +
+      (wW * zeta * vOf w) x * deriv (PhiF S D α) x =
+    wW x * vOf w x * (zeta x * deriv (PhiF S D α) x) -
+      -(wW x * cutoffDer dpsi zeta (zj 1) (vOf w) (deriv (vOf w)) x * PhiF S D α x)
+
+== CWFlow/Hairclip/EI/ModT7.lean: rc=1 killed=False time=20s lowest_commit=1726MB

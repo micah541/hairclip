@@ -1,0 +1,31 @@
+== 2026-11-27T01:08:31-08:00 SA/RampChartI.lean run 2
+sha256 start c042589ff9b268fc57a2a383624dded444b78a16306239fa0b49cef42841e5a9
+CWFlow.Hairclip.SA.RampChartI	4147 modules	2880 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=11 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+def CWFlow.Hairclip.Step3.SA.RampChartI : SlowData → (BSData → (ℝ → Prop)) :=
+fun D B τ =>
+  (∃ W,
+    ((∀ y ∈ (Icc 14 28), (∃ σ ∈ (Icc (14 - ws19) (28 + ws19)), ((W.Y σ) = y))) ∧
+      ((∀ σ ∈ (Icc (14 - ws19) (28 + ws19)),
+          ((HasDerivAt W.Y (W.dY σ) σ) ∧
+            ((0 < (W.dY σ)) ∧
+              ((ChartIdAt D B τ W σ) ∧
+                ((|((W.Y σ) - σ)| ≤ eR) ∧
+                  ((|(((W.Y σ) / (σ * (W.dY σ))) - 1)| ≤ epsR) ∧
+                    ((∀ m ≤ 3,
+                        (((((W.dY σ) * ((σ / (W.Y σ)) ^ (2 * m))) * (wW ((W.Y σ) + yShift))) / (wW (σ + yShift))) ≤
+                          (1 + rhoR))) ∧
+                      ((∀ (k : (Fin 4)), (|(W.χ k σ)| ≤ (chiRamp k))) ∧
+                        ((|(W.β22 σ)| ≤ b22R) ∧
+                          ((|(W.β32 σ)| ≤ b32R) ∧
+                            ((|(W.β33 σ)| ≤ b33R) ∧ (|(sDer 1 W.β22 (log σ))| ≤ db22R)))))))))))) ∧
+        ((∀ (k : (Fin 4)),
+            ((∫ (σ : ℝ) in (14 - ws19)..(28 + ws19), ((wW (σ + yShift)) * ((W.χ k σ) ^ 2))) ≤ (XRamp k))) ∧
+          (∀ (k : (Fin 4)),
+            (IntervalIntegrable (fun σ => ((wW (σ + yShift)) * ((W.χ k σ) ^ 2))) volume (14 - ws19) (28 + ws19)))))))
+
+== CWFlow/Hairclip/SA/RampChartI.lean: rc=0 killed=False time=75s lowest_commit=14471MB
+rc=0
+sha256 end c042589ff9b268fc57a2a383624dded444b78a16306239fa0b49cef42841e5a9

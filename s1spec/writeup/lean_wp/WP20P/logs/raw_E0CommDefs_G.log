@@ -1,0 +1,111 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/E0CommDefs.lean:53:22: error: unsolved goals
+c0F c1F c2F c3F c4F P1F P2F P3F kF mF f0F f1F f2F f3F : ℝ → ℝ
+x : ℝ
+hc0 : HasDerivAt c0F (c1F x) x
+hc1 : HasDerivAt c1F (c2F x) x
+hc2 : HasDerivAt c2F (c3F x) x
+hc3 : HasDerivAt c3F (c4F x) x
+hP1 : HasDerivAt P1F (P2F x) x
+hP2 : HasDerivAt P2F (P3F x) x
+hk : HasDerivAt kF (mF x) x
+hf0 : HasDerivAt f0F (f1F x) x
+hf1 : HasDerivAt f1F (f2F x) x
+hf2 : HasDerivAt f2F (f3F x) x
+⊢ -⋯ - ⋯ * 6 + c1F x * f0F x ^ 2 * c3F x * 4 + ⋯ * f0F x * f1F x * 4 + c1F x ^ 2 * P1F x ^ 2 * f0F x ^ 2 * 2 -
+                                                                                              c1F x ^ 2 * P2F x *
+                                                                                                  f0F x ^ 2 *
+                                                                                                2 +
+                                                                                            c1F x ^ 2 * f0F x * f2F x *
+                                                                                              4 +
+                                                                                          c1F x ^ 2 * f0F x ^ 2 *
+                                                                                            kF x ^ 2 -
+                                                                                        c1F x ^ 2 * f1F x ^ 2 * 2 +
+                                                                                      c0F x * c2F x * P1F x * f0F x *
+                                                                                          f1F x *
+                                                                                        4 +
+                                                                                    c0F x * c2F x * P1F x ^ 2 *
+                                                                                        f0F x ^ 2 *
+                                                                                      2 -
+                                                                                  c0F x * c2F x * P2F x * f0F x ^ 2 *
+                                                                                    2 +
+                                                                                c0F x * c2F x * f0F x * f2F x * 4 +
+                                                                              c0F x * c2F x * f0F x ^ 2 * kF x ^ 2 -
+                                                                            c0F x * c2F x * f1F x ^ 2 * 2 -
+                                                                          c0F x * P1F x * f0F x ^ 2 * c3F x +
+                                                                        c0F x * f0F x * f1F x * c3F x * 2 +
+                                                                      c0F x * f0F x ^ 2 * c4F x +
+                                                                    c2F x ^ 2 * f0F x ^ 2 * 3 +
+                                                                  P1F x * (c0F * c1F) x * P2F x * f0F x ^ 2 * 2 +
+                                                                (c0F * c1F) x * P2F x * f0F x * f1F x * 4 -
+                                                              (c0F * c1F) x * f0F x ^ 2 * P3F x * 2 +
+                                                            (c0F * c1F) x * f0F x ^ 2 * kF x * mF x +
+                                                          (c0F * c1F) x * f1F x * f2F x * 2 +
+                                                        P2F x * (c0F * c1F * P1F) x * f0F x ^ 2 * 2 -
+                                                      P2F x * f0F x ^ 2 * (c0F * c2F) x -
+                                                    P2F x * f0F x ^ 2 * (c1F * c1F) x * 4 +
+                                                  (c0F * c1F * P1F) x * f1F x ^ 2 * 4 +
+                                                f0F x * (c0F * c1F * P1F * P1F) x * f1F x * 2 -
+                                              f0F x * f1F x * (c0F * c1F * P2F) x * 2 +
+                                            f0F x * f1F x * (c0F * c1F * kF * kF) x -
+                                          f0F x * f1F x * (c0F * c2F * P1F) x +
+                                        f0F x * f1F x * (c0F * c3F) x -
+                                      f0F x * f1F x * (c1F ^ 2 * P1F) x * 4 +
+                                    f0F x * f1F x * (c1F * c2F) x * 3 +
+                                  f0F x ^ 2 * mF x * (c0F * c1F * kF) x +
+                                f1F x * (c0F * c1F * P1F ^ 2 * f0F) x * 2 -
+                              f1F x * (c0F * c1F * P2F * f0F) x * 2 +
+                            f1F x * (c0F * c1F * kF ^ 2 * f0F) x -
+                          f1F x * (c0F * P1F * c2F * f0F) x +
+                        f1F x * (c0F * c3F * f0F) x -
+                      f1F x * (c1F ^ 2 * P1F * f0F) x * 4 +
+                    f1F x * (c1F * c2F * f0F) x * 3 +
+                  f1F x ^ 2 * (c0F * c2F) x * 2 -
+                f1F x ^ 2 * (c1F * c1F) x * 4 +
+              (c0F * c1F * P1F * f0F) x * f2F x * 4 -
+            f2F x * (c0F * c1F * f1F) x * 2 +
+          f2F x * (c0F * c2F * f0F) x * 2 -
+        f2F x * (c1F ^ 2 * f0F) x * 4 +
+      (c0F * c1F * f0F) x * f3F x * 4 =
+    c1F x * c0F x * P1F x * P2F x * f0F x ^ 2 * 4 + c1F x * c0F x * P1F x * f0F x * f2F x * 4 +
+                                                c1F x * c0F x * P1F x * f1F x ^ 2 * 4 +
+                                              c1F x * c0F x * P1F x ^ 2 * f0F x * f1F x * 4 +
+                                            c1F x * c0F x * f0F x * f1F x * kF x ^ 2 * 2 +
+                                          c1F x * c0F x * f0F x * f3F x * 4 -
+                                        c1F x * c0F x * f0F x ^ 2 * P3F x * 2 +
+                                      c1F x * c0F x * f0F x ^ 2 * kF x * mF x * 2 -
+                                    c1F x * c2F x * P1F x * f0F x ^ 2 * 9 +
+                                  c1F x * f0F x ^ 2 * c3F x * 4 -
+                                c1F x ^ 2 * P1F x * f0F x * f1F x * 4 +
+                              c1F x ^ 2 * P1F x ^ 2 * f0F x ^ 2 * 2 -
+                            c1F x ^ 2 * P2F x * f0F x ^ 2 * 6 +
+                          c1F x ^ 2 * f0F x ^ 2 * kF x ^ 2 -
+                        c1F x ^ 2 * f1F x ^ 2 * 6 +
+                      c0F x * c2F x * P1F x * f0F x * f1F x * 2 +
+                    c0F x * c2F x * P1F x ^ 2 * f0F x ^ 2 * 2 -
+                  c0F x * c2F x * P2F x * f0F x ^ 2 * 3 +
+                c0F x * c2F x * f0F x * f2F x * 6 +
+              c0F x * c2F x * f0F x ^ 2 * kF x ^ 2 -
+            c0F x * P1F x * f0F x ^ 2 * c3F x +
+          c0F x * f0F x * f1F x * c3F x * 4 +
+        c0F x * f0F x ^ 2 * c4F x +
+      c2F x ^ 2 * f0F x ^ 2 * 3
+CWFlow/Hairclip/E02S/E0CommDefs.lean:69:73: warning: Variable name `gc4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _gc4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/E02S/E0CommDefs.lean:69:171: warning: Variable name `gp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _gp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+== CWFlow/Hairclip/E02S/E0CommDefs.lean: rc=1 killed=False time=20s lowest_commit=14213MB

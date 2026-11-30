@@ -1,0 +1,31 @@
+== 2026-11-27T01:19:16-08:00 SAD1/ConvCalc.lean run 5
+sha256 start b372126690689be021d55d4fa872168a912b77acd02c772036d31c43c3cdbe43
+CWFlow.Hairclip.SAD1.ConvCalc	4167 modules	2888 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=19 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+CWFlow/Hairclip/SAD1/ConvCalc.lean:51:61: warning: Variable name `N'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _N'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/SAD1/ConvCalc.lean:198:4: error: Type mismatch: After simplification, term
+  this
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ
+    DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ ((fun x => x ^ (m + 1)) ∘ rexp)
+    ((↑m + 1) * rexp s ^ m * rexp s) s
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun s => rexp s ^ (m + 1)) ((↑m + 1) * rexp s ^ m * rexp s) s
+'CWFlow.Hairclip.Step3.SA.D1.Conv.sDer_stir' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/ConvCalc.lean:329:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Conv.sDer_stir' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Conv.sDer_stir' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/ConvCalc.lean: rc=1 killed=False time=20s lowest_commit=14427MB
+rc=0
+sha256 end b372126690689be021d55d4fa872168a912b77acd02c772036d31c43c3cdbe43

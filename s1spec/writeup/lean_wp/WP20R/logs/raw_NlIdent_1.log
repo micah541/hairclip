@@ -1,0 +1,528 @@
+CWFlow/Hairclip/E02S/NlIdent.lean:37:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  DlinJ (S.k x) (S.q x) (u0 D α x) (deriv (u0 D α) x) (w x) (deriv w x) +
+    DquadJ (S.k x) (S.q x) (u0 D α x) (deriv (u0 D α) x) (w x) (deriv w x)
+in the target expression
+  GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (u0 D α x + w x) (deriv (u0 D α) x + deriv w x)
+            (iteratedDeriv 2 (u0 D α) x + iteratedDeriv 2 w x) (iteratedDeriv 3 (u0 D α) x + iteratedDeriv 3 w x)
+            (iteratedDeriv 4 (u0 D α) x + iteratedDeriv 4 w x) +
+          GraphOp.Fquar (S.k x) (S.p x) (S.q x) (u0 D α x + w x) (deriv (u0 D α) x + deriv w x) -
+        (GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (u0 D α x) (deriv (u0 D α) x) (iteratedDeriv 2 (u0 D α) x)
+            (iteratedDeriv 3 (u0 D α) x) (iteratedDeriv 4 (u0 D α) x) +
+          GraphOp.Fquar (S.k x) (S.p x) (S.q x) (u0 D α x) (deriv (u0 D α) x)) -
+      (LcurvJ (S.k x) (S.m x) (S.p x) (w x) (deriv w x) (iteratedDeriv 2 w x) (iteratedDeriv 4 w x) +
+        (w x - S.q x * deriv w x) / 4) =
+    GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (u0 D α x + w x) (deriv (u0 D α) x + deriv w x)
+              (iteratedDeriv 2 (u0 D α) x + iteratedDeriv 2 w x) (iteratedDeriv 3 (u0 D α) x + iteratedDeriv 3 w x)
+              (iteratedDeriv 4 (u0 D α) x + iteratedDeriv 4 w x) -
+            GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (u0 D α x) (deriv (u0 D α) x) (iteratedDeriv 2 (u0 D α) x)
+              (iteratedDeriv 3 (u0 D α) x) (iteratedDeriv 4 (u0 D α) x) -
+          LcurvJ (S.k x) (S.m x) (S.p x) (w x) (deriv w x) (iteratedDeriv 2 w x) (iteratedDeriv 4 w x) +
+        DlinJ (S.k x) (S.q x) (u0 D α x) (deriv (u0 D α) x) (w x) (deriv w x) +
+      DquadJ (S.k x) (S.q x) (u0 D α x) (deriv (u0 D α) x) (w x) (deriv w x)
+
+S : Shrinker
+D : SlowData
+α : ℝ
+w : ℝ → ℝ
+x : ℝ
+hd :
+  GraphOp.Fquar (S.k x) (S.p x) (S.q x) (u0 D α x + w x) (deriv (u0 D α) x + deriv w x) -
+        GraphOp.Fquar (S.k x) (S.p x) (S.q x) (u0 D α x) (deriv (u0 D α) x) -
+      (w x - S.q x * deriv w x) / 4 =
+    DlinJ (S.k x) (S.q x) (u0 D α x) (deriv (u0 D α) x) (w x) (deriv w x) +
+      DquadJ (S.k x) (S.q x) (u0 D α x) (deriv (u0 D α) x) (w x) (deriv w x)
+h1 : 1 - S.k x * u0 D α x ≠ 0
+h2 : 1 - S.k x * (u0 D α x + w x) ≠ 0
+⊢ GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (u0 D α x + w x) (deriv (u0 D α) x + deriv w x)
+            (iteratedDeriv 2 (u0 D α) x + iteratedDeriv 2 w x) (iteratedDeriv 3 (u0 D α) x + iteratedDeriv 3 w x)
+            (iteratedDeriv 4 (u0 D α) x + iteratedDeriv 4 w x) +
+          GraphOp.Fquar (S.k x) (S.p x) (S.q x) (u0 D α x + w x) (deriv (u0 D α) x + deriv w x) -
+        (GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (u0 D α x) (deriv (u0 D α) x) (iteratedDeriv 2 (u0 D α) x)
+            (iteratedDeriv 3 (u0 D α) x) (iteratedDeriv 4 (u0 D α) x) +
+          GraphOp.Fquar (S.k x) (S.p x) (S.q x) (u0 D α x) (deriv (u0 D α) x)) -
+      (LcurvJ (S.k x) (S.m x) (S.p x) (w x) (deriv w x) (iteratedDeriv 2 w x) (iteratedDeriv 4 w x) +
+        (w x - S.q x * deriv w x) / 4) =
+    GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (u0 D α x + w x) (deriv (u0 D α) x + deriv w x)
+              (iteratedDeriv 2 (u0 D α) x + iteratedDeriv 2 w x) (iteratedDeriv 3 (u0 D α) x + iteratedDeriv 3 w x)
+              (iteratedDeriv 4 (u0 D α) x + iteratedDeriv 4 w x) -
+            GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (u0 D α x) (deriv (u0 D α) x) (iteratedDeriv 2 (u0 D α) x)
+              (iteratedDeriv 3 (u0 D α) x) (iteratedDeriv 4 (u0 D α) x) -
+          LcurvJ (S.k x) (S.m x) (S.p x) (w x) (deriv w x) (iteratedDeriv 2 w x) (iteratedDeriv 4 w x) +
+        DlinJ (S.k x) (S.q x) (u0 D α x) (deriv (u0 D α) x) (w x) (deriv w x) +
+      DquadJ (S.k x) (S.q x) (u0 D α x) (deriv (u0 D α) x) (w x) (deriv w x)
+CWFlow/Hairclip/E02S/NlIdent.lean:83:112: error: unexpected token '|'; expected ')'
+CWFlow/Hairclip/E02S/NlIdent.lean:83:101: error: Tactic `assumption` failed
+
+case funProp.discharger.ha
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : E02C
+α : ℝ
+w : ℝ → ℝ
+h : NlHyp S D C α
+x : ℝ
+hx : x ∈ Icc 0 S.xChi1
+hO : x ∈ EI.O61
+ck : ContinuousAt S.k x
+cm : ContinuousAt S.m x
+cp : ContinuousAt S.p x
+cq : ContinuousAt S.q x
+cr : ContinuousAt rho x
+cd1 : ContinuousAt dphi x
+cd2 : ContinuousAt dphi2 x
+x0 : ContinuousAt (chiSq S 0) x
+x1 : ContinuousAt (chiSq S 1) x
+x2 : ContinuousAt (chiSq S 2) x
+wc : ∀ j ≤ 4, ContinuousAt (iteratedDeriv j w) x
+w0 : ContinuousAt (iteratedDeriv 0 w) x
+w1 : ContinuousAt (iteratedDeriv 1 w) x
+w2 : ContinuousAt (iteratedDeriv 2 w) x
+w4 : ContinuousAt (iteratedDeriv 4 w) x
+a0 : ContinuousAt (aJ D α 0) x
+a1 : ContinuousAt (aJ D α 1) x
+hal : 1 - S.k x * aJ D α 0 x ≠ 0
+hal' : 1 + -1 * aJ D α 0 x * S.k x ≠ 0
+hau : 1 - S.k x * (aJ D α 0 x + iteratedDeriv 0 w x) ≠ 0
+⊢ (1 - S.k x * aJ D α 0 x) ^ 2 ≠ 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlIdent.lean:133:59: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : E02C
+α : ℝ
+w : ℝ → ℝ
+h : NlHyp S D C α
+hb : 0 ≤ S.xChi1
+ta1 : aJ D α 1 0 = 0
+ta3 : aJ D α 3 0 = 0
+tw1 : iteratedDeriv 1 w 0 = 0
+tw3 : iteratedDeriv 3 w 0 = 0
+tx1 : chiSq S 1 0 = 0
+tm : S.m 0 = 0
+tq : S.q 0 = 0
+ex0 : chiSq S 0 S.xChi1 = 0
+ex1 : chiSq S 1 S.xChi1 = 0
+Iu :
+  ∫ (x : ℝ) in 0..S.xChi1,
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+        GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (UJ D α w 0 x) (UJ D α w 1 x) (UJ D α w 2 x) (UJ D α w 3 x)
+          (UJ D α w 4 x) =
+    ∫ (x : ℝ) in 0..S.xChi1,
+      rho x *
+        (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (UJ D α w 0 x)
+                (UJ D α w 1 x) (UJ D α w 2 x) *
+              iteratedDeriv 0 w x +
+            TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (UJ D α w 0 x)
+                (UJ D α w 1 x) (UJ D α w 2 x) *
+              iteratedDeriv 1 w x +
+          TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (UJ D α w 0 x)
+              (UJ D α w 1 x) (UJ D α w 2 x) *
+            iteratedDeriv 2 w x)
+Ia :
+  ∫ (x : ℝ) in 0..S.xChi1,
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+        GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (aJ D α 2 x) (aJ D α 3 x) (aJ D α 4 x) =
+    ∫ (x : ℝ) in 0..S.xChi1,
+      rho x *
+        (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (aJ D α 0 x)
+                (aJ D α 1 x) (aJ D α 2 x) *
+              iteratedDeriv 0 w x +
+            TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (aJ D α 0 x)
+                (aJ D α 1 x) (aJ D α 2 x) *
+              iteratedDeriv 1 w x +
+          TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (aJ D α 0 x)
+              (aJ D α 1 x) (aJ D α 2 x) *
+            iteratedDeriv 2 w x)
+iFu :
+  IntervalIntegrable
+    (fun x =>
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+        GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (UJ D α w 0 x) (UJ D α w 1 x) (UJ D α w 2 x) (UJ D α w 3 x)
+          (UJ D α w 4 x))
+    volume 0 S.xChi1
+iTu :
+  IntervalIntegrable
+    (fun x =>
+      rho x *
+        (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (UJ D α w 0 x)
+                (UJ D α w 1 x) (UJ D α w 2 x) *
+              iteratedDeriv 0 w x +
+            TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (UJ D α w 0 x)
+                (UJ D α w 1 x) (UJ D α w 2 x) *
+              iteratedDeriv 1 w x +
+          TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (UJ D α w 0 x)
+              (UJ D α w 1 x) (UJ D α w 2 x) *
+            iteratedDeriv 2 w x))
+    volume 0 S.xChi1
+iFa :
+  IntervalIntegrable
+    (fun x =>
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+        GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (aJ D α 2 x) (aJ D α 3 x) (aJ D α 4 x))
+    volume 0 S.xChi1
+iTa :
+  IntervalIntegrable
+    (fun x =>
+      rho x *
+        (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (aJ D α 0 x)
+                (aJ D α 1 x) (aJ D α 2 x) *
+              iteratedDeriv 0 w x +
+            TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (aJ D α 0 x)
+                (aJ D α 1 x) (aJ D α 2 x) *
+              iteratedDeriv 1 w x +
+          TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (aJ D α 0 x)
+              (aJ D α 1 x) (aJ D α 2 x) *
+            iteratedDeriv 2 w x))
+    volume 0 S.xChi1
+IQ :
+  ∫ (x : ℝ) in 0..S.xChi1,
+      rho x *
+        Q0J (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (iteratedDeriv 0 w x)
+          (iteratedDeriv 1 w x) (iteratedDeriv 2 w x) =
+    ∫ (x : ℝ) in 0..S.xChi1,
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+        LcurvJ (S.k x) (S.m x) (S.p x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x) (iteratedDeriv 2 w x)
+          (iteratedDeriv 4 w x)
+ID :
+  ∫ (x : ℝ) in 0..S.xChi1,
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+        DlinJ (S.k x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x) =
+    ∫ (x : ℝ) in 0..S.xChi1,
+      rho x * cdrF (dphi x) (S.k x) (S.m x) (S.p x) (S.q x) (chiSq S 0 x) (chiSq S 1 x) (aJ D α 0 x) (aJ D α 1 x) *
+        iteratedDeriv 0 w x ^ 2
+iL :
+  IntervalIntegrable
+    (fun y =>
+      rho y * chiSq S 0 y * iteratedDeriv 0 w y *
+        LcurvJ (S.k y) (S.m y) (S.p y) (iteratedDeriv 0 w y) (iteratedDeriv 1 w y) (iteratedDeriv 2 w y)
+          (iteratedDeriv 4 w y))
+    volume 0 S.xChi1
+iQ :
+  IntervalIntegrable
+    (fun y =>
+      rho y *
+        Q0J (dphi y) (dphi2 y) (S.k y) (S.m y) (S.p y) (chiSq S 0 y) (chiSq S 1 y) (chiSq S 2 y) (iteratedDeriv 0 w y)
+          (iteratedDeriv 1 w y) (iteratedDeriv 2 w y))
+    volume 0 S.xChi1
+iDl :
+  IntervalIntegrable
+    (fun y =>
+      rho y * chiSq S 0 y * iteratedDeriv 0 w y *
+        DlinJ (S.k y) (S.q y) (aJ D α 0 y) (aJ D α 1 y) (iteratedDeriv 0 w y) (iteratedDeriv 1 w y))
+    volume 0 S.xChi1
+iCd :
+  IntervalIntegrable
+    (fun y =>
+      rho y * cdrF (dphi y) (S.k y) (S.m y) (S.p y) (S.q y) (chiSq S 0 y) (chiSq S 1 y) (aJ D α 0 y) (aJ D α 1 y) *
+        iteratedDeriv 0 w y ^ 2)
+    volume 0 S.xChi1
+iDq :
+  IntervalIntegrable
+    (fun y =>
+      rho y * chiSq S 0 y * iteratedDeriv 0 w y *
+        DquadJ (S.k y) (S.q y) (aJ D α 0 y) (aJ D α 1 y) (iteratedDeriv 0 w y) (iteratedDeriv 1 w y))
+    volume 0 S.xChi1
+x : ℝ
+hx : x ∈ Icc 0 S.xChi1
+h1 : 1 - S.k x * aJ D α 0 x ≠ 0
+h2 : 1 - S.k x * (aJ D α 0 x + w x) ≠ 0
+⊢ rho x * S.chi x ^ 2 *
+                GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (UJ D α w 0 x) (UJ D α w 1 x) (UJ D α w 2 x)
+                  (UJ D α w 3 x) (UJ D α w 4 x) *
+              w x -
+            rho x * S.chi x ^ 2 *
+                GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (aJ D α 2 x) (aJ D α 3 x)
+                  (aJ D α 4 x) *
+              w x -
+          rho x * S.chi x ^ 2 *
+              LcurvJ (S.k x) (S.m x) (S.p x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x) (iteratedDeriv 2 w x)
+                (iteratedDeriv 4 w x) *
+            w x +
+        rho x * S.chi x ^ 2 *
+            DlinJ (S.k x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x) *
+          w x +
+      rho x * S.chi x ^ 2 *
+          DquadJ (S.k x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x) *
+        w x =
+    rho x * S.chi x ^ 2 *
+                GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (UJ D α w 0 x) (UJ D α w 1 x) (UJ D α w 2 x)
+                  (UJ D α w 3 x) (UJ D α w 4 x) *
+              iteratedDeriv 0 w x -
+            rho x * S.chi x ^ 2 *
+                GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (aJ D α 2 x) (aJ D α 3 x)
+                  (aJ D α 4 x) *
+              iteratedDeriv 0 w x -
+          rho x * S.chi x ^ 2 *
+              LcurvJ (S.k x) (S.m x) (S.p x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x) (iteratedDeriv 2 w x)
+                (iteratedDeriv 4 w x) *
+            iteratedDeriv 0 w x +
+        rho x * S.chi x ^ 2 *
+            DlinJ (S.k x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x) *
+          iteratedDeriv 0 w x +
+      rho x * S.chi x ^ 2 *
+          DquadJ (S.k x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x) *
+        iteratedDeriv 0 w x
+CWFlow/Hairclip/E02S/NlIdent.lean:172:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  R3 S D (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) α x (w x) (deriv w x) (iteratedDeriv 2 w x) +
+      ∑ i,
+        ∑ j,
+          acoef S D (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) α x i j * ![w x, deriv w x, iteratedDeriv 2 w x] i *
+            ![w x, deriv w x, iteratedDeriv 2 w x] j +
+    Q0J (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (w x) (deriv w x)
+      (iteratedDeriv 2 w x)
+in the target expression
+  rho x *
+          (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0 + w x)
+                  (u0d D α x 1 + deriv w x) (u0d D α x 2 + iteratedDeriv 2 w x) *
+                w x +
+              TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x)
+                  (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2 + iteratedDeriv 2 w x) *
+                deriv w x +
+            TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x)
+                (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2 + iteratedDeriv 2 w x) *
+              iteratedDeriv 2 w x) -
+        rho x *
+          (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0)
+                  (u0d D α x 1) (u0d D α x 2) *
+                w x +
+              TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0)
+                  (u0d D α x 1) (u0d D α x 2) *
+                deriv w x +
+            TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0)
+                (u0d D α x 1) (u0d D α x 2) *
+              iteratedDeriv 2 w x) -
+      rho x *
+        Q0J (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (w x) (deriv w x)
+          (iteratedDeriv 2 w x) =
+    rho x *
+      (R3 S D (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) α x (w x) (deriv w x) (iteratedDeriv 2 w x) +
+        ∑ i,
+          ∑ j,
+            acoef S D (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) α x i j * ![w x, deriv w x, iteratedDeriv 2 w x] i *
+              ![w x, deriv w x, iteratedDeriv 2 w x] j)
+
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : E02C
+α : ℝ
+w : ℝ → ℝ
+h : NlHyp S D C α
+hb : 0 ≤ S.xChi1
+ta1 : aJ D α 1 0 = 0
+ta3 : aJ D α 3 0 = 0
+tw1 : iteratedDeriv 1 w 0 = 0
+tw3 : iteratedDeriv 3 w 0 = 0
+tx1 : chiSq S 1 0 = 0
+tm : S.m 0 = 0
+tq : S.q 0 = 0
+ex0 : chiSq S 0 S.xChi1 = 0
+ex1 : chiSq S 1 S.xChi1 = 0
+Iu :
+  ∫ (x : ℝ) in 0..S.xChi1,
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+        GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (UJ D α w 0 x) (UJ D α w 1 x) (UJ D α w 2 x) (UJ D α w 3 x)
+          (UJ D α w 4 x) =
+    ∫ (x : ℝ) in 0..S.xChi1,
+      rho x *
+        (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (UJ D α w 0 x)
+                (UJ D α w 1 x) (UJ D α w 2 x) *
+              iteratedDeriv 0 w x +
+            TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (UJ D α w 0 x)
+                (UJ D α w 1 x) (UJ D α w 2 x) *
+              iteratedDeriv 1 w x +
+          TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (UJ D α w 0 x)
+              (UJ D α w 1 x) (UJ D α w 2 x) *
+            iteratedDeriv 2 w x)
+Ia :
+  ∫ (x : ℝ) in 0..S.xChi1,
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+        GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (aJ D α 2 x) (aJ D α 3 x) (aJ D α 4 x) =
+    ∫ (x : ℝ) in 0..S.xChi1,
+      rho x *
+        (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (aJ D α 0 x)
+                (aJ D α 1 x) (aJ D α 2 x) *
+              iteratedDeriv 0 w x +
+            TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (aJ D α 0 x)
+                (aJ D α 1 x) (aJ D α 2 x) *
+              iteratedDeriv 1 w x +
+          TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (aJ D α 0 x)
+              (aJ D α 1 x) (aJ D α 2 x) *
+            iteratedDeriv 2 w x)
+iFu :
+  IntervalIntegrable
+    (fun x =>
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+        GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (UJ D α w 0 x) (UJ D α w 1 x) (UJ D α w 2 x) (UJ D α w 3 x)
+          (UJ D α w 4 x))
+    volume 0 S.xChi1
+iTu :
+  IntervalIntegrable
+    (fun x =>
+      rho x *
+        (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (UJ D α w 0 x)
+                (UJ D α w 1 x) (UJ D α w 2 x) *
+              iteratedDeriv 0 w x +
+            TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (UJ D α w 0 x)
+                (UJ D α w 1 x) (UJ D α w 2 x) *
+              iteratedDeriv 1 w x +
+          TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (UJ D α w 0 x)
+              (UJ D α w 1 x) (UJ D α w 2 x) *
+            iteratedDeriv 2 w x))
+    volume 0 S.xChi1
+iFa :
+  IntervalIntegrable
+    (fun x =>
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+        GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (aJ D α 2 x) (aJ D α 3 x) (aJ D α 4 x))
+    volume 0 S.xChi1
+iTa :
+  IntervalIntegrable
+    (fun x =>
+      rho x *
+        (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (aJ D α 0 x)
+                (aJ D α 1 x) (aJ D α 2 x) *
+              iteratedDeriv 0 w x +
+            TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (aJ D α 0 x)
+                (aJ D α 1 x) (aJ D α 2 x) *
+              iteratedDeriv 1 w x +
+          TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (aJ D α 0 x)
+              (aJ D α 1 x) (aJ D α 2 x) *
+            iteratedDeriv 2 w x))
+    volume 0 S.xChi1
+IQ :
+  ∫ (x : ℝ) in 0..S.xChi1,
+      rho x *
+        Q0J (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (iteratedDeriv 0 w x)
+          (iteratedDeriv 1 w x) (iteratedDeriv 2 w x) =
+    ∫ (x : ℝ) in 0..S.xChi1,
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+        LcurvJ (S.k x) (S.m x) (S.p x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x) (iteratedDeriv 2 w x)
+          (iteratedDeriv 4 w x)
+ID :
+  ∫ (x : ℝ) in 0..S.xChi1,
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+        DlinJ (S.k x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x) =
+    ∫ (x : ℝ) in 0..S.xChi1,
+      rho x * cdrF (dphi x) (S.k x) (S.m x) (S.p x) (S.q x) (chiSq S 0 x) (chiSq S 1 x) (aJ D α 0 x) (aJ D α 1 x) *
+        iteratedDeriv 0 w x ^ 2
+iL :
+  IntervalIntegrable
+    (fun y =>
+      rho y * chiSq S 0 y * iteratedDeriv 0 w y *
+        LcurvJ (S.k y) (S.m y) (S.p y) (iteratedDeriv 0 w y) (iteratedDeriv 1 w y) (iteratedDeriv 2 w y)
+          (iteratedDeriv 4 w y))
+    volume 0 S.xChi1
+iQ :
+  IntervalIntegrable
+    (fun y =>
+      rho y *
+        Q0J (dphi y) (dphi2 y) (S.k y) (S.m y) (S.p y) (chiSq S 0 y) (chiSq S 1 y) (chiSq S 2 y) (iteratedDeriv 0 w y)
+          (iteratedDeriv 1 w y) (iteratedDeriv 2 w y))
+    volume 0 S.xChi1
+iDl :
+  IntervalIntegrable
+    (fun y =>
+      rho y * chiSq S 0 y * iteratedDeriv 0 w y *
+        DlinJ (S.k y) (S.q y) (aJ D α 0 y) (aJ D α 1 y) (iteratedDeriv 0 w y) (iteratedDeriv 1 w y))
+    volume 0 S.xChi1
+iCd :
+  IntervalIntegrable
+    (fun y =>
+      rho y * cdrF (dphi y) (S.k y) (S.m y) (S.p y) (S.q y) (chiSq S 0 y) (chiSq S 1 y) (aJ D α 0 y) (aJ D α 1 y) *
+        iteratedDeriv 0 w y ^ 2)
+    volume 0 S.xChi1
+iDq :
+  IntervalIntegrable
+    (fun y =>
+      rho y * chiSq S 0 y * iteratedDeriv 0 w y *
+        DquadJ (S.k y) (S.q y) (aJ D α 0 y) (aJ D α 1 y) (iteratedDeriv 0 w y) (iteratedDeriv 1 w y))
+    volume 0 S.xChi1
+eA :
+  ipRho S (pNl S D α w) (wTilde S w) =
+    ∫ (x : ℝ) in 0..S.xChi1,
+      rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+                GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (UJ D α w 0 x) (UJ D α w 1 x) (UJ D α w 2 x)
+                  (UJ D α w 3 x) (UJ D α w 4 x) -
+              rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+                GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (aJ D α 2 x) (aJ D α 3 x)
+                  (aJ D α 4 x) -
+            rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+              LcurvJ (S.k x) (S.m x) (S.p x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x) (iteratedDeriv 2 w x)
+                (iteratedDeriv 4 w x) +
+          rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+            DlinJ (S.k x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x) +
+        rho x * chiSq S 0 x * iteratedDeriv 0 w x *
+          DquadJ (S.k x) (S.q x) (aJ D α 0 x) (aJ D α 1 x) (iteratedDeriv 0 w x) (iteratedDeriv 1 w x)
+x : ℝ
+hx : x ∈ Icc 0 S.xChi1
+hal : al (S.k x) (u0d D α x 0) ≠ 0
+ts :
+  TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0 + w x)
+              (u0d D α x 1 + deriv w x) (u0d D α x 2 + iteratedDeriv 2 w x) *
+            w x +
+          TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0 + w x)
+              (u0d D α x 1 + deriv w x) (u0d D α x 2 + iteratedDeriv 2 w x) *
+            deriv w x +
+        TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0 + w x)
+            (u0d D α x 1 + deriv w x) (u0d D α x 2 + iteratedDeriv 2 w x) *
+          iteratedDeriv 2 w x -
+      (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0)
+              (u0d D α x 1) (u0d D α x 2) *
+            w x +
+          TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0)
+              (u0d D α x 1) (u0d D α x 2) *
+            deriv w x +
+        TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0)
+            (u0d D α x 1) (u0d D α x 2) *
+          iteratedDeriv 2 w x) =
+    R3 S D (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) α x (w x) (deriv w x) (iteratedDeriv 2 w x) +
+        ∑ i,
+          ∑ j,
+            acoef S D (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) α x i j * ![w x, deriv w x, iteratedDeriv 2 w x] i *
+              ![w x, deriv w x, iteratedDeriv 2 w x] j +
+      Q0J (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (w x) (deriv w x)
+        (iteratedDeriv 2 w x)
+⊢ rho x *
+          (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0 + w x)
+                  (u0d D α x 1 + deriv w x) (u0d D α x 2 + iteratedDeriv 2 w x) *
+                w x +
+              TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x)
+                  (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2 + iteratedDeriv 2 w x) *
+                deriv w x +
+            TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x)
+                (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2 + iteratedDeriv 2 w x) *
+              iteratedDeriv 2 w x) -
+        rho x *
+          (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0)
+                  (u0d D α x 1) (u0d D α x 2) *
+                w x +
+              TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0)
+                  (u0d D α x 1) (u0d D α x 2) *
+                deriv w x +
+            TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (u0d D α x 0)
+                (u0d D α x 1) (u0d D α x 2) *
+              iteratedDeriv 2 w x) -
+      rho x *
+        Q0J (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) (w x) (deriv w x)
+          (iteratedDeriv 2 w x) =
+    rho x *
+      (R3 S D (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) α x (w x) (deriv w x) (iteratedDeriv 2 w x) +
+        ∑ i,
+          ∑ j,
+            acoef S D (chiSq S 0 x) (chiSq S 1 x) (chiSq S 2 x) α x i j * ![w x, deriv w x, iteratedDeriv 2 w x] i *
+              ![w x, deriv w x, iteratedDeriv 2 w x] j)
+'CWFlow.Hairclip.E02S.NlJ.nl_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/NlIdent.lean:188:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.NlJ.nl_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.NlJ.nl_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/NlIdent.lean: rc=1 killed=False time=20s lowest_commit=14166MB

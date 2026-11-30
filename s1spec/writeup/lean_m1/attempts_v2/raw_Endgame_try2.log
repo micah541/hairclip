@@ -1,0 +1,17 @@
+CWFlow/Curve/Endgame.lean:259:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Curve/Endgame.lean:370:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+
+== CWFlow/Curve/Endgame.lean: rc=0 killed=False time=50s lowest_commit=523MB
+sha256 of compiled source: 66252dd2b719193dc3414ac9f3c062bcc8aded3990a49133d56289ba95ca9f84  /mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Curve/Endgame.lean

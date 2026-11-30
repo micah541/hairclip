@@ -1,0 +1,48 @@
+lock busy, waiting
+CWFlow/Hairclip/E02S/NlTaylor.lean:106:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv
+    (((fun y => TcCat S X X1 X2 x (c0 + y * h0) (c1 + y * h1) (c2 + y * h2) 0 * h0) + fun y =>
+        TcCat S X X1 X2 x (c0 + y * h0) (c1 + y * h1) (c2 + y * h2) 1 * h1) +
+      fun y => TcCat S X X1 X2 x (c0 + y * h0) (c1 + y * h1) (c2 + y * h2) 2 * h2)
+    0
+in the target expression
+  deriv
+      (fun e =>
+        TcCat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) 0 * h0 +
+            TcCat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) 1 * h1 +
+          TcCat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) 2 * h2)
+      0 =
+    tcoQ S X X1 X2 x c0 c1 c2 h0 h1 h2
+
+S : Shrinker
+X X1 X2 x c0 c1 c2 : ℝ
+hal : al (S.k x) c0 ≠ 0
+h0 h1 h2 : ℝ
+d0 :
+  HasDerivAt (fun e => TcCat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) 0)
+    (ptcj S X X1 X2 x c0 c1 c2 h0 h1 h2 0) 0
+d1 :
+  HasDerivAt (fun e => TcCat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) 1)
+    (ptcj S X X1 X2 x c0 c1 c2 h0 h1 h2 1) 0
+d2 :
+  HasDerivAt (fun e => TcCat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) 2)
+    (ptcj S X X1 X2 x c0 c1 c2 h0 h1 h2 2) 0
+e :
+  (fun e => TcXat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) h0 h1 h2) = fun e =>
+    TcCat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) 0 * h0 +
+        TcCat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) 1 * h1 +
+      TcCat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) 2 * h2
+⊢ deriv
+      (fun e =>
+        TcCat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) 0 * h0 +
+            TcCat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) 1 * h1 +
+          TcCat S X X1 X2 x (c0 + e * h0) (c1 + e * h1) (c2 + e * h2) 2 * h2)
+      0 =
+    tcoQ S X X1 X2 x c0 c1 c2 h0 h1 h2
+'CWFlow.Hairclip.E02S.NlJ.taylor_split' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/NlTaylor.lean:133:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.NlJ.taylor_split' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.NlJ.taylor_split' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/NlTaylor.lean: rc=1 killed=False time=20s lowest_commit=14349MB

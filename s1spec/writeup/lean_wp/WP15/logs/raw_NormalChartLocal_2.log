@@ -1,0 +1,18 @@
+# 2026-11-24T21:22:58-08:00 compile CWFlow/Hairclip/NormalChartLocal.lean sha256=1fefdd8fc63ad09d172194443521ed9c6edf4d243697ca66f7fe0332906e51b9
+# lint: CWFlow.Hairclip.NormalChartLocal	4142 modules	2877 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=8 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+CWFlow/Hairclip/NormalChartLocal.lean:92:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedSpace ℂ (ℝ × ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CWFlow/Hairclip/NormalChartLocal.lean:92:17: error: Application type mismatch: The argument
+  hc hl'
+has type
+  ContDiffOn ℝ ∞ (fun q => ↑(lam q.1)) D
+but is expected to have type
+  ContDiffOn ℂ ?m.387 (fun q => ↑(lam q.1)) D
+in the application
+  ContDiffOn.div ?m.388 (hc hl')
+
+== CWFlow/Hairclip/NormalChartLocal.lean: rc=1 killed=False time=20s lowest_commit=2599MB
+# end 2026-11-24T21:23:34-08:00 source sha256 at end=1fefdd8fc63ad09d172194443521ed9c6edf4d243697ca66f7fe0332906e51b9

@@ -1,0 +1,141 @@
+== 2026-11-27T09:40:14-08:00 SAD1/PW0Final.lean run 1
+sha256 start 8fe51f5be587bc14271f801a5b3e62f951732a226034bdfe9d1d2dcd021a2526
+CWFlow.Hairclip.SAD1.PW0Final	4214 modules	2938 MB total	mathlib=1655 core=1062 aesop=71 CWFlow=69 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW0Final.lean:68:45: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_zero, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW0Final.lean:90:58: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+s : ℝ
+hs : s ∈ Ioo lo hi
+⊢ 28 / rexp s * etaA (rexp s) ^ 2 * sDer (↑0) (B.vA τ) s ^ 2 = 28 / rexp s * etaA (rexp s) ^ 2 * zJ B τ' τ 0 s ^ 2
+CWFlow/Hairclip/SAD1/PW0Final.lean:93:22: warning: This simp argument is unused:
+  zeq h hlt hτ hs 0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fw0, wA]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW0Final.lean:99:2: error: `simp` made no progress
+CWFlow/Hairclip/SAD1/PW0Final.lean:120:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW0.fz2_mid`:
+  h
+  hlt
+  hτ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h hlt hτ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/SAD1/PW0Final.lean:168:87: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+hN : NumD1.NumD1
+h : SAHypT S D B τ' N2
+τ : ℝ
+hτ : τ ∈ Ioo B.τ₁ τ'
+hlt : B.τ₁ < τ'
+hτI : τ ∈ Icc B.τ₁ τ'
+lgl : ∀ {a b : ℝ}, 0 < a → a ≤ b → log a ≤ log b
+hA_int : IntervalIntegrable (fz1 B τ' τ) volume lo hi
+sQ :
+  ∫ (s : ℝ) in lo..hi, Qs B τ' τ s =
+    (((((((∫ (s : ℝ) in lo..l28, Qs B τ' τ s) + ∫ (s : ℝ) in l28..log 40, Qs B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, Qs B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, Qs B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, Qs B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, Qs B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, Qs B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, Qs B τ' τ s
+sA :
+  ∫ (s : ℝ) in lo..hi, fz1 B τ' τ s =
+    (((((((∫ (s : ℝ) in lo..l28, fz1 B τ' τ s) + ∫ (s : ℝ) in l28..log 40, fz1 B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, fz1 B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, fz1 B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, fz1 B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, fz1 B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, fz1 B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, fz1 B τ' τ s
+hL :
+  ∫ (s : ℝ) in lo..hi, fz1 B τ' τ s ≤
+    ((3 / 2 * Asm0.aminR * ∫ (s : ℝ) in lo..l28, fz2 B τ' τ s) +
+                    ∫ (s : ℝ) in lo..l28, fK (3 / 2 * Asm0.aminR) B τ' τ s) +
+                  ((11 / 20 * ac * ∫ (s : ℝ) in l28..log 40, fz2 B τ' τ s) +
+                    ∫ (s : ℝ) in l28..log 40, fK (11 / 20 * ac) B τ' τ s) +
+                ((11 / 20 * ac * ∫ (s : ℝ) in log 40..log 50, fz2 B τ' τ s) +
+                  ∫ (s : ℝ) in log 40..log 50, fK (11 / 20 * ac) B τ' τ s) +
+              ((11 / 20 * ac * ∫ (s : ℝ) in log 50..log 60, fz2 B τ' τ s) +
+                ∫ (s : ℝ) in log 50..log 60, fK (11 / 20 * ac) B τ' τ s) +
+            ((bcS * aS * ∫ (s : ℝ) in log 60..log 175, fz2 B τ' τ s) +
+              ∫ (s : ℝ) in log 60..log 175, fK (bcS * aS) B τ' τ s) +
+          ((bcS * aS * ∫ (s : ℝ) in log 175..log 250, fz2 B τ' τ s) +
+            ∫ (s : ℝ) in log 175..log 250, fK (bcS * aS) B τ' τ s) +
+        ((bcS * aS * ∫ (s : ℝ) in log 250..l350, fz2 B τ' τ s) + ∫ (s : ℝ) in log 250..l350, fK (bcS * aS) B τ' τ s) +
+      ((bcO * aO * ∫ (s : ℝ) in l350..hi, fz2 B τ' τ s) + ∫ (s : ℝ) in l350..hi, fK (bcO * aO) B τ' τ s)
+p0 :
+  ∫ (s : ℝ) in lo..l28, Qs B τ' τ s ≤
+    (((((((∫ (s : ℝ) in lo..l28, fz1 B τ' τ s) + YC0C * ∫ (s : ℝ) in lo..l28, fz0 B τ' τ s) -
+                (2 * Asm0.aminR - 2 * (ac / 10)) * ∫ (s : ℝ) in lo..l28, fz2 B τ' τ s) +
+              ∫ (s : ℝ) in lo..l28, K0 s * NumD1.prof NumD1.DR NumD1.c_F2_ramp_0_q_0_0 (tin s) * zJ B τ' τ 0 s ^ 2) +
+            Asm0.delta02 * Asm0.aminR * ∫ (s : ℝ) in lo..l28, fz2 B τ' τ s) +
+          Asm0.Ky * ∫ (s : ℝ) in lo..l28, Asm0.Fy (rexp s) * zJ B τ' τ 0 s ^ 2) +
+        ∫ (s : ℝ) in lo..l28, Asm0.F01 (rexp s) * |zJ B τ' τ 0 s * zJ B τ' τ 1 s|) +
+      ∫ (s : ℝ) in lo..l28, Asm0.Ftop (rexp s) * zJ B τ' τ 1 s ^ 2
+yS : ∀ {a b : ℝ}, 0 < a → 0 < b → ∀ s ∈ Ioo (log a) (log b), rexp s ∈ Icc a b
+a✝¹ b✝ : ℝ
+h1 : 14 ≤ a✝¹
+h2 : b✝ ≤ 700
+ha : 0 < a✝¹
+s : ℝ
+hs : s ∈ Ioo (log a✝¹) (log b✝)
+a✝ : b✝ ≤ 0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW0Final.lean:260:70: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/SAD1/PW0Final.lean:150:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/SAD1/PW0Final.lean:371:8: error: (kernel) unknown constant 'CWFlow.Hairclip.Step3.SA.D1.PW0.pw0_holds'
+SA_level_atT_0 : NumD1.NumD1 → (SA_level_atT SAlit 0)
+'CWFlow.Hairclip.Step3.SA.D1.PW0.pw0_holds' does not depend on any axioms
+CWFlow/Hairclip/SAD1/PW0Final.lean:378:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.pw0_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.pw0_holds' does not depend on any axioms
+'CWFlow.Hairclip.Step3.SA.D1.PW0.SA_level_atT_0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SA_level_atT_0]
+CWFlow/Hairclip/SAD1/PW0Final.lean:380:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.SA_level_atT_0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.SA_level_atT_0' depends on axioms: [propext,
++  Classical.choice,
++  Quot.sound,
++  SA_level_atT_0]
+
+== CWFlow/Hairclip/SAD1/PW0Final.lean: rc=1 killed=False time=175s lowest_commit=14563MB
+rc=0
+sha256 end 8fe51f5be587bc14271f801a5b3e62f951732a226034bdfe9d1d2dcd021a2526

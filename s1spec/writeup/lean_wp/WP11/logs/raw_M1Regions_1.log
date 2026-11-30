@@ -1,0 +1,37 @@
+# lint: CWFlow.Hairclip.M1Regions	4142 modules	2878 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=9 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+# 2026-11-24T22:06:39-08:00 compile CWFlow/Hairclip/M1Regions.lean sha256=6d4ae744101ee918d7313dcb1b2dd57ee767e78884a1765cd9fbeae97bcde5b2
+CWFlow/Hairclip/M1Regions.lean:58:60: error: linarith failed to find a contradiction
+S : Shrinker
+c cphys : ℝ → ℂ
+h : ℝ → ℝ
+Y₀ Y₁ R Cray Kfar : ℝ
+H : FarCover S c cphys h Y₀ Y₁ R Cray Kfar
+y : ℝ
+hy : y ∈ Icc Y₀ Y₁
+hY : 0 ≤ Y₀
+hmvt : |h y - h Y₀| ≤ 1 / 2 * |y - Y₀|
+a✝ : h y - h Y₀ < 0
+⊢ False
+failed
+CWFlow/Hairclip/M1Regions.lean:60:49: error: linarith failed to find a contradiction
+S : Shrinker
+c cphys : ℝ → ℂ
+h : ℝ → ℝ
+Y₀ Y₁ R Cray Kfar : ℝ
+H : FarCover S c cphys h Y₀ Y₁ R Cray Kfar
+y : ℝ
+hy : y ∈ Icc Y₀ Y₁
+hY : 0 ≤ Y₀
+hmvt : h y - h Y₀ ≤ 1 / 2 * |y - Y₀|
+this : |h y| - |h Y₀| ≤ |h y - h Y₀|
+a✝ : 65 + 1 / 2 * (y - Y₀) < |h y|
+⊢ False
+failed
+'CWFlow.Hairclip.M1.far_phys' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/M1Regions.lean:170:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.M1.far_phys' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.M1.far_phys' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/M1Regions.lean: rc=1 killed=False time=20s lowest_commit=2275MB
+# end 2026-11-24T22:07:00-08:00 source sha256 at end=6d4ae744101ee918d7313dcb1b2dd57ee767e78884a1765cd9fbeae97bcde5b2

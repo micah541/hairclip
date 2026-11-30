@@ -1,0 +1,23 @@
+--- pre/Const.lean	2026-11-28 22:53:41.248933677 -0800
++++ /mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/E02S/Const.lean	2026-11-28 22:56:02.141408100 -0800
+@@ -251,8 +251,9 @@
+   /-- `inf(1 − |k|(|u₀| + 0.02))` over `[0, 34.25]`, `|α| ≤ 2.5·10⁻⁴` (`e0_strip_drift.py`)
+     @cert file=/home/claude/s1spec/step3nl_v4c/v4bcert/out/e0_strip_drift.json key=AG_MIN raw=0.9688182656730425 lit=0.9688182656730425 dir=down kind=c -/
+   AG_MIN : ℝ
+-  /-- `−λ̃` of the certificates (`f₃`, `u₃` are built for `λ̃ = −0.2561532224577463`; `e2_consts.json` `a_LAMT`)
+-    @cert file=/home/claude/s1spec/step3nl_v4c/v4bcert/out/e2_consts.json key=re:lamt_residual_repr\W+-(0\.\d+) raw=0.2561532224577463 lit=0.2561532224577463 dir=exact kind=c -/
++  /-- `−λ̃` of the certificates (`f₃`, `u₃` are built for `λ̃ = −0.2561532224577463`; `e2_consts.json` `a_LAMT`).
++    WP20P (R_WP20S2 F-3): the literal is the exact binary double `576805778605229·2⁻⁵¹` (= `−Cells.AEq.lamtRes`)
++    @cert file=/home/claude/s1spec/step3nl_v4c/v4bcert/out/e2_consts.json key=re:lamt_residual_repr\W+-(0\.\d+) raw=0.2561532224577463 lit=0.256153222457746299056680072681047022342681884765625 dir=exact kind=c -/
+   LAMTabs : ℝ
+   /-- `|H₃₃| ≤ 32.1486` (E0 lemma (ii); Gram of the modulation system)
+     @cert file=/home/claude/s1spec/step3nl_v4c/v4bcert/out/e0_lemma_consts.json key=beta_lead_split/lemma/H33 raw=32.14858680963516 lit=32.14858680963517 dir=up kind=c -/
+@@ -785,7 +786,7 @@
+   NF7 := 2.987938582776906e-06  -- NF7 up
+   C_DR_CORE := 0.5493079564942097  -- C_DR_CORE up
+   AG_MIN := 0.9688182656730425  -- AG_MIN down
+-  LAMTabs := 0.2561532224577463  -- LAMTabs exact
++  LAMTabs := 0.256153222457746299056680072681047022342681884765625  -- LAMTabs exact double (WP20P, R_WP20S2 F-3)
+   H33 := 32.14858680963517  -- H33 up
+   OFFD := 0.00030344683805716904  -- OFFD up
+   C3S_012 := 0.5670272221323104  -- C3S_012 up

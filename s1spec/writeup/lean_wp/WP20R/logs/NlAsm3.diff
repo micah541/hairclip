@@ -1,0 +1,15 @@
+11,13c11,12
+< `E0_nl_statement` itself (generic in `C : E02C`) is **not** proved: its hypotheses never give `0 ≤ C.IRW`
+< (`NumE0T.strip` states `∫ρ²/W ≤ IRW²` only, and `E02Arith`/`E02Signs` have no `IRW` conjunct); the fix is one
+< conjunct `0 ≤ C.IRW` in `E02Arith` (`WP20R_REPORT.md`), after which `E0_nl_of_IRW` closes it unchanged.
+---
+> * **`E0_nl : E0_nl_statement`**: after the approved conjunct `0 ≤ C.IRW` of `E02Arith` (`Hyp.lean`, WP20R; the field
+>   `NumE0T.strip` states `∫ρ²/W ≤ IRW²` only), from `E0_nl_of_IRW`.
+139a139,145
+> 
+> /-- **`E0_nl_statement`** (WP20R: with the approved conjunct `0 ≤ IRW` of `E02Arith`, `E02Arith.irw`). -/
+> theorem E0_nl : E0_nl_statement := fun S D B CE C α a b β w P R hc hT hE h8 hJ =>
+>   E0_nl_of_IRW S D B CE C α a b β w P R hc hT hE h8 hJ hc.arith.irw
+> 
+> /-- info: 'CWFlow.Hairclip.E02S.NlJ.E0_nl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+> #guard_msgs in #print axioms E0_nl

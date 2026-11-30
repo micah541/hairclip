@@ -1,0 +1,50 @@
+def CWFlow.Hairclip.ModM.E0_mod_hair_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : Finset ℝ) (α a b β : ℝ) (w : ℝ → ℝ) (P : EISup),
+  ModHyp S D modC eiC e02C B α a b β w →
+    NumModE0 S D modC →
+      SupHyp w P →
+        EIBox S α w →
+          ipRho S (pMod S D α a b β w) (wTilde S w) + ipRho S (pForc S D α) (wTilde S w) ≤
+            rhsE0mod e02C eiC |α| (normsOf S w) P
+def CWFlow.Hairclip.ModM.E2_mod_hair_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : Finset ℝ) (α a b β : ℝ) (w : ℝ → ℝ) (P : EISup),
+  ModHyp S D modC eiC e02C B α a b β w →
+    NumModE0 S D modC →
+      SupHyp w P →
+        EIBox S α w →
+          ipRho S (pMod S D α a b β w) (Drho (wTilde S w)) + ipRho S (pForc S D α) (Drho (wTilde S w)) ≤
+            rhsE2mod e02C eiC |α| (normsOf S w) P
+structure CWFlow.Hairclip.ModM.NumModE0 (S : Shrinker) (D : SlowData) (C : ModC) : Prop
+number of parameters: 3
+fields:
+  CWFlow.Hairclip.ModM.NumModE0.qfull : ∀ (v : ℝ → ℝ),
+      SpecClass S v →
+        Perp123 S D v →
+          ∀ (y1 y2 : ℝ),
+            y1 * ipRho S (f1 S) (f1 S) + y2 * ipRho S (f2 S) (f1 S) = ipRho S (LAt S v) (f1 S) →
+              y1 * ipRho S (f1 S) (f2 S) + y2 * ipRho S (f2 S) (f2 S) = ipRho S (LAt S v) (f2 S) →
+                ∀ (c13 c23 : ℝ),
+                  Mem c13 C.c13lo C.c13hi →
+                    Mem c23 C.c23lo C.c23hi →
+                      |-(y1 * ipRho S (E02S.gA S D) v) + y2 * ipRho S (gB S D) v + c13 * y1 * ipRho S (g0 S D) v +
+                            c23 * y2 * ipRho S (g0 S D) v| ≤
+                        C.Qfull * normRhoSq S v
+  CWFlow.Hairclip.ModM.NumModE0.h2c : |ipRho S (chiH2 S D) D.f3| ≤ C.h2chi
+constructor:
+  CWFlow.Hairclip.ModM.NumModE0.mk {S : Shrinker} {D : SlowData} {C : ModC}
+    (qfull :
+      ∀ (v : ℝ → ℝ),
+        SpecClass S v →
+          Perp123 S D v →
+            ∀ (y1 y2 : ℝ),
+              y1 * ipRho S (f1 S) (f1 S) + y2 * ipRho S (f2 S) (f1 S) = ipRho S (LAt S v) (f1 S) →
+                y1 * ipRho S (f1 S) (f2 S) + y2 * ipRho S (f2 S) (f2 S) = ipRho S (LAt S v) (f2 S) →
+                  ∀ (c13 c23 : ℝ),
+                    Mem c13 C.c13lo C.c13hi →
+                      Mem c23 C.c23lo C.c23hi →
+                        |-(y1 * ipRho S (E02S.gA S D) v) + y2 * ipRho S (gB S D) v + c13 * y1 * ipRho S (g0 S D) v +
+                              c23 * y2 * ipRho S (g0 S D) v| ≤
+                          C.Qfull * normRhoSq S v)
+    (h2c : |ipRho S (chiH2 S D) D.f3| ≤ C.h2chi) : NumModE0 S D C
+
+== CWFlow/Hairclip/ModM/E02Hair.lean: rc=0 killed=False time=20s lowest_commit=14038MB

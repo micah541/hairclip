@@ -1,0 +1,21 @@
+# 2026-11-24T19:36:50-08:00 compile CWFlow/Hairclip/NormalChartGeom.lean sha256=10d5e062391bf4ba9afb852ebe1d92f0c08b27f5fd152beba87228a0c266ceb8
+# lint: CWFlow.Hairclip.NormalChartGeom	4141 modules	2876 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=7 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/NormalChartGeom.lean:155:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟪?y, S.nu x⟫
+in the target expression
+  ((alG (S.k x) n)⁻¹ * ⟪S.T x, z⟫) • (↑(alG (S.k x) n) * S.T x) + ⟪S.nu x, z⟫ • S.nu x =
+    ↑⟪z, S.T x⟫ * S.T x + ↑⟪z, Complex.I * S.T x⟫ * (Complex.I * S.T x)
+
+S : Shrinker
+x n : ℝ
+h : alG (S.k x) n ≠ 0
+z : ℂ
+⊢ ((alG (S.k x) n)⁻¹ * ⟪S.T x, z⟫) • (↑(alG (S.k x) n) * S.T x) + ⟪S.nu x, z⟫ • S.nu x =
+    ↑⟪z, S.T x⟫ * S.T x + ↑⟪z, Complex.I * S.T x⟫ * (Complex.I * S.T x)
+
+== CWFlow/Hairclip/NormalChartGeom.lean: rc=1 killed=False time=20s lowest_commit=2205MB
+# end 2026-11-24T19:38:10-08:00 source sha256 at end=10d5e062391bf4ba9afb852ebe1d92f0c08b27f5fd152beba87228a0c266ceb8

@@ -1,0 +1,20 @@
+== WP20R/tools/precheck_wp20r.py
+PASS xIR1 = 65/4 = 16.25
+PASS 2.5e-4 <= 1e-3
+PASS JetBox16 1e-3 <= cf box 0.01
+ALL PASS
+== WP20R/tools/precheck_e2nl.py
+PASS sigma=-2249/1000: 12 <= xChi0=31249/1000, xChi1=34249/1000 <= 34.25 <= 57
+PASS sigma=-2249/1000: strip length xChi1-xChi0 = 3
+PASS sigma=-2249/1000: W(xChi0)/W(31.25) <= 2
+ALL PASS
+== WP20Q/tools/precheck_e0nl.py
+PASS cf regions 0-5 = RegSupHyp regions
+PASS cf regions contiguous cover [0, xChi0]
+PASS region 6 inside SupHyp domain [xIR1, 34.25]
+ALL PASS
+== WP20P/tools/precheck_e2comm.py
+PASS xChi0 >= 31249/1000 > 30.25 (W = e^-psi <= W(30.25) on the strip, psi increasing)
+PASS xChi0 > 16.25 and xChi1 <= 137/4 < 57 (zeta = 1 on a neighbourhood of the strip)
+PASS 3 W(30.25) = 3.574959e-06 <= 6/(1+31.25^2)^2 = 6.278591e-06  [ratio 0.569389]
+ALL PASS

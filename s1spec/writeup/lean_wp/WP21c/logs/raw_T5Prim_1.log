@@ -1,0 +1,69 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/EI2/T5Prim.lean:59:4: error: Type mismatch
+  IntervalIntegrable.sum Finset.univ fun k x => iH k
+has type
+  IntervalIntegrable (∑ i, fun x => W x * |h x * G i x|) volume a b
+but is expected to have type
+  IntervalIntegrable (fun x => ∑ k, W x * |h x * G k x|) volume a b
+CWFlow/Hairclip/EI2/T5Prim.lean:76:49: warning: `intervalIntegral.integral_finset_sum` has been deprecated: Use `intervalIntegral.integral_finsetSum` instead
+CWFlow/Hairclip/EI2/T5Prim.lean:201:69: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/EI2/T5Prim.lean:133:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI2/T5Prim.lean:232:80: error: unsolved goals
+a b σ Ψ1 : ℝ
+hab : a ≤ b
+W P1 P2 v1 v2 v3 : ℝ → ℝ
+hW : WJet2 a b W P1 P2
+c1 : ContinuousOn v1 (Icc a b)
+c2 : ContinuousOn v2 (Icc a b)
+c3 : ContinuousOn v3 (Icc a b)
+d1 : ∀ x ∈ Ioo a b, HasDerivAt v1 (v2 x) x
+d2 : ∀ x ∈ Ioo a b, HasDerivAt v2 (v3 x) x
+h2a : v2 a = 0
+h2b : v2 b = 0
+hσ : ∀ x ∈ Icc a b, |v1 x| ≤ σ
+hP : ∀ x ∈ Icc a b, 0 ≤ P1 x ∧ P1 x ≤ Ψ1
+cW : ContinuousOn W (Icc a b)
+cP : ContinuousOn P1 (Icc a b)
+hW0 : ∀ x ∈ Icc a b, 0 ≤ W x
+σ0 : 0 ≤ σ
+Ψ0 : 0 ≤ Ψ1
+ii : ∀ {h : ℝ → ℝ}, ContinuousOn h (Icc a b) → IntervalIntegrable h volume a b
+x : ℝ
+hx : x ∈ Ioo a b
+a✝ : x ∉ ∅
+⊢ -(P1 x * W x * v2 x ^ 3 * v1 x) + W x * v2 x ^ 2 * v3 x * v1 x * 3 + v2 x * (W * v2 ^ 3) x =
+    -(P1 x * W x * v2 x ^ 3 * v1 x) + W x * v2 x ^ 2 * v3 x * v1 x * 3 + W x * v2 x ^ 4
+CWFlow/Hairclip/EI2/T5Prim.lean:259:6: error: `simp` made no progress
+'CWFlow.Hairclip.EI2.pair_le_sumE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/T5Prim.lean:275:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.pair_le_sumE' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.pair_le_sumE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.EI2.abs_NlowD_core' does not depend on any axioms
+CWFlow/Hairclip/EI2/T5Prim.lean:277:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.abs_NlowD_core' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.abs_NlowD_core' does not depend on any axioms
+'CWFlow.Hairclip.EI2.I8' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/T5Prim.lean:279:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.I8' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.I8' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI2/T5Prim.lean: rc=1 killed=False time=35s lowest_commit=14717MB

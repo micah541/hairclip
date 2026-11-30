@@ -1,0 +1,73 @@
+== 2026-11-27T07:25:32-08:00 SAD1/LevelBoundT.lean run 2
+sha256 start 7b33c8a3283d50bcb377848caa9280891b1fb0e96755ab26e24d84a15af47859
+CWFlow.Hairclip.SAD1.LevelBoundT	4182 modules	2903 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=34 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+structure CWFlow.Hairclip.Step3.SA.D1.SARegAB (B : BSData) (τ' : ℝ) : Prop
+number of parameters: 2
+parents:
+  CWFlow.Hairclip.Step3.SA.D1.SARegAB.toSAReg : SAReg B τ'
+fields:
+  CWFlow.Hairclip.Step3.SA.D1.SAReg.le : B.τ₁ ≤ τ'
+  CWFlow.Hairclip.Step3.SA.D1.SAReg.smooth : ContDiffOn ℝ ∞ (fun q => (B.f q.1 (rexp q.2)))
+      ((Icc B.τ₁ τ') ×ˢ (Icc lo hi))
+  CWFlow.Hairclip.Step3.SA.D1.SAReg.alpha_smooth : ContDiffOn ℝ ∞ B.alpha (Icc B.τ₁ τ')
+  CWFlow.Hairclip.Step3.SA.D1.SARegAB.ab : ∀ τ ∈ (Icc B.τ₁ τ'), ((|(B.a τ)| ≤ abar) ∧ (|(B.b τ)| ≤ abar))
+constructor:
+  CWFlow.Hairclip.Step3.SA.D1.SARegAB.mk {B : BSData} {τ' : ℝ} (toSAReg : (SAReg B τ'))
+    (ab : (∀ τ ∈ (Icc B.τ₁ τ'), ((|(B.a τ)| ≤ abar) ∧ (|(B.b τ)| ≤ abar)))) : (SARegAB B τ')
+field notation resolution order:
+  CWFlow.Hairclip.Step3.SA.D1.SARegAB, CWFlow.Hairclip.Step3.SA.D1.SAReg
+@level_bound_0T : ∀ {B : BSData} {τ' : ℝ} {S : Shrinker} {D : SlowData} {N2 : ((Fin 3) → ℝ)},
+  ((SAHypT S D B τ' N2) →
+    (∀ {cθ : ℝ},
+      ((|cθ| ≤ 1) →
+        ((∀ τ ∈ (Ioo B.τ₁ τ'),
+            (∀ s ∈ (Ioo lo hi), (SlopeEqAt (B.a τ) (B.b τ) cθ (fun q => (B.f q.1 (rexp q.2))) τ s))) →
+          (∀ {τ : ℝ},
+            ((τ ∈ (Ioo B.τ₁ τ')) →
+              (∀ {F2 : ℝ},
+                (((∫ (s : ℝ) in lo..hi, ((Cut.om s) * ((Rforc B cθ τ s) ^ 2))) ≤ F2) →
+                  ((EAd B τ' 0 τ) ≤
+                    (((((-((((1 / 4) - abar) - (abar / 14)) - (abar / 14))) * (EA B 0 τ)) +
+                          ((((1 / 4) + abar) + (abar / 14)) *
+                            (∫ (s : ℝ) in lo..(log 28), (((Cut.om s) * (Cut.rem1 s)) * ((zJ B τ' τ 0 s) ^ 2))))) +
+                        (((∫ (s : ℝ) in lo..hi,
+                              (Div.CZ_0_0 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 0 r s)) fun k =>
+                                (zJ B τ' τ k s))) +
+                            (∫ (s : ℝ) in lo..hi,
+                              (Div.CZ_0_1 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 1 r s)) fun k =>
+                                (zJ B τ' τ k s)))) +
+                          (∫ (s : ℝ) in lo..hi,
+                            (Div.CZ_0_2 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 2 r s)) fun k =>
+                              (zJ B τ' τ k s))))) +
+                      ((2 * √(EA B 0 τ)) * √F2)))))))))))
+@level_bound_1T : ∀ {B : BSData} {τ' : ℝ} {S : Shrinker} {D : SlowData} {N2 : ((Fin 3) → ℝ)},
+  ((SAHypT S D B τ' N2) →
+    (∀ {cθ : ℝ},
+      ((|cθ| ≤ 1) →
+        ((∀ τ ∈ (Ioo B.τ₁ τ'),
+            (∀ s ∈ (Ioo lo hi), (SlopeEqAt (B.a τ) (B.b τ) cθ (fun q => (B.f q.1 (rexp q.2))) τ s))) →
+          (∀ {τ : ℝ},
+            ((τ ∈ (Ioo B.τ₁ τ')) →
+              (∀ {F2 : ℝ},
+                (((∫ (s : ℝ) in lo..hi, ((Cut.om s) * ((deriv (Rforc B cθ τ) s) ^ 2))) ≤ F2) →
+                  ((EAd B τ' 1 τ) ≤
+                    (((((-((((1 / 4) - abar) - (abar / 14)) - (abar / 14))) * (EA B 1 τ)) +
+                          ((((1 / 4) + abar) + (abar / 14)) *
+                            (∫ (s : ℝ) in lo..(log 28), (((Cut.om s) * (Cut.rem1 s)) * ((zJ B τ' τ 1 s) ^ 2))))) +
+                        (((∫ (s : ℝ) in lo..hi,
+                              (Div.CZ_1_0 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 0 r s)) fun k =>
+                                (zJ B τ' τ k s))) +
+                            (∫ (s : ℝ) in lo..hi,
+                              (Div.CZ_1_1 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 1 r s)) fun k =>
+                                (zJ B τ' τ k s)))) +
+                          (∫ (s : ℝ) in lo..hi,
+                            (Div.CZ_1_2 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 2 r s)) fun k =>
+                              (zJ B τ' τ k s))))) +
+                      ((2 * √(EA B 1 τ)) * √F2)))))))))))
+
+== CWFlow/Hairclip/SAD1/LevelBoundT.lean: rc=0 killed=False time=20s lowest_commit=14518MB
+rc=0
+sha256 end 7b33c8a3283d50bcb377848caa9280891b1fb0e96755ab26e24d84a15af47859

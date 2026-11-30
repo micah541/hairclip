@@ -1,0 +1,314 @@
+# 2026-11-28T18:10:41-08:00 compile CWFlow/Hairclip/U1P/ModA.lean sha256=1a091c9025d78f92bd147be3607189ab0dcfd22dc5cdddc6af7b227cdca7f50e
+# lint: CWFlow.Hairclip.U1P.ModA	4189 modules	2905 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=33 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/U1P/ModA.lean:39:35: error(lean.unknownIdentifier): Unknown identifier `EI.contDiff_chi`
+CWFlow/Hairclip/U1P/ModA.lean:65:35: error(lean.unknownIdentifier): Unknown identifier `EI.contDiff_chi`
+CWFlow/Hairclip/U1P/ModA.lean:67:30: error(lean.unknownIdentifier): Unknown identifier `EI.continuous_rho.mul`
+CWFlow/Hairclip/U1P/ModA.lean:94:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in 0..X, (g * fun x => 𝒰 (tlx P, x)) x - ?m.833 * ?m.832 x - ?m.842 * ?m.841 x
+in the target expression
+  ∫ (x : ℝ) in 0..X,
+      g x * 𝒰 (tlx P, x) - P.2.2.2 * (rho x * S.chi x * D.psi3 x * fMod S D j x) -
+        P.2.2.2 ^ 2 * (rho x * S.chi x * D.h2 x * fMod S D j x) =
+    (∫ (x : ℝ) in 0..X, g x * 𝒰 (tlx P, x)) - P.2.2.2 * c1 - P.2.2.2 ^ 2 * c2
+
+S : Shrinker
+D : SlowData
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+hγ : IsCDF I γ
+hsym : SymAbout I γ θtip
+htip : SigmaTipBox S
+hf3 : Continuous D.f3
+j : Fin 3
+P₀ : P4
+hP₀ : P₀ ∈ OGSP S I γ θtip
+𝒩 : Set (ℝ × ℝ × ℝ)
+v : Set ℝ
+𝒰 : (ℝ × ℝ × ℝ) × ℝ → ℝ
+h𝒩o : IsOpen 𝒩
+hq₀ : tlx P₀ ∈ 𝒩
+hvo : IsOpen v
+hIv : Icc (-XS) XS ⊆ v
+h𝒰s : ContDiffOn ℝ ∞ 𝒰 (𝒩 ×ˢ v)
+hgs :
+  ∀ q ∈ 𝒩, ∀ (α x : ℝ), x ∈ Icc (-XS) XS → gsU S γ θtip { t := q.1, lam := q.2.1, xi := q.2.2, alpha := α } x = 𝒰 (q, x)
+X : ℝ := S.xChi1
+hX : X = S.xChi1
+hX0 : 0 ≤ X
+hXS : Icc 0 X ⊆ Icc (-XS) XS
+hfc : Continuous (fMod S D j)
+hchi : Continuous S.chi
+g : ℝ → ℝ := fun x => rho x * S.chi x * fMod S D j x
+hg : g = fun x => rho x * S.chi x * fMod S D j x
+hgc : Continuous g
+hΦ : ContDiffOn ℝ ∞ (fun q => ∫ (x : ℝ) in 0..X, g x * 𝒰 (q, x)) 𝒩
+c1 : ℝ := ∫ (x : ℝ) in 0..X, rho x * S.chi x * D.psi3 x * fMod S D j x
+c2 : ℝ := ∫ (x : ℝ) in 0..X, rho x * S.chi x * D.h2 x * fMod S D j x
+hψc : Continuous D.psi3
+hhc : Continuous D.h2
+hint : ∀ {f : ℝ → ℝ}, ContinuousOn f (Icc 0 X) → IntervalIntegrable f MeasureTheory.volume 0 X
+P : P4
+hP : P ∈ tlx ⁻¹' 𝒩
+hsl : ContinuousOn (fun x => 𝒰 (tlx P, x)) (Icc 0 X)
+hcong :
+  EqOn
+    (fun x => rho x * (S.chi x * (gsU S γ θtip (toFP P) x - P.2.2.2 * D.psi3 x - P.2.2.2 ^ 2 * D.h2 x)) * fMod S D j x)
+    (fun x =>
+      g x * 𝒰 (tlx P, x) - P.2.2.2 * (rho x * S.chi x * D.psi3 x * fMod S D j x) -
+        P.2.2.2 ^ 2 * (rho x * S.chi x * D.h2 x * fMod S D j x))
+    (uIcc 0 X)
+⊢ ∫ (x : ℝ) in 0..X,
+      g x * 𝒰 (tlx P, x) - P.2.2.2 * (rho x * S.chi x * D.psi3 x * fMod S D j x) -
+        P.2.2.2 ^ 2 * (rho x * S.chi x * D.h2 x * fMod S D j x) =
+    (∫ (x : ℝ) in 0..X, g x * 𝒰 (tlx P, x)) - P.2.2.2 * c1 - P.2.2.2 ^ 2 * c2
+CWFlow/Hairclip/U1P/ModA.lean:95:19: error(lean.unknownIdentifier): Unknown identifier `EI.continuous_rho.mul`
+CWFlow/Hairclip/U1P/ModA.lean:96:19: error(lean.unknownIdentifier): Unknown identifier `EI.continuous_rho.mul`
+CWFlow/Hairclip/U1P/ModA.lean:156:51: error: `fun_prop` was unable to prove `ContDiffOn ℝ ∞
+  (fun P => vecHead (vecTail ![-(M P 0 1 * M P 2 2) + M P 0 2 * M P 2 1, M P 0 1 * M P 1 2 - M P 0 2 * M P 1 1])) s`
+
+Issues:
+  No theorems found for `Matrix.vecHead` in order to prove `ContDiff ℝ ∞ fun P2 => vecHead P2`
+  No theorems found for `Matrix.vecHead` in order to prove `ContDiffOn ℝ ∞
+  (fun P => vecHead (vecTail ![-(M P 0 1 * M P 2 2) + M P 0 2 * M P 2 1, M P 0 1 * M P 1 2 - M P 0 2 * M P 1 1])) s`
+CWFlow/Hairclip/U1P/ModA.lean:156:51: error: `fun_prop` was unable to prove `ContDiffOn ℝ ∞
+  (fun P => vecHead (vecTail ![M P 0 0 * M P 2 2 - M P 0 2 * M P 2 0, -(M P 0 0 * M P 1 2) + M P 0 2 * M P 1 0])) s`
+
+Issues:
+  No theorems found for `Matrix.vecHead` in order to prove `ContDiff ℝ ∞ fun P2 => vecHead P2`
+  No theorems found for `Matrix.vecHead` in order to prove `ContDiffOn ℝ ∞
+  (fun P => vecHead (vecTail ![M P 0 0 * M P 2 2 - M P 0 2 * M P 2 0, -(M P 0 0 * M P 1 2) + M P 0 2 * M P 1 0])) s`
+CWFlow/Hairclip/U1P/ModA.lean:156:51: error: `fun_prop` was unable to prove `ContDiffOn ℝ ∞
+  (fun P =>
+    vecHead
+      (vecTail fun i =>
+        vecCons (-(M P 1 0 * M P 2 2) + M P 1 2 * M P 2 0) (fun i => M P 1 0 * M P 2 1 - M P 1 1 * M P 2 0) i))
+  s`
+
+Issues:
+  No theorems found for `Matrix.vecHead` in order to prove `ContDiff ℝ ∞ fun P2 => vecHead P2`
+  No theorems found for `Matrix.vecHead` in order to prove `ContDiffOn ℝ ∞
+  (fun P =>
+    vecHead
+      (vecTail fun i =>
+        vecCons (-(M P 1 0 * M P 2 2) + M P 1 2 * M P 2 0) (fun i => M P 1 0 * M P 2 1 - M P 1 1 * M P 2 0) i))
+  s`
+CWFlow/Hairclip/U1P/ModA.lean:156:51: error: `fun_prop` was unable to prove `ContDiffOn ℝ ∞
+  (fun P =>
+    vecHead
+      (vecTail fun i =>
+        vecCons (M P 0 0 * M P 2 2 - M P 0 2 * M P 2 0) (fun i => -(M P 0 0 * M P 2 1) + M P 0 1 * M P 2 0) i))
+  s`
+
+Issues:
+  No theorems found for `Matrix.vecHead` in order to prove `ContDiff ℝ ∞ fun P2 => vecHead P2`
+  No theorems found for `Matrix.vecHead` in order to prove `ContDiffOn ℝ ∞
+  (fun P =>
+    vecHead
+      (vecTail fun i =>
+        vecCons (M P 0 0 * M P 2 2 - M P 0 2 * M P 2 0) (fun i => -(M P 0 0 * M P 2 1) + M P 0 1 * M P 2 0) i))
+  s`
+CWFlow/Hairclip/U1P/ModA.lean:156:51: error: `fun_prop` was unable to prove `ContDiffOn ℝ ∞
+  (fun P =>
+    vecHead
+      (vecTail fun i =>
+        vecCons (vecHead (vecTail ![M P 0 0 * M P 2 2 - M P 0 2 * M P 2 0, -(M P 0 0 * M P 1 2) + M P 0 2 * M P 1 0]))
+          (fun i =>
+            vecHead (vecTail ![-(M P 0 0 * M P 2 1) + M P 0 1 * M P 2 0, M P 0 0 * M P 1 1 - M P 0 1 * M P 1 0]))
+          i))
+  s`
+
+Issues:
+  No theorems found for `Matrix.vecHead` in order to prove `ContDiff ℝ ∞ fun P2 => vecHead P2`
+  No theorems found for `Matrix.vecHead` in order to prove `ContDiffOn ℝ ∞
+  (fun P =>
+    vecHead
+      (vecTail fun i =>
+        vecCons (vecHead (vecTail ![M P 0 0 * M P 2 2 - M P 0 2 * M P 2 0, -(M P 0 0 * M P 1 2) + M P 0 2 * M P 1 0]))
+          (fun i =>
+            vecHead (vecTail ![-(M P 0 0 * M P 2 1) + M P 0 1 * M P 2 0, M P 0 0 * M P 1 1 - M P 0 1 * M P 1 0]))
+          i))
+  s`
+CWFlow/Hairclip/U1P/ModA.lean:166:9: error: don't know how to synthesize implicit argument `f`
+  @ContDiffOn.congr ℝ DenselyNormedField.toNontriviallyNormedField P4 Prod.normedAddCommGroup Prod.normedSpace ℝ
+    NonUnitalNormedRing.toNormedAddCommGroup (NormedAlgebra.toNormedSpace ℝ) s
+    (fun x => ∑ i_1 ∈ ?m.131, (fun P => (M P).det)⁻¹ x * (M x).adjugate i i_1 * r x i_1) (fun P => ((M P)⁻¹ *ᵥ r P) i) ∞
+    (ContDiffOn.sum fun j x => ContDiffOn.mul (ContDiffOn.mul hd (contDiffOn_adj3 hM i j)) (hr j)) fun P x => ?m.177
+context:
+s : Set P4
+M : P4 → Matrix (Fin 3) (Fin 3) ℝ
+r : P4 → Fin 3 → ℝ
+hM : ∀ (i j : Fin 3), ContDiffOn ℝ ∞ (fun P => M P i j) s
+hr : ∀ (j : Fin 3), ContDiffOn ℝ ∞ (fun P => r P j) s
+hdet : ∀ P ∈ s, (M P).det ≠ 0
+i : Fin 3
+hd : ContDiffOn ℝ ∞ (fun P => (M P).det)⁻¹ s
+h : ∀ (P : P4), ((M P)⁻¹ *ᵥ r P) i = ∑ j, (M P).det⁻¹ * (M P).adjugate i j * r P j
+⊢ P4 → ℝ
+CWFlow/Hairclip/U1P/ModA.lean:166:10: error: don't know how to synthesize implicit argument `s`
+  @ContDiffOn.sum ℝ DenselyNormedField.toNontriviallyNormedField P4 Prod.normedAddCommGroup Prod.normedSpace ℝ
+    NonUnitalNormedRing.toNormedAddCommGroup (NormedAlgebra.toNormedSpace ℝ) ∞ (Fin 3)
+    (fun j x => (fun P => (M P).det)⁻¹ x * (M x).adjugate i j * r x j) ?m.131 s fun j x =>
+    ContDiffOn.mul (ContDiffOn.mul hd (contDiffOn_adj3 hM i j)) (hr j)
+context:
+s : Set P4
+M : P4 → Matrix (Fin 3) (Fin 3) ℝ
+r : P4 → Fin 3 → ℝ
+hM : ∀ (i j : Fin 3), ContDiffOn ℝ ∞ (fun P => M P i j) s
+hr : ∀ (j : Fin 3), ContDiffOn ℝ ∞ (fun P => r P j) s
+hdet : ∀ P ∈ s, (M P).det ≠ 0
+i : Fin 3
+hd : ContDiffOn ℝ ∞ (fun P => (M P).det)⁻¹ s
+h : ∀ (P : P4), ((M P)⁻¹ *ᵥ r P) i = ∑ j, (M P).det⁻¹ * (M P).adjugate i j * r P j
+⊢ Finset (Fin 3)
+CWFlow/Hairclip/U1P/ModA.lean:166:31: error(lean.inferBinderTypeFailed): Failed to infer binder type
+CWFlow/Hairclip/U1P/ModA.lean:161:100: error: unsolved goals
+s : Set P4
+M : P4 → Matrix (Fin 3) (Fin 3) ℝ
+r : P4 → Fin 3 → ℝ
+hM : ∀ (i j : Fin 3), ContDiffOn ℝ ∞ (fun P => M P i j) s
+hr : ∀ (j : Fin 3), ContDiffOn ℝ ∞ (fun P => r P j) s
+hdet : ∀ P ∈ s, (M P).det ≠ 0
+i : Fin 3
+hd : ContDiffOn ℝ ∞ (fun P => (M P).det)⁻¹ s
+h : ∀ (P : P4), ((M P)⁻¹ *ᵥ r P) i = ∑ j, (M P).det⁻¹ * (M P).adjugate i j * r P j
+⊢ ContDiffOn ℝ ∞ (fun P => ((M P)⁻¹ *ᵥ r P) i) s
+CWFlow/Hairclip/U1P/ModA.lean:212:39: error: unsolved goals
+case snd.fst
+S : Shrinker
+D : SlowData
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+hγ : IsCDF I γ
+hsym : SymAbout I γ θtip
+htip : SigmaTipBox S
+hf3 : Continuous D.f3
+P : ℝ → P4
+s : Set ℝ
+τ : ℝ
+j : Fin 3
+Q : P4 := P τ
+hP : Q ∈ OMod S D I γ θtip
+hd : HasDerivWithinAt P (modField S D γ θtip Q) s τ
+hQ : Q = P τ
+L : P4 →L[ℝ] ℝ := fderiv ℝ (cMod S D γ θtip j) Q
+hc : HasFDerivAt (cMod S D γ θtip j) L Q
+h : HasDerivWithinAt (cMod S D γ θtip j ∘ P) (L (modField S D γ θtip Q)) s τ
+hL : L = fderiv ℝ (cMod S D γ θtip j) Q
+a : ℝ := AMod S D γ θtip Q 0
+b : ℝ := AMod S D γ θtip Q 1
+β : ℝ := AMod S D γ θtip Q 2
+⊢ AMod S D γ θtip Q 0 = a ∨ Q.2.1 = 0
+
+case snd.snd.fst
+S : Shrinker
+D : SlowData
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+hγ : IsCDF I γ
+hsym : SymAbout I γ θtip
+htip : SigmaTipBox S
+hf3 : Continuous D.f3
+P : ℝ → P4
+s : Set ℝ
+τ : ℝ
+j : Fin 3
+Q : P4 := P τ
+hP : Q ∈ OMod S D I γ θtip
+hd : HasDerivWithinAt P (modField S D γ θtip Q) s τ
+hQ : Q = P τ
+L : P4 →L[ℝ] ℝ := fderiv ℝ (cMod S D γ θtip j) Q
+hc : HasFDerivAt (cMod S D γ θtip j) L Q
+h : HasDerivWithinAt (cMod S D γ θtip j ∘ P) (L (modField S D γ θtip Q)) s τ
+hL : L = fderiv ℝ (cMod S D γ θtip j) Q
+a : ℝ := AMod S D γ θtip Q 0
+b : ℝ := AMod S D γ θtip Q 1
+β : ℝ := AMod S D γ θtip Q 2
+⊢ AMod S D γ θtip Q 1 = b ∨ Q.2.1 = 0
+
+case snd.snd.snd
+S : Shrinker
+D : SlowData
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+hγ : IsCDF I γ
+hsym : SymAbout I γ θtip
+htip : SigmaTipBox S
+hf3 : Continuous D.f3
+P : ℝ → P4
+s : Set ℝ
+τ : ℝ
+j : Fin 3
+Q : P4 := P τ
+hP : Q ∈ OMod S D I γ θtip
+hd : HasDerivWithinAt P (modField S D γ θtip Q) s τ
+hQ : Q = P τ
+L : P4 →L[ℝ] ℝ := fderiv ℝ (cMod S D γ θtip j) Q
+hc : HasFDerivAt (cMod S D γ θtip j) L Q
+h : HasDerivWithinAt (cMod S D γ θtip j ∘ P) (L (modField S D γ θtip Q)) s τ
+hL : L = fderiv ℝ (cMod S D γ θtip j) Q
+a : ℝ := AMod S D γ θtip Q 0
+b : ℝ := AMod S D γ θtip Q 1
+β : ℝ := AMod S D γ θtip Q 2
+⊢ AMod S D γ θtip Q 2 = β
+CWFlow/Hairclip/U1P/ModA.lean:227:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  L (modField S D γ θtip Q)
+in the target expression
+  Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+
+case e'_4
+S : Shrinker
+D : SlowData
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+hγ : IsCDF I γ
+hsym : SymAbout I γ θtip
+htip : SigmaTipBox S
+hf3 : Continuous D.f3
+P : ℝ → P4
+s : Set ℝ
+τ : ℝ
+j : Fin 3
+Q : P4 := P τ
+hP : Q ∈ OMod S D I γ θtip
+hd : HasDerivWithinAt P (modField S D γ θtip Q) s τ
+hQ : Q = P τ
+L : P4 →L[ℝ] ℝ := fderiv ℝ (cMod S D γ θtip j) Q
+hc : HasFDerivAt (cMod S D γ θtip j) L Q
+h : HasDerivWithinAt (cMod S D γ θtip j ∘ P) (L (modField S D γ θtip Q)) s τ
+hL : L = fderiv ℝ (cMod S D γ θtip j) Q
+a : ℝ := AMod S D γ θtip Q 0
+b : ℝ := AMod S D γ θtip Q 1
+β : ℝ := AMod S D γ θtip Q 2
+hv :
+  modField S D γ θtip Q = Q.2.1 ^ 4 • eT + (-(1 / 4 - a) * Q.2.1) • eL + -(Q.2.1 * b) • eX + (D.lamt * Q.2.2.2 + β) • eA
+hLv :
+  L (modField S D γ θtip Q) =
+    Q.2.1 ^ 4 * L eT + -(1 / 4 - a) * Q.2.1 * L eL + -(Q.2.1 * b) * L eX + (D.lamt * Q.2.2.2 + β) * L eA
+hunit : IsUnit (mMod S D γ θtip Q)ᵀ.det
+hx : (mMod S D γ θtip Q)ᵀ *ᵥ AMod S D γ θtip Q = -rMod S D γ θtip Q
+hxj :
+  Q.2.1 * (fderiv ℝ (cMod S D γ θtip j) Q) eL * AMod S D γ θtip Q 0 +
+        -(Q.2.1 * (fderiv ℝ (cMod S D γ θtip j) Q) eX) * AMod S D γ θtip Q 1 +
+      (fderiv ℝ (cMod S D γ θtip j) Q) eA * AMod S D γ θtip Q 2 =
+    -(Q.2.1 ^ 4 * (fderiv ℝ (cMod S D γ θtip j) Q) eT - Q.2.1 / 4 * (fderiv ℝ (cMod S D γ θtip j) Q) eL +
+        D.lamt * Q.2.2.2 * (fderiv ℝ (cMod S D γ θtip j) Q) eA)
+⊢ Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+'CWFlow.Hairclip.U1P.modulation_a_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/ModA.lean:240:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.modulation_a_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.modulation_a_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/U1P/ModA.lean: rc=1 killed=False time=20s lowest_commit=14363MB
+# end 2026-11-28T18:12:31-08:00 source sha256 at end=1a091c9025d78f92bd147be3607189ab0dcfd22dc5cdddc6af7b227cdca7f50e

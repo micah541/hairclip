@@ -1,0 +1,111 @@
+CWFlow/Hairclip/ModM/NlPairIBP2.lean:40:10: error: Ambiguous term
+  integral_const_mul
+Possible interpretations:
+  intervalIntegral.integral_const_mul : ∀ (r : ?m.108) (f : ℝ → ?m.108),
+    ∫ (x : ℝ) in ?m.109..?m.110, r * f x ∂?m.111 = r * ∫ (x : ℝ) in ?m.109..?m.110, f x ∂?m.111
+  
+  MeasureTheory.integral_const_mul : ∀ (r : ?m.111) (f : ?m.108 → ?m.111),
+    ∫ (a : ?m.108), r * f a ∂?m.110 = r * ∫ (a : ?m.108), f a ∂?m.110
+CWFlow/Hairclip/ModM/NlPairIBP2.lean:116:56: error: Application type mismatch: The argument
+  ContinuousAt.prodMk (cont_CCof S D hΨ hx) (ContinuousAt.prodMk w0 w1')
+has type
+  ContinuousAt (fun x => (CCof S D Ψ ?m.662 x, w x, deriv w x)) x
+but is expected to have type
+  ContinuousAt (Prod.mk (CCof S D Ψ α x)) (w x, deriv w x)
+in the application
+  ContinuousAt.comp (ContDiffAt.continuousAt hd)
+    (ContinuousAt.prodMk (cont_CCof S D hΨ hx) (ContinuousAt.prodMk w0 w1'))
+CWFlow/Hairclip/ModM/NlPairIBP2.lean:121:56: error: Application type mismatch: The argument
+  ContinuousAt.prodMk (cont_cY S D hΨ hx) (ContinuousAt.prodMk w0 w1')
+has type
+  ContinuousAt (fun x => (cY S D Ψ ?m.736 x, w x, deriv w x)) x
+but is expected to have type
+  ContinuousAt (Prod.mk (cY S D Ψ α x)) (w x, deriv w x)
+in the application
+  ContinuousAt.comp (ContDiffAt.continuousAt hd) (ContinuousAt.prodMk (cont_cY S D hΨ hx) (ContinuousAt.prodMk w0 w1'))
+CWFlow/Hairclip/ModM/NlPairIBP2.lean:100:33: warning: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [iteratedDeriv_zero] at g1 g2 g3 g4 g21 g31 g32 g41 g42 g43
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ModM/NlPairIBP2.lean:135:80: warning: Variable name `w` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/ModM/NlPairIBP2.lean:159:4: error: don't know how to synthesize implicit argument `w`
+  @al_state S D α C hT hag (?m.523 x hx) x hx hα (w x) (hwb x hx)
+context:
+S : Shrinker
+D : SlowData
+B Bf : Finset ℝ
+C : E02C
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hf : F3Reg D Bf
+hT : NumE0T S D C
+hag : 6 * (1 - C.AG_MIN) < 1
+α : ℝ
+w : ℝ → ℝ
+S0 S1 S2 S3 : ℝ
+hr : EIReg D B w
+a✝¹ : E02Tip w
+a✝ : Constraints S D w
+i : Fin 3
+hα : |α| ≤ 5e-4
+hcore : ∀ x ∈ Icc 0 S.xChi0, |w x| ≤ 2e-2 ∧ |deriv w x| ≤ 2e-2
+hstrip : StripSup S w S0 S1 S2 S3
+hS0 : S0 ≤ 2e-2
+hX0 : 0 ≤ S.xChi1
+hX60 : S.xChi1 ≤ 60
+h1x : 1 ≤ S.xChi0
+h01 : S.xChi0 ≤ S.xChi1
+hsub : Icc 0 S.xChi1 ⊆ Ioo (-1) 61
+hXI : S.xChi1 ∈ Ioo (-1) 61
+hwb : ∀ x ∈ Icc 0 S.xChi1, |w x| < 1 / 40
+x : ℝ
+hx : x ∈ Icc 0 S.xChi1
+⊢ ℝ → ℝ
+CWFlow/Hairclip/ModM/NlPairIBP2.lean:144:72: error: unsolved goals
+S : Shrinker
+D : SlowData
+B Bf : Finset ℝ
+C : E02C
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hf : F3Reg D Bf
+hT : NumE0T S D C
+hag : 6 * (1 - C.AG_MIN) < 1
+α : ℝ
+w : ℝ → ℝ
+S0 S1 S2 S3 : ℝ
+hr : EIReg D B w
+a✝¹ : E02Tip w
+a✝ : Constraints S D w
+i : Fin 3
+hα : |α| ≤ 5e-4
+hcore : ∀ x ∈ Icc 0 S.xChi0, |w x| ≤ 2e-2 ∧ |deriv w x| ≤ 2e-2
+hstrip : StripSup S w S0 S1 S2 S3
+hS0 : S0 ≤ 2e-2
+hX0 : 0 ≤ S.xChi1
+hX60 : S.xChi1 ≤ 60
+h1x : 1 ≤ S.xChi0
+h01 : S.xChi0 ≤ S.xChi1
+hsub : Icc 0 S.xChi1 ⊆ Ioo (-1) 61
+hXI : S.xChi1 ∈ Ioo (-1) 61
+hwb : ∀ x ∈ Icc 0 S.xChi1, |w x| < 1 / 40
+⊢ IntervalIntegrable (fun x => w x * Lam S D (PsiI S D i) α x) volume 0 S.xChi1 ∧
+    IntervalIntegrable (fun x => QR S D (PsiI S D i) α x (w x) (deriv w x) (iteratedDeriv 2 w x)) volume 0 S.xChi1 ∧
+      PsiPair S D i α w =
+        (∫ (x : ℝ) in 0..S.xChi1, w x * Lam S D (PsiI S D i) α x) +
+          ∫ (x : ℝ) in 0..S.xChi1, QR S D (PsiI S D i) α x (w x) (deriv w x) (iteratedDeriv 2 w x)
+'CWFlow.Hairclip.ModM.nlIBP_hair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairIBP2.lean:221:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.nlIBP_hair' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.nlIBP_hair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/NlPairIBP2.lean: rc=1 killed=False time=20s lowest_commit=14106MB

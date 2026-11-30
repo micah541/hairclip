@@ -1,0 +1,19 @@
+== 2026-11-25T06:24:10-08:00 K6 compile CWFlow/Hairclip/K6/HairWeight.lean run 1
+sha256_start c6cbe35a7942d893d25d725f427d86e3bfcf7adb86bc22ec7badba39d3cbc185
+CWFlow.Hairclip.K6.HairWeight	4140 modules	2878 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=9 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+token scan: 0 hits
+CWFlow/Hairclip/K6/HairWeight.lean:50:39: error: `simp` made no progress
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/K6/HairWeight.lean:124:23: error: unsolved goals
+x : ℝ
+h : HasDerivAt (fun x => Real.exp ((-psi) x)) (Real.exp ((-psi) x) * -dpsi x) x
+⊢ -(Real.exp ((-psi) x) * dpsi x) = -(dpsi x * Real.exp (-psi x))
+
+== CWFlow/Hairclip/K6/HairWeight.lean: rc=1 killed=False time=20s lowest_commit=457MB
+sha256_end c6cbe35a7942d893d25d725f427d86e3bfcf7adb86bc22ec7badba39d3cbc185
+== 2026-11-25T06:24:30-08:00 done

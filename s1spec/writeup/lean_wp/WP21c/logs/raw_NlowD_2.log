@@ -1,0 +1,402 @@
+CWFlow/Hairclip/EI2/NlowD.lean:95:32: warning: Unused tactic linter: `fun_prop` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/EI2/NlowD.lean:95:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/EI2/NlowD.lean:100:32: warning: Unused tactic linter: `fun_prop` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/EI2/NlowD.lean:100:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/EI2/NlowD.lean:104:32: warning: Unused tactic linter: `fun_prop` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/EI2/NlowD.lean:104:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/EI2/NlowD.lean:319:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Dtot FlowC (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2) (u0d D α x 3)
+    (u0d D α x 4) (u0d D α x 5)
+in the target expression
+  (atBa S D d010C α x (w x) (deriv w x) + atBb S D d010C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 3 w x +
+                atB S D d010C α x (w x) (deriv w x) * iteratedDeriv (3 + 1) w x +
+              ((atBa S D d100C α x (w x) (deriv w x) + atBb S D d100C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 2 w x +
+                atB S D d100C α x (w x) (deriv w x) * iteratedDeriv (2 + 1) w x) +
+            ((atBa S D d200C α x (w x) (deriv w x) + atBb S D d200C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                iteratedDeriv 2 w x ^ 2 +
+              atB S D d200C α x (w x) (deriv w x) * (↑2 * iteratedDeriv 2 w x ^ (2 - 1) * iteratedDeriv (2 + 1) w x)) +
+          (((atBa S D d110C α x (w x) (deriv w x) + atBb S D d110C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 2 w x +
+                atB S D d110C α x (w x) (deriv w x) * iteratedDeriv (2 + 1) w x) *
+              iteratedDeriv 3 w x +
+            ((fun y => atB S D d110C α y (w y) (deriv w y)) * iteratedDeriv 2 w) x * iteratedDeriv (3 + 1) w x) +
+        ((atBa S D d300C α x (w x) (deriv w x) + atBb S D d300C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+            iteratedDeriv 2 w x ^ 3 +
+          atB S D d300C α x (w x) (deriv w x) * (↑3 * iteratedDeriv 2 w x ^ (3 - 1) * iteratedDeriv (2 + 1) w x)) +
+      (pd FlowC
+                                (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                                  (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                                0 *
+                              S.m x +
+                            pd FlowC
+                                (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                                  (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                                1 *
+                              (S.p x / 4) +
+                          pd FlowC
+                              (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                                (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                              2 *
+                            -(S.k x * S.q x) +
+                        pd FlowC
+                            (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                              (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                            3 *
+                          (1 + S.k x * S.p x) +
+                      pd FlowC
+                          (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                            (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                          4 *
+                        (u0d D α x 1 + deriv w x) +
+                    pd FlowC
+                        (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                          (u0d D α x 3) (u0d D α x 4))
+                        5 *
+                      (u0d D α x 2 + iteratedDeriv 2 w x) +
+                  pd FlowC
+                      (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                        (u0d D α x 3) (u0d D α x 4))
+                      6 *
+                    u0d D α x 3 +
+                pd FlowC
+                    (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                      (u0d D α x 3) (u0d D α x 4))
+                    7 *
+                  u0d D α x 4 +
+              pd FlowC
+                  (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                    (u0d D α x 3) (u0d D α x 4))
+                  8 *
+                u0d D α x 5 -
+            Dtot FlowC (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0) (u0d D α x 1) (u0d D α x 2) (u0d D α x 3)
+              (u0d D α x 4) (u0d D α x 5) -
+          (c0p (S.k x) (S.m x) (S.p x) (S.q x) * w x + c0 (S.k x) (S.m x) (S.p x) * deriv w x) +
+        (l1p (S.k x) (S.m x) (S.p x) * deriv w x + l1 (S.k x) (S.m x) (S.q x) * iteratedDeriv 2 w x)) =
+    (atBa S D d010C α x (w x) (deriv w x) + atBb S D d010C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 3 w x +
+                atB S D d010C α x (w x) (deriv w x) * iteratedDeriv 4 w x +
+              ((atBa S D d100C α x (w x) (deriv w x) + atBb S D d100C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 2 w x +
+                atB S D d100C α x (w x) (deriv w x) * iteratedDeriv 3 w x) +
+            ((atBa S D d200C α x (w x) (deriv w x) + atBb S D d200C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                iteratedDeriv 2 w x ^ 2 +
+              atB S D d200C α x (w x) (deriv w x) * (2 * iteratedDeriv 2 w x * iteratedDeriv 3 w x)) +
+          ((atBa S D d110C α x (w x) (deriv w x) + atBb S D d110C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+              (iteratedDeriv 2 w x * iteratedDeriv 3 w x) +
+            atB S D d110C α x (w x) (deriv w x) *
+              (iteratedDeriv 3 w x * iteratedDeriv 3 w x + iteratedDeriv 2 w x * iteratedDeriv 4 w x)) +
+        ((atBa S D d300C α x (w x) (deriv w x) + atBb S D d300C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+            iteratedDeriv 2 w x ^ 3 +
+          atB S D d300C α x (w x) (deriv w x) * (3 * iteratedDeriv 2 w x ^ 2 * iteratedDeriv 3 w x)) +
+      ((pd FlowC
+              (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                (u0d D α x 3) (u0d D α x 4))
+              5 +
+            l1 (S.k x) (S.m x) (S.q x)) *
+          iteratedDeriv 2 w x +
+        (∑ i,
+                pd FlowC
+                    (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                      (u0d D α x 3) (u0d D α x 4))
+                    i *
+                  ![S.m x, S.p x / 4, -(S.k x * S.q x), 1 + S.k x * S.p x, u0d D α x 1 + deriv w x, u0d D α x 2,
+                      u0d D α x 3, u0d D α x 4, u0d D α x 5]
+                    i -
+              Dtot FlowC (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0) (u0d D α x 1) (u0d D α x 2) (u0d D α x 3)
+                (u0d D α x 4) (u0d D α x 5) -
+            c0p (S.k x) (S.m x) (S.p x) (S.q x) * w x +
+          (l1p (S.k x) (S.m x) (S.p x) - c0 (S.k x) (S.m x) (S.p x)) * deriv w x))
+
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+α : ℝ
+w : ℝ → ℝ
+hr : EIReg D B w
+x : ℝ
+hx : x ∈ Ioo xIR0 xOR1
+hB : x ∉ B
+hal : 1 - S.k x * (u0d D α x 0 + w x) ≠ 0
+hal0 : 1 - S.k x * u0d D α x 0 ≠ 0
+hxI : x ∈ Icc xIR0 xOR1
+hO : x ∈ EI.O61
+hv : 1 - (fun i => gU S D α w i x) 0 * (fun i => gU S D α w i x) 4 ≠ 0
+hv0 : 1 - (fun i => g0 S D α i x) 0 * (fun i => g0 S D α i x) 4 ≠ 0
+h010 :
+  HasDerivAt (fun y => atB S D d010C α y (w y) (deriv w y))
+    (atBa S D d010C α x (w x) (deriv w x) + atBb S D d010C α x (w x) (deriv w x) * iteratedDeriv 2 w x) x
+h100 :
+  HasDerivAt (fun y => atB S D d100C α y (w y) (deriv w y))
+    (atBa S D d100C α x (w x) (deriv w x) + atBb S D d100C α x (w x) (deriv w x) * iteratedDeriv 2 w x) x
+h200 :
+  HasDerivAt (fun y => atB S D d200C α y (w y) (deriv w y))
+    (atBa S D d200C α x (w x) (deriv w x) + atBb S D d200C α x (w x) (deriv w x) * iteratedDeriv 2 w x) x
+h110 :
+  HasDerivAt (fun y => atB S D d110C α y (w y) (deriv w y))
+    (atBa S D d110C α x (w x) (deriv w x) + atBb S D d110C α x (w x) (deriv w x) * iteratedDeriv 2 w x) x
+h300 :
+  HasDerivAt (fun y => atB S D d300C α y (w y) (deriv w y))
+    (atBa S D d300C α x (w x) (deriv w x) + atBb S D d300C α x (w x) (deriv w x) * iteratedDeriv 2 w x) x
+hFU :
+  HasDerivAt (fun y => U9 FlowC fun i => gU S D α w i y)
+    (∑ i,
+      pd FlowC (fun i => gU S D α w i x) i *
+        ![S.m x, S.p x / 4, -(S.k x * S.q x), 1 + S.k x * S.p x, u0d D α x 1 + deriv w x,
+            u0d D α x 2 + iteratedDeriv 2 w x, u0d D α x 3, u0d D α x 4, u0d D α x 5]
+          i)
+    x
+hF0 :
+  HasDerivAt (fun y => U9 FlowC fun i => g0 S D α i y)
+    (Dtot FlowC (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0) (u0d D α x 1) (u0d D α x 2) (u0d D α x 3) (u0d D α x 4)
+      (u0d D α x 5))
+    x
+hw0 : HasDerivAt w (deriv w x) x
+hw1 : HasDerivAt (deriv w) (iteratedDeriv 2 w x) x
+hw2 : HasDerivAt (iteratedDeriv 2 w) (iteratedDeriv (2 + 1) w x) x
+hw3 : HasDerivAt (iteratedDeriv 3 w) (iteratedDeriv (3 + 1) w x) x
+hc0 : HasDerivAt (fun y => c0 (S.k y) (S.m y) (S.p y)) (c0p (S.k x) (S.m x) (S.p x) (S.q x)) x
+hl1 : HasDerivAt (fun y => l1 (S.k y) (S.m y) (S.q y)) (l1p (S.k x) (S.m x) (S.p x)) x
+hall :
+  HasDerivAt
+    ((fun y => atB S D d010C α y (w y) (deriv w y)) * iteratedDeriv 3 w +
+              (fun y => atB S D d100C α y (w y) (deriv w y)) * iteratedDeriv 2 w +
+            (fun y => atB S D d200C α y (w y) (deriv w y)) * iteratedDeriv 2 w ^ 2 +
+          (fun y => atB S D d110C α y (w y) (deriv w y)) * iteratedDeriv 2 w * iteratedDeriv 3 w +
+        (fun y => atB S D d300C α y (w y) (deriv w y)) * iteratedDeriv 2 w ^ 3 +
+      (((fun y => U9 FlowC fun i => gU S D α w i y) - fun y => U9 FlowC fun i => g0 S D α i y) -
+          (fun y => c0 (S.k y) (S.m y) (S.p y)) * w +
+        (fun y => l1 (S.k y) (S.m y) (S.q y)) * deriv w))
+    ((atBa S D d010C α x (w x) (deriv w x) + atBb S D d010C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 3 w x +
+                atB S D d010C α x (w x) (deriv w x) * iteratedDeriv (3 + 1) w x +
+              ((atBa S D d100C α x (w x) (deriv w x) + atBb S D d100C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 2 w x +
+                atB S D d100C α x (w x) (deriv w x) * iteratedDeriv (2 + 1) w x) +
+            ((atBa S D d200C α x (w x) (deriv w x) + atBb S D d200C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                (iteratedDeriv 2 w ^ 2) x +
+              atB S D d200C α x (w x) (deriv w x) * (↑2 * iteratedDeriv 2 w x ^ (2 - 1) * iteratedDeriv (2 + 1) w x)) +
+          (((atBa S D d110C α x (w x) (deriv w x) + atBb S D d110C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 2 w x +
+                atB S D d110C α x (w x) (deriv w x) * iteratedDeriv (2 + 1) w x) *
+              iteratedDeriv 3 w x +
+            ((fun y => atB S D d110C α y (w y) (deriv w y)) * iteratedDeriv 2 w) x * iteratedDeriv (3 + 1) w x) +
+        ((atBa S D d300C α x (w x) (deriv w x) + atBb S D d300C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+            (iteratedDeriv 2 w ^ 3) x +
+          atB S D d300C α x (w x) (deriv w x) * (↑3 * iteratedDeriv 2 w x ^ (3 - 1) * iteratedDeriv (2 + 1) w x)) +
+      (∑ i,
+              pd FlowC (fun i => gU S D α w i x) i *
+                ![S.m x, S.p x / 4, -(S.k x * S.q x), 1 + S.k x * S.p x, u0d D α x 1 + deriv w x,
+                    u0d D α x 2 + iteratedDeriv 2 w x, u0d D α x 3, u0d D α x 4, u0d D α x 5]
+                  i -
+            Dtot FlowC (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0) (u0d D α x 1) (u0d D α x 2) (u0d D α x 3)
+              (u0d D α x 4) (u0d D α x 5) -
+          (c0p (S.k x) (S.m x) (S.p x) (S.q x) * w x + c0 (S.k x) (S.m x) (S.p x) * deriv w x) +
+        (l1p (S.k x) (S.m x) (S.p x) * deriv w x + l1 (S.k x) (S.m x) (S.q x) * iteratedDeriv 2 w x)))
+    x
+e :
+  NlowAt S D α w = fun y =>
+    atB S D d010C α y (w y) (deriv w y) * iteratedDeriv 3 w y +
+              atB S D d100C α y (w y) (deriv w y) * iteratedDeriv 2 w y +
+            atB S D d200C α y (w y) (deriv w y) * iteratedDeriv 2 w y ^ 2 +
+          atB S D d110C α y (w y) (deriv w y) * iteratedDeriv 2 w y * iteratedDeriv 3 w y +
+        atB S D d300C α y (w y) (deriv w y) * iteratedDeriv 2 w y ^ 3 +
+      (((U9 FlowC fun i => gU S D α w i y) - U9 FlowC fun i => g0 S D α i y) - c0 (S.k y) (S.m y) (S.p y) * w y +
+        l1 (S.k y) (S.m y) (S.q y) * deriv w y)
+hFUv :
+  DifferentiableAt ℝ (U9 FlowC)
+    (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2) (u0d D α x 3)
+      (u0d D α x 4))
+eD :
+  Dtot FlowC (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2) (u0d D α x 3)
+      (u0d D α x 4) (u0d D α x 5) =
+    pd FlowC
+                        (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                          (u0d D α x 3) (u0d D α x 4))
+                        0 *
+                      S.m x +
+                    pd FlowC
+                        (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                          (u0d D α x 3) (u0d D α x 4))
+                        1 *
+                      (S.p x / 4) +
+                  pd FlowC
+                      (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                        (u0d D α x 3) (u0d D α x 4))
+                      2 *
+                    -(S.k x * S.q x) +
+                pd FlowC
+                    (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                      (u0d D α x 3) (u0d D α x 4))
+                    3 *
+                  (1 + S.k x * S.p x) +
+              pd FlowC
+                  (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                    (u0d D α x 3) (u0d D α x 4))
+                  4 *
+                (u0d D α x 1 + deriv w x) +
+            pd FlowC
+                (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                  (u0d D α x 3) (u0d D α x 4))
+                5 *
+              u0d D α x 2 +
+          pd FlowC
+              (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                (u0d D α x 3) (u0d D α x 4))
+              6 *
+            u0d D α x 3 +
+        pd FlowC
+            (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+              (u0d D α x 3) (u0d D α x 4))
+            7 *
+          u0d D α x 4 +
+      pd FlowC
+          (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2) (u0d D α x 3)
+            (u0d D α x 4))
+          8 *
+        u0d D α x 5
+eB :
+  dU1 FlowC (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2) (u0d D α x 3)
+      (u0d D α x 4) =
+    pd FlowC
+      (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2) (u0d D α x 3)
+        (u0d D α x 4))
+      5
+eA1 :
+  atB S D A1C α x (w x) (deriv w x) =
+    pd FlowC
+        (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2) (u0d D α x 3)
+          (u0d D α x 4))
+        5 +
+      l1 (S.k x) (S.m x) (S.q x)
+eDa :
+  atBa S D FlowC α x (w x) (deriv w x) =
+    Dtot FlowC (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2) (u0d D α x 3)
+      (u0d D α x 4) (u0d D α x 5)
+⊢ (atBa S D d010C α x (w x) (deriv w x) + atBb S D d010C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 3 w x +
+                atB S D d010C α x (w x) (deriv w x) * iteratedDeriv (3 + 1) w x +
+              ((atBa S D d100C α x (w x) (deriv w x) + atBb S D d100C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 2 w x +
+                atB S D d100C α x (w x) (deriv w x) * iteratedDeriv (2 + 1) w x) +
+            ((atBa S D d200C α x (w x) (deriv w x) + atBb S D d200C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                iteratedDeriv 2 w x ^ 2 +
+              atB S D d200C α x (w x) (deriv w x) * (↑2 * iteratedDeriv 2 w x ^ (2 - 1) * iteratedDeriv (2 + 1) w x)) +
+          (((atBa S D d110C α x (w x) (deriv w x) + atBb S D d110C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 2 w x +
+                atB S D d110C α x (w x) (deriv w x) * iteratedDeriv (2 + 1) w x) *
+              iteratedDeriv 3 w x +
+            ((fun y => atB S D d110C α y (w y) (deriv w y)) * iteratedDeriv 2 w) x * iteratedDeriv (3 + 1) w x) +
+        ((atBa S D d300C α x (w x) (deriv w x) + atBb S D d300C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+            iteratedDeriv 2 w x ^ 3 +
+          atB S D d300C α x (w x) (deriv w x) * (↑3 * iteratedDeriv 2 w x ^ (3 - 1) * iteratedDeriv (2 + 1) w x)) +
+      (pd FlowC
+                                (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                                  (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                                0 *
+                              S.m x +
+                            pd FlowC
+                                (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                                  (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                                1 *
+                              (S.p x / 4) +
+                          pd FlowC
+                              (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                                (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                              2 *
+                            -(S.k x * S.q x) +
+                        pd FlowC
+                            (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                              (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                            3 *
+                          (1 + S.k x * S.p x) +
+                      pd FlowC
+                          (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                            (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                          4 *
+                        (u0d D α x 1 + deriv w x) +
+                    pd FlowC
+                        (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                          (u0d D α x 3) (u0d D α x 4))
+                        5 *
+                      (u0d D α x 2 + iteratedDeriv 2 w x) +
+                  pd FlowC
+                      (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                        (u0d D α x 3) (u0d D α x 4))
+                      6 *
+                    u0d D α x 3 +
+                pd FlowC
+                    (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                      (u0d D α x 3) (u0d D α x 4))
+                    7 *
+                  u0d D α x 4 +
+              pd FlowC
+                  (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                    (u0d D α x 3) (u0d D α x 4))
+                  8 *
+                u0d D α x 5 -
+            Dtot FlowC (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0) (u0d D α x 1) (u0d D α x 2) (u0d D α x 3)
+              (u0d D α x 4) (u0d D α x 5) -
+          (c0p (S.k x) (S.m x) (S.p x) (S.q x) * w x + c0 (S.k x) (S.m x) (S.p x) * deriv w x) +
+        (l1p (S.k x) (S.m x) (S.p x) * deriv w x + l1 (S.k x) (S.m x) (S.q x) * iteratedDeriv 2 w x)) =
+    (atBa S D d010C α x (w x) (deriv w x) + atBb S D d010C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 3 w x +
+                atB S D d010C α x (w x) (deriv w x) * iteratedDeriv 4 w x +
+              ((atBa S D d100C α x (w x) (deriv w x) + atBb S D d100C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                  iteratedDeriv 2 w x +
+                atB S D d100C α x (w x) (deriv w x) * iteratedDeriv 3 w x) +
+            ((atBa S D d200C α x (w x) (deriv w x) + atBb S D d200C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+                iteratedDeriv 2 w x ^ 2 +
+              atB S D d200C α x (w x) (deriv w x) * (2 * iteratedDeriv 2 w x * iteratedDeriv 3 w x)) +
+          ((atBa S D d110C α x (w x) (deriv w x) + atBb S D d110C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+              (iteratedDeriv 2 w x * iteratedDeriv 3 w x) +
+            atB S D d110C α x (w x) (deriv w x) *
+              (iteratedDeriv 3 w x * iteratedDeriv 3 w x + iteratedDeriv 2 w x * iteratedDeriv 4 w x)) +
+        ((atBa S D d300C α x (w x) (deriv w x) + atBb S D d300C α x (w x) (deriv w x) * iteratedDeriv 2 w x) *
+            iteratedDeriv 2 w x ^ 3 +
+          atB S D d300C α x (w x) (deriv w x) * (3 * iteratedDeriv 2 w x ^ 2 * iteratedDeriv 3 w x)) +
+      ((pd FlowC
+              (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                (u0d D α x 3) (u0d D α x 4))
+              5 +
+            l1 (S.k x) (S.m x) (S.q x)) *
+          iteratedDeriv 2 w x +
+        (∑ i,
+                pd FlowC
+                    (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                      (u0d D α x 3) (u0d D α x 4))
+                    i *
+                  ![S.m x, S.p x / 4, -(S.k x * S.q x), 1 + S.k x * S.p x, u0d D α x 1 + deriv w x, u0d D α x 2,
+                      u0d D α x 3, u0d D α x 4, u0d D α x 5]
+                    i -
+              Dtot FlowC (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0) (u0d D α x 1) (u0d D α x 2) (u0d D α x 3)
+                (u0d D α x 4) (u0d D α x 5) -
+            c0p (S.k x) (S.m x) (S.p x) (S.q x) * w x +
+          (l1p (S.k x) (S.m x) (S.p x) - c0 (S.k x) (S.m x) (S.p x)) * deriv w x))
+CWFlow/Hairclip/EI2/NlowD.lean:318:48: warning: This simp argument is unused:
+  iteratedDeriv_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [r9, Matrix.cons_val, Pi.pow_apply] at eD ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.EI2.hasDerivAt_NlowD' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/NlowD.lean:328:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.hasDerivAt_NlowD' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.hasDerivAt_NlowD' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI2/NlowD.lean: rc=1 killed=False time=20s lowest_commit=14670MB

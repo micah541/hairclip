@@ -1,0 +1,114 @@
+== 2026-11-25T06:28:35-08:00 K6 compile CWFlow/Hairclip/K6/T1.lean run 2
+sha256_start 6d1711d11bc05d832cad047101b44a4133cf915deb1781b5460be72441825ed6
+CWFlow.Hairclip.K6.T1	4134 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+token scan: 0 hits
+CWFlow/Hairclip/K6/T1.lean:53:14: warning: Unused tactic linter: `(try simp only [Pi.add_apply])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/K6/T1.lean:78:13: error: unsolved goals
+a b : ℝ
+B : Finset ℝ
+W P1 P2 P3 P4 a2 a2' a2'' a1 a1' a0 v0 v1 v2 v3 v4 : ℝ → ℝ
+hab : a ≤ b
+hW : WJet4 a b W P1 P2 P3 P4
+ha2 : C1J a b a2 a2'
+ha2' : C1J a b a2' a2''
+ha1 : C1J a b a1 a1'
+ha0 : ContinuousOn a0 (Icc a b)
+hv : Jet4 a b B v0 v1 v2 v3 v4
+h0a : v0 a = 0
+h1a : v1 a = 0
+h0b : v0 b = 0
+h1b : v1 b = 0
+cW : ContinuousOn W (Icc a b)
+cP1 : ContinuousOn P1 (Icc a b)
+cP2 : ContinuousOn P2 (Icc a b)
+cP3 : ContinuousOn P3 (Icc a b)
+cP4 : ContinuousOn P4 (Icc a b)
+ca2 : ContinuousOn a2 (Icc a b)
+ca2' : ContinuousOn a2' (Icc a b)
+ca2'' : ContinuousOn a2'' (Icc a b)
+ca1 : ContinuousOn a1 (Icc a b)
+ca1' : ContinuousOn a1' (Icc a b)
+c0 : ContinuousOn v0 (Icc a b)
+c2 : ContinuousOn v2 (Icc a b)
+ii : ∀ {h : ℝ → ℝ}, ContinuousOn h (Icc a b) → IntervalIntegrable h volume a b
+i1 : IntervalIntegrable (fun x => W x * v2 x ^ 2) volume a b
+i2 :
+  IntervalIntegrable
+    (fun x => W x * mu1Form (P1 x) (P2 x) (P3 x) (P4 x) (a2 x) (a2' x) (a2'' x) (a1 x) (a1' x) (a0 x) * v0 x ^ 2) volume
+    a b
+i3 :
+  IntervalIntegrable
+    (fun x =>
+      -(1 / 2) * (W x * v2 x ^ 2) -
+          W x * mu1Form (P1 x) (P2 x) (P3 x) (P4 x) (a2 x) (a2' x) (a2'' x) (a1 x) (a1' x) (a0 x) * v0 x ^ 2 -
+        1 / 2 * (W x * (v2 x + (2 * (P1 x ^ 2 - P2 x) - a2 x) * v0 x) ^ 2))
+    volume a b
+⊢ (-(1 / 2) * ∫ (x : ℝ) in a..b, W x * v2 x ^ 2) -
+      ∫ (x : ℝ) in a..b,
+        W x * mu1Form (P1 x) (P2 x) (P3 x) (P4 x) (a2 x) (a2' x) (a2'' x) (a1 x) (a1' x) (a0 x) * v0 x ^ 2 =
+    -(1 / 2) *
+      ∫ (x : ℝ) in a..b,
+        W x * v2 x ^ 2 -
+          ∫ (x : ℝ) in a..b,
+            W x * mu1Form (P1 x) (P2 x) (P3 x) (P4 x) (a2 x) (a2' x) (a2'' x) (a1 x) (a1' x) (a0 x) * v0 x ^ 2
+CWFlow/Hairclip/K6/T1.lean:105:2: error: linarith failed to find a contradiction
+a b MU : ℝ
+B : Finset ℝ
+W P1 P2 P3 P4 a2 a2' a2'' a1 a1' a0 v0 v1 v2 v3 v4 : ℝ → ℝ
+hab : a ≤ b
+hW : WJet4 a b W P1 P2 P3 P4
+ha2 : C1J a b a2 a2'
+ha2' : C1J a b a2' a2''
+ha1 : C1J a b a1 a1'
+ha0 : ContinuousOn a0 (Icc a b)
+hv : Jet4 a b B v0 v1 v2 v3 v4
+h0a : v0 a = 0
+h1a : v1 a = 0
+h0b : v0 b = 0
+h1b : v1 b = 0
+hmu : ∀ x ∈ Icc a b, MU ≤ mu1Form (P1 x) (P2 x) (P3 x) (P4 x) (a2 x) (a2' x) (a2'' x) (a1 x) (a1' x) (a0 x)
+h :
+  ∫ (x : ℝ) in a..b, W x * v0 x * (-v4 x + a2 x * v2 x + a1 x * v1 x + a0 x * v0 x) ≤
+    -(1 / 2) *
+      ∫ (x : ℝ) in a..b,
+        W x * v2 x ^ 2 -
+          ∫ (x : ℝ) in a..b,
+            W x * mu1Form (P1 x) (P2 x) (P3 x) (P4 x) (a2 x) (a2' x) (a2'' x) (a1 x) (a1' x) (a0 x) * v0 x ^ 2
+hW0 : ∀ x ∈ Icc a b, 0 ≤ W x
+cW : ContinuousOn W (Icc a b)
+cP1 : ContinuousOn P1 (Icc a b)
+cP2 : ContinuousOn P2 (Icc a b)
+cP3 : ContinuousOn P3 (Icc a b)
+cP4 : ContinuousOn P4 (Icc a b)
+ca2 : ContinuousOn a2 (Icc a b)
+ca2' : ContinuousOn a2' (Icc a b)
+ca2'' : ContinuousOn a2'' (Icc a b)
+ca1 : ContinuousOn a1 (Icc a b)
+ca1' : ContinuousOn a1' (Icc a b)
+c0 : ContinuousOn v0 (Icc a b)
+ii : ∀ {h : ℝ → ℝ}, ContinuousOn h (Icc a b) → IntervalIntegrable h volume a b
+hm :
+  MU * ∫ (x : ℝ) in a..b, W x * v0 x ^ 2 ≤
+    ∫ (x : ℝ) in a..b,
+      W x * mu1Form (P1 x) (P2 x) (P3 x) (P4 x) (a2 x) (a2' x) (a2'' x) (a1 x) (a1' x) (a0 x) * v0 x ^ 2
+a✝ :
+  (-MU * ∫ (x : ℝ) in a..b, W x * v0 x ^ 2) - 1 / 2 * ∫ (x : ℝ) in a..b, W x * v2 x ^ 2 <
+    ∫ (x : ℝ) in a..b, W x * v0 x * (-v4 x + a2 x * v2 x + a1 x * v1 x + a0 x * v0 x)
+⊢ False
+failed
+'CWFlow.Hairclip.K6.t1_level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/K6/T1.lean:108:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.K6.t1_level0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.K6.t1_level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.K6.t1_level0_mu' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/K6/T1.lean:111:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.K6.t1_level0_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.K6.t1_level0_mu' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/K6/T1.lean: rc=1 killed=False time=20s lowest_commit=315MB
+sha256_end 6d1711d11bc05d832cad047101b44a4133cf915deb1781b5460be72441825ed6
+== 2026-11-25T06:28:55-08:00 done

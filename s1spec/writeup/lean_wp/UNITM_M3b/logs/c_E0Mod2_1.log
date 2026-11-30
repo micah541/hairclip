@@ -1,0 +1,80 @@
+CWFlow/Hairclip/ModM/E0Mod2.lean:44:33: error: linarith failed to find a contradiction
+case inr.inl
+x lo hi e : ℝ
+hlh : lo ≤ hi
+hl : lo - e ≤ x
+hu : x ≤ hi + e
+h1 : lo ≤ x
+h2 : x ≤ hi
+a✝ : e < 0
+⊢ False
+failed
+CWFlow/Hairclip/ModM/E0Mod2.lean:58:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedSpace ℝ ℤ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CWFlow/Hairclip/ModM/E0Mod2.lean:58:64: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedSpace ℝ ℤ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CWFlow/Hairclip/ModM/E0Mod2.lean:64:35: error: Application type mismatch: The argument
+  hcd
+has type
+  ContDiffOn ℝ 1 (fun (x : ℤ) => 0) (Ioo (-1) 61)
+but is expected to have type
+  ContDiffOn ℝ 1 (fun (x : ℝ) => 0) (Ioo (-1) 61)
+in the application
+  H.num.EA0 α (fun x => 0) 0 0 hEB hcd
+CWFlow/Hairclip/ModM/E0Mod2.lean:65:35: error: Application type mismatch: The argument
+  hcd
+has type
+  ContDiffOn ℝ 1 (fun (x : ℤ) => 0) (Ioo (-1) 61)
+but is expected to have type
+  ContDiffOn ℝ 1 (fun (x : ℝ) => 0) (Ioo (-1) 61)
+in the application
+  H.num.EA1 α (fun x => 0) 0 0 hEB hcd
+CWFlow/Hairclip/ModM/E0Mod2.lean:66:35: error: Application type mismatch: The argument
+  hcd
+has type
+  ContDiffOn ℝ 1 (fun (x : ℤ) => 0) (Ioo (-1) 61)
+but is expected to have type
+  ContDiffOn ℝ 1 (fun (x : ℝ) => 0) (Ioo (-1) 61)
+in the application
+  H.num.EB0 α (fun x => 0) 0 0 hEB hcd
+CWFlow/Hairclip/ModM/E0Mod2.lean:67:35: error: Application type mismatch: The argument
+  hcd
+has type
+  ContDiffOn ℝ 1 (fun (x : ℤ) => 0) (Ioo (-1) 61)
+but is expected to have type
+  ContDiffOn ℝ 1 (fun (x : ℝ) => 0) (Ioo (-1) 61)
+in the application
+  H.num.EB1 α (fun x => 0) 0 0 hEB hcd
+CWFlow/Hairclip/ModM/E0Mod2.lean:51:107: error: unsolved goals
+case refine_1
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+α a b β : ℝ
+w : ℝ → ℝ
+H : ModHyp S D modC eiC e02C B α a b β w
+hα : |α| ≤ 25e-5
+hu : (uOf D α fun x => 0) = u0 D α
+eA : (chiA1 S D α fun x => 0) = chiA0 S D α
+eB : (chiB1 S D α fun x => 0) = chiB0 S D α
+hz : (wTilde S fun x => 0) = fun x => 0
+hEB : EBox S α fun x => 0
+⊢ NormedSpace ℝ ℤ
+CWFlow/Hairclip/ModM/E0Mod2.lean:70:41: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [eRow, hn.1, hn.2, mul_zero, add_zero] at a0 a1 b0 b1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.ModM.u0parts' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/E0Mod2.lean:134:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.u0parts' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.u0parts' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/E0Mod2.lean: rc=1 killed=False time=25s lowest_commit=13914MB

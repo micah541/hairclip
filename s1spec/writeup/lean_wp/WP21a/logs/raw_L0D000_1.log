@@ -1,0 +1,51 @@
+== 2026-11-25T08:46:22-08:00 WP21a compile CWFlow/Hairclip/EI/L0D000.lean run 1
+sha256_start 9754f1e320de36d9571209855df1ea33202fedbf816fb3c270b3e5b2049ac110
+CWFlow.Hairclip.EI.L0D000	4155 modules	2886 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=17 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/EI/L0D000.lean:66:4: error: Type mismatch: After simplification, term
+  HasDerivAt.sub h h2
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun t => Fgr k m p q t (a1 + w1) a2 a3 a4) - fun y => c0 k m p * y)
+    (deriv (fun t => Fgr k m p q t (a1 + w1) a2 a3 a4) t - c0 k m p) t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ f1
+    (deriv (fun t => Fgr k m p q t (a1 + w1) a2 a3 a4) t - c0 k m p) t
+CWFlow/Hairclip/EI/L0D000.lean:69:6: error: Application type mismatch: The argument
+  convex_uIcc
+has type
+  ∀ (r s : ?m.328), Convex ?m.327 (uIcc r s)
+but is expected to have type
+  Convex ℝ (uIcc u0 (u0 + w0))
+in the application
+  Convex.norm_image_sub_le_of_norm_deriv_le (fun t ht => HasDerivAt.differentiableAt (d1 t ht)) ?m.326 convex_uIcc
+CWFlow/Hairclip/EI/L0D000.lean:84:4: error: Type mismatch: After simplification, term
+  HasDerivAt.add h h2
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun t => Fgr k m p q u0 t a2 a3 a4) + fun y => l1 k m q * y)
+    (deriv (fun t => Fgr k m p q u0 t a2 a3 a4) t + l1 k m q) t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ f2 (deriv (fun t => Fgr k m p q u0 t a2 a3 a4) t + l1 k m q) t
+CWFlow/Hairclip/EI/L0D000.lean:87:6: error: Application type mismatch: The argument
+  convex_uIcc
+has type
+  ∀ (r s : ?m.575), Convex ?m.574 (uIcc r s)
+but is expected to have type
+  Convex ℝ ?m.559
+in the application
+  Convex.norm_image_sub_le_of_norm_deriv_le (fun t x => HasDerivAt.differentiableAt (d2 t)) ?m.573 convex_uIcc
+'CWFlow.Hairclip.EI.abs_d000_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/L0D000.lean:104:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI.abs_d000_le' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI.abs_d000_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI/L0D000.lean: rc=1 killed=False time=20s lowest_commit=1810MB
+sha256_end 9754f1e320de36d9571209855df1ea33202fedbf816fb3c270b3e5b2049ac110
+== 2026-11-25T08:46:43-08:00 done

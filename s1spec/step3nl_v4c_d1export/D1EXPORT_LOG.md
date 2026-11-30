@@ -1,0 +1,9 @@
+# d1_export stage log (tag v4c_d1export), resumable
+2026-11-27T07:13:43-08:00 start. Approved by Micah Nov 27. Spec: WP23a_U0/U0_REPORT.md §5, DESIGN_D1 §3.1, REVIEW_CONV R-1/R-2, CONV_FIX2/LOG.md.
+- read: U0_REPORT, DESIGN_D1 §3, REVIEW_CONV, CONV_FIX2 LOG, d1_replay_v2.py, ramp_rep.py, outer_L2.py, weights_t2.py, assembly_arb.py (tabs, sliver), r3_forcing.feps2, numerics_table.py (tag format, key resolver).
+- No Lean Num structures exist yet (grep NumFab/NumRamp... in Hairclip: none). Consts.lean literals are the only Lean-side inputs; the coefficient lists are DEFINED here (14-digit outward literals of the replay's Lean-mode tree) and exported with sha256; Lean must use them verbatim.
+- lib/d1_replay_v2.py = byte copy of CONV_FIX2/replay/d1_replay_v2.py (bcc094c5...), imported (runs the replay, writes only into out/work/).
+- 2026-11-27T07:20:35-08:00 d1_export.py written; debug runs (sympy ints in comps, arb*Fraction, F3 tolerance, chain JSON radius 5e-324) fixed.
+  Finding: F3 64-cell cover (chain) overestimates the sup by ~8 % (interval dependency); with the decomposed Lean function on 512 cells the field is 858.5272 vs Ytilde_O 928.45 (room 8.1e-2, was 1.2e-10). Point fidelity vs replay cellvals at 201 points <= 9.2e-12 rel.
+- 2026-11-27T07:20:35-08:00 production double run: out/d1_export.json b0851f5b... = out/run1/ (byte-identical), logs identical, 111 MB, 12 s. All regressions pass. find -newer: nothing outside this dir written by me (TRUE_READ/, R_CONV2/, closure_cache.json are other agents').
+- 2026-11-27T07:21:51-08:00 d1_replay_v3.py (copy of v2, fields from export) double run: out/d1_tree_v3.json c466bfb7... = run1, logs identical; all level-0/1 targets PASS, room/pad unchanged within 1.6e-13 (tightest Dsrc1 0.9940). tools_tagcheck.py: 77/77 tags OK. tools_margins.py -> logs/margins_v3.txt. D1EXPORT_REPORT.md written. DONE.

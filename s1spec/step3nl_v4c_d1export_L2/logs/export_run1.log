@@ -1,0 +1,34 @@
+maxrss MB 85.59765625
+base replay (levels 0/1, ln2 d9): 22 targets ok; 2.3s
+F1 symbols at level 2 (orders incl. Leibniz u <= 2): ['fa0', 'fa1', 'fa2', 'fa3', 'fa4', 'fa5', 'fa6', 'fb0', 'fb1', 'fb2', 'fb3', 'fb4', 'fb5', 'fb6', 'm1']  new (order >= 4): [('a', 4), ('a', 5), ('a', 6), ('b', 4), ('b', 5), ('b', 6)]
+FINDING check: weights_t2.alloc (chain) vs alloc_arb at level 2, Lean inputs: {'core': {'max_rel_mid_diff': '5.103e-14', 'chain_mid_inside_arb_ball': True, 'types': ['arb']}, 'seg': {'max_rel_mid_diff': '3.682e-14', 'chain_mid_inside_arb_ball': True, 'types': ['arb']}, 'O': {'max_rel_mid_diff': '2.990e-14', 'chain_mid_inside_arb_ball': True, 'types': ['arb']}}
+level 2 weights (Lean mode): Ghat_core {0: '3.01543762137', 1: '118.552128588', 2: '80183.760873'} footw 3119.421638 W33 6.049243021 slack 0.3258529512 retained 0.001001 ofoot 9.94506e-08 | Ytilde {'Yc': 'lean (ln2 widening)', 'plateau1': 'lean (ln2 widening)', 'plateau_O': 'chain point (zone [250,350] by the F3 field, segment route + halves)'} | bc {'seg': {'chain': '1523979/1000000', 'lean': '1523979/1000000', 'avail_lower': 1.5239792740780445}, 'O': {'chain': '29/20', 'lean': '724999/500000', 'avail_lower': 1.449999999999875}}
+level 2 weights vs chain (rel): {'Ghat_core/0': '3.016e-13', 'Ghat_ramp/0': '3.016e-13', 'Ghat_core/1': '3.376e-13', 'Ghat_ramp/1': '3.376e-13', 'Ghat_core/2': '1.431e-11', 'Ghat_ramp/2': '1.469e-11', 'footw': '5.984e-10', 'W33': '7.517e-14', 'outer_foot_N2': '3.748e-13', 'YCo3': '4.358e-13', 'YCs3': '8.038e-12', 'YCc3': '7.394e-12', 'ramp_slack(lower)': '-6.106e-13'}
+level 2 zone rise_40_50               {'ok': True, 'okG': True, 'okY': True, 'rate_ratio': 0.43117453557294994, 'Ycoef_sup': 684.8880685638578, 'Ytilde_min': 684.8880685645854, 'bc': '844499/500000', 'avail_lower': 1.6889999999996803, 'z4_half_over_amin': 0.0}
+level 2 zone S33_50_60                {'ok': True, 'okG': True, 'okY': True, 'rate_ratio': 0.16478673957613665, 'Ycoef_sup': 792.2765488867881, 'Ytilde_min': 858.1333372792287, 'bc': '382897/250000', 'avail_lower': 1.5315894968118187, 'z4_half_over_amin': 0.0}
+level 2 zone rise_175_250             {'ok': True, 'okG': True, 'okY': True, 'rate_ratio': 0.09514572389739939, 'Ycoef_sup': 858.1333372782974, 'Ytilde_min': 858.1333372792287, 'bc': '761989/500000', 'avail_lower': 1.5239792740780445, 'z4_half_over_amin': 0.0}
+level 2 zone chi_250_350_seg_halves   {'ok': False, 'okG': True, 'okY': False, 'rate_ratio': 0.024287233914947137, 'Ycoef_sup': 8070.744293540483, 'Ytilde_min': 8036.30709599657, 'bc': '276589/200000', 'avail_lower': 1.382946651409327, 'z4_half_over_amin': 0.0019539335371518973}
+level 2 zone plateau_60_175           {'ok': True, 'rate_ratio': 0.12738277232791262}
+level 2 zone O_350_700                {'ok': True, 'rate_ratio': 0.008943597727119723, 'Yo_over_Ytilde_O': 0.8642109760866958}
+F3 side a: {'A': '8.4096366057958e2', 'Af': '1.1901112992203e1', 'B': '2.2013882107988e1', 'Bf': '1.031900729494e0', 'C': '2.2013882106975e0', 'Cf': '1.0319007237768e-1'}
+F3 side b: {'A': '1.9553987648434e3', 'Af': '0', 'B': '5.9784514481422e1', 'Bf': '0', 'C': '5.9784514479899e0', 'Cf': '0'}
+F3 [250,350] lvl2 (seg+halves): 512 cells [5170.28210392934 +/- 1.15e-12], 64 cells [5789.35385784 +/- 5.07e-10], max over 2001 points [5085.03449469 +/- 3.17e-9], kill-check 512 5131.720096; Ytilde_O 8.0363070959966e3 room 0.5543; point fidelity rel [2.15e-14, 4.76e-11]
+F2 ramp level 2: 25 fields
+outer level 2 (Lean): kappa {0: '6.23115864852e-09', 1: '3.91448135104e-08', 2: '1.24150809396e-05'} chainA 323718.0232 (chain 323718.0232) mu 94274/748845 delta_T5 4807603/500000000000 reserve used 0.249564
+F4 outer level 2: 13 fields
+levels 0, 1 of the re-run assembly identical to the base replay (D, D_window, gp)
+target gp2                      >= replay 1.195466416674194e-01 lit 1.19546641549e-1 room/pad 0.9906 PASS
+target Dsrc2                    <= replay 5.525177508422807e-02 lit 5.52517751291e-2 room/pad 0.8121 PASS
+target Ds2                      <= replay 6.050402796558977e-06 lit 6.05040280256e-6 room/pad 0.9918 PASS
+target D_window_const2<=Dsrc2   <= replay 5.520141853525473e-02 lit 5.52517751291e-2 room/pad 912233.6922 PASS
+target F2_2                     <= replay 4.157206682737317e-13 lit 4.1572066869e-13 room/pad 1.0013 PASS
+target G20                      <= replay 3.015437621366459e+00 lit 3.01543762439e0 room/pad 1.0027 PASS
+target G21                      <= replay 1.185521285875802e+02 lit 1.18552128707e2 room/pad 1.0073 PASS
+target kap20                    <= replay 6.231158648518059e-09 lit 6.23115865475e-9 room/pad 1.0001 PASS
+target kap21                    <= replay 3.914481351037802e-08 lit 3.91448135496e-8 room/pad 1.0020 PASS
+target kap22                    <= replay 1.241508093963216e-05 lit 1.24150809521e-5 room/pad 1.0042 PASS
+level-2 parts: {"inflow": 0.019538483475085577, "ramp_comm": 0.011754734406606016, "top": 0.010233968921789405, "cls": 0.012290433627207165, "foot": 0.0003721671722447112, "S33": 0.0010619874812914376, "extra": 0.0014341546535361904, "Phi": 3.325929055468871e-05, "deltas": {"top": "[0.3236000000000 +/- 1.53e-14]", "5": "[0.001900000000000 +/- 9.83e-17]"}}
+ALL LEVEL-2 TARGETS + CHECKS: PASS | zones: {'rise_40_50': True, 'S33_50_60': True, 'rise_175_250': True, 'chi_250_350_seg_halves': True, 'plateau_60_175': True, 'O_350_700': True, 'chi_250_350_Ycoef_F3': True}
+fields: 67 {'F1': 24, 'F4': 13, 'F3': 1, 'F2': 28, 'F6': 1}; inputs 42 (pinned 17, unpinned 25)
+maxrss MB 112  time 11s
+wrote /home/claude/s1spec/step3nl_v4c_d1export_L2/out/d1_export_L2.json

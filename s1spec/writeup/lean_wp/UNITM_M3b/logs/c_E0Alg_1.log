@@ -1,0 +1,54 @@
+CWFlow/Hairclip/ModM/E0Alg.lean:80:13: error(lean.unknownIdentifier): Unknown identifier `abs_mul_le'`
+CWFlow/Hairclip/ModM/E0Alg.lean:54:105: error: unsolved goals
+α a b β al A q0 h0w l0 l1 l2 la H20 H21 isc u00 u01 u10 u11 u02 u12 e20 e21 e22 RB bt : ℝ
+hal : al = |α|
+hA0 : 0 ≤ A
+hq0 : |q0| ≤ e02C.N3P * A
+hOFFD : |H20 * l0 + H21 * l1| ≤ e02C.OFFD * A
+hrk : -(l2 * q0) ≤ 1 / 2 * (e02C.EPS1 * e02C.N3E2 + e02C.XU3) * A ^ 2
+hisc0 : 0 ≤ isc
+hisc1 : isc ≤ modC.kIshi
+hla : |la| ≤ modC.mI2 * (al * A)
+hm20 : |H20| ≤ modC.Hm20
+hm21 : |H21| ≤ modC.Hm21
+hu00 : |u00| ≤ modC.e1_0 * al
+hu10 : |u10| ≤ modC.e2_0 * al
+hu01 : |u01| ≤ modC.e1_1 * al
+hu11 : |u11| ≤ modC.e2_1 * al
+he20 : |e20| ≤ modC.e3_0 * al
+he21 : |e21| ≤ modC.e3_1 * al
+he22 : |e22| ≤ 2 * al * modC.h2chi
+hh0w : |h0w| ≤ e02C.NH2R * A
+hbt : |β| ≤ bt
+hal0 : 0 ≤ al
+sn : ℝ := √(a ^ 2 + b ^ 2)
+sn0 : 0 ≤ sn
+bt0 : 0 ≤ bt
+hN : 0 ≤ e02C.N3P
+x1 : -(H20 * l0 + H21 * l1) * q0 ≤ e02C.OFFD * A * (e02C.N3P * A)
+hK : 0 ≤ 1 / 2 * (e02C.EPS1 * e02C.N3E2 + e02C.XU3) * A ^ 2
+x2 : isc * -(l2 * q0) ≤ modC.kIshi * (1 / 2 * (e02C.EPS1 * e02C.N3E2 + e02C.XU3) * A ^ 2)
+x3 : -la * q0 ≤ modC.mI2 * (al * A) * (e02C.N3P * A)
+Rp : ℝ :=
+  β - (H20 * l0 + H21 * l1 + isc * l2) - la +
+    (H20 * (a * u00 + b * u10 + β * e20) + H21 * (a * u01 + b * u11 + β * e21) + isc * (a * u02 + b * u12 + β * e22))
+hR : |Rp| ≤ RB
+hRp :
+  Rp =
+    β - (H20 * l0 + H21 * l1 + isc * l2) - la +
+      (H20 * (a * u00 + b * u10 + β * e20) + H21 * (a * u01 + b * u11 + β * e21) + isc * (a * u02 + b * u12 + β * e22))
+x4 : -Rp * q0 ≤ RB * (e02C.N3P * A)
+p0 : |a * u00 + b * u10| ≤ √(a ^ 2 + b ^ 2) * (modC.sAB0 * al)
+p1 : |a * u01 + b * u11| ≤ √(a ^ 2 + b ^ 2) * (modC.sAB1 * al)
+bb0 : |β * e20| ≤ bt * (modC.e3_0 * al)
+bb1 : |β * e21| ≤ bt * (modC.e3_1 * al)
+r0 : |a * u00 + b * u10 + β * e20| ≤ sn * (modC.sAB0 * al) + bt * (modC.e3_0 * al)
+r1 : |a * u01 + b * u11 + β * e21| ≤ sn * (modC.sAB1 * al) + bt * (modC.e3_1 * al)
+⊢ -β * q0 - 2 * α * β * h0w - isc * (a * u02 + b * u12) * q0 ≤
+    (e02C.N3P * e02C.OFFD + modC.kIshi * (1 / 2 * (e02C.EPS1 * e02C.N3E2 + e02C.XU3))) * A ^ 2 +
+            modC.mI2 * e02C.N3P * (al * A ^ 2) +
+          RB * (e02C.N3P * A) +
+        al * (e02C.H12AB * sn + e02C.H12B * bt) * A +
+      al * bt * e02C.HOB * A
+
+== CWFlow/Hairclip/ModM/E0Alg.lean: rc=1 killed=False time=20s lowest_commit=14134MB

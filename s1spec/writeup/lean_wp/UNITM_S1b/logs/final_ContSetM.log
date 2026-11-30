@@ -1,0 +1,65 @@
+def CWFlow.Hairclip.ModM.BmodM : Shrinker → SlowData → Set ℝ → (ℝ × ℝ → ℂ) → ℝ → ℝ → Set P4 :=
+fun S D I γ θtip Λbar =>
+  {P |
+    P ∈ BmodSet S D γ θtip Λbar ∧
+      P.1 ∈ I ∧ 0 < P.2.1 ∧ (∀ (j : Fin 3), cMod S D γ θtip j P = 0) ∧ CoreBoxes S P.2.2.2 (wAt S D γ θtip P)}
+structure CWFlow.Hairclip.ModM.CoreBoxes (S : Shrinker) (α : ℝ) (w : ℝ → ℝ) : Prop
+number of parameters: 3
+fields:
+  CWFlow.Hairclip.ModM.CoreBoxes.e0box : E0Box α w
+  CWFlow.Hairclip.ModM.CoreBoxes.jet16 : JetBox16 w
+  CWFlow.Hairclip.ModM.CoreBoxes.d1core : ∀ x ∈ Icc 16.25 S.xChi0, |deriv w x| ≤ 2e-2
+  CWFlow.Hairclip.ModM.CoreBoxes.ebox : EBox S α w
+constructor:
+  CWFlow.Hairclip.ModM.CoreBoxes.mk {S : Shrinker} {α : ℝ} {w : ℝ → ℝ} (e0box : E0Box α w) (jet16 : JetBox16 w)
+    (d1core : ∀ x ∈ Icc 16.25 S.xChi0, |deriv w x| ≤ 2e-2) (ebox : EBox S α w) : CoreBoxes S α w
+structure CWFlow.Hairclip.ModM.ModNum (S : Shrinker) (D : SlowData) (B : Finset ℝ) : Prop
+number of parameters: 3
+fields:
+  CWFlow.Hairclip.ModM.ModNum.arith : ModArith modC eiC e02C
+  CWFlow.Hairclip.ModM.ModNum.num : NumMod S D modC e02C
+  CWFlow.Hairclip.ModM.ModNum.spec : NumSpectral S D e02C
+  CWFlow.Hairclip.ModM.ModNum.e0t : NumE0T S D e02C
+  CWFlow.Hairclip.ModM.ModNum.e0n : NumE0N S D e02C
+  CWFlow.Hairclip.ModM.ModNum.nl : NlPair S D modC B
+  CWFlow.Hairclip.ModM.ModNum.tip : SigmaTipBox S
+  CWFlow.Hairclip.ModM.ModNum.f3c : Continuous D.f3
+  CWFlow.Hairclip.ModM.ModNum.agmin : 0 < e02C.AG_MIN
+  CWFlow.Hairclip.ModM.ModNum.numT : NumEIT S D B eiC
+constructor:
+  CWFlow.Hairclip.ModM.ModNum.mk {S : Shrinker} {D : SlowData} {B : Finset ℝ} (arith : ModArith modC eiC e02C)
+    (num : NumMod S D modC e02C) (spec : NumSpectral S D e02C) (e0t : NumE0T S D e02C) (e0n : NumE0N S D e02C)
+    (nl : NlPair S D modC B) (tip : SigmaTipBox S) (f3c : Continuous D.f3) (agmin : 0 < e02C.AG_MIN)
+    (numT : NumEIT S D B eiC) : ModNum S D B
+def CWFlow.Hairclip.ModM.cbarM : ℝ → ℝ :=
+fun Bbar => max (cbarBeta Bbar) (cbarAB Bbar)
+def CWFlow.Hairclip.ModM.bridgeM_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (I : Set ℝ) (γ : ℝ × ℝ → ℂ) (θtip : ℝ) (B : Finset ℝ) (P : P4),
+  IsCDF I γ →
+    SymAbout I γ θtip →
+      SigmaTipBox S →
+        Continuous D.f3 →
+          P ∈ OMod S D I γ θtip →
+            EIReg D B (wAt S D γ θtip P) →
+              ModEq S D P.2.2.2 (AMod S D γ θtip P 0) (-AMod S D γ θtip P 1) (AMod S D γ θtip P 2) (wAt S D γ θtip P)
+def CWFlow.Hairclip.ModM.subM_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (I : Set ℝ) (γ : ℝ × ℝ → ℂ) (θtip Λbar : ℝ) (B : Finset ℝ),
+  IsCDF I γ →
+    SymAbout I γ θtip →
+      ModNum S D B →
+        (∀ P ∈ BmodM S D I γ θtip Λbar, EIReg D B (wAt S D γ θtip P) ∧ E02Tip (wAt S D γ θtip P)) →
+          BmodM S D I γ θtip Λbar ⊆ OMod S D I γ θtip
+def CWFlow.Hairclip.ModM.contSetM_modBound_statement : ℝ → Prop :=
+fun Bbar =>
+  ∀ (S : Shrinker) (D : SlowData) (I : Set ℝ) (γ : ℝ × ℝ → ℂ) (θtip Λbar : ℝ) (B : Finset ℝ),
+    ModNum S D B →
+      0 ≤ Bbar →
+        Λbar ≤ epsE * Bbar ^ 2 →
+          (∀ P ∈ BmodM S D I γ θtip Λbar,
+              EIReg D B (wAt S D γ θtip P) ∧
+                E02Tip (wAt S D γ θtip P) ∧
+                  ModEq S D P.2.2.2 (AMod S D γ θtip P 0) (-AMod S D γ θtip P 1) (AMod S D γ θtip P 2)
+                    (wAt S D γ θtip P)) →
+            ∀ P ∈ BmodM S D I γ θtip Λbar, ∀ (i : Fin 3), |AMod S D γ θtip P i| ≤ cbarM Bbar
+
+== CWFlow/Hairclip/ModM/ContSetM.lean: rc=0 killed=False time=20s lowest_commit=14119MB

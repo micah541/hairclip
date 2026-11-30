@@ -1,0 +1,24 @@
+--- /home/claude/s1spec/writeup/lean_wp/UNITM_CLEAN/pre/NlPairFinal2.lean	2026-11-29 14:07:56.311371400 -0800
++++ ModM/NlPairFinal2.lean	2026-11-29 15:57:43.819803400 -0800
+@@ -7,7 +7,8 @@
+ Records: `writeup/lean_wp/UNITM_M6b/`.
+ 
+ * `numNlInt_of`: `S5Reg D B` (the `s5/s5b` facts, review RM3 F-1), `F3Reg`, `NumE0T`, tip box and the strip
+-  integrability of the six Taylor coefficients `γ^j_kl` (`NlIntGam`, still open, see the report) ⇒ `NumNlInt`.
++  integrability of the six Taylor coefficients `γ^j_kl` (`NlIntGam`, now proved: `nlIntGam_of`, `NlPairGam.lean`)
++  ⇒ `NumNlInt`.
+   The `Λ` conjuncts (`Λ_j`, `Λ_j²/ρ`, `Λ₀Λ₁/ρ`) are proved (`lam_GA`).
+ * **`nlPair_of_modC2`**: `NumNl₀ S D modC`, `F3Reg D B_f`, `NumE0T S D e02C`, tip box, `NlIntGam S D` ⇒
+   `NlPair S D modC B`. `NumNlInt` is built inside the proof after the state (and its `EIReg`) is introduced, so it
+@@ -69,8 +70,9 @@
+     funext x; ring
+   rw [e]; exact ((L0.mul L1).mul (ga_invRho _)).ii h00
+ 
+-/-- **`NlPair` at `modC`/`e02C`** from the certified `NumNl₀`, the structural `F3Reg`, `NumE0T`, the tip box and the
+-open `NlIntGam`. `NlIBP` and the `Λ` part of `NumNlInt` are proved; `NumNlInt` is built after the state. -/
++/-- **`NlPair` at `modC`/`e02C`** from the certified `NumNl₀`, the structural `F3Reg`, `NumE0T`, the tip box and
++`NlIntGam` (proved in `NlPairGam.lean`, `nlIntGam_of`; the form without it is `nlPair_of_modC3`).
++`NlIBP` and the `Λ` part of `NumNlInt` are proved; `NumNlInt` is built after the state. -/
+ theorem nlPair_of_modC2 {S : Shrinker} {D : SlowData} {B Bf : Finset ℝ}
+     (hlo : -2.25 ≤ S.sigmaTip) (hhi : S.sigmaTip ≤ -2.249) (h0 : NumNl0 S D modC) (hf : F3Reg D Bf)
+     (hT : NumE0T S D e02C) (hγ : NlIntGam S D) : NlPair S D modC B := by

@@ -1,0 +1,111 @@
+CWFlow/Hairclip/EI/ModCalc.lean:35:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun y => Complex.reCLM (S.T y)
+in the target expression
+  HasDerivAt (⇑Complex.reCLM ∘ S.T) (Complex.reCLM (↑(S.k x) * S.nu x)) x
+
+S : Shrinker
+x : ℝ
+h : HasDerivAt (⇑Complex.reCLM ∘ S.T) (Complex.reCLM (↑(S.k x) * S.nu x)) x
+e : (fun y => Complex.reCLM (S.T y)) = cosTh S
+⊢ HasDerivAt (cosTh S) (-(S.k x * sinTh S x)) x
+CWFlow/Hairclip/EI/ModCalc.lean:42:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun y => Complex.imCLM (S.T y)
+in the target expression
+  HasDerivAt (⇑Complex.imCLM ∘ S.T) (Complex.imCLM (↑(S.k x) * S.nu x)) x
+
+S : Shrinker
+x : ℝ
+h : HasDerivAt (⇑Complex.imCLM ∘ S.T) (Complex.imCLM (↑(S.k x) * S.nu x)) x
+e : (fun y => Complex.imCLM (S.T y)) = sinTh S
+⊢ HasDerivAt (sinTh S) (S.k x * cosTh S x) x
+CWFlow/Hairclip/EI/ModCalc.lean:135:63: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/EI/ModCalc.lean:138:72: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/EI/ModCalc.lean:141:82: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/EI/ModCalc.lean:153:69: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI/ModCalc.lean:192:70: error: unsolved goals
+S : Shrinker
+U : ℝ → ℝ
+x U2 : ℝ
+hU : HasDerivAt U (deriv U x) x
+hU1 : HasDerivAt (deriv U) U2 x
+hal : 1 - S.k x * U x ≠ 0
+hal' : HasDerivAt (fun y => 1 - S.k y * U y) (-(S.m x * U x + S.k x * deriv U x)) x
+h :
+  HasDerivAt (-U + deriv U * S.q / fun y => 1 - S.k y * U y)
+    (-deriv U x +
+      ((U2 * S.q x + deriv U x * (1 + S.k x * S.p x)) * (1 - S.k x * U x) -
+          (deriv U * S.q) x * -(S.m x * U x + S.k x * deriv U x)) /
+        (1 - S.k x * U x) ^ 2)
+    x
+⊢ deriv U x * S.k x * U x + deriv U x * S.k x * S.p x + deriv U x * S.k x * (deriv U * S.q) x -
+              deriv U x * S.k x ^ 2 * U x * S.p x -
+            deriv U x * S.k x ^ 2 * U x ^ 2 -
+          S.k x * U x * U2 * S.q x +
+        U x * (deriv U * S.q) x * S.m x +
+      U2 * S.q x =
+    deriv U x * S.k x * U x + deriv U x * S.k x * S.p x - deriv U x * S.k x ^ 2 * U x * S.p x -
+              deriv U x * S.k x ^ 2 * U x ^ 2 +
+            deriv U x * U x * S.q x * S.m x +
+          deriv U x ^ 2 * S.k x * S.q x -
+        S.k x * U x * U2 * S.q x +
+      U2 * S.q x
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI/ModCalc.lean:206:78: error: unsolved goals
+S : Shrinker
+U : ℝ → ℝ
+x U2 : ℝ
+hU : HasDerivAt U (deriv U x) x
+hU1 : HasDerivAt (deriv U) U2 x
+hal : 1 - S.k x * U x ≠ 0
+hal' : HasDerivAt (fun y => 1 - S.k y * U y) (-(S.m x * U x + S.k x * deriv U x)) x
+h :
+  HasDerivAt (deriv U * cosTh S / fun y => 1 - S.k y * U y)
+    (((U2 * cosTh S x + deriv U x * -(S.k x * sinTh S x)) * (1 - S.k x * U x) -
+        (deriv U * cosTh S) x * -(S.m x * U x + S.k x * deriv U x)) /
+      (1 - S.k x * U x) ^ 2)
+    x
+⊢ U2 * cosTh S x - U2 * cosTh S x * S.k x * U x - deriv U x * S.k x * sinTh S x +
+          deriv U x * S.k x * (deriv U * cosTh S) x +
+        deriv U x * S.k x ^ 2 * sinTh S x * U x +
+      U x * (deriv U * cosTh S) x * S.m x =
+    U2 * cosTh S x - U2 * cosTh S x * S.k x * U x + cosTh S x * deriv U x * U x * S.m x +
+          cosTh S x * deriv U x ^ 2 * S.k x -
+        deriv U x * S.k x * sinTh S x +
+      deriv U x * S.k x ^ 2 * sinTh S x * U x
+
+== CWFlow/Hairclip/EI/ModCalc.lean: rc=1 killed=False time=20s lowest_commit=1923MB
+
+real	0m20.174s
+user	0m0.004s
+sys	0m0.004s

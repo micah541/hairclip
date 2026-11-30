@@ -1,0 +1,82 @@
+== 2026-11-25T06:21:33-08:00 K6 compile CWFlow/Hairclip/K6/T3.lean run 1
+sha256_start 83b496fdfc22c42bdfe0e478a640094fbfcf48a2115344143786d900d39697c6
+CWFlow.Hairclip.K6.T3	4134 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+token scan: 1 hits
+85:/-- `#guard_msgs` axiom check. -/
+free commit 2470 MB < 4000 MB, waiting
+free commit 3745 MB < 4000 MB, waiting
+free commit 3958 MB < 4000 MB, waiting
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/K6/T3.lean:31:2: error: unsolved goals
+case refine_1
+a b : ℝ
+B : Finset ℝ
+W P1 P2 c c' v0 v1 v2 v3 v4 : ℝ → ℝ
+hab : a ≤ b
+hW : WJet2 a b W P1 P2
+hc : C1J a b c c'
+hv : Jet4 a b B v0 v1 v2 v3 v4
+h0a : v0 a = 0
+h1a : v1 a = 0
+h0b : v0 b = 0
+h1b : v1 b = 0
+cW : ContinuousOn W (Icc a b)
+cP1 : ContinuousOn P1 (Icc a b)
+cP2 : ContinuousOn P2 (Icc a b)
+cc : ContinuousOn c (Icc a b)
+cc' : ContinuousOn c' (Icc a b)
+c0 : ContinuousOn v0 (Icc a b)
+c1 : ContinuousOn v1 (Icc a b)
+c2 : ContinuousOn v2 (Icc a b)
+c3 : ContinuousOn v3 (Icc a b)
+x : ℝ
+hx : x ∈ Ioo a b
+hxB : x ∉ B
+h :
+  HasDerivAt (W * c * v0 * v3 - W * c * v1 * v2 + W * c * P1 * v0 * v2)
+    (((-(P1 x * W x) * c x + W x * c' x) * v0 x + (W * c) x * v1 x) * v3 x + (W * c * v0) x * v4 x -
+        (((-(P1 x * W x) * c x + W x * c' x) * v1 x + (W * c) x * v2 x) * v2 x + (W * c * v1) x * v3 x) +
+      ((((-(P1 x * W x) * c x + W x * c' x) * P1 x + (W * c) x * P2 x) * v0 x + (W * c * P1) x * v1 x) * v2 x +
+        (W * c * P1 * v0) x * v3 x))
+    x
+⊢ -(P1 x * W x * c x * v0 x * v3 x) + P1 x * W x * c x * v1 x * v2 x + P1 x * W x * c' x * v0 x * v2 x -
+                        P1 x ^ 2 * W x * c x * v0 x * v2 x +
+                      W x * c' x * v0 x * v3 x -
+                    W x * c' x * v1 x * v2 x +
+                  v0 x * (W * c) x * v2 x * P2 x +
+                (W * c) x * v1 x * v3 x -
+              (W * c) x * v2 x ^ 2 +
+            v1 x * v2 x * (W * c * P1) x -
+          v3 x * (W * c * v1) x +
+        v3 x * (W * c * P1 * v0) x +
+      (W * c * v0) x * v4 x =
+    P1 x * W x * c x * v1 x * v2 x * 2 + P1 x * W x * c' x * v0 x * v2 x - P1 x ^ 2 * W x * c x * v0 x * v2 x +
+              W x * c x * v0 x * v4 x +
+            W x * c x * v0 x * v2 x * P2 x -
+          W x * c x * v2 x ^ 2 +
+        W x * c' x * v0 x * v3 x -
+      W x * c' x * v1 x * v2 x
+CWFlow/Hairclip/K6/T3.lean:42:14: error: `simp` made no progress
+CWFlow/Hairclip/K6/T3.lean:60:26: error: Ambiguous term
+  integral_const_mul
+Possible interpretations:
+  intervalIntegral.integral_const_mul : ∀ (r : ?m.1016) (f : ℝ → ?m.1016),
+    ∫ (x : ℝ) in ?m.1017..?m.1018, r * f x ∂?m.1019 = r * ∫ (x : ℝ) in ?m.1017..?m.1018, f x ∂?m.1019
+  
+  MeasureTheory.integral_const_mul : ∀ (r : ?m.1019) (f : ?m.1016 → ?m.1019),
+    ∫ (a : ?m.1016), r * f a ∂?m.1018 = r * ∫ (a : ?m.1016), f a ∂?m.1018
+CWFlow/Hairclip/K6/T3.lean:85:33: error: unexpected token '/--'; expected 'lemma'
+'CWFlow.Hairclip.K6.t3_level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/K6/T3.lean:87:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.K6.t3_level0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.K6.t3_level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/K6/T3.lean: rc=1 killed=False time=20s lowest_commit=482MB
+sha256_end 83b496fdfc22c42bdfe0e478a640094fbfcf48a2115344143786d900d39697c6
+== 2026-11-25T06:23:24-08:00 done

@@ -1,0 +1,23 @@
+== 2026-11-27T07:19:10-08:00 SAD1/UEqT.lean run 1
+sha256 start ad33f5022fa7703257dc13c586245d1cae990b1611289cf47dc98599e37a0d2e
+CWFlow.Hairclip.SAD1.UEqT	4173 modules	2891 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=22 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+@u_equation : ∀ {S : Shrinker} {D : SlowData} {B : BSData} {τ' : ℝ} {N2 : ((Fin 3) → ℝ)},
+  ((SAHyp S D B τ' N2) →
+    (∀ {cθ : ℝ},
+      ((∀ τ ∈ (Ioo B.τ₁ τ'),
+          (∀ s ∈ (Ioo (log 14) (log 700)), (SlopeEqAt (B.a τ) (B.b τ) cθ (fun q => (B.f q.1 (rexp q.2))) τ s))) →
+        (∀ {τ s : ℝ},
+          ((τ ∈ (Ioo B.τ₁ τ')) →
+            ((s ∈ (Ioo (log 14) (log 700))) →
+              (HasDerivAt (fun σ => (B.vA σ (rexp s)))
+                (((-((cOf (B.a τ) (B.b τ) cθ s) * (sDer 1 (B.vA τ) s))) -
+                    ((rexp (-(4 * s))) * (Lop (fun s' => ((slopeG (Vsl B τ) s') - (slopeG (Usl B τ) s'))) s))) +
+                  (Rforc B cθ τ s))
+                τ)))))))
+
+== CWFlow/Hairclip/SAD1/UEqT.lean: rc=0 killed=False time=190s lowest_commit=14581MB
+rc=0
+sha256 end ad33f5022fa7703257dc13c586245d1cae990b1611289cf47dc98599e37a0d2e

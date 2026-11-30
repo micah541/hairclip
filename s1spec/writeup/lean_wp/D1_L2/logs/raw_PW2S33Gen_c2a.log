@@ -1,0 +1,97 @@
+== 2026-11-28T07:53:30-08:00 SAD1/PW2S33Gen.lean run c2a
+sha256 start 2aaacfa21cd534db485427e0be44025b570aa493f8d31b8b9a5eb6a77ba69779
+CWFlow.Hairclip.SAD1.PW2S33Gen	4235 modules	2953 MB total	mathlib=1665 core=1062 CWFlow=74 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+CWFlow/Hairclip/SAD1/PW2S33Gen.lean:31:29: error: No goals to be solved
+CWFlow/Hairclip/SAD1/PW2S33Gen.lean:82:50: error: `simp` made no progress
+CWFlow/Hairclip/SAD1/PW2S33Gen.lean:82:4: error: Type mismatch
+  Filter.Eventually.of_forall fun s => ?m.676
+has type
+  ∀ᶠ (x : ?m.672) in ?m.674, ?m.673 x
+but is expected to have type
+  EqOn (fun x => (ψd x * w x - F x) * X x + wd x * (ψ x * X x)) (fun s => (ψd s * w s + ψ s * wd s - F s) * X s)
+    (uIoc a b)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW2S33Gen.lean:90:93: error: unsolved goals
+a b : ℝ
+E : Set ℝ
+hab : a ≤ b
+hE : E.Countable
+ψ ψd w wd F Fd k z2 z3 z4 : ℝ → ℝ
+Cw K : ℝ
+cψ : Continuous ψ
+cψd : Continuous ψd
+hψd : ∀ (s : ℝ), HasDerivAt ψ (ψd s) s
+hψ0 : ∀ (s : ℝ), 0 ≤ ψ s
+hψa : ψ a = 0
+hψb : ψ b = 0
+cw : Continuous w
+hw0 : ∀ (s : ℝ), 0 ≤ w s
+hwd : ∀ s ∈ Ioo a b \ E, HasDerivAt w (wd s) s
+mwd : Measurable wd
+hCw : ∀ (s : ℝ), |wd s| ≤ Cw
+cF : Continuous F
+cFd : Continuous Fd
+hFd : ∀ (s : ℝ), HasDerivAt F (Fd s) s
+hFa : F a = 0
+hFb : F b = 0
+mk : Measurable k
+hK : ∀ (s : ℝ), |k s| ≤ K
+hk0 : ∀ (s : ℝ), 0 ≤ k s
+hA : ∀ s ∈ Ioo a b, |ψd s * w s + ψ s * wd s - F s| ≤ √(ψ s) * k s
+hz2c : ContinuousOn z2 (Icc a b)
+hz3c : ContinuousOn z3 (Icc a b)
+hz4c : ContinuousOn z4 (Icc a b)
+hz2d : ∀ s ∈ Ioo a b, HasDerivAt z2 (z3 s) s
+hz3d : ∀ s ∈ Ioo a b, HasDerivAt z3 (z4 s) s
+cma : Continuous fun x => x * |x|
+cz2a : ContinuousOn (fun s => z2 s * |z2 s|) (Icc a b)
+X : ℝ → ℝ := fun s => z2 s * |z2 s| * z3 s
+hXdef : X = fun s => z2 s * |z2 s| * z3 s
+cX : ContinuousOn X (Icc a b)
+iAX : IntervalIntegrable (fun s => (ψd s * w s + ψ s * wd s - F s) * X s) volume a b
+cB : ContinuousOn (fun s => ψ s * w s * (2 * (|z2 s| * z3 s ^ 2)) + ψ s * w s * (z2 s * |z2 s| * z4 s)) (Icc a b)
+iFX : IntervalIntegrable (fun s => F s * X s) volume a b
+s : ℝ
+hs : s ∈ Ioo a b \ E
+h1 : HasDerivAt (ψ * w) (ψd s * w s + ψ s * wd s) s
+h2 : HasDerivAt ((fun x => x * |x|) ∘ z2 * z3) (2 * |z2 s| * z3 s * z3 s + ((fun x => x * |x|) ∘ z2) s * z4 s) s
+this :
+  HasDerivAt (ψ * w * ((fun x => x * |x|) ∘ z2 * z3))
+    ((ψd s * w s + ψ s * wd s) * ((fun x => x * |x|) ∘ z2 * z3) s +
+      (ψ * w) s * (2 * |z2 s| * z3 s * z3 s + ((fun x => x * |x|) ∘ z2) s * z4 s))
+    s
+⊢ ψd s * w s * ((fun x => x * |x|) ∘ z2 * z3) s + ψ s * wd s * ((fun x => x * |x|) ∘ z2 * z3) s +
+        (ψ * w) s * |z2 s| * z3 s ^ 2 * 2 +
+      (ψ * w) s * |z2 s| * z2 s * z4 s =
+    ψd s * w s * |z2 s| * z3 s * z2 s + w s * ψ s * |z2 s| * z3 s ^ 2 * 2 + w s * ψ s * |z2 s| * z2 s * z4 s +
+      ψ s * wd s * |z2 s| * z3 s * z2 s
+CWFlow/Hairclip/SAD1/PW2S33Gen.lean:102:2: error: `simp` made no progress
+'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.s33_gen' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2S33Gen.lean:185:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.s33_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.s33_gen' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.hasDerivAt_abs_cube' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+CWFlow/Hairclip/SAD1/PW2S33Gen.lean:187:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.hasDerivAt_abs_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.hasDerivAt_abs_cube' depends on axioms: [propext,
++  sorryAx,
++  Classical.choice,
++  Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2S33Gen.lean: rc=1 killed=False time=20s lowest_commit=14378MB
+rc=0
+sha256 end 2aaacfa21cd534db485427e0be44025b570aa493f8d31b8b9a5eb6a77ba69779

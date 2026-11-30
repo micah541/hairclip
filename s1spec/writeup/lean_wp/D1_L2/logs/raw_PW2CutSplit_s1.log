@@ -1,0 +1,50 @@
+== 2026-11-28T08:10:54-08:00 SAD1/PW2CutSplit.lean run s1
+sha256 start 4bbc680f6c8fc53fe4a5e481fb2e91d449be987a993ef64db6fbace4e40c8892
+CWFlow.Hairclip.SAD1.PW2CutSplit	4191 modules	2908 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=39 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW2CutSplit.lean:32:60: error(lean.invalidField): Invalid field `Ab23`: The environment does not contain `CWFlow.Hairclip.Step3.BSData.Ab23`, so it is not possible to project the field `Ab23` from an expression
+  B
+of type `BSData`
+CWFlow/Hairclip/SAD1/PW2CutSplit.lean:32:77: error(lean.invalidField): Invalid field `At23z2`: The environment does not contain `CWFlow.Hairclip.Step3.BSData.At23z2`, so it is not possible to project the field `At23z2` from an expression
+  B
+of type `BSData`
+CWFlow/Hairclip/SAD1/PW2CutSplit.lean:41:8: error(lean.invalidField): Invalid field `A2_jet3`: The environment does not contain `CWFlow.Hairclip.Step3.BSData.A2_jet3`, so it is not possible to project the field `A2_jet3` from an expression
+  B
+of type `BSData`
+CWFlow/Hairclip/SAD1/PW2CutSplit.lean:32:110: error: unsolved goals
+B : BSData
+τ' : ℝ
+h : SAReg B τ'
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+s : ℝ
+hs : s ∈ Ioo lo hi
+M0 M1 Z0 Z1 Um : ℝ
+hb : BoxAt B M0 M1 Z0 Z1 τ (rexp s)
+hU : |Usl B τ s| ≤ Um
+hM1 : 0 ≤ M1
+a : ℕ → ℝ
+ha : SupsA M0 a
+hV0 : |Vk B τ 0 s| ≤ M0
+hV1 : |Vk B τ 1 s| ≤ M1
+hV2 : Vk B τ 2 s = zJ B τ' τ 2 s + pExp ^ 2 * Usl B τ s
+hV3 : Vk B τ 3 s = zJ B τ' τ 3 s + pExp ^ 3 * Usl B τ s
+e0 : Vk B τ 0 s = Vsl B τ s
+ha1 : |coefA1 (Vk B τ 0 s)| ≤ a 1
+ha2 : |coefA2 (Vk B τ 0 s)| ≤ a 2
+ha3 : |Coef.coefA3 (Vk B τ 0 s)| ≤ a 3
+hp : 0 < pExp
+hUm0 : 0 ≤ Um
+⊢ |aJ B τ 2 3 s - coefA1 (Vsl B τ s) * zJ B τ' τ 3 s| ≤ sorry + sorry * |zJ B τ' τ 2 s|
+'CWFlow.Hairclip.Step3.SA.D1.PW2.D1.r23_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2CutSplit.lean:123:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D1.r23_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D1.r23_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2CutSplit.lean: rc=1 killed=False time=20s lowest_commit=14097MB
+rc=0
+sha256 end 4bbc680f6c8fc53fe4a5e481fb2e91d449be987a993ef64db6fbace4e40c8892

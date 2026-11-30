@@ -1,0 +1,51 @@
+== 2026-11-26T23:19:30-08:00 SAD1/LevelAt.lean run 3
+sha256 start e2bdf561ede09f6eb79fc468f93905983f38a85874836cf28495404699c3a1ed
+CWFlow.Hairclip.SAD1.LevelAt	4162 modules	2887 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=18 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+def CWFlow.Hairclip.Step3.SA.D1.SA_level_at : SAConsts → ((Fin 3) → Prop) :=
+fun K j =>
+  (∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+    ((SAHyp S D B τ' N2) →
+      (∃ E' 𝔰,
+        ((∀ τ ∈ (Ioo B.τ₁ τ'), (HasDerivAt (EA B j) (E' τ) τ)) ∧
+          ((IntervalIntegrable E' volume B.τ₁ τ') ∧
+            ((IntervalIntegrable (XA B j) volume B.τ₁ τ') ∧
+              ((IntervalIntegrable 𝔰 volume B.τ₁ τ') ∧
+                ((∀ τ ∈ (Icc B.τ₁ τ'), (0 ≤ (𝔰 τ))) ∧
+                  ((∀ τ ∈ (Ioo B.τ₁ τ'),
+                      ((((E' τ) + ((K.gp j) * (EA B j τ))) + (((rExp j) * ac) * (XA B j τ))) ≤
+                        ((((𝔰 τ) + ((2 * √(EA B j τ)) * √(K.F2 j))) + (coupOf K.Gh (fun i => (EA B i τ)) j)) +
+                          (ohOf K.kap N2 j)))) ∧
+                    ((∀ τ ∈ (Icc B.τ₁ τ'), ((damped (K.gp j) 𝔰 B.τ₁ τ) ≤ (K.Dsrc j))) ∧
+                      (∀ (τa T : ℝ),
+                        ((Window B.τ₁ τ' τa T) →
+                          ((∫ (τ : ℝ) in τa..(τa + T), (𝔰 τ)) ≤ ((K.Dsrc j) + ((K.Ds j) * T)))))))))))))))
+
+== CWFlow/Hairclip/SAD1/LevelAt.lean: rc=0 killed=False time=20s lowest_commit=14526MB
+rc=0
+sha256 end e2bdf561ede09f6eb79fc468f93905983f38a85874836cf28495404699c3a1ed

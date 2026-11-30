@@ -1,0 +1,73 @@
+Ab12: my derivation from Coef.A1j 2 == PW1Coef.Ab12 (2*b0*p^3*U) on the 4 boxes [exact]
+base YC (before L4): {'YC0C': 0.591777813346038, 'YC1C': 59.60414475461192, 'YC2C': 69.94626349752384, 'YC0S': 1.570397239463831, 'YC1S': 67.82194268887845, 'YC2S': 78.14302410489141, 'YC0O': 11.425636300400042, 'YC1O': 213.63857950351576, 'YC2O': 199.7629191425698}
+rExp def: def rExp : Fin 3 → ℝ := ![1249 / 1000, 1249 / 1000, 1 / 1000] | /mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/SA/Defs.lean-41- | 210` `eps_core`). -/ | = ((28 : ℝ) ^ 4)⁻¹ | /mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/SA/Defs.lean-44-
+L4YC, L4YS (true ln2), L4YO, ofoot1: 17.390221143704075 29.755649438856977 665.1589832697331 1.2905133357383751e-12
+OK   yC  YC2C + L4YC <= YaL (Ytilde_a, true ln2)                room  8.634e-12 [arb] 
+OK   yC  same with ln2 >= d9 (Lean route)                       room  3.011e-13 [exact] 
+OK   yS  YC2S + L4YS <= Y1L (true ln2)                          room  1.327e-11 [arb] 
+OK   yS  same with d9 (Lean route)                              room  1.467e-12 [exact] 
+OK   yO  YC2O + L4YO <= Y2L                                     room  6.842e-02 [exact] 
+OK   yM  F3 field literal <= Y2L                                room  7.531e-02 [exact] 
+OK   r0  Ghat_ramp11(YaL) <= q_1_1 Ghat literal                 room  1.903e-12 [exact] 
+OK   q0  YC0C <= q_0_0 Ghat literal (Ghat_ramp10)               room  2.401e-13 [exact] 
+OK   r1  [28,40] 28^-4 Ghat_core11(YaL) <= e28 Gh11             room  2.084e-12 [exact] same 28^-4 both sides: = Ghat_core <= Gh11
+OK   r2  [40,50] rise                                           room  5.392e-01 [exact] 
+OK   r3  [50,60]                                                room  8.561e-01 [exact] 
+OK   r4  [60,175]                                               room  9.193e-01 [exact] 
+OK   r5  [175,250] rise                                         room  9.222e-01 [exact] 
+OK   r6  [250,350]                                              room  9.820e-01 [exact] 
+OK   r7  O [350,700]                                            room  9.982e-01 [exact] 
+OK   c1  28^-4 YC0C <= e28 G10                                  room  1.000e-09 [exact] 
+OK   c4  60^-4 YC0S <= e28 G10                                  room  8.741e-01 [exact] 
+OK   c7  350^-4 YC0O <= e28 G10                                 room  9.992e-01 [exact] 
+OK   d0  ramp (3/2+d13)a_r + UC + a_c/10 <= 2a_r                room  1.321e-04 [exact] 
+OK   dC  r1 a_c <= 2a_c - UC - a_c/10 - cp1                     room  8.000e-04 [exact] 
+OK   dS  r1 a_c <= 2a_S - US - a_c/10(61/52)^2 - cp4            room  8.002e-04 [exact] 
+OK   dM  r1 a_c <= 2a_S - US - (..+a_O/10(610/1166)^2) - cp6    room  1.122e-03 [exact] 
+OK   dO  0 <= 2a_O - UO - a_O/10 - cp7 - dl13 a_O               room  1.000e+00 [exact] 
+OK   k0  s01 mu01/2 <= kap10                                    room  1.000e-09 [exact] 
+OK   k1  s01/(2mu01)+s11+s12 mu12/2+s13/(4 dl13 aO)+Y2L supRho <= kap11 room  1.001e-09 [exact] 
+OK   k2  s12/(2mu12) + s22 + ofoot1 <= kap12                    room  1.000e-09 [exact] 
+OK   k2 with the superseded muo (must FAIL-> shown as negative room) room  2.528e-09 [exact] i.e. old muo violates k2: consistent with LOG CORRECTION
+   muo (Lean) = 15.09790882434793 ; chain formula (YC2O_base+1)/(Z1 WO1^2) with Lean base = 15.09790882434793 ; rel diff 2.40e-17
+OK   footw: (13/25)(15/8) WC1/ln2 <= footw1 (true ln2)          room  3.752e-10 [arb] 
+OK   footw: same with d9 (Lean route cf_footw)                  room  1.980e-13 [exact] 
+OK   n_mixA  side a plateau <= A_a (F3 side a)                  room  3.005e-13 [exact] 
+OK   n_mixB  side b (segment data + outer-foot half) <= A_b     room  6.440e-01 [exact] 
+OK   foot_a  (13/25)(15/8) WS1^2/WC1 <= Af_a                    room  7.175e-11 [exact] 
+OK   B_a  10 (61/100)^2/(2 mu1)                                 room  9.117e-11 [exact] 
+OK   C_a  (61/100)^2/(2 mu1)                                    room  1.104e-13 [exact] 
+OK   B_b  10 (61/100)^2/(2 mu2)                                 room  7.263e-01 [exact] 
+OK   C_b  (61/100)^2/(2 mu2)                                    room  7.263e-01 [exact] 
+   F3 sides: {'side_a': 104.5033516603786, 'side_b': 272.1981799886402, 'side_b_without_half': 242.88542217631604, 'half': 29.312757812324186, 'A_a': 104.50335166041, 'A_b': 764.54044284114, 'ratio_b': 2.80876397804367, 'ratio_Bb': 3.653738242689951, 'ratio_Cb': 3.653738242408331}
+   F-1 what-if, side-b plateau with O data: without half 764.540443 (export A_b 764.540443), with half 864.921902, Y2L 928.450027
+OK   NumZone.Ycoef_250_350_lvl1: Yz <= lit certified on [0,1]: True (177 cells); sample max 848.208034233318 at t=0.6888; lit 858.527153893520; rel room 1.202e-02
+comps lists: NumD1Comps == export comps (all lists)
+OK   field NumOuter1.cls01_sup_w: certified f <= lit on [0,1]: True (1819 cells); sample max/lit = 0.997110912
+OK   field NumOuter1.cls11_sup_w: certified f <= lit on [0,1]: True (1819 cells); sample max/lit = 0.997110912
+OK   field NumOuter1.cls12_sup_w: certified f <= lit on [0,1]: True (593 cells); sample max/lit = 0.997172668
+OK   field NumOuter1.cls22_sup_w: certified f <= lit on [0,1]: True (1651 cells); sample max/lit = 0.997103294
+OK   field NumOuter1.cls13_sup_w2_over_Theta: certified f <= lit on [0,1]: True (551 cells); sample max/lit = 0.993007283
+OK   field NumOuter.HF: certified f <= lit on [0,1]: True (233 cells); sample max/lit = 0.991627689
+OK   comps outer cls01 (1,0)                                    room  1.713e-13 [exact] 
+OK   comps outer cls11 (1,0)                                    room  1.551e-13 [exact] 
+OK   comps outer cls12 (1,0)                                    room  1.267e-13 [exact] 
+OK   comps outer cls12 (2,0)                                    room  1.302e-13 [exact] 
+OK   comps outer cls12 (3,0)                                    room  1.500e-13 [exact] 
+OK   comps outer cls22 (1,0)                                    room  1.774e-13 [exact] 
+OK   comps outer cls22 (2,0)                                    room  1.500e-13 [exact] 
+OK   comps outer cls13 (1,0)                                    room  1.612e-13 [exact] 
+OK   comps ramp q_0_0 (1,0)                                     room  1.727e-13 [exact] 
+OK   comps ramp q_1_1 (1,0)                                     room  1.452e-13 [exact] 
+OK   comps ramp q_1_1 (1,1)                                     room  1.102e-13 [exact] 
+OK   comps ramp q_1_1 (2,0)                                     room  8.781e-14 [exact] 
+OK   comps ramp q_1_1 (2,1)                                     room  3.908e-14 [exact] 
+OK   comps ramp topJ (1,0)                                      room  3.970e-14 [exact] 
+OK   comps ramp topJ (2,0)                                      room  5.000e-14 [exact] 
+OK   comps ramp cls12 (1,0)                                     room  1.354e-13 [exact] 
+OK   comps ramp cls12 (1,1)                                     room  5.224e-14 [exact] 
+OK   comps ramp cls12 (2,0)                                     room  5.224e-14 [exact] 
+OK   comps ramp cls12 (3,0)                                     room  5.000e-14 [exact] 
+OK   comps ramp cls13 (1,0)                                     room  5.224e-14 [exact] 
+OK   gp1 <= 1/4 - abar - 2 abar/14 - e28 Gh11                   room  6.442e-08 [exact] 
+ALL OK

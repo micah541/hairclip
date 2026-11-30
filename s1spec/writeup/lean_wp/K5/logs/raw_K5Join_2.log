@@ -1,0 +1,115 @@
+# 2026-11-24T21:42:56-08:00 compile CWFlow/Hairclip/K5Join.lean sha256=e261e1e85f7f6244157119405c086adae182a9a7948f044cab170d6c4e6f735b
+# lint: CWFlow.Hairclip.K5Join	4155 modules	2888 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=19 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+CWFlow/Hairclip/K5Join.lean:77:4: error: `ring_nf` made no progress on the goal
+CWFlow/Hairclip/K5Join.lean:146:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  gτ
+in the target expression
+  (fun s => (fderiv ℝ u (s, x)) (0, 1) - α s * deriv D.psi3 x - α s ^ 2 * deriv D.h2 x) =
+    ((fun s => (fderiv ℝ u (s, x)) (0, 1)) - fun y => α y * deriv D.psi3 x) - fun y => (α ^ 2) y * deriv D.h2 x
+
+case e'_8
+S : Shrinker
+D : Step3.SlowData
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+hγ : IsCDF I γ
+t lam xi a b α β : ℝ → ℝ
+X N : ℝ × ℝ → ℝ
+V : Set (ℝ × ℝ)
+A B ta tb τa τb : ℝ
+um up : ℝ → ℝ
+hpath :
+  ∀ τ ∈ Icc τa τb,
+    t τ ∈ I ∧
+      0 < lam τ ∧
+        HasDerivAt t (lam τ ^ 4) τ ∧
+          HasDerivAt lam (-(1 / 4 - a τ) * lam τ) τ ∧
+            HasDerivAt xi (-(lam τ * b τ)) τ ∧ HasDerivAt α (D.lamt * α τ + β τ) τ
+hβ : ContinuousOn β (Icc τa τb)
+hC : NormalCoords S (frameCurve γ t lam xi) X N V
+hJ : MonoArc X A B ta tb um up
+harc : ∀ τ ∈ Icc ta tb, ∀ θ ∈ Icc (um τ) (up τ), (τ, θ) ∈ V
+hta : ta < τa
+htb : τb < tb
+hA : A < Step3.xIR0
+hB : Step3.xOR1 < B
+u : ℝ × ℝ → ℝ := chartU X N um up
+hal : ∀ τ ∈ Icc τa τb, ∀ x ∈ Ioo A B, alG (S.k x) (u (τ, x)) ≠ 0
+hu_def : u = chartU X N um up
+hU : ContDiffOn ℝ ∞ (chartU X N um up) (Icc ta tb ×ˢ Icc A B)
+hchart :
+  ∀ τ ∈ Ioo ta tb,
+    ∀ x ∈ Ioo A B,
+      alG (S.k x) (chartU X N um up (τ, x)) ≠ 0 →
+        NormalGraphChartAt S (frameCurve γ t lam xi) (chartU X N um up) (chartTheta X um up) τ x
+R : Set (ℝ × ℝ) := Ioo ta tb ×ˢ Ioo A B
+hR_def : R = Ioo ta tb ×ˢ Ioo A B
+hR : IsOpen R
+hUR : ContDiffOn ℝ ∞ u R
+hτI : ∀ τ ∈ Icc τa τb, τ ∈ Ioo ta tb
+hxI : ∀ x ∈ Icc Step3.xIR0 Step3.xOR1, x ∈ Ioo A B
+hKR : Icc τa τb ×ˢ Icc Step3.xIR0 Step3.xOR1 ⊆ R
+α' : ℝ → ℝ := fun τ => D.lamt * α τ + β τ
+hα'_def : α' = fun τ => D.lamt * α τ + β τ
+hαd : ∀ τ ∈ Icc τa τb, HasDerivAt α (α' τ) τ
+hαc : ContinuousOn α (Icc τa τb)
+hα'c : ContinuousOn α' (Icc τa τb)
+hψd : Differentiable ℝ D.psi3
+hhd : Differentiable ℝ D.h2
+hψc : Continuous (deriv D.psi3)
+hhc : Continuous (deriv D.h2)
+g : ℝ × ℝ → ℝ := fun q => deriv (wPath D α u q.1) q.2
+hg_def : g = fun q => deriv (wPath D α u q.1) q.2
+gτ : ℝ × ℝ → ℝ :=
+  fun q => ((fderiv ℝ (fderiv ℝ u) q) (1, 0)) (0, 1) - α' q.1 * deriv D.psi3 q.2 - 2 * α q.1 * α' q.1 * deriv D.h2 q.2
+hgτ_def :
+  gτ = fun q =>
+    ((fderiv ℝ (fderiv ℝ u) q) (1, 0)) (0, 1) - α' q.1 * deriv D.psi3 q.2 - 2 * α q.1 * α' q.1 * deriv D.h2 q.2
+hwx :
+  ∀ (τ x : ℝ),
+    (τ, x) ∈ R →
+      HasDerivAt (wPath D α u τ) ((fderiv ℝ u (τ, x)) (0, 1) - α τ * deriv D.psi3 x - α τ ^ 2 * deriv D.h2 x) x
+hg_eq : ∀ (τ x : ℝ), (τ, x) ∈ R → g (τ, x) = (fderiv ℝ u (τ, x)) (0, 1) - α τ * deriv D.psi3 x - α τ ^ 2 * deriv D.h2 x
+hwt :
+  ∀ τ ∈ Icc τa τb,
+    ∀ y ∈ Ioo A B,
+      HasDerivAt (fun σ => wPath D α u σ y) ((fderiv ℝ u (τ, y)) (1, 0) - α' τ * D.psi3 y - 2 * α τ * α' τ * D.h2 y) τ
+hweq : ∀ τ ∈ Icc τa τb, ∀ y ∈ Ioo A B, HasDerivAt (fun σ => wPath D α u σ y) (wRHS S D α a (fun σ => -b σ) β u τ y) τ
+hkey : ∀ τ ∈ Icc τa τb, ∀ x ∈ Icc Step3.xIR0 Step3.xOR1, deriv (wRHS S D α a (fun σ => -b σ) β u τ) x = gτ (τ, x)
+hW : ContinuousOn Step3.wW (Icc (41 / 4) 60)
+hζ : ContinuousOn Step3.zeta (Icc (41 / 4) 60)
+hK' : Icc τa τb ×ˢ Icc (41 / 4) 60 = Icc τa τb ×ˢ Icc Step3.xIR0 Step3.xOR1
+hgc : ContinuousOn g (Icc τa τb ×ˢ Icc (41 / 4) 60)
+hgτc : ContinuousOn gτ (Icc τa τb ×ˢ Icc (41 / 4) 60)
+x : ℝ
+hx : x ∈ Icc (41 / 4) 60
+τ : ℝ
+hτ : τ ∈ Ioo τa τb
+hx' : x ∈ Icc Step3.xIR0 Step3.xOR1
+hτ' : τ ∈ Icc τa τb
+hq : (τ, x) ∈ R
+h1 : HasDerivAt (fun s => (fderiv ℝ u (s, x)) (0, 1)) (((fderiv ℝ (fderiv ℝ u) (τ, x)) (1, 0)) (0, 1)) τ
+h2 : HasDerivAt (fun y => α y * deriv D.psi3 x) (α' τ * deriv D.psi3 x) τ
+h3 : HasDerivAt (fun y => (α ^ 2) y * deriv D.h2 x) (↑2 * α τ ^ (2 - 1) * α' τ * deriv D.h2 x) τ
+h :
+  HasDerivAt
+    (((fun s => (fderiv ℝ u (s, x)) (0, 1)) - fun y => α y * deriv D.psi3 x) - fun y => (α ^ 2) y * deriv D.h2 x)
+    (((fderiv ℝ (fderiv ℝ u) (τ, x)) (1, 0)) (0, 1) - α' τ * deriv D.psi3 x - ↑2 * α τ ^ (2 - 1) * α' τ * deriv D.h2 x)
+    τ
+hev : (fun s => g (s, x)) =ᶠ[𝓝 τ] fun s => (fderiv ℝ u (s, x)) (0, 1) - α s * deriv D.psi3 x - α s ^ 2 * deriv D.h2 x
+⊢ (fun s => (fderiv ℝ u (s, x)) (0, 1) - α s * deriv D.psi3 x - α s ^ 2 * deriv D.h2 x) =
+    ((fun s => (fderiv ℝ u (s, x)) (0, 1)) - fun y => α y * deriv D.psi3 x) - fun y => (α ^ 2) y * deriv D.h2 x
+'CWFlow.Hairclip.K5.k5_join' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/K5Join.lean:181:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.K5.k5_join' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.K5.k5_join' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.K5.k5_join_graphSign' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/K5Join.lean:184:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.K5.k5_join_graphSign' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.K5.k5_join_graphSign' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/K5Join.lean: rc=1 killed=False time=20s lowest_commit=2151MB
+# end 2026-11-24T21:43:31-08:00 source sha256 at end=e261e1e85f7f6244157119405c086adae182a9a7948f044cab170d6c4e6f735b

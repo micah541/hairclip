@@ -1,0 +1,50 @@
+# lint: CWFlow.Hairclip.M1TipArc	4138 modules	2876 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=7 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+# 2026-11-24T21:56:59-08:00 compile CWFlow/Hairclip/M1TipArc.lean sha256=82ab897a1c3eb8feb4e2de64657331fea7eda0dc1928b8db1bb915e991fcc6fa
+CWFlow/Hairclip/M1TipArc.lean:36:57: error: Application type mismatch: The argument
+  u
+has type
+  ℝ → ℝ
+but is expected to have type
+  ℝ → ℂ
+in the application
+  derivWithin u
+CWFlow/Hairclip/M1TipArc.lean:52:37: error: expected token
+CWFlow/Hairclip/M1TipArc.lean:75:36: error: expected token
+CWFlow/Hairclip/M1TipArc.lean:80:71: error: unsolved goals
+S : Shrinker
+u : ℝ → ℝ
+x : ℝ
+⊢ (sorry S u x).re = 1 - S.k x * u x
+CWFlow/Hairclip/M1TipArc.lean:80:80: warning: declaration uses `sorry`
+CWFlow/Hairclip/M1TipArc.lean:82:86: error: unsolved goals
+S : Shrinker
+u : ℝ → ℝ
+x : ℝ
+⊢ (sorry S u x).im = derivWithin u (Icc (-XS) XS) x
+CWFlow/Hairclip/M1TipArc.lean:82:95: warning: declaration uses `sorry`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/M1TipArc.lean:89:19: error: unsolved goals
+S : Shrinker
+u : ℝ → ℝ
+c₁ c₂ M x : ℝ
+hc₁ : c₁ < 1
+hku : |S.k x * u x| ≤ c₁
+hu' : |derivWithin u (Icc (-XS) XS) x| ≤ c₂
+hM : 0 ≤ M
+hM2 : (1 + c₁) ^ 2 + c₂ ^ 2 ≤ M ^ 2
+⊢ sorry S u x = ↑(1 - S.k x * u x) + ↑(derivWithin u (Icc (-XS) XS) x) * Complex.I
+CWFlow/Hairclip/M1TipArc.lean:89:33: warning: declaration uses `sorry`
+CWFlow/Hairclip/M1TipArc.lean:109:65: error: expected token
+CWFlow/Hairclip/M1TipArc.lean:296:29: error(lean.unknownIdentifier): Unknown constant `tipArc_of_GS`
+CWFlow/Hairclip/M1TipArc.lean:296:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.M1.tipArc_of_GS' depends on axioms: [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `tipArc_of_GS`
+
+== CWFlow/Hairclip/M1TipArc.lean: rc=1 killed=False time=20s lowest_commit=1841MB
+# end 2026-11-24T21:57:20-08:00 source sha256 at end=82ab897a1c3eb8feb4e2de64657331fea7eda0dc1928b8db1bb915e991fcc6fa

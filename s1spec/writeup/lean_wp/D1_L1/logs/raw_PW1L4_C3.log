@@ -1,0 +1,413 @@
+== 2026-11-27T10:37:42-08:00 SAD1/PW1L4.lean run C3
+sha256 start b121426cbdd79c42706a1b599b49a8b6ac19d2443fd9346a614d30cf6f624378
+CWFlow.Hairclip.SAD1.PW1L4	4219 modules	2944 MB total	mathlib=1655 core=1062 CWFlow=75 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+CWFlow/Hairclip/SAD1/PW1L4.lean:60:54: warning: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.pow_apply, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW1L4.lean:64:54: warning: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.pow_apply, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW1L4.lean:92:38: warning: Variable name `hE` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hE
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:207:70: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+φ φd k1 k2 : ℝ → ℝ
+cφ : Continuous φ
+cφd : Continuous φd
+ck1 : Continuous k1
+ck2 : Continuous k2
+hφd : ∀ (s : ℝ), HasDerivAt φ (φd s) s
+hφ0 : ∀ (s : ℝ), 0 ≤ φ s
+hφa : φ lo = 0
+hφb : φ hi = 0
+hk : ∀ (s : ℝ), |φd s| ≤ √(φ s) * (k1 s + k2 s)
+hk1 : ∀ (s : ℝ), 0 ≤ k1 s
+hk2 : ∀ (s : ℝ), 0 ≤ k2 s
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+z3 : ContinuousOn (zJ B τ' τ 3) (Icc lo hi)
+sφ : Continuous fun s => √(φ s)
+s : ℝ
+⊢ φ s * M1f s ^ 2 * zJ B τ' τ 3 s ^ 2 = M1f s ^ 2 * (φ * zJ B τ' τ 3 ^ 2) s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:208:83: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+φ φd k1 k2 : ℝ → ℝ
+cφ : Continuous φ
+cφd : Continuous φd
+ck1 : Continuous k1
+ck2 : Continuous k2
+hφd : ∀ (s : ℝ), HasDerivAt φ (φd s) s
+hφ0 : ∀ (s : ℝ), 0 ≤ φ s
+hφa : φ lo = 0
+hφb : φ hi = 0
+hk : ∀ (s : ℝ), |φd s| ≤ √(φ s) * (k1 s + k2 s)
+hk1 : ∀ (s : ℝ), 0 ≤ k1 s
+hk2 : ∀ (s : ℝ), 0 ≤ k2 s
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+z3 : ContinuousOn (zJ B τ' τ 3) (Icc lo hi)
+sφ : Continuous fun s => √(φ s)
+s : ℝ
+⊢ φ s * M1f s * zJ B τ' τ 2 s ^ 2 * |zJ B τ' τ 3 s| = M1f s * (φ * zJ B τ' τ 2 ^ 2 * fun x => |zJ B τ' τ 3 x|) s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:209:81: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+φ φd k1 k2 : ℝ → ℝ
+cφ : Continuous φ
+cφd : Continuous φd
+ck1 : Continuous k1
+ck2 : Continuous k2
+hφd : ∀ (s : ℝ), HasDerivAt φ (φd s) s
+hφ0 : ∀ (s : ℝ), 0 ≤ φ s
+hφa : φ lo = 0
+hφb : φ hi = 0
+hk : ∀ (s : ℝ), |φd s| ≤ √(φ s) * (k1 s + k2 s)
+hk1 : ∀ (s : ℝ), 0 ≤ k1 s
+hk2 : ∀ (s : ℝ), 0 ≤ k2 s
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+z3 : ContinuousOn (zJ B τ' τ 3) (Icc lo hi)
+sφ : Continuous fun s => √(φ s)
+s : ℝ
+⊢ k1 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2 = M1f s ^ 2 * (k1 ^ 2 * zJ B τ' τ 2 ^ 2) s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:210:97: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+φ φd k1 k2 : ℝ → ℝ
+cφ : Continuous φ
+cφd : Continuous φd
+ck1 : Continuous k1
+ck2 : Continuous k2
+hφd : ∀ (s : ℝ), HasDerivAt φ (φd s) s
+hφ0 : ∀ (s : ℝ), 0 ≤ φ s
+hφa : φ lo = 0
+hφb : φ hi = 0
+hk : ∀ (s : ℝ), |φd s| ≤ √(φ s) * (k1 s + k2 s)
+hk1 : ∀ (s : ℝ), 0 ≤ k1 s
+hk2 : ∀ (s : ℝ), 0 ≤ k2 s
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+z3 : ContinuousOn (zJ B τ' τ 3) (Icc lo hi)
+sφ : Continuous fun s => √(φ s)
+s : ℝ
+⊢ √(φ s) * k1 s * M1f s * |zJ B τ' τ 2 s| ^ 3 = M1f s * ((fun s => √(φ s)) * k1 * (fun x => |zJ B τ' τ 2 x|) ^ 3) s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:211:81: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+φ φd k1 k2 : ℝ → ℝ
+cφ : Continuous φ
+cφd : Continuous φd
+ck1 : Continuous k1
+ck2 : Continuous k2
+hφd : ∀ (s : ℝ), HasDerivAt φ (φd s) s
+hφ0 : ∀ (s : ℝ), 0 ≤ φ s
+hφa : φ lo = 0
+hφb : φ hi = 0
+hk : ∀ (s : ℝ), |φd s| ≤ √(φ s) * (k1 s + k2 s)
+hk1 : ∀ (s : ℝ), 0 ≤ k1 s
+hk2 : ∀ (s : ℝ), 0 ≤ k2 s
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+z3 : ContinuousOn (zJ B τ' τ 3) (Icc lo hi)
+sφ : Continuous fun s => √(φ s)
+s : ℝ
+⊢ k2 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2 = M1f s ^ 2 * (k2 ^ 2 * zJ B τ' τ 2 ^ 2) s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:212:97: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+φ φd k1 k2 : ℝ → ℝ
+cφ : Continuous φ
+cφd : Continuous φd
+ck1 : Continuous k1
+ck2 : Continuous k2
+hφd : ∀ (s : ℝ), HasDerivAt φ (φd s) s
+hφ0 : ∀ (s : ℝ), 0 ≤ φ s
+hφa : φ lo = 0
+hφb : φ hi = 0
+hk : ∀ (s : ℝ), |φd s| ≤ √(φ s) * (k1 s + k2 s)
+hk1 : ∀ (s : ℝ), 0 ≤ k1 s
+hk2 : ∀ (s : ℝ), 0 ≤ k2 s
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+z3 : ContinuousOn (zJ B τ' τ 3) (Icc lo hi)
+sφ : Continuous fun s => √(φ s)
+s : ℝ
+⊢ √(φ s) * k2 s * M1f s * |zJ B τ' τ 2 s| ^ 3 = M1f s * ((fun s => √(φ s)) * k2 * (fun x => |zJ B τ' τ 2 x|) ^ 3) s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:213:70: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+φ φd k1 k2 : ℝ → ℝ
+cφ : Continuous φ
+cφd : Continuous φd
+ck1 : Continuous k1
+ck2 : Continuous k2
+hφd : ∀ (s : ℝ), HasDerivAt φ (φd s) s
+hφ0 : ∀ (s : ℝ), 0 ≤ φ s
+hφa : φ lo = 0
+hφb : φ hi = 0
+hk : ∀ (s : ℝ), |φd s| ≤ √(φ s) * (k1 s + k2 s)
+hk1 : ∀ (s : ℝ), 0 ≤ k1 s
+hk2 : ∀ (s : ℝ), 0 ≤ k2 s
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+z3 : ContinuousOn (zJ B τ' τ 3) (Icc lo hi)
+sφ : Continuous fun s => √(φ s)
+s : ℝ
+⊢ φ s * W1f s ^ 2 * zJ B τ' τ 2 s ^ 2 = W1f s ^ 2 * (φ * zJ B τ' τ 2 ^ 2) s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:214:74: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+φ φd k1 k2 : ℝ → ℝ
+cφ : Continuous φ
+cφd : Continuous φd
+ck1 : Continuous k1
+ck2 : Continuous k2
+hφd : ∀ (s : ℝ), HasDerivAt φ (φd s) s
+hφ0 : ∀ (s : ℝ), 0 ≤ φ s
+hφa : φ lo = 0
+hφb : φ hi = 0
+hk : ∀ (s : ℝ), |φd s| ≤ √(φ s) * (k1 s + k2 s)
+hk1 : ∀ (s : ℝ), 0 ≤ k1 s
+hk2 : ∀ (s : ℝ), 0 ≤ k2 s
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+z3 : ContinuousOn (zJ B τ' τ 3) (Icc lo hi)
+sφ : Continuous fun s => √(φ s)
+s : ℝ
+⊢ φ s * W1f s * |zJ B τ' τ 2 s| ^ 3 = W1f s * (φ * (fun x => |zJ B τ' τ 2 x|) ^ 3) s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:223:70: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+φ k1 : ℝ → ℝ
+cφ : Continuous φ
+ck1 : Continuous k1
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+z3 : ContinuousOn (zJ B τ' τ 3) (Icc lo hi)
+s : ℝ
+⊢ φ s * W1f s ^ 2 * zJ B τ' τ 2 s ^ 2 = W1f s ^ 2 * (φ * zJ B τ' τ 2 ^ 2) s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:224:70: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+φ k1 : ℝ → ℝ
+cφ : Continuous φ
+ck1 : Continuous k1
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+z3 : ContinuousOn (zJ B τ' τ 3) (Icc lo hi)
+s : ℝ
+⊢ φ s * M1f s ^ 2 * zJ B τ' τ 3 s ^ 2 = M1f s ^ 2 * (φ * zJ B τ' τ 3 ^ 2) s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:225:81: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+φ k1 : ℝ → ℝ
+cφ : Continuous φ
+ck1 : Continuous k1
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+z3 : ContinuousOn (zJ B τ' τ 3) (Icc lo hi)
+s : ℝ
+⊢ k1 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2 = M1f s ^ 2 * (k1 ^ 2 * zJ B τ' τ 2 ^ 2) s
+CWFlow/Hairclip/SAD1/PW1L4.lean:227:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW1.ii_sub`:
+  h
+  hlt
+  hτ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h hlt hτ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:238:25: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+hI : IntervalIntegrable (fun s => M1f s ^ 2 * (k21 ^ 2 * zJ B τ' τ 2 ^ 2) s) volume lo hi
+s : ℝ
+⊢ k21 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2 = M1f s ^ 2 * (k21 ^ 2 * zJ B τ' τ 2 ^ 2) s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4.lean:294:25: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+hN : NumD1.NumD1
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+hI : IntervalIntegrable (fun s => M1f s ^ 2 * (k22 ^ 2 * zJ B τ' τ 2 ^ 2) s) volume lo hi
+s : ℝ
+⊢ k22 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2 = M1f s ^ 2 * (k22 ^ 2 * zJ B τ' τ 2 ^ 2) s
+
+== CWFlow/Hairclip/SAD1/PW1L4.lean: rc=1 killed=False time=20s lowest_commit=14831MB
+rc=0
+sha256 end b121426cbdd79c42706a1b599b49a8b6ac19d2443fd9346a614d30cf6f624378

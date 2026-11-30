@@ -1,0 +1,43 @@
+sha_start 975b8fa49e47069d2e06d413ff2cb2eb6359bae6f6c442a07896096472ab485b  CWFlow/Hairclip/EI/JoinReg.lean
+CWFlow/Hairclip/EI/JoinReg.lean:50:60: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.412 ≤ ?m.412
+but is expected to have type
+  1 ≠ 0
+in the application
+  ContDiffAt.differentiableAt (hG x (Ioo_subset_Icc_self hx)) le_rfl
+CWFlow/Hairclip/EI/JoinReg.lean:70:11: error: don't know how to synthesize implicit argument `M`
+  @EI.intervalIntegrable_of_bdd_off (deriv fun y => G fun i => f i y) a b ?m.187 hab
+    (measurable_deriv fun y => G fun i => f i y) (insert a (insert b B)) fun x hx hxB => ?m.208
+context:
+n : ℕ
+G : (Fin n → ℝ) → ℝ
+f f' : Fin n → ℝ → ℝ
+a b : ℝ
+hab : a ≤ b
+B : Finset ℝ
+hc : ∀ (i : Fin n), ContinuousOn (f i) (Icc a b)
+hG : ∀ x ∈ Icc a b, ContDiffAt ℝ 1 G fun i => f i x
+hd : ∀ x ∈ Ioo a b, x ∉ B → ∀ (i : Fin n), HasDerivAt (f i) (f' i x) x
+hb : ∀ (i : Fin n), ∃ M, ∀ x ∈ Ioo a b, x ∉ B → |f' i x| ≤ M
+K : ℝ
+hK :
+  ∀ x ∈ Ioo a b,
+    x ∉ B →
+      HasDerivAt (fun y => G fun i => f i y) ((fderiv ℝ G fun i => f i x) fun i => f' i x) x ∧
+        |(fderiv ℝ G fun i => f i x) fun i => f' i x| ≤ K
+⊢ ℝ
+'CWFlow.Hairclip.EIJoin.nlow_reg' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/JoinReg.lean:275:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EIJoin.nlow_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EIJoin.nlow_reg' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.EIJoin.phiF_reg' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/JoinReg.lean:277:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EIJoin.phiF_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EIJoin.phiF_reg' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI/JoinReg.lean: rc=1 killed=False time=160s lowest_commit=15099MB
+sha_end 975b8fa49e47069d2e06d413ff2cb2eb6359bae6f6c442a07896096472ab485b  CWFlow/Hairclip/EI/JoinReg.lean

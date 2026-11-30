@@ -1,0 +1,21 @@
+--- pre/Gard.lean	2026-11-28 22:53:41.259903615 -0800
++++ /mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/E02S/Gard.lean	2026-11-28 22:55:51.972558700 -0800
+@@ -10,7 +10,8 @@
+ `e₁ = a₁″ + 2a₀′ = (7/2)k²q − 9mp`, `e₀ = a₀″ = k³p + k² + (9/2)kmq − (5/8)p²` (exact; sympy, `WP20S2/LOG.md`).
+ `μ₂` uses `K6.mu1Form` (the same `forms` of `garding_cert.py:19–23`) with the `ρ`-weight derivatives `P_j = φ^{(j)}`.
+ 
+-* `NumGard`: the three pointwise sups (`garding_cert.json`, max over its four regions covering `[0, 34.25]`).
++* `NumGard`: the three pointwise sups (`garding_cert.json`, max over its four regions covering `[0, x_χ₁]`;
++  WP20P, review R_WP20S2 F-1: `garding_cert.py:61` loops `σ < 32`, so the field is stated on `[0, x_χ₁]`, not `[0, 34.25]`).
+ * `garding2_statement`: the level-2 Gårding inequality, **owed theorem** (proof route: `EI2.t1_level2` with `W = ρ` on
+   the symmetric interval `[−x_χ₁, x_χ₁]` for even `v`, or a half-line version with parity boundary terms; plus the
+   density step for `v ∈ H⁴`, fix15 D-4).
+@@ -46,7 +47,7 @@
+ /-- **`Num.Gard`**: the pointwise sups behind level-2 Gårding (`garding_cert.json`, max over regions of `−μ₂`, `|e₁|`, `|e₀|`;
+ literals `R143` (`e2v4b`), `R163 = 16.3`, `R107 = 10.7`). -/
+ structure NumGard (C : E02C) : Prop where
+-  gard : ∀ x ∈ Icc (0 : ℝ) 34.25, -mu2R S x ≤ C.R143 ∧ |e1R S x| ≤ C.R163 ∧ |e0R S x| ≤ C.R107
++  gard : ∀ x ∈ Icc (0 : ℝ) S.xChi1, -mu2R S x ≤ C.R143 ∧ |e1R S x| ≤ C.R163 ∧ |e0R S x| ≤ C.R107
+ 
+ /-- **Level-2 Gårding** (owed theorem; `E2_AUDIT.md` §1 T1). -/
+ def garding2_statement : Prop :=

@@ -1,0 +1,221 @@
+CWFlow/Hairclip/ModM/E0Row.lean:31:50: warning: Variable name `alp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _alp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/ModM/E0Row.lean:96:2: error: linarith failed to find a contradiction
+C : ModC
+CE : EIC
+C2 : E02C
+m : MS
+h : ModArith C CE C2
+bx : MBox m
+KvA KvB : ℝ
+hKA : 0 ≤ KvA
+hKB : 0 ≤ KvB
+gp : ℝ := (C.n1_2 * 1e-3 + C.n3_2 * 2e-2 + (KvA * C.d0 + KvB * C.d1) * 1e-3) * C.fac
+hG1 : gp ≤ C.gam2
+nv : ℝ := KvA * C.d0 + KvB * C.d1
+T : ℝ := C.tauA0 + C.tauA1 * 5e-4
+hG2 : nv * T * C.fac ≤ C.n2_2 * 5e-4 * T * C.fac + (C.gam2 - gp) * C.tauQ
+jt :
+  Jq2 C m.A m.W1 m.B + C.n1_2 * (C.tauA0 + C.tauA1 * 5e-4) * C.fac * (m.A * m.W1) +
+        C.n2_2 * 5e-4 * (C.tauA0 + C.tauA1 * 5e-4) * C.fac * m.A ^ 2 +
+      C.gam2 * (C.tauQ * m.Q) ≤
+    CE.QB * m.Q
+hAQ : m.A ^ 2 ≤ m.Q
+k1 : nv * T * C.fac * m.A ^ 2 ≤ (C.n2_2 * 5e-4 * T * C.fac + (C.gam2 - gp) * C.tauQ) * m.A ^ 2
+k2 : (C.gam2 - gp) * C.tauQ * m.A ^ 2 ≤ (C.gam2 - gp) * C.tauQ * m.Q
+e1 :
+  (C.n2_2 * 5e-4 * T * C.fac + (C.gam2 - gp) * C.tauQ) * m.A ^ 2 =
+    C.n2_2 * 5e-4 * T * C.fac * m.A ^ 2 + (C.gam2 - gp) * C.tauQ * m.A ^ 2
+e2 : C.n2_2 * 5e-4 * T * C.fac * m.A ^ 2 = C.n2_2 * 5e-4 * T * C.fac * m.A ^ 2
+e3 : gp * (C.tauQ * m.Q) = C.gam2 * (C.tauQ * m.Q) - (C.gam2 - gp) * C.tauQ * m.Q
+e4 : nv * T * C.fac * m.A ^ 2 = nv * T * C.fac * m.A ^ 2
+e5 : C.n2_2 * 5e-4 * (C.tauA0 + C.tauA1 * 5e-4) * C.fac * m.A ^ 2 = C.n2_2 * 5e-4 * T * C.fac * m.A ^ 2
+a✝ :
+  CE.QB * m.Q < Jq2 C m.A m.W1 m.B + C.n1_2 * T * C.fac * (m.A * m.W1) + nv * T * C.fac * m.A ^ 2 + gp * (C.tauQ * m.Q)
+⊢ False
+failed
+CWFlow/Hairclip/ModM/E0Row.lean:264:2: error: linarith failed to find a contradiction
+C : ModC
+CE : EIC
+C2 : E02C
+v : GV
+m : MS
+h : ModArith C CE C2
+g : GramMem C v
+bx : MBox m
+P : MPieces C C2 v m
+Sp : MStripU C m
+NL : NlPairV C v m
+u00 u01 u02 u10 u11 u12 kA0 kA1 kA2 kB0 kB1 kB2 KvA KvB : ℝ
+wA0 : |m.e00 - u00| ≤ C.Pq1_0 * m.W1 + C.ISq_0 * m.S1 + kA0 * m.A
+wA1 : |m.e01 - u01| ≤ C.Pq1_1 * m.W1 + C.ISq_1 * m.S1 + kA1 * m.A
+wA2 : |m.e02 - u02| ≤ C.Pq1_2 * m.W1 + C.ISq_2 * m.S1 + kA2 * m.A
+wB0 : |m.e10 - u10| ≤ C.Pc1_0 * m.W1 + C.ISc_0 * m.S1 + kB0 * m.A
+wB1 : |m.e11 - u11| ≤ C.Pc1_1 * m.W1 + C.ISc_1 * m.S1 + kB1 * m.A
+wB2 : |m.e12 - u12| ≤ C.Pc1_2 * m.W1 + C.ISc_2 * m.S1 + kB2 * m.A
+hkA : C.Hm20 * kA0 + C.Hm21 * kA1 + C.Hm22 * kA2 ≤ KvA
+hkB : C.Hm20 * kB0 + C.Hm21 * kB1 + C.Hm22 * kB2 ≤ KvB
+hKA : 0 ≤ KvA
+hKB : 0 ≤ KvB
+o : ChainOut C v
+la0 la1 la2 t : ℝ
+hl :
+  ∀ (y1 y2 : ℝ),
+    (y1 * la0 + y2 * la1) ^ 2 ≤ (C.mI0 ^ 2 * y1 ^ 2 + 2 * t * (y1 * y2) + C.mI1 ^ 2 * y2 ^ 2) * (m.al * m.A) ^ 2
+hl2 : |la2| ≤ C.mI2 * (m.al * m.A)
+hn0 : |Psi0 v m - la0| ≤ Jq0 C m.A m.W1 m.B + nlS00 C * m.S0 + nlS01 C * m.S1 + nlS02 C * m.S2 + C.sl0 * (m.al * m.S0)
+hn1 : |Psi1 v m - la1| ≤ Jq1 C m.A m.W1 m.B + nlS10 C * m.S0 + nlS11 C * m.S1 + nlS12 C * m.S2 + C.sl1 * (m.al * m.S0)
+hn2 :
+  |Psi2 v m - la2| ≤
+    Jq2 C m.A m.W1 m.B +
+            (2e-2 * (C.sg2_00 + C.sg2_01 + C.sg2_02) + 2e-2 * (4e-2 * C.sM2_3 / 3 + 2e-2 * C.sM2_2)) * m.S0 +
+          (2e-2 * (C.sg2_11 + C.sg2_12) + 2e-2 * (4e-2 * C.sM2_3 / 3 + 2e-2 * C.sM2_2)) * m.S1 +
+        (2e-2 * C.sg2_22 + 2 * 2e-2 * 2e-2 * C.sM2_1) * m.S2 +
+      C.sl2 * (m.al * m.S0)
+hx2 :
+  m.β =
+    Lin2 v m + (H20 v * m.s0 + H21 v * m.s1 + ischur v * m.s2) + (H20 v * m.f0 + H21 v * m.f1 + ischur v * m.f2) +
+        Psi2 v m -
+      (EH20 v m * m.a + EH21 v m * m.b + EH22 v m * m.β)
+τ : ℝ
+n1 : |m.b| ≤ C.fac * τ * C.d1
+n0 : |m.a| ≤ C.fac * τ * C.d0
+hτ :
+  τ =
+    C.tauA0 * m.A + C.tauA1 * (m.al * m.A) + C.tauQ * m.Q + C.tauP * m.Fn +
+        (C.tauSU0 * m.S0 + C.tauSU1 * m.S1 + C.tauSU2 * m.S2 + C.tauSU3 * m.S3) +
+      C.tauLU * (m.al * m.S0)
+nv : ℝ := KvA * C.d0 + KvB * C.d1
+hnv : nv = KvA * C.d0 + KvB * C.d1
+rA :
+  |H20 v * (m.e00 - u00) + H21 v * (m.e01 - u01) + ischur v * (m.e02 - u02)| ≤
+    C.Nw_20 * m.W1 + C.Ns_20 * m.S1 + KvA * m.A
+rB :
+  |H20 v * (m.e10 - u10) + H21 v * (m.e11 - u11) + ischur v * (m.e12 - u12)| ≤
+    C.Nw_21 * m.W1 + C.Ns_21 * m.S1 + KvB * m.A
+hs0 : 0 ≤ C.fac * τ
+fbk :
+  |m.a * (H20 v * (m.e00 - u00) + H21 v * (m.e01 - u01) + ischur v * (m.e02 - u02)) +
+        m.b * (H20 v * (m.e10 - u10) + H21 v * (m.e11 - u11) + ischur v * (m.e12 - u12))| ≤
+    C.fac *
+        (C.tauA0 * m.A + C.tauA1 * (m.al * m.A) +
+          (C.tauQ * m.Q + C.tauP * m.Fn + (C.tauSU0 * m.S0 + C.tauSU1 * m.S1 + C.tauSU2 * m.S2 + C.tauSU3 * m.S3) +
+            C.tauLU * (m.al * m.S0))) *
+      (C.n1_2 * m.W1 + C.n3_2 * m.S1 + nv * m.A)
+ts :
+  |H20 v * m.s0 + H21 v * m.s1 + ischur v * m.s2| ≤
+    (C.Hm20 * C.kap0_0 + C.Hm21 * C.kap1_0 + C.Hm22 * C.kap2_0) * m.S0 +
+          (C.Hm20 * C.kap0_1 + C.Hm21 * C.kap1_1 + C.Hm22 * C.kap2_1) * m.S1 +
+        (C.Hm20 * C.kap0_2 + C.Hm21 * C.kap1_2 + C.Hm22 * C.kap2_2) * m.S2 +
+      (C.Hm20 * C.kap0_3 + C.Hm21 * C.kap1_3 + C.Hm22 * C.kap2_3) * m.S3
+tf : |H20 v * m.f0 + H21 v * m.f1 + ischur v * m.f2| ≤ C.cF2 * m.Fn
+hx :
+  m.β - Lin2 v m - la2 + ELoop v m u00 u01 u02 u10 u11 u12 =
+    H20 v * m.s0 + H21 v * m.s1 + ischur v * m.s2 + (H20 v * m.f0 + H21 v * m.f1 + ischur v * m.f2) + (Psi2 v m - la2) -
+      (m.a * (H20 v * (m.e00 - u00) + H21 v * (m.e01 - u01) + ischur v * (m.e02 - u02)) +
+        m.b * (H20 v * (m.e10 - u10) + H21 v * (m.e11 - u11) + ischur v * (m.e12 - u12)))
+Q0 : 0 ≤ m.Q
+gp : ℝ := (C.n1_2 * 1e-3 + C.n3_2 * 2e-2 + nv * 1e-3) * C.fac
+hG1 : gp ≤ C.gam2
+hG2 :
+  nv * (C.tauA0 + C.tauA1 * 5e-4) * C.fac ≤ C.n2_2 * 5e-4 * (C.tauA0 + C.tauA1 * 5e-4) * C.fac + (C.gam2 - gp) * C.tauQ
+hgp : gp = (C.n1_2 * 1e-3 + C.n3_2 * 2e-2 + nv * 1e-3) * C.fac
+nvp : 0 ≤ nv
+Rp :
+  0 ≤
+    C.tauQ * m.Q + C.tauP * m.Fn + (C.tauSU0 * m.S0 + C.tauSU1 * m.S1 + C.tauSU2 * m.S2 + C.tauSU3 * m.S3) +
+      C.tauLU * (m.al * m.S0)
+fe :
+  C.fac *
+        (C.tauA0 * m.A + C.tauA1 * (m.al * m.A) +
+          (C.tauQ * m.Q + C.tauP * m.Fn + (C.tauSU0 * m.S0 + C.tauSU1 * m.S1 + C.tauSU2 * m.S2 + C.tauSU3 * m.S3) +
+            C.tauLU * (m.al * m.S0))) *
+      (C.n1_2 * m.W1 + C.n3_2 * m.S1 + nv * m.A) ≤
+    C.n1_2 * (C.tauA0 + C.tauA1 * 5e-4) * C.fac * (m.A * m.W1) + nv * (C.tauA0 + C.tauA1 * 5e-4) * C.fac * m.A ^ 2 +
+        C.n3_2 * 2e-2 * (C.tauA0 + C.tauA1 * 5e-4) * C.fac * m.A +
+      gp *
+        (C.tauQ * m.Q + C.tauP * m.Fn + (C.tauSU0 * m.S0 + C.tauSU1 * m.S1 + C.tauSU2 * m.S2 + C.tauSU3 * m.S3) +
+          C.tauLU * (m.al * m.S0))
+eτ :
+  C.fac * τ * (C.n1_2 * m.W1 + C.n3_2 * m.S1 + nv * m.A) =
+    C.fac *
+        (C.tauA0 * m.A + C.tauA1 * (m.al * m.A) +
+          (C.tauQ * m.Q + C.tauP * m.Fn + (C.tauSU0 * m.S0 + C.tauSU1 * m.S1 + C.tauSU2 * m.S2 + C.tauSU3 * m.S3) +
+            C.tauLU * (m.al * m.S0))) *
+      (C.n1_2 * m.W1 + C.n3_2 * m.S1 + nv * m.A)
+gle : gp ≤ C.gam2
+gpn : 0 ≤ gp
+dl : C.n3_2 * 2e-2 * (C.tauA0 + C.tauA1 * 5e-4) * C.fac ≤ CE.BETA0_dlead
+qb :
+  Jq2 C m.A m.W1 m.B + C.n1_2 * (C.tauA0 + C.tauA1 * 5e-4) * C.fac * (m.A * m.W1) +
+        (KvA * C.d0 + KvB * C.d1) * (C.tauA0 + C.tauA1 * 5e-4) * C.fac * m.A ^ 2 +
+      (C.n1_2 * 1e-3 + C.n3_2 * 2e-2 + (KvA * C.d0 + KvB * C.d1) * 1e-3) * C.fac * (C.tauQ * m.Q) ≤
+    CE.QB * m.Q
+aA : 0 ≤ m.al * m.A
+aS : 0 ≤ m.al * m.S0
+cP : C.cF2 * m.Fn + gp * (C.tauP * m.Fn) ≤ CE.BETAF * m.Fn
+sf : ∀ {c t s : ℝ}, c + C.gam2 * t ≤ s → 0 ≤ t → ∀ {S : ℝ}, 0 ≤ S → c * S + gp * (t * S) ≤ s * S
+k0 : C.cstU2_0 * m.S0 + gp * (C.tauSU0 * m.S0) ≤ CE.SF_beta_0 * m.S0
+k1 : C.cstU2_1 * m.S1 + gp * (C.tauSU1 * m.S1) ≤ CE.SF_beta_1 * m.S1
+k2 : C.cstU2_2 * m.S2 + gp * (C.tauSU2 * m.S2) ≤ CE.SF_beta_2 * m.S2
+k3 : C.cstU2_3 * m.S3 + gp * (C.tauSU3 * m.S3) ≤ CE.SF_beta_3 * m.S3
+kl : C.sl2 * (m.al * m.S0) + gp * (C.tauLU * (m.al * m.S0)) ≤ CE.SF_beta_al * (m.al * m.S0)
+c0 :
+  (C.Hm20 * C.kap0_0 + C.Hm21 * C.kap1_0 + C.Hm22 * C.kap2_0 +
+        (2e-2 * (C.sg2_00 + C.sg2_01 + C.sg2_02) + 2e-2 * (4e-2 * C.sM2_3 / 3 + 2e-2 * C.sM2_2))) *
+      m.S0 ≤
+    C.cstU2_0 * m.S0
+c1 :
+  (C.Hm20 * C.kap0_1 + C.Hm21 * C.kap1_1 + C.Hm22 * C.kap2_1 +
+        (2e-2 * (C.sg2_11 + C.sg2_12) + 2e-2 * (4e-2 * C.sM2_3 / 3 + 2e-2 * C.sM2_2))) *
+      m.S1 ≤
+    C.cstU2_1 * m.S1
+c2 :
+  (C.Hm20 * C.kap0_2 + C.Hm21 * C.kap1_2 + C.Hm22 * C.kap2_2 + (2e-2 * C.sg2_22 + 8e-4 * C.sM2_1)) * m.S2 ≤
+    C.cstU2_2 * m.S2
+c3 : (C.Hm20 * C.kap0_3 + C.Hm21 * C.kap1_3 + C.Hm22 * C.kap2_3 + 0) * m.S3 ≤ C.cstU2_3 * m.S3
+dlA : C.n3_2 * 2e-2 * (C.tauA0 + C.tauA1 * 5e-4) * C.fac * m.A ≤ CE.BETA0_dlead * m.A
+a1 :
+  |H20 v * m.s0 + H21 v * m.s1 + ischur v * m.s2 + (H20 v * m.f0 + H21 v * m.f1 + ischur v * m.f2) + (Psi2 v m - la2) -
+        (m.a * (H20 v * (m.e00 - u00) + H21 v * (m.e01 - u01) + ischur v * (m.e02 - u02)) +
+          m.b * (H20 v * (m.e10 - u10) + H21 v * (m.e11 - u11) + ischur v * (m.e12 - u12)))| ≤
+    |H20 v * m.s0 + H21 v * m.s1 + ischur v * m.s2 + (H20 v * m.f0 + H21 v * m.f1 + ischur v * m.f2) +
+          (Psi2 v m - la2)| +
+      |m.a * (H20 v * (m.e00 - u00) + H21 v * (m.e01 - u01) + ischur v * (m.e02 - u02)) +
+          m.b * (H20 v * (m.e10 - u10) + H21 v * (m.e11 - u11) + ischur v * (m.e12 - u12))|
+a2 :
+  |H20 v * m.s0 + H21 v * m.s1 + ischur v * m.s2 + (H20 v * m.f0 + H21 v * m.f1 + ischur v * m.f2) + (Psi2 v m - la2)| ≤
+    |H20 v * m.s0 + H21 v * m.s1 + ischur v * m.s2 + (H20 v * m.f0 + H21 v * m.f1 + ischur v * m.f2)| + |Psi2 v m - la2|
+a3 :
+  |H20 v * m.s0 + H21 v * m.s1 + ischur v * m.s2 + (H20 v * m.f0 + H21 v * m.f1 + ischur v * m.f2)| ≤
+    |H20 v * m.s0 + H21 v * m.s1 + ischur v * m.s2| + |H20 v * m.f0 + H21 v * m.f1 + ischur v * m.f2|
+eR :
+  gp *
+      (C.tauQ * m.Q + C.tauP * m.Fn + (C.tauSU0 * m.S0 + C.tauSU1 * m.S1 + C.tauSU2 * m.S2 + C.tauSU3 * m.S3) +
+        C.tauLU * (m.al * m.S0)) =
+    gp * (C.tauQ * m.Q) + gp * (C.tauP * m.Fn) + gp * (C.tauSU0 * m.S0) + gp * (C.tauSU1 * m.S1) +
+          gp * (C.tauSU2 * m.S2) +
+        gp * (C.tauSU3 * m.S3) +
+      gp * (C.tauLU * (m.al * m.S0))
+a✝ :
+  CE.BETA0_dlead * m.A + CE.QB * m.Q +
+        ((CE.SF_beta_0 + CE.SF_beta_al * m.al) * m.S0 + CE.SF_beta_1 * m.S1 + CE.SF_beta_2 * m.S2 +
+          CE.SF_beta_3 * m.S3) +
+      CE.BETAF * m.Fn <
+    |H20 v * m.s0 + H21 v * m.s1 + ischur v * m.s2 + (H20 v * m.f0 + H21 v * m.f1 + ischur v * m.f2) +
+          (Psi2 v m - la2) -
+        (m.a * (H20 v * (m.e00 - u00) + H21 v * (m.e01 - u01) + ischur v * (m.e02 - u02)) +
+          m.b * (H20 v * (m.e10 - u10) + H21 v * (m.e11 - u11) + ischur v * (m.e12 - u12)))|
+⊢ False
+failed
+'CWFlow.Hairclip.ModM.rest_lead_U' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/E0Row.lean:267:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.rest_lead_U' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.rest_lead_U' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/E0Row.lean: rc=1 killed=False time=25s lowest_commit=14204MB

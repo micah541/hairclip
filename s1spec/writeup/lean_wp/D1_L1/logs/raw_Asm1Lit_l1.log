@@ -1,0 +1,117 @@
+== 2026-11-27T10:20:09-08:00 SAD1/Asm1Lit.lean run l1
+sha256 start f522d11604adf8f7768bbbe3a6098a80f7031d4a5505dde849b6cca7a625984e
+CWFlow.Hairclip.SAD1.Asm1Lit	4205 modules	2923 MB total	mathlib=1655 core=1062 aesop=71 CWFlow=53 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/Asm1Lit.lean:84:56: error: linarith failed to find a contradiction
+c T e sA sB : ℝ
+hT : 0 ≤ T
+he : 0 < e
+hA : √(T * (dW0 + dWs0)) ≤ sA
+hB : √(T * XR0) ≤ sB
+hr : rhoT c ≤ rhoM
+hw :
+  convWg (rhoT c) b22R b32R b33R (tab0 T) (Je gp1) NumD1.Glit 0 ≤ (1 + rhoM) * ((1 + NumD1.Glit 0) ^ 2 * (T * Je gp1 0))
+e1 : convBase (tab0 T) dW ↑0 = T * (dW0 + dWs0)
+e2 : tab0 T 0 * XRamp 0 = T * XR0
+hs : (√(T * (dW0 + dWs0)) + √(T * XR0)) ^ 2 ≤ (sA + sB) ^ 2
+a✝ : 1 + rhoM < 0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/Asm1Lit.lean:107:56: error: linarith failed to find a contradiction
+c T e s1 s0 sA sB : ℝ
+hT : 0 ≤ T
+he : 0 < e
+h1 : √(T * Je gp1 1) ≤ s1
+h0 : √(T / 196 * Je gp1 0) ≤ s0
+hA : √(T * (dW1 + dWs1)) ≤ sA
+hB : √(T / 196 * XR1) ≤ sB
+hr : rhoT c ≤ rhoM
+hT0 : 0 ≤ T / 196
+hG0 : 0 ≤ NumD1.Glit 0
+hG1 : 0 ≤ NumD1.Glit 1
+hs :
+  ((1 + NumD1.Glit 0) * √(T * Je gp1 1) + NumD1.Glit 1 * √(T / 196 * Je gp1 0)) ^ 2 ≤
+    ((1 + NumD1.Glit 0) * s1 + NumD1.Glit 1 * s0) ^ 2
+a✝ : 1 + rhoM < 0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/Asm1Lit.lean:116:56: error: linarith failed to find a contradiction
+c T e s1 s0 sA sB : ℝ
+hT : 0 ≤ T
+he : 0 < e
+h1 : √(T * Je gp1 1) ≤ s1
+h0 : √(T / 196 * Je gp1 0) ≤ s0
+hA : √(T * (dW1 + dWs1)) ≤ sA
+hB : √(T / 196 * XR1) ≤ sB
+hr : rhoT c ≤ rhoM
+hT0 : 0 ≤ T / 196
+hw :
+  convWg (rhoT c) b22R b32R b33R (tab1 T) (Je gp1) NumD1.Glit 1 ≤
+    (1 + rhoM) * ((1 + NumD1.Glit 0) * s1 + NumD1.Glit 1 * s0) ^ 2
+e1 : convBase (tab1 T) dW ↑1 = T * (dW1 + dWs1)
+e2 : tab1 T 0 * XRamp 1 = T / 196 * XR1
+hs : (√(T * (dW1 + dWs1)) + √(T / 196 * XR1)) ^ 2 ≤ (sA + sB) ^ 2
+a✝ : 1 + rhoM < 0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/Asm1Lit.lean:144:72: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/SAD1/Asm1Lit.lean:153:56: error: linarith failed to find a contradiction
+c T1 T2 e s2 s1 s0 sA sB : ℝ
+hT1 : 0 ≤ T1
+hT2 : 0 ≤ T2
+he : 0 < e
+h2 : √(2 * (T1 * Je gp1 1 + T2 * Je gp1 2)) ≤ s2
+h1 : √(T1 * Je gp1 1) ≤ s1
+h0 : √(T1 / 196 * Je gp1 0) ≤ s0
+hA : √(2 * (T1 * (dW1 + dWs1) + T2 * (dW2 + dWs2))) ≤ sA
+hB : √(T1 / 196 * XR2) ≤ sB
+hr : rhoT c ≤ rhoM
+hb : 0 ≤ b22R
+t0 : tab2 T1 T2 0 = T1 / 196
+t1 : tab2 T1 T2 1 = T1
+t2 : tab2 T1 T2 2 = T2
+hw :
+  convWg (rhoT c) b22R b32R b33R (tab2 T1 T2) (Je gp1) NumD1.Glit 2 ≤
+    (1 + rhoM) * (1 + b22R) ^ 2 * ((1 + NumD1.Glit 0) * s2 + 2 * NumD1.Glit 1 * s1 + NumD1.Glit 2 * s0) ^ 2
+e1 : convBase (tab2 T1 T2) dW ↑2 = 2 * (T1 * (dW1 + dWs1) + T2 * (dW2 + dWs2))
+e2 : tab2 T1 T2 0 * XRamp 2 = T1 / 196 * XR2
+hs : (√(2 * (T1 * (dW1 + dWs1) + T2 * (dW2 + dWs2))) + √(T1 / 196 * XR2)) ^ 2 ≤ (sA + sB) ^ 2
+a✝ : 1 + rhoM < 0
+⊢ False
+failed
+SA_level_atT_1_of_PW1 : NumD1.NumD1 →
+  ((∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+      ((SAHypT S D B τ' N2) → (PW1 B τ' N2 (src1 B)))) →
+    (SA_level_atT SAlit 1))
+'CWFlow.Hairclip.Step3.SA.D1.Asm1.cvb2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm1Lit.lean:283:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.cvb2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.cvb2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm1.tot1_lit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm1Lit.lean:285:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.tot1_lit' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.tot1_lit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm1.src1_Src1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm1Lit.lean:287:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.src1_Src1' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.src1_Src1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm1.SA_level_atT_1_of_PW1' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+CWFlow/Hairclip/SAD1/Asm1Lit.lean:289:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.SA_level_atT_1_of_PW1' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.SA_level_atT_1_of_PW1' depends on axioms: [propext,
++  sorryAx,
++  Classical.choice,
++  Quot.sound]
+
+== CWFlow/Hairclip/SAD1/Asm1Lit.lean: rc=1 killed=False time=20s lowest_commit=14734MB
+rc=0
+sha256 end f522d11604adf8f7768bbbe3a6098a80f7031d4a5505dde849b6cca7a625984e

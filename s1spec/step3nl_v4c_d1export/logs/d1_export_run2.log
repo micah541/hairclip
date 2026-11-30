@@ -1,0 +1,16 @@
+re-imported replay v2 == CONV_FIX2 d1_tree_v2.json (targets, fields, nodes, zones, FC-2, deltas, bc): OK
+F1 note: F1/O/a0 export lit 1.0000027902444e0 != replay lit 1.0000027902445e0 (the replay rounded arb(v) at prec 45 first: its literal is one 14th digit higher)
+F1 note: F1/ramp/a2 export lit 4.0000005000115e0 != replay lit 4.0000005000116e0 (the replay rounded arb(v) at prec 45 first: its literal is one 14th digit higher)
+F1 note: F1/ramp/b1 export lit 3.0000003750029e0 != replay lit 3.000000375003e0 (the replay rounded arb(v) at prec 45 first: its literal is one 14th digit higher)
+F1: 32 fields
+ramp cells built: N = 1200
+F2 ramp: 20 fields
+F3 side a: A 1.0450335166041e2 Af/log2 2.3534577907201e0 B 9.8724707387757e-1 C 9.8724707378767e-2
+F3 side b: A 7.6454044284114e2 Af/log2 0 B 3.9376093442052e0 C 3.9376093439017e-1
+F3 point fidelity (201 points, Lean decomposition vs replay cellvals, exact ln 2): rel in [1.118e-14, 9.165e-12]
+F3 sup: 512 cells [858.527153893518 +/- 1.39e-13] ; 64 cells (chain cover) [928.450021963782 +/- 4.37e-13]
+F3: 8.5852715389352e2 Ytilde_O 9.2845002681298e2 {'ok': True, 'room': '8.1445e-02'}
+F4: 9 fields
+families {'F1': 32, 'F2': 25, 'F3': 1, 'F4': 9, 'F5': 4, 'F6': 3, 'F7': 3}  worst margin vs U0 v2 literal: 0.999999999999909 (F4/outer/1/cls13/sup_w2_over_Theta)
+inputs: 44, pinned in manifest_v38 (asserted): 17, unpinned: 27
+wrote /home/claude/s1spec/step3nl_v4c_d1export/out/d1_export.json

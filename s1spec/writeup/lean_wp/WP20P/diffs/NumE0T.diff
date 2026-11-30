@@ -1,0 +1,21 @@
+--- pre/NumE0T.lean	2026-11-28 22:53:41.265239482 -0800
++++ /mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/E02S/NumE0T.lean	2026-11-28 22:55:51.949719400 -0800
+@@ -16,7 +16,8 @@
+   `|a₁₂ + a₂₁|`, `|a₂₂|`).
+ * `cdr` (`C_DR_CORE`), `mstrip` (`M_STRIP_*`), `c3s` (`C3S_*`) (`e0_strip_drift.py`, `strip_cubic_v4c.py`), with the
+   weight `X = χ²` on the strip `σ ∈ [29, 32]`.
+-* `drift` (`AG_MIN`, `CD*`, `CA*`, `CB0`): the explicit sups of `e0_strip_drift.py:16–20` on `[0, 34.25]`.
++* `drift` (`AG_MIN`, `CD*`, `CA*`, `CB0`): the explicit sups of `e0_strip_drift.py:16–20` on `[0, x_χ₁]`
++  (WP20P, review R_WP20S2 F-1: certified for `σ ≤ 32` only, `strip_x_hi = 34.24907765`; was `[0, 34.25]`).
+ * `strip` (`IR`, `IRW`, `RW`, `SRW`, `χ′`): strip integrals and sups of `ρ`, `W`, `χ` only (profile-free; provable in
+   principle, kept as fields for now).
+ * `comm` (`SB`, `SA`, `IA`, `DS0–3`): the strip commutator data of `agent_coup/run_coup.py:33–51`
+@@ -279,7 +280,7 @@
+         + C.C3S_111 * |h0| * |h1| * |h2| + C.C3S_120 * |h0| * h1 ^ 2 + C.C3S_201 * h0 ^ 2 * |h2|
+         + C.C3S_210 * h0 ^ 2 * |h1| + C.C3S_300 * |h0| ^ 3
+   /-- `AG_MIN`, `CD1`, `CD0`, `CA1`, `CA0`, `CB0` (`e0_strip_drift.py:16–20`; `ag = 1 − |k|(|u₀| + 0.02)`). -/
+-  drift : ∀ x ∈ Icc (0 : ℝ) 34.25, ∀ α : ℝ, |α| ≤ 2.5e-4 →
++  drift : ∀ x ∈ Icc (0 : ℝ) S.xChi1, ∀ α : ℝ, |α| ≤ 2.5e-4 →
+     C.AG_MIN ≤ 1 - |S.k x| * (|u0d D α x 0| + 0.02) ∧
+     |S.q x| * |S.k x| / (4 * (1 - |S.k x| * (|u0d D α x 0| + 0.02)) ^ 2) ≤ C.CD1 ∧
+     |S.q x| * |u0d D α x 1| * S.k x ^ 2 / (4 * (1 - |S.k x| * (|u0d D α x 0| + 0.02)) ^ 3) ≤ C.CD0 ∧

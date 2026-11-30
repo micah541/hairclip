@@ -1,0 +1,24 @@
+# 2026-11-28T18:44:35-08:00 compile CWFlow/Hairclip/U1P/GS4A.lean sha256=be1be79eee4fb588bb072b775b87f11a9e8b3ab4ca10a340744913452502d5ac
+# lint: CWFlow.Hairclip.U1P.GS4A	4182 modules	2901 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=30 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/U1P/GS4A.lean:77:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a + 0
+in the target expression
+  HasDerivAt (fun t => ⟪c t - S.Γ x, S.T x⟫) (0 + ⟪deriv c θ, S.T x⟫) θ
+
+S : Shrinker
+c : ℝ → ℂ
+hc : Differentiable ℝ c
+x θ : ℝ
+h : HasDerivAt (fun t => ⟪c t - S.Γ x, S.T x⟫) (0 + ⟪deriv c θ, S.T x⟫) θ
+⊢ HasDerivAt (footF S c x) ⟪deriv c θ, S.T x⟫ θ
+
+== CWFlow/Hairclip/U1P/GS4A.lean: rc=1 killed=False time=20s lowest_commit=14062MB
+# end 2026-11-28T18:46:56-08:00 source sha256 at end=be1be79eee4fb588bb072b775b87f11a9e8b3ab4ca10a340744913452502d5ac

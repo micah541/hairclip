@@ -1,0 +1,69 @@
+== 2026-11-27T10:35:35-08:00 SAD1/PW1Main2.lean run 1
+sha256 start 9be212bf703e9716c6e0a51c14cbaeef36da17ff1057c182e28cbad7aabe4eec
+CWFlow.Hairclip.SAD1.PW1Main2	4222 modules	2945 MB total	mathlib=1655 core=1062 CWFlow=76 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 1 hits
+CWFlow/Hairclip/SAD1/PW1Main2.lean:72:55: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+YC0C YC1C YC2C UC YC0S YC1S YC2S US YC0O YC1O YC2O UO LYC LYS LYO of : ℝ
+LY LU : ℝ → ℝ
+hSum : SumSpec
+hBC : BaseSpec 14 60 YC0C YC1C YC2C UC WC1
+hBS : BaseSpec 60 350 YC0S YC1S YC2S US WS1
+hBO : BaseSpec 350 700 YC0O YC1O YC2O UO WO1
+hL4 : L4Spec LY LU of
+hLint :
+  ∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : Fin 3 → ℝ),
+    SAHypT S D B τ' N2 → B.τ₁ < τ' → ∀ τ ∈ Icc B.τ₁ τ', IntervalIntegrable (fL LY LU B τ' τ) volume lo hi
+hLC : ∀ s ∈ Ioo lo (log 60), LY s ≤ LYC ∧ LU s ≤ ac / 10
+hLS : ∀ s ∈ Ioo (log 60) (log 250), LY s ≤ LYS ∧ LU s ≤ ac / 10 * (61 / 52) ^ 2
+hLM :
+  ∀ s ∈ Ioo (log 250) l350, YC2S + LY s ≤ 858.52715389352 ∧ LU s ≤ ac / 10 * (61 / 52) ^ 2 + aO / 10 * (610 / 1166) ^ 2
+hLO : ∀ s ∈ Ioo l350 hi, LY s ≤ LYO ∧ LU s ≤ aO / 10
+hCR : CutRampSpec
+hCO : CutOutSpec
+hn : Nums YC0C YC1C YC2C UC YC0S YC1S YC2S US YC0O YC1O YC2O UO LYC LYS LYO of
+hN : NumD1.NumD1
+h : SAHypT S D B τ' N2
+τ : ℝ
+hτo : τ ∈ Ioo B.τ₁ τ'
+hlt : B.τ₁ < τ'
+hτ : τ ∈ Icc B.τ₁ τ'
+hsum :
+  (((∫ (s : ℝ) in lo..hi, CZ_1_0 (epsF s) (fun m => XiJ m s) (fun r => aJ B τ 0 r s) fun k => zJ B τ' τ k s) +
+        ∫ (s : ℝ) in lo..hi, CZ_1_1 (epsF s) (fun m => XiJ m s) (fun r => aJ B τ 1 r s) fun k => zJ B τ' τ k s) +
+      ∫ (s : ℝ) in lo..hi, CZ_1_2 (epsF s) (fun m => XiJ m s) (fun r => aJ B τ 2 r s) fun k => zJ B τ' τ k s) =
+    ∫ (s : ℝ) in lo..hi, Qs1 B τ' τ s
+hQi : IntervalIntegrable (Qs1 B τ' τ) volume lo hi
+hbc : ContinuousOn (bQ1 B τ' τ) (Icc lo hi)
+L : ∀ {a b : ℝ}, 0 < a → a ≤ b → log a ≤ log b
+inn : ∀ {a b : ℝ}, 14 ≤ a → b ≤ 700 → 0 < b → ∀ s ∈ Ioo (log a) (log b), s ∈ Ioo lo hi
+yS : ∀ {a b a' b' : ℝ}, 0 < a → 0 < b → a' ≤ a → b ≤ b' → ∀ s ∈ Ioo (log a) (log b), rexp s ∈ Icc a' b'
+sQ :
+  ∫ (s : ℝ) in lo..hi, Qs1 B τ' τ s =
+    (((((((∫ (s : ℝ) in lo..l28, Qs1 B τ' τ s) + ∫ (s : ℝ) in l28..log 40, Qs1 B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, Qs1 B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, Qs1 B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, Qs1 B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, Qs1 B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, Qs1 B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, Qs1 B τ' τ s
+PQ :
+  ∀ {a b : ℝ},
+    14 ≤ a →
+      a ≤ b →
+        b ≤ 700 →
+          IntervalIntegrable (cQ1 B τ' τ) volume (log a) (log b) ∧
+            ∫ (s : ℝ) in log a..log b, Qs1 B τ' τ s =
+              (∫ (s : ℝ) in log a..log b, bQ1 B τ' τ s) + ∫ (s : ℝ) in log a..log b, cQ1 B τ' τ s
+CZ : ∀ {a b : ℝ}, 28 ≤ a → a ≤ b → b ≤ 350 → ∫ (s : ℝ) in log a..log b, cQ1 B τ' τ s = 0
+⊢ False
+
+== CWFlow/Hairclip/SAD1/PW1Main2.lean: rc=1 killed=False time=20s lowest_commit=14802MB
+rc=0
+sha256 end 9be212bf703e9716c6e0a51c14cbaeef36da17ff1057c182e28cbad7aabe4eec

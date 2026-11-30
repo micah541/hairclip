@@ -1,0 +1,181 @@
+== 2026-11-27T08:00:42-08:00 SAD1/Asm0Time.lean run 2
+sha256 start 8402b7edcf10eb7830ce07f01e8cc5d4e2b0a3209f772dbf8fa9c44d5c4b77f3
+CWFlow.Hairclip.SAD1.Asm0Time	4197 modules	2915 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=46 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+CWFlow/Hairclip/SAD1/Asm0Time.lean:200:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √(a 0 * J 0) + G 0 * √(a 0 * J 0)
+in the target expression
+  (1 + ρ) *
+      (√((√(a 0 * J 0) +
+                ∑ i ∈ Finset.range (0 + 1),
+                  ↑(Nat.choose 0 i) * G i *
+                    √(if 0 - i = 0 then a 0 * J 0
+                      else bell (0 - i) * ∑ m ∈ Finset.Icc 1 (0 - i), stir (0 - i) m * a m * J m)) ^
+              2) +
+          ∑ x ∈ Finset.range (0 + 1), 0) ^
+        2 =
+    (1 + ρ) * ((1 + G 0) ^ 2 * (a 0 * J 0))
+
+ρ b22 b32 b33 : ℝ
+a J G : ℕ → ℝ
+hG : 0 ≤ G 0
+h0 : 0 ≤ a 0 * J 0
+e : √(a 0 * J 0) + G 0 * √(a 0 * J 0) = (1 + G 0) * √(a 0 * J 0)
+⊢ (1 + ρ) *
+      (√((√(a 0 * J 0) +
+                ∑ i ∈ Finset.range (0 + 1),
+                  ↑(Nat.choose 0 i) * G i *
+                    √(if 0 - i = 0 then a 0 * J 0
+                      else bell (0 - i) * ∑ m ∈ Finset.Icc 1 (0 - i), stir (0 - i) m * a m * J m)) ^
+              2) +
+          ∑ x ∈ Finset.range (0 + 1), 0) ^
+        2 =
+    (1 + ρ) * ((1 + G 0) ^ 2 * (a 0 * J 0))
+CWFlow/Hairclip/SAD1/Asm0Time.lean:197:13: warning: This simp argument is unused:
+  Finset.sum_range_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.choose_self, Nat.cast_one, one_mul, Nat.sub_self, if_true, betaKg, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:197:35: warning: This simp argument is unused:
+  Nat.choose_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_range_one, Nat.cast_one, one_mul, Nat.sub_self, if_true, betaKg, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:197:52: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_range_one, Nat.choose_self, one_mul, Nat.sub_self, if_true, betaKg, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:197:66: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_range_one, Nat.choose_self, Nat.cast_one, Nat.sub_self, if_true, betaKg, zero_mul,
+    add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:197:75: warning: This simp argument is unused:
+  Nat.sub_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_range_one, Nat.choose_self, Nat.cast_one, one_mul, if_true, betaKg, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:198:22: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_range_one, Nat.choose_self, Nat.cast_one, one_mul, Nat.sub_self, if_true, betaKg,
+    zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:207:100: error: unsolved goals
+ρ b22 b32 b33 : ℝ
+a J G : ℕ → ℝ
+hG0 : 0 ≤ G 0
+hG1 : 0 ≤ G 1
+h0 : 0 ≤ a 0 * J 0
+h1 : 0 ≤ a 1 * J 1
+e1 : convK a J G 1 = ((1 + G 0) * √(a 1 * J 1) + G 1 * √(a 0 * J 0)) ^ 2
+⊢ (1 + ρ) * ((1 + G 0) * √(a 1 * J 1) + G 1 * √(a 0 * J 0) + ∑ x ∈ Finset.range 0, 0) ^ 2 =
+    (1 + ρ) * ((1 + G 0) * √(a 1 * J 1) + G 1 * √(a 0 * J 0)) ^ 2
+CWFlow/Hairclip/SAD1/Asm0Time.lean:212:78: warning: This simp argument is unused:
+  Nat.sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.choose_zero_right, Nat.choose_self, Nat.cast_one, one_mul, Nat.sub_self, e0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:216:36: warning: This simp argument is unused:
+  Finset.sum_range_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_range_succ, betaKg, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:261:76: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+ht1 : 0 ≤ tab 1
+hG0 : 0 ≤ G 0
+hG1 : 0 ≤ G 1
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+P : ℝ := √(1 + ρc) * ((1 + G 0) * √(tab 1))
+Q : ℝ := √(1 + ρc) * (G 1 * √(tab 0))
+hsq : √(1 + ρc) ^ 2 = 1 + ρc
+J : ℕ → ℝ
+hJ0 : 0 ≤ J 0
+hJ1 : 0 ≤ J 1
+⊢ √(1 + ρc) ^ 2 * G 0 * √(tab 1) * √(J 1) * G 1 * √(tab 0) * √(J 0) * 2 +
+              √(1 + ρc) ^ 2 * G 0 * √(tab 1) ^ 2 * √(J 1) ^ 2 * 2 +
+            √(1 + ρc) ^ 2 * G 0 ^ 2 * √(tab 1) ^ 2 * √(J 1) ^ 2 +
+          √(1 + ρc) ^ 2 * √(tab 1) * √(J 1) * G 1 * √(tab 0) * √(J 0) * 2 +
+        √(1 + ρc) ^ 2 * √(tab 1) ^ 2 * √(J 1) ^ 2 +
+      √(1 + ρc) ^ 2 * G 1 ^ 2 * √(tab 0) ^ 2 * √(J 0) ^ 2 =
+    G 0 * √(tab 1) * √(J 1) * G 1 * √(tab 0) * √(J 0) * √(√(1 + ρc) ^ 2) ^ 2 * 2 +
+              G 0 * √(tab 1) ^ 2 * √(J 1) ^ 2 * √(√(1 + ρc) ^ 2) ^ 2 * 2 +
+            G 0 ^ 2 * √(tab 1) ^ 2 * √(J 1) ^ 2 * √(√(1 + ρc) ^ 2) ^ 2 +
+          √(tab 1) * √(J 1) * G 1 * √(tab 0) * √(J 0) * √(√(1 + ρc) ^ 2) ^ 2 * 2 +
+        √(tab 1) ^ 2 * √(J 1) ^ 2 * √(√(1 + ρc) ^ 2) ^ 2 +
+      G 1 ^ 2 * √(tab 0) ^ 2 * √(J 0) ^ 2 * √(√(1 + ρc) ^ 2) ^ 2
+CWFlow/Hairclip/SAD1/Asm0Time.lean:337:50: error: unsolved goals
+case succ.succ.succ.succ
+i : ℕ
+⊢ 0 ≤
+    match i + 1 + 1 + 1 + 1 with
+    | 0 => 9769186761819 / 500000000000000000000000000
+    | 1 => 11862371793419 / 10000000000000000000000
+    | 2 => 843948005907 / 15625000000000000
+    | 3 => 16394134304207 / 10000000000000
+    | x => 0
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:405:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:407:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr1' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:411:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:413:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr1' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/Asm0Time.lean: rc=1 killed=False time=20s lowest_commit=14546MB
+rc=0
+sha256 end 8402b7edcf10eb7830ce07f01e8cc5d4e2b0a3209f772dbf8fa9c44d5c4b77f3

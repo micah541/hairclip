@@ -1,0 +1,93 @@
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/EI2/Common.lean:86:55: error: Invalid argument name `f` for function `ContinuousOn.intervalIntegrable_of_Icc`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `E`: f̵E̲
+  • `μ`: f̵μ̲
+  • `u`: f̵u̲
+  • `a`: f̵a̲
+  • `b`: f̵b̲
+  • `h`: f̵h̲
+  • `hu`: f̵h̲u̲
+CWFlow/Hairclip/EI2/Common.lean:86:89: error: `fun_prop` was unable to prove `ContinuousOn ?m.274 (Icc a b)`
+
+Issues:
+CWFlow/Hairclip/EI2/Common.lean:87:4: error: No goals to be solved
+CWFlow/Hairclip/EI2/Common.lean:118:15: warning: Variable name `S` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _S
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/EI2/Common.lean:179:6: error: Application type mismatch: The argument
+  Filter.Eventually.of_forall fun x => ?m.676
+has type
+  ∀ᶠ (x : ?m.672) in ?m.674, ?m.673 x
+but is expected to have type
+  EqOn ?m.667 ?m.671 (Ι ?m.668 ?m.669)
+in the application
+  IntervalIntegrable.congr (Filter.Eventually.of_forall fun x => ?m.676)
+CWFlow/Hairclip/EI2/Common.lean:180:51: error: Invalid argument name `f` for function `ContinuousOn.intervalIntegrable_of_Icc`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `E`: f̵E̲
+  • `μ`: f̵μ̲
+  • `u`: f̵u̲
+  • `a`: f̵a̲
+  • `b`: f̵b̲
+  • `h`: f̵h̲
+  • `hu`: f̵h̲u̲
+CWFlow/Hairclip/EI2/Common.lean:181:6: error: Application type mismatch: The argument
+  Filter.Eventually.of_forall fun x => ?m.709
+has type
+  ∀ᶠ (x : ?m.705) in ?m.707, ?m.706 x
+but is expected to have type
+  EqOn ?m.700 (fun x => wW x * (f4 x + f3 x) * f2 x) (Ι xIR0 xOR1)
+in the application
+  IntervalIntegrable.congr (Filter.Eventually.of_forall fun x => ?m.709)
+CWFlow/Hairclip/EI2/Common.lean:179:47: error: `simp` made no progress
+CWFlow/Hairclip/EI2/Common.lean:180:90: error: `fun_prop` was unable to prove `ContinuousOn ?m.691 (Icc xIR0 xOR1)`
+
+Issues:
+CWFlow/Hairclip/EI2/Common.lean:181:47: error: `simp` made no progress
+CWFlow/Hairclip/EI2/Common.lean:159:53: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+w : ℝ → ℝ
+hW : NumEIW S C
+hA : EIArith C
+hr : EIReg D B w
+c2 : ContinuousOn (iteratedDeriv 2 (vOf w)) (Icc xIR0 xOR1)
+c3 : ContinuousOn (iteratedDeriv 3 (vOf w)) (Icc xIR0 xOR1)
+cW : ContinuousOn wW (Icc xIR0 xOR1)
+cP1 : ContinuousOn dpsi (Icc xIR0 xOR1)
+cP2 : ContinuousOn psiP2 (Icc xIR0 xOR1)
+hW0 : ∀ x ∈ Icc xIR0 xOR1, 0 ≤ wW x
+f4 : ℝ → ℝ := iteratedDeriv 4 (vOf w)
+hv :
+  Jet4 xIR0 xOR1 B (iteratedDeriv 0 (vOf w)) (iteratedDeriv 1 (vOf w)) (iteratedDeriv 2 (vOf w))
+    (iteratedDeriv 3 (vOf w)) f4
+i44 : IntervalIntegrable (fun x => wW x * f4 x ^ 2) volume xIR0 xOR1
+f3 : ℝ → ℝ := fun x => -2 * dpsi x * iteratedDeriv 3 (vOf w) x
+f2 : ℝ → ℝ := fun x => (dpsi x ^ 2 - psiP2 x) * iteratedDeriv 2 (vOf w) x
+cf3 : ContinuousOn f3 (Icc xIR0 xOR1)
+cf2 : ContinuousOn f2 (Icc xIR0 xOR1)
+i33 : IntervalIntegrable (fun x => wW x * f3 x ^ 2) volume xIR0 xOR1
+i22 : IntervalIntegrable (fun x => wW x * f2 x ^ 2) volume xIR0 xOR1
+iA : IntervalIntegrable (fun x => wW x * (f4 x + f3 x) ^ 2) volume xIR0 xOR1
+⊢ wl2 wW xIR0 xOR1 (D2v w) ≤ DV C (normsOf S w)
+'CWFlow.Hairclip.EI2.wl2_D2v_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/Common.lean:231:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.wl2_D2v_le' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.wl2_D2v_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.EI2.pairD2_rho' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/Common.lean:233:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.pairD2_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.pairD2_rho' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI2/Common.lean: rc=1 killed=False time=20s lowest_commit=14896MB

@@ -1,0 +1,177 @@
+== 2026-11-26T23:46:12-08:00 SAD1/Transport.lean run 2
+sha256 start f976461d5eb85ddc13fcf2f4edf50b09ce371e49201791cd52795827f5b2d545
+CWFlow.Hairclip.SAD1.Transport	4160 modules	2886 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=17 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+/mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/SAD1/Transport.lean:154: integral body followed by top-level +/- at line 154: parenthesise
+int_lint: 1 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+CWFlow/Hairclip/SAD1/Transport.lean:63:34: warning: This simp argument is unused:
+  Pi.neg_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Xi1, Pi.mul_apply, wA_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/Transport.lean:87:34: warning: This simp argument is unused:
+  Pi.neg_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Xi1, Pi.mul_apply, wA_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/Transport.lean:187:37: error: linarith failed to find a contradiction
+a b cθ ab bb k : ℝ
+ha : |a| ≤ ab
+hb : |b| ≤ bb
+hθ : |cθ| ≤ 1
+hcm : ab + bb / 14 ≤ 1 / 4
+hk : |k| ≤ 1
+z : ℝ → ℝ
+hz : ContinuousOn z (Icc lo hi)
+cm : ℝ := 1 / 4 - ab - bb / 14
+cb : ℝ := 1 / 4 + ab + bb / 14
+m : ℝ := log 28
+hlm : lo ≤ m
+hmh : m ≤ hi
+hzl : ContinuousOn z (Icc lo m)
+hzr : ContinuousOn z (Icc m hi)
+hco : Continuous (cOf a b cθ)
+this✝² : Continuous om
+this✝¹ : Continuous rem1
+this✝ : Continuous (c1Of b cθ)
+this : Continuous wA
+hQc : Continuous fun s => -(cOf a b cθ s * wA s) + cOf a b cθ s * om s * rem1 s + k * (wA s * c1Of b cθ s)
+iQ :
+  ∀ {u v : ℝ},
+    u ≤ v →
+      Icc u v ⊆ Icc lo hi →
+        IntervalIntegrable
+          (fun s => (-(cOf a b cθ s * wA s) + cOf a b cθ s * om s * rem1 s + k * (wA s * c1Of b cθ s)) * z s ^ 2) volume
+          u v
+iW : ∀ {u v : ℝ}, u ≤ v → Icc u v ⊆ Icc lo hi → IntervalIntegrable (fun s => wA s * z s ^ 2) volume u v
+iR : IntervalIntegrable (fun s => om s * rem1 s * z s ^ 2) volume lo m
+sl : Icc lo m ⊆ Icc lo hi
+sr : Icc m hi ⊆ Icc lo hi
+s : ℝ
+hs : s ∈ Icc lo hi
+h1 : 1 / 4 - ab - bb / 14 ≤ cOf a b cθ s
+left✝ : cOf a b cθ s ≤ 1 / 4 + ab + bb / 14
+h3 : |c1Of b cθ s| ≤ bb / 14
+hW : 0 ≤ wA s * z s ^ 2
+hk1 : k * c1Of b cθ s ≤ |k| * (bb / 14)
+a✝ : -cm < -cOf a b cθ s
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/Transport.lean:203:4: error: linarith failed to find a contradiction
+a b cθ ab bb k : ℝ
+ha : |a| ≤ ab
+hb : |b| ≤ bb
+hθ : |cθ| ≤ 1
+hcm : ab + bb / 14 ≤ 1 / 4
+hk : |k| ≤ 1
+z : ℝ → ℝ
+hz : ContinuousOn z (Icc lo hi)
+cm : ℝ := 1 / 4 - ab - bb / 14
+cb : ℝ := 1 / 4 + ab + bb / 14
+m : ℝ := log 28
+hlm : lo ≤ m
+hmh : m ≤ hi
+hzl : ContinuousOn z (Icc lo m)
+hzr : ContinuousOn z (Icc m hi)
+hco : Continuous (cOf a b cθ)
+this✝² : Continuous om
+this✝¹ : Continuous rem1
+this✝ : Continuous (c1Of b cθ)
+this : Continuous wA
+hQc : Continuous fun s => -(cOf a b cθ s * wA s) + cOf a b cθ s * om s * rem1 s + k * (wA s * c1Of b cθ s)
+iQ :
+  ∀ {u v : ℝ},
+    u ≤ v →
+      Icc u v ⊆ Icc lo hi →
+        IntervalIntegrable
+          (fun s => (-(cOf a b cθ s * wA s) + cOf a b cθ s * om s * rem1 s + k * (wA s * c1Of b cθ s)) * z s ^ 2) volume
+          u v
+iW : ∀ {u v : ℝ}, u ≤ v → Icc u v ⊆ Icc lo hi → IntervalIntegrable (fun s => wA s * z s ^ 2) volume u v
+iR : IntervalIntegrable (fun s => om s * rem1 s * z s ^ 2) volume lo m
+sl : Icc lo m ⊆ Icc lo hi
+sr : Icc m hi ⊆ Icc lo hi
+pw :
+  ∀ s ∈ Icc lo hi,
+    (-(cOf a b cθ s * wA s) + cOf a b cθ s * om s * rem1 s + k * (wA s * c1Of b cθ s)) * z s ^ 2 ≤
+      -(cm - |k| * (bb / 14)) * (wA s * z s ^ 2) + cOf a b cθ s * (om s * rem1 s * z s ^ 2)
+s : ℝ
+hs : s ∈ Icc lo m
+hp :
+  (-(cOf a b cθ s * wA s) + cOf a b cθ s * om s * rem1 s + k * (wA s * c1Of b cθ s)) * z s ^ 2 ≤
+    -(cm - |k| * (bb / 14)) * (wA s * z s ^ 2) + cOf a b cθ s * (om s * rem1 s * z s ^ 2)
+left✝ : 1 / 4 - ab - bb / 14 ≤ cOf a b cθ s
+h2 : cOf a b cθ s ≤ 1 / 4 + ab + bb / 14
+right✝ : |c1Of b cθ s| ≤ bb / 14
+hR : 0 ≤ om s * rem1 s * z s ^ 2
+a✝ :
+  -(cm - |k| * (bb / 14)) * (wA s * z s ^ 2) + cb * (om s * rem1 s * z s ^ 2) <
+    (-(cOf a b cθ s * wA s) + cOf a b cθ s * om s * rem1 s + k * (wA s * c1Of b cθ s)) * z s ^ 2
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/Transport.lean:215:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in lo..hi, wA x * z x ^ 2
+in the target expression
+  (∫ (x : ℝ) in lo..m, (-(cOf a b cθ x * wA x) + cOf a b cθ x * om x * rem1 x + k * (wA x * c1Of b cθ x)) * z x ^ 2) +
+      ∫ (x : ℝ) in m..hi, (-(cOf a b cθ x * wA x) + cOf a b cθ x * om x * rem1 x + k * (wA x * c1Of b cθ x)) * z x ^ 2 ≤
+    -(cm - |k| * (bb / 14)) * ∫ (s : ℝ) in lo..hi, wA s * z s ^ 2 + cb * ∫ (s : ℝ) in lo..m, om s * rem1 s * z s ^ 2
+
+a b cθ ab bb k : ℝ
+ha : |a| ≤ ab
+hb : |b| ≤ bb
+hθ : |cθ| ≤ 1
+hcm : ab + bb / 14 ≤ 1 / 4
+hk : |k| ≤ 1
+z : ℝ → ℝ
+hz : ContinuousOn z (Icc lo hi)
+cm : ℝ := 1 / 4 - ab - bb / 14
+cb : ℝ := 1 / 4 + ab + bb / 14
+m : ℝ := log 28
+hlm : lo ≤ m
+hmh : m ≤ hi
+hzl : ContinuousOn z (Icc lo m)
+hzr : ContinuousOn z (Icc m hi)
+hco : Continuous (cOf a b cθ)
+this✝² : Continuous om
+this✝¹ : Continuous rem1
+this✝ : Continuous (c1Of b cθ)
+this : Continuous wA
+hQc : Continuous fun s => -(cOf a b cθ s * wA s) + cOf a b cθ s * om s * rem1 s + k * (wA s * c1Of b cθ s)
+iQ :
+  ∀ {u v : ℝ},
+    u ≤ v →
+      Icc u v ⊆ Icc lo hi →
+        IntervalIntegrable
+          (fun s => (-(cOf a b cθ s * wA s) + cOf a b cθ s * om s * rem1 s + k * (wA s * c1Of b cθ s)) * z s ^ 2) volume
+          u v
+iW : ∀ {u v : ℝ}, u ≤ v → Icc u v ⊆ Icc lo hi → IntervalIntegrable (fun s => wA s * z s ^ 2) volume u v
+iR : IntervalIntegrable (fun s => om s * rem1 s * z s ^ 2) volume lo m
+sl : Icc lo m ⊆ Icc lo hi
+sr : Icc m hi ⊆ Icc lo hi
+pw :
+  ∀ s ∈ Icc lo hi,
+    (-(cOf a b cθ s * wA s) + cOf a b cθ s * om s * rem1 s + k * (wA s * c1Of b cθ s)) * z s ^ 2 ≤
+      -(cm - |k| * (bb / 14)) * (wA s * z s ^ 2) + cOf a b cθ s * (om s * rem1 s * z s ^ 2)
+pwl :
+  ∀ s ∈ Icc lo m,
+    (-(cOf a b cθ s * wA s) + cOf a b cθ s * om s * rem1 s + k * (wA s * c1Of b cθ s)) * z s ^ 2 ≤
+      -(cm - |k| * (bb / 14)) * (wA s * z s ^ 2) + cb * (om s * rem1 s * z s ^ 2)
+pwr :
+  ∀ s ∈ Icc m hi,
+    (-(cOf a b cθ s * wA s) + cOf a b cθ s * om s * rem1 s + k * (wA s * c1Of b cθ s)) * z s ^ 2 ≤
+      -(cm - |k| * (bb / 14)) * (wA s * z s ^ 2)
+⊢ (∫ (x : ℝ) in lo..m, (-(cOf a b cθ x * wA x) + cOf a b cθ x * om x * rem1 x + k * (wA x * c1Of b cθ x)) * z x ^ 2) +
+      ∫ (x : ℝ) in m..hi, (-(cOf a b cθ x * wA x) + cOf a b cθ x * om x * rem1 x + k * (wA x * c1Of b cθ x)) * z x ^ 2 ≤
+    -(cm - |k| * (bb / 14)) * ∫ (s : ℝ) in lo..hi, wA s * z s ^ 2 + cb * ∫ (s : ℝ) in lo..m, om s * rem1 s * z s ^ 2
+'CWFlow.Hairclip.Step3.SA.D1.Cut.transport_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Transport.lean:225:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Cut.transport_le' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Cut.transport_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/Transport.lean: rc=1 killed=False time=20s lowest_commit=14614MB
+rc=0
+sha256 end f976461d5eb85ddc13fcf2f4edf50b09ce371e49201791cd52795827f5b2d545

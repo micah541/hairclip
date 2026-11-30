@@ -1,0 +1,227 @@
+== 2026-11-27T01:18:09-08:00 SAD1/ConvCalc.lean run 4
+sha256 start 1f0e9b565db253085958a48a8f3427b5ff85e0bfda2806fcedba70913ab11a6d
+CWFlow.Hairclip.SAD1.ConvCalc	4167 modules	2888 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=19 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+CWFlow/Hairclip/SAD1/ConvCalc.lean:51:61: warning: Variable name `N'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _N'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/SAD1/ConvCalc.lean:200:70: error: `ring_nf` made no progress on the goal
+case e'_4
+g : ℝ → ℝ
+g' s : ℝ
+m : ℕ
+hg : HasDerivAt g g' (rexp s)
+h1 : HasDerivAt (rexp ^ (m + 1)) (↑(m + 1) * rexp s ^ (m + 1 - 1) * rexp s) s
+h2 : HasDerivAt (fun s => g (rexp s)) (g' * rexp s) s
+⊢ instAddCommGroup = normedCommRing.toAddCommGroup
+
+case e'_5
+g : ℝ → ℝ
+g' s : ℝ
+m : ℕ
+hg : HasDerivAt g g' (rexp s)
+h1 : HasDerivAt (rexp ^ (m + 1)) (↑(m + 1) * rexp s ^ (m + 1 - 1) * rexp s) s
+h2 : HasDerivAt (fun s => g (rexp s)) (g' * rexp s) s
+e_4✝ : instAddCommGroup = normedCommRing.toAddCommGroup
+⊢ Semiring.toModule = (NormedAlgebra.toNormedSpace ℝ).toModule
+
+case e'_8
+g : ℝ → ℝ
+g' s : ℝ
+m : ℕ
+hg : HasDerivAt g g' (rexp s)
+h1 : HasDerivAt (rexp ^ (m + 1)) (↑(m + 1) * rexp s ^ (m + 1 - 1) * rexp s) s
+h2 : HasDerivAt (fun s => g (rexp s)) (g' * rexp s) s
+⊢ (fun s => rexp s ^ (m + 1) * g (rexp s)) = rexp ^ (m + 1) * fun s => g (rexp s)
+
+case e'_9
+g : ℝ → ℝ
+g' s : ℝ
+m : ℕ
+hg : HasDerivAt g g' (rexp s)
+h1 : HasDerivAt (rexp ^ (m + 1)) (↑(m + 1) * rexp s ^ (m + 1 - 1) * rexp s) s
+h2 : HasDerivAt (fun s => g (rexp s)) (g' * rexp s) s
+⊢ (↑m + 1) * rexp s ^ (m + 1) * g (rexp s) + rexp s ^ (m + 2) * g' =
+    ↑(m + 1) * rexp s ^ (m + 1 - 1) * rexp s * g (rexp s) + (rexp ^ (m + 1)) s * (g' * rexp s)
+case e'_4
+g : ℝ → ℝ
+g' s : ℝ
+m : ℕ
+hg : HasDerivAt g g' (rexp s)
+h1 : HasDerivAt (rexp ^ (m + 1)) (↑(m + 1) * rexp s ^ (m + 1 - 1) * rexp s) s
+h2 : HasDerivAt (fun s => g (rexp s)) (g' * rexp s) s
+⊢ instAddCommGroup = normedCommRing.toAddCommGroup
+
+case e'_5
+g : ℝ → ℝ
+g' s : ℝ
+m : ℕ
+hg : HasDerivAt g g' (rexp s)
+h1 : HasDerivAt (rexp ^ (m + 1)) (↑(m + 1) * rexp s ^ (m + 1 - 1) * rexp s) s
+h2 : HasDerivAt (fun s => g (rexp s)) (g' * rexp s) s
+e_4✝ : instAddCommGroup = normedCommRing.toAddCommGroup
+⊢ Semiring.toModule = (NormedAlgebra.toNormedSpace ℝ).toModule
+
+case e'_8
+g : ℝ → ℝ
+g' s : ℝ
+m : ℕ
+hg : HasDerivAt g g' (rexp s)
+h1 : HasDerivAt (rexp ^ (m + 1)) (↑(m + 1) * rexp s ^ (m + 1 - 1) * rexp s) s
+h2 : HasDerivAt (fun s => g (rexp s)) (g' * rexp s) s
+⊢ (fun s => rexp s ^ (m + 1) * g (rexp s)) = rexp ^ (m + 1) * fun s => g (rexp s)
+
+case e'_9
+g : ℝ → ℝ
+g' s : ℝ
+m : ℕ
+hg : HasDerivAt g g' (rexp s)
+h1 : HasDerivAt (rexp ^ (m + 1)) (↑(m + 1) * rexp s ^ (m + 1 - 1) * rexp s) s
+h2 : HasDerivAt (fun s => g (rexp s)) (g' * rexp s) s
+⊢ (↑m + 1) * rexp s ^ (m + 1) * g (rexp s) + rexp s ^ (m + 2) * g' =
+    ↑(m + 1) * rexp s ^ (m + 1 - 1) * rexp s * g (rexp s) + (rexp ^ (m + 1)) s * (g' * rexp s)
+CWFlow/Hairclip/SAD1/ConvCalc.lean:225:4: error: `simp` made no progress
+CWFlow/Hairclip/SAD1/ConvCalc.lean:233:44: error: `ring_nf` made no progress on the goal
+case e'_4
+f : ℝ → ℝ
+O : Set ℝ
+hO : IsOpen O
+hf : ContDiffOn ℝ 3 f O
+σ : ℝ
+hσ : σ ∈ O
+hσ0 : 0 < σ
+j : ℕ
+hj : j ≤ 3
+O' : Set ℝ := rexp ⁻¹' O
+hO'def : O' = rexp ⁻¹' O
+hO' : IsOpen O'
+d0 : ∀ y ∈ O, HasDerivAt f (iteratedDeriv 1 f y) y
+d1 : ∀ y ∈ O, HasDerivAt (iteratedDeriv 1 f) (iteratedDeriv 2 f y) y
+d2 : ∀ y ∈ O, HasDerivAt (iteratedDeriv 2 f) (iteratedDeriv 3 f y) y
+Φ1 : ℝ → ℝ := fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s)
+hΦ1 : Φ1 = fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s)
+Φ2 : ℝ → ℝ := fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)
+hΦ2 : Φ2 = fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)
+Φ3 : ℝ → ℝ :=
+  fun s =>
+    rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + 3 * (rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)) +
+      rexp s ^ (2 + 1) * iteratedDeriv 3 f (rexp s)
+hΦ3 :
+  Φ3 = fun s =>
+    rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + 3 * (rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)) +
+      rexp s ^ (2 + 1) * iteratedDeriv 3 f (rexp s)
+s : ℝ
+hs : s ∈ O'
+this : HasDerivAt (f ∘ rexp) (iteratedDeriv 1 f (rexp s) * rexp s) s
+⊢ instAddCommGroup = DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup
+
+case e'_5
+f : ℝ → ℝ
+O : Set ℝ
+hO : IsOpen O
+hf : ContDiffOn ℝ 3 f O
+σ : ℝ
+hσ : σ ∈ O
+hσ0 : 0 < σ
+j : ℕ
+hj : j ≤ 3
+O' : Set ℝ := ⋯
+hO'def : O' = rexp ⁻¹' O
+hO' : IsOpen O'
+d0 : ∀ y ∈ O, HasDerivAt f (iteratedDeriv 1 f y) y
+d1 : ∀ y ∈ O, HasDerivAt (iteratedDeriv 1 f) (iteratedDeriv 2 f y) y
+d2 : ∀ y ∈ O, HasDerivAt (iteratedDeriv 2 f) (iteratedDeriv 3 f y) y
+Φ1 : ℝ → ℝ := ⋯
+hΦ1 : Φ1 = fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s)
+Φ2 : ℝ → ℝ := ⋯
+hΦ2 : Φ2 = fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)
+Φ3 : ℝ → ℝ := ⋯
+hΦ3 :
+  Φ3 = fun s =>
+    rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + 3 * (rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)) +
+      rexp s ^ (2 + 1) * iteratedDeriv 3 f (rexp s)
+s : ℝ
+hs : s ∈ O'
+this : HasDerivAt (f ∘ rexp) (iteratedDeriv 1 f (rexp s) * rexp s) s
+e_4✝ : instAddCommGroup = DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup
+⊢ Semiring.toModule = (NormedAlgebra.toNormedSpace ℝ).toModule
+
+case e'_8
+f : ℝ → ℝ
+O : Set ℝ
+hO : IsOpen O
+hf : ContDiffOn ℝ 3 f O
+σ : ℝ
+hσ : σ ∈ O
+hσ0 : 0 < σ
+j : ℕ
+hj : j ≤ 3
+O' : Set ℝ := rexp ⁻¹' O
+hO'def : O' = rexp ⁻¹' O
+hO' : IsOpen O'
+d0 : ∀ y ∈ O, HasDerivAt f (iteratedDeriv 1 f y) y
+d1 : ∀ y ∈ O, HasDerivAt (iteratedDeriv 1 f) (iteratedDeriv 2 f y) y
+d2 : ∀ y ∈ O, HasDerivAt (iteratedDeriv 2 f) (iteratedDeriv 3 f y) y
+Φ1 : ℝ → ℝ := fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s)
+hΦ1 : Φ1 = fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s)
+Φ2 : ℝ → ℝ := fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)
+hΦ2 : Φ2 = fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)
+Φ3 : ℝ → ℝ :=
+  fun s =>
+    rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + 3 * (rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)) +
+      rexp s ^ (2 + 1) * iteratedDeriv 3 f (rexp s)
+hΦ3 :
+  Φ3 = fun s =>
+    rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + 3 * (rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)) +
+      rexp s ^ (2 + 1) * iteratedDeriv 3 f (rexp s)
+s : ℝ
+hs : s ∈ O'
+this : HasDerivAt (f ∘ rexp) (iteratedDeriv 1 f (rexp s) * rexp s) s
+⊢ (fun s => f (rexp s)) = f ∘ rexp
+
+case e'_9
+f : ℝ → ℝ
+O : Set ℝ
+hO : IsOpen O
+hf : ContDiffOn ℝ 3 f O
+σ : ℝ
+hσ : σ ∈ O
+hσ0 : 0 < σ
+j : ℕ
+hj : j ≤ 3
+O' : Set ℝ := rexp ⁻¹' O
+hO'def : O' = rexp ⁻¹' O
+hO' : IsOpen O'
+d0 : ∀ y ∈ O, HasDerivAt f (iteratedDeriv 1 f y) y
+d1 : ∀ y ∈ O, HasDerivAt (iteratedDeriv 1 f) (iteratedDeriv 2 f y) y
+d2 : ∀ y ∈ O, HasDerivAt (iteratedDeriv 2 f) (iteratedDeriv 3 f y) y
+Φ1 : ℝ → ℝ := fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s)
+hΦ1 : Φ1 = fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s)
+Φ2 : ℝ → ℝ := fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)
+hΦ2 : Φ2 = fun s => rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)
+Φ3 : ℝ → ℝ :=
+  fun s =>
+    rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + 3 * (rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)) +
+      rexp s ^ (2 + 1) * iteratedDeriv 3 f (rexp s)
+hΦ3 :
+  Φ3 = fun s =>
+    rexp s ^ (0 + 1) * iteratedDeriv 1 f (rexp s) + 3 * (rexp s ^ (1 + 1) * iteratedDeriv 2 f (rexp s)) +
+      rexp s ^ (2 + 1) * iteratedDeriv 3 f (rexp s)
+s : ℝ
+hs : s ∈ O'
+this : HasDerivAt (f ∘ rexp) (iteratedDeriv 1 f (rexp s) * rexp s) s
+⊢ Φ1 s = iteratedDeriv 1 f (rexp s) * rexp s
+'CWFlow.Hairclip.Step3.SA.D1.Conv.sDer_stir' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/ConvCalc.lean:336:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Conv.sDer_stir' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Conv.sDer_stir' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/ConvCalc.lean: rc=1 killed=False time=20s lowest_commit=14452MB
+rc=0
+sha256 end 1f0e9b565db253085958a48a8f3427b5ff85e0bfda2806fcedba70913ab11a6d

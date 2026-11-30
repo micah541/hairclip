@@ -1,0 +1,153 @@
+CWFlow/Hairclip/ModM/NlPairCont.lean:42:88: error: Application type mismatch: The argument
+  j
+has type
+  ℕ
+but is expected to have type
+  Fin 5
+in the application
+  aV D α y j
+CWFlow/Hairclip/ModM/NlPairCont.lean:50:8: warning: declaration uses `sorry`
+CWFlow/Hairclip/ModM/NlPairCont.lean:122:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.cont_w0`:
+  hΨ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hΨ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairCont.lean:125:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.cont_w1`:
+  hΨ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hΨ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairCont.lean:134:8: warning: declaration uses `sorry`
+CWFlow/Hairclip/ModM/NlPairCont.lean:140:8: warning: declaration uses `sorry`
+CWFlow/Hairclip/ModM/NlPairCont.lean:147:2: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds isOpen_Ioo hx
+has type `(𝓝 x).1 (Ioo (-1) 61)` which does not have the necessary form.
+CWFlow/Hairclip/ModM/NlPairCont.lean:150:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.ev_base`:
+  hx
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hx in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairCont.lean:158:43: error: Application type mismatch: The argument
+  hw
+has type
+  ContDiffOn ℝ 4 w (Ioo (-1) 61)
+but is expected to have type
+  ContDiffOn ℝ 3 ?m.141 (Ioo (-1) 61)
+in the application
+  @cont_w0 ?m.141 hw
+CWFlow/Hairclip/ModM/NlPairCont.lean:160:41: error: Application type mismatch: The argument
+  hw
+has type
+  ContDiffOn ℝ 4 w (Ioo (-1) 61)
+but is expected to have type
+  ContDiffOn ℝ 3 ?m.178 (Ioo (-1) 61)
+in the application
+  @cont_w0 ?m.178 hw
+CWFlow/Hairclip/ModM/NlPairCont.lean:168:21: error: Application type mismatch: The argument
+  hw
+has type
+  ContDiffOn ℝ 4 w (Ioo (-1) 61)
+but is expected to have type
+  ContDiffOn ℝ 3 ?m.262 (Ioo (-1) 61)
+in the application
+  @cont_w1 ?m.262 hw
+CWFlow/Hairclip/ModM/NlPairCont.lean:154:103: error: unsolved goals
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+hΨ : ContDiffOn ℝ 3 Ψ (Ioo (-1) 61)
+w : ℝ → ℝ
+hw : ContDiffOn ℝ 4 w (Ioo (-1) 61)
+α x : ℝ
+hx : x ∈ Ioo (-1) 61
+h0 : alG (S.k x) (aV D α x 0 + w x) ≠ 0
+hb : alG (S.k x) (aV D α x 0 + 0) ≠ 0
+hA : ContDiffAt ℝ ∞ (fun q => PhiA q.1 q.2.1 q.2.2) (CCof S D Ψ α x, w x, deriv w x)
+hB : ContDiffAt ℝ ∞ (fun q => PhiB q.1 q.2.1 q.2.2) (cY S D Ψ α x, w x, deriv w x)
+pA : ContinuousAt (fun y => (CCof S D Ψ α y, w y, deriv w y)) x
+pB : ContinuousAt (fun y => (cY S D Ψ α y, w y, deriv w y)) x
+cA : ∀ {v : ℝ → CC × ℝ × ℝ}, ContinuousAt v x → ContinuousAt (fun y => (LAf S D Ψ α y (w y) (deriv w y)) (v y)) x
+cB : ∀ {v : ℝ → P4 × ℝ × ℝ}, ContinuousAt v x → ContinuousAt (fun y => (LBf S D Ψ α y (w y) (deriv w y)) (v y)) x
+c2 : ContinuousAt (iteratedDeriv 2 w) x
+⊢ ContinuousAt (fun y => Pex S D Ψ α y (w y) (deriv w y) (iteratedDeriv 2 w y)) x
+CWFlow/Hairclip/ModM/NlPairCont.lean:191:43: error: Application type mismatch: The argument
+  hw
+has type
+  ContDiffOn ℝ 4 w (Ioo (-1) 61)
+but is expected to have type
+  ContDiffOn ℝ 3 ?m.736 (Ioo (-1) 61)
+in the application
+  @cont_w0 ?m.736 hw
+CWFlow/Hairclip/ModM/NlPairCont.lean:192:43: error: Application type mismatch: The argument
+  hw
+has type
+  ContDiffOn ℝ 4 w (Ioo (-1) 61)
+but is expected to have type
+  ContDiffOn ℝ 3 ?m.750 (Ioo (-1) 61)
+in the application
+  @cont_w1 ?m.750 hw
+CWFlow/Hairclip/ModM/NlPairCont.lean:207:20: error: Application type mismatch: The argument
+  ev_base S D ?m.936
+has type
+  alG (S.k ?m.935) (aV D ?m.934 ?m.935 0 + 0) ≠ 0 → ∀ᶠ (y : ℝ) in 𝓝 ?m.935, alG (S.k y) (aV D ?m.934 y 0 + 0) ≠ 0
+but is expected to have type
+  ?m.932 ∈ 𝓝 x
+in the application
+  mp_mem (ev_base S D ?m.936)
+CWFlow/Hairclip/ModM/NlPairCont.lean:207:32: error: Application type mismatch: The argument
+  hb
+has type
+  alG (S.k x) (aV D α x 0 + 0) ≠ 0
+but is expected to have type
+  ?m.935 ∈ Ioo (-1) 61
+in the application
+  ev_base S D hb
+CWFlow/Hairclip/ModM/NlPairCont.lean:214:32: error: Application type mismatch: The argument
+  hw
+has type
+  ContDiffOn ℝ 4 w (Ioo (-1) 61)
+but is expected to have type
+  ContDiffOn ℝ 3 ?m.1053 (Ioo (-1) 61)
+in the application
+  @cont_w0 ?m.1053 hw
+CWFlow/Hairclip/ModM/NlPairCont.lean:237:48: error: Application type mismatch: The argument
+  v1
+has type
+  ContinuousAt (fun y => vJ (S.k y) (S.m y) (S.p y) (S.q y) fun j => aV D α y j + iteratedDeriv (↑j) w y) x
+but is expected to have type
+  ContinuousAt (vJ (S.k x) (S.m x) (S.p x) (S.q x)) fun j => aV D α x j + iteratedDeriv (↑j) w x
+in the application
+  ContinuousAt.comp (ContDiffAt.continuousAt (cd_Fv ?m.172)) v1
+CWFlow/Hairclip/ModM/NlPairCont.lean:238:119: error: Application type mismatch: The argument
+  v0
+has type
+  ContinuousAt (fun y => vJ (S.k y) (S.m y) (S.p y) (S.q y) (aV D α y)) x
+but is expected to have type
+  ContinuousAt (vJ (S.k x) (S.m x) (S.p x) (S.q x)) (aV D α x)
+in the application
+  ContinuousAt.comp (ContDiffAt.continuousAt (cd_Fv ?m.203)) v0
+CWFlow/Hairclip/ModM/NlPairCont.lean:244:23: error: Application type mismatch: The argument
+  hw
+has type
+  ContDiffOn ℝ 4 w (Ioo (-1) 61)
+but is expected to have type
+  ContDiffOn ℝ 3 ?m.293 (Ioo (-1) 61)
+in the application
+  @cont_w1 ?m.293 hw
+CWFlow/Hairclip/ModM/NlPairCont.lean:249:26: error: Application type mismatch: The argument
+  hL
+has type
+  ContinuousAt
+    (fun y =>
+      Lop (S.k y) (S.m y) (S.p y) (S.q y) (w y) (deriv w y) (iteratedDeriv 2 w y) (iteratedDeriv 3 w y)
+        (iteratedDeriv 4 w y))
+    x
+but is expected to have type
+  ContinuousAt ?m.315 fun j => aV D α x j + iteratedDeriv (↑j) w x
+in the application
+  ContinuousAt.sub (ContinuousAt.sub f1 ?m.307) hL
+
+== CWFlow/Hairclip/ModM/NlPairCont.lean: rc=1 killed=False time=20s lowest_commit=14154MB

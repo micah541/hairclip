@@ -1,0 +1,28 @@
+--- /home/claude/s1spec/writeup/lean_wp/UNITM_CLEAN/pre/E2Mod.lean	2026-11-29 14:39:09.062837800 -0800
++++ E2Mod.lean	2026-11-29 15:56:33.220121300 -0800
+@@ -43,15 +43,13 @@
+ theorem ga_gB : GA S.xChi1 (gB S D) :=
+   ga_cont_global ((cont_chi.mul (D.psi3_contDiff.continuous_deriv (by norm_num))).mul (EIMod.continuous_cosTh S))
+ 
+-theorem cont_u0' : Continuous (deriv (u0 D α)) := (u0_contDiff D α).continuous_deriv (by norm_num)
+-
+ theorem ga_chiA0 {C : E02C} (hlo : -2.25 ≤ S.sigmaTip) (hT : NumE0T S D C) (hag : 0 < C.AG_MIN)
+     (hα : |α| ≤ 2.5e-4) : GA S.xChi1 (chiA0 S D α) := by
+   have h0 : E0Box α (fun _ => (0 : ℝ)) := ⟨hα, fun x _ => by norm_num⟩
+   have hden : ∀ x ∈ Icc (0 : ℝ) S.xChi1, alG (S.k x) (u0 D α x) ≠ 0 := fun x hx =>
+     (denoms hlo hT hag h0 hx).2.ne'
+   have cu := (u0_contDiff D α).continuous.continuousOn (s := Icc 0 S.xChi1)
+-  have cu1 := (cont_u0' (D := D) (α := α)).continuousOn (s := Icc 0 S.xChi1)
++  have cu1 := (cont_du0 (D := D) α).continuousOn (s := Icc 0 S.xChi1)
+   have ck := (EIMod.continuous_k S).continuousOn (s := Icc 0 S.xChi1)
+   have cq := (EIMod.continuous_q S).continuousOn (s := Icc 0 S.xChi1)
+   have cal : ContinuousOn (fun x => alG (S.k x) (u0 D α x)) (Icc 0 S.xChi1) := by
+@@ -65,7 +63,7 @@
+   have hden : ∀ x ∈ Icc (0 : ℝ) S.xChi1, alG (S.k x) (u0 D α x) ≠ 0 := fun x hx =>
+     (denoms hlo hT hag h0 hx).2.ne'
+   have cu := (u0_contDiff D α).continuous.continuousOn (s := Icc 0 S.xChi1)
+-  have cu1 := (cont_u0' (D := D) (α := α)).continuousOn (s := Icc 0 S.xChi1)
++  have cu1 := (cont_du0 (D := D) α).continuousOn (s := Icc 0 S.xChi1)
+   have ck := (EIMod.continuous_k S).continuousOn (s := Icc 0 S.xChi1)
+   have cc := (EIMod.continuous_cosTh S).continuousOn (s := Icc 0 S.xChi1)
+   have cal : ContinuousOn (fun x => alG (S.k x) (u0 D α x)) (Icc 0 S.xChi1) := by

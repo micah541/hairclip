@@ -1,0 +1,16 @@
+== 2026-11-25T08:54:55-08:00 WP21a compile CWFlow/Hairclip/EI/L0Reg.lean run 1
+sha256_start 622dad2e7e552a5c49702200ca750db338fb6d0b0e092a7ebc22a88433be55f7
+CWFlow.Hairclip.EI.L0Reg	4160 modules	2889 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=20 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+CWFlow/Hairclip/EI/L0Reg.lean:137:21: error: `ring_nf` made no progress on the goal
+CWFlow/Hairclip/EI/L0Reg.lean:217:51: error: `fun_prop` was unable to prove `Continuous fun x => Real.exp (-((1 + x ^ 2) ^ (2 / 3) / 4))`
+
+Issues:
+  Failed to prove necessary assumption `0 ≤ 2 / 3` when applying theorem `Real.continuous_rpow_const`.
+CWFlow/Hairclip/EI/L0Reg.lean:242:2: error(lean.unknownIdentifier): Unknown identifier `rho_IR_le_half_line`
+
+== CWFlow/Hairclip/EI/L0Reg.lean: rc=1 killed=False time=20s lowest_commit=1847MB
+sha256_end 622dad2e7e552a5c49702200ca750db338fb6d0b0e092a7ebc22a88433be55f7
+== 2026-11-25T08:55:31-08:00 done

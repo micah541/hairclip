@@ -1,0 +1,197 @@
+== 2026-11-26T16:39:25-08:00 WP21a compile CWFlow/Hairclip/EI/L0T4.lean run 2
+sha256_start cbdf9c6e9cd8e9c02a1d71b4a453f848dd1f815fc86a4c367d16c4fdb6a2c91d
+CWFlow.Hairclip.EI.L0T4	4181 modules	2898 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=29 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/EI/L0T4.lean:35:25: error: Application type mismatch: The argument
+  add_le_add_right (LE.le.trans (abs_add_le ?m.63 (?m.80 + ?m.81)) (add_le_add_right (abs_add_le ?m.80 ?m.81) |?m.63|))
+    ?m.83
+has type
+  ?m.83 + |?m.63 + (?m.80 + ?m.81)| ≤ ?m.83 + (|?m.63| + (|?m.80| + |?m.81|))
+but is expected to have type
+  |a + b + c| + |d| ≤ |a| + |b| + |c| + |d|
+in the application
+  LE.le.trans (abs_add_le (a + b + c) d)
+    (add_le_add_right
+      (LE.le.trans (abs_add_le ?m.63 (?m.80 + ?m.81)) (add_le_add_right (abs_add_le ?m.80 ?m.81) |?m.63|)) ?m.83)
+CWFlow/Hairclip/EI/L0T4.lean:38:25: error: Application type mismatch: The argument
+  add_le_add_right (abs_add_le ?m.52 ?m.53) ?m.54
+has type
+  ?m.54 + |?m.52 + ?m.53| ≤ ?m.54 + (|?m.52| + |?m.53|)
+but is expected to have type
+  |a + b| + |c| ≤ |a| + |b| + |c|
+in the application
+  LE.le.trans (abs_add_le (a + b) c) (add_le_add_right (abs_add_le ?m.52 ?m.53) ?m.54)
+CWFlow/Hairclip/EI/L0T4.lean:150:107: error: unsolved goals
+case h₁
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+hWn : NumEIW S C
+hT : NumEIT S D B C
+hA : EIArith C
+hσ0 : -2.25 ≤ S.sigmaTip
+hσ1 : S.sigmaTip ≤ -2.249
+α : ℝ
+w : ℝ → ℝ
+P : EISup
+hw : EIReg D B w
+hP : SupHyp w P
+hB : EIBox S α w
+hab : xIR0 ≤ xIR1
+sAB : Icc xIR0 xIR1 ⊆ O61
+hxx : ∀ x ∈ Icc xIR0 xIR1, x ∈ Icc xIR0 xOR1
+hbox : ∀ x ∈ Icc xIR0 xIR1, BoxIR α (w x) (deriv w x)
+hQ : ∀ x ∈ Icc xIR0 xIR1, Qc (S.k x) (u0j D α x 0 + w x) (u0j D α x 1 + deriv w x) ≠ 0
+hc : ∀ x ∈ Icc xIR0 xIR1, |cAt S D α w x| ≤ C.IR_c
+hx0 : xIR0 ∈ Icc xIR0 xIR1
+c0 : 0 ≤ C.IR_c
+Cp : ℝ := ⋯
+hc' : ∀ x ∈ Icc xIR0 xIR1, |deriv (cAt S D α w) x| ≤ Cp
+hCp : Cp = C.IR_c_a + C.IR_c_b * P.S2r
+cp0 : 0 ≤ Cp
+sq0 : 0 ≤ sqWR xIR0
+k41 : 0 ≤ C.k4_1
+k42 : 0 ≤ C.k4_2
+k43 : 0 ≤ C.k4_3
+k44 : 0 ≤ C.k4_4
+k31 : 0 ≤ C.k3_1
+k32 : 0 ≤ C.k3_2
+k33 : 0 ≤ C.k3_3
+G : ℝ → ℝ := ⋯
+hG :
+  G = fun x =>
+    C.IR_c * C.k4_1 * |gj w 3 x| + C.IR_c * C.k4_2 * |gj w 2 x| + C.IR_c * C.k4_3 * |gj w 1 x| +
+            C.IR_c * C.k4_4 * |gj w 0 x| +
+          Cp * C.k3_1 * |gj w 2 x| +
+        Cp * C.k3_2 * |gj w 1 x| +
+      Cp * C.k3_3 * |gj w 0 x|
+cg : ∀ j ≤ 3, ContinuousOn (gj w j) (Icc xIR0 xIR1)
+cG : ContinuousOn G (Icc xIR0 xIR1)
+hpt : ∀ x ∈ Icc xIR0 xIR1, √(wW x) * |-(cAt S D α w x * K4 w x) - deriv (cAt S D α w) x * K3 w x| ≤ √(rho x) * G x
+h1 :
+  ∫ (x : ℝ) in xIR0..xIR1, wW x * vOf w x * (-(cAt S D α w x * K4 w x) - deriv (cAt S D α w) x * K3 w x) ≤
+    wl2 wW xIR0 xIR1 (vOf w) * wl2 rho xIR0 xIR1 G
+hv : wl2 wW xIR0 xIR1 (vOf w) ≤ (normsOf S w).V0
+r0 : ∀ x ∈ Icc xIR0 xIR1, 0 ≤ rho x
+cs : Fin 7 → ℝ := ⋯
+fs : Fin 7 → ℝ → ℝ := ⋯
+eG : G = fun x => ∑ i, cs i * |fs i x|
+hcs : ∀ i ∈ Finset.univ, 0 ≤ cs i
+hfs : ∀ i ∈ Finset.univ, ContinuousOn (fs i) (Icc xIR0 xIR1)
+hm : (wl2 rho xIR0 xIR1 fun x => ∑ i, cs i * |fs i x|) ≤ ∑ i, cs i * wl2 rho xIR0 xIR1 (fs i)
+n2 : wl2 rho xIR0 xIR1 (iteratedDeriv 2 w) ≤ √(shapeRhoSq S w 2)
+n3 : wl2 rho xIR0 xIR1 (iteratedDeriv 3 w) ≤ √(shapeRhoSq S w 3)
+n4 : wl2 rho xIR0 xIR1 (iteratedDeriv 4 w) ≤ √(shapeRhoSq S w 4)
+n1 : wl2 rho xIR0 xIR1 (deriv w) ≤ √(shapeRhoSq S w 1)
+⊢ C.IR_c * C.k4_1 * wl2 rho xIR0 xIR1 (gj w 3) ≤
+    C.IR_c * C.k4_1 * √(shapeRhoSq S w 4) + C.IR_c * C.k4_2 * √(shapeRhoSq S w 3) +
+            C.IR_c * C.k4_3 * √(shapeRhoSq S w 2) +
+          C.IR_c * C.k4_4 * √(shapeRhoSq S w 1) +
+        Cp * C.k3_1 * √(shapeRhoSq S w 3) +
+      Cp * C.k3_2 * √(shapeRhoSq S w 2)
+
+case h₂
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+hWn : NumEIW S C
+hT : NumEIT S D B C
+hA : EIArith C
+hσ0 : -2.25 ≤ S.sigmaTip
+hσ1 : S.sigmaTip ≤ -2.249
+α : ℝ
+w : ℝ → ℝ
+P : EISup
+hw : EIReg D B w
+hP : SupHyp w P
+hB : EIBox S α w
+hab : xIR0 ≤ xIR1
+sAB : Icc xIR0 xIR1 ⊆ O61
+hxx : ∀ x ∈ Icc xIR0 xIR1, x ∈ Icc xIR0 xOR1
+hbox : ∀ x ∈ Icc xIR0 xIR1, BoxIR α (w x) (deriv w x)
+hQ : ∀ x ∈ Icc xIR0 xIR1, Qc (S.k x) (u0j D α x 0 + w x) (u0j D α x 1 + deriv w x) ≠ 0
+hc : ∀ x ∈ Icc xIR0 xIR1, |cAt S D α w x| ≤ C.IR_c
+hx0 : xIR0 ∈ Icc xIR0 xIR1
+c0 : 0 ≤ C.IR_c
+Cp : ℝ := ⋯
+hc' : ∀ x ∈ Icc xIR0 xIR1, |deriv (cAt S D α w) x| ≤ Cp
+hCp : Cp = C.IR_c_a + C.IR_c_b * P.S2r
+cp0 : 0 ≤ Cp
+sq0 : 0 ≤ sqWR xIR0
+k41 : 0 ≤ C.k4_1
+k42 : 0 ≤ C.k4_2
+k43 : 0 ≤ C.k4_3
+k44 : 0 ≤ C.k4_4
+k31 : 0 ≤ C.k3_1
+k32 : 0 ≤ C.k3_2
+k33 : 0 ≤ C.k3_3
+G : ℝ → ℝ := ⋯
+hG :
+  G = fun x =>
+    C.IR_c * C.k4_1 * |gj w 3 x| + C.IR_c * C.k4_2 * |gj w 2 x| + C.IR_c * C.k4_3 * |gj w 1 x| +
+            C.IR_c * C.k4_4 * |gj w 0 x| +
+          Cp * C.k3_1 * |gj w 2 x| +
+        Cp * C.k3_2 * |gj w 1 x| +
+      Cp * C.k3_3 * |gj w 0 x|
+cg : ∀ j ≤ 3, ContinuousOn (gj w j) (Icc xIR0 xIR1)
+cG : ContinuousOn G (Icc xIR0 xIR1)
+hpt : ∀ x ∈ Icc xIR0 xIR1, √(wW x) * |-(cAt S D α w x * K4 w x) - deriv (cAt S D α w) x * K3 w x| ≤ √(rho x) * G x
+h1 :
+  ∫ (x : ℝ) in xIR0..xIR1, wW x * vOf w x * (-(cAt S D α w x * K4 w x) - deriv (cAt S D α w) x * K3 w x) ≤
+    wl2 wW xIR0 xIR1 (vOf w) * wl2 rho xIR0 xIR1 G
+hv : wl2 wW xIR0 xIR1 (vOf w) ≤ (normsOf S w).V0
+r0 : ∀ x ∈ Icc xIR0 xIR1, 0 ≤ rho x
+cs : Fin 7 → ℝ := ⋯
+fs : Fin 7 → ℝ → ℝ := ⋯
+eG : G = fun x => ∑ i, cs i * |fs i x|
+hcs : ∀ i ∈ Finset.univ, 0 ≤ cs i
+hfs : ∀ i ∈ Finset.univ, ContinuousOn (fs i) (Icc xIR0 xIR1)
+hm : (wl2 rho xIR0 xIR1 fun x => ∑ i, cs i * |fs i x|) ≤ ∑ i, cs i * wl2 rho xIR0 xIR1 (fs i)
+n2 : wl2 rho xIR0 xIR1 (iteratedDeriv 2 w) ≤ √(shapeRhoSq S w 2)
+n3 : wl2 rho xIR0 xIR1 (iteratedDeriv 3 w) ≤ √(shapeRhoSq S w 3)
+n4 : wl2 rho xIR0 xIR1 (iteratedDeriv 4 w) ≤ √(shapeRhoSq S w 4)
+n1 : wl2 rho xIR0 xIR1 (deriv w) ≤ √(shapeRhoSq S w 1)
+⊢ C.IR_c * C.k4_2 * wl2 rho xIR0 xIR1 (gj w 2) +
+      (C.IR_c * C.k4_3 * wl2 rho xIR0 xIR1 (gj w 1) +
+        (C.IR_c * C.k4_4 * wl2 rho xIR0 xIR1 (gj w 0) +
+          (Cp * C.k3_1 * wl2 rho xIR0 xIR1 (gj w 2) +
+            (Cp * C.k3_2 * wl2 rho xIR0 xIR1 (gj w 1) + Cp * C.k3_3 * wl2 rho xIR0 xIR1 (gj w 0))))) ≤
+    Cp * C.k3_3 * √(shapeRhoSq S w 1)
+CWFlow/Hairclip/EI/L0T4.lean:167:61: warning: This simp argument is unused:
+  gj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, cs, fs, Matrix.cons_val_zero, Matrix.cons_val_succ,
+    Matrix.cons_val_one, Matrix.head_cons, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI/L0T4.lean:168:6: warning: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, cs, fs, gj, Matrix.cons_val_zero, Matrix.cons_val_succ,
+    Matrix.head_cons, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI/L0T4.lean:168:27: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, cs, fs, gj, Matrix.cons_val_zero, Matrix.cons_val_succ,
+    Matrix.cons_val_one, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.EI.t4_level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/L0T4.lean:184:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI.t4_level0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI.t4_level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI/L0T4.lean: rc=1 killed=False time=25s lowest_commit=15361MB
+sha256_end cbdf9c6e9cd8e9c02a1d71b4a453f848dd1f815fc86a4c367d16c4fdb6a2c91d
+== 2026-11-26T16:40:21-08:00 done

@@ -1,0 +1,19 @@
+lock busy, waiting
+CWFlow/Hairclip/EI/ModBoundsB.lean:159:55: error: Application type mismatch: The argument
+  ContinuousOn.mono cF (Icc_subset_Icc le_rfl (LE.le.trans h1 (LE.le.trans xIR1_le_xOR0 xOR0_le_xOR1)))
+has type
+  ContinuousOn (fun x => wW x * vOf w x * t9 S D α a b w x) (Icc xIR0 xIR0)
+but is expected to have type
+  ContinuousOn (fun x => wW x * vOf w x * t9 S D α a b w x) (Icc xIR0 xIR1)
+in the application
+  ContinuousOn.intervalIntegrable_of_Icc h1
+    (ContinuousOn.mono cF (Icc_subset_Icc le_rfl (LE.le.trans h1 (LE.le.trans xIR1_le_xOR0 xOR0_le_xOR1))))
+CWFlow/Hairclip/EI/ModBoundsB.lean:165:10: error: `fun_prop` was unable to prove `ContinuousOn (fun x => √(a ^ 2 + b ^ 2) * C.TC0 * C.QUF * (rho x * deriv w x ^ 2)) (Icc xIR0 xIR1)`
+
+Issues:
+  Failed to infer `(?t : Set ℝ)` when applying theorem `continuousOn_const`.
+  Failed to infer `(?t : Set (ℝ × ℝ))` when applying theorem `continuousOn_id'`.
+  Failed to infer `(?t : Set ℝ)` when applying theorem `continuousOn_id'`.
+  No theorems found for `CWFlow.Hairclip.Step3.rho` in order to prove `ContinuousOn (fun x => rho x) (Icc xIR0 xIR1)`
+
+== CWFlow/Hairclip/EI/ModBoundsB.lean: rc=1 killed=False time=25s lowest_commit=1585MB

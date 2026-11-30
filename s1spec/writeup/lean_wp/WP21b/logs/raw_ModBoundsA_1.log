@@ -1,0 +1,76 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI/ModBoundsA.lean:97:2: error: unsolved goals
+case refine_3
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hr : EIReg D B w
+a b : ℝ
+hab : xIR0 ≤ xOR1
+cv : ContinuousOn (vOf w) II
+cv1 : ContinuousOn (deriv (vOf w)) II
+this✝⁵ : Continuous S.k
+this✝⁴ : Continuous S.p
+this✝³ : Continuous S.q
+this✝² : Continuous (cosTh S)
+this✝¹ : Continuous (sinTh S)
+this✝ : Continuous dpsi
+this : Continuous wW
+x : ℝ
+hx : x ∈ Ioo xIR0 xOR1
+a✝ : x ∉ ∅
+hO : x ∈ Ow
+h :
+  HasDerivAt (fun x => (wW * ((fun y => a * S.q y) + fun y => b * cosTh S y) * vOf w ^ 2) x / 2)
+    (((-(dpsi x * wW x) * ((fun y => a * S.q y) + fun y => b * cosTh S y) x +
+            wW x * (a * (1 + S.k x * S.p x) + b * -(S.k x * sinTh S x))) *
+          (vOf w ^ 2) x +
+        (wW * ((fun y => a * S.q y) + fun y => b * cosTh S y)) x *
+          (↑2 * vOf w x ^ (2 - 1) * (zj 1 x * deriv w x + zeta x * iteratedDeriv 2 w x))) /
+      2)
+    x
+⊢ dpsi x * wW x * ((fun y => a * S.q y) + fun y => b * cosTh S y) x * (vOf w ^ 2) x * (-1 / 2) +
+              wW x * a * S.k x * S.p x * (vOf w ^ 2) x * (1 / 2) +
+            wW x * a * (vOf w ^ 2) x * (1 / 2) +
+          wW x * b * S.k x * sinTh S x * (vOf w ^ 2) x * (-1 / 2) +
+        (wW * ((fun y => a * S.q y) + fun y => b * cosTh S y)) x * vOf w x * zj 1 x * deriv w x +
+      (wW * ((fun y => a * S.q y) + fun y => b * cosTh S y)) x * vOf w x * zeta x * iteratedDeriv 2 w x =
+    dpsi x * wW x * a * vOf w x ^ 2 * S.q x * (-1 / 2) + dpsi x * wW x * b * vOf w x ^ 2 * cosTh S x * (-1 / 2) +
+                  wW x * a * S.k x * S.p x * vOf w x ^ 2 * (1 / 2) +
+                wW x * a * vOf w x * zj 1 x * deriv w x * S.q x +
+              wW x * a * vOf w x * zeta x * iteratedDeriv 2 w x * S.q x +
+            wW x * a * vOf w x ^ 2 * (1 / 2) +
+          wW x * b * S.k x * sinTh S x * vOf w x ^ 2 * (-1 / 2) +
+        wW x * b * vOf w x * zj 1 x * deriv w x * cosTh S x +
+      wW x * b * vOf w x * zeta x * iteratedDeriv 2 w x * cosTh S x
+CWFlow/Hairclip/EI/ModBoundsA.lean:110:23: error: Function expected at
+  NumEIW
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  S
+
+Hint: The identifier `NumEIW` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/EI/ModBoundsA.lean:206:30: error: Tactic `unfold` failed to unfold `wl2` in
+  √(∫ (x : ℝ) in xIR0..xOR1, wW x * (zeta x * deriv D.psi3 x) ^ 2) ≤ C.NP3
+CWFlow/Hairclip/EI/ModBoundsA.lean:211:4: error: Type mismatch: After simplification, term
+  this
+ has type
+  (wl2 wW xIR0 xOR1 fun x => -(a * (zeta x * deriv S.p x)) + -(b * (zeta x * deriv (psi2 S) x))) ≤
+    √(a ^ 2 + b ^ 2) * C.NP12
+but is expected to have type
+  wl2 wW xIR0 xOR1 F2 ≤ √(a ^ 2 + b ^ 2) * C.NP12
+
+== CWFlow/Hairclip/EI/ModBoundsA.lean: rc=1 killed=False time=20s lowest_commit=2049MB

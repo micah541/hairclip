@@ -1,0 +1,183 @@
+# 2026-11-28T19:10:24-08:00 compile CWFlow/Hairclip/U1P/GS4C.lean sha256=a1125547521ebc3700dead62d104dc2f9baad3d80ab28a7ca8e47ddded36ca6c
+# lint: CWFlow.Hairclip.U1P.GS4C	4184 modules	2903 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=31 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+CWFlow/Hairclip/U1P/GS4C.lean:117:6: error: linarith failed to find a contradiction
+case refine_1
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+hper : ∀ (θ : ℝ), c (θ + 2 * Real.pi) = c θ
+hreg : ∀ (θ : ℝ), deriv c θ ≠ 0
+θtip : ℝ
+htip : (c θtip).im = 0
+cs : ℕ → ℝ → ℂ
+hconv :
+  ∀ ε > 0,
+    ∀ᶠ (n : ℕ) in atTop, Differentiable ℝ (cs n) ∧ ∀ (θ : ℝ), ‖cs n θ - c θ‖ ≤ ε ∧ ‖deriv (cs n) θ - deriv c θ‖ ≤ ε
+Ic : Set ℝ := Icc (-XS) XS
+hIc : Ic = Icc (-XS) XS
+hcd : Differentiable ℝ c
+hdc : Continuous (deriv c)
+c0 : ℝ
+hc0 : 0 < c0
+hlow : ∀ (θ : ℝ), c0 ≤ ‖deriv c θ‖
+Kb : ℝ
+hKb : ∀ x ∈ Icc (-XS) XS, ‖S.k x‖ ≤ Kb
+hKb' : ∀ x ∈ Ic, |S.k x| ≤ Kb
+R : ℝ := 300 / c0 + 1
+hR : R = 300 / c0 + 1
+J : Set ℝ := Icc (θtip - R) (θtip + R)
+hJ : J = Icc (θtip - R) (θtip + R)
+hR0 : 0 < R
+hθJ : θtip ∈ J
+C1 : ℝ
+hC1 : ∀ x ∈ Icc (θtip - R) (θtip + R), ‖((fun a => ‖a‖) ∘ deriv c) x‖ ≤ C1
+hC1' : ∀ θ ∈ J, ‖deriv c θ‖ ≤ C1
+hC10 : 0 ≤ C1
+hKb0 : 0 ≤ Kb
+δ0 : ℝ
+hδ0 : δ0 > 0
+huc : ∀ x ∈ J, ∀ y ∈ J, dist x y < δ0 → dist (deriv c x) (deriv c y) < c0 / 40
+ρ : ℝ := min (δ0 / 2) 1
+hρ : ρ = min (δ0 / 2) 1
+hρ0 : 0 < ρ
+hρ1 : ρ ≤ 1
+huc' : ∀ a ∈ J, ∀ b ∈ J, |a - b| ≤ ρ → ‖deriv c a - deriv c b‖ ≤ c0 / 40
+A : ℝ := (C1 + 1) * (40 / c0) + 1
+hA : A = (C1 + 1) * (40 / c0) + 1
+hA0 : 0 < A
+ε0 : ℝ := min (c0 / 40) (min (c0 * ρ / 160) (1 / (4 * (Kb + 1) * A)))
+hε0 : ε0 = min (c0 / 40) (min (c0 * ρ / 160) (1 / (4 * (Kb + 1) * A)))
+hε0p : 0 < ε0
+hadm : ∀ (ε : ℝ), 0 < ε → ε ≤ ε0 → ε ≤ c0 / 40 ∧ 40 * ε / c0 ≤ ρ / 4 ∧ Kb * (C1 * (40 * ε / c0) + ε) ≤ 1 / 4
+un θn : ℕ → ℝ → ℝ
+hch :
+  ∀ (n : ℕ),
+    IsTipChart S (cs n) XS (un n) (θn n) ∧
+      θn n 0 = θtip ∧
+        (∀ x ∈ Icc (-XS) XS, |S.k x * un n x| ≤ 1 / 2) ∧ ∀ x ∈ Icc (-XS) XS, |derivWithin (un n) (Icc (-XS) XS) x| ≤ 1
+hnear :
+  ∀ (ε : ℝ),
+    0 < ε →
+      ε ≤ ε0 →
+        ∀ (n : ℕ),
+          (Differentiable ℝ (cs n) ∧ ∀ (θ : ℝ), ‖cs n θ - c θ‖ ≤ ε ∧ ‖deriv (cs n) θ - deriv c θ‖ ≤ ε) →
+            ∃ u θ,
+              IsTipChart S c XS u θ ∧
+                θ 0 = θtip ∧
+                  (∀ x ∈ Ic, |S.k x * u x| < 1) ∧
+                    ∀ x ∈ Ic, |θ x - θn n x| ≤ 40 * ε / c0 ∧ |u x - un n x| ≤ C1 * (40 * ε / c0) + ε
+N : ℕ
+hN : Differentiable ℝ (cs N) ∧ ∀ (θ : ℝ), ‖cs N θ - c θ‖ ≤ ε0 ∧ ‖deriv (cs N) θ - deriv c θ‖ ≤ ε0
+us θs : ℝ → ℝ
+hchs : IsTipChart S c XS us θs
+h0s : θs 0 = θtip
+hkus : ∀ x ∈ Ic, |S.k x * us x| < 1
+hclose :
+  ∀ (ε : ℝ),
+    0 < ε →
+      ε ≤ ε0 → ∀ᶠ (n : ℕ) in atTop, ∀ x ∈ Ic, |θs x - θn n x| ≤ 40 * ε / c0 ∧ |us x - un n x| ≤ C1 * (40 * ε / c0) + ε
+η : ℝ
+hη : η > 0
+hm : min ε0 (η / (2 * A)) ≤ η / (2 * A)
+hm0 : 0 < min ε0 (η / (2 * A))
+hAε : A * min ε0 (η / (2 * A)) ≤ η / 2
+this : (C1 + 1) * (40 / c0) * min ε0 (η / (2 * A)) + min ε0 (η / (2 * A)) ≤ η / 2
+hpos : 0 ≤ 40 / c0 * min ε0 (η / (2 * A))
+a✝ : η ≤ 40 * min ε0 (η / (2 * A)) / c0
+⊢ False
+failed
+CWFlow/Hairclip/U1P/GS4C.lean:117:6: error: linarith failed to find a contradiction
+case refine_2
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+hper : ∀ (θ : ℝ), c (θ + 2 * Real.pi) = c θ
+hreg : ∀ (θ : ℝ), deriv c θ ≠ 0
+θtip : ℝ
+htip : (c θtip).im = 0
+cs : ℕ → ℝ → ℂ
+hconv :
+  ∀ ε > 0,
+    ∀ᶠ (n : ℕ) in atTop, Differentiable ℝ (cs n) ∧ ∀ (θ : ℝ), ‖cs n θ - c θ‖ ≤ ε ∧ ‖deriv (cs n) θ - deriv c θ‖ ≤ ε
+Ic : Set ℝ := Icc (-XS) XS
+hIc : Ic = Icc (-XS) XS
+hcd : Differentiable ℝ c
+hdc : Continuous (deriv c)
+c0 : ℝ
+hc0 : 0 < c0
+hlow : ∀ (θ : ℝ), c0 ≤ ‖deriv c θ‖
+Kb : ℝ
+hKb : ∀ x ∈ Icc (-XS) XS, ‖S.k x‖ ≤ Kb
+hKb' : ∀ x ∈ Ic, |S.k x| ≤ Kb
+R : ℝ := 300 / c0 + 1
+hR : R = 300 / c0 + 1
+J : Set ℝ := Icc (θtip - R) (θtip + R)
+hJ : J = Icc (θtip - R) (θtip + R)
+hR0 : 0 < R
+hθJ : θtip ∈ J
+C1 : ℝ
+hC1 : ∀ x ∈ Icc (θtip - R) (θtip + R), ‖((fun a => ‖a‖) ∘ deriv c) x‖ ≤ C1
+hC1' : ∀ θ ∈ J, ‖deriv c θ‖ ≤ C1
+hC10 : 0 ≤ C1
+hKb0 : 0 ≤ Kb
+δ0 : ℝ
+hδ0 : δ0 > 0
+huc : ∀ x ∈ J, ∀ y ∈ J, dist x y < δ0 → dist (deriv c x) (deriv c y) < c0 / 40
+ρ : ℝ := min (δ0 / 2) 1
+hρ : ρ = min (δ0 / 2) 1
+hρ0 : 0 < ρ
+hρ1 : ρ ≤ 1
+huc' : ∀ a ∈ J, ∀ b ∈ J, |a - b| ≤ ρ → ‖deriv c a - deriv c b‖ ≤ c0 / 40
+A : ℝ := (C1 + 1) * (40 / c0) + 1
+hA : A = (C1 + 1) * (40 / c0) + 1
+hA0 : 0 < A
+ε0 : ℝ := min (c0 / 40) (min (c0 * ρ / 160) (1 / (4 * (Kb + 1) * A)))
+hε0 : ε0 = min (c0 / 40) (min (c0 * ρ / 160) (1 / (4 * (Kb + 1) * A)))
+hε0p : 0 < ε0
+hadm : ∀ (ε : ℝ), 0 < ε → ε ≤ ε0 → ε ≤ c0 / 40 ∧ 40 * ε / c0 ≤ ρ / 4 ∧ Kb * (C1 * (40 * ε / c0) + ε) ≤ 1 / 4
+un θn : ℕ → ℝ → ℝ
+hch :
+  ∀ (n : ℕ),
+    IsTipChart S (cs n) XS (un n) (θn n) ∧
+      θn n 0 = θtip ∧
+        (∀ x ∈ Icc (-XS) XS, |S.k x * un n x| ≤ 1 / 2) ∧ ∀ x ∈ Icc (-XS) XS, |derivWithin (un n) (Icc (-XS) XS) x| ≤ 1
+hnear :
+  ∀ (ε : ℝ),
+    0 < ε →
+      ε ≤ ε0 →
+        ∀ (n : ℕ),
+          (Differentiable ℝ (cs n) ∧ ∀ (θ : ℝ), ‖cs n θ - c θ‖ ≤ ε ∧ ‖deriv (cs n) θ - deriv c θ‖ ≤ ε) →
+            ∃ u θ,
+              IsTipChart S c XS u θ ∧
+                θ 0 = θtip ∧
+                  (∀ x ∈ Ic, |S.k x * u x| < 1) ∧
+                    ∀ x ∈ Ic, |θ x - θn n x| ≤ 40 * ε / c0 ∧ |u x - un n x| ≤ C1 * (40 * ε / c0) + ε
+N : ℕ
+hN : Differentiable ℝ (cs N) ∧ ∀ (θ : ℝ), ‖cs N θ - c θ‖ ≤ ε0 ∧ ‖deriv (cs N) θ - deriv c θ‖ ≤ ε0
+us θs : ℝ → ℝ
+hchs : IsTipChart S c XS us θs
+h0s : θs 0 = θtip
+hkus : ∀ x ∈ Ic, |S.k x * us x| < 1
+hclose :
+  ∀ (ε : ℝ),
+    0 < ε →
+      ε ≤ ε0 → ∀ᶠ (n : ℕ) in atTop, ∀ x ∈ Ic, |θs x - θn n x| ≤ 40 * ε / c0 ∧ |us x - un n x| ≤ C1 * (40 * ε / c0) + ε
+η : ℝ
+hη : η > 0
+hm : min ε0 (η / (2 * A)) ≤ η / (2 * A)
+hm0 : 0 < min ε0 (η / (2 * A))
+hAε : A * min ε0 (η / (2 * A)) ≤ η / 2
+this : (C1 + 1) * (40 / c0) * min ε0 (η / (2 * A)) + min ε0 (η / (2 * A)) ≤ η / 2
+hpos : 0 ≤ 40 / c0 * min ε0 (η / (2 * A))
+a✝ : η ≤ C1 * (40 * min ε0 (η / (2 * A)) / c0) + min ε0 (η / (2 * A))
+⊢ False
+failed
+'CWFlow.Hairclip.U1P.gs_limit_curve' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/GS4C.lean:162:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.gs_limit_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.gs_limit_curve' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/U1P/GS4C.lean: rc=1 killed=False time=25s lowest_commit=14018MB
+# end 2026-11-28T19:11:04-08:00 source sha256 at end=a1125547521ebc3700dead62d104dc2f9baad3d80ab28a7ca8e47ddded36ca6c

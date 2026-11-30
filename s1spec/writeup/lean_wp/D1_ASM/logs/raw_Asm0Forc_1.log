@@ -1,0 +1,50 @@
+== 2026-11-27T07:46:24-08:00 SAD1/Asm0Forc.lean run 1
+sha256 start aee140dac29584696f0bd0686830715f84ce7c5aba472d796cc0a8cb7855082c
+CWFlow.Hairclip.SAD1.Asm0Forc	4183 modules	2906 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=37 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+CWFlow/Hairclip/SAD1/Asm0Forc.lean:98:106: error: unsolved goals
+B : BSData
+cθ τ s : ℝ
+⊢ -(cU * deriv B.alpha τ * rexp (s * pExp)) -
+      (1 / 4 - B.a τ - B.b τ * cθ * rexp (-s)) * deriv (fun s => cU * B.alpha τ * rexp (s * pExp)) s =
+    -(cU * deriv B.alpha τ * rexp (s * pExp)) -
+      (1 / 4 - B.a τ - B.b τ * cθ * rexp (-s)) * (pExp * (cU * B.alpha τ * rexp (s * pExp)))
+CWFlow/Hairclip/SAD1/Asm0Forc.lean:99:33: warning: This simp argument is unused:
+  deriv_Usl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [NonEps, Usl_eq, cOf, ← Real.exp_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/Asm0Forc.lean:126:60: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  rexp ?x * rexp ?y
+in the target expression
+  28 * rexp (-s + (s * pExp + s * pExp)) = 28 * rexp (s * (2 * pExp - 2)) * rexp s
+
+case refine_2.e_f
+hcv :
+  ∫ (x : ℝ) in log 14..log 700, ((fun y => 28 * y ^ (2 * pExp - 2)) ∘ rexp) x * rexp x =
+    ∫ (x : ℝ) in 14..700, 28 * x ^ (2 * pExp - 2)
+s : ℝ
+⊢ 28 * rexp (-s + (s * pExp + s * pExp)) = 28 * rexp (s * (2 * pExp - 2)) * rexp s
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.int_om_exp2p' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Forc.lean:213:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.int_om_exp2p' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.int_om_exp2p' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.forcing0_le_lit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Forc.lean:217:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.forcing0_le_lit' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.forcing0_le_lit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.forcing0_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Forc.lean:219:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.forcing0_le' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.forcing0_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/Asm0Forc.lean: rc=1 killed=False time=20s lowest_commit=14539MB
+rc=0
+sha256 end aee140dac29584696f0bd0686830715f84ce7c5aba472d796cc0a8cb7855082c

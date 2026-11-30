@@ -1,0 +1,49 @@
+CWFlow/Hairclip/ModM/NlPairQRA.lean:79:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/ModM/NlPairQRA.lean:199:103: error: unsolved goals
+k u0 u1 r : ℝ
+hal : alG k u0 ≠ 0
+hE : HasDerivAt (fun t => EJq k u0 (u1 + t)) (2 * (u1 + r)) r
+hne : EJq k u0 (u1 + r) ≠ 0
+h :
+  HasDerivAt ((fun t => EJq k u0 (u1 + t))⁻¹ ^ 2)
+    (↑2 * (fun t => EJq k u0 (u1 + t))⁻¹ r ^ (2 - 1) * (-(2 * (u1 + r)) / EJq k u0 (u1 + r) ^ 2)) r
+⊢ -(u1 * (fun t => EJq k u0 (u1 + t))⁻¹ r * EJq k u0 (u1 + r) * 4) -
+      (fun t => EJq k u0 (u1 + t))⁻¹ r * r * EJq k u0 (u1 + r) * 4 =
+    -(u1 * 4) - r * 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/ModM/NlPairQRA.lean:213:86: error: unsolved goals
+k u0 u1 r : ℝ
+hal : alG k u0 ≠ 0
+hE : HasDerivAt (fun t => EJq k u0 (u1 + t)) (2 * (u1 + r)) r
+hne : EJq k u0 (u1 + r) ≠ 0
+h :
+  HasDerivAt ((fun x => u1 + id x) * (fun t => EJq k u0 (u1 + t))⁻¹ ^ 3)
+    (1 * ((fun t => EJq k u0 (u1 + t))⁻¹ ^ 3) r +
+      (u1 + id r) * (↑3 * (fun t => EJq k u0 (u1 + t))⁻¹ r ^ (3 - 1) * (-(2 * (u1 + r)) / EJq k u0 (u1 + r) ^ 2)))
+    r
+⊢ -(u1 * r * EJq k u0 (u1 + r) ^ 2 * (fun t => EJq k u0 (u1 + t))⁻¹ r ^ 2 * 6) -
+            u1 * EJq k u0 (u1 + r) ^ 2 * id r * (fun t => EJq k u0 (u1 + t))⁻¹ r ^ 2 * 6 -
+          u1 ^ 2 * EJq k u0 (u1 + r) ^ 2 * (fun t => EJq k u0 (u1 + t))⁻¹ r ^ 2 * 6 -
+        r * EJq k u0 (u1 + r) ^ 2 * id r * (fun t => EJq k u0 (u1 + t))⁻¹ r ^ 2 * 6 +
+      EJq k u0 (u1 + r) ^ 4 * ((fun t => EJq k u0 (u1 + t))⁻¹ ^ 3) r =
+    -(u1 * r * 12) - u1 ^ 2 * 6 - r ^ 2 * 6 + EJq k u0 (u1 + r)
+'CWFlow.Hairclip.ModM.cubic_cancel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairQRA.lean:293:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.cubic_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.cubic_cancel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/NlPairQRA.lean: rc=1 killed=False time=20s lowest_commit=14250MB

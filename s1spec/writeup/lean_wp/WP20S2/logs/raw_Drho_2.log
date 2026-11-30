@@ -1,0 +1,25 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/E02S/Drho.lean:71:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Hairclip/E02S/Drho.lean:86:6: error: ring failed, ring expressions not equal
+x : ℝ
+hx : x ∈ Icc 0 34.25
+t : ℝ := ⋯
+ht : 0 < t
+ht3 : t ^ 3 = 1 + x ^ 2
+hx0 : 0 ≤ x
+hx1 : x ≤ 34.25
+ht1 : 1 ≤ t
+ht2 : t ≤ 10.6
+hx2 : x ^ 2 = t ^ 3 - 1
+⊢ 18 + x ^ 2 * 18 - t ^ 3 * 18 = 0
+
+== CWFlow/Hairclip/E02S/Drho.lean: rc=1 killed=False time=20s lowest_commit=14394MB

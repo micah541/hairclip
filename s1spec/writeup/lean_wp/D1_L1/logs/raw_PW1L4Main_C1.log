@@ -1,0 +1,108 @@
+== 2026-11-27T10:41:30-08:00 SAD1/PW1L4Main.lean run C1
+sha256 start f6f309c697cd0fdea87671bcd472aee4408b77a9173b60e399873b85345c2bb2
+CWFlow.Hairclip.SAD1.PW1L4Main	4220 modules	2945 MB total	mathlib=1655 core=1062 CWFlow=76 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+/mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/SAD1/PW1L4Main.lean:25: integral body followed by top-level +/- at line 25: parenthesise
+int_lint: 1 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW1L4Main.lean:37:13: error(lean.unknownIdentifier): Unknown constant `Real.log_two_gt_d9`
+CWFlow/Hairclip/SAD1/PW1L4Main.lean:36:49: error: unsolved goals
+⊢ cf * WC1 / 2 ≤ Asm1.footw1
+CWFlow/Hairclip/SAD1/PW1L4Main.lean:70:48: error: No goals to be solved
+CWFlow/Hairclip/SAD1/PW1L4Main.lean:120:73: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hN : NumD1.NumD1
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+hab : lo ≤ hi
+z2 : ContinuousOn (zJ B τ' τ 2) (Icc lo hi)
+a1 : IntervalIntegrable (fun s => phi1 s * W1f s ^ 2 * zJ B τ' τ 2 s ^ 2) volume lo hi
+b1 : IntervalIntegrable (fun s => phi1 s * M1f s ^ 2 * zJ B τ' τ 3 s ^ 2) volume lo hi
+c1 : IntervalIntegrable (fun s => k11 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2) volume lo hi
+a2 : IntervalIntegrable (fun s => phi2 s * W1f s ^ 2 * zJ B τ' τ 2 s ^ 2) volume lo hi
+b2 : IntervalIntegrable (fun s => phi2 s * M1f s ^ 2 * zJ B τ' τ 3 s ^ 2) volume lo hi
+c2 : IntervalIntegrable (fun s => k12 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2) volume lo hi
+e1a : phi1 lo = 0
+e1b : phi1 hi = 0
+e2a : phi2 lo = 0
+e2b : phi2 hi = 0
+nn : ∀ {f : ℝ → ℝ}, (∀ (s : ℝ), 0 ≤ f s) → 0 ≤ ∫ (s : ℝ) in lo..hi, f s
+P1 : 0 ≤ ∫ (s : ℝ) in lo..hi, phi1 s * W1f s ^ 2 * zJ B τ' τ 2 s ^ 2
+Q1 : 0 ≤ ∫ (s : ℝ) in lo..hi, phi1 s * M1f s ^ 2 * zJ B τ' τ 3 s ^ 2
+R11 : 0 ≤ ∫ (s : ℝ) in lo..hi, k11 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2
+P2 : 0 ≤ ∫ (s : ℝ) in lo..hi, phi2 s * W1f s ^ 2 * zJ B τ' τ 2 s ^ 2
+Q2 : 0 ≤ ∫ (s : ℝ) in lo..hi, phi2 s * M1f s ^ 2 * zJ B τ' τ 3 s ^ 2
+R12 : 0 ≤ ∫ (s : ℝ) in lo..hi, k12 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2
+he21 : 0 < cf / WC1
+he22 : 0 < Z1o * muo
+Jf : ℝ := ∫ (s : ℝ) in lo..l28, NumD1.epsOmY (rexp s) * zJ B τ' τ 2 s ^ 2
+hJ : 0 ≤ Jf
+r21 : ℝ := ∫ (s : ℝ) in lo..hi, k21 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2
+G1 :
+  ∫ (s : ℝ) in lo..hi, phi1 s * W1f s * |zJ B τ' τ 2 s| ^ 3 ≤
+    √(∫ (s : ℝ) in lo..hi, phi1 s * W1f s ^ 2 * zJ B τ' τ 2 s ^ 2) *
+      (3 * √(∫ (s : ℝ) in lo..hi, phi1 s * M1f s ^ 2 * zJ B τ' τ 3 s ^ 2) +
+          √(∫ (s : ℝ) in lo..hi, k11 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2) +
+        √r21)
+R21 : 0 ≤ r21
+A1 :
+  √(∫ (s : ℝ) in lo..hi, phi1 s * W1f s ^ 2 * zJ B τ' τ 2 s ^ 2) *
+      (3 * √(∫ (s : ℝ) in lo..hi, phi1 s * M1f s ^ 2 * zJ B τ' τ 3 s ^ 2) +
+          √(∫ (s : ℝ) in lo..hi, k11 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2) +
+        √r21) ≤
+    (((9 / (4 * d1) + mu1 / 2 + cf / WC1 / 2) * ∫ (s : ℝ) in lo..hi, phi1 s * W1f s ^ 2 * zJ B τ' τ 2 s ^ 2) +
+          d1 * ∫ (s : ℝ) in lo..hi, phi1 s * M1f s ^ 2 * zJ B τ' τ 3 s ^ 2) +
+        (∫ (s : ℝ) in lo..hi, k11 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2) / (2 * mu1) +
+      r21 / (2 * (cf / WC1))
+F1 : r21 ≤ cf ^ 2 * Jf
+r22 : ℝ := ∫ (s : ℝ) in lo..hi, k22 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2
+G2 :
+  ∫ (s : ℝ) in lo..hi, phi2 s * W1f s * |zJ B τ' τ 2 s| ^ 3 ≤
+    √(∫ (s : ℝ) in lo..hi, phi2 s * W1f s ^ 2 * zJ B τ' τ 2 s ^ 2) *
+      (3 * √(∫ (s : ℝ) in lo..hi, phi2 s * M1f s ^ 2 * zJ B τ' τ 3 s ^ 2) +
+          √(∫ (s : ℝ) in lo..hi, k12 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2) +
+        √r22)
+R22 : 0 ≤ r22
+A2 :
+  √(∫ (s : ℝ) in lo..hi, phi2 s * W1f s ^ 2 * zJ B τ' τ 2 s ^ 2) *
+      (3 * √(∫ (s : ℝ) in lo..hi, phi2 s * M1f s ^ 2 * zJ B τ' τ 3 s ^ 2) +
+          √(∫ (s : ℝ) in lo..hi, k12 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2) +
+        √r22) ≤
+    (((9 / (4 * d2) + mu2 / 2 + Z1o * muo / 2) * ∫ (s : ℝ) in lo..hi, phi2 s * W1f s ^ 2 * zJ B τ' τ 2 s ^ 2) +
+          d2 * ∫ (s : ℝ) in lo..hi, phi2 s * M1f s ^ 2 * zJ B τ' τ 3 s ^ 2) +
+        (∫ (s : ℝ) in lo..hi, k12 s ^ 2 * M1f s ^ 2 * zJ B τ' τ 2 s ^ 2) / (2 * mu2) +
+      r22 / (2 * (Z1o * muo))
+F2 : r22 ≤ Z1o ^ 2 * HFl * N2 2
+hf1 : r21 / (2 * (cf / WC1)) ≤ Asm1.footw1 * Jf
+hpos : 0 < 2 * (Z1o * muo)
+⊢ Z1o ^ 2 * HFl * muo * N2 2 / muo = Z1o ^ 2 * HFl * N2 2
+CWFlow/Hairclip/SAD1/PW1L4Main.lean:125:109: warning: This simp argument is unused:
+  Pi.abs_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.mul_apply, Pi.pow_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW1L4Main.lean:127:109: warning: This simp argument is unused:
+  Pi.abs_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.mul_apply, Pi.pow_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.Step3.SA.D1.PW1.l4Spec_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW1L4Main.lean:155:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW1.l4Spec_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW1.l4Spec_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+l4Spec_holds : L4Spec L4Yf L4Uf ofoot1
+
+== CWFlow/Hairclip/SAD1/PW1L4Main.lean: rc=1 killed=False time=25s lowest_commit=14836MB
+rc=0
+sha256 end f6f309c697cd0fdea87671bcd472aee4408b77a9173b60e399873b85345c2bb2

@@ -1,7 +1,8 @@
-# Vendored subset of the CWFlow Lean package (commit 3130aef39829f02c126aeb166fbb9583f7670108):
-# only the transitive import closure of CWFlow.Curve.All. See README.md in this directory.
+# Vendored subset of the CWFlow Lean package (commit ac254853e1e315591dcf60d519f283a6a6f16e83):
+# the transitive import closure of CWFlow.Hairclip.All6, CWFlow.HairclipGlue.OfFlow,
+# CWFlow.HairclipGlue.SymInst, CWFlow.Curve.All and CWFlow.Curve.EndgameAll. See README.md in this directory.
 # Differences from lakefile.orig.toml: ShortTime is required from git (pinned commit) instead of
-# the local path ../MM, and the library root is CWFlow.Curve.All (CWFlow.lean is not vendored).
+# the local path ../MM, and the library roots are the five modules above (CWFlow.lean is not vendored).
 name = "CWFlow"
 version = "0.1.0"
 defaultTargets = ["CWFlow"]
@@ -20,4 +21,5 @@ rev = "7b15b01b2d957ffa977396b3d555ad37b27cb515"
 
 [[lean_lib]]
 name = "CWFlow"
-roots = ["CWFlow.Curve.All"]
+roots = ["CWFlow.Curve.All", "CWFlow.Curve.EndgameAll", "CWFlow.Hairclip.All6",
+         "CWFlow.HairclipGlue.OfFlow", "CWFlow.HairclipGlue.SymInst"]

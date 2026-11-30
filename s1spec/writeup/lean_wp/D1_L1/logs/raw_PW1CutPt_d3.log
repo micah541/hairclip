@@ -1,0 +1,139 @@
+== 2026-11-27T10:31:29-08:00 SAD1/PW1CutPt.lean run d3
+sha256 start 47bd415a650e0a23e68de2d1b0c2726e39d8bb930eb4fe8f36199924a4c624c3
+CWFlow.Hairclip.SAD1.PW1CutPt	4218 modules	2943 MB total	mathlib=1655 core=1062 CWFlow=74 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW1CutPt.lean:165:53: error: Tactic `unfold` failed to unfold `dcRc01` in
+  0 ≤ ?m.4293
+CWFlow/Hairclip/SAD1/PW1CutPt.lean:53:87: error: unsolved goals
+t K a00 a01 a02 a10 a11 a12 a20 a21 z0 z1 z2 z3 : ℝ
+hK : 0 ≤ K
+h00 : |a00| ≤ dcR00
+h01 : |a01| ≤ dcR01
+h10 : |a10| ≤ dcR10
+h20 : |a20| ≤ dcR20
+h21 : |a21| ≤ dcR21
+n00 : 0 ≤ dcR00
+n01 : 0 ≤ dcR01
+n02 : 0 ≤ dcR02
+nT02 : 0 ≤ dcRT02
+n10 : 0 ≤ dcR10
+n11 : 0 ≤ dcR11
+nT11 : 0 ≤ dcRT11
+n12 : 0 ≤ dcR12
+nT12a : 0 ≤ dcRT12a
+nT12b : 0 ≤ dcRT12b
+n20 : 0 ≤ dcR20
+n21 : 0 ≤ dcR21
+d10 : ℝ := |NumD1.DR_1_0 t|
+hd10 : d10 = |NumD1.DR_1_0 t|
+d11 : ℝ := |NumD1.DR_1_1 t|
+hd11 : d11 = |NumD1.DR_1_1 t|
+d20 : ℝ := |NumD1.DR_2_0 t|
+hd20 : d20 = |NumD1.DR_2_0 t|
+d21 : ℝ := |NumD1.DR_2_1 t|
+hd21 : d21 = |NumD1.DR_2_1 t|
+d30 : ℝ := |NumD1.DR_3_0 t|
+hd30 : d30 = |NumD1.DR_3_0 t|
+u : ℝ := |z0|
+hz0 : u ≤ 1 / 50
+v : ℝ := |z1|
+hz1 : v ≤ 9 / 10
+X : ℝ := |z2|
+h02 : |a02| ≤ dcR02 + dcRT02 * X
+h11 : |a11| ≤ dcR11 + dcRT11 * X
+Y : ℝ := |z3|
+h12 : |a12| ≤ dcR12 + dcRT12a * X + dcRT12b * Y
+hu : 0 ≤ u
+hv : 0 ≤ v
+hX : 0 ≤ X
+hY : 0 ≤ Y
+g10 : 0 ≤ d10
+g11 : 0 ≤ d11
+g20 : 0 ≤ d20
+g21 : 0 ≤ d21
+g30 : 0 ≤ d30
+a00l : -dcR00 ≤ a00 ∧ a00 ≤ dcR00
+a01l : -dcR01 ≤ a01 ∧ a01 ≤ dcR01
+a02l : -(dcR02 + dcRT02 * X) ≤ a02 ∧ a02 ≤ dcR02 + dcRT02 * X
+a10l : -dcR10 ≤ a10 ∧ a10 ≤ dcR10
+a11l : -(dcR11 + dcRT11 * X) ≤ a11 ∧ a11 ≤ dcR11 + dcRT11 * X
+a12l : -(dcR12 + dcRT12a * X + dcRT12b * Y) ≤ a12 ∧ a12 ≤ dcR12 + dcRT12a * X + dcRT12b * Y
+a20l : -dcR20 ≤ a20 ∧ a20 ≤ dcR20
+a21l : -dcR21 ≤ a21 ∧ a21 ≤ dcR21
+e01 : |12 * a00 - 10 * a01 + 2 * a02| ≤ dcRc01 + 2 * dcRT02 * X
+e11 : |-10 * a00 + 4 * a01 + 12 * a10 - 10 * a11 + 2 * a12| ≤ dcRc11 + (10 * dcRT11 + 2 * dcRT12a) * X + 2 * dcRT12b * Y
+eT : |-3 * a10 - 5 * a20 - a21| ≤ 3 * dcR10 + 5 * dcR20 + dcR21
+e4 : |4 * a20| ≤ 4 * dcR20
+e2 : |2 * a20| ≤ 2 * dcR20
+w01 : |z0 * z1| ≤ u * v
+w11 : |z1 ^ 2| ≤ v ^ 2
+w12 : |z1 * z2| ≤ v * X
+w22 : |z2 ^ 2| ≤ X ^ 2
+t1 :
+  K * (NumD1.DR_1_0 t * (12 * a00 - 10 * a01 + 2 * a02) * (z0 * z1)) ≤
+    K * (|NumD1.DR_1_0 t| * (dcRc01 + 2 * dcRT02 * X) * (u * v))
+t2 :
+  K * (NumD1.DR_1_0 t * (-10 * a00 + 4 * a01 + 12 * a10 - 10 * a11 + 2 * a12) * z1 ^ 2) ≤
+    K * (|NumD1.DR_1_0 t| * (dcRc11 + (10 * dcRT11 + 2 * dcRT12a) * X + 2 * dcRT12b * Y) * v ^ 2)
+t3 : K * (NumD1.DR_3_0 t * (2 * a20) * (z1 * z2)) ≤ K * (|NumD1.DR_3_0 t| * (2 * dcR20) * (v * X))
+t4 :
+  K * (NumD1.DR_1_0 t * (-3 * a10 - 5 * a20 - a21) * z2 ^ 2) ≤
+    K * (|NumD1.DR_1_0 t| * (3 * dcR10 + 5 * dcR20 + dcR21) * X ^ 2)
+t5 : K * (NumD1.DR_2_0 t * (4 * a20) * z2 ^ 2) ≤ K * (|NumD1.DR_2_0 t| * (4 * dcR20) * X ^ 2)
+P1 : ℝ := 2 * a00 - 2 * a10 + 2 * a11 + 4 * a20
+eP1 : |P1| ≤ dcRp1 + 2 * dcRT11 * X
+P2 : ℝ := -2 * a10 - 6 * a20
+eP2 : |P2| ≤ dcRp2
+P1d : ℝ := 2 * a01 - 2 * a11 + 2 * a12 + 4 * a21
+eP1d : |P1d| ≤ dcRp1d + (2 * dcRT11 + 2 * dcRT12a) * X + 2 * dcRT12b * Y
+P2d : ℝ := -2 * a11 - 6 * a21
+eP2d : |P2d| ≤ dcRp2d + 2 * dcRT11 * X
+W : ℝ :=
+  NumD1.DR_1_1 t * P1 - 4 * NumD1.DR_1_0 t * P1 + NumD1.DR_1_0 t * P1d + NumD1.DR_2_1 t * P2 - 4 * NumD1.DR_2_0 t * P2 +
+    NumD1.DR_2_0 t * P2d
+mabs : ∀ (c D P C : ℝ), 0 ≤ c → |P| ≤ C → |c * D * P| ≤ c * |D| * C
+k2 : |4 * NumD1.DR_1_0 t * P1| ≤ 4 * |NumD1.DR_1_0 t| * (dcRp1 + 2 * dcRT11 * X)
+k5 : |4 * NumD1.DR_2_0 t * P2| ≤ 4 * |NumD1.DR_2_0 t| * dcRp2
+k1 : |NumD1.DR_1_1 t * P1| ≤ |NumD1.DR_1_1 t| * (dcRp1 + 2 * dcRT11 * X)
+k3 : |NumD1.DR_1_0 t * P1d| ≤ |NumD1.DR_1_0 t| * (dcRp1d + (2 * dcRT11 + 2 * dcRT12a) * X + 2 * dcRT12b * Y)
+k4 : |NumD1.DR_2_1 t * P2| ≤ |NumD1.DR_2_1 t| * dcRp2
+k6 : |NumD1.DR_2_0 t * P2d| ≤ |NumD1.DR_2_0 t| * (dcRp2d + 2 * dcRT11 * X)
+hW :
+  |W| ≤
+    d11 * (dcRp1 + 2 * dcRT11 * X) + 4 * d10 * (dcRp1 + 2 * dcRT11 * X) +
+            d10 * (dcRp1d + (2 * dcRT11 + 2 * dcRT12a) * X + 2 * dcRT12b * Y) +
+          d21 * dcRp2 +
+        4 * d20 * dcRp2 +
+      d20 * (dcRp2d + 2 * dcRT11 * X)
+tW :
+  -(1 / 2) * (K * W) * z1 ^ 2 ≤
+    1 / 2 * K *
+        (d11 * (dcRp1 + 2 * dcRT11 * X) + 4 * d10 * (dcRp1 + 2 * dcRT11 * X) +
+                d10 * (dcRp1d + (2 * dcRT11 + 2 * dcRT12a) * X + 2 * dcRT12b * Y) +
+              d21 * dcRp2 +
+            4 * d20 * dcRp2 +
+          d20 * (dcRp2d + 2 * dcRT11 * X)) *
+      v ^ 2
+fuv : u * v ≤ (u ^ 2 + v ^ 2) / 2
+fXuv : X * (u * v) ≤ 1 / 50 * (v * X)
+fXvv : X * v ^ 2 ≤ 9 / 10 * (v * X)
+fYvv : Y * v ^ 2 ≤ 9 / 10 * (v * Y)
+Kd : ∀ {d : ℝ}, 0 ≤ d → 0 ≤ K * d
+⊢ K *
+        (NumD1.DR_1_0 t * (12 * a00 - 10 * a01 + 2 * a02) * (z0 * z1) +
+                NumD1.DR_1_0 t * (-10 * a00 + 4 * a01 + 12 * a10 - 10 * a11 + 2 * a12) * z1 ^ 2 +
+              NumD1.DR_3_0 t * (2 * a20) * (z1 * z2) +
+            NumD1.DR_1_0 t * (-3 * a10 - 5 * a20 - a21) * z2 ^ 2 +
+          NumD1.DR_2_0 t * (4 * a20) * z2 ^ 2) +
+      -(1 / 2) * (K * W) * z1 ^ 2 ≤
+    K * NumD1.prof NumD1.DR NumD1.c_F2_ramp_1_q_0_0 t * z0 ^ 2 +
+            K * NumD1.prof NumD1.DR NumD1.c_F2_ramp_1_q_1_1 t * z1 ^ 2 +
+          K * NumD1.prof NumD1.DR NumD1.c_F2_ramp_1_topJ_1 t * z2 ^ 2 +
+        K * NumD1.prof NumD1.DR NumD1.c_F2_ramp_1_cls12_data_1_1 t * |z1 * z2| +
+      K * NumD1.prof NumD1.DR NumD1.c_F2_ramp_1_cls13_young_1 t * (v * Y)
+
+== CWFlow/Hairclip/SAD1/PW1CutPt.lean: rc=1 killed=False time=25s lowest_commit=14799MB
+rc=0
+sha256 end 47bd415a650e0a23e68de2d1b0c2726e39d8bb930eb4fe8f36199924a4c624c3

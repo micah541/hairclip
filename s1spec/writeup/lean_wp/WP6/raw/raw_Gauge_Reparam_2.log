@@ -1,0 +1,80 @@
+# 2026-11-24T18:44:07-08:00 compile CWFlow/Hairclip/Gauge/Reparam.lean sha256=61b66893f2288975e6f04a9385c71d4098c2c393507beb6055903e7088e62e5c
+# lint: CWFlow.Hairclip.Gauge.Reparam	4132 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/Gauge/Reparam.lean:51:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv ((fun z => ↑(deriv φ z)) * fun z => deriv c (φ z)) y
+in the target expression
+  deriv (fun z => ↑(deriv φ z) * deriv c (φ z)) y =
+    ↑(deriv (deriv φ) y) * deriv c (φ y) + ↑(deriv φ y) ^ 2 * deriv (deriv c) (φ y)
+
+c c' : ℝ → ℂ
+φ : ℝ → ℝ
+O : Set ℝ
+hc : ContDiff ℝ ∞ c
+hO : IsOpen O
+hφ : ContDiffOn ℝ 2 φ O
+hcc : ∀ y ∈ O, c' y = c (φ y)
+y : ℝ
+hy : y ∈ O
+hφd : ∀ z ∈ O, DifferentiableAt ℝ φ z
+hφ1 : ContDiffOn ℝ 1 (deriv φ) O
+hφ1d : DifferentiableAt ℝ (deriv φ) y
+hev : deriv c' =ᶠ[𝓝 y] fun z => ↑(deriv φ z) * deriv c (φ z)
+hc1 : ContDiff ℝ ∞ (deriv c)
+h1 : HasDerivAt (fun z => ↑(deriv φ z)) (↑(deriv (deriv φ) y)) y
+h2 : HasDerivAt (fun z => deriv c (φ z)) (deriv φ y • deriv (deriv c) (φ y)) y
+⊢ deriv (fun z => ↑(deriv φ z) * deriv c (φ z)) y =
+    ↑(deriv (deriv φ) y) * deriv c (φ y) + ↑(deriv φ y) ^ 2 * deriv (deriv c) (φ y)
+CWFlow/Hairclip/Gauge/Reparam.lean:97:2: error: Type mismatch: After simplification, term
+  this
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun y => ↑y) + fun y => Complex.I * ↑(k y)) (1 + Complex.I * ↑(deriv k y)) y
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.addCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (graphCurve k)
+    (1 + Complex.I * ↑(deriv k y)) y
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/Gauge/Reparam.lean:138:59: error: unsolved goals
+k : ℝ → ℝ
+O : Set ℝ
+hO : IsOpen O
+hk : ContDiffOn ℝ 3 k O
+y : ℝ
+hy : y ∈ O
+hk2 : ContDiffOn ℝ 2 k O
+hkd : ∀ z ∈ O, DifferentiableAt ℝ k z
+hk1 : ContDiffOn ℝ 2 (deriv k) O
+hk1d : DifferentiableAt ℝ (deriv k) y
+hk2' : ContDiffOn ℝ 1 (deriv (deriv k)) O
+hk2d : DifferentiableAt ℝ (deriv (deriv k)) y
+hev : curv (graphCurve k) =ᶠ[𝓝 y] fun z => deriv (deriv k) z / √(1 + deriv k z ^ 2) ^ 3
+p : ℝ := deriv k y
+q : ℝ := deriv (deriv k) y
+r : ℝ := √(1 + p ^ 2)
+hr : r = √(1 + p ^ 2)
+hr0 : 0 < r
+hrr : r ^ 2 = 1 + p ^ 2
+hs : HasDerivAt (fun z => 1 + deriv k z ^ 2) (2 * p * q) y
+hsq : HasDerivAt (fun z => √(1 + deriv k z ^ 2)) (2 * p * q / (2 * r)) y
+hne : √(1 + deriv k y ^ 2) ^ 3 ≠ 0
+hd' :
+  deriv (fun z => deriv (deriv k) z / √(1 + deriv k z ^ 2) ^ 3) y =
+    (deriv (deriv (deriv k)) y * ((fun z => √(1 + deriv k z ^ 2)) ^ 3) y -
+        deriv (deriv k) y * (↑3 * √(1 + deriv k y ^ 2) ^ (3 - 1) * (2 * p * q / (2 * r)))) /
+      ((fun z => √(1 + deriv k z ^ 2)) ^ 3) y ^ 2
+⊢ -(r ^ 4 * deriv (deriv k) y * √(r ^ 2) ^ 2 * p * q * 3) +
+      r ^ 5 * deriv (deriv (deriv k)) y * ((fun z => √(1 + deriv k z ^ 2)) ^ 3) y =
+    r ^ 2 * deriv (deriv (deriv k)) y * ((fun z => √(1 + deriv k z ^ 2)) ^ 3) y ^ 2 -
+      ((fun z => √(1 + deriv k z ^ 2)) ^ 3) y ^ 2 * deriv (deriv k) y ^ 2 * deriv k y * 3
+
+== CWFlow/Hairclip/Gauge/Reparam.lean: rc=1 killed=False time=20s lowest_commit=2245MB
+# end 2026-11-24T18:45:12-08:00 source sha256 at end=61b66893f2288975e6f04a9385c71d4098c2c393507beb6055903e7088e62e5c

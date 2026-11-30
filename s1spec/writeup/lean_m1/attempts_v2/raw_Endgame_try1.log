@@ -1,0 +1,32 @@
+CWFlow/Curve/Endgame.lean:259:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Curve/Endgame.lean:301:2: error: invalid {...} notation, expected type is not known
+CWFlow/Curve/Endgame.lean:355:12: error: unexpected token ':='; expected command
+'CWFlow.Curve.endgame' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Curve/Endgame.lean:499:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Curve.endgame' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Curve.endgame' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Curve.endgame_of_immersion' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Curve/Endgame.lean:501:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Curve.endgame_of_immersion' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Curve.endgame_of_immersion' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Curve.endgame_of_frameLaw' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Curve/Endgame.lean:503:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Curve.endgame_of_frameLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Curve.endgame_of_frameLaw' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Curve.endgame_hairclip' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Curve/Endgame.lean:505:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Curve.endgame_hairclip' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Curve.endgame_hairclip' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Curve/Endgame.lean: rc=1 killed=False time=75s lowest_commit=294MB
+sha256 of compiled source: ff58d4f3610978074cb0584e4bee907a681b70f5be5b00133635734d300fde4f  /mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Curve/Endgame.lean

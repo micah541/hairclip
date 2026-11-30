@@ -1,0 +1,216 @@
+CWFlow/Hairclip/E02S/NlAsm1.lean:48:19: warning: This simp argument is unused:
+  Pi.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [nlF1, UJ, aJ_eq, iteratedDeriv_zero, iteratedDeriv_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/E02S/NlAsm1.lean:125:91: error: unexpected identifier; expected '⟩'
+CWFlow/Hairclip/E02S/NlAsm1.lean:117:13: error: typeclass instance problem is stuck
+  NormedSpace ℝ ?m.772
+
+Note: Lean will not try to resolve this typeclass instance problem because the second and fourth type arguments to `NormedSpace` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+CWFlow/Hairclip/E02S/NlAsm1.lean:125:43: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `And.intro` has 2 explicit field, but only 1 was provided
+CWFlow/Hairclip/E02S/NlAsm1.lean:125:44: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : E02C
+α : ℝ
+w : ℝ → ℝ
+h : NlHyp S D C α
+P : EISup
+hP : SupHyp w P
+hT : NumE0T S D C
+CE : EIC
+hb : 0 ≤ S.xChi1
+hW : ∀ x ∈ Icc 0 S.xChi1, 0 ≤ rho x
+cχ : Continuous S.chi
+cχ1 : Continuous (deriv S.chi)
+cw : ContinuousOn w (Icc 0 S.xChi1)
+cw1 : ContinuousOn (deriv w) (Icc 0 S.xChi1)
+cr : ContinuousOn rho (Icc 0 S.xChi1)
+dwt : ∀ x ∈ Icc 0 S.xChi1, deriv (wTilde S w) x = deriv S.chi x * w x + S.chi x * deriv w x
+f : ℝ → ℝ := fun x => deriv (wTilde S w) x
+g : ℝ → ℝ := fun x => -(deriv S.chi x * w x)
+cf : ContinuousOn f (Icc 0 S.xChi1)
+cg : ContinuousOn g (Icc 0 S.xChi1)
+e1 : (wl2 rho 0 S.xChi1 fun x => S.chi x * deriv w x) = wl2 rho 0 S.xChi1 fun x => f x + g x
+m : (wl2 rho 0 S.xChi1 fun x => f x + g x) ≤ wl2 rho 0 S.xChi1 f + wl2 rho 0 S.xChi1 g
+nf : wl2 rho 0 S.xChi1 f = (normsOf S w).W1
+hS0 : 0 ≤ P.S0s
+hXW : (35 / 48) ^ 2 * C.IR ≤ C.XW_COEF ^ 2
+hXW0 : 0 ≤ C.XW_COEF
+hstrip : ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x ≤ C.IR
+hc0 : S.xChi0 ≤ S.xChi1
+i0 : IntervalIntegrable (fun x => rho x * g x ^ 2) volume 0 S.xChi1
+z : ∫ (x : ℝ) in 0..S.xChi0, rho x * g x ^ 2 = 0
+x : ℝ
+hx : x ∈ Icc S.xChi0 S.xChi1
+hd : |deriv S.chi x| ≤ 35 / 48
+this : 29 - S.sigmaTip ≤ x
+⊢ xIR1 ≤ x
+CWFlow/Hairclip/E02S/NlAsm1.lean:121:120: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : E02C
+α : ℝ
+w : ℝ → ℝ
+h : NlHyp S D C α
+P : EISup
+hP : SupHyp w P
+hT : NumE0T S D C
+CE : EIC
+hb : 0 ≤ S.xChi1
+hW : ∀ x ∈ Icc 0 S.xChi1, 0 ≤ rho x
+cχ : Continuous S.chi
+cχ1 : Continuous (deriv S.chi)
+cw : ContinuousOn w (Icc 0 S.xChi1)
+cw1 : ContinuousOn (deriv w) (Icc 0 S.xChi1)
+cr : ContinuousOn rho (Icc 0 S.xChi1)
+dwt : ∀ x ∈ Icc 0 S.xChi1, deriv (wTilde S w) x = deriv S.chi x * w x + S.chi x * deriv w x
+f : ℝ → ℝ := fun x => deriv (wTilde S w) x
+g : ℝ → ℝ := fun x => -(deriv S.chi x * w x)
+cf : ContinuousOn f (Icc 0 S.xChi1)
+cg : ContinuousOn g (Icc 0 S.xChi1)
+e1 : (wl2 rho 0 S.xChi1 fun x => S.chi x * deriv w x) = wl2 rho 0 S.xChi1 fun x => f x + g x
+m : (wl2 rho 0 S.xChi1 fun x => f x + g x) ≤ wl2 rho 0 S.xChi1 f + wl2 rho 0 S.xChi1 g
+nf : wl2 rho 0 S.xChi1 f = (normsOf S w).W1
+hS0 : 0 ≤ P.S0s
+hXW : (35 / 48) ^ 2 * C.IR ≤ C.XW_COEF ^ 2
+hXW0 : 0 ≤ C.XW_COEF
+hstrip : ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x ≤ C.IR
+hc0 : S.xChi0 ≤ S.xChi1
+i0 : IntervalIntegrable (fun x => rho x * g x ^ 2) volume 0 S.xChi1
+z : ∫ (x : ℝ) in 0..S.xChi0, rho x * g x ^ 2 = 0
+x : ℝ
+hx : x ∈ Icc S.xChi0 S.xChi1
+hd : |deriv S.chi x| ≤ 35 / 48
+hwx : |w x| ≤ P.S0s
+⊢ rho x * g x ^ 2 ≤ (35 / 48) ^ 2 * P.S0s ^ 2 * rho x
+CWFlow/Hairclip/E02S/NlAsm1.lean:108:55: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : E02C
+α : ℝ
+w : ℝ → ℝ
+h : NlHyp S D C α
+P : EISup
+hP : SupHyp w P
+hT : NumE0T S D C
+CE : EIC
+hb : 0 ≤ S.xChi1
+hW : ∀ x ∈ Icc 0 S.xChi1, 0 ≤ rho x
+cχ : Continuous S.chi
+cχ1 : Continuous (deriv S.chi)
+cw : ContinuousOn w (Icc 0 S.xChi1)
+cw1 : ContinuousOn (deriv w) (Icc 0 S.xChi1)
+cr : ContinuousOn rho (Icc 0 S.xChi1)
+dwt : ∀ x ∈ Icc 0 S.xChi1, deriv (wTilde S w) x = deriv S.chi x * w x + S.chi x * deriv w x
+f : ℝ → ℝ := fun x => deriv (wTilde S w) x
+g : ℝ → ℝ := fun x => -(deriv S.chi x * w x)
+cf : ContinuousOn f (Icc 0 S.xChi1)
+cg : ContinuousOn g (Icc 0 S.xChi1)
+e1 : (wl2 rho 0 S.xChi1 fun x => S.chi x * deriv w x) = wl2 rho 0 S.xChi1 fun x => f x + g x
+m : (wl2 rho 0 S.xChi1 fun x => f x + g x) ≤ wl2 rho 0 S.xChi1 f + wl2 rho 0 S.xChi1 g
+nf : wl2 rho 0 S.xChi1 f = (normsOf S w).W1
+hS0 : 0 ≤ P.S0s
+hXW : (35 / 48) ^ 2 * C.IR ≤ C.XW_COEF ^ 2
+hXW0 : 0 ≤ C.XW_COEF
+hstrip : ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x ≤ C.IR
+hc0 : S.xChi0 ≤ S.xChi1
+i0 : IntervalIntegrable (fun x => rho x * g x ^ 2) volume 0 S.xChi1
+z : ∫ (x : ℝ) in 0..S.xChi0, rho x * g x ^ 2 = 0
+bnd : ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * g x ^ 2 ≤ ∫ (x : ℝ) in S.xChi0..S.xChi1, (35 / 48) ^ 2 * P.S0s ^ 2 * rho x
+⊢ ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * g x ^ 2 ≤ (C.XW_COEF * P.S0s) ^ 2
+CWFlow/Hairclip/E02S/NlAsm1.lean:79:80: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : E02C
+α : ℝ
+w : ℝ → ℝ
+h : NlHyp S D C α
+P : EISup
+hP : SupHyp w P
+hT : NumE0T S D C
+CE : EIC
+hb : 0 ≤ S.xChi1
+hW : ∀ x ∈ Icc 0 S.xChi1, 0 ≤ rho x
+cχ : Continuous S.chi
+cχ1 : Continuous (deriv S.chi)
+cw : ContinuousOn w (Icc 0 S.xChi1)
+cw1 : ContinuousOn (deriv w) (Icc 0 S.xChi1)
+cr : ContinuousOn rho (Icc 0 S.xChi1)
+dwt : ∀ x ∈ Icc 0 S.xChi1, deriv (wTilde S w) x = deriv S.chi x * w x + S.chi x * deriv w x
+f : ℝ → ℝ := fun x => deriv (wTilde S w) x
+g : ℝ → ℝ := fun x => -(deriv S.chi x * w x)
+cf : ContinuousOn f (Icc 0 S.xChi1)
+cg : ContinuousOn g (Icc 0 S.xChi1)
+e1 : (wl2 rho 0 S.xChi1 fun x => S.chi x * deriv w x) = wl2 rho 0 S.xChi1 fun x => f x + g x
+m : (wl2 rho 0 S.xChi1 fun x => f x + g x) ≤ wl2 rho 0 S.xChi1 f + wl2 rho 0 S.xChi1 g
+nf : wl2 rho 0 S.xChi1 f = (normsOf S w).W1
+hS0 : 0 ≤ P.S0s
+hXW : (35 / 48) ^ 2 * C.IR ≤ C.XW_COEF ^ 2
+hXW0 : 0 ≤ C.XW_COEF
+ng : wl2 rho 0 S.xChi1 g ≤ C.XW_COEF * P.S0s
+⊢ (wl2 rho 0 S.xChi1 fun x => S.chi x * deriv w x) ≤ W1X C (normsOf S w) P
+CWFlow/Hairclip/E02S/NlAsm1.lean:156:40: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/E02S/NlAsm1.lean:207:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  wl2 rho 0 S.xChi1 fun x => S.chi x * w x
+in the target expression
+  wl2 rho 0 S.xChi1 (S.chi * w) * wl2 rho 0 S.xChi1 (S.chi * deriv w) ≤ (normsOf S w).A * W1X C (normsOf S w) P
+
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : E02C
+α : ℝ
+w : ℝ → ℝ
+h : NlHyp S D C α
+P : EISup
+hP : SupHyp w P
+CE : EIC
+hA : E02Arith CE C
+hb : 0 ≤ S.xChi1
+cr : ContinuousOn rho (Icc 0 S.xChi1)
+cχ : Continuous S.chi
+cw : ContinuousOn w (Icc 0 S.xChi1)
+cw1 : ContinuousOn (deriv w) (Icc 0 S.xChi1)
+hSa : 0 ≤ P.Sall34
+x0 : 0 ∈ Icc 0 S.xChi1
+d1 : |S.q 0| * |S.k 0| / (4 * (1 - |S.k 0| * (|u0d D α 0 0| + 2e-2)) ^ 2) ≤ C.CD1
+d0 : |S.q 0| * |u0d D α 0 1| * S.k 0 ^ 2 / (4 * (1 - |S.k 0| * (|u0d D α 0 0| + 2e-2)) ^ 3) ≤ C.CD0
+hCD1 : 0 ≤ C.CD1
+hCD0 : 0 ≤ C.CD0
+pt :
+  ∀ x ∈ Icc 0 S.xChi1,
+    nlF3 S D α w x ≤
+      P.Sall34 * (C.CD1 * (rho x * |S.chi x * w x * (S.chi x * deriv w x)|) + C.CD0 * (rho x * (S.chi x * w x) ^ 2))
+iR :
+  IntervalIntegrable
+    (fun x =>
+      P.Sall34 * (C.CD1 * (rho x * |S.chi x * w x * (S.chi x * deriv w x)|) + C.CD0 * (rho x * (S.chi x * w x) ^ 2)))
+    volume 0 S.xChi1
+i1 : IntervalIntegrable (fun x => rho x * |S.chi x * w x * (S.chi x * deriv w x)|) volume 0 S.xChi1
+i2 : IntervalIntegrable (fun x => rho x * (S.chi x * w x) ^ 2) volume 0 S.xChi1
+hW : ∀ x ∈ Icc 0 S.xChi1, 0 ≤ rho x
+nA : (wl2 rho 0 S.xChi1 fun x => S.chi x * w x) = (normsOf S w).A
+cs :
+  ∫ (x : ℝ) in 0..S.xChi1, rho x * |(S.chi * w) x * (S.chi * deriv w) x| ≤
+    wl2 rho 0 S.xChi1 (S.chi * w) * wl2 rho 0 S.xChi1 (S.chi * deriv w)
+n1 : (wl2 rho 0 S.xChi1 fun x => S.chi x * deriv w x) ≤ W1X C (normsOf S w) P
+hAA : ∫ (x : ℝ) in 0..S.xChi1, rho x * (S.chi x * w x) ^ 2 = (normsOf S w).A ^ 2
+hA0 : 0 ≤ (normsOf S w).A
+⊢ wl2 rho 0 S.xChi1 (S.chi * w) * wl2 rho 0 S.xChi1 (S.chi * deriv w) ≤ (normsOf S w).A * W1X C (normsOf S w) P
+'CWFlow.Hairclip.E02S.NlJ.NlHyp.dq_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/NlAsm1.lean:214:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.NlJ.NlHyp.dq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.NlJ.NlHyp.dq_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/NlAsm1.lean: rc=1 killed=False time=20s lowest_commit=14061MB

@@ -1,0 +1,74 @@
+# 2026-11-28T17:51:37-08:00 compile CWFlow/Hairclip/U1P/U1E.lean sha256=32faeceff91736488c694f41a7c8c3a4a4ac61290d3336d8d60796e133b34392
+# lint: CWFlow.Hairclip.U1P.U1E	4208 modules	2910 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=39 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/U1P/U1E.lean:84:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv ((Zk 1 * fun y => C.wk 1 (τ, y)) + Zk 0 * fun y => C.wk 2 (τ, y)) x
+in the target expression
+  deriv (fun y => Zk 1 y * C.wk 1 (τ, y) + Zk 0 y * C.wk 2 (τ, y)) x =
+    Zk 2 x * C.wk 1 (τ, x) + 2 * Zk 1 x * C.wk 2 (τ, x) + Zk 0 x * C.wk 3 (τ, x)
+
+S : Shrinker
+D : SlowData5
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+𝒪 : Set P4
+Aa Ab Aβ : P4 → ℝ
+t lam xi α : ℝ → ℝ
+τ₁ τ' : ℝ
+C : PathChart S D.toSlowData I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ'
+τ : ℝ
+hτ : τ ∈ C.T
+x : ℝ
+h :
+  HasDerivAt ((Zk 1 * fun y => C.wk 1 (τ, y)) + Zk 0 * fun y => C.wk 2 (τ, y))
+    (Zk (1 + 1) x * C.wk 1 (τ, x) + Zk 1 x * C.wk (1 + 1) (τ, x) +
+      (Zk (0 + 1) x * C.wk 2 (τ, x) + Zk 0 x * C.wk (2 + 1) (τ, x)))
+    x
+⊢ deriv (fun y => Zk 1 y * C.wk 1 (τ, y) + Zk 0 y * C.wk 2 (τ, y)) x =
+    Zk 2 x * C.wk 1 (τ, x) + 2 * Zk 1 x * C.wk 2 (τ, x) + Zk 0 x * C.wk 3 (τ, x)
+CWFlow/Hairclip/U1P/U1E.lean:103:4: error: Type mismatch
+  Continuous.sub (Continuous.sub h0 (Continuous.mul continuous_const (cont_psi3_le4 hk)))
+    (Continuous.mul continuous_const (cont_h2_le4 hk))
+has type
+  Continuous
+    ((fun x => pxk k (pt C.uC) (τ, x)) - (fun x => ?m.262) * iteratedDeriv k D.psi3 -
+      (fun x => ?m.284) * iteratedDeriv k D.h2)
+but is expected to have type
+  Continuous fun x => C.wkτ k (τ, x)
+CWFlow/Hairclip/U1P/U1E.lean:127:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.U1P.PathChart.hasDerivAt_of_within`:
+  C
+  H
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit C H in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/U1P/U1E.lean:217:67: error: unsolved goals
+S : Shrinker
+D : SlowData5
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+𝒪 : Set P4
+Aa Ab Aβ : P4 → ℝ
+t lam xi α : ℝ → ℝ
+τ₁ τ' : ℝ
+C : PathChart S D.toSlowData I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ'
+H : U1Hyp S D I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ'
+v : ℕ → ℝ × ℝ → ℝ := fun j p => dxk j (vFun C.w) p
+hv : v = fun j p => dxk j (vFun C.w) p
+p : ℝ × ℝ
+hp : p ∈ Icc τ₁ τ' ×ˢ univ
+⊢ (fun y => Zk 2 y * C.wk 1 (p.1, y) + 2 * Zk 1 y * C.wk 2 (p.1, y) + Zk 0 y * C.wk 3 (p.1, y)) p.2 = C.v2e p
+CWFlow/Hairclip/U1P/U1E.lean:247:22: error: No goals to be solved
+CWFlow/Hairclip/U1P/U1E.lean:286:4: error: Type mismatch
+  Continuous.sub (Continuous.sub h0 (Continuous.mul continuous_const (cont_psi3_le4 hk)))
+    (Continuous.mul continuous_const (cont_h2_le4 hk))
+has type
+  Continuous
+    ((fun x => pxk k C.uC (τ, x)) - (fun x => ?m.456) * iteratedDeriv k D.psi3 -
+      (fun x => ?m.478) * iteratedDeriv k D.h2)
+but is expected to have type
+  Continuous fun x => C.wk k (τ, x)
+
+== CWFlow/Hairclip/U1P/U1E.lean: rc=1 killed=False time=20s lowest_commit=14401MB
+# end 2026-11-28T17:51:57-08:00 source sha256 at end=32faeceff91736488c694f41a7c8c3a4a4ac61290d3336d8d60796e133b34392

@@ -1,0 +1,160 @@
+# 2026-11-28T17:55:28-08:00 compile CWFlow/Hairclip/U1P/U1B.lean sha256=86d6d64f07a2ee5df6f01f18aba757486e5ff47088d4723c92ac46cbac7e3b26
+# lint: CWFlow.Hairclip.U1P.U1B	4209 modules	2911 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=39 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/U1P/U1B.lean:169:101: error: unsolved goals
+S : Shrinker
+D : SlowData5
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+𝒪 : Set P4
+Aa Ab Aβ : P4 → ℝ
+t lam xi α : ℝ → ℝ
+τ₁ τ' : ℝ
+C : PathChart S D.toSlowData I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ'
+H : U1Hyp S D I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ'
+τ : ℝ
+hτ : τ ∈ Icc τ₁ τ'
+hT : τ ∈ C.T
+hR : EIS.EIReg D.toSlowData (BU1 S) (C.wsl τ)
+hσ1 : -2.25 ≤ S.sigmaTip
+hσ2 : S.sigmaTip ≤ -2.249
+hX : 0 ≤ S.xChi1
+hX60 : S.xChi1 ≤ 60
+wt : ℝ → ℝ := wTilde S (C.wsl τ)
+hwt : wt = wTilde S (C.wsl τ)
+hI : ∀ x ∈ Icc 0 S.xChi1, x ∈ Ioo (-1) 61
+hW2 : ∀ x ∈ Ioo (-1) 61, HasDerivAt (iteratedDeriv 2 wt) (iteratedDeriv 3 wt x) x
+hW3 : ∀ x ∈ Ioo (-1) 61, x ≠ S.xChi0 → x ≠ S.xChi1 → HasDerivAt (iteratedDeriv 3 wt) (iteratedDeriv 4 wt x) x
+hW2c : ContinuousOn (iteratedDeriv 2 wt) (Icc 0 S.xChi1)
+hW3c : ContinuousOn (iteratedDeriv 3 wt) (Icc 0 S.xChi1)
+hρ : ∀ (x : ℝ), HasDerivAt rho (-(dphi x * rho x)) x
+hdφd : Differentiable ℝ dphi
+hdφc : Continuous dphi
+hddφc : Continuous (deriv dphi)
+A : ℝ → ℝ := fun y => rho y * iteratedDeriv 2 wt y
+hA : A = fun y => rho y * iteratedDeriv 2 wt y
+A1 : ℝ → ℝ := fun y => -(dphi y * rho y) * iteratedDeriv 2 wt y + rho y * iteratedDeriv 3 wt y
+hA1 : A1 = fun y => -(dphi y * rho y) * iteratedDeriv 2 wt y + rho y * iteratedDeriv 3 wt y
+A2 : ℝ → ℝ :=
+  fun y =>
+    -(deriv dphi y * rho y + dphi y * -(dphi y * rho y)) * iteratedDeriv 2 wt y +
+        -(dphi y * rho y) * iteratedDeriv 3 wt y +
+      (-(dphi y * rho y) * iteratedDeriv 3 wt y + rho y * iteratedDeriv 4 wt y)
+hA2 :
+  A2 = fun y =>
+    -(deriv dphi y * rho y + dphi y * -(dphi y * rho y)) * iteratedDeriv 2 wt y +
+        -(dphi y * rho y) * iteratedDeriv 3 wt y +
+      (-(dphi y * rho y) * iteratedDeriv 3 wt y + rho y * iteratedDeriv 4 wt y)
+hAd : ∀ x ∈ Ioo (-1) 61, HasDerivAt A (A1 x) x
+hA1d : ∀ x ∈ Ioo (-1) 61, x ≠ S.xChi0 → x ≠ S.xChi1 → HasDerivAt A1 (A2 x) x
+hdA : ∀ x ∈ Ioo (-1) 61, deriv A =ᶠ[𝓝 x] A1
+hddA : ∀ x ∈ Ioo (-1) 61, x ≠ S.xChi0 → x ≠ S.xChi1 → deriv (deriv A) x = A2 x
+Q : ℝ → ℝ := fun y => Xk S 0 y * C.wkτ 0 (τ, y)
+hQ : Q = fun y => Xk S 0 y * C.wkτ 0 (τ, y)
+Q1 : ℝ → ℝ := fun y => Xk S 1 y * C.wkτ 0 (τ, y) + Xk S 0 y * C.wkτ 1 (τ, y)
+hQ1 : Q1 = fun y => Xk S 1 y * C.wkτ 0 (τ, y) + Xk S 0 y * C.wkτ 1 (τ, y)
+hQd : ∀ (x : ℝ), HasDerivAt Q (Q1 x) x
+hQ1d : ∀ (x : ℝ), HasDerivAt Q1 (C.gBτ (τ, x)) x
+hcwτ : ∀ k ≤ 4, Continuous fun x => C.wkτ k (τ, x)
+hQc : Continuous Q
+hQ2c : Continuous fun x => C.gBτ (τ, x)
+hgB : ∀ (x : ℝ), C.gB (τ, x) = iteratedDeriv 2 wt x
+hQeq : ∀ (x : ℝ), S.chi x * tauD τ₁ τ' C.w (τ, x) = Q x
+hL :
+  ∫ (x : ℝ) in 0..S.xChi1, rho x * (1 * C.gB (τ, x)) * (1 * C.gBτ (τ, x)) = ∫ (x : ℝ) in 0..S.xChi1, A x * C.gBτ (τ, x)
+x : ℝ
+x✝ : x ∈ uIcc 0 S.xChi1
+⊢ deriv (deriv fun y => rho y * iteratedDeriv 2 wt y) x * Q x = deriv (deriv A) x * Q x
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/U1P/U1B.lean:180:44: error: unsolved goals
+S : Shrinker
+D : SlowData5
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+𝒪 : Set P4
+Aa Ab Aβ : P4 → ℝ
+t lam xi α : ℝ → ℝ
+τ₁ τ' : ℝ
+C : PathChart S D.toSlowData I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ'
+H : U1Hyp S D I γ θtip 𝒪 Aa Ab Aβ t lam xi α τ₁ τ'
+τ : ℝ
+hτ : τ ∈ Icc τ₁ τ'
+hT : τ ∈ C.T
+hR : EIS.EIReg D.toSlowData (BU1 S) (C.wsl τ)
+hσ1 : -2.25 ≤ S.sigmaTip
+hσ2 : S.sigmaTip ≤ -2.249
+hX : 0 ≤ S.xChi1
+hX60 : S.xChi1 ≤ 60
+wt : ℝ → ℝ := wTilde S (C.wsl τ)
+hwt : wt = wTilde S (C.wsl τ)
+hI : ∀ x ∈ Icc 0 S.xChi1, x ∈ Ioo (-1) 61
+hW2 : ∀ x ∈ Ioo (-1) 61, HasDerivAt (iteratedDeriv 2 wt) (iteratedDeriv 3 wt x) x
+hW3 : ∀ x ∈ Ioo (-1) 61, x ≠ S.xChi0 → x ≠ S.xChi1 → HasDerivAt (iteratedDeriv 3 wt) (iteratedDeriv 4 wt x) x
+hW2c : ContinuousOn (iteratedDeriv 2 wt) (Icc 0 S.xChi1)
+hW3c : ContinuousOn (iteratedDeriv 3 wt) (Icc 0 S.xChi1)
+hρ : ∀ (x : ℝ), HasDerivAt rho (-(dphi x * rho x)) x
+hdφd : Differentiable ℝ dphi
+hdφc : Continuous dphi
+hddφc : Continuous (deriv dphi)
+A : ℝ → ℝ := fun y => rho y * iteratedDeriv 2 wt y
+hA : A = fun y => rho y * iteratedDeriv 2 wt y
+A1 : ℝ → ℝ := fun y => -(dphi y * rho y) * iteratedDeriv 2 wt y + rho y * iteratedDeriv 3 wt y
+hA1 : A1 = fun y => -(dphi y * rho y) * iteratedDeriv 2 wt y + rho y * iteratedDeriv 3 wt y
+A2 : ℝ → ℝ :=
+  fun y =>
+    -(deriv dphi y * rho y + dphi y * -(dphi y * rho y)) * iteratedDeriv 2 wt y +
+        -(dphi y * rho y) * iteratedDeriv 3 wt y +
+      (-(dphi y * rho y) * iteratedDeriv 3 wt y + rho y * iteratedDeriv 4 wt y)
+hA2 :
+  A2 = fun y =>
+    -(deriv dphi y * rho y + dphi y * -(dphi y * rho y)) * iteratedDeriv 2 wt y +
+        -(dphi y * rho y) * iteratedDeriv 3 wt y +
+      (-(dphi y * rho y) * iteratedDeriv 3 wt y + rho y * iteratedDeriv 4 wt y)
+hAd : ∀ x ∈ Ioo (-1) 61, HasDerivAt A (A1 x) x
+hA1d : ∀ x ∈ Ioo (-1) 61, x ≠ S.xChi0 → x ≠ S.xChi1 → HasDerivAt A1 (A2 x) x
+hdA : ∀ x ∈ Ioo (-1) 61, deriv A =ᶠ[𝓝 x] A1
+hddA : ∀ x ∈ Ioo (-1) 61, x ≠ S.xChi0 → x ≠ S.xChi1 → deriv (deriv A) x = A2 x
+Q : ℝ → ℝ := fun y => Xk S 0 y * C.wkτ 0 (τ, y)
+hQ : Q = fun y => Xk S 0 y * C.wkτ 0 (τ, y)
+Q1 : ℝ → ℝ := fun y => Xk S 1 y * C.wkτ 0 (τ, y) + Xk S 0 y * C.wkτ 1 (τ, y)
+hQ1 : Q1 = fun y => Xk S 1 y * C.wkτ 0 (τ, y) + Xk S 0 y * C.wkτ 1 (τ, y)
+hQd : ∀ (x : ℝ), HasDerivAt Q (Q1 x) x
+hQ1d : ∀ (x : ℝ), HasDerivAt Q1 (C.gBτ (τ, x)) x
+hcwτ : ∀ k ≤ 4, Continuous fun x => C.wkτ k (τ, x)
+hQc : Continuous Q
+hQ2c : Continuous fun x => C.gBτ (τ, x)
+hgB : ∀ (x : ℝ), C.gB (τ, x) = iteratedDeriv 2 wt x
+hQeq : ∀ (x : ℝ), S.chi x * tauD τ₁ τ' C.w (τ, x) = Q x
+hL :
+  ∫ (x : ℝ) in 0..S.xChi1, rho x * (1 * C.gB (τ, x)) * (1 * C.gBτ (τ, x)) = ∫ (x : ℝ) in 0..S.xChi1, A x * C.gBτ (τ, x)
+hRt :
+  ∫ (x : ℝ) in 0..S.xChi1, deriv (deriv fun y => rho y * iteratedDeriv 2 wt y) x * (S.chi x * tauD τ₁ τ' C.w (τ, x)) =
+    ∫ (x : ℝ) in 0..S.xChi1, deriv (deriv A) x * Q x
+hAc : ContinuousOn A (Icc 0 S.xChi1)
+hA1c : ContinuousOn A1 (Icc 0 S.xChi1)
+hQ1c : Continuous Q1
+hw3 : iteratedDeriv 3 (wTilde S (C.wsl τ)) 0 = 0
+⊢ -(rho 0 * iteratedDeriv 3 wt 0 * Q 0) = 0
+CWFlow/Hairclip/U1P/U1B.lean:163:19: warning: This simp argument is unused:
+  Xk_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hQ, C.tauD_eq H hτ x, wkτ, pxk_zero, iteratedDeriv_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/U1P/U1B.lean:182:93: warning: This simp argument is unused:
+  hw3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hA, hA1, hQ1, Xk1_zero S hσ2, Xk0_zero S hσ2, C.wkτ1_zero H hτ, EI.dphi_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+== CWFlow/Hairclip/U1P/U1B.lean: rc=1 killed=False time=20s lowest_commit=14320MB
+# end 2026-11-28T17:55:49-08:00 source sha256 at end=86d6d64f07a2ee5df6f01f18aba757486e5ff47088d4723c92ac46cbac7e3b26

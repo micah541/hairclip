@@ -1,0 +1,80 @@
+CWFlow/Hairclip/ModM/NlPairRed.lean:287:87: error: unexpected token '⟩'; expected ')'
+CWFlow/Hairclip/ModM/NlPairRed.lean:287:9: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `And.intro` has 2 explicit field, but only 1 was provided
+CWFlow/Hairclip/ModM/NlPairRed.lean:287:10: error: Application type mismatch: The argument
+  (?m.658, ?m.659)
+has type
+  ?m.584 × ?m.585
+of sort `Type (max ?u.376 ?u.375)` but is expected to have type
+  IntervalIntegrable
+    (fun x =>
+      |u1 x| * c1 + |u2 x| * c2 + |u3 x| * c3 + |u4 x| * c4 + |u5 x| * c5 + |u6 x| * c6 + |u7 x| * c7 + |u8 x| * c8 +
+        |u9 x| * c9)
+    volume a b
+of sort `Prop` in the application
+  And.intro (?m.658, ?m.659)
+CWFlow/Hairclip/ModM/NlPairRed.lean:327:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sM3 * (2e-2 * ((S0 + S1) ^ 2 / 3)) + sM2 * (2e-2 * (S2 * (S0 + S1))) + sM1 * (2e-2 * (2 * S2 ^ 2))
+in the target expression
+  s00 * S0 ^ 2 + s01 * (S0 * S1) + s11 * S1 ^ 2 + s02 * (S0 * S2) + s12 * (S1 * S2) + s22 * S2 ^ 2 +
+          sM3 * (2e-2 * ((S0 + S1) ^ 2 / 3)) +
+        sM2 * (2e-2 * (S2 * (S0 + S1))) +
+      sM1 * (2e-2 * (2 * S2 ^ 2)) ≤
+    (2e-2 * (s00 + s01 + s02) + 2e-2 * (4e-2 * sM3 / 3 + 2e-2 * sM2)) * S0 +
+        (2e-2 * (s11 + s12) + 2e-2 * (4e-2 * sM3 / 3 + 2e-2 * sM2)) * S1 +
+      (2e-2 * s22 + 2 * 2e-2 * 2e-2 * sM1) * S2
+
+S0 S1 S2 s00 s01 s11 s02 s12 s22 sM1 sM2 sM3 : ℝ
+p0 : 0 ≤ S0
+p1 : 0 ≤ S1
+p2 : 0 ≤ S2
+hS0 : S0 ≤ 2e-2
+hS1 : S1 ≤ 2e-2
+hS2 : S2 ≤ 2e-2
+n00 : 0 ≤ s00
+n01 : 0 ≤ s01
+n11 : 0 ≤ s11
+n02 : 0 ≤ s02
+n12 : 0 ≤ s12
+n22 : 0 ≤ s22
+nM1 : 0 ≤ sM1
+nM2 : 0 ≤ sM2
+nM3 : 0 ≤ sM3
+q00 : S0 ^ 2 ≤ 2e-2 * S0
+q11 : S1 ^ 2 ≤ 2e-2 * S1
+q22 : S2 ^ 2 ≤ 2e-2 * S2
+q01 : S0 * S1 ≤ 2e-2 * S0
+q02 : S0 * S2 ≤ 2e-2 * S0
+q12 : S1 * S2 ≤ 2e-2 * S1
+q3 : (S0 + S1) ^ 2 ≤ 4e-2 * (S0 + S1)
+q2 : S2 * (S0 + S1) ≤ 2e-2 * (S0 + S1)
+l00 : s00 * S0 ^ 2 ≤ s00 * (2e-2 * S0)
+l11 : s11 * S1 ^ 2 ≤ s11 * (2e-2 * S1)
+l22 : s22 * S2 ^ 2 ≤ s22 * (2e-2 * S2)
+l01 : s01 * (S0 * S1) ≤ s01 * (2e-2 * S0)
+l02 : s02 * (S0 * S2) ≤ s02 * (2e-2 * S0)
+l12 : s12 * (S1 * S2) ≤ s12 * (2e-2 * S1)
+l3 : sM3 * (S0 + S1) ^ 2 ≤ sM3 * (4e-2 * (S0 + S1))
+l2 : sM2 * (S2 * (S0 + S1)) ≤ sM2 * (2e-2 * (S0 + S1))
+l1 : sM1 * S2 ^ 2 ≤ sM1 * (2e-2 * S2)
+e :
+  sM3 * (2e-2 * ((S0 + S1) ^ 2 / 3)) + sM2 * (2e-2 * (S2 * (S0 + S1))) + sM1 * (2e-2 * (2 * S2 ^ 2)) =
+    2e-2 / 3 * (sM3 * (S0 + S1) ^ 2) + 2e-2 * (sM2 * (S2 * (S0 + S1))) + 4e-2 * (sM1 * S2 ^ 2)
+⊢ s00 * S0 ^ 2 + s01 * (S0 * S1) + s11 * S1 ^ 2 + s02 * (S0 * S2) + s12 * (S1 * S2) + s22 * S2 ^ 2 +
+          sM3 * (2e-2 * ((S0 + S1) ^ 2 / 3)) +
+        sM2 * (2e-2 * (S2 * (S0 + S1))) +
+      sM1 * (2e-2 * (2 * S2 ^ 2)) ≤
+    (2e-2 * (s00 + s01 + s02) + 2e-2 * (4e-2 * sM3 / 3 + 2e-2 * sM2)) * S0 +
+        (2e-2 * (s11 + s12) + 2e-2 * (4e-2 * sM3 / 3 + 2e-2 * sM2)) * S1 +
+      (2e-2 * s22 + 2 * 2e-2 * 2e-2 * sM1) * S2
+'CWFlow.Hairclip.ModM.comp_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairRed.lean:487:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.comp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.comp_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.ModM.nlPair_reduction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairRed.lean:490:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.nlPair_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.nlPair_reduction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/NlPairRed.lean: rc=1 killed=False time=25s lowest_commit=14179MB

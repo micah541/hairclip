@@ -1,0 +1,70 @@
+== 2026-11-25T08:51:18-08:00 WP21a compile CWFlow/Hairclip/EI/L0Pair.lean run 2
+sha256_start 012dcc5bd1a7c087492710848de1b3f64f5ca6dea9cf3e7de374b8f0b9733856
+CWFlow.Hairclip.EI.L0Pair	4135 modules	2875 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 CWFlow=6 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI/L0Pair.lean:55:78: error: unsolved goals
+a b : ℝ
+hab : a ≤ b
+W ρ h F G : ℝ → ℝ
+hWc : ContinuousOn W (Icc a b)
+hW : ∀ x ∈ Icc a b, 0 ≤ W x
+hρc : ContinuousOn ρ (Icc a b)
+hρ : ∀ x ∈ Icc a b, 0 ≤ ρ x
+hh : ContinuousOn h (Icc a b)
+hG : ContinuousOn G (Icc a b)
+hpt : ∀ x ∈ Icc a b, √(W x) * |F x| ≤ √(ρ x) * G x
+hi : IntervalIntegrable (fun x => W x * h x * F x) volume a b
+c1 : ContinuousOn (fun x => √(W x) * h x) (Icc a b)
+c2 : ContinuousOn (fun x => √(ρ x) * G x) (Icc a b)
+cs : ∫ (x : ℝ) in a..b, 1 * |√(W x) * h x * (√(ρ x) * G x)| ≤ wl2 W a b h * wl2 ρ a b G
+hr : IntervalIntegrable (fun x => 1 * |√(W x) * h x * (√(ρ x) * G x)|) volume a b
+x : ℝ
+hx : x ∈ Icc a b
+hWx : 0 ≤ W x
+hs : √(W x) * √(W x) = W x
+⊢ √(W x) ^ 2 * |h x| * |F x| = |h x| * |F x| * √(√(W x) ^ 2) ^ 2
+CWFlow/Hairclip/EI/L0Pair.lean:117:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |?a * ?b|
+in the target expression
+  ((fun x => W x * |h x * u x|) * fun x => |A x|) x = W x * (|h x| * (|A x| * |u x|))
+
+case refine_1
+a b : ℝ
+hab : a ≤ b
+W h F P A u : ℝ → ℝ
+hWc : ContinuousOn W (Icc a b)
+hW : ∀ x ∈ Icc a b, 0 < W x
+hh : ContinuousOn h (Icc a b)
+hP : ContinuousOn P (Icc a b)
+hu : ContinuousOn u (Icc a b)
+hA0 : ∀ x ∈ Icc a b, 0 ≤ A x
+hA : IntervalIntegrable (fun x => W x * A x ^ 2) volume a b
+hpt : ∀ x ∈ Icc a b, |F x| ≤ P x + A x * |u x|
+hW0 : ∀ x ∈ Icc a b, 0 ≤ W x
+hs : Ι a b ⊆ Icc a b
+uI : [[a, b]] = Icc a b
+hi : IntervalIntegrable (fun x => W x * h x * F x) volume a b
+mA : AEStronglyMeasurable (fun x => |A x|) (volume.restrict (Ι a b))
+iAu : IntervalIntegrable (fun x => W x * (A x * u x) ^ 2) volume a b
+ih2 : IntervalIntegrable (fun x => W x * h x ^ 2) volume a b
+ihu : IntervalIntegrable (fun x => W x * (h x * u x) ^ 2) volume a b
+hdom : IntervalIntegrable (fun x => (W x * (h x * u x) ^ 2 + W x * A x ^ 2) / 2) volume a b
+m1 : AEStronglyMeasurable (fun x => W x * |h x * u x|) (volume.restrict (Ι a b))
+x : ℝ
+x✝ : x ∈ Ι a b
+⊢ ((fun x => W x * |h x * u x|) * fun x => |A x|) x = W x * (|h x| * (|A x| * |u x|))
+
+== CWFlow/Hairclip/EI/L0Pair.lean: rc=1 killed=False time=20s lowest_commit=1976MB
+sha256_end 012dcc5bd1a7c087492710848de1b3f64f5ca6dea9cf3e7de374b8f0b9733856
+== 2026-11-25T08:52:39-08:00 done

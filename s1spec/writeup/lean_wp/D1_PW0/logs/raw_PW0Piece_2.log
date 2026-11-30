@@ -1,0 +1,39 @@
+== 2026-11-27T09:30:55-08:00 SAD1/PW0Piece.lean run 2
+sha256 start 04f92a0b49e57428e2823100210c9754bc53fffd5c1fc2917bac299ce81fec45
+CWFlow.Hairclip.SAD1.PW0Piece	4208 modules	2931 MB total	mathlib=1655 core=1062 aesop=71 CWFlow=62 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW0Piece.lean:53:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW0.int_lin`:
+  h
+  hlt
+  hτ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h hlt hτ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/SAD1/PW0Piece.lean:142:55: error: Application type mismatch: The argument
+  w01
+has type
+  NumD1.prof NumD1.DO NumD1.c_F4_outer_0_cls01_sup_w (tout s) * K0 s ≤ 38640262692296e-22
+but is expected to have type
+  K0 s * NumD1.prof NumD1.DO NumD1.c_F4_outer_0_cls01_sup_w (tout s) ≤ 38640262692296e-22
+in the application
+  LE.le.trans (mul_le_mul_of_nonneg_left p01 hK) w01
+CWFlow/Hairclip/SAD1/PW0Piece.lean:148:55: error: Application type mismatch: The argument
+  w11
+has type
+  NumD1.prof NumD1.DO NumD1.c_F4_outer_0_cls11_sup_w (tout s) * K0 s ≤ 33668392600047e-23
+but is expected to have type
+  K0 s * NumD1.prof NumD1.DO NumD1.c_F4_outer_0_cls11_sup_w (tout s) ≤ 33668392600047e-23
+in the application
+  LE.le.trans (mul_le_mul_of_nonneg_left p11 hK) w11
+'CWFlow.Hairclip.Step3.SA.D1.PW0.piece_out' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW0Piece.lean:169:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.piece_out' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.piece_out' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW0Piece.lean: rc=1 killed=False time=25s lowest_commit=14641MB
+rc=0
+sha256 end 04f92a0b49e57428e2823100210c9754bc53fffd5c1fc2917bac299ce81fec45

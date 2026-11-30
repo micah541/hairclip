@@ -1,0 +1,53 @@
+CWFlow/Hairclip/E02S/E2Nl1.lean:38:53: error: unsolved goals
+S : Shrinker
+D : SlowData
+α : ℝ
+w : ℝ → ℝ
+x Kc K010 K100 K200 K110 K300 KA0 KA1 s2 : ℝ
+h200 : |atB S D d200C α x (w x) (deriv w x)| ≤ K200
+h110 : |atB S D d110C α x (w x) (deriv w x)| ≤ K110
+h300 : |atB S D d300C α x (w x) (deriv w x)| ≤ K300
+hA :
+  ∀ t ∈ Icc 0 1, |atB S D A0C α x (t * w x) (t * deriv w x)| ≤ KA0 ∧ |atB S D A1C α x (t * w x) (t * deriv w x)| ≤ KA1
+hal : ∀ t ∈ Icc 0 1, 1 - S.k x * (u0 D α x + t * w x) ≠ 0
+hs2 : |iteratedDeriv 2 w x| ≤ s2
+hc : |K6.cQ (S.k x) (u0 D α x + w x) (deriv (u0 D α) x + deriv w x)| ≤ Kc
+h010 :
+  |d010 (S.k x) (S.m x) (S.p x) (S.q x) (u0 D α x + w x) (deriv (u0 D α) x + deriv w x) (iteratedDeriv 2 (u0 D α) x)| ≤
+    K010
+h100 :
+  |d100 (S.k x) (S.m x) (S.p x) (S.q x) (u0 D α x + w x) (deriv (u0 D α) x + deriv w x) (iteratedDeriv 2 (u0 D α) x)
+        (iteratedDeriv 3 (u0 D α) x)| ≤
+    K100
+⊢ |NAt S D α w x| ≤
+    nlB Kc K010 K100 K200 K110 K300 KA0 KA1 s2 (w x) (deriv w x) (iteratedDeriv 2 w x) (iteratedDeriv 3 w x)
+      (iteratedDeriv 4 w x)
+CWFlow/Hairclip/E02S/E2Nl1.lean:39:36: warning: This simp argument is unused:
+  d200C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [atB, cC, d010C, d100C, d110C, d300C, u0d, iteratedDeriv_zero, iteratedDeriv_one] at hc h010 h100
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/E02S/E2Nl1.lean:39:43: warning: This simp argument is unused:
+  d110C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [atB, cC, d010C, d100C, d200C, d300C, u0d, iteratedDeriv_zero, iteratedDeriv_one] at hc h010 h100
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/E02S/E2Nl1.lean:39:50: warning: This simp argument is unused:
+  d300C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [atB, cC, d010C, d100C, d200C, d110C, u0d, iteratedDeriv_zero, iteratedDeriv_one] at hc h010 h100
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/E02S/E2Nl1.lean:40:4: error: unexpected identifier; expected command
+'CWFlow.Hairclip.E02S.E2N.nl_pt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/E2Nl1.lean:90:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.E2N.nl_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.E2N.nl_pt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/E2Nl1.lean: rc=1 killed=False time=20s lowest_commit=14121MB

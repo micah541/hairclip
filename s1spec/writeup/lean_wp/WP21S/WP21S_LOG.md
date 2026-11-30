@@ -1,0 +1,11 @@
+# WP-21-S log (25 Nov 2026)
+- 07:30 read PLAN_CORE_v2, PLAN §1, K6 report, R_K6 review, ei_lemma_v4c_v44.tex, EI_SPEC §1–2, rhs_iv.py, constants.py, v4cert scripts (c1–c5, u3), c2_t3d.py, pb_nlin.py, int_garding.py, coup_common.py, sob notes.
+- 07:40 EIS/Defs.lean compiled (run 2; run 1: K6 u0j lives in NumK6 → own u0d).
+- 07:41 generator tools/gen_eis.py: EIC + eiC + NumW/NumT from constants_v4.json (sha 590102ee…), exact-rational safe-side check PASS.
+- 07:41 NumW run 1: `/-` inside a tag key opened a nested comment → keys escape `/-` as `/%2D`.
+- 07:43 Expr, Hyp, DerivedSups, EIStatement compiled; 07:44 Print.lean (pp.parens of every used def).
+- 07:50 tools/fidelity_eval.py: Lean I0/I2/L0/L2 vs verifier _ei_v4/L_list, 300 states eiC + 300 states random constants: rel ≤ 6e-15 PASS.
+- 07:55 tools/check_tags.py; inputs moved from run_v4c.sh to runs/P rate table (pinned in manifest_v38). Const split into ConstS/ConstT (R6 ≤ 500 lines; tags on EIC fields).
+- 08:00 ConstS/T run 1: module doc contained `/-` → fixed in generator.
+- ~08:30 clean recompile in dependency order, run F: 11/11 rc=0, heavy=[], int_lint 0, token scan 0 (logs/chainF.txt, raw_*_F.log with sha256 start/end).
+- final: fidelity PASS, tag check PASS, sympy ALL ZERO; snapshot snap/ + SHA256SUMS. No commit, no existing file edited.

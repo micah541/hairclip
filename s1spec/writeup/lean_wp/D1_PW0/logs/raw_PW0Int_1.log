@@ -1,0 +1,112 @@
+== 2026-11-27T09:26:44-08:00 SAD1/PW0Int.lean run 1
+sha256 start a4dbc6f1e75282c62a99ea5e2a81fe74ddaadbf32848c7fcfd3632db41e1a9ff
+CWFlow.Hairclip.SAD1.PW0Int	4207 modules	2930 MB total	mathlib=1655 core=1062 aesop=71 CWFlow=61 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+/mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/SAD1/PW0Int.lean:125: integral body followed by top-level +/- at line 125: parenthesise
+/mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/SAD1/PW0Int.lean:137: integral body followed by top-level +/- at line 138: parenthesise
+int_lint: 2 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW0Int.lean:55:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW0.ca`:
+  hlt
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hlt in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/SAD1/PW0Int.lean:58:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW0.da`:
+  hlt
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hlt in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/SAD1/PW0Int.lean:71:13: error(lean.unknownIdentifier): Unknown identifier `tInt_0_0`
+CWFlow/Hairclip/SAD1/PW0Int.lean:69:64: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+hz : Cut.JetOn (zJ B τ' τ) 5 lo hi
+⊢ IntervalIntegrable (Qs B τ' τ) volume lo hi
+CWFlow/Hairclip/SAD1/PW0Int.lean:180:48: error: No goals to be solved
+CWFlow/Hairclip/SAD1/PW0Int.lean:183:48: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW0Int.lean:173:101: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+s : ℝ
+hs : s ∈ Ioo lo (log 28)
+hs' : s ∈ Ioo lo hi
+b1 : rem1 s = NumD1.DR_1_0 (tin s)
+b2 : rem2 s = NumD1.DR_2_0 (tin s)
+b11 : 2 * Cut.eta1 s ^ 2 + 2 * Cut.eta s * Cut.eta2 s - rem1 s = NumD1.DR_1_1 (tin s)
+b21 :
+  -4 * Cut.eta1 s ^ 2 - 4 * Cut.eta s * Cut.eta2 s + 6 * Cut.eta1 s * Cut.eta2 s + 2 * Cut.eta s * Cut.eta3 s - rem2 s =
+    NumD1.DR_2_1 (tin s)
+d00 : HasDerivAt (aJ B τ 0 0) (aJ B τ 0 (0 + 1) s) s
+d10 : HasDerivAt (aJ B τ 1 0) (aJ B τ 1 (0 + 1) s) s
+d20 : HasDerivAt (aJ B τ 2 0) (aJ B τ 2 (0 + 1) s) s
+d21 : HasDerivAt (aJ B τ 2 1) (aJ B τ 2 (1 + 1) s) s
+hP1 : HasDerivAt (P1f B τ) (P1d B τ s) s
+hP2 : HasDerivAt (P2f B τ) (P2d B τ s) s
+hr1 : HasDerivAt rem1 (2 * Cut.eta1 s ^ 2 + 2 * Cut.eta s * Cut.eta2 s) s
+hr2 :
+  HasDerivAt rem2
+    (-4 * Cut.eta1 s ^ 2 - 4 * Cut.eta s * Cut.eta2 s + 6 * Cut.eta1 s * Cut.eta2 s + 2 * Cut.eta s * Cut.eta3 s) s
+this :
+  HasDerivAt (K0 * (rem1 * P1f B τ + rem2 * P2f B τ))
+    (-5 * K0 s * (rem1 * P1f B τ + rem2 * P2f B τ) s +
+      K0 s *
+        ((2 * Cut.eta1 s ^ 2 + 2 * Cut.eta s * Cut.eta2 s) * P1f B τ s + rem1 s * P1d B τ s +
+          ((-4 * Cut.eta1 s ^ 2 - 4 * Cut.eta s * Cut.eta2 s + 6 * Cut.eta1 s * Cut.eta2 s +
+                2 * Cut.eta s * Cut.eta3 s) *
+              P2f B τ s +
+            rem2 s * P2d B τ s)))
+    s
+⊢ -(K0 s * (rem1 * P1f B τ + rem2 * P2f B τ) s * 5) + K0 s * Cut.eta1 s * Cut.eta2 s * P2f B τ s * 6 +
+                  K0 s * Cut.eta1 s ^ 2 * P1f B τ s * 2 -
+                K0 s * Cut.eta1 s ^ 2 * P2f B τ s * 4 +
+              K0 s * Cut.eta s * Cut.eta2 s * P1f B τ s * 2 -
+            K0 s * Cut.eta s * Cut.eta2 s * P2f B τ s * 4 +
+          K0 s * Cut.eta s * Cut.eta3 s * P2f B τ s * 2 +
+        K0 s * rem1 s * P1d B τ s +
+      K0 s * rem2 s * P2d B τ s =
+    K0 s * Cut.eta1 s * Cut.eta2 s * P2f B τ s * 6 + K0 s * Cut.eta1 s ^ 2 * P1f B τ s * 2 -
+                    K0 s * Cut.eta1 s ^ 2 * P2f B τ s * 4 +
+                  K0 s * Cut.eta s * Cut.eta2 s * P1f B τ s * 2 -
+                K0 s * Cut.eta s * Cut.eta2 s * P2f B τ s * 4 +
+              K0 s * Cut.eta s * Cut.eta3 s * P2f B τ s * 2 -
+            K0 s * P1f B τ s * rem1 s * 5 +
+          K0 s * rem1 s * P1d B τ s -
+        K0 s * P2f B τ s * rem2 s * 5 +
+      K0 s * rem2 s * P2d B τ s
+CWFlow/Hairclip/SAD1/PW0Int.lean:223:2: error: `simp` made no progress
+'CWFlow.Hairclip.Step3.SA.D1.PW0.Qs_int' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW0Int.lean:241:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.Qs_int' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.Qs_int' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW0.Gr_hasDerivAt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW0Int.lean:245:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.Gr_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.Gr_hasDerivAt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW0Int.lean: rc=1 killed=False time=20s lowest_commit=14728MB
+rc=0
+sha256 end a4dbc6f1e75282c62a99ea5e2a81fe74ddaadbf32848c7fcfd3632db41e1a9ff

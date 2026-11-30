@@ -1,0 +1,175 @@
+# 2026-11-25T08:47:28-08:00 CWFlow/Hairclip/EI/SupsCut.lean
+sha256_start b89c220d5500b606b7d1ac6dfb438d8772c6946fbd27dfa630c738b8d7c70de1
+CWFlow.Hairclip.EI.SupsCut	4142 modules	2878 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=9 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_lint rc=0
+token scan 0
+lock busy, waiting
+CWFlow/Hairclip/EI/SupsCut.lean:24:36: error: unexpected identifier; expected '}'
+CWFlow/Hairclip/EI/SupsCut.lean:34:4: error: No goals to be solved
+CWFlow/Hairclip/EI/SupsCut.lean:62:50: error: `fun_prop` was unable to prove `ContDiffAt ℝ (↑n) (fun x => max 0 (min ((x - xIR0) / 6) 1)) x`
+
+Issues:
+  No theorems found for `Max.max` in order to prove `ContDiffAt ℝ (↑n) (fun x3 => max 0 x3) (min ((x - xIR0) / 6) 1)`
+  No theorems found for `Max.max` in order to prove `ContDiffAt ℝ (↑n) (fun x => max 0 (min ((x - xIR0) / 6) 1)) x`
+CWFlow/Hairclip/EI/SupsCut.lean:62:10: error: Application type mismatch: The argument
+  contDiffAt_smooth7 a1 a2 n
+has type
+  ContDiffAt ℝ (↑n) smooth7 ((x - xIR0) / 6)
+but is expected to have type
+  ContDiffAt ℝ (↑n) smooth7Poly (max 0 (min ((x - xIR0) / 6) 1))
+in the application
+  ContDiffAt.comp x (contDiffAt_smooth7 a1 a2 n)
+CWFlow/Hairclip/EI/SupsCut.lean:63:50: error: `fun_prop` was unable to prove `ContDiffAt ℝ (↑n) (fun x => max 0 (min ((xOR1 - x) / 3) 1)) x`
+
+Issues:
+  No theorems found for `Max.max` in order to prove `ContDiffAt ℝ (↑n) (fun x3 => max 0 x3) (min ((xOR1 - x) / 3) 1)`
+  No theorems found for `Max.max` in order to prove `ContDiffAt ℝ (↑n) (fun x => max 0 (min ((xOR1 - x) / 3) 1)) x`
+CWFlow/Hairclip/EI/SupsCut.lean:63:10: error: Application type mismatch: The argument
+  contDiffAt_smooth7 b1 b2 n
+has type
+  ContDiffAt ℝ (↑n) smooth7 ((xOR1 - x) / 3)
+but is expected to have type
+  ContDiffAt ℝ (↑n) smooth7Poly (max 0 (min ((xOR1 - x) / 3) 1))
+in the application
+  ContDiffAt.comp x (contDiffAt_smooth7 b1 b2 n)
+CWFlow/Hairclip/EI/SupsCut.lean:72:48: error: `fun_prop` was unable to prove `ContDiffAt ℝ (↑n) (fun x => max 0 (min ((32 - (x + S.sigmaTip)) / 3) 1)) x`
+
+Issues:
+  No theorems found for `Max.max` in order to prove `ContDiffAt ℝ (↑n) (fun x3 => max 0 x3) (min ((32 - (x + S.sigmaTip)) / 3) 1)`
+  No theorems found for `Max.max` in order to prove `ContDiffAt ℝ (↑n) (fun x => max 0 (min ((32 - (x + S.sigmaTip)) / 3) 1)) x`
+CWFlow/Hairclip/EI/SupsCut.lean:72:8: error: Application type mismatch: The argument
+  contDiffAt_smooth7 a1 a2 n
+has type
+  ContDiffAt ℝ (↑n) smooth7 ((32 - (x + S.sigmaTip)) / 3)
+but is expected to have type
+  ContDiffAt ℝ (↑n) smooth7Poly (max 0 (min ((32 - (x + S.sigmaTip)) / 3) 1))
+in the application
+  ContDiffAt.comp x (contDiffAt_smooth7 a1 a2 n)
+CWFlow/Hairclip/EI/SupsCut.lean:79:56: error: Invalid argument name `a` for function `IsCompact.exists_bound_of_continuousOn`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `α`: a̵α̲
+  • `E`: a̵E̲
+  • `s`: a̵s̲
+  • `hs`: a̵h̲s̲
+  • `f`: a̵f̲
+  • `hf`: a̵h̲f̲
+CWFlow/Hairclip/EI/SupsCut.lean:78:9: error: Tactic `rcases` failed: `x✝ : ?m.55` is not an inductive datatype
+CWFlow/Hairclip/EI/SupsCut.lean:122:27: error: linarith failed to find a contradiction
+k : ℕ
+P1 : ℝ → ℝ := fun y => smooth7Poly ((y - xIR0) / 6)
+P2 : ℝ → ℝ := fun y => smooth7Poly ((xOR1 - y) / 3)
+M1 : ℝ
+hM1 : ∀ y ∈ Icc 10.25 16.25, |iteratedDeriv k P1 y| ≤ M1
+M2 : ℝ
+hM2 : ∀ y ∈ Icc 57 60, |iteratedDeriv k P2 y| ≤ M2
+x : ℝ
+h1 : x ≠ 10.25
+h2 : x ≠ 16.25
+h3 : x ≠ 57
+h4 : x ≠ 60
+c0 : |iteratedDeriv k (fun x => 0) x| ≤ max (max M1 M2) 1
+c1 : |iteratedDeriv k (fun x => 1) x| ≤ max (max M1 M2) 1
+hA : 10.25 < x
+hB : 16.25 < x
+hC : 57 < x
+hD : x < 60
+y : ℝ
+hy : y ∈ Ioo 57 60
+a✝ : (y - 41 / 4) / 6 < 0
+⊢ False
+failed
+CWFlow/Hairclip/EI/SupsCut.lean:122:47: error: linarith failed to find a contradiction
+k : ℕ
+P1 : ℝ → ℝ := fun y => smooth7Poly ((y - xIR0) / 6)
+P2 : ℝ → ℝ := fun y => smooth7Poly ((xOR1 - y) / 3)
+M1 : ℝ
+hM1 : ∀ y ∈ Icc 10.25 16.25, |iteratedDeriv k P1 y| ≤ M1
+M2 : ℝ
+hM2 : ∀ y ∈ Icc 57 60, |iteratedDeriv k P2 y| ≤ M2
+x : ℝ
+h1 : x ≠ 10.25
+h2 : x ≠ 16.25
+h3 : x ≠ 57
+h4 : x ≠ 60
+c0 : |iteratedDeriv k (fun x => 0) x| ≤ max (max M1 M2) 1
+c1 : |iteratedDeriv k (fun x => 1) x| ≤ max (max M1 M2) 1
+hA : 10.25 < x
+hB : 16.25 < x
+hC : 57 < x
+hD : x < 60
+y : ℝ
+hy : y ∈ Ioo 57 60
+a✝ : 1 < (y - 41 / 4) / 6
+⊢ False
+failed
+CWFlow/Hairclip/EI/SupsCut.lean:122:87: error: linarith failed to find a contradiction
+k : ℕ
+P1 : ℝ → ℝ := fun y => smooth7Poly ((y - xIR0) / 6)
+P2 : ℝ → ℝ := fun y => smooth7Poly ((xOR1 - y) / 3)
+M1 : ℝ
+hM1 : ∀ y ∈ Icc 10.25 16.25, |iteratedDeriv k P1 y| ≤ M1
+M2 : ℝ
+hM2 : ∀ y ∈ Icc 57 60, |iteratedDeriv k P2 y| ≤ M2
+x : ℝ
+h1 : x ≠ 10.25
+h2 : x ≠ 16.25
+h3 : x ≠ 57
+h4 : x ≠ 60
+c0 : |iteratedDeriv k (fun x => 0) x| ≤ max (max M1 M2) 1
+c1 : |iteratedDeriv k (fun x => 1) x| ≤ max (max M1 M2) 1
+hA : 10.25 < x
+hB : 16.25 < x
+hC : 57 < x
+hD : x < 60
+y : ℝ
+hy : y ∈ Ioo 57 60
+a✝ : (60 - y) / 3 < 1
+⊢ False
+failed
+CWFlow/Hairclip/EI/SupsCut.lean:122:105: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 * ?a
+in the target expression
+  smooth7Poly ((y - 41 / 4) / 6) * 1 = smooth7Poly ((60 - y) / 3)
+
+k : ℕ
+P1 : ℝ → ℝ := fun y => smooth7Poly ((y - xIR0) / 6)
+P2 : ℝ → ℝ := fun y => smooth7Poly ((xOR1 - y) / 3)
+M1 : ℝ
+hM1 : ∀ y ∈ Icc 10.25 16.25, |iteratedDeriv k P1 y| ≤ M1
+M2 : ℝ
+hM2 : ∀ y ∈ Icc 57 60, |iteratedDeriv k P2 y| ≤ M2
+x : ℝ
+h1 : x ≠ 10.25
+h2 : x ≠ 16.25
+h3 : x ≠ 57
+h4 : x ≠ 60
+c0 : |iteratedDeriv k (fun x => 0) x| ≤ max (max M1 M2) 1
+c1 : |iteratedDeriv k (fun x => 1) x| ≤ max (max M1 M2) 1
+hA : 10.25 < x
+hB : 16.25 < x
+hC : 57 < x
+hD : x < 60
+y : ℝ
+hy : y ∈ Ioo 57 60
+⊢ smooth7Poly ((y - 41 / 4) / 6) * 1 = smooth7Poly ((60 - y) / 3)
+CWFlow/Hairclip/EI/SupsCut.lean:129:8: warning: declaration uses `sorry`
+'CWFlow.Hairclip.EI.zeta_jet_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/SupsCut.lean:179:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI.zeta_jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI.zeta_jet_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.EI.chi_jet_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/SupsCut.lean:181:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI.chi_jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI.chi_jet_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.EI.contDiffAt_zeta' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/SupsCut.lean:183:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI.contDiffAt_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI.contDiffAt_zeta' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI/SupsCut.lean: rc=1 killed=False time=20s lowest_commit=1827MB
+sha256_end b89c220d5500b606b7d1ac6dfb438d8772c6946fbd27dfa630c738b8d7c70de1

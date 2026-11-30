@@ -1,0 +1,18 @@
+| certificate file | key | value | sha256 (16) | exists |
+|---|---|---|---|---|
+| s1spec/step3nl_v4c/runs/P/modsups_fin13v4c/final_alpha_points_5e-8.json | 1.5e-4.sup_ab | 2.14039e-07 | 88d568f336dc6f25 | True |
+| s1spec/step4/p2/out/t1clock.json | lnlam.1 | -9.604850949657664 | 2ede3d87d9199a56 | True |
+| s1_tight/prof/prof_tight.txt | hull of the angle on the last box, in [-3.43242,-3.43211] | 3.4321 | c55625ae0b1356a3 | True |
+| s1_tight/prof/prof_tight.txt | X0 | 10.2491 | c55625ae0b1356a3 | True |
+| s1_tight/README.md | k(0) in [1.53982063762, 1.53982063822] | 1.5398 | 1b08afb9077fe0fb | True |
+| s1_tight/README.md | D in [2.50080627654, 2.50080627668] | 2.5009 | 1b08afb9077fe0fb | True |
+| s1spec/step4/p2/out/h1slab/summary.json | alpha_abs_max | 0.00011738738414036986 | 657c751a03411e39 | True |
+| s1spec/step4/p2/out/t9_h1_clam_s180.json | sqrtLam_total_Wp | 2.283694843023718e-08 | ac2670ee3a4e45cc | True |
+| s1spec/step4/p2/out/t9_h1_clam_s180.json | Ybar_limit_H1 | 1.1252489218183113e-09 | ac2670ee3a4e45cc | True |
+| s1spec/step4/p2/out_v33/FINAL_manifest_v33.json | results.M9_H2_tightened_fU1.rows.0.bound | 3.658e-10 | 8bc47e83e370fec3 | True |
+| s1spec/step4/p2/out_v33/FINAL_manifest_v33.json | results.M9_H2_tightened_fU1.rows.1.bound | 1.777e-9 | 8bc47e83e370fec3 | True |
+| s1spec/step4/p2/out_v33/FINAL_manifest_v33.json | results.M9_H2_tightened_fU1.rows.2.bound | 1.665e-6 | 8bc47e83e370fec3 | True |
+| s1spec/step4/p2/out_v33/FINAL_manifest_v33.json | results.M9_H2f.rows.0.with_error | 3.136241956055503e-07 | 8bc47e83e370fec3 | True |
+| s1spec/step4/p2/out_v33/FINAL_manifest_v33.json | results.M9_H2f.rows.1.with_error | 1.0033298561582159e-06 | 8bc47e83e370fec3 | True |
+| s1spec/step4/p2/out_v33/FINAL_manifest_v33.json | results.M9_H2f.rows.2.with_error | 2.435022378793254e-06 | 8bc47e83e370fec3 | True |
+| s1spec/step4/p2/out/h1slab/summary.json | alpha_abs_max | 0.00011738738414036986 | 657c751a03411e39 | True |

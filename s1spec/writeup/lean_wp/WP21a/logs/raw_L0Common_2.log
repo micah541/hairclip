@@ -1,0 +1,38 @@
+== 2026-11-25T08:59:09-08:00 WP21a compile CWFlow/Hairclip/EI/L0Common.lean run 2
+sha256_start 7c1878dc20e2d437f793a8c8600480b8af175375f42f58d3cd9417a16ff7c005
+CWFlow.Hairclip.EI.L0Common	4172 modules	2893 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=24 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI/L0Common.lean:86:82: error: unsolved goals
+x1 x2 s n1 n2 t : ℝ
+hx1 : 0 ≤ x1
+hx2 : 0 ≤ x2
+hs : 0 ≤ s
+hn1 : 0 ≤ n1
+hn2 : 0 ≤ n2
+ht : 0 ≤ t
+h1 : x1 ≤ s * n1
+h2 : x2 ≤ s * n2 + t
+hN : n2 ≤ √(n1 ^ 2 + n2 ^ 2)
+hN2 : √(n1 ^ 2 + n2 ^ 2) ^ 2 = n1 ^ 2 + n2 ^ 2
+e1 : x1 ^ 2 ≤ (s * n1) ^ 2
+e2 : x2 ^ 2 ≤ (s * n2 + t) ^ 2
+e3 : s * t * n2 ≤ s * t * √(n1 ^ 2 + n2 ^ 2)
+⊢ s * √(√(n1 ^ 2 + n2 ^ 2) ^ 2) * t * 2 + s ^ 2 * √(√(n1 ^ 2 + n2 ^ 2) ^ 2) ^ 2 + t ^ 2 =
+    s * √(√(n1 ^ 2 + n2 ^ 2) ^ 2) * t * 2 + s ^ 2 * √(n1 ^ 2 + n2 ^ 2) ^ 2 + t ^ 2
+
+== CWFlow/Hairclip/EI/L0Common.lean: rc=1 killed=False time=20s lowest_commit=1838MB
+sha256_end 7c1878dc20e2d437f793a8c8600480b8af175375f42f58d3cd9417a16ff7c005
+== 2026-11-25T09:01:00-08:00 done

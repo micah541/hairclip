@@ -1,0 +1,24 @@
+CWFlow/Hairclip/E02S/NlAsm2.lean:33:55: error: `simp` made no progress
+CWFlow/Hairclip/E02S/NlAsm2.lean:68:2: error: Type mismatch
+  add_le_add_right (reg_cub h hlo hlh hhi hc hs) ?m.2260
+has type
+  ?m.2260 + ∫ (x : ℝ) in lo..hi, rho x * (1 / 2 * cfGen c (w x) (deriv w x) (iteratedDeriv 2 w x)) ≤
+    ?m.2260 + cubGen c (normsOf S w).A (normsOf S w).W1 (normsOf S w).B s0 s1
+but is expected to have type
+  (∫ (x : ℝ) in lo..hi, rho x * (1 / 2 * cfGen c (w x) (deriv w x) (iteratedDeriv 2 w x))) +
+      ∫ (x : ℝ) in lo..hi, nlQ C α w x ≤
+    cubGen c (normsOf S w).A (normsOf S w).W1 (normsOf S w).B s0 s1 + ∫ (x : ℝ) in lo..hi, nlQ C α w x
+CWFlow/Hairclip/E02S/NlAsm2.lean:108:42: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sFar, Matrix.cons_val_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.E02S.NlJ.NlHyp.core_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/NlAsm2.lean:188:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.NlJ.NlHyp.core_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.NlJ.NlHyp.core_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/NlAsm2.lean: rc=1 killed=False time=25s lowest_commit=14070MB

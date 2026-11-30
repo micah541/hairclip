@@ -1,0 +1,60 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/EI2/JoinL2.lean:61:46: warning: This simp argument is unused:
+  Pi.neg_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [iteratedDeriv_zero, L1Hair, a2H, a1H, e0H, ccH, commG, commL1, K3, K4, zj, gj, EI.c0x'_eq, c0p,
+    vOf, EIJoin.cS', Nat.reduceAdd, zero_add, iteratedDeriv_one, Nat.cast_ofNat, Nat.reduceSub, pow_one, Pi.add_apply,
+    Pi.mul_apply, Pi.sub_apply, Pi.pow_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI2/JoinL2.lean:156:13: error(lean.unknownIdentifier): Unknown identifier `ii_D2v_mul`
+CWFlow/Hairclip/EI2/JoinL2.lean:147:91: error: unsolved goals
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hr : EIReg D B w
+f0 f1 u : ℝ → ℝ
+h0 : ContinuousOn f0 (Icc xIR0 xOR1)
+h1 : ContinuousOn f1 (Icc xIR0 xOR1)
+hu : Measurable u
+hv :
+  Jet4 xIR0 xOR1 B (iteratedDeriv 0 (vOf w)) (iteratedDeriv 1 (vOf w)) (iteratedDeriv 2 (vOf w))
+    (iteratedDeriv 3 (vOf w)) (iteratedDeriv 4 (vOf w))
+c2 : ContinuousOn (iteratedDeriv 2 (vOf w)) (Icc xIR0 xOR1)
+c3 : ContinuousOn (iteratedDeriv 3 (vOf w)) (Icc xIR0 xOR1)
+cW : ContinuousOn wW (Icc xIR0 xOR1)
+cP1 : ContinuousOn dpsi (Icc xIR0 xOR1)
+cP2 : ContinuousOn psiP2 (Icc xIR0 xOR1)
+M : ℝ
+hM : ∀ x ∈ Icc xIR0 xOR1, x ∉ B → |u x| ≤ M
+iu : IntervalIntegrable u volume xIR0 xOR1
+c : ℝ → ℝ := fun x => -2 * dpsi x * iteratedDeriv 3 (vOf w) x + (dpsi x ^ 2 - psiP2 x) * iteratedDeriv 2 (vOf w) x
+cc : ContinuousOn c (Icc xIR0 xOR1)
+⊢ IntervalIntegrable (fun x => wW x * D2v w x * (f0 x + f1 x * u x)) volume xIR0 xOR1
+
+== CWFlow/Hairclip/EI2/JoinL2.lean: rc=1 killed=False time=20s lowest_commit=14669MB

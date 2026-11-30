@@ -1,0 +1,30 @@
+# 2026-11-24T18:58:05-08:00 compile CWFlow/Hairclip/Gauge/WP6Scratch.lean sha256=517b0da893b01adc4d671bc6e061382d57e7bfc83220cd0cccd7c04ff0a9a8b9
+# lint: CWFlow.Hairclip.Gauge.WP6Scratch	4132 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/Gauge/WP6Scratch.lean:3:37: error: mod_cast has type
+  ?m.13 ≤ ⊤
+but is expected to have type
+  5 ≤ ∞
+CWFlow/Hairclip/Gauge/WP6Scratch.lean:4:37: error: `simp` made no progress
+CWFlow/Hairclip/Gauge/WP6Scratch.lean:5:34: error: unsolved goals
+⊢ 5 ≤ ∞
+CWFlow/Hairclip/Gauge/WP6Scratch.lean:6:34: error(lean.unknownIdentifier): Unknown constant `ENat.LEInfty.out`
+CWFlow/Hairclip/Gauge/WP6Scratch.lean:13:46: error: Type mismatch
+  HasDerivAt.real_of_complex ?m.19
+has type
+  HasDerivAt (fun x => Complex.re (?m.16 ↑x)) (Complex.re ?m.17) ?m.18
+but is expected to have type
+  HasDerivAt (fun y => (f y).re) f'.re x
+CWFlow/Hairclip/Gauge/WP6Scratch.lean:16:2: error: Type mismatch: After simplification, term
+  HasFDerivAt.comp_hasDerivAt x (ContinuousLinearMap.hasFDerivAt Complex.reCLM) h
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (⇑Complex.reCLM ∘ f)
+    f'.re x
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun y => (f y).re) f'.re x
+
+== CWFlow/Hairclip/Gauge/WP6Scratch.lean: rc=1 killed=False time=20s lowest_commit=2338MB
+# end 2026-11-24T18:58:55-08:00 source sha256 at end=517b0da893b01adc4d671bc6e061382d57e7bfc83220cd0cccd7c04ff0a9a8b9

@@ -1,0 +1,26 @@
+== 2026-11-27T09:22:31-08:00 SAD1/PW0Pt.lean run 1
+sha256 start c9a6cf1b2c16d1b03f8763a6284510a8bab71f7984bcc8ded1920c2b475a2762
+CWFlow.Hairclip.SAD1.PW0Pt	4206 modules	2929 MB total	mathlib=1655 core=1062 aesop=71 CWFlow=60 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW0Pt.lean:96:25: error: Application type mismatch: The argument
+  h.box_ramp τ hτ (rexp s) hy
+has type
+  BoxAt B (1 / 20) (52 / 100) (1 / 50) (52 / 100) τ (rexp s)
+but is expected to have type
+  BoxAt B (5 / 100) ?m.42 ?m.43 ?m.44 τ (rexp s)
+in the application
+  amin_box (SAHypT.toReg h) hτ hs (h.box_ramp τ hτ (rexp s) hy)
+CWFlow/Hairclip/SAD1/PW0Pt.lean:99:25: error: Application type mismatch: The argument
+  h.box_core τ hτ (rexp s) hy
+has type
+  BoxAt B (11 / 100) (52 / 100) (1 / 50) (52 / 100) τ (rexp s)
+but is expected to have type
+  BoxAt B 0.11 ?m.42 ?m.43 ?m.44 τ (rexp s)
+in the application
+  amin_box (SAHypT.toReg h) hτ hs (h.box_core τ hτ (rexp s) hy)
+
+== CWFlow/Hairclip/SAD1/PW0Pt.lean: rc=1 killed=False time=160s lowest_commit=14824MB
+rc=0
+sha256 end c9a6cf1b2c16d1b03f8763a6284510a8bab71f7984bcc8ded1920c2b475a2762

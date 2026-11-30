@@ -1,0 +1,118 @@
+CWFlow/Hairclip/ModM/NlPairGam.lean:65:4: error: Type mismatch
+  ContDiffAt.comp (q0, g q0) ?m.233 hm
+has type
+  ContDiffAt ℝ ∞ (?m.229 ∘ fun p => (p.2, s p.1, r p.1)) (q0, g q0)
+but is expected to have type
+  ContDiffAt ℝ ∞ (Function.uncurry fun q c => Φ c (s q) (r q)) (q0, g q0)
+CWFlow/Hairclip/ModM/NlPairGam.lean:75:4: error: Type mismatch
+  ContDiffAt.comp (q0, s q0) ?m.221 hm
+has type
+  ContDiffAt ℝ ∞ (?m.217 ∘ fun p => (g p.1, p.2, r p.1)) (q0, s q0)
+but is expected to have type
+  ContDiffAt ℝ ∞ (Function.uncurry fun q s' => Φ (g q) s' (r q)) (q0, s q0)
+CWFlow/Hairclip/ModM/NlPairGam.lean:85:4: error: Type mismatch
+  ContDiffAt.comp (q0, r q0) ?m.221 hm
+has type
+  ContDiffAt ℝ ∞ (?m.217 ∘ fun p => (g p.1, s p.1, p.2)) (q0, r q0)
+but is expected to have type
+  ContDiffAt ℝ ∞ (Function.uncurry fun q r' => Φ (g q) (s q) r') (q0, r q0)
+CWFlow/Hairclip/ModM/NlPairGam.lean:205:56: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [vJ, vX, shift3, dirv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ModM/NlPairGam.lean:270:15: error: don't know how to synthesize implicit argument `s`
+  @ContinuousAt.continuousWithinAt ℝ ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun w => pd2 (fun s t => Phi0 (w, s, t)) i k 0 0) ∘ fun y => (Ψ y, vX S D α y)) ?m.511 x
+    (ContinuousAt.comp
+      (ContDiffAt.continuousAt
+        (pd2_cd
+          (cd_Phi0
+            (Eq.mpr
+              (id
+                (congrFun'
+                  (congrArg Ne
+                    (congr
+                      (congrArg alG
+                        (congrFun'
+                          (congrArg (Matrix.vecCons (S.k x))
+                            (congrArg (Matrix.vecCons (S.m x))
+                              (congrArg (Matrix.vecCons (S.p x))
+                                (congrArg (Matrix.vecCons (S.q x))
+                                  (congr (congrArg Matrix.vecCons (congrFun iteratedDeriv_zero x))
+                                    (congr
+                                      (congrArg Matrix.vecCons
+                                        (Eq.trans
+                                          (congrFun' (congrFun' (congrArg iteratedDeriv (Nat.one_mod 3)) (u0 D α)) x)
+                                          (congrFun iteratedDeriv_one x)))
+                                      (congrArg (Matrix.vecCons (iteratedDeriv 2 (u0 D α) x))
+                                        (congrArg (Matrix.vecCons (iteratedDeriv 3 (u0 D α) x))
+                                          (congrFun'
+                                            (congrArg Matrix.vecCons
+                                              (congrFun' (congrFun' (congrArg iteratedDeriv (Nat.mod_succ 4)) (u0 D α))
+                                                x))
+                                            ![])))))))))
+                          0))
+                      (congrFun'
+                        (congrArg (Matrix.vecCons (S.k x))
+                          (congrArg (Matrix.vecCons (S.m x))
+                            (congrArg (Matrix.vecCons (S.p x))
+                              (congrArg (Matrix.vecCons (S.q x))
+                                (congr (congrArg Matrix.vecCons (congrFun iteratedDeriv_zero x))
+                                  (congr
+                                    (congrArg Matrix.vecCons
+                                      (Eq.trans
+                                        (congrFun' (congrFun' (congrArg iteratedDeriv (Nat.one_mod 3)) (u0 D α)) x)
+                                        (congrFun iteratedDeriv_one x)))
+                                    (congrArg (Matrix.vecCons (iteratedDeriv 2 (u0 D α) x))
+                                      (congrArg (Matrix.vecCons (iteratedDeriv 3 (u0 D α) x))
+                                        (congrFun'
+                                          (congrArg Matrix.vecCons
+                                            (congrFun' (congrFun' (congrArg iteratedDeriv (Nat.mod_succ 4)) (u0 D α))
+                                              x))
+                                          ![])))))))))
+                        4)))
+                  0))
+              (Eq.mp (congrFun' (congrArg Ne (congrArg (alG (S.k x)) (congrFun iteratedDeriv_zero x))) 0) (hb x hx))))
+          i k))
+      (ContinuousAt.prodMk (cP x hx) (cont_vX S D α x)))
+context:
+S : Shrinker
+D : SlowData
+Bf : Finset ℝ
+C : E02C
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hf : F3Reg D Bf
+hT : NumE0T S D C
+hag : 6 * (1 - C.AG_MIN) < 1
+j : Fin 3
+α : ℝ
+hα : |α| ≤ 5e-4
+Ψ : ℝ → ℝ := ⋯
+h00 : 0 ≤ S.xChi0
+hsub : Icc S.xChi0 S.xChi1 ⊆ Icc 0 S.xChi1
+h61 : Icc 0 S.xChi1 ⊆ Ioo (-1) 61
+hΨ : ContDiffOn ℝ 3 (PsiI S D j) (Ioo (-1) 61)
+hal : ∀ x ∈ Icc S.xChi0 S.xChi1, ∀ z ∈ Ioo (-(1 / 40)) (1 / 40), alG (S.k x) (aV D α x 0 + z) ≠ 0
+hb : ∀ x ∈ Icc S.xChi0 S.xChi1, alG (S.k x) (aV D α x 0) ≠ 0
+hx61 : ∀ x ∈ Icc S.xChi0 S.xChi1, x ∈ Ioo (-1) 61
+cP : ∀ x ∈ Icc S.xChi0 S.xChi1, ContinuousAt Ψ x
+e0 :
+  ∀ x ∈ Icc S.xChi0 S.xChi1,
+    ∀ (i k : ℕ), pd2 (Q0 S D Ψ α x) i k 0 0 = pd2 (fun s t => Phi0 ((Ψ x, vX S D α x), s, t)) i k 0 0
+i k : ℕ
+x : ℝ
+hx : x ∈ Icc S.xChi0 S.xChi1
+⊢ Set ℝ
+CWFlow/Hairclip/ModM/NlPairGam.lean:270:9: error: failed to infer `have` declaration type
+'CWFlow.Hairclip.ModM.nlPair_of_modC3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairGam.lean:328:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.nlPair_of_modC3' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.nlPair_of_modC3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/NlPairGam.lean: rc=1 killed=False time=20s lowest_commit=14278MB

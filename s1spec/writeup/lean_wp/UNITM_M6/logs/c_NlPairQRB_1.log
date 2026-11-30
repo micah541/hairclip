@@ -1,0 +1,71 @@
+CWFlow/Hairclip/ModM/NlPairQRB.lean:100:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (fun x => c1 + 2 * c2 * id x) 0
+in the target expression
+  deriv (fun y => c1 + 2 * c2 * y) 0 = 2 * c2
+
+c0 c1 c2 : ℝ
+e : (deriv fun t => c0 + c1 * t + c2 * t ^ 2) = fun y => c1 + 2 * c2 * y
+h : HasDerivAt (fun x => c1 + 2 * c2 * id x) (2 * c2 * 1) 0
+⊢ deriv (fun y => c1 + 2 * c2 * y) 0 = 2 * c2
+CWFlow/Hairclip/ModM/NlPairQRB.lean:179:4: error: 'show' tactic failed, pattern
+  deriv (fun s => iteratedDeriv 0 (fun t => qc0 S D Ψ α x s t) 0) 0 = 0
+is not definitionally equal to target
+  pd2 (qc0 S D Ψ α x) 1 0 0 0 = 0
+CWFlow/Hairclip/ModM/NlPairQRB.lean:209:44: error: No goals to be solved
+CWFlow/Hairclip/ModM/NlPairQRB.lean:217:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv
+    (fun y =>
+      Ψ x *
+        ((fun x_1 => FX S x (shift3 (aV D α x) 0 x_1 0) - FX S x (aV D α x)) - fun t =>
+            0 * dFX S 0 x (aV D α x) + t * dFX S 1 x (aV D α x) + 0 * dFX S 2 x (aV D α x))
+          y)
+    0
+in the target expression
+  deriv
+      (fun t =>
+        Ψ x *
+          (FX S x (shift3 (aV D α x) 0 t 0) - FX S x (aV D α x) -
+            (0 * dFX S 0 x (aV D α x) + t * dFX S 1 x (aV D α x) + 0 * dFX S 2 x (aV D α x))))
+      0 =
+    0
+
+case v2
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+α x : ℝ
+h : QRHyp S D Ψ α x
+e1 : ∀ s ∈ Ioo (-(1 / 40)) (1 / 40), ∀ t ∈ Ioo (-(1 / 40)) (1 / 40), Q1 S D Ψ α x s t = qc1 S D Ψ α x s t
+e2 : ∀ s ∈ Ioo (-(1 / 40)) (1 / 40), ∀ t ∈ Ioo (-(1 / 40)) (1 / 40), Q2 S D Ψ α x s t = qc2 S D Ψ α x s t
+e0 : Q0 S D Ψ α x = qc0 S D Ψ α x
+ef :
+  (fun t => qc0 S D Ψ α x 0 t) = fun t =>
+    Ψ x *
+      (FX S x (shift3 (aV D α x) 0 t 0) - FX S x (aV D α x) -
+        (0 * dFX S 0 x (aV D α x) + t * dFX S 1 x (aV D α x) + 0 * dFX S 2 x (aV D α x)))
+hF : HasDerivAt (fun r => FX S x (shift3 (aV D α x) 0 r 0)) (dFX S 1 x (aV D α x)) 0
+hl :
+  HasDerivAt (fun t => 0 * dFX S 0 x (aV D α x) + t * dFX S 1 x (aV D α x) + 0 * dFX S 2 x (aV D α x))
+    (dFX S 1 x (aV D α x)) 0
+this :
+  HasDerivAt
+    (fun y =>
+      Ψ x *
+        ((fun x_1 => FX S x (shift3 (aV D α x) 0 x_1 0) - FX S x (aV D α x)) - fun t =>
+            0 * dFX S 0 x (aV D α x) + t * dFX S 1 x (aV D α x) + 0 * dFX S 2 x (aV D α x))
+          y)
+    (Ψ x * (dFX S 1 x (aV D α x) - dFX S 1 x (aV D α x))) 0
+⊢ deriv
+      (fun t =>
+        Ψ x *
+          (FX S x (shift3 (aV D α x) 0 t 0) - FX S x (aV D α x) -
+            (0 * dFX S 0 x (aV D α x) + t * dFX S 1 x (aV D α x) + 0 * dFX S 2 x (aV D α x))))
+      0 =
+    0
+'CWFlow.Hairclip.ModM.qrAt_of' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairQRB.lean:253:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.qrAt_of' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.qrAt_of' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/NlPairQRB.lean: rc=1 killed=False time=20s lowest_commit=14359MB

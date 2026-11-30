@@ -1,0 +1,52 @@
+CWFlow/Hairclip/ModM/NlPairPt.lean:41:22: error: unsolved goals
+f : ℝ → ℝ → ℝ
+r M z0 z1 : ℝ
+hs : Slices f r 3
+h0 : |z0| < r
+h1 : |z1| < r
+hM : ∀ (y0 y1 : ℝ), |y0| ≤ |z0| → |y1| ≤ |z1| → ∀ j ≤ 3, |pd2' f (3 - j) j y0 y1| ≤ M
+v0 : f 0 0 = 0
+v1 : pd2' f 1 0 0 0 = 0
+v2 : pd2' f 0 1 0 0 = 0
+e00 : pd2' f 0 0 0 0 = 0
+h :
+  |f z0 z1 -
+        (0 + 0 * z0 + pd2' f 2 0 0 0 * z0 ^ 2 / 2 + (0 + pd2' f 1 1 0 0 * z0) * z1 + pd2' f 0 2 0 0 * z1 ^ 2 / 2)| ≤
+    M * (|z0| ^ 3 / 6 + z0 ^ 2 / 2 * |z1| + |z0| * (z1 ^ 2 / 2) + |z1| ^ 3 / 6)
+hr : M * (|z0| ^ 3 / 6 + |z0| ^ 2 / 2 * |z1| + |z0| * (|z1| ^ 2 / 2) + |z1| ^ 3 / 6) = M * (|z0| + |z1|) ^ 3 / 6
+⊢ M * |z0| * z1 ^ 2 * (1 / 2) + M * |z0| ^ 3 * (1 / 6) + M * z0 ^ 2 * |z1| * (1 / 2) + M * |z1| ^ 3 * (1 / 6) = ?m.400
+CWFlow/Hairclip/ModM/NlPairPt.lean:36:4: warning: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial, Nat.cast_one, Nat.cast_mul, pow_zero,
+    pow_one, Nat.sub_zero, zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ModM/NlPairPt.lean:53:22: error: unsolved goals
+f : ℝ → ℝ → ℝ
+r M z0 z1 : ℝ
+hs : Slices f r 2
+h0 : |z0| < r
+h1 : |z1| < r
+hM : ∀ (y0 y1 : ℝ), |y0| ≤ |z0| → |y1| ≤ |z1| → ∀ j ≤ 2, |pd2' f (2 - j) j y0 y1| ≤ M
+v0 : f 0 0 = 0
+e00 : pd2' f 0 0 0 0 = 0
+h : |f z0 z1 - (0 + pd2' f 1 0 0 0 * z0 + pd2' f 0 1 0 0 * z1)| ≤ M * (z0 ^ 2 / 2 + |z0| * |z1| + z1 ^ 2 / 2)
+⊢ M * z0 ^ 2 * (1 / 2) + M * |z0| * |z1| + M * z1 ^ 2 * (1 / 2) = ?m.171
+CWFlow/Hairclip/ModM/NlPairPt.lean:50:4: warning: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial, Nat.cast_one, Nat.cast_mul, pow_zero,
+    pow_one, Nat.sub_zero, zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ModM/NlPairPt.lean:64:24: warning: Unused tactic linter: `ring_nf` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/ModM/NlPairPt.lean:64:24: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+
+== CWFlow/Hairclip/ModM/NlPairPt.lean: rc=1 killed=False time=20s lowest_commit=12618MB

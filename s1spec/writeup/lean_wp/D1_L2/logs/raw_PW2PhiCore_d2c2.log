@@ -1,0 +1,281 @@
+== 2026-11-28T08:06:50-08:00 SAD1/PW2PhiCore.lean run d2c2
+sha256 start a7d5196307c8debc398a8df89c33b18be5976721560fc074f609c2d3b729f69a
+CWFlow.Hairclip.SAD1.PW2PhiCore	4180 modules	2899 MB total	mathlib=1656 core=1062 aesop=71 batteries=50 CWFlow=28 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/SAD1/PW2PhiCore.lean:40:2: error: `ring_nf` made no progress on the goal
+CWFlow/Hairclip/SAD1/PW2PhiCore.lean:255:120: error: unsolved goals
+c ct ρ b22 sd sχ η : ℝ
+dWv : ℕ → ℝ
+X : Fin 4 → ℝ
+tab G : ℕ → ℝ
+z w d : ℝ → ℝ
+W : ChartW
+hc0 : xIR0 ≤ 13 + c
+hc1 : 29 + c ≤ xOR1
+htab : ∀ y ∈ Icc 14 28, ∀ m ≤ 3, NumD1.epsOmY y * y ^ (2 * ↑m - 1) / wW (y + ct) ≤ tab m
+hχi : IntervalIntegrable (fun σ => wW (σ + c) * W.χ 2 σ ^ 2) volume (14 - ws19) (28 + ws19)
+hχ : ∫ (σ : ℝ) in 14 - ws19..28 + ws19, wW (σ + c) * W.χ 2 σ ^ 2 ≤ X 2
+hd : ContDiffOn ℝ 3 d (Ioo 13 29)
+hdW : ∀ m ≤ 2, ∫ (σ : ℝ) in 14 - ws19..28 + ws19, wW (σ + c) * iteratedDeriv m d σ ^ 2 ≤ dWv m
+hw : ContDiffOn ℝ 4 w (Icc xIR0 xOR1)
+hη : 0 < η
+R : Set ℝ := Icc (14 - ws19) (28 + ws19)
+hG : ∀ i ≤ 3, ∀ σ ∈ R, 14 ≤ W.Y σ → |sDer i (fun σ' => (Step3.zeta (σ' + c))⁻¹) (log σ) - if i = 0 then 1 else 0| ≤ G i
+hcov : ∀ y ∈ Icc 14 28, ∃ σ ∈ R, W.Y σ = y
+hpt :
+  ∀ σ ∈ R,
+    HasDerivAt W.Y (W.dY σ) σ ∧
+      0 < W.dY σ ∧
+        ChartIdC c z w d W σ ∧
+          |W.Y σ - σ| ≤ eR ∧
+            |W.Y σ / (σ * W.dY σ) - 1| ≤ epsR ∧
+              (∀ m ≤ 3, W.dY σ * (σ / W.Y σ) ^ (2 * m) * wW (W.Y σ + ct) / wW (σ + c) ≤ 1 + ρ) ∧
+                |W.β22 σ| ≤ b22 ∧ |W.χ 2 σ| ≤ sχ ∧ |sDer 2 d (log σ)| ≤ sd
+hR : R = Icc (14 - ws19) (28 + ws19)
+hRO : R ⊆ Ioo 13 29
+hR0 : ∀ σ ∈ R, 0 < σ
+hYc : ContinuousOn W.Y (Icc (14 - ws19) (28 + ws19))
+hYm : StrictMonoOn W.Y (Icc (14 - ws19) (28 + ws19))
+σa : ℝ
+hσaR : σa ∈ R
+hYa : W.Y σa = 14
+σb : ℝ
+hσbR : σb ∈ R
+hYb : W.Y σb = 28
+hab : σa < σb
+hIcc : Icc σa σb ⊆ R
+hIoc : ∀ σ ∈ Ioc σa σb, σ ∈ R
+hY14 : ∀ σ ∈ Ioc σa σb, 14 < W.Y σ
+hY28 : ∀ σ ∈ Ioc σa σb, W.Y σ ≤ 28
+hYpos : ∀ σ ∈ Icc σa σb, 0 < W.Y σ
+hsub : ∀ σ ∈ Ioc σa σb, σ ∈ Ioo 13 29
+hσa_le : σa ≤ 14 + eR
+hσb_ge : 28 - eR ≤ σb
+hσb_le : σb ≤ 28 + eR
+hσa13 : 13 < σa
+hσb29 : σb < 29
+hσa0 : 0 < σa
+htab0 : ∀ m ≤ 3, 0 ≤ tab m
+hρ : 0 ≤ 1 + ρ
+hG0 : ∀ l ≤ 3, 0 ≤ G l
+hb22 : 0 ≤ b22
+hsχ : 0 ≤ sχ
+hsd : 0 ≤ sd
+μ : ℝ → ℝ := fun σ => NumD1.epsOmY (W.Y σ) * W.dY σ / W.Y σ
+hμdef : μ = fun σ => NumD1.epsOmY (W.Y σ) * W.dY σ / W.Y σ
+hFY : ∀ σ ∈ Ioc σa σb, 0 ≤ NumD1.epsOmY (W.Y σ)
+hμ : ∀ σ ∈ Ioc σa σb, 0 ≤ μ σ
+hμt : ∀ σ ∈ Ioc σa σb, ∀ m ≤ 3, μ σ * σ ^ (2 * m) ≤ (1 + ρ) * tab m * wW (σ + c)
+hxa : xIR0 ≤ σa + c
+hxb : σb + c ≤ xOR1
+V : ℕ → ℝ := fun m => VSq w m
+hV : V = fun m => VSq w m
+domV : ∀ j ≤ 3, Dom σa σb μ (fun σ => sDer j (fun σ' => vOf w (σ' + c)) (log σ)) (√(1 + ρ) * √(convBase tab V j))
+domP : ∀ i ≤ 3, Dom σa σb μ (fun σ => sDer i (fun σ' => deriv w (σ' + c)) (log σ)) (√(1 + ρ) * √(convK tab V G i))
+hdcont : ∀ m ≤ 3, ContinuousOn (fun σ => wW (σ + c) * iteratedDeriv m d σ ^ 2) R
+hRle : 14 - ws19 ≤ 28 + ws19
+domD : Dom σa σb μ (fun σ => sDer 2 d (log σ)) (√(1 + ρ) * √(convBase tab dWv 2))
+hX0 : 0 ≤ X 2
+domX : Dom σa σb μ (fun σ => W.χ 2 σ) (√(1 + ρ) * √(tab 0 * X 2))
+domB : Dom σa σb μ (fun σ => sDer 2 d (log σ) + W.χ 2 σ) (√(1 + ρ) * √(convBase tab dWv 2) + √(1 + ρ) * √(tab 0 * X 2))
+K2 : ℝ := (1 + ρ) * convK tab V G 2
+hK2 : K2 = (1 + ρ) * convK tab V G 2
+K3 : ℝ := (1 + ρ) * convK tab V G 3
+hK3 : K3 = (1 + ρ) * convK tab V G 3
+hK2n : 0 ≤ K2
+hK3n : 0 ≤ K3
+hN2 : (√(1 + ρ) * √(convK tab V G 2)) ^ 2 = K2
+hN3 : (√(1 + ρ) * √(convK tab V G 3)) ^ 2 = K3
+u : ℝ → ℝ := fun s => deriv w (rexp s + c)
+hu : u = fun s => deriv w (rexp s + c)
+O : Set ℝ := Ioo (log 13) (log 29)
+hO : O = Ioo (log 13) (log 29)
+hOo : IsOpen O
+huC : ContDiffOn ℝ 3 u O
+v : ℝ → ℝ := iteratedDeriv 2 u
+hv : v = iteratedDeriv 2 u
+v1 : ℝ → ℝ := iteratedDeriv 3 u
+hv1 : v1 = iteratedDeriv 3 u
+la : ℝ := log σa
+lb : ℝ := log σb
+hlab : la < lb
+hIO : Icc la lb ⊆ O
+Ξ : ℝ → ℝ := fun s => NumD1.epsOmY (rexp s)
+hΞ : Ξ = fun s => NumD1.epsOmY (rexp s)
+hΞc : Continuous Ξ
+Gf : ℝ → ℝ := fun s => √(Ξ s) * v s
+G1 : ℝ → ℝ := fun s => √(Ξ s) * (v1 s + -5 * Ξ s / (2 * Ξ s) * v s)
+hvc : ContinuousOn v (Icc la lb)
+hv1c : ContinuousOn v1 (Icc la lb)
+hGc : ContinuousOn Gf (Icc la lb)
+hq5 : ∀ (s : ℝ), -5 * Ξ s / (2 * Ξ s) = -5 / 2
+hG1c : ContinuousOn G1 (Icc la lb)
+dG : ∀ s ∈ Ioo la lb, HasDerivAt Gf (G1 s) s
+hPv : ∀ σ ∈ Icc σa σb, sDer 2 (fun σ' => deriv w (σ' + c)) (log σ) = v (log σ)
+ν : ℝ → ℝ := fun σ => NumD1.epsOmY σ / σ
+hν : ∀ σ ∈ Ioc σa σb, 0 ≤ ν σ ∧ ν σ ≤ (1 + kapP) * μ σ
+hkap : 0 ≤ 1 + kapP
+σ : ℝ
+hσ : σ ∈ Icc σa σb
+hσ0 : 0 < σ
+⊢ √(NumD1.epsOmY σ) ^ 2 * v (log σ) ^ 2 = v (log σ) ^ 2 * NumD1.epsOmY σ
+CWFlow/Hairclip/SAD1/PW2PhiCore.lean:265:51: error: unsolved goals
+c ct ρ b22 sd sχ η : ℝ
+dWv : ℕ → ℝ
+X : Fin 4 → ℝ
+tab G : ℕ → ℝ
+z w d : ℝ → ℝ
+W : ChartW
+hc0 : xIR0 ≤ 13 + c
+hc1 : 29 + c ≤ xOR1
+htab : ∀ y ∈ Icc 14 28, ∀ m ≤ 3, NumD1.epsOmY y * y ^ (2 * ↑m - 1) / wW (y + ct) ≤ tab m
+hχi : IntervalIntegrable (fun σ => wW (σ + c) * W.χ 2 σ ^ 2) volume (14 - ws19) (28 + ws19)
+hχ : ∫ (σ : ℝ) in 14 - ws19..28 + ws19, wW (σ + c) * W.χ 2 σ ^ 2 ≤ X 2
+hd : ContDiffOn ℝ 3 d (Ioo 13 29)
+hdW : ∀ m ≤ 2, ∫ (σ : ℝ) in 14 - ws19..28 + ws19, wW (σ + c) * iteratedDeriv m d σ ^ 2 ≤ dWv m
+hw : ContDiffOn ℝ 4 w (Icc xIR0 xOR1)
+hη : 0 < η
+R : Set ℝ := Icc (14 - ws19) (28 + ws19)
+hG : ∀ i ≤ 3, ∀ σ ∈ R, 14 ≤ W.Y σ → |sDer i (fun σ' => (Step3.zeta (σ' + c))⁻¹) (log σ) - if i = 0 then 1 else 0| ≤ G i
+hcov : ∀ y ∈ Icc 14 28, ∃ σ ∈ R, W.Y σ = y
+hpt :
+  ∀ σ ∈ R,
+    HasDerivAt W.Y (W.dY σ) σ ∧
+      0 < W.dY σ ∧
+        ChartIdC c z w d W σ ∧
+          |W.Y σ - σ| ≤ eR ∧
+            |W.Y σ / (σ * W.dY σ) - 1| ≤ epsR ∧
+              (∀ m ≤ 3, W.dY σ * (σ / W.Y σ) ^ (2 * m) * wW (W.Y σ + ct) / wW (σ + c) ≤ 1 + ρ) ∧
+                |W.β22 σ| ≤ b22 ∧ |W.χ 2 σ| ≤ sχ ∧ |sDer 2 d (log σ)| ≤ sd
+hR : R = Icc (14 - ws19) (28 + ws19)
+hRO : R ⊆ Ioo 13 29
+hR0 : ∀ σ ∈ R, 0 < σ
+hYc : ContinuousOn W.Y (Icc (14 - ws19) (28 + ws19))
+hYm : StrictMonoOn W.Y (Icc (14 - ws19) (28 + ws19))
+σa : ℝ
+hσaR : σa ∈ R
+hYa : W.Y σa = 14
+σb : ℝ
+hσbR : σb ∈ R
+hYb : W.Y σb = 28
+hab : σa < σb
+hIcc : Icc σa σb ⊆ R
+hIoc : ∀ σ ∈ Ioc σa σb, σ ∈ R
+hY14 : ∀ σ ∈ Ioc σa σb, 14 < W.Y σ
+hY28 : ∀ σ ∈ Ioc σa σb, W.Y σ ≤ 28
+hYpos : ∀ σ ∈ Icc σa σb, 0 < W.Y σ
+hsub : ∀ σ ∈ Ioc σa σb, σ ∈ Ioo 13 29
+hσa_le : σa ≤ 14 + eR
+hσb_ge : 28 - eR ≤ σb
+hσb_le : σb ≤ 28 + eR
+hσa13 : 13 < σa
+hσb29 : σb < 29
+hσa0 : 0 < σa
+htab0 : ∀ m ≤ 3, 0 ≤ tab m
+hρ : 0 ≤ 1 + ρ
+hG0 : ∀ l ≤ 3, 0 ≤ G l
+hb22 : 0 ≤ b22
+hsχ : 0 ≤ sχ
+hsd : 0 ≤ sd
+μ : ℝ → ℝ := fun σ => NumD1.epsOmY (W.Y σ) * W.dY σ / W.Y σ
+hμdef : μ = fun σ => NumD1.epsOmY (W.Y σ) * W.dY σ / W.Y σ
+hFY : ∀ σ ∈ Ioc σa σb, 0 ≤ NumD1.epsOmY (W.Y σ)
+hμ : ∀ σ ∈ Ioc σa σb, 0 ≤ μ σ
+hμt : ∀ σ ∈ Ioc σa σb, ∀ m ≤ 3, μ σ * σ ^ (2 * m) ≤ (1 + ρ) * tab m * wW (σ + c)
+hxa : xIR0 ≤ σa + c
+hxb : σb + c ≤ xOR1
+V : ℕ → ℝ := fun m => VSq w m
+hV : V = fun m => VSq w m
+domV : ∀ j ≤ 3, Dom σa σb μ (fun σ => sDer j (fun σ' => vOf w (σ' + c)) (log σ)) (√(1 + ρ) * √(convBase tab V j))
+domP : ∀ i ≤ 3, Dom σa σb μ (fun σ => sDer i (fun σ' => deriv w (σ' + c)) (log σ)) (√(1 + ρ) * √(convK tab V G i))
+hdcont : ∀ m ≤ 3, ContinuousOn (fun σ => wW (σ + c) * iteratedDeriv m d σ ^ 2) R
+hRle : 14 - ws19 ≤ 28 + ws19
+domD : Dom σa σb μ (fun σ => sDer 2 d (log σ)) (√(1 + ρ) * √(convBase tab dWv 2))
+hX0 : 0 ≤ X 2
+domX : Dom σa σb μ (fun σ => W.χ 2 σ) (√(1 + ρ) * √(tab 0 * X 2))
+domB : Dom σa σb μ (fun σ => sDer 2 d (log σ) + W.χ 2 σ) (√(1 + ρ) * √(convBase tab dWv 2) + √(1 + ρ) * √(tab 0 * X 2))
+K2 : ℝ := (1 + ρ) * convK tab V G 2
+hK2 : K2 = (1 + ρ) * convK tab V G 2
+K3 : ℝ := (1 + ρ) * convK tab V G 3
+hK3 : K3 = (1 + ρ) * convK tab V G 3
+hK2n : 0 ≤ K2
+hK3n : 0 ≤ K3
+hN2 : (√(1 + ρ) * √(convK tab V G 2)) ^ 2 = K2
+hN3 : (√(1 + ρ) * √(convK tab V G 3)) ^ 2 = K3
+u : ℝ → ℝ := fun s => deriv w (rexp s + c)
+hu : u = fun s => deriv w (rexp s + c)
+O : Set ℝ := Ioo (log 13) (log 29)
+hO : O = Ioo (log 13) (log 29)
+hOo : IsOpen O
+huC : ContDiffOn ℝ 3 u O
+v : ℝ → ℝ := iteratedDeriv 2 u
+hv : v = iteratedDeriv 2 u
+v1 : ℝ → ℝ := iteratedDeriv 3 u
+hv1 : v1 = iteratedDeriv 3 u
+la : ℝ := log σa
+lb : ℝ := log σb
+hlab : la < lb
+hIO : Icc la lb ⊆ O
+Ξ : ℝ → ℝ := fun s => NumD1.epsOmY (rexp s)
+hΞ : Ξ = fun s => NumD1.epsOmY (rexp s)
+hΞc : Continuous Ξ
+Gf : ℝ → ℝ := fun s => √(Ξ s) * v s
+G1 : ℝ → ℝ := fun s => √(Ξ s) * (v1 s + -5 * Ξ s / (2 * Ξ s) * v s)
+hvc : ContinuousOn v (Icc la lb)
+hv1c : ContinuousOn v1 (Icc la lb)
+hGc : ContinuousOn Gf (Icc la lb)
+hq5 : ∀ (s : ℝ), -5 * Ξ s / (2 * Ξ s) = -5 / 2
+hG1c : ContinuousOn G1 (Icc la lb)
+dG : ∀ s ∈ Ioo la lb, HasDerivAt Gf (G1 s) s
+hPv : ∀ σ ∈ Icc σa σb, sDer 2 (fun σ' => deriv w (σ' + c)) (log σ) = v (log σ)
+ν : ℝ → ℝ := fun σ => NumD1.epsOmY σ / σ
+hν : ∀ σ ∈ Ioc σa σb, 0 ≤ ν σ ∧ ν σ ≤ (1 + kapP) * μ σ
+hkap : 0 ≤ 1 + kapP
+hsubG : ∫ (s : ℝ) in la..lb, Gf s ^ 2 = ∫ (σ : ℝ) in σa..σb, ν σ * sDer 2 (fun σ' => deriv w (σ' + c)) (log σ) ^ 2
+hB0 : ∫ (s : ℝ) in la..lb, Gf s ^ 2 ≤ (1 + kapP) * K2
+s : ℝ
+h0 : 0 < NumD1.epsOmY (rexp s)
+⊢ NumD1.epsOmY (rexp s) ≤ Ξ s
+CWFlow/Hairclip/SAD1/PW2PhiCore.lean:353:13: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/SAD1/PW2PhiCore.lean:365:4: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/SAD1/PW2PhiCore.lean:64:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/SAD1/PW2PhiCore.lean:260:31: warning: This simp argument is unused:
+  Real.sq_sqrt (epsOm_exp_pos _).le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Gf, ν, mul_pow, Real.exp_log hσ0, Ξ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW2PhiCore.lean:345:15: warning: This simp argument is unused:
+  show ((2 : Fin 4) : ℕ) = 2 from rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [betaF_20, betaF_21, betaF_22, zero_mul, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.Step3.SA.D1.PW2.D2.cube_core' does not depend on any axioms
+CWFlow/Hairclip/SAD1/PW2PhiCore.lean:378:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D2.cube_core' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D2.cube_core' does not depend on any axioms
+
+== CWFlow/Hairclip/SAD1/PW2PhiCore.lean: rc=1 killed=False time=40s lowest_commit=14119MB
+rc=0
+sha256 end a7d5196307c8debc398a8df89c33b18be5976721560fc074f609c2d3b729f69a

@@ -1,0 +1,129 @@
+CWFlow/Hairclip/ModM/NlPairQRC.lean:28:76: error: Application type mismatch: The argument
+  j
+has type
+  ℕ
+but is expected to have type
+  Fin 5
+in the application
+  aV D α y j
+CWFlow/Hairclip/ModM/NlPairQRC.lean:28:90: error: Type mismatch
+  j + 1
+has type
+  ℕ
+but is expected to have type
+  Fin 5
+CWFlow/Hairclip/ModM/NlPairQRC.lean:35:11: error(lean.invalidField): Invalid field `prod`: The environment does not contain `HasFDerivAtFilter.prod`, so it is not possible to project the field `prod` from an expression
+  h0
+of type
+  HasFDerivAtFilter Ψ (ContinuousLinearMap.toSpanSingleton ℝ (deriv Ψ y)) (𝓝 y ×ˢ pure y)
+CWFlow/Hairclip/ModM/NlPairQRC.lean:42:36: error(lean.invalidField): Invalid field `prod`: The environment does not contain `HasFDerivAtFilter.prod`, so it is not possible to project the field `prod` from an expression
+  hasDerivAt_cY S D hΨ α hy
+of type
+  HasFDerivAtFilter (cY S D Ψ α) (ContinuousLinearMap.toSpanSingleton ℝ (cYd S D Ψ α y)) (𝓝 y ×ˢ pure y)
+CWFlow/Hairclip/ModM/NlPairQRC.lean:46:30: error: Type mismatch
+  fun y => (fun h => ?m.20) ⋯
+has type
+  (y : ℝ) → ?m.39 y ⋯
+but is expected to have type
+  Continuous S.k
+CWFlow/Hairclip/ModM/NlPairQRC.lean:47:32: error: `simp` made no progress
+CWFlow/Hairclip/ModM/NlPairQRC.lean:164:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.ev_ball`:
+  hΨ
+  hx
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hΨ hx in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairQRC.lean:263:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.isOpen_Box2`:
+  hΨ
+  hx
+  hal
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hΨ hx hal in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairQRC.lean:269:9: error: don't know how to synthesize implicit argument `f`
+  @ContDiffAt.congr_of_eventuallyEq ℝ DenselyNormedField.toNontriviallyNormedField (ℝ × ℝ) Prod.normedAddCommGroup
+    Prod.normedSpace ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace (G1 S D ?m.81 α x)
+    (fun p => qc1 S D Ψ α x p.1 p.2) z ∞ (cd_G1 S D hal hz) ?m.97
+context:
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+hΨ : ContDiffOn ℝ 3 Ψ (Ioo (-1) 61)
+α x : ℝ
+hx : x ∈ Ioo (-1) 61
+hal : ∀ z ∈ Ioo (-(1 / 40)) (1 / 40), alG (S.k x) (aV D α x 0 + z) ≠ 0
+z : ℝ × ℝ
+hz : z ∈ Box2
+⊢ ℝ × ℝ → ℝ
+CWFlow/Hairclip/ModM/NlPairQRC.lean:269:10: error: don't know how to synthesize implicit argument `Ψ`
+  @cd_G1 S D ?m.81 α x hal z hz
+context:
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+hΨ : ContDiffOn ℝ 3 Ψ (Ioo (-1) 61)
+α x : ℝ
+hx : x ∈ Ioo (-1) 61
+hal : ∀ z ∈ Ioo (-(1 / 40)) (1 / 40), alG (S.k x) (aV D α x 0 + z) ≠ 0
+z : ℝ × ℝ
+hz : z ∈ Box2
+⊢ ℝ → ℝ
+CWFlow/Hairclip/ModM/NlPairQRC.lean:268:65: error: unsolved goals
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+hΨ : ContDiffOn ℝ 3 Ψ (Ioo (-1) 61)
+α x : ℝ
+hx : x ∈ Ioo (-1) 61
+hal : ∀ z ∈ Ioo (-(1 / 40)) (1 / 40), alG (S.k x) (aV D α x 0 + z) ≠ 0
+z : ℝ × ℝ
+hz : z ∈ Box2
+⊢ ContDiffAt ℝ ∞ (fun p => qc1 S D Ψ α x p.1 p.2) z
+CWFlow/Hairclip/ModM/NlPairQRC.lean:274:9: error: don't know how to synthesize implicit argument `f`
+  @ContDiffAt.congr_of_eventuallyEq ℝ DenselyNormedField.toNontriviallyNormedField (ℝ × ℝ) Prod.normedAddCommGroup
+    Prod.normedSpace ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace (G2 S D ?m.81 α x)
+    (fun p => qc2 S D Ψ α x p.1 p.2) z ∞ (cd_G2 S D hal hz) ?m.97
+context:
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+hΨ : ContDiffOn ℝ 3 Ψ (Ioo (-1) 61)
+α x : ℝ
+hx : x ∈ Ioo (-1) 61
+hal : ∀ z ∈ Ioo (-(1 / 40)) (1 / 40), alG (S.k x) (aV D α x 0 + z) ≠ 0
+z : ℝ × ℝ
+hz : z ∈ Box2
+⊢ ℝ × ℝ → ℝ
+CWFlow/Hairclip/ModM/NlPairQRC.lean:274:10: error: don't know how to synthesize implicit argument `Ψ`
+  @cd_G2 S D ?m.81 α x hal z hz
+context:
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+hΨ : ContDiffOn ℝ 3 Ψ (Ioo (-1) 61)
+α x : ℝ
+hx : x ∈ Ioo (-1) 61
+hal : ∀ z ∈ Ioo (-(1 / 40)) (1 / 40), alG (S.k x) (aV D α x 0 + z) ≠ 0
+z : ℝ × ℝ
+hz : z ∈ Box2
+⊢ ℝ → ℝ
+CWFlow/Hairclip/ModM/NlPairQRC.lean:273:65: error: unsolved goals
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+hΨ : ContDiffOn ℝ 3 Ψ (Ioo (-1) 61)
+α x : ℝ
+hx : x ∈ Ioo (-1) 61
+hal : ∀ z ∈ Ioo (-(1 / 40)) (1 / 40), alG (S.k x) (aV D α x 0 + z) ≠ 0
+z : ℝ × ℝ
+hz : z ∈ Box2
+⊢ ContDiffAt ℝ ∞ (fun p => qc2 S D Ψ α x p.1 p.2) z
+'CWFlow.Hairclip.ModM.qrAlg_hair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairQRC.lean:308:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.qrAlg_hair' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.qrAlg_hair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/NlPairQRC.lean: rc=1 killed=False time=20s lowest_commit=14308MB

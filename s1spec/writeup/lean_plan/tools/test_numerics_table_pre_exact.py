@@ -1,0 +1,180 @@
+"""Unit tests for numerics_table.py (python3 test_numerics_table.py, or numerics_table.py --selftest)."""
+import json, os, sys, tempfile, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numerics_table as n
+
+
+def chk(body, decl, leanfile=None, field=None):
+    return n.check_tag_text(body, decl, leanfile, field)
+
+
+class Synthetic(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.old = n.ROOT
+        n.ROOT = self.tmp
+        json.dump({'a': {'1.5e-4': {'sup': 2.14039e-07}}, 'iv': [{'arb': '[1.5 +/- 0.25]', 'double': 1.5}],
+                   'lo': [{'arb': '[2.0 +/- 0.5]', 'bound': 'lo'}], 'tri': {'c': 1, 'd': 2.5, 'e': 3.25},
+                   'constants': {'K': {'dir': 'up', 'raw': 0.5, 'value': 0.5000000000000001}}},
+                  open(os.path.join(self.tmp, 'c.json'), 'w'))
+        open(os.path.join(self.tmp, 't.txt'), 'w').write('hdr\nD in [2.5, 2.75]\nEND\n')
+
+    def tearDown(self):
+        n.ROOT = self.old
+
+    def test_greedy_key_with_dots(self):
+        r = chk('file=c.json key=a.1.5e-4.sup raw=2.14039e-07 lit=1e-6 dir=up kind=c', 'F : x ≤ 1e-6')[0]
+        self.assertEqual(r['status'], 'OK', r['msg'])
+
+    def test_upper_ok_and_fail(self):
+        self.assertEqual(chk('file=c.json key=tri.d raw=2.5 lit=2.5 dir=up kind=c', 'F : x ≤ 2.5')[0]['status'], 'OK')
+        r = chk('file=c.json key=tri.d raw=2.5 lit=2.4 dir=up kind=c', 'F : x ≤ 2.4')[0]
+        self.assertEqual(r['status'], 'FAIL')
+
+    def test_lower_direction(self):
+        self.assertEqual(chk('file=c.json key=tri.d raw=2.5 lit=2.4 dir=down kind=c', 'F : (2.4 : ℝ) ≤ x')[0]['status'], 'OK')
+        self.assertEqual(chk('file=c.json key=tri.d raw=2.5 lit=2.6 dir=down kind=c', 'F : (2.6 : ℝ) ≤ x')[0]['status'], 'FAIL')
+
+    def test_interval_safe_endpoint(self):  # [1.5 +/- .25]: hi = 1.75
+        self.assertEqual(chk('file=c.json key=iv.0 raw=1.5 lit=1.75 dir=up kind=c', 'F : x ≤ 1.75')[0]['status'], 'OK')
+        self.assertEqual(chk('file=c.json key=iv.0 raw=1.5 lit=1.6 dir=up kind=c', 'F : x ≤ 1.6')[0]['status'], 'FAIL')
+        self.assertEqual(chk('file=c.json key=iv[0] raw=1.5 lit=1.25 dir=down kind=c', 'F : (1.25:ℝ) ≤ x')[0]['status'], 'OK')
+
+    def test_certificate_bound_direction_conflict(self):
+        r = chk('file=c.json key=lo.0 raw=2.0 lit=1.0 dir=up kind=c', 'F : x ≤ 1.0')[0]
+        self.assertEqual(r['status'], 'FAIL')
+        self.assertIn('certificate dir', r['msg'])
+
+    def test_tuple(self):
+        r = chk('file=c.json key=tri.{c,d,e} raw=(1,2.5,3.25) lit=(1,2.6,3.25) dir=up kind=c',
+                'F : Q (1) 1 2.6 3.25')[0]
+        self.assertEqual(r['status'], 'OK', r['msg'])
+        r = chk('file=c.json key=tri.{c,d,e} raw=(1,2.5,3.25) lit=(1,2.6,3.0) dir=up kind=c',
+                'F : Q 1 2.6 3.0')[0]
+        self.assertEqual(r['status'], 'FAIL')
+
+    def test_lit_must_occur_in_declaration(self):
+        r = chk('file=c.json key=tri.d raw=2.5 lit=2.7 dir=up kind=c', 'F : x ≤ 2.6')[0]
+        self.assertEqual(r['status'], 'FAIL')
+
+    def test_recorded_raw_must_match_certificate(self):
+        r = chk('file=c.json key=tri.d raw=2.0 lit=2.6 dir=up kind=c', 'F : x ≤ 2.6')[0]
+        self.assertEqual(r['status'], 'FAIL')
+
+    def test_regex_key_text_file(self):
+        r = chk('file=t.txt key="re:D in \\[[^,]*, ([^\\]]*)\\]" raw=2.75 lit=2.8 dir=up kind=c', 'F : S.D ≤ 2.8')[0]
+        self.assertEqual(r['status'], 'OK', r['msg'])
+        r = chk('file=t.txt key="-re:D in \\[([^,]*)," raw=-2.5 lit=-2.6 dir=down kind=c', 'F : (-2.6:ℝ) ≤ x')[0]
+        self.assertEqual(r['status'], 'OK', r['msg'])
+
+    def test_missing_file_unreadable(self):
+        self.assertEqual(chk('file=nope.json key=a raw=1 lit=1 dir=up kind=c', 'F : x ≤ 1')[0]['status'], 'UNREADABLE')
+        self.assertEqual(chk('file=c.json key=zzz raw=1 lit=1 dir=up kind=c', 'F : x ≤ 1')[0]['status'], 'UNREADABLE')
+
+    def test_legacy_inference(self):
+        r = chk('c.json key=tri.d value=2.6 kind=c', 'F : x ≤ 2.6')[0]
+        self.assertEqual((r['status'], r['dir']), ('OK', 'up'))
+        self.assertTrue(r['legacy'])
+        r = chk('c.json key=tri.d value=2.4 kind=c', 'F : (2.4 : ℝ) ≤ x')[0]
+        self.assertEqual((r['status'], r['dir']), ('OK', 'down'))
+        r = chk('c.json key=tri.d value=2.4 kind=c', 'F : x ≤ 2.4')[0]
+        self.assertEqual(r['status'], 'FAIL')
+
+    def test_composite_direction_not_guessed(self):
+        r = chk('c.json key=tri.d value=2.5 kind=a', 'T : (1.27 : ℝ) * 2.5 ≤ 3.5')[0]
+        self.assertEqual(r['status'], 'UNREADABLE')
+
+    def test_prose_tag_ignored(self):
+        self.assertEqual(n.parse_tag('<file under /home/claude> key=<json key path> value=<x>')[0], [])
+
+
+class ExactDoubleAndDefs(unittest.TestCase):
+    """RC1 S-2 (exact binary doubles) and E-3 (literal in a separate def)."""
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.old = n.ROOT
+        n.ROOT = self.tmp
+        # 0.1 is the double 0.1000000000000000055511151231257827...; 2.14039e-07 text is BELOW its double here
+        json.dump({'x': 0.1, 'y': 2.14039e-07, 'env': {'S': '0.0153'},
+                   'sup': {'[0,1]': {'-m': -0.5, 'e': 1.5}, '[1,2]': {'-m': -0.25, 'e': 2.5}}, 'k': 0.5},
+                  open(os.path.join(self.tmp, 'c.json'), 'w'))
+        d = os.path.join(self.tmp, 'lean'); os.makedirs(d)
+        self.lf = os.path.join(d, 'N.lean')
+        open(self.lf, 'w').write('def eiC : EIC where\n  FA := 0.6  -- FA\n  FB := 0.7000000000000001\n')
+        n._defcache.clear()
+
+    def tearDown(self):
+        n.ROOT = self.old
+        n._defcache.clear()
+
+    def test_subulp_below_double_fails(self):
+        # 0.1 as text is below the double 0.1000000000000000055...: up-bound lit 0.1 must FAIL (text compare said OK)
+        r = chk('file=c.json key=x raw=0.1 lit=0.1 dir=up kind=c', 'F : x ≤ 0.1')[0]
+        self.assertEqual(r['status'], 'FAIL', r['msg'])
+        # outward next decimal digits OK
+        r = chk('file=c.json key=x raw=0.1 lit=0.10000000000000002 dir=up kind=c', 'F : x ≤ 0.10000000000000002')[0]
+        self.assertEqual(r['status'], 'OK', r['msg'])
+        # lower bound with the same text is safe
+        r = chk('file=c.json key=x raw=0.1 lit=0.1 dir=down kind=c', 'F : (0.1:ℝ) ≤ x')[0]
+        self.assertEqual(r['status'], 'OK', r['msg'])
+
+    def test_s2_case_abar(self):  # shape of RC1 S-2: 2.14039e-07 (double) vs lit 2.14039e-7 (same text)
+        v = n.ExactFr('2.14039e-07')
+        self.assertNotEqual(v, n.Fr('2.14039e-7'))
+        up = chk('file=c.json key=y raw=2.14039e-07 lit=2.14039e-7 dir=up kind=c', 'F : x ≤ 2.14039e-7')[0]
+        self.assertEqual(up['status'], 'FAIL' if v > n.Fr('2.14039e-7') else 'OK')
+        self.assertEqual(chk('file=c.json key=y raw=2.14039e-07 lit=2.1403900000000003e-7 dir=up kind=c',
+                             'F : x ≤ 2.1403900000000003e-7')[0]['status'], 'OK')
+
+    def test_literal_through_def(self):
+        t = 'file=c.json key=k raw=0.5 lit=%s dir=up kind=c'
+        decl = 'FA : f x ≤ C.FA'
+        self.assertEqual(chk(t % '0.6', decl, self.lf, 'FA')[0]['status'], 'OK')
+        r = chk(t % '0.8', decl, self.lf, 'FA')[0]          # not the def's literal
+        self.assertEqual(r['status'], 'FAIL'); self.assertIn('does not occur', r['msg'])
+        r = chk('file=c.json key=k raw=0.5 lit=0.7000000000000001 dir=up kind=c', decl, self.lf, 'FA')[0]
+        self.assertEqual(r['status'], 'FAIL')                # FB's literal, but the declaration does not use C.FB
+        r = chk('file=c.json key=k raw=0.5 lit=0.7000000000000001 dir=up kind=c', 'FA : f x ≤ C.FB', self.lf, 'FA')[0]
+        self.assertEqual(r['status'], 'OK', r['msg'])
+        # literal found in the def but on the wrong side of the certificate: the value check still fails
+        r = chk('file=c.json key=k raw=0.5 lit=0.6 dir=down kind=c', decl, self.lf, 'FA')[0]
+        self.assertEqual(r['status'], 'FAIL'); self.assertIn('lit 0.6 >', r['msg'])
+
+    def test_special_keys(self):
+        r = chk('file=c.json key="sup/*/%2Dm (min over regions of -value)" raw=0.25 lit=0.25 dir=down kind=c', 'F : (0.25:ℝ) ≤ m')[0]
+        self.assertEqual(r['status'], 'OK', r['msg'])
+        r = chk('file=c.json key=sup/*/e raw=2.5 lit=2.5 dir=up kind=c', 'F : e ≤ 2.5')[0]
+        self.assertEqual(r['status'], 'OK', r['msg'])
+        r = chk('file=c.json key=env/S raw=0.0153 lit=0.0153 dir=exact kind=input', 'F : S = 0.0153')[0]
+        self.assertEqual(r['status'], 'OK', r['msg'])
+        r = chk('file=c.json key=env/S raw=0.0153 lit=0.0154 dir=exact kind=input', 'F : S = 0.0154')[0]
+        self.assertEqual(r['status'], 'FAIL')
+
+
+class RealCerts(unittest.TestCase):
+    """A few tags against the real certificate files (skipped if the tree is absent)."""
+    def setUp(self):
+        if not os.path.isfile('/home/claude/s1spec/step4/p2/out/h1slab/summary.json'):
+            self.skipTest('proof tree absent')
+
+    def test_h1_alpha_up_ok_and_too_small_fails(self):
+        b = 'file=s1spec/step4/p2/out/h1slab/summary.json key=alpha_abs_max raw=0.00011738738414036986 lit=%s dir=up kind=d'
+        self.assertEqual(chk(b % '1.1739e-4', 'N : |alpha| ≤ 1.1739e-4')[0]['status'], 'OK')
+        self.assertEqual(chk(b % '1.1738e-4', 'N : |alpha| ≤ 1.1738e-4')[0]['status'], 'FAIL')
+
+    def test_interval_object_real(self):
+        b = ('file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.gp[0] '
+             'raw=0.242926424882122 lit=0.242926424882122 dir=down kind=c')
+        r = chk(b, 'gp_ge : (0.242926424882122 : ℝ) ≤ gp')[0]
+        self.assertEqual(r['status'], 'FAIL')  # lower endpoint is 0.242926424882122 - 2.13e-16: lit is above it
+        b = b.replace('lit=0.242926424882122', 'lit=0.2429264248821')
+        self.assertEqual(chk(b, 'gp_ge : (0.2429264248821 : ℝ) ≤ gp')[0]['status'], 'OK')
+
+    def test_prof_tight_last_box_turning(self):
+        b = ('file=s1_tight/prof/prof_tight.txt key="-re:^(?:\\S+ ){22}(\\S+)\\s*\\nEND\\s*\\Z" '
+             'raw=3.4321117641018279 lit=3.4321 dir=down kind=c')
+        self.assertEqual(chk(b, 'turning_ge : (3.4321 : ℝ) ≤ |S.turning S.X0|')[0]['status'], 'OK')
+
+
+if __name__ == '__main__':
+    unittest.main()

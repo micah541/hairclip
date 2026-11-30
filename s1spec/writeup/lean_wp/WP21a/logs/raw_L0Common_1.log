@@ -1,0 +1,26 @@
+== 2026-11-25T08:58:38-08:00 WP21a compile CWFlow/Hairclip/EI/L0Common.lean run 1
+sha256_start 1ff30b53732e170138c1056bd46f2e7fb2f5092deed5a6836cad9ac7a21ca1f3
+CWFlow.Hairclip.EI.L0Common	4172 modules	2893 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=24 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/EI/L0Common.lean:84:2: error: linarith failed to find a contradiction
+x1 x2 s n1 n2 t : ℝ
+hx1 : 0 ≤ x1
+hx2 : 0 ≤ x2
+hs : 0 ≤ s
+hn1 : 0 ≤ n1
+hn2 : 0 ≤ n2
+ht : 0 ≤ t
+h1 : x1 ≤ s * n1
+h2 : x2 ≤ s * n2 + t
+hN : n2 ≤ √(n1 ^ 2 + n2 ^ 2)
+hN2 : √(n1 ^ 2 + n2 ^ 2) ^ 2 = n1 ^ 2 + n2 ^ 2
+e1 : x1 ^ 2 ≤ (s * n1) ^ 2
+e2 : x2 ^ 2 ≤ (s * n2 + t) ^ 2
+a✝ : (s * √(n1 ^ 2 + n2 ^ 2) + t) ^ 2 < x1 ^ 2 + x2 ^ 2
+⊢ False
+failed
+
+== CWFlow/Hairclip/EI/L0Common.lean: rc=1 killed=False time=20s lowest_commit=1915MB
+sha256_end 1ff30b53732e170138c1056bd46f2e7fb2f5092deed5a6836cad9ac7a21ca1f3
+== 2026-11-25T08:58:58-08:00 done

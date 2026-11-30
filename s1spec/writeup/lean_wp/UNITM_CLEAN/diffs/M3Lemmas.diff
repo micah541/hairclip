@@ -1,0 +1,19 @@
+--- /home/claude/s1spec/writeup/lean_wp/UNITM_CLEAN/pre/M3Lemmas.lean	2026-11-29 14:33:40.902599800 -0800
++++ M3Lemmas.lean	2026-11-29 15:56:33.237862200 -0800
+@@ -1,4 +1,5 @@
+ import CWFlow.Hairclip.ModM.E02Block
++import CWFlow.Hairclip.ModM.FFDerive
+ 
+ /-!
+ # Unit M (M3): common lemmas for the hair `E0_mod`, `E2_mod` proofs
+@@ -86,10 +87,6 @@
+ 
+ variable {S : Shrinker}
+ 
+-theorem ga_abs {b : ℝ} {f : ℝ → ℝ} (hf : GA b f) : GA b fun x => |f x| := by
+-  obtain ⟨hm, M, hM⟩ := hf
+-  exact ⟨by simpa [Real.norm_eq_abs] using hm.norm, M, by filter_upwards [hM] with x hx; rwa [abs_abs]⟩
+-
+ theorem nrm_eq_wl2 (f : ℝ → ℝ) : nrm S f = wl2 rho 0 S.xChi1 f := rfl
+ 
+ theorem nrm_nonneg' (f : ℝ → ℝ) : 0 ≤ nrm S f := Real.sqrt_nonneg _

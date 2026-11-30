@@ -1,0 +1,59 @@
+== 2026-11-28T08:10:55-08:00 SAD1/PW2S33Cut.lean run g
+sha256 start 68dfc10b8cf3a7cc56937a1848009710e0e5aabd49bde4de1d393704bd430dc7
+CWFlow.Hairclip.SAD1.PW2S33Cut	4247 modules	2965 MB total	mathlib=1665 core=1062 CWFlow=86 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/SAD1/PW2S33Cut.lean:47:91: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW2S33Cut.lean:53:56: error: unsolved goals
+s : ℝ
+a : HasDerivAt (fun x => 1 - (sstep ∘ Cut.tout) x) (-(sstep1 (Cut.tout s) * (1 / log 2))) s
+b : HasDerivAt (-fun x => (sstep1 ∘ Cut.tout) x / log 2) (-(sstep2 (Cut.tout s) * (1 / log 2) / log 2)) s
+this :
+  HasDerivAt ((fun y => 2 * (1 - (sstep ∘ Cut.tout) y)) * -fun x => (sstep1 ∘ Cut.tout) x / log 2)
+    (2 * -(sstep1 (Cut.tout s) * (1 / log 2)) * (-fun x => (sstep1 ∘ Cut.tout) x / log 2) s +
+      2 * (1 - (sstep ∘ Cut.tout) s) * -(sstep2 (Cut.tout s) * (1 / log 2) / log 2))
+    s
+⊢ -(sstep1 (Cut.tout s) * log 2 * (-fun x => sstep1 (Cut.tout x) * (log 2)⁻¹) s) +
+        sstep (Cut.tout s) * sstep2 (Cut.tout s) -
+      sstep2 (Cut.tout s) =
+    sstep1 (Cut.tout s) ^ 2 + sstep (Cut.tout s) * sstep2 (Cut.tout s) - sstep2 (Cut.tout s)
+CWFlow/Hairclip/SAD1/PW2S33Cut.lean:175:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Cut.tout s
+in the target expression
+  K0 s * E ^ 2 ≤ 39099510203431e-22
+
+hN2 : NumD1L2.NumD1L2
+s : ℝ
+h1 : l350 ≤ s
+h2 : s ≤ hi
+t : ℝ := Cut.tout s
+ht : t = Cut.tout s
+hL : 0 < log 2
+t0 : 0 ≤ t
+t1 : t ≤ 1
+E : ℝ :=
+  2 * 900 * t ^ 4 * (1 - t) / ((1 + 3 * t + 6 * t ^ 2) * log 2 ^ 2) - 2 * sPoly2 t / log 2 ^ 2 + 10 * sPoly1 t / log 2
+hE :
+  E =
+    2 * 900 * t ^ 4 * (1 - t) / ((1 + 3 * t + 6 * t ^ 2) * log 2 ^ 2) - 2 * sPoly2 t / log 2 ^ 2 + 10 * sPoly1 t / log 2
+hS : K0 s * E ^ 2 ≤ 39099510203431e-22
+⊢ |Fd2 s| ≤ WsO * √HSl * √(Th s)
+'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.Fd2_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2S33Cut.lean:263:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.Fd2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.Fd2_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2S33Cut.lean: rc=1 killed=False time=20s lowest_commit=14053MB
+rc=0
+sha256 end 68dfc10b8cf3a7cc56937a1848009710e0e5aabd49bde4de1d393704bd430dc7

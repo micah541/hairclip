@@ -1,0 +1,130 @@
+# 2026-11-25T06:10:01-08:00 compile CWFlow/Hairclip/Lift/WindowRoot.lean sha256=1226bc3d9dc3a53c6d69b0deada55cfa876da10ddb9874af0de9abf963e0bea1
+# lint: CWFlow.Hairclip.Lift.WindowRoot	4132 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/Lift/WindowRoot.lean:58:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CompleteSpace E
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CWFlow/Hairclip/Lift/WindowRoot.lean:58:46: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CompleteSpace E
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CWFlow/Hairclip/Lift/WindowRoot.lean:59:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CompleteSpace E
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CWFlow/Hairclip/Lift/WindowRoot.lean:60:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CompleteSpace E
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CWFlow/Hairclip/Lift/WindowRoot.lean:131:20: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+G : E × ℝ → ℝ
+O : Set (E × ℝ)
+hO : IsOpen[instTopologicalSpaceProd] O
+hG : ContDiffOn ℝ ∞ G O
+K : Set E
+hK : IsCompact K
+c : E → ℝ
+hc : Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, _] c
+hKO : ∀ p ∈ K, (p, c p) ∈ O
+hroot : ∀ p ∈ K, G (p, c p) = 0
+hpos : ∀ p ∈ K, 0 < pz G (p, c p)
+U₁ : Set (E × ℝ) := O ∩ pz G ⁻¹' Ioi 0
+hU₁ : U₁ = O ∩ pz G ⁻¹' Ioi 0
+hU₁o : IsOpen[instTopologicalSpaceProd] U₁
+hgc : Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, instTopologicalSpaceProd] fun p => (p, c p)
+hK' : IsCompact ((fun p => (p, c p)) '' K)
+hK'U : (fun p => (p, c p)) '' K ⊆ U₁
+r : ℝ
+hr : 0 < r
+hthick : thickening r ((fun p => (p, c p)) '' K) ⊆ U₁
+ρ : ℝ := r / 4
+hρ : ρ = r / 4
+hρ0 : 0 < ρ
+W₁ : Set E := {p | ∃ p' ∈ K, dist p p' < ρ ∧ |c p - c p'| < ρ}
+hW₁ : W₁ = {p | ∃ p' ∈ K, dist p p' < ρ ∧ |c p - c p'| < ρ}
+hW₁o : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] W₁
+hKW₁ : K ⊆ W₁
+hwin : ∀ p ∈ W₁, ∀ (θ : ℝ), |θ - c p| ≤ ρ → (p, θ) ∈ U₁
+hdiff : ∀ q ∈ U₁, DifferentiableAt ℝ G q
+hmono : ∀ p ∈ W₁, StrictMonoOn (fun z => G (p, z)) (Icc (c p - ρ) (c p + ρ))
+hcontW : ∀ p ∈ W₁, ContinuousOn (fun z => G (p, z)) (Icc (c p - ρ) (c p + ρ))
+hGc : ContinuousOn G O
+p : E
+hp : p ∈ W₁
+⊢ |ρ| ≤ ρ
+CWFlow/Hairclip/Lift/WindowRoot.lean:134:20: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+G : E × ℝ → ℝ
+O : Set (E × ℝ)
+hO : IsOpen[instTopologicalSpaceProd] O
+hG : ContDiffOn ℝ ∞ G O
+K : Set E
+hK : IsCompact K
+c : E → ℝ
+hc : Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, _] c
+hKO : ∀ p ∈ K, (p, c p) ∈ O
+hroot : ∀ p ∈ K, G (p, c p) = 0
+hpos : ∀ p ∈ K, 0 < pz G (p, c p)
+U₁ : Set (E × ℝ) := O ∩ pz G ⁻¹' Ioi 0
+hU₁ : U₁ = O ∩ pz G ⁻¹' Ioi 0
+hU₁o : IsOpen[instTopologicalSpaceProd] U₁
+hgc : Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, instTopologicalSpaceProd] fun p => (p, c p)
+hK' : IsCompact ((fun p => (p, c p)) '' K)
+hK'U : (fun p => (p, c p)) '' K ⊆ U₁
+r : ℝ
+hr : 0 < r
+hthick : thickening r ((fun p => (p, c p)) '' K) ⊆ U₁
+ρ : ℝ := r / 4
+hρ : ρ = r / 4
+hρ0 : 0 < ρ
+W₁ : Set E := {p | ∃ p' ∈ K, dist p p' < ρ ∧ |c p - c p'| < ρ}
+hW₁ : W₁ = {p | ∃ p' ∈ K, dist p p' < ρ ∧ |c p - c p'| < ρ}
+hW₁o : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] W₁
+hKW₁ : K ⊆ W₁
+hwin : ∀ p ∈ W₁, ∀ (θ : ℝ), |θ - c p| ≤ ρ → (p, θ) ∈ U₁
+hdiff : ∀ q ∈ U₁, DifferentiableAt ℝ G q
+hmono : ∀ p ∈ W₁, StrictMonoOn (fun z => G (p, z)) (Icc (c p - ρ) (c p + ρ))
+hcontW : ∀ p ∈ W₁, ContinuousOn (fun z => G (p, z)) (Icc (c p - ρ) (c p + ρ))
+hGc : ContinuousOn G O
+hm_c : ContinuousOn (fun p => G (p, c p - ρ)) W₁
+p : E
+hp : p ∈ W₁
+⊢ |ρ| ≤ ρ
+CWFlow/Hairclip/Lift/WindowRoot.lean:166:59: error: `simp` made no progress
+CWFlow/Hairclip/Lift/WindowRoot.lean:189:53: error: Type mismatch
+  this
+has type
+  |φ p₀ - c p₀| ∈ Iio ρ
+but is expected to have type
+  (fun p => φ p - c p) p₀ ∈ Iio ?m.1980
+CWFlow/Hairclip/Lift/WindowRoot.lean:131:29: warning: This simp argument is unused:
+  hρ0.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/Lift/WindowRoot.lean:134:29: warning: This simp argument is unused:
+  hρ0.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+== CWFlow/Hairclip/Lift/WindowRoot.lean: rc=1 killed=False time=25s lowest_commit=884MB
+# end 2026-11-25T06:12:41-08:00 source sha256 at end=1226bc3d9dc3a53c6d69b0deada55cfa876da10ddb9874af0de9abf963e0bea1

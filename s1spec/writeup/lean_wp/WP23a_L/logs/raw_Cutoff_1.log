@@ -1,0 +1,64 @@
+== 2026-11-26T23:39:40-08:00 SAD1/Cutoff.lean run 1
+sha256 start 157735b427527ea291586a0f2b0fa64903981bf5412cc050ca39e2b93c36db95
+CWFlow.Hairclip.SAD1.Cutoff	4155 modules	2883 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=14 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+CWFlow/Hairclip/SAD1/Cutoff.lean:74:2: error: Type mismatch: After simplification, term
+  this
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ NormedField.toNormedDivisionRing.toAddCommGroup
+    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun x => (x - log 14) / log 2) (log 2)⁻¹ s
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ tin (log 2)⁻¹ s
+CWFlow/Hairclip/SAD1/Cutoff.lean:78:2: error: Type mismatch: After simplification, term
+  this
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ NormedField.toNormedDivisionRing.toAddCommGroup
+    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun x => (x - log 350) / log 2) (log 2)⁻¹ s
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ tout (log 2)⁻¹ s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Cutoff.lean:101:60: error: unsolved goals
+s : ℝ
+h : HasDerivAt (om * eta ^ 2) (-om s * (eta ^ 2) s + om s * (↑2 * eta s ^ (2 - 1) * eta1 s)) s
+e : wA = fun s => om s * eta s ^ 2
+⊢ -(om s * (eta ^ 2) s) + om s * eta s * eta1 s * 2 = om s * eta s * eta1 s * 2 - om s * eta s ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Cutoff.lean:109:61: error: unsolved goals
+s : ℝ
+ho : HasDerivAt om (-om s) s
+he : HasDerivAt eta (eta1 s) s
+he1 : HasDerivAt eta1 (eta2 s) s
+h :
+  HasDerivAt (-(om * eta ^ 2) + om * ((fun y => 2 * eta y) * eta1))
+    (-(-om s * (eta ^ 2) s + om s * (↑2 * eta s ^ (2 - 1) * eta1 s)) +
+      (-om s * ((fun y => 2 * eta y) * eta1) s + om s * (2 * eta1 s * eta1 s + 2 * eta s * eta2 s)))
+    s
+e : Xi1 = fun s => -(om s * eta s ^ 2) + om s * (2 * eta s * eta1 s)
+⊢ om s * (eta ^ 2) s - om s * eta s * eta1 s * 2 + om s * eta s * eta2 s * 2 + om s * eta1 s ^ 2 * 2 -
+      om s * ((fun y => eta y * 2) * eta1) s =
+    -(om s * eta s * eta1 s * 4) + om s * eta s * eta2 s * 2 + om s * eta s ^ 2 + om s * eta1 s ^ 2 * 2
+CWFlow/Hairclip/SAD1/Cutoff.lean:189:60: error: No goals to be solved
+'CWFlow.Hairclip.Step3.SA.D1.Cut.hasDerivAt_Xi1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Cutoff.lean:210:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Cut.hasDerivAt_Xi1' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Cut.hasDerivAt_Xi1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/Cutoff.lean: rc=1 killed=False time=20s lowest_commit=14704MB
+rc=0
+sha256 end 157735b427527ea291586a0f2b0fa64903981bf5412cc050ca39e2b93c36db95

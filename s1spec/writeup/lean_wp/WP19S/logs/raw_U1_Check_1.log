@@ -1,0 +1,33 @@
+# 2026-11-25T08:01:05-08:00 compile CWFlow/Hairclip/U1/Check.lean sha256=f5b8b749736424893546e013e26de99d8943be82d15e2ba77555adeb3fafb960
+# lint: CWFlow.Hairclip.U1.Check	4158 modules	2881 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=12 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+structure CWFlow.Hairclip.U1.SlowData5 : Type
+number of parameters: 0
+parents:
+  CWFlow.Hairclip.U1.SlowData5.toSlowData : SlowData
+fields:
+  CWFlow.Hairclip.Step3.SlowData.psi3 : ℝ → ℝ
+  CWFlow.Hairclip.Step3.SlowData.h2 : ℝ → ℝ
+  CWFlow.Hairclip.Step3.SlowData.lamt : ℝ
+  CWFlow.Hairclip.Step3.SlowData.f3 : ℝ → ℝ
+  CWFlow.Hairclip.Step3.SlowData.psi3_contDiff : ContDiff ℝ 4 self.psi3
+  CWFlow.Hairclip.Step3.SlowData.h2_contDiff : ContDiff ℝ 4 self.h2
+  CWFlow.Hairclip.Step3.SlowData.psi3_even : ∀ (x : ℝ), ((self.psi3 (-x)) = (self.psi3 x))
+  CWFlow.Hairclip.Step3.SlowData.h2_even : ∀ (x : ℝ), ((self.h2 (-x)) = (self.h2 x))
+  CWFlow.Hairclip.U1.SlowData5.psi3_piece : ∀ J ∈ slowPieces,
+      (∃ O g, ((IsOpen O) ∧ ((J ⊆ O) ∧ ((ContDiffOn ℝ ∞ g O) ∧ (EqOn self.psi3 g J)))))
+  CWFlow.Hairclip.U1.SlowData5.h2_piece : ∀ J ∈ slowPieces,
+      (∃ O g, ((IsOpen O) ∧ ((J ⊆ O) ∧ ((ContDiffOn ℝ ∞ g O) ∧ (EqOn self.h2 g J)))))
+constructor:
+  CWFlow.Hairclip.U1.SlowData5.mk (toSlowData : SlowData)
+    (psi3_piece :
+      (∀ J ∈ slowPieces, (∃ O g, ((IsOpen O) ∧ ((J ⊆ O) ∧ ((ContDiffOn ℝ ∞ g O) ∧ (EqOn toSlowData.psi3 g J)))))))
+    (h2_piece :
+      (∀ J ∈ slowPieces, (∃ O g, ((IsOpen O) ∧ ((J ⊆ O) ∧ ((ContDiffOn ℝ ∞ g O) ∧ (EqOn toSlowData.h2 g J))))))) :
+    SlowData5
+field notation resolution order:
+  CWFlow.Hairclip.U1.SlowData5, CWFlow.Hairclip.Step3.SlowData
+def CWFlow.Hairclip.U1.BU1pos : Shrinker → (List ℝ) :=
+fun S => (slowBreaksPos ++ [xIR0, xIR1, xOR0, xOR1, S.xChi0, S.xChi1])
+
+== CWFlow/Hairclip/U1/Check.lean: rc=0 killed=False time=25s lowest_commit=1767MB
+# end 2026-11-25T08:01:30-08:00 source sha256 at end=f5b8b749736424893546e013e26de99d8943be82d15e2ba77555adeb3fafb960

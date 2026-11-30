@@ -1,0 +1,64 @@
+== 2026-11-27T08:01:35-08:00 SAD1/Asm0Time.lean run 3
+sha256 start 68641898e491809a7e1b2f14d1f6167e59c62bedc4a83e923cc4374dbdcf5fcf
+CWFlow.Hairclip.SAD1.Asm0Time	4197 modules	2915 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=46 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+CWFlow/Hairclip/SAD1/Asm0Time.lean:207:68: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?a * ?b) ^ ?n
+in the target expression
+  (1 + ρ) * ((1 + G 0) * √(a 0 * J 0) + ∑ x ∈ Finset.range (0 + 1), 0) ^ 2 = (1 + ρ) * ((1 + G 0) ^ 2 * (a 0 * J 0))
+
+ρ b22 b32 b33 : ℝ
+a J G : ℕ → ℝ
+hG : 0 ≤ G 0
+h0 : 0 ≤ a 0 * J 0
+e0 : convK a J G 0 = ((1 + G 0) * √(a 0 * J 0)) ^ 2
+⊢ (1 + ρ) * ((1 + G 0) * √(a 0 * J 0) + ∑ x ∈ Finset.range (0 + 1), 0) ^ 2 = (1 + ρ) * ((1 + G 0) ^ 2 * (a 0 * J 0))
+CWFlow/Hairclip/SAD1/Asm0Time.lean:206:13: warning: This simp argument is unused:
+  Finset.sum_range_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [betaKg_zero_left, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:206:63: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_range_one, betaKg_zero_left, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:213:5: warning: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:213:26: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:223:96: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_range_succ, Finset.sum_range_zero, betaKg_one_left, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:413:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:419:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/Asm0Time.lean: rc=1 killed=False time=20s lowest_commit=14533MB
+rc=0
+sha256 end 68641898e491809a7e1b2f14d1f6167e59c62bedc4a83e923cc4374dbdcf5fcf

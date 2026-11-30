@@ -1,0 +1,19 @@
+CWFlow/Hairclip/ModM/NlPairTaylor.lean:55:12: error(lean.unknownIdentifier): Unknown identifier `uIoo_subset_uIcc`
+CWFlow/Hairclip/ModM/NlPairTaylor.lean:61:2: error: Type mismatch
+  hM x' hx'z
+has type
+  |iteratedDeriv (n + 1) f x'| ≤ M
+but is expected to have type
+  0 ≤ M
+CWFlow/Hairclip/ModM/NlPairTaylor.lean:108:4: error: Type mismatch: After simplification, term
+  this
+ has type
+  @LE.le ℝ Real.instLE
+    |pd2' f 0 j z0 0 - ∑ x ∈ Finset.range (m + 1), iteratedDeriv x (fun s => pd2' f 0 j s 0) 0 * z0 ^ x / ↑x !|
+    (M * |z0| ^ (m + 1) / ↑(m + 1)!)
+but is expected to have type
+  @LE.le ℝ Real.instLE |pd2' f 0 j z0 0 - ∑ i ∈ Finset.range (m + 1), pd2' f i j 0 0 * z0 ^ i / ↑i !|
+    (M * |z0| ^ (m + 1) / ↑(m + 1)!)
+CWFlow/Hairclip/ModM/NlPairTaylor.lean:127:8: error: `simp` made no progress
+
+== CWFlow/Hairclip/ModM/NlPairTaylor.lean: rc=1 killed=False time=20s lowest_commit=13085MB

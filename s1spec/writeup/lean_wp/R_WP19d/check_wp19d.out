@@ -1,0 +1,49 @@
+PASS 1a ContSetMod: snap=live=SHA256SUMS 51407f00f79d
+PASS 1b ContSetMod: final log raw_U1P_ContSetMod_1.log start/end hash = snapshot, rc=0, no error; warnings=2
+PASS 2a ContSetMod: forbidden tokens []
+PASS 2b ContSetMod: notation/macro/attribute/instance/set_option: []
+PASS 3 ContSetMod: 4 axiom guards, all standard, names matched; unguarded #print axioms: 0
+PASS 1a RayUnique: snap=live=SHA256SUMS f19e5eefad4a
+PASS 1b RayUnique: final log raw_U1P_RayUnique_2.log start/end hash = snapshot, rc=0, no error; warnings=0
+PASS 2a RayUnique: forbidden tokens []
+PASS 2b RayUnique: notation/macro/attribute/instance/set_option: []
+PASS 3 RayUnique: 3 axiom guards, all standard, names matched; unguarded #print axioms: 0
+PASS 1a RayFamily: snap=live=SHA256SUMS 553d4d157bf9
+PASS 1b RayFamily: final log raw_U1P_RayFamily_2.log start/end hash = snapshot, rc=0, no error; warnings=2
+PASS 2a RayFamily: forbidden tokens []
+PASS 2b RayFamily: notation/macro/attribute/instance/set_option: []
+PASS 3 RayFamily: 2 axiom guards, all standard, names matched; unguarded #print axioms: 0
+PASS 1a RayBase: snap=live=SHA256SUMS 05070d1b33c2
+PASS 1b RayBase: final log raw_U1P_RayBase_3.log start/end hash = snapshot, rc=0, no error; warnings=0
+PASS 2a RayBase: forbidden tokens []
+PASS 2b RayBase: notation/macro/attribute/instance/set_option: []
+PASS 3 RayBase: 1 axiom guards, all standard, names matched; unguarded #print axioms: 0
+PASS 1a U1D: snap=live=SHA256SUMS 9591db938d86
+PASS 1b U1D: final log raw_U1P_U1D_2.log start/end hash = snapshot, rc=0, no error; warnings=0
+PASS 2a U1D: forbidden tokens []
+PASS 2b U1D: notation/macro/attribute/instance/set_option: []
+PASS 3 U1D: 2 axiom guards, all standard, names matched; unguarded #print axioms: 0
+PASS 1a U1DBridge: snap=live=SHA256SUMS f689b0fd8dc2
+PASS 1b U1DBridge: final log raw_U1P_U1DBridge_1.log start/end hash = snapshot, rc=0, no error; warnings=0
+PASS 2a U1DBridge: forbidden tokens []
+PASS 2b U1DBridge: notation/macro/attribute/instance/set_option: []
+PASS 3 U1DBridge: 2 axiom guards, all standard, names matched; unguarded #print axioms: 0
+PASS 1a SymInst: snap=live=SHA256SUMS 9da3d6e3bdd7
+PASS 1b SymInst: final log raw_HairclipGlue_SymInst_1.log start/end hash = snapshot, rc=0, no error; warnings=0
+PASS 2a SymInst: forbidden tokens []
+PASS 2b SymInst: notation/macro/attribute/instance/set_option: []
+PASS 3 SymInst: 1 axiom guards, all standard, names matched; unguarded #print axioms: 0
+total guards 15
+PASS 4a U1d_holds has literal type U1d_statement
+PASS 4b SAHypT.smooth type string = conclusion of sa_smooth_of_U1d
+PASS 5a tracked files under Hairclip/, HairclipGlue/, Curve/ unmodified vs HEAD; modified=[]; untracked=['CWFlow/Hairclip/Cells/', 'CWFlow/Hairclip/E02S/', 'CWFlow/Hairclip/U1P/', 'CWFlow/HairclipGlue/SymInst.lean']
+PASS 5b HEAD=090371e
+PASS 6 45 new names; clashes with other U1P-namespace decls: []
+PASS 7 ContSetMod: 121 CWFlow imports in closure, 23 untracked, all sources older than final compile start; late=[]
+PASS 7 RayUnique: 10 CWFlow imports in closure, 0 untracked, all sources older than final compile start; late=[]
+PASS 7 RayFamily: 22 CWFlow imports in closure, 1 untracked, all sources older than final compile start; late=[]
+PASS 7 RayBase: 23 CWFlow imports in closure, 2 untracked, all sources older than final compile start; late=[]
+PASS 7 U1D: 53 CWFlow imports in closure, 4 untracked, all sources older than final compile start; late=[]
+PASS 7 U1DBridge: 79 CWFlow imports in closure, 5 untracked, all sources older than final compile start; late=[]
+PASS 7 SymInst: 276 CWFlow imports in closure, 10 untracked, all sources older than final compile start; late=[]
+OVERALL PASS

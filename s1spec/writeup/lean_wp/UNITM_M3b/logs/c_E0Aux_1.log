@@ -1,0 +1,100 @@
+CWFlow/Hairclip/ModM/E0Aux.lean:42:9: error(lean.unknownIdentifier): Unknown identifier `contDiff_smooth7Poly.comp`
+CWFlow/Hairclip/ModM/E0Aux.lean:46:10: error(lean.unknownIdentifier): Unknown identifier `continuousOn_iteratedDeriv_of`
+CWFlow/Hairclip/ModM/E0Aux.lean:49:10: error(lean.unknownIdentifier): Unknown identifier `continuousOn_iteratedDeriv_of`
+CWFlow/Hairclip/ModM/E0Aux.lean:74:58: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+hlo : -2.25 ≤ S.sigmaTip
+h1 : S.xChi1 ≤ 34.25
+hsub : Ioo (-1) (S.xChi1 + 1) ⊆ Ioo (-1) 61
+hw4 : ContDiffOn ℝ 4 D.psi3 (Ioo (-1) 61)
+heq : g0 S D = fun x => S.chi x * D.psi3 x
+heq' : g0 S D = wTilde S D.psi3
+a✝ : 29 - S.sigmaTip ≤ 1
+⊢ False
+failed
+CWFlow/Hairclip/ModM/E0Aux.lean:78:58: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+hlo : -2.25 ≤ S.sigmaTip
+h1 : S.xChi1 ≤ 34.25
+hsub : Ioo (-1) (S.xChi1 + 1) ⊆ Ioo (-1) 61
+hw4 : ContDiffOn ℝ 4 D.psi3 (Ioo (-1) 61)
+heq : g0 S D = fun x => S.chi x * D.psi3 x
+heq' : g0 S D = wTilde S D.psi3
+a✝ : 29 - S.sigmaTip ≤ 1
+⊢ False
+failed
+CWFlow/Hairclip/ModM/E0Aux.lean:119:52: error(lean.invalidField): Invalid field `div_const`: The environment does not contain `Exists.div_const`, so it is not possible to project the field `div_const` from an expression
+  gg.left
+of type
+  ∃ g_1, StronglyMeasurable g_1 ∧ g =ᵐ[volume.restrict (Ioc 0 S.xChi1)] g_1
+CWFlow/Hairclip/ModM/E0Aux.lean:119:110: error: unsolved goals
+S : Shrinker
+hhi : S.sigmaTip ≤ -2.249
+w u g : ℝ → ℝ
+gw : GA S.xChi1 w
+gg : GA S.xChi1 g
+hu2 : IntervalIntegrable (fun x => rho x * u x ^ 2) volume 0 S.xChi1
+hum : AEStronglyMeasurable u (volume.restrict (Ioc 0 S.xChi1))
+ε n X : ℝ
+hε : 0 < ε
+hn : 0 < n
+hU : nrm S u ≤ ε
+hG : nrm S g ≤ n
+hX : |ipRho S u g| ≤ X
+hb : 0 ≤ S.xChi1
+T : ℝ := n / ε
+hT : T = n / ε
+hT0 : 0 < T
+k : ℝ → ℝ := fun x => u x - g x / T
+hk : k = fun x => u x - g x / T
+iwu : IntervalIntegrable (fun x => rho x * w x * u x) volume 0 S.xChi1
+iwg : IntervalIntegrable (fun x => rho x * w x * g x) volume 0 S.xChi1
+iug : IntervalIntegrable (fun x => rho x * g x * u x) volume 0 S.xChi1
+igg : IntervalIntegrable (fun x => rho x * g x * g x) volume 0 S.xChi1
+ewk : ipRho S w k = ipRho S w u - ipRho S w g / T
+ik2 : IntervalIntegrable (fun x => rho x * k x ^ 2) volume 0 S.xChi1
+ek2 : normRhoSq S k = normRhoSq S u - 2 / T * ipRho S g u + 1 / T ^ 2 * normRhoSq S g
+x : ℝ
+⊢ u x - ?m.768 x = u x - g x / T
+CWFlow/Hairclip/ModM/E0Aux.lean:89:72: error: unsolved goals
+S : Shrinker
+hhi : S.sigmaTip ≤ -2.249
+w u g : ℝ → ℝ
+gw : GA S.xChi1 w
+gg : GA S.xChi1 g
+hu2 : IntervalIntegrable (fun x => rho x * u x ^ 2) volume 0 S.xChi1
+hum : AEStronglyMeasurable u (volume.restrict (Ioc 0 S.xChi1))
+ε n X : ℝ
+hε : 0 < ε
+hn : 0 < n
+hU : nrm S u ≤ ε
+hG : nrm S g ≤ n
+hX : |ipRho S u g| ≤ X
+hb : 0 ≤ S.xChi1
+T : ℝ := n / ε
+hT : T = n / ε
+hT0 : 0 < T
+k : ℝ → ℝ := fun x => u x - g x / T
+hk : k = fun x => u x - g x / T
+iwu : IntervalIntegrable (fun x => rho x * w x * u x) volume 0 S.xChi1
+iwg : IntervalIntegrable (fun x => rho x * w x * g x) volume 0 S.xChi1
+iug : IntervalIntegrable (fun x => rho x * g x * u x) volume 0 S.xChi1
+igg : IntervalIntegrable (fun x => rho x * g x * g x) volume 0 S.xChi1
+ewk : ipRho S w k = ipRho S w u - ipRho S w g / T
+ik2 : IntervalIntegrable (fun x => rho x * k x ^ 2) volume 0 S.xChi1
+ek2 : normRhoSq S k = normRhoSq S u - 2 / T * ipRho S g u + 1 / T ^ 2 * normRhoSq S g
+⊢ -(ipRho S w u * ipRho S g w) ≤ 1 / 2 * (ε * n + X) * nrm S w ^ 2
+CWFlow/Hairclip/ModM/E0Aux.lean:222:59: error: (deterministic) timeout at `«Mathlib.Tactic.Linarith.SimplexAlgorithm.Gauss.getTableauImp»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/ModM/E0Aux.lean:188:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+== CWFlow/Hairclip/ModM/E0Aux.lean: rc=1 killed=False time=40s lowest_commit=14053MB

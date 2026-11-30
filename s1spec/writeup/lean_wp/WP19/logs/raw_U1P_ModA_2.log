@@ -1,0 +1,150 @@
+# 2026-11-28T18:13:06-08:00 compile CWFlow/Hairclip/U1P/ModA.lean sha256=71ab29683a31f4b5766400c77a6e0230ada0e6ee77997f992a0ef6f3a7a032bb
+# lint: CWFlow.Hairclip.U1P.ModA	4209 modules	2911 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=40 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/U1P/ModA.lean:164:100: error: unsolved goals
+s : Set P4
+M : P4 → Matrix (Fin 3) (Fin 3) ℝ
+r : P4 → Fin 3 → ℝ
+hM : ∀ (i j : Fin 3), ContDiffOn ℝ ∞ (fun P => M P i j) s
+hr : ∀ (j : Fin 3), ContDiffOn ℝ ∞ (fun P => r P j) s
+hdet : ∀ P ∈ s, (M P).det ≠ 0
+i : Fin 3
+hd : ContDiffOn ℝ ∞ (fun P => (M P).det)⁻¹ s
+h : ∀ (P : P4), ((M P)⁻¹ *ᵥ r P) i = ∑ j, (M P).det⁻¹ * (M P).adjugate i j * r P j
+P : P4
+x✝ : P ∈ s
+⊢ ∑ j, (M P).det⁻¹ * (M P).adjugate i j * r P j = ∑ i_1, (fun P => (M P).det)⁻¹ P * (M P).adjugate i i_1 * r P i_1
+CWFlow/Hairclip/U1P/ModA.lean:215:39: error: unsolved goals
+case snd.fst
+S : Shrinker
+D : SlowData
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+hγ : IsCDF I γ
+hsym : SymAbout I γ θtip
+htip : SigmaTipBox S
+hf3 : Continuous D.f3
+P : ℝ → P4
+s : Set ℝ
+τ : ℝ
+j : Fin 3
+Q : P4 := P τ
+hP : Q ∈ OMod S D I γ θtip
+hd : HasDerivWithinAt P (modField S D γ θtip Q) s τ
+hQ : Q = P τ
+L : P4 →L[ℝ] ℝ := fderiv ℝ (cMod S D γ θtip j) Q
+hc : HasFDerivAt (cMod S D γ θtip j) L Q
+h : HasDerivWithinAt (cMod S D γ θtip j ∘ P) (L (modField S D γ θtip Q)) s τ
+hL : L = fderiv ℝ (cMod S D γ θtip j) Q
+a : ℝ := AMod S D γ θtip Q 0
+b : ℝ := AMod S D γ θtip Q 1
+β : ℝ := AMod S D γ θtip Q 2
+⊢ AMod S D γ θtip Q 0 = a ∨ Q.2.1 = 0
+
+case snd.snd.fst
+S : Shrinker
+D : SlowData
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+hγ : IsCDF I γ
+hsym : SymAbout I γ θtip
+htip : SigmaTipBox S
+hf3 : Continuous D.f3
+P : ℝ → P4
+s : Set ℝ
+τ : ℝ
+j : Fin 3
+Q : P4 := P τ
+hP : Q ∈ OMod S D I γ θtip
+hd : HasDerivWithinAt P (modField S D γ θtip Q) s τ
+hQ : Q = P τ
+L : P4 →L[ℝ] ℝ := fderiv ℝ (cMod S D γ θtip j) Q
+hc : HasFDerivAt (cMod S D γ θtip j) L Q
+h : HasDerivWithinAt (cMod S D γ θtip j ∘ P) (L (modField S D γ θtip Q)) s τ
+hL : L = fderiv ℝ (cMod S D γ θtip j) Q
+a : ℝ := AMod S D γ θtip Q 0
+b : ℝ := AMod S D γ θtip Q 1
+β : ℝ := AMod S D γ θtip Q 2
+⊢ AMod S D γ θtip Q 1 = b ∨ Q.2.1 = 0
+
+case snd.snd.snd
+S : Shrinker
+D : SlowData
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+hγ : IsCDF I γ
+hsym : SymAbout I γ θtip
+htip : SigmaTipBox S
+hf3 : Continuous D.f3
+P : ℝ → P4
+s : Set ℝ
+τ : ℝ
+j : Fin 3
+Q : P4 := P τ
+hP : Q ∈ OMod S D I γ θtip
+hd : HasDerivWithinAt P (modField S D γ θtip Q) s τ
+hQ : Q = P τ
+L : P4 →L[ℝ] ℝ := fderiv ℝ (cMod S D γ θtip j) Q
+hc : HasFDerivAt (cMod S D γ θtip j) L Q
+h : HasDerivWithinAt (cMod S D γ θtip j ∘ P) (L (modField S D γ θtip Q)) s τ
+hL : L = fderiv ℝ (cMod S D γ θtip j) Q
+a : ℝ := AMod S D γ θtip Q 0
+b : ℝ := AMod S D γ θtip Q 1
+β : ℝ := AMod S D γ θtip Q 2
+⊢ AMod S D γ θtip Q 2 = β
+CWFlow/Hairclip/U1P/ModA.lean:230:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  L (modField S D γ θtip Q)
+in the target expression
+  Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+
+case e'_4
+S : Shrinker
+D : SlowData
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+hγ : IsCDF I γ
+hsym : SymAbout I γ θtip
+htip : SigmaTipBox S
+hf3 : Continuous D.f3
+P : ℝ → P4
+s : Set ℝ
+τ : ℝ
+j : Fin 3
+Q : P4 := P τ
+hP : Q ∈ OMod S D I γ θtip
+hd : HasDerivWithinAt P (modField S D γ θtip Q) s τ
+hQ : Q = P τ
+L : P4 →L[ℝ] ℝ := fderiv ℝ (cMod S D γ θtip j) Q
+hc : HasFDerivAt (cMod S D γ θtip j) L Q
+h : HasDerivWithinAt (cMod S D γ θtip j ∘ P) (L (modField S D γ θtip Q)) s τ
+hL : L = fderiv ℝ (cMod S D γ θtip j) Q
+a : ℝ := AMod S D γ θtip Q 0
+b : ℝ := AMod S D γ θtip Q 1
+β : ℝ := AMod S D γ θtip Q 2
+hv :
+  modField S D γ θtip Q = Q.2.1 ^ 4 • eT + (-(1 / 4 - a) * Q.2.1) • eL + -(Q.2.1 * b) • eX + (D.lamt * Q.2.2.2 + β) • eA
+hLv :
+  L (modField S D γ θtip Q) =
+    Q.2.1 ^ 4 * L eT + -(1 / 4 - a) * Q.2.1 * L eL + -(Q.2.1 * b) * L eX + (D.lamt * Q.2.2.2 + β) * L eA
+hunit : IsUnit (mMod S D γ θtip Q)ᵀ.det
+hx : (mMod S D γ θtip Q)ᵀ *ᵥ AMod S D γ θtip Q = -rMod S D γ θtip Q
+hxj :
+  Q.2.1 * (fderiv ℝ (cMod S D γ θtip j) Q) eL * AMod S D γ θtip Q 0 +
+        -(Q.2.1 * (fderiv ℝ (cMod S D γ θtip j) Q) eX) * AMod S D γ θtip Q 1 +
+      (fderiv ℝ (cMod S D γ θtip j) Q) eA * AMod S D γ θtip Q 2 =
+    -(Q.2.1 ^ 4 * (fderiv ℝ (cMod S D γ θtip j) Q) eT - Q.2.1 / 4 * (fderiv ℝ (cMod S D γ θtip j) Q) eL +
+        D.lamt * Q.2.2.2 * (fderiv ℝ (cMod S D γ θtip j) Q) eA)
+⊢ Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+'CWFlow.Hairclip.U1P.modulation_a_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/ModA.lean:243:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.modulation_a_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.modulation_a_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/U1P/ModA.lean: rc=1 killed=False time=20s lowest_commit=14332MB
+# end 2026-11-28T18:13:57-08:00 source sha256 at end=71ab29683a31f4b5766400c77a6e0230ada0e6ee77997f992a0ef6f3a7a032bb

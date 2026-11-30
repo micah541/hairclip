@@ -1,0 +1,68 @@
+== 2026-11-27T09:36:08-08:00 SAD1/PW0Split.lean run 1
+sha256 start 73e20c32ffa6bf554bca0bdfc59dbe803c4f088f6032ce3a2c8f01bde21d10cc
+CWFlow.Hairclip.SAD1.PW0Split	4213 modules	2937 MB total	mathlib=1655 core=1062 aesop=71 CWFlow=68 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW0Split.lean:84:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in Pp 0..Pp 8, f x
+in the target expression
+  ∫ (s : ℝ) in lo..hi, f s =
+    (((((((∫ (s : ℝ) in Pp 0..Pp 1, f s) + ∫ (s : ℝ) in Pp 1..Pp 2, f s) + ∫ (s : ℝ) in Pp 2..Pp 3, f s) +
+              ∫ (s : ℝ) in Pp 3..Pp 4, f s) +
+            ∫ (s : ℝ) in Pp 4..Pp 5, f s) +
+          ∫ (s : ℝ) in Pp 5..Pp 6, f s) +
+        ∫ (s : ℝ) in Pp 6..Pp 7, f s) +
+      ∫ (s : ℝ) in Pp 7..Pp 8, f s
+
+f : ℝ → ℝ
+hf : IntervalIntegrable f volume lo hi
+hint : ∀ k < 8, IntervalIntegrable f volume (Pp k) (Pp (k + 1))
+this :
+  (((((((∫ (x : ℝ) in Pp 0..Pp 1, f x) + ∫ (x : ℝ) in Pp 1..Pp (1 + 1), f x) + ∫ (x : ℝ) in Pp 2..Pp (2 + 1), f x) +
+              ∫ (x : ℝ) in Pp 3..Pp (3 + 1), f x) +
+            ∫ (x : ℝ) in Pp 4..Pp (4 + 1), f x) +
+          ∫ (x : ℝ) in Pp 5..Pp (5 + 1), f x) +
+        ∫ (x : ℝ) in Pp 6..Pp (6 + 1), f x) +
+      ∫ (x : ℝ) in Pp 7..Pp (7 + 1), f x =
+    ∫ (x : ℝ) in Pp 0..Pp 8, f x
+⊢ ∫ (s : ℝ) in lo..hi, f s =
+    (((((((∫ (s : ℝ) in Pp 0..Pp 1, f s) + ∫ (s : ℝ) in Pp 1..Pp 2, f s) + ∫ (s : ℝ) in Pp 2..Pp 3, f s) +
+              ∫ (s : ℝ) in Pp 3..Pp 4, f s) +
+            ∫ (s : ℝ) in Pp 4..Pp 5, f s) +
+          ∫ (s : ℝ) in Pp 5..Pp 6, f s) +
+        ∫ (s : ℝ) in Pp 6..Pp 7, f s) +
+      ∫ (s : ℝ) in Pp 7..Pp 8, f s
+CWFlow/Hairclip/SAD1/PW0Split.lean:98:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in Pp 1..Pp (6 + 1), f x
+in the target expression
+  ∫ (s : ℝ) in log 28..log 350, f s =
+    (((((∫ (s : ℝ) in Pp 1..Pp 2, f s) + ∫ (s : ℝ) in Pp 2..Pp 3, f s) + ∫ (s : ℝ) in Pp 3..Pp 4, f s) +
+          ∫ (s : ℝ) in Pp 4..Pp 5, f s) +
+        ∫ (s : ℝ) in Pp 5..Pp 6, f s) +
+      ∫ (s : ℝ) in Pp 6..Pp 7, f s
+
+f : ℝ → ℝ
+hf : IntervalIntegrable f volume (log 28) (log 350)
+hint : ∀ k < 6, IntervalIntegrable f volume (Pp (k + 1)) (Pp (k + 1 + 1))
+this :
+  (((((∫ (x : ℝ) in Pp 1..Pp (1 + 1), f x) + ∫ (x : ℝ) in Pp (1 + 1)..Pp (1 + 1 + 1), f x) +
+            ∫ (x : ℝ) in Pp (2 + 1)..Pp (2 + 1 + 1), f x) +
+          ∫ (x : ℝ) in Pp (3 + 1)..Pp (3 + 1 + 1), f x) +
+        ∫ (x : ℝ) in Pp (4 + 1)..Pp (4 + 1 + 1), f x) +
+      ∫ (x : ℝ) in Pp (5 + 1)..Pp (5 + 1 + 1), f x =
+    ∫ (x : ℝ) in Pp 1..Pp (6 + 1), f x
+⊢ ∫ (s : ℝ) in log 28..log 350, f s =
+    (((((∫ (s : ℝ) in Pp 1..Pp 2, f s) + ∫ (s : ℝ) in Pp 2..Pp 3, f s) + ∫ (s : ℝ) in Pp 3..Pp 4, f s) +
+          ∫ (s : ℝ) in Pp 4..Pp 5, f s) +
+        ∫ (s : ℝ) in Pp 5..Pp 6, f s) +
+      ∫ (s : ℝ) in Pp 6..Pp 7, f s
+'CWFlow.Hairclip.Step3.SA.D1.PW0.split8' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW0Split.lean:136:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.split8' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.split8' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW0Split.lean: rc=1 killed=False time=20s lowest_commit=14759MB
+rc=0
+sha256 end 73e20c32ffa6bf554bca0bdfc59dbe803c4f088f6032ce3a2c8f01bde21d10cc

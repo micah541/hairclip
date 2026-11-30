@@ -1,0 +1,33 @@
+lock busy, waiting
+CWFlow/Hairclip/EI/ModTables.lean:50:55: error: Application type mismatch: The argument
+  fun c => HasDerivAt.const_sub c (HasDerivAt.mul_const (hasDerivAt_id' k) U)
+has type
+  ∀ (c : ℝ), HasDerivAt (fun x => c - x * U) (-(1 * U)) k
+but is expected to have type
+  HasDerivAt ?m.50 ?m.52 k
+in the application
+  HasDerivAt.div (HasDerivAt.mul_const (HasDerivAt.const_mul q (hasDerivAt_id' k)) U) fun c =>
+    HasDerivAt.const_sub c (HasDerivAt.mul_const (hasDerivAt_id' k) U)
+CWFlow/Hairclip/EI/ModTables.lean:50:98: error: numerals are data in Lean, but the expected type is a proposition
+  ?m.50 k ≠ 0 : Prop
+CWFlow/Hairclip/EI/ModTables.lean:48:97: error: unsolved goals
+k m p q U U1 : ℝ
+hA : 1 - k * U ≠ 0
+⊢ DdQ k m p q U U1 = DdQc k m p q U U1
+CWFlow/Hairclip/EI/ModTables.lean:62:55: error: Application type mismatch: The argument
+  fun c => HasDerivAt.const_sub c (HasDerivAt.mul_const (hasDerivAt_id' k) U)
+has type
+  ∀ (c : ℝ), HasDerivAt (fun x => c - x * U) (-(1 * U)) k
+but is expected to have type
+  HasDerivAt ?m.50 ?m.52 k
+in the application
+  HasDerivAt.div (HasDerivAt.mul_const (HasDerivAt.const_mul c (hasDerivAt_id' k)) U) fun c =>
+    HasDerivAt.const_sub c (HasDerivAt.mul_const (hasDerivAt_id' k) U)
+CWFlow/Hairclip/EI/ModTables.lean:62:98: error: numerals are data in Lean, but the expected type is a proposition
+  ?m.50 k ≠ 0 : Prop
+CWFlow/Hairclip/EI/ModTables.lean:60:97: error: unsolved goals
+k m c s U U1 : ℝ
+hA : 1 - k * U ≠ 0
+⊢ DdC k m c s U U1 = DdCc k m c s U U1
+
+== CWFlow/Hairclip/EI/ModTables.lean: rc=1 killed=False time=20s lowest_commit=1839MB

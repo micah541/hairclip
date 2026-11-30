@@ -1,0 +1,56 @@
+F1 literals: PW0Num == NumD1 fields == export lit (32/32), domains match
+NumFab re-certified from Lean closed forms: 32/32 (arb bisection)
+Lean-formula YC: {'YC0C': 39.05106800094879, 'YC1C': 83.70465698252394, 'YC0S': 40.95777741216464, 'YC1S': 85.63085832854959, 'YC0O': 60.21135241311029, 'YC1O': 108.24056827724014}
+  chain YCc/0 = [39.0510680009 +/- 5.66e-11]   Lean-chain rel 1.25e-12  overlaps-or-above: True
+  chain YCc/1 = [83.7046569825 +/- 3.88e-11]   Lean-chain rel 2.86e-13  overlaps-or-above: True
+  chain YCs/0 = [40.9577774122 +/- 6.53e-11]   Lean-chain rel -8.63e-13  overlaps-or-above: True
+  chain YCs/1 = [85.6308583285 +/- 6.77e-11]   Lean-chain rel 5.79e-13  overlaps-or-above: True
+  chain YCo/0 = [60.2113524131 +/- 2.36e-11]   Lean-chain rel 1.71e-13  overlaps-or-above: True
+  chain YCo/1 = [108.2405682772 +/- 6.28e-11]   Lean-chain rel 3.71e-13  overlaps-or-above: True
+OK   F-2  YC_core[1] <= Ya (Ytilde on [14,40])  rel room  1.798e-13  [exact] 
+OK        YC_seg[1] <= Y1                       rel room  9.857e-13  [exact] 
+OK        YC_O[1] <= Y2                         rel room  1.055e-01  [exact] 
+OK   Ghat_ramp(Ya) <= q_0_0 Ghat literal        rel room  1.427e-12  [exact] 
+OK   Ghat_core(Ya) <= Gh00                      rel room  1.513e-12  [exact] 
+OK   ramp budget (3/2+delta)a_r + 2a_c/10 <= 2a_r rel room  1.880e-04  [exact] 
+   ramp slack in units a_r (Lean form): 0.30377609758011453  delta = 0.3034  chain node 0.30377609758002
+OK   ret core: r0 a_c <= (2 - 1/5 - 11/20) a_c  rel room  8.000e-04  [exact] 
+OK   ret seg:  r0 a_c <= (2 - 1/5 - bcS) a_s    rel room  8.007e-04  [exact] 
+OK   ret O:    0 <= (2 - 1/5 - bcO) a_o         rel room  1.000e+00  [exact] 
+OK   zone [28,40]                               rel room  1.513e-12  [exact] 
+OK   zone [40,50] rise                          rel room  7.372e-01  [exact] 
+OK   zone [50,60]                               rel room  8.977e-01  [exact] 
+OK   zone [60,175]                              rel room  9.480e-01  [exact] 
+OK   zone [175,250] rise                        rel room  9.983e-01  [exact] 
+OK   zone [250,350]                             rel room  9.997e-01  [exact] 
+OK   zone O [350,700]                           rel room  1.000e+00  [exact] 
+OK   max|S''| = 10/sqrt(3) <= 6                 rel room  3.775e-02  [arb] 
+comps lists: NumD1Comps == export comps (all 27 lists)
+OK   comps q(1,0)                               rel room  6.318e-14  [exact] 
+OK   comps q(1,1)                               rel room  3.418e-14  [exact] 
+OK   comps q(2,0)                               rel room  5.420e-14  [exact] 
+OK   comps q(2,1)                               rel room  3.820e-14  [exact] 
+OK   comps young(1,0)                           rel room  5.757e-14  [exact] 
+OK   comps young(2,0)                           rel room  7.196e-14  [exact] 
+OK   comps topJ(1,0)                            rel room  5.281e-14  [exact] 
+OK   comps topJ(2,0)                            rel room  5.000e-14  [exact] 
+OK   comps cls01(3,0)                           rel room  5.000e-14  [exact] 
+OK   comps outer01(1,0)                         rel room  1.240e-13  [exact] 
+OK   comps outer01(2,0)                         rel room  1.648e-13  [exact] 
+OK   comps outer01(3,0)                         rel room  1.500e-13  [exact] 
+OK   comps outer11(1,0)                         rel room  1.902e-13  [exact] 
+OK   comps outer11(2,0)                         rel room  1.500e-13  [exact] 
+OK   kappa00 = sw01 mu/2 + Y2 sup_rho <= SAlit.kap00 rel room  1.000e-09  [exact] 
+OK   kappa01 = sw01/(2mu) + sw11 <= SAlit.kap01 rel room  1.005e-09  [exact] 
+   kappa00, kappa01 (Lean form): 5.842510557865878e-09 1.7028235148280732e-09  chain nodes 5.8425105578662e-9, 1.7028235148283e-9
+OK   mu^2 vs 2 (AM-GM point ~ sqrt2), |mu^2-2| small rel room  7.266e-01  [exact] 
+OK   NumOuter0.cls01_sup_w: sample max/lit = 0.993727358196; uniform 2^12-cell upper/lit = 0.99596751; adaptive certificate f <= lit on [0,1]: True (795 cells)
+OK   NumOuter0.cls11_sup_w: sample max/lit = 0.997106014219; uniform 2^12-cell upper/lit = 1.00215906; adaptive certificate f <= lit on [0,1]: True (1785 cells)
+OK   NumOuter.sup_rho: sample max/lit = 0.997108629778; uniform 2^12-cell upper/lit = 1.04342931; adaptive certificate f <= lit on [0,1]: True (8029 cells)
+OK   NumUprof.U_60                              rel room  7.189e-14  [arb] 
+OK   NumUprof.U_350                             rel room  2.711e-15  [arb] 
+OK   NumUprof.U_700                             rel room  5.468e-14  [arb] 
+OK   U_60 literal <= region box U_m (PW0Pt U_le) rel room  7.401e-01  [exact] 
+OK   U_350 literal <= region box U_m (PW0Pt U_le) rel room  1.039e-02  [exact] 
+OK   U_700 literal <= region box U_m (PW0Pt U_le) rel room  5.800e-03  [exact] 
+ALL OK

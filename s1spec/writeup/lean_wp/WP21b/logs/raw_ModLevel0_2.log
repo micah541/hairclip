@@ -1,0 +1,100 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/EI/ModLevel0.lean:182:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  wl2 wW xIR0 xOR1 (deriv (vOf w))
+in the target expression
+  ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * t8 S a b w x ≤ √(a ^ 2 + b ^ 2) * C.T0 * (normsOf S w).V0 ^ 2
+
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+α : ℝ
+w : ℝ → ℝ
+P : EISup
+hW : NumEIW S C
+hT : NumEIT S D B C
+hA : EIArith C
+hσ0 : -2.25 ≤ S.sigmaTip
+hσ1 : S.sigmaTip ≤ -2.249
+a b β : ℝ
+hr : EIReg D B w
+hs : SupHyp w P
+hb : EIBox S α w
+hM : ModBounds C α a b β (normsOf S w) P
+hab : xIR0 ≤ xOR1
+cv : ContinuousOn (vOf w) II
+cW : ContinuousOn wW II
+c8 : ContinuousOn (t8 S a b w) II
+c9 : ContinuousOn (t9 S D α a b w) II
+c10 : ContinuousOn (t10 S D α a b) II
+c11 : ContinuousOn (t11 S D α a b β) II
+c12 : ContinuousOn (t12 S D α a b w) II
+i8 : IntervalIntegrable (fun x => wW x * vOf w x * t8 S a b w x) volume xIR0 xOR1
+i9 : IntervalIntegrable (fun x => wW x * vOf w x * t9 S D α a b w x) volume xIR0 xOR1
+i10 : IntervalIntegrable (fun x => wW x * vOf w x * t10 S D α a b x) volume xIR0 xOR1
+i11 : IntervalIntegrable (fun x => wW x * vOf w x * t11 S D α a b β x) volume xIR0 xOR1
+i12 : IntervalIntegrable (fun x => wW x * vOf w x * t12 S D α a b w x) volume xIR0 xOR1
+hsplit :
+  ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * (zeta x * deriv (MAt S D α a b β (uOf D α w)) x) =
+    ((((∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * t8 S a b w x) +
+            ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * t9 S D α a b w x) +
+          ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * t10 S D α a b x) +
+        ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * t11 S D α a b β x) +
+      ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * t12 S D α a b w x
+b7 :
+  ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * (zeta x * deriv (PhiF S D α) x) ≤
+    FnW C |α| * ((normsOf S w).V1 + C.KAP * (normsOf S w).V0)
+b8 : ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * t8 S a b w x ≤ √(a ^ 2 + b ^ 2) * C.T0 * (normsOf S w).V0 ^ 2
+b9 :
+  ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * t9 S D α a b w x ≤
+    √(a ^ 2 + b ^ 2) * C.TC0 * C.QUF * (normsOf S w).W1 ^ 2 + ∫ (x : ℝ) in xOR0..xOR1, wW x * vOf w x * t9 S D α a b w x
+b10 : ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * t10 S D α a b x ≤ (normsOf S w).V0 * (√(a ^ 2 + b ^ 2) * (C.NAB * |α|))
+b11 :
+  ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * t11 S D α a b β x ≤
+    (normsOf S w).V0 * (|β| * (C.NP3 + 2 * |α| * C.NH2) + √(a ^ 2 + b ^ 2) * C.NP12)
+b12 :
+  ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * t12 S D α a b w x ≤
+    √(a ^ 2 + b ^ 2) * max (max C.ZA_DQ1 C.ZB_DQ1) C.IR_DQ1 * ((normsOf S w).V0 * (normsOf S w).V0) +
+              √(a ^ 2 + b ^ 2) * max (max C.ZA_DQ0 C.ZB_DQ0) C.IR_DQ0 *
+                ((normsOf S w).V0 * wl2 wW xIR0 xOR1 (deriv (vOf w))) +
+            √(a ^ 2 + b ^ 2) * max (max C.ZA_EA0 C.ZB_EA0) C.IR_EA0 * ((normsOf S w).V0 * (normsOf S w).V0) +
+          (normsOf S w).V0 * (√(a ^ 2 + b ^ 2) * C.IR_EA1 * (C.RWR * (normsOf S w).A)) +
+        (normsOf S w).V0 * (√(a ^ 2 + b ^ 2) * C.hEA1 * P.sw16 + √(a ^ 2 + b ^ 2) * C.HEA1 * (normsOf S w).V0) +
+      ∫ (x : ℝ) in xOR0..xOR1, wW x * vOf w x * (kD S D α w a b x * w x)
+hOR :
+  (∫ (x : ℝ) in xOR0..xOR1, wW x * vOf w x * t9 S D α a b w x) +
+      ∫ (x : ℝ) in xOR0..xOR1, wW x * vOf w x * (kD S D α w a b x * w x) =
+    ∫ (x : ℝ) in xOR0..xOR1, wW x * vOf w x * orMod S D α a b w x
+⊢ (∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * (zeta x * deriv (PhiF S D α) x)) +
+      ∫ (x : ℝ) in xIR0..xOR1, wW x * vOf w x * (zeta x * deriv (MAt S D α a b β (uOf D α w)) x) ≤
+    I0modB C |α| (normsOf S w) P + L0 C |α| (normsOf S w) +
+      ∫ (x : ℝ) in xOR0..xOR1, wW x * vOf w x * orMod S D α a b w x
+'CWFlow.Hairclip.EIMod.mod_level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/ModLevel0.lean:252:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EIMod.mod_level0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EIMod.mod_level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI/ModLevel0.lean: rc=1 killed=False time=20s lowest_commit=15101MB

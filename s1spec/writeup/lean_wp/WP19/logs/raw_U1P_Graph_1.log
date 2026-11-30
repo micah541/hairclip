@@ -1,0 +1,45 @@
+# 2026-11-28T18:02:38-08:00 compile CWFlow/Hairclip/U1P/Graph.lean sha256=c38ae7052b2030544c03ec6317aee72a3babfc48b0dbad0f6c624ae1043fe32c
+# lint: CWFlow.Hairclip.U1P.Graph	4178 modules	2900 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=28 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/U1P/Graph.lean:32:38: error(lean.unknownIdentifier): Unknown identifier `frameFam`
+
+Note: It is not possible to treat `frameFam` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/U1P/Graph.lean:39:8: error(lean.unknownIdentifier): Unknown identifier `frameFam`
+CWFlow/Hairclip/U1P/Graph.lean:32:70: error: unsolved goals
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+hsym : SymAbout I γ θtip
+q : ℝ × ℝ × ℝ
+hq : q.1 ∈ I
+h : γ (q.1, θtip) = (starRingEnd ℂ) (γ (q.1, θtip))
+him : (γ (q.1, θtip)).im = 0
+⊢ sorry () = 0
+CWFlow/Hairclip/U1P/Graph.lean:39:18: warning: This simp argument is unused:
+  Complex.div_ofReal_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [frameFam, him]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/U1P/Graph.lean:39:41: warning: This simp argument is unused:
+  him
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [frameFam, Complex.div_ofReal_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/U1P/Graph.lean:48:23: error(lean.unknownIdentifier): Unknown identifier `frameFam_smooth`
+CWFlow/Hairclip/U1P/Graph.lean:48:9: error: Tactic `rcases` failed: `x✝ : ?m.111` is not an inductive datatype
+'CWFlow.Hairclip.U1P.local_GSo' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/Graph.lean:135:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.local_GSo' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.local_GSo' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.U1P.OGS_open' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/Graph.lean:138:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.OGS_open' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.OGS_open' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/U1P/Graph.lean: rc=1 killed=False time=20s lowest_commit=14367MB
+# end 2026-11-28T18:02:59-08:00 source sha256 at end=c38ae7052b2030544c03ec6317aee72a3babfc48b0dbad0f6c624ae1043fe32c

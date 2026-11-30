@@ -1,0 +1,194 @@
+# 2026-11-28T19:16:58-08:00 compile CWFlow/Hairclip/U1P/BmodC.lean sha256=dceb509b62a8e99dc5b63d1c6d10352326e2fc3de41e7ca8ed3d0dda0ddf4c86
+# lint: CWFlow.Hairclip.U1P.BmodC	4217 modules	2915 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=43 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/U1P/BmodC.lean:49:37: error: Application type mismatch: The argument
+  DifferentiableAt.hasFDerivAt hd
+has type
+  HasFDerivAt.{0, u_1, 0} F (fderiv ℝ F (p.1, y)) (p.1, y)
+but is expected to have type
+  HasFDerivAt.{0, 0, 0} ?m.420 ?m.421 (?m.422, ?m.444)
+in the application
+  K5.hasDerivAt_snd_slice (DifferentiableAt.hasFDerivAt hd)
+CWFlow/Hairclip/U1P/BmodC.lean:64:9: error(lean.unknownIdentifier): Unknown identifier `continuousAt_of_dominated_interval`
+CWFlow/Hairclip/U1P/BmodC.lean:65:2: error: No goals to be solved
+CWFlow/Hairclip/U1P/BmodC.lean:159:47: error: Application type mismatch: The argument
+  DifferentiableAt.hasFDerivAt hd
+has type
+  HasFDerivAt Wl (fderiv ℝ Wl (p.1, y)) (p.1, y)
+but is expected to have type
+  HasFDerivAt ?m.1755 ?m.1756 (?m.1757, ?m.1779)
+in the application
+  K5.hasDerivAt_snd_slice (DifferentiableAt.hasFDerivAt hd)
+CWFlow/Hairclip/U1P/BmodC.lean:153:79: error: unsolved goals
+S : Shrinker
+D : SlowData
+t₀ : ℝ
+Tend : EReal
+γ : ℝ × ℝ → ℂ
+θtip Λbar : ℝ
+htip : SigmaTipBox S
+s₀ s ℓ₀ : ℝ
+hs₀ : t₀ < s₀
+hs : ↑s < Tend
+hℓ₀ : 0 < ℓ₀
+I : Set ℝ := {t | t₀ < t ∧ ↑t < Tend}
+hγ : IsCDF I γ
+hsym : SymAbout I γ θtip
+hσ1 : -28 < S.sigmaTip
+hσ2 : S.sigmaTip ≤ 32
+hslab : IsClosed {P | s₀ ≤ P.1 ∧ P.1 ≤ s ∧ ℓ₀ ≤ P.2.1}
+Pn : ℕ → P4
+Ps : P4
+hmem : ∀ (n : ℕ), Pn n ∈ BmodSet S D γ θtip Λbar ∩ {P | s₀ ≤ P.1 ∧ P.1 ≤ s ∧ ℓ₀ ≤ P.2.1}
+hlim : Tendsto Pn atTop (𝓝 Ps)
+hPs : s₀ ≤ Ps.1 ∧ Ps.1 ≤ s ∧ ℓ₀ ≤ Ps.2.1
+hI : Ps.1 ∈ I
+hl : 0 < Ps.2.1
+hGS : GSat S γ θtip (toFP Ps)
+hOGS : tlx Ps ∈ OGS S I γ θtip
+𝒩 : Set (ℝ × ℝ × ℝ)
+v : Set ℝ
+𝒰 : (ℝ × ℝ × ℝ) × ℝ → ℝ
+h𝒩o : IsOpen 𝒩
+hq𝒩 : tlx Ps ∈ 𝒩
+hvo : IsOpen v
+hIv : Icc (-XS) XS ⊆ v
+h𝒰s : ContDiffOn ℝ ∞ 𝒰 (𝒩 ×ˢ v)
+hgs :
+  ∀ q ∈ 𝒩, ∀ (α x : ℝ), x ∈ Icc (-XS) XS → gsU S γ θtip { t := q.1, lam := q.2.1, xi := q.2.2, alpha := α } x = 𝒰 (q, x)
+Wl : P4 × ℝ → ℝ := fun p => 𝒰 (tlx p.1, p.2) - p.1.2.2.2 * D.psi3 p.2 - p.1.2.2.2 ^ 2 * D.h2 p.2
+hWl : Wl = fun p => 𝒰 (tlx p.1, p.2) - p.1.2.2.2 * D.psi3 p.2 - p.1.2.2.2 ^ 2 * D.h2 p.2
+U : Set P4 := tlx ⁻¹' 𝒩
+hU : U = tlx ⁻¹' 𝒩
+hUo : IsOpen U
+hPsU : Ps ∈ U
+hO : IsOpen (U ×ˢ v)
+hα : ContDiff ℝ ∞ fun p => p.1.2.2.2
+hWls : ContDiffOn ℝ 4 Wl (U ×ˢ v)
+hev : ∀ᶠ (n : ℕ) in atTop, Pn n ∈ U
+heqw : ∀ P ∈ U, ∀ x ∈ Icc (-XS) XS, wOf D P.2.2.2 (gsU S γ θtip (toFP P)) x = Wl (P, x)
+heqo : ∀ P ∈ U, ∀ x ∈ Ioo (-60) 60, wOf D P.2.2.2 (gsU S γ θtip (toFP P)) x = Wl (P, x)
+hclose : ∀ {Q : P4 → ℝ} {c : ℝ}, ContinuousAt Q Ps → (∀ᶠ (n : ℕ) in atTop, Q (Pn n) ≤ c) → Q Ps ≤ c
+hX0 : 0 ≤ S.xChi1
+hXv : Icc 0 S.xChi1 ⊆ v
+hVv : Icc xIR0 xOR1 ⊆ v
+hshape : ∀ j ≤ 2, ContinuousAt (fun P => shapeRhoSq S (fun x => Wl (P, x)) j) Ps
+j : ℕ
+hj : j ≤ 2
+hF : ContDiffOn ℝ (↑3) (fun p => zeta p.2 * (fderiv ℝ Wl p) (0, 1)) (U ×ˢ v)
+hc : ContinuousOn (fun p => iteratedDeriv j (fun y => zeta (p.1, y).2 * (fderiv ℝ Wl (p.1, y)) (0, 1)) p.2) (U ×ˢ v)
+p : P4 × ℝ
+hp : p ∈ U ×ˢ v
+hOs : IsOpen {y | (p.1, y) ∈ U ×ˢ v}
+y : ℝ
+hy : (p.1, y) ∈ U ×ˢ v
+hd : DifferentiableAt ℝ Wl (p.1, y)
+⊢ zeta y * deriv (fun y => Wl (p.1, y)) y = zeta y * (fderiv ℝ Wl (p.1, y)) (0, 1)
+CWFlow/Hairclip/U1P/BmodC.lean:168:108: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ v
+but is expected to have type
+  (Ps, P).2 ∈ v
+in the application
+  ⟨hP, hx⟩
+CWFlow/Hairclip/U1P/BmodC.lean:168:35: error: Application type mismatch: The argument
+  ContinuousWithinAt.prodMk continuousWithinAt_id continuousWithinAt_const
+has type
+  ContinuousWithinAt (fun x => (id x, ?m.1965)) ?m.1966 ?m.1967
+but is expected to have type
+  ContinuousWithinAt (Prod.mk Ps) (fun P => U (Ps, P).1) x
+in the application
+  ContinuousWithinAt.comp (hc (Ps, x) ⟨hPsU, hx⟩)
+    (ContinuousWithinAt.prodMk continuousWithinAt_id continuousWithinAt_const)
+CWFlow/Hairclip/U1P/BmodC.lean:209:46: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedDeriv j (fun y => Wl (Pn n, y)) x
+in the target expression
+  (abs ∘ fun P => iteratedDeriv j (fun y => Wl (P, y)) x) (Pn n) ≤ 2e-2
+
+S : Shrinker
+D : SlowData
+t₀ : ℝ
+Tend : EReal
+γ : ℝ × ℝ → ℂ
+θtip Λbar : ℝ
+htip : SigmaTipBox S
+s₀ s ℓ₀ : ℝ
+hs₀ : t₀ < s₀
+hs : ↑s < Tend
+hℓ₀ : 0 < ℓ₀
+I : Set ℝ := {t | t₀ < t ∧ ↑t < Tend}
+hγ : IsCDF I γ
+hsym : SymAbout I γ θtip
+hσ1 : -28 < S.sigmaTip
+hσ2 : S.sigmaTip ≤ 32
+hslab : IsClosed {P | s₀ ≤ P.1 ∧ P.1 ≤ s ∧ ℓ₀ ≤ P.2.1}
+Pn : ℕ → P4
+Ps : P4
+hmem : ∀ (n : ℕ), Pn n ∈ BmodSet S D γ θtip Λbar ∩ {P | s₀ ≤ P.1 ∧ P.1 ≤ s ∧ ℓ₀ ≤ P.2.1}
+hlim : Tendsto Pn atTop (𝓝 Ps)
+hPs : s₀ ≤ Ps.1 ∧ Ps.1 ≤ s ∧ ℓ₀ ≤ Ps.2.1
+hI : Ps.1 ∈ I
+hl : 0 < Ps.2.1
+hGS : GSat S γ θtip (toFP Ps)
+hOGS : tlx Ps ∈ OGS S I γ θtip
+𝒩 : Set (ℝ × ℝ × ℝ)
+v : Set ℝ
+𝒰 : (ℝ × ℝ × ℝ) × ℝ → ℝ
+h𝒩o : IsOpen 𝒩
+hq𝒩 : tlx Ps ∈ 𝒩
+hvo : IsOpen v
+hIv : Icc (-XS) XS ⊆ v
+h𝒰s : ContDiffOn ℝ ∞ 𝒰 (𝒩 ×ˢ v)
+hgs :
+  ∀ q ∈ 𝒩, ∀ (α x : ℝ), x ∈ Icc (-XS) XS → gsU S γ θtip { t := q.1, lam := q.2.1, xi := q.2.2, alpha := α } x = 𝒰 (q, x)
+Wl : P4 × ℝ → ℝ := fun p => 𝒰 (tlx p.1, p.2) - p.1.2.2.2 * D.psi3 p.2 - p.1.2.2.2 ^ 2 * D.h2 p.2
+hWl : Wl = fun p => 𝒰 (tlx p.1, p.2) - p.1.2.2.2 * D.psi3 p.2 - p.1.2.2.2 ^ 2 * D.h2 p.2
+U : Set P4 := tlx ⁻¹' 𝒩
+hU : U = tlx ⁻¹' 𝒩
+hUo : IsOpen U
+hPsU : Ps ∈ U
+hO : IsOpen (U ×ˢ v)
+hα : ContDiff ℝ ∞ fun p => p.1.2.2.2
+hWls : ContDiffOn ℝ 4 Wl (U ×ˢ v)
+hev : ∀ᶠ (n : ℕ) in atTop, Pn n ∈ U
+heqw : ∀ P ∈ U, ∀ x ∈ Icc (-XS) XS, wOf D P.2.2.2 (gsU S γ θtip (toFP P)) x = Wl (P, x)
+heqo : ∀ P ∈ U, ∀ x ∈ Ioo (-60) 60, wOf D P.2.2.2 (gsU S γ θtip (toFP P)) x = Wl (P, x)
+hclose : ∀ {Q : P4 → ℝ} {c : ℝ}, ContinuousAt Q Ps → (∀ᶠ (n : ℕ) in atTop, Q (Pn n) ≤ c) → Q Ps ≤ c
+hX0 : 0 ≤ S.xChi1
+hXv : Icc 0 S.xChi1 ⊆ v
+hVv : Icc xIR0 xOR1 ⊆ v
+hshape : ∀ j ≤ 2, ContinuousAt (fun P => shapeRhoSq S (fun x => Wl (P, x)) j) Ps
+hvsq : ∀ j ≤ 2, ContinuousAt (fun P => VSq (fun x => Wl (P, x)) j) Ps
+hjet : ∀ j ≤ 2, ∀ x ∈ v, ContinuousAt (fun P => iteratedDeriv j (fun y => Wl (P, y)) x) Ps
+hstripI : ∀ x ∈ Icc S.xChi0 S.xChi1, x ∈ Ioo (-XS) XS
+hD1 :
+  ∀ P ∈ U, ∀ x ∈ Ioo (-XS) XS, wD1 (wOf D P.2.2.2 (gsU S γ θtip (toFP P))) x = iteratedDeriv 1 (fun y => Wl (P, y)) x
+hD2 :
+  ∀ P ∈ U, ∀ x ∈ Ioo (-XS) XS, wD2 (wOf D P.2.2.2 (gsU S γ θtip (toFP P))) x = iteratedDeriv 2 (fun y => Wl (P, y)) x
+hW : ∀ P ∈ U, ∀ (j : ℕ), shapeRhoSq S (wOf D P.2.2.2 (gsU S γ θtip (toFP P))) j = shapeRhoSq S (fun x => Wl (P, x)) j
+x : ℝ
+hx : x ∈ Icc S.xChi0 S.xChi1
+hxI : x ∈ Ioo (-XS) XS
+hxv : x ∈ v
+h0 : ∀ P ∈ U, wOf D P.2.2.2 (gsU S γ θtip (toFP P)) x = iteratedDeriv 0 (fun y => Wl (P, y)) x
+j : ℕ
+hj : j ≤ 2
+g : P4 → ℝ
+hg : ∀ P ∈ U, g P = iteratedDeriv j (fun y => Wl (P, y)) x
+hb : ∀ (n : ℕ), |g (Pn n)| ≤ 2e-2
+n : ℕ
+hn : Pn n ∈ U
+⊢ (abs ∘ fun P => iteratedDeriv j (fun y => Wl (P, y)) x) (Pn n) ≤ 2e-2
+'CWFlow.Hairclip.U1P.Bmod_closed_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/BmodC.lean:242:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.Bmod_closed_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.Bmod_closed_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.U1P.Bmod_closed_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/BmodC.lean:245:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.Bmod_closed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.Bmod_closed_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/U1P/BmodC.lean: rc=1 killed=False time=20s lowest_commit=13891MB
+# end 2026-11-28T19:17:19-08:00 source sha256 at end=dceb509b62a8e99dc5b63d1c6d10352326e2fc3de41e7ca8ed3d0dda0ddf4c86

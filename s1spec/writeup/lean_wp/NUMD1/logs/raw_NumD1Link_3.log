@@ -1,0 +1,9 @@
+CWFlow/Hairclip/SAD1/NumD1Link.lean:416:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+
+== CWFlow/Hairclip/SAD1/NumD1Link.lean: rc=0 killed=False time=20s lowest_commit=14421MB

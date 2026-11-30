@@ -1,0 +1,29 @@
+== 2026-11-26T22:09:38-08:00 SAProof/ThmAB.lean run 2
+sha256 start dc3a6f62dcf7a8dac0c53053c87246d4b3ebfa45e6908ed668f2470cf2fc4627
+CWFlow.Hairclip.SAProof.ThmAB	4151 modules	2881 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=12 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/SAProof/ThmAB.lean:103:11: warning: `continuousOn_finset_sum` has been deprecated: Use `continuousOn_finsetSum` instead
+CWFlow/Hairclip/SAProof/ThmAB.lean:107:13: error: typeclass instance problem is stuck
+  IsLocallyFiniteMeasure ?m.321
+
+Note: Lean will not try to resolve this typeclass instance problem because the fourth type argument to `IsLocallyFiniteMeasure` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+CWFlow/Hairclip/SAProof/ThmAB.lean:152:24: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAProof/ThmAB.lean:152:24: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'CWFlow.Hairclip.Step3.SA.SA_theorem_ab_of_level' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAProof/ThmAB.lean:155:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.SA_theorem_ab_of_level' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.SA_theorem_ab_of_level' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAProof/ThmAB.lean: rc=1 killed=False time=20s lowest_commit=14867MB
+rc=0
+sha256 end dc3a6f62dcf7a8dac0c53053c87246d4b3ebfa45e6908ed668f2470cf2fc4627

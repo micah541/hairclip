@@ -1,0 +1,80 @@
+# 2026-11-28T23:04:18-08:00 compile CWFlow/Hairclip/U1P/RayFamily.lean sha256=ebf1a64ed89f0b87b8de1c3212a0a45686e444604e6331639a58e8a74d541798
+# lint: CWFlow.Hairclip.U1P.RayFamily	4137 modules	2876 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=7 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/U1P/RayFamily.lean:45:32: error(lean.unknownIdentifier): Unknown identifier `liftDom`
+
+Note: It is not possible to treat `liftDom` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/U1P/RayFamily.lean:48:78: error(lean.unknownIdentifier): Unknown identifier `liftDom`
+CWFlow/Hairclip/U1P/RayFamily.lean:58:2: error: Type mismatch: After simplification, term
+  this
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (⇑(rayYL S) ∘ fun x => Γ (τ, x)) (S.rayY (pθ Γ (τ, θ))) θ
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun z => S.rayY (Γ (τ, z))) (S.rayY (pθ Γ (τ, θ))) θ
+CWFlow/Hairclip/U1P/RayFamily.lean:60:87: error(lean.unknownIdentifier): Unknown identifier `liftDom`
+
+Note: It is not possible to treat `liftDom` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/U1P/RayFamily.lean:87:2: error: `simp` made no progress
+CWFlow/Hairclip/U1P/RayFamily.lean:135:35: error(lean.unknownIdentifier): Unknown identifier `liftDom`
+CWFlow/Hairclip/U1P/RayFamily.lean:151:17: error(lean.unknownIdentifier): Unknown identifier `isOpen_liftDom`
+CWFlow/Hairclip/U1P/RayFamily.lean:205:4: error: `simp` made no progress
+CWFlow/Hairclip/U1P/RayFamily.lean:214:51: error: Application type mismatch: The argument
+  hsec
+has type
+  ∀ y ∈ Icc Y₀ Y₁, S.rayY (Γ (τ, Θ (τ, y))) = y
+but is expected to have type
+  ∀ y ∈ Icc Y₀ Y₁, ?m.1416 (Θ (τ, y)) = y
+in the application
+  sections_eq hYY (ContDiffOn.continuousOn (hray τ hτI).ϑ_contDiffOn) hΘc (hmono τ hτI) hΘm (fun y hy => ?m.1446) hsec
+CWFlow/Hairclip/U1P/RayFamily.lean:210:54: warning: This simp argument is unused:
+  projIcc_of_mem hYY hY0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hc₀]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/U1P/RayFamily.lean:251:33: error(lean.unknownIdentifier): Unknown identifier `liftDom`
+CWFlow/Hairclip/U1P/RayFamily.lean:225:63: error: unsolved goals
+S : Shrinker
+Γ : ℝ × ℝ → ℂ
+U : Set (ℝ × ℝ)
+Y₀ Y₁ ta tb : ℝ
+h ϑ : ℝ × ℝ → ℝ
+hU : IsOpen U
+hΓ : ContDiffOn ℝ ∞ Γ U
+hY : Y₀ < Y₁
+hab : ta ≤ tb
+hray : ∀ τ ∈ Icc ta tb, IsRayChart S (fun θ => Γ (τ, θ)) Y₀ Y₁ (fun y => h (τ, y)) fun y => ϑ (τ, y)
+hmono : ∀ τ ∈ Icc ta tb, MonotoneOn (fun y => ϑ (τ, y)) (Icc Y₀ Y₁)
+hbase : ContinuousOn (fun τ => ϑ (τ, Y₀)) (Icc ta tb)
+hYY : Y₀ ≤ Y₁
+K : Set (ℝ × ℝ) := Icc ta tb ×ˢ Icc Y₀ Y₁
+hUϑ : ∀ p ∈ K, (p.1, ϑ p) ∈ U
+hK : K = Icc ta tb ×ˢ Icc Y₀ Y₁
+hcont : ContinuousOn ϑ K
+c : ℝ × ℝ → ℝ := fun p => ϑ (↑(projIcc ta tb hab p.1), ↑(projIcc Y₀ Y₁ hYY p.2))
+hcdef : c = fun p => ϑ (↑(projIcc ta tb hab p.1), ↑(projIcc Y₀ Y₁ hYY p.2))
+hcc : Continuous c
+hcK : ∀ p ∈ K, c p = ϑ p
+hKc : IsCompact K
+⊢ ∃ W Θ H,
+    IsOpen W ∧
+      K ⊆ W ∧
+        ContDiffOn ℝ ∞ Θ W ∧
+          ContDiffOn ℝ ∞ H W ∧
+            (∀ p ∈ W, (p.1, Θ p) ∈ U ∧ Γ (p.1, Θ p) = S.rayPt p.2 (H p)) ∧ ∀ p ∈ K, Θ p = ϑ p ∧ H p = h p
+'CWFlow.Hairclip.U1P.local_ray' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/RayFamily.lean:283:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.local_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.local_ray' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.U1P.rayChart_family' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/RayFamily.lean:286:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.rayChart_family' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.rayChart_family' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/U1P/RayFamily.lean: rc=1 killed=False time=20s lowest_commit=14369MB
+# end 2026-11-28T23:04:38-08:00 source sha256 at end=ebf1a64ed89f0b87b8de1c3212a0a45686e444604e6331639a58e8a74d541798

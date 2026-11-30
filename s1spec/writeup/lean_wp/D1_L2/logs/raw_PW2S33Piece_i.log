@@ -1,0 +1,196 @@
+== 2026-11-28T08:14:43-08:00 SAD1/PW2S33Piece.lean run i
+sha256 start 633a79894082ff757e38bb131cb3e42fa7d8317f7d4a8ed534c65b3cdaab70d5
+CWFlow.Hairclip.SAD1.PW2S33Piece	4248 modules	2967 MB total	mathlib=1665 core=1062 CWFlow=88 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:74:107: error: unsolved goals
+x q r f G Z J : ℝ
+hx : 0 ≤ x
+hq : 0 ≤ q
+hr : 0 ≤ r
+hG : 0 ≤ G
+hZ : 0 ≤ Z
+hJ : 0 ≤ J
+hX : x ≤ 3 * q + r + f
+hF : f ≤ 2 * cfS * √J
+hGZ : 0 ≤ G + Z
+h0 : 1 / 2 * x * (G + Z) ≤ 1 / 2 * (3 * q + r + 2 * cfS * √J) * (G + Z)
+m33 : 0 < mu33c
+m23 : 0 < mu23c
+d34 : 0 < d34c
+dl : 0 < dlS
+cs : 0 < cfS
+gr : 0 < grc
+sJ : √J ^ 2 = J
+y1 : q * G ≤ mu33c / 2 * q ^ 2 + 1 / (2 * mu33c) * G ^ 2
+y2 : Z * q ≤ 4 * d34c / 3 / 2 * Z ^ 2 + 1 / (2 * (4 * d34c / 3)) * q ^ 2
+y3 : r * G ≤ mu23c / 2 * r ^ 2 + 1 / (2 * mu23c) * G ^ 2
+y4 : Z * r ≤ 4 * d34c / 2 * Z ^ 2 + 1 / (2 * (4 * d34c)) * r ^ 2
+y5 : G * √J ≤ 2 * Df / grc / 2 * G ^ 2 + 1 / (2 * (2 * Df / grc)) * J
+y6 : Z * √J ≤ 2 * dlS / cfS / 2 * Z ^ 2 + 1 / (2 * (2 * dlS / cfS)) * J
+e :
+  1 / 2 * (3 * q + r + 2 * cfS * √J) * (G + Z) =
+    3 / 2 * (q * G) + 3 / 2 * (Z * q) + 1 / 2 * (r * G) + 1 / 2 * (Z * r) + cfS * (G * √J) + cfS * (Z * √J)
+k1 : 3 / 2 * (q * G) ≤ 3 / 2 * (mu33c / 2 * q ^ 2 + 1 / (2 * mu33c) * G ^ 2)
+k2 : 3 / 2 * (Z * q) ≤ d34c * Z ^ 2 + 9 / 4 / (4 * d34c) * q ^ 2
+k3 : 1 / 2 * (r * G) ≤ 1 / 2 * (mu23c / 2 * r ^ 2 + 1 / (2 * mu23c) * G ^ 2)
+k4 : 1 / 2 * (Z * r) ≤ d34c * Z ^ 2 + 1 / 4 / (4 * d34c) * r ^ 2
+k5 : cfS * (G * √J) ≤ cfS * Df / grc * G ^ 2 + cfS * grc / (4 * Df) * J
+k6 : cfS * (Z * √J) ≤ dlS * Z ^ 2 + cfS ^ 2 / (4 * dlS) * J
+⊢ dlS * mu23c * mu33c * grc * d34c ^ 2 * Z ^ 2 * 128 + dlS * mu23c * mu33c * grc * q ^ 2 * 36 +
+                      dlS * mu23c * mu33c * grc * r ^ 2 * 4 +
+                    dlS * mu23c * mu33c * grc ^ 2 * cfS * d34c * Df⁻¹ * J * 16 +
+                  dlS * mu23c * mu33c * cfS * Df * G ^ 2 * d34c * 64 +
+                dlS * mu23c * mu33c ^ 2 * grc * d34c * q ^ 2 * 48 +
+              dlS * mu23c * grc * G ^ 2 * d34c * 48 +
+            dlS * mu23c ^ 2 * mu33c * grc * d34c * r ^ 2 * 16 +
+          dlS * mu33c * grc * G ^ 2 * d34c * 16 +
+        dlS ^ 2 * mu23c * mu33c * grc * d34c * Z ^ 2 * 64 +
+      mu23c * mu33c * grc * cfS ^ 2 * d34c * J * 16 =
+    dlS * mu23c * mu33c * grc * d34c ^ 2 * Z ^ 2 * 128 + dlS * mu23c * mu33c * grc * q ^ 2 * 36 +
+                      dlS * mu23c * mu33c * grc * r ^ 2 * 4 +
+                    dlS * mu23c * mu33c * grc ^ 2 * cfS * d34c * Df⁻¹ * J * 16 +
+                  dlS * mu23c * mu33c * cfS * Df ^ 2 * G ^ 2 * d34c * Df⁻¹ * 64 +
+                dlS * mu23c * mu33c ^ 2 * grc * d34c * q ^ 2 * 48 +
+              dlS * mu23c * grc * G ^ 2 * d34c * 48 +
+            dlS * mu23c ^ 2 * mu33c * grc * d34c * r ^ 2 * 16 +
+          dlS * mu33c * grc * G ^ 2 * d34c * 16 +
+        dlS ^ 2 * mu23c * mu33c * grc * d34c * Z ^ 2 * 64 +
+      mu23c * mu33c * grc * cfS ^ 2 * d34c * J * 16
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:141:91: error: No goals to be solved
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:163:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |PW1.l75|
+in the target expression
+  |π| / |2| * |sstep1 (PW1.tz s) / PW1.l75| ≤ π / 2 * (15 / 8 / PW1.l75)
+
+s : ℝ
+⊢ |π| / |2| * |sstep1 (PW1.tz s) / PW1.l75| ≤ π / 2 * (15 / 8 / PW1.l75)
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:227:133: warning: This simp argument is unused:
+  Pi.abs_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.mul_apply, Pi.pow_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:229:147: warning: This simp argument is unused:
+  Pi.abs_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.mul_apply, Pi.pow_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:231:147: warning: This simp argument is unused:
+  Pi.abs_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.mul_apply, Pi.pow_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:233:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW2.C2.phi1_lo`:
+  h
+  hlt
+  hτ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h hlt hτ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:234:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW2.C2.phi1_hi`:
+  h
+  hlt
+  hτ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h hlt hτ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:235:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW2.C2.phi2_lo`:
+  h
+  hlt
+  hτ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h hlt hτ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:236:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW2.C2.phi2_hi`:
+  h
+  hlt
+  hτ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h hlt hτ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:238:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW2.C2.nnI`:
+  h
+  hlt
+  hτ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h hlt hτ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:248:13: error: typeclass instance problem is stuck
+  IsLocallyFiniteMeasure ?m.242
+
+Note: Lean will not try to resolve this typeclass instance problem because the fourth type argument to `IsLocallyFiniteMeasure` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:277:13: error: Application type mismatch: The argument
+  PW1.lg ?m.52 ?m.53
+has type
+  l350 ≤ hi
+but is expected to have type
+  SAHypT ?m.39 ?m.40 ?m.41 ?m.42 ?m.43
+in the application
+  nnI (PW1.lg ?m.52 ?m.53)
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:287:13: error: typeclass instance problem is stuck
+  IsLocallyFiniteMeasure ?m.253
+
+Note: Lean will not try to resolve this typeclass instance problem because the fourth type argument to `IsLocallyFiniteMeasure` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.alloc1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:354:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.alloc1' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.alloc1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.alloc2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:356:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.alloc2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.alloc2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.cub1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:358:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.cub1' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.cub1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.cub2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2S33Piece.lean:360:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.cub2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.C2.cub2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2S33Piece.lean: rc=1 killed=False time=35s lowest_commit=14136MB
+rc=0
+sha256 end 633a79894082ff757e38bb131cb3e42fa7d8317f7d4a8ed534c65b3cdaab70d5

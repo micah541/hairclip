@@ -1,0 +1,92 @@
+# 2026-11-24T19:40:54-08:00 compile CWFlow/Hairclip/NormalChartMain.lean sha256=8ec55d7038fa9ea21d9ec180916d9cab511c76578b6fe9c2db76bfbae832c694
+# lint: CWFlow.Hairclip.NormalChartMain	4142 modules	2877 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=8 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/NormalChartMain.lean:104:4: error: Type mismatch
+  HasDerivAt.scomp τ ?m.1190 huτ
+has type
+  HasDerivAt (?m.1188 ∘ fun s => u (s, x)) (pt u (τ, x) • ?m.1189) τ
+but is expected to have type
+  HasDerivAt (fun s => S.Psi x (u (s, x))) (pt u (τ, x) • S.nu x) τ
+CWFlow/Hairclip/NormalChartMain.lean:139:2: error: unsolved goals
+case refine_2
+S : Shrinker
+Γ : ℝ × ℝ → ℂ
+X N : ℝ × ℝ → ℝ
+V : Set (ℝ × ℝ)
+hC : NormalCoords S Γ X N V
+ϑ u : ℝ × ℝ → ℝ
+P : Set (ℝ × ℝ)
+hP : IsOpen P
+hθP : ∀ p ∈ P, ContDiffAt ℝ ∞ ϑ p
+huP : ∀ p ∈ P, ContDiffAt ℝ ∞ u p
+hVP : ∀ p ∈ P, (p.1, ϑ p) ∈ V
+hXP : ∀ p ∈ P, X (p.1, ϑ p) = p.2
+huN : ∀ p ∈ P, u p = N (p.1, ϑ p)
+τ x : ℝ
+hp : (τ, x) ∈ P
+hΓ : ContDiffOn ℝ ∞ Γ V
+O : Set ℝ := {y | (τ, y) ∈ P}
+hOdef : O = {y | (τ, y) ∈ P}
+hO : IsOpen O
+hxO : x ∈ O
+hsl : ∀ {f : ℝ × ℝ → ℝ}, (∀ p ∈ P, ContDiffAt ℝ ∞ f p) → ∀ y ∈ O, ContDiffAt ℝ ∞ (fun y => f (τ, y)) y
+hgraph : ∀ y ∈ O, Γ (τ, ϑ (τ, y)) = S.Psi y (u (τ, y))
+q : ℝ × ℝ := (τ, ϑ (τ, x))
+hqdef : q = (τ, ϑ (τ, x))
+hqV : q ∈ V
+hΓd : DifferentiableAt ℝ Γ q
+hXd : DifferentiableAt ℝ X q
+hθd : DifferentiableAt ℝ ϑ (τ, x)
+hud : DifferentiableAt ℝ u (τ, x)
+hθτ : HasDerivAt (fun s => ϑ (s, x)) (pt ϑ (τ, x)) τ
+hθy : HasDerivAt (fun y => ϑ (τ, y)) (pθ ϑ (τ, x)) x
+huτ : HasDerivAt (fun s => u (s, x)) (pt u (τ, x)) τ
+hcy : HasDerivAt (fun y => (τ, ϑ (τ, y))) (0, pθ ϑ (τ, x)) x
+hXc : HasDerivAt (fun y => X (τ, ϑ (τ, y))) ((fderiv ℝ X q) (0, pθ ϑ (τ, x))) x
+hXid : HasDerivAt (fun y => X (τ, ϑ (τ, y))) 1 x
+hsm : ∀ (f : ℝ × ℝ → ℂ) (c : ℝ), DifferentiableAt ℝ f q → (fderiv ℝ f q) (0, c) = c • pθ f q
+hXval : (fderiv ℝ X q) (0, pθ ϑ (τ, x)) = pθ ϑ (τ, x) * pθ X q
+hθy1 : pθ ϑ (τ, x) * pθ X q = 1
+hθy0 : pθ ϑ (τ, x) ≠ 0
+al : ℝ := alG (S.k x) (u (τ, x))
+hal : al ≠ 0
+hal_def : al = alG (S.k x) (u (τ, x))
+u1 : ℝ := pθ u (τ, x)
+huy : HasDerivAt (fun y => u (τ, y)) u1 x
+hu1 : u1 = pθ u (τ, x)
+Gd : ℂ := ↑al * S.T x + ↑u1 * S.nu x
+hGd : Gd = ↑al * S.T x + ↑u1 * S.nu x
+hG : HasDerivAt (graphCurve S fun y => u (τ, y)) Gd x
+hΓy : HasDerivAt (fun y => Γ (τ, ϑ (τ, y))) ((fderiv ℝ Γ q) (0, pθ ϑ (τ, x))) x
+hΓy' : HasDerivAt (fun y => Γ (τ, ϑ (τ, y))) Gd x
+hθΓ : pθ ϑ (τ, x) • pθ Γ q = Gd
+hcs : HasDerivAt (fun s => (s, ϑ (s, x))) (1, pt ϑ (τ, x)) τ
+hΓs : HasDerivAt (fun s => Γ (s, ϑ (s, x))) ((fderiv ℝ Γ q) (1, pt ϑ (τ, x))) τ
+hOs : IsOpen {s | (s, x) ∈ P}
+hPsi : HasDerivAt (fun s => S.Psi x (u (s, x))) (pt u (τ, x) • S.nu x) τ
+hΓs' : HasDerivAt (fun s => Γ (s, ϑ (s, x))) (pt u (τ, x) • S.nu x) τ
+hval : (fderiv ℝ Γ q) (1, pt ϑ (τ, x)) = pt Γ q + pt ϑ (τ, x) • pθ Γ q
+htime : pt Γ q + pt ϑ (τ, x) • pθ Γ q = pt u (τ, x) • S.nu x
+hJ : ‖Gd‖ = Jg (S.k x) (u (τ, x)) u1
+hJpos : 0 < ‖Gd‖
+Nrm : ℂ := Complex.I * (Gd / ↑‖Gd‖)
+hNrm : Nrm = Complex.I * (Gd / ↑‖Gd‖)
+hnu : ⟪S.nu x, Nrm⟫ = al / ‖Gd‖
+hGN : ⟪Gd, Nrm⟫ = 0
+hΓθN : ⟪pθ Γ q, Nrm⟫ = 0
+hptN : ⟪pt Γ q, Nrm⟫ = pt u (τ, x) * (al / ‖Gd‖)
+hdu : deriv (fun y => u (τ, y)) x = u1
+hdG : deriv (graphCurve S fun y => u (τ, y)) x = Gd
+hun : unitNormal (graphCurve S fun y => u (τ, y)) x = Nrm
+hdt : deriv (fun σ => Γ (σ, ϑ (τ, x))) τ = pt Γ q
+⊢ pt u (τ, x) = pt u (τ, x) * al / alG (S.k x) (u (τ, x))
+
+== CWFlow/Hairclip/NormalChartMain.lean: rc=1 killed=False time=20s lowest_commit=2315MB
+# end 2026-11-24T19:43:14-08:00 source sha256 at end=8ec55d7038fa9ea21d9ec180916d9cab511c76578b6fe9c2db76bfbae832c694

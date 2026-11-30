@@ -1,0 +1,49 @@
+== 2026-11-27T09:33:07-08:00 SAD1/PW0Rate.lean run 1
+sha256 start 7586a3b77e5cc63398371186f64a604d54ea47aa1232e3fcb791163dd9c15894
+CWFlow.Hairclip.SAD1.PW0Rate	4210 modules	2933 MB total	mathlib=1655 core=1062 aesop=71 CWFlow=64 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW0Rate.lean:104:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in p..q, ((fun x => ?m.283) * fz0 B τ' τ) x ∂?m.302 + ∫ (x : ℝ) in p..q, fK c B τ' τ x ∂?m.302
+in the target expression
+  (∫ (x : ℝ) in p..q, YC0 * fz0 B τ' τ x) + ∫ (s : ℝ) in p..q, fK c B τ' τ s ≤
+    ∫ (x : ℝ) in p..q, e28 * Asm0.Gh00 * fw0 B τ' τ x
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+p q c YC0 ya Yhi P1 P2 : ℝ
+hpq : p ≤ q
+hp : l28 ≤ p
+hq : q ≤ log 350
+hya : 0 < ya
+hpa : log ya ≤ p
+hc : 0 < c
+hYt : ∀ s ∈ Ioo p q, Yt s ≤ Yhi ∧ |Yt1 s| ≤ P1 ∧ |Yt2 s| ≤ P2
+hG0 : 0 ≤ Ghat YC0 Yhi c P1 P2
+hnum : (ya ^ 4)⁻¹ * Ghat YC0 Yhi c P1 P2 ≤ e28 * Asm0.Gh00
+hp' : lo ≤ p
+hq' : q ≤ hi
+c0 : ContinuousOn (fz0 B τ' τ) (Icc p q)
+cK : ContinuousOn (fK c B τ' τ) (Icc p q)
+cW : ContinuousOn (fw0 B τ' τ) (Icc p q)
+cL : ContinuousOn (fun s => YC0 * fz0 B τ' τ s + fK c B τ' τ s) (Icc p q)
+cR : ContinuousOn (fun s => e28 * Asm0.Gh00 * fw0 B τ' τ s) (Icc p q)
+⊢ (∫ (x : ℝ) in p..q, YC0 * fz0 B τ' τ x) + ∫ (s : ℝ) in p..q, fK c B τ' τ s ≤
+    ∫ (x : ℝ) in p..q, e28 * Asm0.Gh00 * fw0 B τ' τ x
+'CWFlow.Hairclip.Step3.SA.D1.PW0.rate_mid' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW0Rate.lean:121:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.rate_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.rate_mid' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW0Rate.lean: rc=1 killed=False time=20s lowest_commit=14293MB
+rc=0
+sha256 end 7586a3b77e5cc63398371186f64a604d54ea47aa1232e3fcb791163dd9c15894

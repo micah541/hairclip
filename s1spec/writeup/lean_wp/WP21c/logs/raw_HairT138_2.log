@@ -1,0 +1,287 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI2/HairT138.lean:56:5: error: unsolved goals
+S : Shrinker
+a b : ℝ
+this✝² : Continuous S.k
+this✝¹ : Continuous S.m
+this✝ : Continuous S.p
+this : Continuous S.q
+x : ℝ
+x✝ : x ∈ Ioo a b
+⊢ S.p x * S.k x * (S.k ^ 2) x * (5 / 2) + S.p x ^ 2 * (-13 / 8) + S.m x * S.k x * S.q x * (23 / 2) +
+      (S.k ^ 2) x * (5 / 2) =
+    S.p x * S.k x ^ 3 * (5 / 2) + S.p x ^ 2 * (-13 / 8) + S.m x * S.k x * S.q x * (23 / 2) + S.k x ^ 2 * (5 / 2)
+CWFlow/Hairclip/EI2/HairT138.lean:135:2: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+w : ℝ → ℝ
+hW : NumEIW S C
+hr : EIReg D B w
+hv :
+  Jet4 xIR0 xOR1 B (iteratedDeriv 0 (vOf w)) (iteratedDeriv 1 (vOf w)) (iteratedDeriv 2 (vOf w))
+    (iteratedDeriv 3 (vOf w)) (iteratedDeriv 4 (vOf w))
+h :
+  ∫ (x : ℝ) in xIR0..xOR1,
+      wW x *
+          D2f (dpsi x) (psiP2 x) (iteratedDeriv 2 (vOf w) x) (iteratedDeriv 3 (vOf w) x) (iteratedDeriv 4 (vOf w) x) *
+        (-iteratedDeriv 4 (vOf w) x + a2H S x * iteratedDeriv 2 (vOf w) x + a1H S x * iteratedDeriv 1 (vOf w) x +
+          e0H S x * iteratedDeriv 0 (vOf w) x) ≤
+    ((-(1 / 2) * ∫ (x : ℝ) in xIR0..xOR1, wW x * iteratedDeriv 4 (vOf w) x ^ 2) -
+        ∫ (x : ℝ) in xIR0..xOR1,
+          wW x *
+              mu1Form (dpsi x) (psiP2 x) (psiP3 x) (psiP4 x) (a2H S x) (a2H' S x) (a2H'' S x) (2 * a2H' S x + a1H S x)
+                (2 * a2H'' S x + a1H' S x) (a2H'' S x + 2 * a1H' S x + e0H S x) *
+            iteratedDeriv 2 (vOf w) x ^ 2) +
+      ((∫ (x : ℝ) in xIR0..xOR1, wW x * e1Hair S x * iteratedDeriv 1 (vOf w) x * iteratedDeriv 2 (vOf w) x) +
+        ∫ (x : ℝ) in xIR0..xOR1, wW x * e0Hair2 S x * iteratedDeriv 0 (vOf w) x * iteratedDeriv 2 (vOf w) x)
+hW0 : ∀ x ∈ Icc xIR0 xOR1, 0 ≤ wW x
+cW : ContinuousOn wW (Icc xIR0 xOR1)
+c0 : ContinuousOn (iteratedDeriv 0 (vOf w)) (Icc xIR0 xOR1)
+c1 : ContinuousOn (iteratedDeriv 1 (vOf w)) (Icc xIR0 xOR1)
+c2 : ContinuousOn (iteratedDeriv 2 (vOf w)) (Icc xIR0 xOR1)
+this✝² : Continuous S.k
+this✝¹ : Continuous S.m
+this✝ : Continuous S.p
+this : Continuous S.q
+ce1 : ContinuousOn (e1Hair S) (Icc xIR0 xOR1)
+ce0 : ContinuousOn (e0Hair2 S) (Icc xIR0 xOR1)
+cmu :
+  ContinuousOn
+    (fun x =>
+      mu1Form (dpsi x) (psiP2 x) (psiP3 x) (psiP4 x) (a2H S x) (a2H' S x) (a2H'' S x) (2 * a2H' S x + a1H S x)
+        (2 * a2H'' S x + a1H' S x) (a2H'' S x + 2 * a1H' S x + e0H S x))
+    (Icc xIR0 xOR1)
+hmu :
+  C.MU2 * ∫ (x : ℝ) in xIR0..xOR1, wW x * iteratedDeriv 2 (vOf w) x ^ 2 ≤
+    ∫ (x : ℝ) in xIR0..xOR1,
+      wW x *
+          mu1Form (dpsi x) (psiP2 x) (psiP3 x) (psiP4 x) (a2H S x) (a2H' S x) (a2H'' S x) (2 * a2H' S x + a1H S x)
+            (2 * a2H'' S x + a1H' S x) (a2H'' S x + 2 * a1H' S x + e0H S x) *
+        iteratedDeriv 2 (vOf w) x ^ 2
+he :
+  ∫ (x : ℝ) in xIR0..xOR1,
+      wW x * iteratedDeriv 2 (vOf w) x *
+        ((a1H'' S x + 2 * e0H' S x) * iteratedDeriv 1 (vOf w) x + e0Hair2 S x * iteratedDeriv 0 (vOf w) x) =
+    (∫ (x : ℝ) in xIR0..xOR1, wW x * e1Hair S x * iteratedDeriv 1 (vOf w) x * iteratedDeriv 2 (vOf w) x) +
+      ∫ (x : ℝ) in xIR0..xOR1, wW x * e0Hair2 S x * iteratedDeriv 0 (vOf w) x * iteratedDeriv 2 (vOf w) x
+b1 :
+  ∫ (x : ℝ) in xIR0..xOR1, wW x * e1Hair S x * iteratedDeriv 1 (vOf w) x * iteratedDeriv 2 (vOf w) x ≤
+    C.E1 * (wl2 wW xIR0 xOR1 (iteratedDeriv 1 (vOf w)) * wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w)))
+b0 :
+  ∫ (x : ℝ) in xIR0..xOR1, wW x * e0Hair2 S x * iteratedDeriv 0 (vOf w) x * iteratedDeriv 2 (vOf w) x ≤
+    C.E0 * (wl2 wW xIR0 xOR1 (iteratedDeriv 0 (vOf w)) * wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w)))
+h4 : wl2 wW xIR0 xOR1 (iteratedDeriv 4 (vOf w)) ^ 2 = ∫ (x : ℝ) in xIR0..xOR1, wW x * iteratedDeriv 4 (vOf w) x ^ 2
+h2 : wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w)) ^ 2 = ∫ (x : ℝ) in xIR0..xOR1, wW x * iteratedDeriv 2 (vOf w) x ^ 2
+hLHS :
+  ∫ (x : ℝ) in xIR0..xOR1,
+      wW x * D2v w x *
+        L1Hair S x (iteratedDeriv 0 (vOf w) x) (iteratedDeriv 1 (vOf w) x) (iteratedDeriv 2 (vOf w) x)
+          (iteratedDeriv 4 (vOf w) x) =
+    ∫ (x : ℝ) in xIR0..xOR1,
+      wW x *
+          D2f (dpsi x) (psiP2 x) (iteratedDeriv 2 (vOf w) x) (iteratedDeriv 3 (vOf w) x) (iteratedDeriv 4 (vOf w) x) *
+        (-iteratedDeriv 4 (vOf w) x + a2H S x * iteratedDeriv 2 (vOf w) x + a1H S x * iteratedDeriv 1 (vOf w) x +
+          e0H S x * iteratedDeriv 0 (vOf w) x)
+a✝ :
+  -(1 / 2 * wl2 wW xIR0 xOR1 (iteratedDeriv 4 (vOf w)) ^ 2) - C.MU2 * wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w)) ^ 2 +
+      (C.E1 * (wl2 wW xIR0 xOR1 (iteratedDeriv 1 (vOf w)) * wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w))) +
+        C.E0 * (wl2 wW xIR0 xOR1 (iteratedDeriv 0 (vOf w)) * wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w)))) <
+    ∫ (x : ℝ) in xIR0..xOR1,
+      wW x *
+          D2f (dpsi x) (psiP2 x) (iteratedDeriv 2 (vOf w) x) (iteratedDeriv 3 (vOf w) x) (iteratedDeriv 4 (vOf w) x) *
+        (-iteratedDeriv 4 (vOf w) x + a2H S x * iteratedDeriv 2 (vOf w) x + a1H S x * iteratedDeriv 1 (vOf w) x +
+          e0H S x * iteratedDeriv 0 (vOf w) x)
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI2/HairT138.lean:236:7: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hr : EIReg D B w
+a b : ℝ
+hk : Continuous S.k
+hm : Continuous S.m
+hp : Continuous S.p
+hq : Continuous S.q
+hc : Continuous (cosTh S)
+hs : Continuous (sinTh S)
+x : ℝ
+x✝ : x ∈ Ioo xIR0 xOR1
+⊢ a + a * S.k x * S.p x - S.k x * b * sinTh S x = A8' S a b x
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI2/HairT138.lean:242:90: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hr : EIReg D B w
+a b : ℝ
+hk : Continuous S.k
+hm : Continuous S.m
+hp : Continuous S.p
+hq : Continuous S.q
+hc : Continuous (cosTh S)
+hs : Continuous (sinTh S)
+hA : C1J xIR0 xOR1 (A8 S a b) (A8' S a b)
+x : ℝ
+x✝ : x ∈ Ioo xIR0 xOR1
+y : ℝ
+⊢ a + a * S.k y * S.p y - S.k y * b * sinTh S y = ((fun y => a + a * (S.k * S.p) y) - fun y => b * (S.k * sinTh S) y) y
+CWFlow/Hairclip/EI2/HairT138.lean:289:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |5 / 2|
+in the target expression
+  |dpsi x| * |cosTh S x| / 2 + |5 / 2 * (S.k x * sinTh S x)| = |dpsi x| * |cosTh S x| / 2 + 5 / 2 * |S.k x * sinTh S x|
+
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+w : ℝ → ℝ
+hW : NumEIW S C
+hr : EIReg D B w
+a b : ℝ
+s : ℝ := √(a ^ 2 + b ^ 2)
+hs0 : 0 ≤ s
+hv :
+  Jet4 xIR0 xOR1 B (iteratedDeriv 0 (vOf w)) (iteratedDeriv 1 (vOf w)) (iteratedDeriv 2 (vOf w))
+    (iteratedDeriv 3 (vOf w)) (iteratedDeriv 4 (vOf w))
+c0 : ContinuousOn (iteratedDeriv 0 (vOf w)) (Icc xIR0 xOR1)
+c1 : ContinuousOn (iteratedDeriv 1 (vOf w)) (Icc xIR0 xOR1)
+c2 : ContinuousOn (iteratedDeriv 2 (vOf w)) (Icc xIR0 xOR1)
+c3 : ContinuousOn (iteratedDeriv 3 (vOf w)) (Icc xIR0 xOR1)
+hW0 : ∀ x ∈ Icc xIR0 xOR1, 0 ≤ wW x
+cW : ContinuousOn wW (Icc xIR0 xOR1)
+hk : Continuous S.k
+hm : Continuous S.m
+hp : Continuous S.p
+hq : Continuous S.q
+hc : Continuous (cosTh S)
+hsn : Continuous (sinTh S)
+cd : Continuous dpsi
+cX : ContinuousOn (fun x => 3 / 2 * A8' S a b x + dpsi x * A8 S a b x / 2 + B8 S a b x) (Icc xIR0 xOR1)
+cE : ContinuousOn (E8 S a b) (Icc xIR0 xOR1)
+x : ℝ
+hx : x ∈ Icc xIR0 xOR1
+hp0 : 0 ≤ dpsi x
+X : ℝ := dpsi x * S.q x / 2 + 5 * (1 + S.k x * S.p x) / 2 - 1
+Y : ℝ := dpsi x * cosTh S x / 2 - 5 / 2 * (S.k x * sinTh S x)
+e : 3 / 2 * A8' S a b x + dpsi x * A8 S a b x / 2 + B8 S a b x = a * X + b * Y
+h1 : |dpsi x * cosTh S x| ≤ dpsi x
+h2 : |S.k x * sinTh S x| ≤ |S.k x|
+⊢ |dpsi x| * |cosTh S x| / 2 + |5 / 2 * (S.k x * sinTh S x)| = |dpsi x| * |cosTh S x| / 2 + 5 / 2 * |S.k x * sinTh S x|
+CWFlow/Hairclip/EI2/HairT138.lean:335:64: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+w : ℝ → ℝ
+hW : NumEIW S C
+hr : EIReg D B w
+a b : ℝ
+s : ℝ := √(a ^ 2 + b ^ 2)
+hs0 : 0 ≤ s
+hv :
+  Jet4 xIR0 xOR1 B (iteratedDeriv 0 (vOf w)) (iteratedDeriv 1 (vOf w)) (iteratedDeriv 2 (vOf w))
+    (iteratedDeriv 3 (vOf w)) (iteratedDeriv 4 (vOf w))
+c0 : ContinuousOn (iteratedDeriv 0 (vOf w)) (Icc xIR0 xOR1)
+c1 : ContinuousOn (iteratedDeriv 1 (vOf w)) (Icc xIR0 xOR1)
+c2 : ContinuousOn (iteratedDeriv 2 (vOf w)) (Icc xIR0 xOR1)
+c3 : ContinuousOn (iteratedDeriv 3 (vOf w)) (Icc xIR0 xOR1)
+hW0 : ∀ x ∈ Icc xIR0 xOR1, 0 ≤ wW x
+cW : ContinuousOn wW (Icc xIR0 xOR1)
+hk : Continuous S.k
+hm : Continuous S.m
+hp : Continuous S.p
+hq : Continuous S.q
+hc : Continuous (cosTh S)
+hsn : Continuous (sinTh S)
+cd : Continuous dpsi
+cX : ContinuousOn (fun x => 3 / 2 * A8' S a b x + dpsi x * A8 S a b x / 2 + B8 S a b x) (Icc xIR0 xOR1)
+cE : ContinuousOn (E8 S a b) (Icc xIR0 xOR1)
+hX : ∀ x ∈ Icc xIR0 xOR1, |3 / 2 * A8' S a b x + dpsi x * A8 S a b x / 2 + B8 S a b x| ≤ s * C.T2
+hE : ∀ x ∈ Icc xIR0 xOR1, |E8 S a b x| ≤ s * C.Q2B
+hE2 : ∀ x ∈ Icc xIR0 xOR1, |E8 S a b x + E8 S a b x| ≤ 2 * (s * C.Q2B)
+hEn : ∀ x ∈ Icc xIR0 xOR1, |(-E8 S a b x)| ≤ s * C.Q2B
+hEP : ∀ x ∈ Icc xIR0 xOR1, |E8 S a b x * dpsi x| ≤ s * C.Q2B * C.PSI1
+ii : ∀ {h : ℝ → ℝ}, ContinuousOn h (Icc xIR0 xOR1) → IntervalIntegrable h volume xIR0 xOR1
+e :
+  ∫ (x : ℝ) in xIR0..xOR1,
+      wW x *
+        ((3 / 2 * A8' S a b x + dpsi x * A8 S a b x / 2 + B8 S a b x) * iteratedDeriv 2 (vOf w) x ^ 2 +
+              (E8 S a b x + E8 S a b x) * (iteratedDeriv 1 (vOf w) x * iteratedDeriv 2 (vOf w) x) -
+            E8 S a b x * (iteratedDeriv 0 (vOf w) x * iteratedDeriv 3 (vOf w) x) +
+          E8 S a b x * dpsi x * (iteratedDeriv 0 (vOf w) x * iteratedDeriv 2 (vOf w) x)) =
+    (((∫ (x : ℝ) in xIR0..xOR1,
+            wW x * (3 / 2 * A8' S a b x + dpsi x * A8 S a b x / 2 + B8 S a b x) * iteratedDeriv 2 (vOf w) x *
+              iteratedDeriv 2 (vOf w) x) +
+          ∫ (x : ℝ) in xIR0..xOR1,
+            wW x * (E8 S a b x + E8 S a b x) * iteratedDeriv 1 (vOf w) x * iteratedDeriv 2 (vOf w) x) +
+        ∫ (x : ℝ) in xIR0..xOR1, wW x * -E8 S a b x * iteratedDeriv 0 (vOf w) x * iteratedDeriv 3 (vOf w) x) +
+      ∫ (x : ℝ) in xIR0..xOR1, wW x * (E8 S a b x * dpsi x) * iteratedDeriv 0 (vOf w) x * iteratedDeriv 2 (vOf w) x
+b1 :
+  ∫ (x : ℝ) in xIR0..xOR1,
+      wW x * (3 / 2 * A8' S a b x + dpsi x * A8 S a b x / 2 + B8 S a b x) * iteratedDeriv 2 (vOf w) x *
+        iteratedDeriv 2 (vOf w) x ≤
+    s * C.T2 * (wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w)) * wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w)))
+b2 :
+  ∫ (x : ℝ) in xIR0..xOR1, wW x * (E8 S a b + E8 S a b) x * iteratedDeriv 1 (vOf w) x * iteratedDeriv 2 (vOf w) x ≤
+    2 * (s * C.Q2B) * (wl2 wW xIR0 xOR1 (iteratedDeriv 1 (vOf w)) * wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w)))
+b3 :
+  ∫ (x : ℝ) in xIR0..xOR1, wW x * (-E8 S a b) x * iteratedDeriv 0 (vOf w) x * iteratedDeriv 3 (vOf w) x ≤
+    s * C.Q2B * (wl2 wW xIR0 xOR1 (iteratedDeriv 0 (vOf w)) * wl2 wW xIR0 xOR1 (iteratedDeriv 3 (vOf w)))
+b4 :
+  ∫ (x : ℝ) in xIR0..xOR1, wW x * (E8 S a b * dpsi) x * iteratedDeriv 0 (vOf w) x * iteratedDeriv 2 (vOf w) x ≤
+    s * C.Q2B * C.PSI1 * (wl2 wW xIR0 xOR1 (iteratedDeriv 0 (vOf w)) * wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w)))
+a✝ :
+  s * C.T2 * (wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w)) * wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w))) +
+          2 * (s * C.Q2B) * (wl2 wW xIR0 xOR1 (iteratedDeriv 1 (vOf w)) * wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w))) +
+        s * C.Q2B * (wl2 wW xIR0 xOR1 (iteratedDeriv 0 (vOf w)) * wl2 wW xIR0 xOR1 (iteratedDeriv 3 (vOf w))) +
+      s * C.Q2B * C.PSI1 * (wl2 wW xIR0 xOR1 (iteratedDeriv 0 (vOf w)) * wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w))) <
+    (((∫ (x : ℝ) in xIR0..xOR1,
+            wW x * (3 / 2 * A8' S a b x + dpsi x * A8 S a b x / 2 + B8 S a b x) * iteratedDeriv 2 (vOf w) x *
+              iteratedDeriv 2 (vOf w) x) +
+          ∫ (x : ℝ) in xIR0..xOR1,
+            wW x * (E8 S a b x + E8 S a b x) * iteratedDeriv 1 (vOf w) x * iteratedDeriv 2 (vOf w) x) +
+        ∫ (x : ℝ) in xIR0..xOR1, wW x * -E8 S a b x * iteratedDeriv 0 (vOf w) x * iteratedDeriv 3 (vOf w) x) +
+      ∫ (x : ℝ) in xIR0..xOR1, wW x * (E8 S a b x * dpsi x) * iteratedDeriv 0 (vOf w) x * iteratedDeriv 2 (vOf w) x
+⊢ False
+failed
+'CWFlow.Hairclip.EI2.t1L2_C' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/HairT138.lean:341:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.t1L2_C' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.t1L2_C' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.EI2.t8L2_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/HairT138.lean:345:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.t8L2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.t8L2_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI2/HairT138.lean: rc=1 killed=False time=20s lowest_commit=14843MB

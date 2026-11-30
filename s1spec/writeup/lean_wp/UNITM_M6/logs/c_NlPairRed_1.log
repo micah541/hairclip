@@ -1,0 +1,38 @@
+CWFlow/Hairclip/ModM/NlPairRed.lean:99:34: error: Application type mismatch: The argument
+  Eq.le nW1
+has type
+  wl2 rho 0 S.xChi1 (deriv (wTilde S w)) ≤ (normsOf S w).W1
+but is expected to have type
+  wl2 rho 0 S.xChi1 (iteratedDeriv 1 (wTilde S w)) ≤ (normsOf S w).W1
+in the application
+  LE.le.trans c1 (Eq.le nW1)
+CWFlow/Hairclip/ModM/NlPairRed.lean:340:63: error: (deterministic) timeout at `«Mathlib.Tactic.Linarith.SimplexAlgorithm.Gauss.getTableauImp»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/ModM/NlPairRed.lean:229:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/ModM/NlPairRed.lean:415:69: error: Application type mismatch: The argument
+  add_le_add_right (abs_add_le ?m.840 ?m.841) ?m.842
+has type
+  ?m.842 + |?m.840 + ?m.841| ≤ ?m.842 + (|?m.840| + |?m.841|)
+but is expected to have type
+  |I3 + I4| + |I2| ≤ |I3| + |I4| + |I2|
+in the application
+  LE.le.trans (abs_add_le (I3 + I4) I2) (add_le_add_right (abs_add_le ?m.840 ?m.841) ?m.842)
+'CWFlow.Hairclip.ModM.comp_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairRed.lean:467:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.comp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.comp_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.ModM.nlPair_reduction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairRed.lean:470:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.nlPair_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.nlPair_reduction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/NlPairRed.lean: rc=1 killed=False time=35s lowest_commit=14181MB

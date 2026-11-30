@@ -1,0 +1,33 @@
+CWFlow/Hairclip/ModM/NlPairBD.lean:59:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.BDf.bd_mono`:
+  hO
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hO in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairBD.lean:60:7: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/ModM/NlPairBD.lean:61:11: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/ModM/NlPairBD.lean:90:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.BDf.isOpen_diff`:
+  hK
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hK in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairBD.lean:109:130: error(lean.invalidField): Invalid field `deriv`: The environment does not contain `HasFDerivAtFilter.deriv`, so it is not possible to project the field `deriv` from an expression
+  HasFDerivAtFilter.add (DifferentiableAt.hasDerivAt (hf.right.left x hx hn))
+    (DifferentiableAt.hasDerivAt (hg.right.left x hx hn))
+of type
+  HasFDerivAtFilter (f + g)
+    (ContinuousLinearMap.toSpanSingleton ℝ (deriv f x) + ContinuousLinearMap.toSpanSingleton ℝ (deriv g x))
+    (𝓝 x ×ˢ pure x)
+
+== CWFlow/Hairclip/ModM/NlPairBD.lean: rc=1 killed=False time=15s lowest_commit=14995MB

@@ -1,0 +1,58 @@
+CWFlow/Hairclip/EI2/Level2.lean:58:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.EI2.cont_bits`:
+  hT
+  hA
+  hb
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hT hA hb in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/EI2/Level2.lean:87:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.EI2.ii_q6`:
+  hT
+  hA
+  hb
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hT hA hb in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/EI2/Level2.lean:93:68: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+α : ℝ
+w : ℝ → ℝ
+hT : NumEIT S D B C
+hA : EIArith C
+hb : EIBox S α w
+hr : EIReg D B w
+cv : ∀ j ≤ 3, ContinuousOn (iteratedDeriv j (vOf w)) (Icc xIR0 xOR1)
+hc : C1J xIR0 xOR1 (cAt S D α w) (EIJoin.cS' S D α w)
+cc : ContinuousOn (cAt S D α w) (Icc xIR0 xOR1)
+cc' : ContinuousOn (EIJoin.cS' S D α w) (Icc xIR0 xOR1)
+c3 : ContinuousOn (iteratedDeriv 3 (vOf w)) (Icc xIR0 xOR1)
+h :
+  IntervalIntegrable
+    (fun x =>
+      wW x * D2v w x *
+        (EIJoin.cS' S D α w x * iteratedDeriv 3 (vOf w) x + cAt S D α w x * iteratedDeriv (3 + 1) (vOf w) x))
+    volume xIR0 xOR1
+⊢ q3 S D α w = fun x =>
+    wW x * D2v w x *
+      (EIJoin.cS' S D α w x * iteratedDeriv 3 (vOf w) x + cAt S D α w x * iteratedDeriv (3 + 1) (vOf w) x)
+'CWFlow.Hairclip.EI2.ei_level2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/Level2.lean:266:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.ei_level2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.ei_level2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.EI2.ei_lemma' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/Level2.lean:268:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.ei_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.ei_lemma' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.EI2.ei_hair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/Level2.lean:270:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.ei_hair' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.ei_hair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI2/Level2.lean: rc=1 killed=False time=20s lowest_commit=14626MB

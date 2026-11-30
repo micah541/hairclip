@@ -1,0 +1,20 @@
+PASS A1 [L,chi]f = -sum comCoef_j f_j (Lean comCoef vs own Leibniz)
+PASS A2 number of monomials of G = 12
+PASS A3 e0DG = D(e0G)
+PASS A4 (sum coef f) c0 f0 = A f0^2 + B f1^2 + Dw(G)
+PASS A5 G = 0 when c1=c2=c3=0
+PASS A6 Lean comA = verifier AB_poly(5) A formula
+PASS A7 Lean comB = verifier AB_poly(5) B formula
+PASS A8 A,B free of f; G free of c4,P3,f3
+   (frame sign, curvature sign) -> identity holds: {(1, 1): True, (1, -1): False, (-1, 1): False, (-1, -1): False}
+PASS B1 Lean Fcore = -(1/al)(kappa_x/J)_x for the standard frame T'=kN, N'=-kT, kappa=det(G',G'')/J^3
+PASS B2 NlJ.kap = det(Gamma',Gamma'')/J^3
+PASS B3 kappa_x = 0 at the tip (u1=u3=m=q=0)
+PASS B4 F (K'/J)' = (F K'/J - H K)' + H' K, H = F'/J
+PASS C1 W*D2f*Lv - RHS integrand = (W*QT1)'  (the EI2 flux)
+PASS C2 QT1 = 0 at x=0 given P1=P3=a1=a0'=v1=v3=0
+PASS C3 QT1 = 0 at x_chi1 given v2=v3=0
+   point facts individually needed at 0 (given v1=v3=0): [P1, P3, a1, a0p]
+PASS C4 a1R' , a1R'', a0R', a0R'' as in Gard2.lean
+PASS C5 a1R(0)=0, a0R'(0)=0 when m(0)=q(0)=0
+ALL PASS

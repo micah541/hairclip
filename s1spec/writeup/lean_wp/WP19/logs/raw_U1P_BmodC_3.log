@@ -1,0 +1,44 @@
+# 2026-11-28T19:17:45-08:00 compile CWFlow/Hairclip/U1P/BmodC.lean sha256=3728a600b7581941b3bb053a03c4da72c158f8a1720f9207a879b97546eba923
+# lint: CWFlow.Hairclip.U1P.BmodC	4217 modules	2915 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=43 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/U1P/BmodC.lean:79:30: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Ι a b
+but is expected to have type
+  (p₀, p).2 ∈ Ι a b
+in the application
+  hIoc hx
+CWFlow/Hairclip/U1P/BmodC.lean:78:39: error: Application type mismatch: The argument
+  ContinuousWithinAt.prodMk continuousWithinAt_id continuousWithinAt_const
+has type
+  ContinuousWithinAt (fun x => (id x, ?m.390)) ?m.391 ?m.392
+but is expected to have type
+  ContinuousWithinAt (Prod.mk p₀) (fun p => U (p₀, p).1) x
+in the application
+  ContinuousWithinAt.comp (hG (p₀, x) ⟨hp₀, hIoc hx⟩)
+    (ContinuousWithinAt.prodMk continuousWithinAt_id continuousWithinAt_const)
+CWFlow/Hairclip/U1P/BmodC.lean:177:35: error: Application type mismatch: The argument
+  hm
+has type
+  ContinuousWithinAt (fun P => (P, x)) U Ps
+but is expected to have type
+  ContinuousWithinAt (Prod.mk Ps) ?m.1990 x
+in the application
+  ContinuousWithinAt.comp (hc (Ps, x) ⟨hPsU, hx⟩) hm
+CWFlow/Hairclip/U1P/BmodC.lean:177:62: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership (ℝ × ℝ) (Set (P4 × ℝ))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'CWFlow.Hairclip.U1P.Bmod_closed_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/BmodC.lean:253:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.Bmod_closed_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.Bmod_closed_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.U1P.Bmod_closed_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/BmodC.lean:256:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.Bmod_closed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.Bmod_closed_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/U1P/BmodC.lean: rc=1 killed=False time=20s lowest_commit=13930MB
+# end 2026-11-28T19:18:05-08:00 source sha256 at end=3728a600b7581941b3bb053a03c4da72c158f8a1720f9207a879b97546eba923

@@ -1,0 +1,289 @@
+== 2026-11-28T01:01:21-08:00 SAD1/PW2Rate.lean run m1
+sha256 start aacbd25a2c81dc45cc5181525f2c8afa1463008850e4149e3f8eef5ace67b6b3
+CWFlow.Hairclip.SAD1.PW2Rate	4231 modules	2953 MB total	mathlib=1655 core=1062 CWFlow=84 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+CWFlow/Hairclip/SAD1/PW2Rate.lean:70:86: error: Type mismatch
+  ContinuousOn.add (ContinuousOn.mul continuousOn_const c1) cK
+has type
+  ContinuousOn ((fun x => ?m.205) * fT B τ' τ 1 + fK2 c B τ' τ) (Icc p q)
+but is expected to have type
+  ContinuousOn (fun s => YC2 * fT B τ' τ 2 s + fK2 c B τ' τ s) (Icc p q)
+CWFlow/Hairclip/SAD1/PW2Rate.lean:116:4: error: Type mismatch
+  ContinuousOn.pow (ContinuousOn.mono (cz h hlt hτ 1) (Icc_subset_Icc h350 le_rfl)) 2
+has type
+  ContinuousOn (zJ B τ' τ 1 ^ 2) (Icc l350 hi)
+but is expected to have type
+  ContinuousOn (fun s => zJ B τ' τ 2 s ^ 2) (Icc l350 hi)
+CWFlow/Hairclip/SAD1/PW2Rate.lean:118:4: error: Type mismatch
+  ContinuousOn.add (ContinuousOn.mul continuousOn_const c1) cK
+has type
+  ContinuousOn ((fun x => ?m.313) * fT B τ' τ 1 + fK2 c B τ' τ) (Icc l350 hi)
+but is expected to have type
+  ContinuousOn (fun s => YC2 * fT B τ' τ 2 s + fK2 c B τ' τ s) (Icc l350 hi)
+CWFlow/Hairclip/SAD1/PW2Rate.lean:181:49: error: Application type mismatch: The argument
+  c
+has type
+  List (ℕ × ℕ × ℚ)
+but is expected to have type
+  NumD1.Comps
+in the application
+  NumD1.prof NumD1L2.BR c
+CWFlow/Hairclip/SAD1/PW2Rate.lean:185:37: error: Application type mismatch: The argument
+  c
+has type
+  List (ℕ × ℕ × ℚ)
+but is expected to have type
+  NumD1.Comps
+in the application
+  Asm0.prof_cont BR_cont c
+CWFlow/Hairclip/SAD1/PW2Rate.lean:193:8: warning: declaration uses `sorry`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:193:30: warning: Variable name `hnum` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hnum
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:207:2: warning: Unused tactic linter: `have cF : ContinuousOn (fun s => Asm2.Fq22 (Real.exp s) * zJ B τ' τ 2 s ^ 2) (Icc lo l28) :=
+  (exp_cont_ramp (ramp_cont_aux h hlt hτ)).mul (cz1.pow 2)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:209:2: warning: Unused tactic linter: `have c1' : ContinuousOn (fun s => YC2 * fT B τ' τ 2 s) (Icc lo l28) :=
+  continuousOn_const.mul c1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:210:2: warning: Unused tactic linter: `have c1K : ContinuousOn (fun s => YC2 * fT B τ' τ 2 s + fK2 (cp2 0) B τ' τ s) (Icc lo l28) :=
+  c1'.add cK` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:211:2: warning: Unused tactic linter: `have cL :
+  ContinuousOn
+    (fun s =>
+      YC2 * fT B τ' τ 2 s + fK2 (cp2 0) B τ' τ s +
+        K0 s * NumD1.prof NumD1L2.BR NumD1L2.c_F2_ramp_2_q_2_1 (tin s) * zJ B τ' τ 2 s ^ 2)
+    (Icc lo l28) :=
+  c1K.add cq` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:213:2: warning: Unused tactic linter: `rw [← intervalIntegral.integral_const_mul, ←
+  intervalIntegral.integral_add (c1'.intervalIntegrable_of_Icc (μ := volume) hpq)
+    (cK.intervalIntegrable_of_Icc (μ := volume) hpq),
+  ←
+  intervalIntegral.integral_add (c1K.intervalIntegrable_of_Icc (μ := volume) hpq)
+    (cq.intervalIntegrable_of_Icc (μ := volume) hpq)]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:218:2: warning: Unused tactic linter: `refine
+  intervalIntegral.integral_mono_on_of_le_Ioo hpq (cL.intervalIntegrable_of_Icc hpq) (cF.intervalIntegrable_of_Icc hpq)
+    fun s hs => ?_` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:220:2: warning: Unused tactic linter: `have hc : (0 : ℝ) < cp2 0 := cp2_pos 0 (by norm_num)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:221:2: warning: Unused tactic linter: `have hK := lemmaLK_le (cp2 0) s hc` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:222:2: warning: Unused tactic linter: `obtain ⟨y0, y1, y2⟩ := YL_low (hs.2.le.trans (lg (by norm_num) (by norm_num)))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:223:2: warning: Unused tactic linter: `rw [y0, y1, y2] at hK` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:224:2: warning: Unused tactic linter: `simp only [abs_zero, mul_zero, zero_mul, add_zero, zero_div] at hK` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:225:2: warning: Unused tactic linter: `obtain ⟨-, -, -, -, -, br, -⟩ := ramp_basis hs` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:226:2: warning: Unused tactic linter: `rw [br] at hK` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:227:2: warning: Unused tactic linter: `have hT := Th_nonneg s` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:228:2: warning: Unused tactic linter: `have hGr := mul_le_mul_of_nonneg_left hnum hT` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:229:2: warning: Unused tactic linter: `have e1 :
+  YC2 * Th s + Th s * (YaL ^ 2 / (4 * cp2 0) + 25 * YaL / 2 + 5 * 0 + 0 / 2) = Th s * Ghat YC2 YaL (cp2 0) 0 0 := by
+  unfold Ghat; ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:231:2: warning: Unused tactic linter: `simp only [mul_zero, zero_div, add_zero] at e1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:232:2: warning: Unused tactic linter: `have eFq :
+  Asm2.Fq22 (Real.exp s) =
+    K0 s * NumD1.prof NumD1L2.BR NumD1L2.c_F2_ramp_2_q_2_1 (tin s) +
+      (9.5088494864409e4 * Th s + YaL * (K0 s * |NumD1.rhoR (tin s)| / 2)) :=
+  by simp only [Asm2.Fq22, tOfR_exp, ← K0_eq, Th_ramp h hlt hτ hs, YaL]; ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:235:2: warning: Unused tactic linter: `have tot :
+  YC2 * Th s + lemmaLK (cp2 0) Th Th1 Th2 YL YL1 YL2 s +
+      K0 s * NumD1.prof NumD1L2.BR NumD1L2.c_F2_ramp_2_q_2_1 (tin s) ≤
+    Asm2.Fq22 (Real.exp s) :=
+  by rw [eFq]; linarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:238:2: warning: Unused tactic linter: `have := mul_le_mul_of_nonneg_right tot (sq_nonneg (zJ B τ' τ 2 s))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:239:2: warning: Unused tactic linter: `simp only [fT, fK2]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:240:2: warning: Unused tactic linter: `nlinarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:209:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:210:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:211:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:213:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:218:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:220:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:221:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:222:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:223:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:224:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:225:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:226:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:227:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:228:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:229:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:231:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:232:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:235:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:238:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:239:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:240:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/SAD1/PW2Rate.lean:246:56: error: Application type mismatch: The argument
+  c
+has type
+  List (ℕ × ℕ × ℚ)
+but is expected to have type
+  NumD1.Comps
+in the application
+  NumD1.prof NumD1L2.BR c
+CWFlow/Hairclip/SAD1/PW2Rate.lean:247:47: error: Application type mismatch: The argument
+  c
+has type
+  List (ℕ × ℕ × ℚ)
+but is expected to have type
+  NumD1.Comps
+in the application
+  NumD1.prof NumD1L2.BR c
+CWFlow/Hairclip/SAD1/PW2Rate.lean:256:64: error: Application type mismatch: The argument
+  c
+has type
+  List (ℕ × ℕ × ℚ)
+but is expected to have type
+  NumD1.Comps
+in the application
+  NumD1.prof NumD1L2.BR c
+CWFlow/Hairclip/SAD1/PW2Rate.lean:249:116: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+k : ℕ
+c : List (ℕ × ℕ × ℚ)
+G YC : ℝ
+hY0 : 0 ≤ YC
+hnum : YC ≤ G
+hpq : lo ≤ l28
+hq : l28 ≤ hi
+c0 : ContinuousOn (fT B τ' τ k) (Icc lo l28)
+hsub : Icc lo l28 ⊆ Icc lo hi
+cz0 : ContinuousOn (zJ B τ' τ k) (Icc lo l28)
+ht : Continuous tin
+cq : ContinuousOn (fun s => K0 s * NumD1.prof NumD1L2.BR sorry (tin s) * zJ B τ' τ k s ^ 2) (Icc lo l28)
+cF :
+  ContinuousOn
+    ((fun s =>
+        NumD1.prof NumD1L2.BR sorry (NumD1.tOfR (rexp s)) * NumD1.epsOmY (rexp s) +
+          (G * (NumD1.epsOmY (rexp s) * LemmaO.sPoly (NumD1.tOfR (rexp s)) ^ 2) +
+            0 * (NumD1.epsOmY (rexp s) * |NumD1.rhoR (NumD1.tOfR (rexp s))| / 2))) *
+      zJ B τ' τ k ^ 2)
+    (Icc lo l28)
+c0' : ContinuousOn (fun s => YC * fT B τ' τ k s) (Icc lo l28)
+⊢ (∫ (x : ℝ) in lo..l28, YC * fT B τ' τ k x) +
+      ∫ (s : ℝ) in lo..l28, K0 s * NumD1.prof NumD1L2.BR sorry (tin s) * zJ B τ' τ k s ^ 2 ≤
+    ∫ (s : ℝ) in lo..l28,
+      (NumD1.prof NumD1L2.BR sorry (NumD1.tOfR (rexp s)) * NumD1.epsOmY (rexp s) +
+          (G * (NumD1.epsOmY (rexp s) * LemmaO.sPoly (NumD1.tOfR (rexp s)) ^ 2) +
+            0 * (NumD1.epsOmY (rexp s) * |NumD1.rhoR (NumD1.tOfR (rexp s))| / 2))) *
+        zJ B τ' τ k s ^ 2
+'CWFlow.Hairclip.Step3.SA.D1.PW2.M.rate_mid2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Rate.lean:282:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.rate_mid2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.rate_mid2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.M.rate_out2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Rate.lean:286:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.rate_out2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.rate_out2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.M.rate_ramp2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Rate.lean:288:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.rate_ramp2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.rate_ramp2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.M.rate_rampLow' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Rate.lean:290:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.rate_rampLow' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.rate_rampLow' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2Rate.lean: rc=1 killed=False time=20s lowest_commit=14148MB
+rc=0
+sha256 end aacbd25a2c81dc45cc5181525f2c8afa1463008850e4149e3f8eef5ace67b6b3

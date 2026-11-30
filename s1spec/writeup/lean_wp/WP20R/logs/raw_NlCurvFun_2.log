@@ -1,0 +1,521 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/E02S/NlCurvFun.lean:66:4: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.53} {β : α → Sort ?u.52} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e'_4
+S : Shrinker
+U0 U1 U2 U3 : ℝ → ℝ
+x : ℝ
+h0 : HasDerivAt U0 (U1 x) x
+h1 : HasDerivAt U1 (U2 x) x
+h2 : HasDerivAt U2 (U3 x) x
+h :
+  HasDerivAt ((fun x => S.p x / 4) * U0 + (fun y => 2 * S.m y) * U1 + S.k * U2)
+    (-(S.k x * S.q x) / 4 * U0 x + S.p x / 4 * U1 x + (2 * (S.p x / 4) * U1 x + 2 * S.m x * U2 x) +
+      (S.m x * U2 x + S.k x * U3 x))
+    x
+⊢ Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+CWFlow/Hairclip/E02S/NlCurvFun.lean:67:4: error: `ring_nf` made no progress on the goal
+CWFlow/Hairclip/E02S/NlCurvFun.lean:62:77: error: unsolved goals
+case e'_8
+S : Shrinker
+U0 U1 U2 U3 : ℝ → ℝ
+x : ℝ
+h0 : HasDerivAt U0 (U1 x) x
+h1 : HasDerivAt U1 (U2 x) x
+h2 : HasDerivAt U2 (U3 x) x
+h :
+  HasDerivAt ((fun x => S.p x / 4) * U0 + (fun y => 2 * S.m y) * U1 + S.k * U2)
+    (-(S.k x * S.q x) / 4 * U0 x + S.p x / 4 * U1 x + (2 * (S.p x / 4) * U1 x + 2 * S.m x * U2 x) +
+      (S.m x * U2 x + S.k x * U3 x))
+    x
+⊢ (fun y => S.p y / 4 * U0 y + 2 * S.m y * U1 y + S.k y * U2 y) =
+    (fun x => S.p x / 4) * U0 + (fun y => 2 * S.m y) * U1 + S.k * U2
+
+case e'_9
+S : Shrinker
+U0 U1 U2 U3 : ℝ → ℝ
+x : ℝ
+h0 : HasDerivAt U0 (U1 x) x
+h1 : HasDerivAt U1 (U2 x) x
+h2 : HasDerivAt U2 (U3 x) x
+h :
+  HasDerivAt ((fun x => S.p x / 4) * U0 + (fun y => 2 * S.m y) * U1 + S.k * U2)
+    (-(S.k x * S.q x) / 4 * U0 x + S.p x / 4 * U1 x + (2 * (S.p x / 4) * U1 x + 2 * S.m x * U2 x) +
+      (S.m x * U2 x + S.k x * U3 x))
+    x
+⊢ -(S.k x * S.q x) / 4 * U0 x + 3 * S.p x / 4 * U1 x + 3 * S.m x * U2 x + S.k x * U3 x =
+    -(S.k x * S.q x) / 4 * U0 x + S.p x / 4 * U1 x + (2 * (S.p x / 4) * U1 x + 2 * S.m x * U2 x) +
+      (S.m x * U2 x + S.k x * U3 x)
+CWFlow/Hairclip/E02S/NlCurvFun.lean:86:9: error: Tactic `unfold` failed to unfold `aE` in
+  HasDerivAt (fun y => √(EJ (S.k y) (U0 y) (U1 y)))
+    ((al (S.k x) (U0 x) * al1 (S.k x) (S.m x) (U0 x) (U1 x) + U1 x * U2 x) / sJ (S.k x) (U0 x) (U1 x)) x
+CWFlow/Hairclip/E02S/NlCurvFun.lean:103:4: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.54} {β : α → Sort ?u.53} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e'_4
+S : Shrinker
+U0 U1 U2 U3 U4 : ℝ → ℝ
+x : ℝ
+hU : UJet U0 U1 U2 U3 U4 x
+h :
+  HasDerivAt
+    (((((fun y => al1 (S.k y) (S.m y) (U0 y) (U1 y)) * U2 + (fun y => al (S.k y) (U0 y)) * U3 +
+            S.m * fun y => EJ (S.k y) (U0 y) (U1 y)) +
+          (fun y => 2 * S.k y) * fun y => aE (S.k y) (S.m y) (U0 y) (U1 y) (U2 y)) +
+        U2 * fun y => Qj (S.k y) (S.m y) (U0 y) (U1 y)) +
+      U1 * fun y => Qj1 (S.k y) (S.m y) (S.p y) (U0 y) (U1 y) (U2 y))
+    (al2 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) * U2 x + al1 (S.k x) (S.m x) (U0 x) (U1 x) * U3 x +
+              (al1 (S.k x) (S.m x) (U0 x) (U1 x) * U3 x + al (S.k x) (U0 x) * U4 x) +
+            (S.p x / 4 * EJ (S.k x) (U0 x) (U1 x) + S.m x * (2 * aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x))) +
+          (2 * S.m x * aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) +
+            2 * S.k x * aE1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x)) +
+        (U3 x * Qj (S.k x) (S.m x) (U0 x) (U1 x) + U2 x * Qj1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x)) +
+      (U2 x * Qj1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) +
+        U1 x * Qj2 (S.k x) (S.m x) (S.p x) (S.q x) (U0 x) (U1 x) (U2 x) (U3 x)))
+    x
+⊢ Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+CWFlow/Hairclip/E02S/NlCurvFun.lean:104:4: error: `ring_nf` made no progress on the goal
+CWFlow/Hairclip/E02S/NlCurvFun.lean:97:86: error: unsolved goals
+case e'_8
+S : Shrinker
+U0 U1 U2 U3 U4 : ℝ → ℝ
+x : ℝ
+hU : UJet U0 U1 U2 U3 U4 x
+h :
+  HasDerivAt
+    (((((fun y => al1 (S.k y) (S.m y) (U0 y) (U1 y)) * U2 + (fun y => al (S.k y) (U0 y)) * U3 +
+            S.m * fun y => EJ (S.k y) (U0 y) (U1 y)) +
+          (fun y => 2 * S.k y) * fun y => aE (S.k y) (S.m y) (U0 y) (U1 y) (U2 y)) +
+        U2 * fun y => Qj (S.k y) (S.m y) (U0 y) (U1 y)) +
+      U1 * fun y => Qj1 (S.k y) (S.m y) (S.p y) (U0 y) (U1 y) (U2 y))
+    (al2 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) * U2 x + al1 (S.k x) (S.m x) (U0 x) (U1 x) * U3 x +
+              (al1 (S.k x) (S.m x) (U0 x) (U1 x) * U3 x + al (S.k x) (U0 x) * U4 x) +
+            (S.p x / 4 * EJ (S.k x) (U0 x) (U1 x) + S.m x * (2 * aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x))) +
+          (2 * S.m x * aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) +
+            2 * S.k x * aE1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x)) +
+        (U3 x * Qj (S.k x) (S.m x) (U0 x) (U1 x) + U2 x * Qj1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x)) +
+      (U2 x * Qj1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) +
+        U1 x * Qj2 (S.k x) (S.m x) (S.p x) (S.q x) (U0 x) (U1 x) (U2 x) (U3 x)))
+    x
+⊢ (fun y =>
+      al1 (S.k y) (S.m y) (U0 y) (U1 y) * U2 y + al (S.k y) (U0 y) * U3 y + S.m y * EJ (S.k y) (U0 y) (U1 y) +
+            2 * S.k y * aE (S.k y) (S.m y) (U0 y) (U1 y) (U2 y) +
+          U2 y * Qj (S.k y) (S.m y) (U0 y) (U1 y) +
+        U1 y * Qj1 (S.k y) (S.m y) (S.p y) (U0 y) (U1 y) (U2 y)) =
+    ((((fun y => al1 (S.k y) (S.m y) (U0 y) (U1 y)) * U2 + (fun y => al (S.k y) (U0 y)) * U3 +
+            S.m * fun y => EJ (S.k y) (U0 y) (U1 y)) +
+          (fun y => 2 * S.k y) * fun y => aE (S.k y) (S.m y) (U0 y) (U1 y) (U2 y)) +
+        U2 * fun y => Qj (S.k y) (S.m y) (U0 y) (U1 y)) +
+      U1 * fun y => Qj1 (S.k y) (S.m y) (S.p y) (U0 y) (U1 y) (U2 y)
+
+case e'_9
+S : Shrinker
+U0 U1 U2 U3 U4 : ℝ → ℝ
+x : ℝ
+hU : UJet U0 U1 U2 U3 U4 x
+h :
+  HasDerivAt
+    (((((fun y => al1 (S.k y) (S.m y) (U0 y) (U1 y)) * U2 + (fun y => al (S.k y) (U0 y)) * U3 +
+            S.m * fun y => EJ (S.k y) (U0 y) (U1 y)) +
+          (fun y => 2 * S.k y) * fun y => aE (S.k y) (S.m y) (U0 y) (U1 y) (U2 y)) +
+        U2 * fun y => Qj (S.k y) (S.m y) (U0 y) (U1 y)) +
+      U1 * fun y => Qj1 (S.k y) (S.m y) (S.p y) (U0 y) (U1 y) (U2 y))
+    (al2 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) * U2 x + al1 (S.k x) (S.m x) (U0 x) (U1 x) * U3 x +
+              (al1 (S.k x) (S.m x) (U0 x) (U1 x) * U3 x + al (S.k x) (U0 x) * U4 x) +
+            (S.p x / 4 * EJ (S.k x) (U0 x) (U1 x) + S.m x * (2 * aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x))) +
+          (2 * S.m x * aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) +
+            2 * S.k x * aE1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x)) +
+        (U3 x * Qj (S.k x) (S.m x) (U0 x) (U1 x) + U2 x * Qj1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x)) +
+      (U2 x * Qj1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) +
+        U1 x * Qj2 (S.k x) (S.m x) (S.p x) (S.q x) (U0 x) (U1 x) (U2 x) (U3 x)))
+    x
+⊢ al2 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) * U2 x + 2 * al1 (S.k x) (S.m x) (U0 x) (U1 x) * U3 x +
+                  al (S.k x) (U0 x) * U4 x +
+                S.p x / 4 * EJ (S.k x) (U0 x) (U1 x) +
+              4 * S.m x * aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) +
+            2 * S.k x * aE1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) +
+          U3 x * Qj (S.k x) (S.m x) (U0 x) (U1 x) +
+        2 * U2 x * Qj1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) +
+      U1 x * Qj2 (S.k x) (S.m x) (S.p x) (S.q x) (U0 x) (U1 x) (U2 x) (U3 x) =
+    al2 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) * U2 x + al1 (S.k x) (S.m x) (U0 x) (U1 x) * U3 x +
+              (al1 (S.k x) (S.m x) (U0 x) (U1 x) * U3 x + al (S.k x) (U0 x) * U4 x) +
+            (S.p x / 4 * EJ (S.k x) (U0 x) (U1 x) + S.m x * (2 * aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x))) +
+          (2 * S.m x * aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) +
+            2 * S.k x * aE1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x)) +
+        (U3 x * Qj (S.k x) (S.m x) (U0 x) (U1 x) + U2 x * Qj1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x)) +
+      (U2 x * Qj1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) +
+        U1 x * Qj2 (S.k x) (S.m x) (S.p x) (S.q x) (U0 x) (U1 x) (U2 x) (U3 x))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlCurvFun.lean:108:69: error: unsolved goals
+S : Shrinker
+U0 U1 U2 U3 U4 : ℝ → ℝ
+x : ℝ
+hal : al (S.k x) (U0 x) ≠ 0
+hU : UJet U0 U1 U2 U3 U4 x
+hs : sJ (S.k x) (U0 x) (U1 x) ≠ 0
+h :
+  HasDerivAt ((fun y => aE (S.k y) (S.m y) (U0 y) (U1 y) (U2 y)) / fun y => sJ (S.k y) (U0 y) (U1 y))
+    ((aE1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * sJ (S.k x) (U0 x) (U1 x) -
+        aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+          ((al (S.k x) (U0 x) * al1 (S.k x) (S.m x) (U0 x) (U1 x) + U1 x * U2 x) / sJ (S.k x) (U0 x) (U1 x))) /
+      sJ (S.k x) (U0 x) (U1 x) ^ 2)
+    x
+⊢ aE1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * sJ (S.k x) (U0 x) (U1 x) *
+          (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 -
+        aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) * al (S.k x) (U0 x) * al1 (S.k x) (S.m x) (U0 x) (U1 x) *
+          (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 3 -
+      aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) * U1 x * U2 x * (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 3 =
+    aE1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * (sJ (S.k x) (U0 x) (U1 x))⁻¹ -
+        aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) * al (S.k x) (U0 x) * al1 (S.k x) (S.m x) (U0 x) (U1 x) *
+          (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 3 -
+      aE (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) * U1 x * U2 x * (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlCurvFun.lean:116:70: error: unsolved goals
+S : Shrinker
+U0 U1 U2 U3 U4 : ℝ → ℝ
+x : ℝ
+hal : al (S.k x) (U0 x) ≠ 0
+hU : UJet U0 U1 U2 U3 U4 x
+hs : sJ (S.k x) (U0 x) (U1 x) ≠ 0
+h :
+  HasDerivAt ((fun y => kapN (S.k y) (S.m y) (U0 y) (U1 y) (U2 y)) / (fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 3)
+    ((kapN1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * ((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 3) x -
+        kapN (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+          (↑3 * sJ (S.k x) (U0 x) (U1 x) ^ (3 - 1) * J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x))) /
+      ((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 3) x ^ 2)
+    x
+e :
+  (fun y => kap (S.k y) (S.m y) (U0 y) (U1 y) (U2 y)) = fun y =>
+    kapN (S.k y) (S.m y) (U0 y) (U1 y) (U2 y) / sJ (S.k y) (U0 y) (U1 y) ^ 3
+⊢ kapN1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * ((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 3) x *
+        (((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 3) x)⁻¹ ^ 2 -
+      kapN (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) * sJ (S.k x) (U0 x) (U1 x) ^ 2 *
+            J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+          (((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 3) x)⁻¹ ^ 2 *
+        3 =
+    kapN1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 3 -
+      kapN (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) * J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+          (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 4 *
+        3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlCurvFun.lean:127:85: error: unsolved goals
+S : Shrinker
+U0 U1 U2 U3 U4 : ℝ → ℝ
+x : ℝ
+hal : al (S.k x) (U0 x) ≠ 0
+hU : UJet U0 U1 U2 U3 U4 x
+hs : sJ (S.k x) (U0 x) (U1 x) ≠ 0
+hsJ : HasDerivAt (fun y => sJ (S.k y) (U0 y) (U1 y)) (J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x)) x
+h :
+  HasDerivAt
+    ((fun y => kapN1 (S.k y) (S.m y) (S.p y) (U0 y) (U1 y) (U2 y) (U3 y)) / (fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 3 -
+      ((fun y => 3 * kapN (S.k y) (S.m y) (U0 y) (U1 y) (U2 y)) * fun y => J1 (S.k y) (S.m y) (U0 y) (U1 y) (U2 y)) /
+        (fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 4)
+    ((kapN2 (S.k x) (S.m x) (S.p x) (S.q x) (U0 x) (U1 x) (U2 x) (U3 x) (U4 x) *
+            ((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 3) x -
+          kapN1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) *
+            (↑3 * sJ (S.k x) (U0 x) (U1 x) ^ (3 - 1) * J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x))) /
+        ((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 3) x ^ 2 -
+      ((3 * kapN1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) +
+              3 * kapN (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) * Jd2 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x)) *
+            ((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 4) x -
+          ((fun y => 3 * kapN (S.k y) (S.m y) (U0 y) (U1 y) (U2 y)) * fun y => J1 (S.k y) (S.m y) (U0 y) (U1 y) (U2 y))
+              x *
+            (↑4 * sJ (S.k x) (U0 x) (U1 x) ^ (4 - 1) * J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x))) /
+        ((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 4) x ^ 2)
+    x
+⊢ kapN2 (S.k x) (S.m x) (S.p x) (S.q x) (U0 x) (U1 x) (U2 x) (U3 x) (U4 x) *
+                ((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 3) x *
+              (((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 3) x)⁻¹ ^ 2 -
+            kapN1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * sJ (S.k x) (U0 x) (U1 x) ^ 2 *
+                  J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+                (((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 3) x)⁻¹ ^ 2 *
+              3 -
+          kapN1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+                ((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 4) x *
+              (((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 4) x)⁻¹ ^ 2 *
+            3 +
+        sJ (S.k x) (U0 x) (U1 x) ^ 3 * J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+              ((fun y => kapN (S.k y) (S.m y) (U0 y) (U1 y) (U2 y) * 3) * fun y =>
+                  J1 (S.k y) (S.m y) (U0 y) (U1 y) (U2 y))
+                x *
+            (((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 4) x)⁻¹ ^ 2 *
+          4 -
+      kapN (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) * Jd2 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) *
+            ((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 4) x *
+          (((fun y => sJ (S.k y) (U0 y) (U1 y)) ^ 4) x)⁻¹ ^ 2 *
+        3 =
+    kapN2 (S.k x) (S.m x) (S.p x) (S.q x) (U0 x) (U1 x) (U2 x) (U3 x) (U4 x) * (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 3 -
+          kapN1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+              (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 4 *
+            6 +
+        J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) ^ 2 * kapN (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+            (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 5 *
+          12 -
+      kapN (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) * Jd2 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) *
+          (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 4 *
+        3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlCurvFun.lean:137:84: error: unsolved goals
+S : Shrinker
+U0 U1 U2 U3 U4 : ℝ → ℝ
+x : ℝ
+hal : al (S.k x) (U0 x) ≠ 0
+hU : UJet U0 U1 U2 U3 U4 x
+hs : sJ (S.k x) (U0 x) (U1 x) ≠ 0
+h :
+  HasDerivAt ((fun y => kap1 (S.k y) (S.m y) (S.p y) (U0 y) (U1 y) (U2 y) (U3 y)) / fun y => sJ (S.k y) (U0 y) (U1 y))
+    ((kap2 (S.k x) (S.m x) (S.p x) (S.q x) (U0 x) (U1 x) (U2 x) (U3 x) (U4 x) * sJ (S.k x) (U0 x) (U1 x) -
+        kap1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x)) /
+      sJ (S.k x) (U0 x) (U1 x) ^ 2)
+    x
+⊢ kap2 (S.k x) (S.m x) (S.p x) (S.q x) (U0 x) (U1 x) (U2 x) (U3 x) (U4 x) * sJ (S.k x) (U0 x) (U1 x) *
+        (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 -
+      kap1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+        (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 =
+    kap2 (S.k x) (S.m x) (S.p x) (S.q x) (U0 x) (U1 x) (U2 x) (U3 x) (U4 x) * (sJ (S.k x) (U0 x) (U1 x))⁻¹ -
+      kap1 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) (U3 x) * J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+        (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlCurvFun.lean:149:108: error: unsolved goals
+S : Shrinker
+U0 U1 : ℝ → ℝ
+x : ℝ
+X0 X1 : ℝ → ℝ
+hal : al (S.k x) (U0 x) ≠ 0
+h0 : HasDerivAt U0 (U1 x) x
+hX0 : HasDerivAt X0 (X1 x) x
+h :
+  HasDerivAt (X0 / fun y => al (S.k y) (U0 y))
+    ((X1 x * al (S.k x) (U0 x) - X0 x * al1 (S.k x) (S.m x) (U0 x) (U1 x)) / al (S.k x) (U0 x) ^ 2) x
+⊢ X1 x * al (S.k x) (U0 x) * (al (S.k x) (U0 x))⁻¹ ^ 2 -
+      X0 x * al1 (S.k x) (S.m x) (U0 x) (U1 x) * (al (S.k x) (U0 x))⁻¹ ^ 2 =
+    X1 x * (al (S.k x) (U0 x))⁻¹ - X0 x * al1 (S.k x) (S.m x) (U0 x) (U1 x) * (al (S.k x) (U0 x))⁻¹ ^ 2
+CWFlow/Hairclip/E02S/NlCurvFun.lean:157:22: error(lean.unknownIdentifier): Unknown identifier `dphi2`
+
+Note: It is not possible to treat `dphi2` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/E02S/NlCurvFun.lean:159:29: error(lean.unknownIdentifier): Unknown identifier `dphi2`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlCurvFun.lean:158:83: error: unsolved goals
+S : Shrinker
+U0 U1 U2 : ℝ → ℝ
+x : ℝ
+X0 X1 X2 : ℝ → ℝ
+hal : al (S.k x) (U0 x) ≠ 0
+h0 : HasDerivAt U0 (U1 x) x
+h1 : HasDerivAt U1 (U2 x) x
+hX0 : HasDerivAt X0 (X1 x) x
+hX1 : HasDerivAt X1 (X2 x) x
+hd : HasDerivAt dphi sorry x
+hA : HasDerivAt (fun y => al (S.k y) (U0 y)) (al1 (S.k x) (S.m x) (U0 x) (U1 x)) x
+h :
+  HasDerivAt
+    (((-(dphi * X0) + X1) / fun y => al (S.k y) (U0 y)) -
+      (X0 * fun y => al1 (S.k y) (S.m y) (U0 y) (U1 y)) / (fun y => al (S.k y) (U0 y)) ^ 2)
+    (((-(sorry * X0 x + dphi x * X1 x) + X2 x) * al (S.k x) (U0 x) -
+          (-(dphi * X0) + X1) x * al1 (S.k x) (S.m x) (U0 x) (U1 x)) /
+        al (S.k x) (U0 x) ^ 2 -
+      ((X1 x * al1 (S.k x) (S.m x) (U0 x) (U1 x) + X0 x * al2 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x)) *
+            ((fun y => al (S.k y) (U0 y)) ^ 2) x -
+          (X0 * fun y => al1 (S.k y) (S.m y) (U0 y) (U1 y)) x *
+            (↑2 * al (S.k x) (U0 x) ^ (2 - 1) * al1 (S.k x) (S.m x) (U0 x) (U1 x))) /
+        ((fun y => al (S.k y) (U0 y)) ^ 2) x ^ 2)
+    x
+⊢ -(sorry * X0 x * al (S.k x) (U0 x) * (al (S.k x) (U0 x))⁻¹ ^ 2) -
+                X0 x * al2 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) * ((fun y => al (S.k y) (U0 y)) ^ 2) x *
+                  (((fun y => al (S.k y) (U0 y)) ^ 2) x)⁻¹ ^ 2 -
+              dphi x * X1 x * al (S.k x) (U0 x) * (al (S.k x) (U0 x))⁻¹ ^ 2 -
+            X1 x * al1 (S.k x) (S.m x) (U0 x) (U1 x) * ((fun y => al (S.k y) (U0 y)) ^ 2) x *
+              (((fun y => al (S.k y) (U0 y)) ^ 2) x)⁻¹ ^ 2 +
+          X2 x * al (S.k x) (U0 x) * (al (S.k x) (U0 x))⁻¹ ^ 2 +
+        al (S.k x) (U0 x) * al1 (S.k x) (S.m x) (U0 x) (U1 x) * (X0 * fun y => al1 (S.k y) (S.m y) (U0 y) (U1 y)) x *
+            (((fun y => al (S.k y) (U0 y)) ^ 2) x)⁻¹ ^ 2 *
+          2 -
+      (-(dphi * X0) + X1) x * al1 (S.k x) (S.m x) (U0 x) (U1 x) * (al (S.k x) (U0 x))⁻¹ ^ 2 =
+    -(sorry * X0 x * (al (S.k x) (U0 x))⁻¹) +
+                X0 x * dphi x * al1 (S.k x) (S.m x) (U0 x) (U1 x) * (al (S.k x) (U0 x))⁻¹ ^ 2 +
+              X0 x * al1 (S.k x) (S.m x) (U0 x) (U1 x) ^ 2 * (al (S.k x) (U0 x))⁻¹ ^ 3 * 2 -
+            X0 x * (al (S.k x) (U0 x))⁻¹ ^ 2 * al2 (S.k x) (S.m x) (S.p x) (U0 x) (U1 x) (U2 x) -
+          dphi x * X1 x * (al (S.k x) (U0 x))⁻¹ -
+        X1 x * al1 (S.k x) (S.m x) (U0 x) (U1 x) * (al (S.k x) (U0 x))⁻¹ ^ 2 * 2 +
+      X2 x * (al (S.k x) (U0 x))⁻¹
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlCurvFun.lean:170:50: error: unsolved goals
+S : Shrinker
+U0 U1 : ℝ → ℝ
+x : ℝ
+X0 X1 W0 W1 : ℝ → ℝ
+hal : al (S.k x) (U0 x) ≠ 0
+h0 : HasDerivAt U0 (U1 x) x
+hX0 : HasDerivAt X0 (X1 x) x
+hW : HasDerivAt W0 (W1 x) x
+h :
+  HasDerivAt (rho * X0 * W0 / fun y => al (S.k y) (U0 y))
+    ((((-(dphi x * rho x) * X0 x + rho x * X1 x) * W0 x + (rho * X0) x * W1 x) * al (S.k x) (U0 x) -
+        (rho * X0 * W0) x * al1 (S.k x) (S.m x) (U0 x) (U1 x)) /
+      al (S.k x) (U0 x) ^ 2)
+    x
+⊢ -(dphi x * rho x * X0 x * W0 x * al (S.k x) (U0 x) * (al (S.k x) (U0 x))⁻¹ ^ 2) +
+          rho x * X1 x * W0 x * al (S.k x) (U0 x) * (al (S.k x) (U0 x))⁻¹ ^ 2 +
+        (rho * X0) x * W1 x * al (S.k x) (U0 x) * (al (S.k x) (U0 x))⁻¹ ^ 2 -
+      (rho * X0 * W0) x * al1 (S.k x) (S.m x) (U0 x) (U1 x) * (al (S.k x) (U0 x))⁻¹ ^ 2 =
+    -(dphi x * rho x * X0 x * W0 x * (al (S.k x) (U0 x))⁻¹) -
+          rho x * X0 x * W0 x * al1 (S.k x) (S.m x) (U0 x) (U1 x) * (al (S.k x) (U0 x))⁻¹ ^ 2 +
+        rho x * X0 x * W1 x * (al (S.k x) (U0 x))⁻¹ +
+      rho x * X1 x * W0 x * (al (S.k x) (U0 x))⁻¹
+CWFlow/Hairclip/E02S/NlCurvFun.lean:183:28: error(lean.unknownIdentifier): Unknown identifier `dphi2`
+
+Note: It is not possible to treat `dphi2` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlCurvFun.lean:184:35: error: unsolved goals
+S : Shrinker
+U0 U1 U2 : ℝ → ℝ
+x : ℝ
+X0 X1 X2 W0 W1 W2 : ℝ → ℝ
+hal : al (S.k x) (U0 x) ≠ 0
+h0 : HasDerivAt U0 (U1 x) x
+h1 : HasDerivAt U1 (U2 x) x
+hX0 : HasDerivAt X0 (X1 x) x
+hX1 : HasDerivAt X1 (X2 x) x
+hW : WJ2 W0 W1 W2 x
+hs : sJ (S.k x) (U0 x) (U1 x) ≠ 0
+hF :
+  HasDerivAt
+    ((fun y => Phi1 (dphi y) (S.k y) (S.m y) (X0 y) (X1 y) (U0 y) (U1 y)) * W0 +
+      (fun y => Phi (S.k y) (X0 y) (U0 y)) * W1)
+    ((Phi2 (dphi x) sorry (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) +
+            dphi x * Phi1 (dphi x) (S.k x) (S.m x) (X0 x) (X1 x) (U0 x) (U1 x)) *
+          W0 x +
+        Phi1 (dphi x) (S.k x) (S.m x) (X0 x) (X1 x) (U0 x) (U1 x) * W1 x +
+      ((Phi1 (dphi x) (S.k x) (S.m x) (X0 x) (X1 x) (U0 x) (U1 x) + dphi x * Phi (S.k x) (X0 x) (U0 x)) * W1 x +
+        Phi (S.k x) (X0 x) (U0 x) * W2 x))
+    x
+h :
+  HasDerivAt
+    (rho *
+        ((fun y => Phi1 (dphi y) (S.k y) (S.m y) (X0 y) (X1 y) (U0 y) (U1 y)) * W0 +
+          (fun y => Phi (S.k y) (X0 y) (U0 y)) * W1) /
+      fun y => sJ (S.k y) (U0 y) (U1 y))
+    (((-(dphi x * rho x) *
+              ((fun y => Phi1 (dphi y) (S.k y) (S.m y) (X0 y) (X1 y) (U0 y) (U1 y)) * W0 +
+                  (fun y => Phi (S.k y) (X0 y) (U0 y)) * W1)
+                x +
+            rho x *
+              ((Phi2 (dphi x) sorry (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) +
+                      dphi x * Phi1 (dphi x) (S.k x) (S.m x) (X0 x) (X1 x) (U0 x) (U1 x)) *
+                    W0 x +
+                  Phi1 (dphi x) (S.k x) (S.m x) (X0 x) (X1 x) (U0 x) (U1 x) * W1 x +
+                ((Phi1 (dphi x) (S.k x) (S.m x) (X0 x) (X1 x) (U0 x) (U1 x) + dphi x * Phi (S.k x) (X0 x) (U0 x)) *
+                    W1 x +
+                  Phi (S.k x) (X0 x) (U0 x) * W2 x))) *
+          sJ (S.k x) (U0 x) (U1 x) -
+        (rho *
+              ((fun y => Phi1 (dphi y) (S.k y) (S.m y) (X0 y) (X1 y) (U0 y) (U1 y)) * W0 +
+                (fun y => Phi (S.k y) (X0 y) (U0 y)) * W1))
+            x *
+          J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x)) /
+      sJ (S.k x) (U0 x) (U1 x) ^ 2)
+    x
+⊢ -(dphi x * rho x *
+                        ((fun y => Phi1 (dphi y) (S.k y) (S.m y) (X0 y) (X1 y) (U0 y) (U1 y)) * W0 +
+                            (fun y => Phi (S.k y) (X0 y) (U0 y)) * W1)
+                          x *
+                      sJ (S.k x) (U0 x) (U1 x) *
+                    (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2) +
+                dphi x * rho x * Phi1 (dphi x) (S.k x) (S.m x) (X0 x) (X1 x) (U0 x) (U1 x) * W0 x *
+                    sJ (S.k x) (U0 x) (U1 x) *
+                  (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 +
+              dphi x * rho x * W1 x * Phi (S.k x) (X0 x) (U0 x) * sJ (S.k x) (U0 x) (U1 x) *
+                (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 +
+            rho x * Phi2 (dphi x) sorry (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) * W0 x *
+                sJ (S.k x) (U0 x) (U1 x) *
+              (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 +
+          rho x * Phi1 (dphi x) (S.k x) (S.m x) (X0 x) (X1 x) (U0 x) (U1 x) * W1 x * sJ (S.k x) (U0 x) (U1 x) *
+              (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 *
+            2 +
+        rho x * Phi (S.k x) (X0 x) (U0 x) * W2 x * sJ (S.k x) (U0 x) (U1 x) * (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 -
+      (rho *
+              ((fun y => Phi1 (dphi y) (S.k y) (S.m y) (X0 y) (X1 y) (U0 y) (U1 y)) * W0 +
+                (fun y => Phi (S.k y) (X0 y) (U0 y)) * W1))
+            x *
+          J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+        (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 =
+    rho x * Phi2 (dphi x) sorry (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) * W0 x *
+                sJ (S.k x) (U0 x) (U1 x) *
+              (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 -
+            rho x * Phi1 (dphi x) (S.k x) (S.m x) (X0 x) (X1 x) (U0 x) (U1 x) * W0 x *
+                J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+              (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 +
+          rho x * Phi1 (dphi x) (S.k x) (S.m x) (X0 x) (X1 x) (U0 x) (U1 x) * W1 x * sJ (S.k x) (U0 x) (U1 x) *
+              (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 *
+            2 -
+        rho x * W1 x * Phi (S.k x) (X0 x) (U0 x) * J1 (S.k x) (S.m x) (U0 x) (U1 x) (U2 x) *
+          (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2 +
+      rho x * Phi (S.k x) (X0 x) (U0 x) * W2 x * sJ (S.k x) (U0 x) (U1 x) * (sJ (S.k x) (U0 x) (U1 x))⁻¹ ^ 2
+'CWFlow.Hairclip.E02S.NlJ.d_H' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/NlCurvFun.lean:195:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.NlJ.d_H' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.NlJ.d_H' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.E02S.NlJ.d_G' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/NlCurvFun.lean:198:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.NlJ.d_G' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.NlJ.d_G' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/NlCurvFun.lean: rc=1 killed=False time=20s lowest_commit=14053MB

@@ -1,0 +1,85 @@
+# 2026-11-25T07:55:52-08:00 compile CWFlow/Hairclip/U1/ModStatement.lean sha256=b027ee5e7c5b3f3c03177cf8b93288cf0c6467ca91df259479c5dd6a0648e118
+# lint: CWFlow.Hairclip.U1.ModStatement	4146 modules	2880 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=11 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+def CWFlow.Hairclip.U1.modulation_a_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (I : (Set ℝ)) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ),
+  ((IsCDF I γ) →
+    ((SymAbout γ θtip) →
+      ((SigmaTipBox S) →
+        ((IsOpen (OMod S D I γ θtip)) ∧
+          ((∀ (j : (Fin 3)), (ContDiffOn ℝ ∞ (cMod S D γ θtip j) {P | ((tlx P) ∈ (OGS S I γ θtip))})) ∧
+            ((∀ (i : (Fin 3)), (ContDiffOn ℝ ∞ (fun P => (AMod S D γ θtip P i)) (OMod S D I γ θtip))) ∧
+              (∀ (P : (ℝ → P4)) (s : (Set ℝ)) (τ : ℝ),
+                (((P τ) ∈ (OMod S D I γ θtip)) →
+                  ((HasDerivWithinAt P (modField S D γ θtip (P τ)) s τ) →
+                    (∀ (j : (Fin 3)), (HasDerivWithinAt (fun σ => (cMod S D γ θtip j (P σ))) 0 s τ)))))))))))
+def CWFlow.Hairclip.U1.modulation_b_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (I : (Set ℝ)) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ),
+  ((IsCDF I γ) →
+    ((SymAbout γ θtip) →
+      ((SigmaTipBox S) →
+        (∀ (τ₁ : ℝ),
+          (∀ P₁ ∈ (OMod S D I γ θtip),
+            ((∀ (j : (Fin 3)), ((cMod S D γ θtip j P₁) = 0)) →
+              (∃ τm P,
+                ((↑τ₁ < τm) ∧
+                  (((P τ₁) = P₁) ∧
+                    ((∀ (τ : ℝ),
+                        ((τ₁ ≤ τ) →
+                          ((↑τ < τm) →
+                            (((P τ) ∈ (OMod S D I γ θtip)) ∧
+                              ((HasDerivWithinAt P (modField S D γ θtip (P τ)) (Ici τ₁) τ) ∧
+                                (∀ (j : (Fin 3)), ((cMod S D γ θtip j (P τ)) = 0))))))) ∧
+                      (∀ (T : ℝ) (Q : (ℝ → P4)),
+                        ((τ₁ < T) →
+                          (((Q τ₁) = P₁) →
+                            ((∀ τ ∈ (Ico τ₁ T),
+                                (((Q τ) ∈ (OMod S D I γ θtip)) ∧
+                                  (HasDerivWithinAt Q (modField S D γ θtip (Q τ)) (Ici τ₁) τ))) →
+                              ((↑T ≤ τm) ∧ (∀ τ ∈ (Ico τ₁ T), ((Q τ) = (P τ))))))))))))))))))
+structure CWFlow.Hairclip.U1.ContSet (S : Shrinker) (D : SlowData) (I : (Set ℝ)) (γ : ((ℝ × ℝ) → ℂ)) (θtip t₀ : ℝ)
+  (Tend : EReal) (𝔅 : (Set P4)) (cbar αmax : ℝ) : Prop
+number of parameters: 10
+fields:
+  CWFlow.Hairclip.U1.ContSet.sub : 𝔅 ⊆ (OMod S D I γ θtip)
+  CWFlow.Hairclip.U1.ContSet.modBound : ∀ P ∈ 𝔅, (∀ (i : (Fin 3)), (|(AMod S D γ θtip P i)| ≤ cbar))
+  CWFlow.Hairclip.U1.ContSet.alphaBound : ∀ P ∈ 𝔅, (|P.2.2.2| ≤ αmax)
+  CWFlow.Hairclip.U1.ContSet.closed : ∀ (s₀ s ℓ₀ : ℝ),
+      ((t₀ < s₀) → ((↑s < Tend) → ((0 < ℓ₀) → (IsClosed (𝔅 ∩ {P | ((s₀ ≤ P.1) ∧ ((P.1 ≤ s) ∧ (ℓ₀ ≤ P.2.1)))})))))
+constructor:
+  CWFlow.Hairclip.U1.ContSet.mk {S : Shrinker} {D : SlowData} {I : (Set ℝ)} {γ : ((ℝ × ℝ) → ℂ)} {θtip t₀ : ℝ}
+    {Tend : EReal} {𝔅 : (Set P4)} {cbar αmax : ℝ} (sub : (𝔅 ⊆ (OMod S D I γ θtip)))
+    (modBound : (∀ P ∈ 𝔅, (∀ (i : (Fin 3)), (|(AMod S D γ θtip P i)| ≤ cbar))))
+    (alphaBound : (∀ P ∈ 𝔅, (|P.2.2.2| ≤ αmax)))
+    (closed :
+      (∀ (s₀ s ℓ₀ : ℝ),
+        ((t₀ < s₀) → ((↑s < Tend) → ((0 < ℓ₀) → (IsClosed (𝔅 ∩ {P | ((s₀ ≤ P.1) ∧ ((P.1 ≤ s) ∧ (ℓ₀ ≤ P.2.1)))}))))))) :
+    (ContSet S D I γ θtip t₀ Tend 𝔅 cbar αmax)
+def CWFlow.Hairclip.U1.modulation_c_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (t₀ : ℝ) (Tend : EReal) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ),
+  ((IsCDF {t | ((t₀ < t) ∧ (↑t < Tend))} γ) →
+    ((SymAbout γ θtip) →
+      ((SigmaTipBox S) →
+        (∀ (𝔅 : (Set P4)) (cbar αmax : ℝ),
+          ((ContSet S D {t | ((t₀ < t) ∧ (↑t < Tend))} γ θtip t₀ Tend 𝔅 cbar αmax) →
+            (∀ (τ₁ τm : ℝ) (P : (ℝ → P4)),
+              ((τ₁ < τm) →
+                ((SolvesOn S D {t | ((t₀ < t) ∧ (↑t < Tend))} γ θtip P τ₁ τm) →
+                  ((∀ τ ∈ (Ico τ₁ τm), ((P τ) ∈ 𝔅)) →
+                    (¬(∃ T Q,
+                          ((τm < T) ∧
+                            ((SolvesOn S D {t | ((t₀ < t) ∧ (↑t < Tend))} γ θtip Q τ₁ T) ∧
+                              (∀ τ ∈ (Ico τ₁ τm), ((Q τ) = (P τ)))))) →
+                      ((Tend ≠ ⊤) ∧ (Tendsto (fun τ => ↑(P τ).1) (𝓝[<] τm) (𝓝 Tend)))))))))))))
+def CWFlow.Hairclip.U1.Bmod_closed_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (t₀ : ℝ) (Tend : EReal) (γ : ((ℝ × ℝ) → ℂ)) (θtip Λbar : ℝ),
+  ((IsCDF {t | ((t₀ < t) ∧ (↑t < Tend))} γ) →
+    ((SymAbout γ θtip) →
+      ((SigmaTipBox S) →
+        (∀ (s₀ s ℓ₀ : ℝ),
+          ((t₀ < s₀) →
+            ((↑s < Tend) →
+              ((0 < ℓ₀) →
+                (IsClosed ((BmodSet S D γ θtip Λbar) ∩ {P | ((s₀ ≤ P.1) ∧ ((P.1 ≤ s) ∧ (ℓ₀ ≤ P.2.1)))})))))))))
+
+== CWFlow/Hairclip/U1/ModStatement.lean: rc=0 killed=False time=20s lowest_commit=1745MB
+# end 2026-11-25T07:56:12-08:00 source sha256 at end=b027ee5e7c5b3f3c03177cf8b93288cf0c6467ca91df259479c5dd6a0648e118

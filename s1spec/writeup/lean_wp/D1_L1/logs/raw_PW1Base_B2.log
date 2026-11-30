@@ -1,0 +1,240 @@
+== 2026-11-27T10:22:49-08:00 SAD1/PW1Base.lean run B2
+sha256 start 64a2f2decca7a23a91579a384d70f824fd1daa684b0080b0de02f542fc77ee7a
+CWFlow.Hairclip.SAD1.PW1Base	4218 modules	2942 MB total	mathlib=1655 core=1062 CWFlow=73 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/SAD1/PW1Base.lean:116:54: error: linarith failed to find a contradiction
+a00 a01 a02 a10 a11 a12 a20 a21 a22 z0 z1 z2 z3 A00 A01 A02 A10 A11 A12 A20 A21 A22 T02 T11 T12b T12c T22 Z0 Z1 d : ℝ
+h00 : |a00| ≤ A00
+h01 : |a01| ≤ A01
+h02 : |a02| ≤ A02 + T02 * |z2|
+h10 : |a10| ≤ A10
+h11 : |a11| ≤ A11 + T11 * |z2|
+h12 : |a12| ≤ A12 + T12b * |z2| + T12c * |z3|
+h20 : |a20| ≤ A20
+h21 : |a21| ≤ A21
+h22 : |a22| ≤ A22 + T22 * |z2|
+hz0 : |z0| ≤ Z0
+hz1 : |z1| ≤ Z1
+hT02 : 0 ≤ T02
+hT11 : 0 ≤ T11
+hT12b : 0 ≤ T12b
+hT12c : 0 ≤ T12c
+hd : 0 < d
+a00l : -A00 ≤ a00 ∧ a00 ≤ A00
+a01l : -A01 ≤ a01 ∧ a01 ≤ A01
+a10l : -A10 ≤ a10 ∧ a10 ≤ A10
+a20l : -A20 ≤ a20 ∧ a20 ≤ A20
+a21l : -A21 ≤ a21 ∧ a21 ≤ A21
+a02l : -(A02 + T02 * |z2|) ≤ a02 ∧ a02 ≤ A02 + T02 * |z2|
+a11l : -(A11 + T11 * |z2|) ≤ a11 ∧ a11 ≤ A11 + T11 * |z2|
+a12l : -(A12 + T12b * |z2| + T12c * |z3|) ≤ a12 ∧ a12 ≤ A12 + T12b * |z2| + T12c * |z3|
+a22l : -(A22 + T22 * |z2|) ≤ a22 ∧ a22 ≤ A22 + T22 * |z2|
+p2 : 0 ≤ |z2|
+p3 : 0 ≤ |z3|
+p0 : 0 ≤ |z0|
+p1 : 0 ≤ |z1|
+hT02' : 0 ≤ T02 * |z2|
+hT11' : 0 ≤ T11 * |z2|
+hT12' : 0 ≤ T12b * |z2|
+hT12c' : 0 ≤ T12c * |z3|
+c01 : |-12 * a00 + 10 * a01 - 2 * a02| ≤ g01₁ A00 A01 A02 + 2 * T02 * |z2| + 0 * |z3|
+c02 : |12 * a00 - 10 * a01 + 2 * a02| ≤ g01₁ A00 A01 A02 + 2 * T02 * |z2| + 0 * |z3|
+c11 :
+  |10 * a00 - 4 * a01 - 12 * a10 + 10 * a11 - 2 * a12| ≤
+    g11₁ A00 A01 A10 A11 A12 + (10 * T11 + 2 * T12b) * |z2| + 2 * T12c * |z3|
+c12 :
+  |-12 * a00 + 4 * a01 + 12 * a10 - 12 * a11 + 2 * a12 - 12 * a20| ≤
+    g12₁ A00 A01 A10 A11 A12 A20 + (12 * T11 + 2 * T12b) * |z2| + 2 * T12c * |z3|
+c22 :
+  |2 * a00 - 3 * a10 + 3 * a11 + 17 * a20 - 4 * a21 + a22| ≤
+    g22₁ A00 A10 A11 A20 A21 A22 + (T22 + 3 * T11) * |z2| + 0 * |z3|
+m01 :
+  (-12 * a00 + 10 * a01 - 2 * a02) * (z0 * z1) ≤
+    g01₁ A00 A01 A02 * (|z0| * |z1|) + 2 * T02 * (|z2| * (|z0| * |z1|)) + 0 * (|z3| * (|z0| * |z1|))
+m02 :
+  (12 * a00 - 10 * a01 + 2 * a02) * (z0 * z2) ≤
+    g01₁ A00 A01 A02 * (|z0| * |z2|) + 2 * T02 * (|z2| * (|z0| * |z2|)) + 0 * (|z3| * (|z0| * |z2|))
+m11 :
+  (10 * a00 - 4 * a01 - 12 * a10 + 10 * a11 - 2 * a12) * (z1 * z1) ≤
+    g11₁ A00 A01 A10 A11 A12 * (|z1| * |z1|) + (10 * T11 + 2 * T12b) * (|z2| * (|z1| * |z1|)) +
+      2 * T12c * (|z3| * (|z1| * |z1|))
+m12 :
+  (-12 * a00 + 4 * a01 + 12 * a10 - 12 * a11 + 2 * a12 - 12 * a20) * (z1 * z2) ≤
+    g12₁ A00 A01 A10 A11 A12 A20 * (|z1| * |z2|) + (12 * T11 + 2 * T12b) * (|z2| * (|z1| * |z2|)) +
+      2 * T12c * (|z3| * (|z1| * |z2|))
+m22 :
+  (2 * a00 - 3 * a10 + 3 * a11 + 17 * a20 - 4 * a21 + a22) * (z2 * z2) ≤
+    g22₁ A00 A10 A11 A20 A21 A22 * (|z2| * |z2|) + (T22 + 3 * T11) * (|z2| * (|z2| * |z2|)) + 0 * (|z3| * (|z2| * |z2|))
+hZ0 : 0 ≤ Z0
+hZ1 : 0 ≤ Z1
+a✝ : 12 * A00 + 10 * A01 + 2 * A02 < 0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW1Base.lean:117:62: error: linarith failed to find a contradiction
+a00 a01 a02 a10 a11 a12 a20 a21 a22 z0 z1 z2 z3 A00 A01 A02 A10 A11 A12 A20 A21 A22 T02 T11 T12b T12c T22 Z0 Z1 d : ℝ
+h00 : |a00| ≤ A00
+h01 : |a01| ≤ A01
+h02 : |a02| ≤ A02 + T02 * |z2|
+h10 : |a10| ≤ A10
+h11 : |a11| ≤ A11 + T11 * |z2|
+h12 : |a12| ≤ A12 + T12b * |z2| + T12c * |z3|
+h20 : |a20| ≤ A20
+h21 : |a21| ≤ A21
+h22 : |a22| ≤ A22 + T22 * |z2|
+hz0 : |z0| ≤ Z0
+hz1 : |z1| ≤ Z1
+hT02 : 0 ≤ T02
+hT11 : 0 ≤ T11
+hT12b : 0 ≤ T12b
+hT12c : 0 ≤ T12c
+hd : 0 < d
+a00l : -A00 ≤ a00 ∧ a00 ≤ A00
+a01l : -A01 ≤ a01 ∧ a01 ≤ A01
+a10l : -A10 ≤ a10 ∧ a10 ≤ A10
+a20l : -A20 ≤ a20 ∧ a20 ≤ A20
+a21l : -A21 ≤ a21 ∧ a21 ≤ A21
+a02l : -(A02 + T02 * |z2|) ≤ a02 ∧ a02 ≤ A02 + T02 * |z2|
+a11l : -(A11 + T11 * |z2|) ≤ a11 ∧ a11 ≤ A11 + T11 * |z2|
+a12l : -(A12 + T12b * |z2| + T12c * |z3|) ≤ a12 ∧ a12 ≤ A12 + T12b * |z2| + T12c * |z3|
+a22l : -(A22 + T22 * |z2|) ≤ a22 ∧ a22 ≤ A22 + T22 * |z2|
+p2 : 0 ≤ |z2|
+p3 : 0 ≤ |z3|
+p0 : 0 ≤ |z0|
+p1 : 0 ≤ |z1|
+hT02' : 0 ≤ T02 * |z2|
+hT11' : 0 ≤ T11 * |z2|
+hT12' : 0 ≤ T12b * |z2|
+hT12c' : 0 ≤ T12c * |z3|
+c01 : |-12 * a00 + 10 * a01 - 2 * a02| ≤ g01₁ A00 A01 A02 + 2 * T02 * |z2| + 0 * |z3|
+c02 : |12 * a00 - 10 * a01 + 2 * a02| ≤ g01₁ A00 A01 A02 + 2 * T02 * |z2| + 0 * |z3|
+c11 :
+  |10 * a00 - 4 * a01 - 12 * a10 + 10 * a11 - 2 * a12| ≤
+    g11₁ A00 A01 A10 A11 A12 + (10 * T11 + 2 * T12b) * |z2| + 2 * T12c * |z3|
+c12 :
+  |-12 * a00 + 4 * a01 + 12 * a10 - 12 * a11 + 2 * a12 - 12 * a20| ≤
+    g12₁ A00 A01 A10 A11 A12 A20 + (12 * T11 + 2 * T12b) * |z2| + 2 * T12c * |z3|
+c22 :
+  |2 * a00 - 3 * a10 + 3 * a11 + 17 * a20 - 4 * a21 + a22| ≤
+    g22₁ A00 A10 A11 A20 A21 A22 + (T22 + 3 * T11) * |z2| + 0 * |z3|
+m01 :
+  (-12 * a00 + 10 * a01 - 2 * a02) * (z0 * z1) ≤
+    g01₁ A00 A01 A02 * (|z0| * |z1|) + 2 * T02 * (|z2| * (|z0| * |z1|)) + 0 * (|z3| * (|z0| * |z1|))
+m02 :
+  (12 * a00 - 10 * a01 + 2 * a02) * (z0 * z2) ≤
+    g01₁ A00 A01 A02 * (|z0| * |z2|) + 2 * T02 * (|z2| * (|z0| * |z2|)) + 0 * (|z3| * (|z0| * |z2|))
+m11 :
+  (10 * a00 - 4 * a01 - 12 * a10 + 10 * a11 - 2 * a12) * (z1 * z1) ≤
+    g11₁ A00 A01 A10 A11 A12 * (|z1| * |z1|) + (10 * T11 + 2 * T12b) * (|z2| * (|z1| * |z1|)) +
+      2 * T12c * (|z3| * (|z1| * |z1|))
+m12 :
+  (-12 * a00 + 4 * a01 + 12 * a10 - 12 * a11 + 2 * a12 - 12 * a20) * (z1 * z2) ≤
+    g12₁ A00 A01 A10 A11 A12 A20 * (|z1| * |z2|) + (12 * T11 + 2 * T12b) * (|z2| * (|z1| * |z2|)) +
+      2 * T12c * (|z3| * (|z1| * |z2|))
+m22 :
+  (2 * a00 - 3 * a10 + 3 * a11 + 17 * a20 - 4 * a21 + a22) * (z2 * z2) ≤
+    g22₁ A00 A10 A11 A20 A21 A22 * (|z2| * |z2|) + (T22 + 3 * T11) * (|z2| * (|z2| * |z2|)) + 0 * (|z3| * (|z2| * |z2|))
+hZ0 : 0 ≤ Z0
+hZ1 : 0 ≤ Z1
+g01n : 0 ≤ g01₁ A00 A01 A02
+a✝ : 10 * A00 + 4 * A01 + 12 * A10 + 10 * A11 + 2 * A12 < 0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW1Base.lean:119:17: error: linarith failed to find a contradiction
+a00 a01 a02 a10 a11 a12 a20 a21 a22 z0 z1 z2 z3 A00 A01 A02 A10 A11 A12 A20 A21 A22 T02 T11 T12b T12c T22 Z0 Z1 d : ℝ
+h00 : |a00| ≤ A00
+h01 : |a01| ≤ A01
+h02 : |a02| ≤ A02 + T02 * |z2|
+h10 : |a10| ≤ A10
+h11 : |a11| ≤ A11 + T11 * |z2|
+h12 : |a12| ≤ A12 + T12b * |z2| + T12c * |z3|
+h20 : |a20| ≤ A20
+h21 : |a21| ≤ A21
+h22 : |a22| ≤ A22 + T22 * |z2|
+hz0 : |z0| ≤ Z0
+hz1 : |z1| ≤ Z1
+hT02 : 0 ≤ T02
+hT11 : 0 ≤ T11
+hT12b : 0 ≤ T12b
+hT12c : 0 ≤ T12c
+hd : 0 < d
+a00l : -A00 ≤ a00 ∧ a00 ≤ A00
+a01l : -A01 ≤ a01 ∧ a01 ≤ A01
+a10l : -A10 ≤ a10 ∧ a10 ≤ A10
+a20l : -A20 ≤ a20 ∧ a20 ≤ A20
+a21l : -A21 ≤ a21 ∧ a21 ≤ A21
+a02l : -(A02 + T02 * |z2|) ≤ a02 ∧ a02 ≤ A02 + T02 * |z2|
+a11l : -(A11 + T11 * |z2|) ≤ a11 ∧ a11 ≤ A11 + T11 * |z2|
+a12l : -(A12 + T12b * |z2| + T12c * |z3|) ≤ a12 ∧ a12 ≤ A12 + T12b * |z2| + T12c * |z3|
+a22l : -(A22 + T22 * |z2|) ≤ a22 ∧ a22 ≤ A22 + T22 * |z2|
+p2 : 0 ≤ |z2|
+p3 : 0 ≤ |z3|
+p0 : 0 ≤ |z0|
+p1 : 0 ≤ |z1|
+hT02' : 0 ≤ T02 * |z2|
+hT11' : 0 ≤ T11 * |z2|
+hT12' : 0 ≤ T12b * |z2|
+hT12c' : 0 ≤ T12c * |z3|
+c01 : |-12 * a00 + 10 * a01 - 2 * a02| ≤ g01₁ A00 A01 A02 + 2 * T02 * |z2| + 0 * |z3|
+c02 : |12 * a00 - 10 * a01 + 2 * a02| ≤ g01₁ A00 A01 A02 + 2 * T02 * |z2| + 0 * |z3|
+c11 :
+  |10 * a00 - 4 * a01 - 12 * a10 + 10 * a11 - 2 * a12| ≤
+    g11₁ A00 A01 A10 A11 A12 + (10 * T11 + 2 * T12b) * |z2| + 2 * T12c * |z3|
+c12 :
+  |-12 * a00 + 4 * a01 + 12 * a10 - 12 * a11 + 2 * a12 - 12 * a20| ≤
+    g12₁ A00 A01 A10 A11 A12 A20 + (12 * T11 + 2 * T12b) * |z2| + 2 * T12c * |z3|
+c22 :
+  |2 * a00 - 3 * a10 + 3 * a11 + 17 * a20 - 4 * a21 + a22| ≤
+    g22₁ A00 A10 A11 A20 A21 A22 + (T22 + 3 * T11) * |z2| + 0 * |z3|
+m01 :
+  (-12 * a00 + 10 * a01 - 2 * a02) * (z0 * z1) ≤
+    g01₁ A00 A01 A02 * (|z0| * |z1|) + 2 * T02 * (|z2| * (|z0| * |z1|)) + 0 * (|z3| * (|z0| * |z1|))
+m02 :
+  (12 * a00 - 10 * a01 + 2 * a02) * (z0 * z2) ≤
+    g01₁ A00 A01 A02 * (|z0| * |z2|) + 2 * T02 * (|z2| * (|z0| * |z2|)) + 0 * (|z3| * (|z0| * |z2|))
+m11 :
+  (10 * a00 - 4 * a01 - 12 * a10 + 10 * a11 - 2 * a12) * (z1 * z1) ≤
+    g11₁ A00 A01 A10 A11 A12 * (|z1| * |z1|) + (10 * T11 + 2 * T12b) * (|z2| * (|z1| * |z1|)) +
+      2 * T12c * (|z3| * (|z1| * |z1|))
+m12 :
+  (-12 * a00 + 4 * a01 + 12 * a10 - 12 * a11 + 2 * a12 - 12 * a20) * (z1 * z2) ≤
+    g12₁ A00 A01 A10 A11 A12 A20 * (|z1| * |z2|) + (12 * T11 + 2 * T12b) * (|z2| * (|z1| * |z2|)) +
+      2 * T12c * (|z3| * (|z1| * |z2|))
+m22 :
+  (2 * a00 - 3 * a10 + 3 * a11 + 17 * a20 - 4 * a21 + a22) * (z2 * z2) ≤
+    g22₁ A00 A10 A11 A20 A21 A22 * (|z2| * |z2|) + (T22 + 3 * T11) * (|z2| * (|z2| * |z2|)) + 0 * (|z3| * (|z2| * |z2|))
+hZ0 : 0 ≤ Z0
+hZ1 : 0 ≤ Z1
+g01n : 0 ≤ g01₁ A00 A01 A02
+g11n : 0 ≤ g11₁ A00 A01 A10 A11 A12
+a✝ : 12 * A00 + 4 * A01 + 16 * A10 + 12 * A11 + 2 * A12 + 12 * A20 < 0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW1Base.lean:128:63: error: (deterministic) timeout at `«Mathlib.Tactic.Linarith.SimplexAlgorithm.Gauss.getTableauImp»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/SAD1/PW1Base.lean:75:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'CWFlow.Hairclip.Step3.SA.D1.PW1.base_pt1' does not depend on any axioms
+CWFlow/Hairclip/SAD1/PW1Base.lean:181:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW1.base_pt1' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW1.base_pt1' does not depend on any axioms
+
+== CWFlow/Hairclip/SAD1/PW1Base.lean: rc=1 killed=False time=35s lowest_commit=14630MB
+rc=0
+sha256 end 64a2f2decca7a23a91579a384d70f824fd1daa684b0080b0de02f542fc77ee7a

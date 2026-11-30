@@ -1,0 +1,16 @@
+CWFlow/Hairclip/E02S/Drho.lean:71:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Hairclip/E02S/Drho.lean:139:79: warning: This simp argument is unused:
+  Function.comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+== CWFlow/Hairclip/E02S/Drho.lean: rc=0 killed=False time=25s lowest_commit=14096MB

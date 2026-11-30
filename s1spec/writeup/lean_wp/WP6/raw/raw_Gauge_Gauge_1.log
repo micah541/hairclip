@@ -1,0 +1,39 @@
+# 2026-11-24T19:07:29-08:00 compile CWFlow/Hairclip/Gauge/Gauge.lean sha256=5ced79b63a36b63ed5fe7f9a5be752500db5508bf4cbc5073721c18891452de3
+# lint: CWFlow.Hairclip.Gauge.Gauge	4139 modules	2876 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 CWFlow=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/Gauge/Gauge.lean:151:7: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/Gauge/Gauge.lean:195:4: error: `simp` made no progress
+CWFlow/Hairclip/Gauge/Gauge.lean:202:4: error: `simp` made no progress
+CWFlow/Hairclip/Gauge/Gauge.lean:208:68: warning: Variable name `τ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _τ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/Gauge/Gauge.lean:239:4: error: linarith failed to find a contradiction
+case refine_1.h1
+γ : ℝ × ℝ → ℂ
+C : Cyl
+ta tb : ℝ
+um up : ℝ → ℝ
+hJ : GraphArc γ C ta tb um up
+τ x : ℝ
+hτ : τ ∈ Icc 0 ((tb - ta) / C.L ^ 4)
+hx : x ∈ Icc (-C.X) C.X
+hM : MonoArc (stdXi γ C ta) (-C.X) C.X 0 ((tb - ta) / C.L ^ 4) (stdEnd C ta um) (stdEnd C ta up)
+hL : 0 < C.L
+u : ℝ := stdParam γ C ta um up (τ, x)
+hmem : invCoord (stdXi γ C ta) (stdEnd C ta um) (stdEnd C ta up) τ x ∈ Icc (stdEnd C ta um τ) (stdEnd C ta up τ)
+heq : stdXi γ C ta (τ, invCoord (stdXi γ C ta) (stdEnd C ta um) (stdEnd C ta up) τ x) = x
+hxi : ∀ (v : ℝ), stdXi γ C ta (τ, v) = C.xi (γ (ta + C.L ^ 4 * τ, v)) / C.L
+this : C.xi (γ (ta + C.L ^ 4 * τ, invCoord (stdXi γ C ta) (stdEnd C ta um) (stdEnd C ta up) τ x)) = C.L * x
+a✝ : C.xi (γ (ta + C.L ^ 4 * τ, u)) < C.L * x
+⊢ False
+failed
+
+== CWFlow/Hairclip/Gauge/Gauge.lean: rc=1 killed=False time=20s lowest_commit=2254MB
+# end 2026-11-24T19:07:49-08:00 source sha256 at end=5ced79b63a36b63ed5fe7f9a5be752500db5508bf4cbc5073721c18891452de3

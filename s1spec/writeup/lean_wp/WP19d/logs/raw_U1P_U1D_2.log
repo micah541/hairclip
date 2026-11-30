@@ -1,0 +1,67 @@
+# 2026-11-28T23:12:28-08:00 compile CWFlow/Hairclip/U1P/U1D.lean sha256=9591db938d86163adbf0f0df650d0542d6d97747acc1d278d5e318f1f77092c0
+# lint: CWFlow.Hairclip.U1P.U1D	4182 modules	2902 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=30 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+def CWFlow.Hairclip.U1P.GRayAt : Shrinker →
+  ((ℝ → ℂ) → (ℝ → (ℝ → ((ℝ → ℝ) → ((ℝ → ℝ) → ((ℝ → ℝ) → ((ℝ → ℝ) → Prop))))))) :=
+fun S c θtip Y₁ u θ h ϑ =>
+  ((IsCharts S c θtip Y₁ u θ h ϑ) ∧
+    ((∀ x ∈ (Icc (-XS) XS), (|((S.k x) * (u x))| < 1)) ∧
+      (∀ x ∈ (Icc (-XS) XS), (|(derivWithin u (Icc (-XS) XS) x)| < 2))))
+structure CWFlow.Hairclip.U1P.U1dConcl (S : Shrinker) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ) (t lam xi α : (ℝ → ℝ))
+  (τ₁ τ' Y₁ : ℝ) (W : (Set (ℝ × ℝ))) (Θr H : ((ℝ × ℝ) → ℝ)) : Prop
+number of parameters: 13
+fields:
+  CWFlow.Hairclip.U1P.U1dConcl.W_open : IsOpen W
+  CWFlow.Hairclip.U1P.U1dConcl.rect_sub : ((Icc τ₁ τ') ×ˢ (Icc yG0 Y₁)) ⊆ W
+  CWFlow.Hairclip.U1P.U1dConcl.Θ_smooth : ContDiffOn ℝ ∞ Θr W
+  CWFlow.Hairclip.U1P.U1dConcl.H_smooth : ContDiffOn ℝ ∞ H W
+  CWFlow.Hairclip.U1P.U1dConcl.graph : ∀ p ∈ ((Icc τ₁ τ') ×ˢ (Icc yG0 Y₁)),
+      (({ t := (t p.1), lam := (lam p.1), xi := (xi p.1), alpha := (α p.1) }.curve γ (Θr p)) = (S.rayPt p.2 (H p)))
+  CWFlow.Hairclip.U1P.U1dConcl.unique : ∀ τ ∈ (Icc τ₁ τ'),
+      (∀ (u θ h ϑ : (ℝ → ℝ)),
+        ((GRayAt S ({ t := (t τ), lam := (lam τ), xi := (xi τ), alpha := (α τ) }.curve γ) θtip Y₁ u θ h ϑ) →
+          (∀ y ∈ (Icc yG0 Y₁), (((h y) = (H (τ, y))) ∧ ((ϑ y) = (Θr (τ, y)))))))
+constructor:
+  CWFlow.Hairclip.U1P.U1dConcl.mk {S : Shrinker} {γ : ((ℝ × ℝ) → ℂ)} {θtip : ℝ} {t lam xi α : (ℝ → ℝ)} {τ₁ τ' Y₁ : ℝ}
+    {W : (Set (ℝ × ℝ))} {Θr H : ((ℝ × ℝ) → ℝ)} (W_open : (IsOpen W)) (rect_sub : (((Icc τ₁ τ') ×ˢ (Icc yG0 Y₁)) ⊆ W))
+    (Θ_smooth : (ContDiffOn ℝ ∞ Θr W)) (H_smooth : (ContDiffOn ℝ ∞ H W))
+    (graph :
+      (∀ p ∈ ((Icc τ₁ τ') ×ˢ (Icc yG0 Y₁)),
+        (({ t := (t p.1), lam := (lam p.1), xi := (xi p.1), alpha := (α p.1) }.curve γ (Θr p)) = (S.rayPt p.2 (H p)))))
+    (unique :
+      (∀ τ ∈ (Icc τ₁ τ'),
+        (∀ (u θ h ϑ : (ℝ → ℝ)),
+          ((GRayAt S ({ t := (t τ), lam := (lam τ), xi := (xi τ), alpha := (α τ) }.curve γ) θtip Y₁ u θ h ϑ) →
+            (∀ y ∈ (Icc yG0 Y₁), (((h y) = (H (τ, y))) ∧ ((ϑ y) = (Θr (τ, y))))))))) :
+    (U1dConcl S γ θtip t lam xi α τ₁ τ' Y₁ W Θr H)
+def CWFlow.Hairclip.U1P.U1d_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (I : (Set ℝ)) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ),
+  ((IsCDF I γ) →
+    (((3 / 2) ≤ (S.k 0)) →
+      ((‖(S.Γ 0)‖ ≤ 3) →
+        (∀ (𝒪 : (Set P4)) (Aa Ab Aβ : (P4 → ℝ)),
+          ((IsOpen 𝒪) →
+            ((ContDiffOn ℝ ∞ Aa 𝒪) →
+              ((ContDiffOn ℝ ∞ Ab 𝒪) →
+                ((ContDiffOn ℝ ∞ Aβ 𝒪) →
+                  (∀ (t lam xi α : (ℝ → ℝ)) (τ₁ τ' Y₁ : ℝ),
+                    ((τ₁ < τ') →
+                      ((184 < Y₁) →
+                        ((∀ τ ∈ (Icc τ₁ τ'),
+                            (((K5.framePt4 t lam xi α τ) ∈ 𝒪) ∧
+                              (((t τ) ∈ I) ∧
+                                ((0 < (lam τ)) ∧
+                                  ((HasDerivWithinAt t ((lam τ) ^ 4) (Icc τ₁ τ') τ) ∧
+                                    ((HasDerivWithinAt lam ((-((1 / 4) - (Aa (K5.framePt4 t lam xi α τ)))) * (lam τ))
+                                        (Icc τ₁ τ') τ) ∧
+                                      ((HasDerivWithinAt xi (-((lam τ) * (Ab (K5.framePt4 t lam xi α τ)))) (Icc τ₁ τ')
+                                          τ) ∧
+                                        (HasDerivWithinAt α ((D.lamt * (α τ)) + (Aβ (K5.framePt4 t lam xi α τ)))
+                                          (Icc τ₁ τ') τ)))))))) →
+                          ((∀ τ ∈ (Icc τ₁ τ'),
+                              (∃ u θ h ϑ,
+                                (GRayAt S ({ t := (t τ), lam := (lam τ), xi := (xi τ), alpha := (α τ) }.curve γ) θtip Y₁
+                                  u θ h ϑ))) →
+                            (∃ W Θr H, (U1dConcl S γ θtip t lam xi α τ₁ τ' Y₁ W Θr H)))))))))))))))
+
+== CWFlow/Hairclip/U1P/U1D.lean: rc=0 killed=False time=20s lowest_commit=14410MB
+# end 2026-11-28T23:12:48-08:00 source sha256 at end=9591db938d86163adbf0f0df650d0542d6d97747acc1d278d5e318f1f77092c0

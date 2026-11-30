@@ -1,0 +1,57 @@
+== 2026-11-28T08:37:33-08:00 SAD1/PW2OutJets.lean run d3b
+sha256 start 0ee6bbbfc0dd6fd5076ab2c2235688339d99e2aa712432bcee9ac93bac3c18c4
+CWFlow.Hairclip.SAD1.PW2OutJets	4233 modules	2961 MB total	mathlib=1655 core=1062 CWFlow=92 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/SAD1/PW2OutJets.lean:116:61: error(lean.invalidField): Invalid field `Ab23`: The environment does not contain `CWFlow.Hairclip.Step3.BSData.Ab23`, so it is not possible to project the field `Ab23` from an expression
+  B
+of type `BSData`
+CWFlow/Hairclip/SAD1/PW2OutJets.lean:116:78: error(lean.invalidField): Invalid field `At23z2`: The environment does not contain `CWFlow.Hairclip.Step3.BSData.At23z2`, so it is not possible to project the field `At23z2` from an expression
+  B
+of type `BSData`
+CWFlow/Hairclip/SAD1/PW2OutJets.lean:127:8: error(lean.invalidField): Invalid field `A2_jet3`: The environment does not contain `CWFlow.Hairclip.Step3.BSData.A2_jet3`, so it is not possible to project the field `A2_jet3` from an expression
+  B
+of type `BSData`
+CWFlow/Hairclip/SAD1/PW2OutJets.lean:116:111: error: unsolved goals
+B : BSData
+τ' : ℝ
+h : SAReg B τ'
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+s : ℝ
+hs : s ∈ Ioo lo hi
+M0 M1 Z0 Z1 Um : ℝ
+hb : BoxAt B M0 M1 Z0 Z1 τ (rexp s)
+hU : |Usl B τ s| ≤ Um
+hM1 : 0 ≤ M1
+a : ℕ → ℝ
+ha : SupsA M0 a
+hV0 : |Vk B τ 0 s| ≤ M0
+hV1 : |Vk B τ 1 s| ≤ M1
+hV2 : Vk B τ 2 s = zJ B τ' τ 2 s + pExp ^ 2 * Usl B τ s
+hV3 : Vk B τ 3 s = zJ B τ' τ 3 s + pExp ^ 3 * Usl B τ s
+ha1 : |coefA1 (Vk B τ 0 s)| ≤ a 1
+ha2 : |coefA2 (Vk B τ 0 s)| ≤ a 2
+ha3 : |Coef.coefA3 (Vk B τ 0 s)| ≤ a 3
+hp : 0 < pExp
+hUm0 : 0 ≤ Um
+ha1' : 0 ≤ a 1
+ha2' : 0 ≤ a 2
+ha3' : 0 ≤ a 3
+⊢ |aJ B τ 2 3 s - coefA1 (Vk B τ 0 s) * zJ B τ' τ 3 s| ≤ sorry + sorry * |zJ B τ' τ 2 s|
+CWFlow/Hairclip/SAD1/PW2OutJets.lean:187:6: error(lean.invalidField): Invalid field `coef_bounds2`: The environment does not contain `CWFlow.Hairclip.Step3.BSData.coef_bounds2`, so it is not possible to project the field `coef_bounds2` from an expression
+  B
+of type `BSData`
+CWFlow/Hairclip/SAD1/PW2OutJets.lean:186:9: error: Tactic `rcases` failed: `x✝ : ?m.578` is not an inductive datatype
+
+== CWFlow/Hairclip/SAD1/PW2OutJets.lean: rc=1 killed=False time=20s lowest_commit=14353MB
+rc=0
+sha256 end 0ee6bbbfc0dd6fd5076ab2c2235688339d99e2aa712432bcee9ac93bac3c18c4

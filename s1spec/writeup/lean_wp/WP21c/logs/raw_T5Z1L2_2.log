@@ -1,0 +1,191 @@
+CWFlow/Hairclip/EI2/T5Z1L2.lean:47:14: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/EI2/T5Z1L2.lean:62:8: warning: Variable name `S` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _S
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/EI2/T5Z1L2.lean:127:17: error: don't know how to synthesize implicit argument `w4`
+  @abs_NlowD_core (w x) (deriv w x) (iteratedDeriv 2 w x) ?m.802 ?m.803 (atB S D d010C α x (w x) (deriv w x))
+    (atBa S D d010C α x (w x) (deriv w x)) (atBb S D d010C α x (w x) (deriv w x)) (atB S D d100C α x (w x) (deriv w x))
+    (atBa S D d100C α x (w x) (deriv w x)) (atBb S D d100C α x (w x) (deriv w x)) (atB S D d200C α x (w x) (deriv w x))
+    (atBa S D d200C α x (w x) (deriv w x)) (atBb S D d200C α x (w x) (deriv w x)) (atB S D d110C α x (w x) (deriv w x))
+    (atBa S D d110C α x (w x) (deriv w x)) (atBb S D d110C α x (w x) (deriv w x)) (atB S D d300C α x (w x) (deriv w x))
+    (atBa S D d300C α x (w x) (deriv w x)) (atBb S D d300C α x (w x) (deriv w x)) (atB S D A1C α x (w x) (deriv w x))
+    (E0c (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0) (u0d D α x 1) (u0d D α x 2) (u0d D α x 3) (u0d D α x 4)
+      (u0d D α x 5) (w x) (deriv w x))
+    (max C.ZA_d010 C.ZB_d010) (max C.ZA_d010_a C.ZB_d010_a) (max C.ZA_d010_b C.ZB_d010_b) (max C.ZA_d100 C.ZB_d100)
+    (max C.ZA_d100_a C.ZB_d100_a) (max C.ZA_d100_b C.ZB_d100_b) (max C.ZA_d200 C.ZB_d200) (max C.ZA_d200_a C.ZB_d200_a)
+    (max C.ZA_d200_b C.ZB_d200_b) (max C.ZA_d110 C.ZB_d110) (max C.ZA_d110_a C.ZB_d110_a) (max C.ZA_d110_b C.ZB_d110_b)
+    (max C.ZA_d300 C.ZB_d300) (max C.ZA_d300_a C.ZB_d300_a) (max C.ZA_d300_b C.ZB_d300_b) (max C.ZA_A1 C.ZB_A1) |f x|
+    (max C.ZA_B1 C.ZB_B1) (sZ C P) b1.left b1.right.left b1.right.right b2.left b2.right.left b2.right.right b3.left
+    b3.right.left b3.right.right b4.left b4.right.left b4.right.right b5.left b5.right.left b5.right.right bA bE hs
+context:
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+α : ℝ
+w : ℝ → ℝ
+P : EISup
+hW : NumEIW S C
+hT : NumEIT S D B C
+hA : EIArith C
+hσ0 : -2.25 ≤ S.sigmaTip
+hσ1 : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+hP : SupHyp w P
+hb : EIBox S α w
+hBe : BeBox C w
+h1 : xIR0 ≤ xIR1
+h2 : xIR1 ≤ xOR0
+h3 : xOR0 ≤ xOR1
+hab : xIR0 ≤ xOR1
+sZI : Icc xIR1 xOR0 ⊆ Icc xIR0 xOR1
+sZF : Icc xIR1 xOR0 ⊆ Icc xIR1 xOR1
+T3 :
+  (∀ x ∈ Icc xIR1 xOR0, |iteratedDeriv 2 w x| ≤ sZ C P) ∧
+    (∀ x ∈ Icc xOR0 xOR1, |iteratedDeriv 1 (vOf w) x| ≤ sOR C) ∧
+      (∀ x ∈ Icc xIR0 xOR1, |iteratedDeriv 2 w x| ≤ sg1 C P) ∧
+        (∀ x ∈ Icc xIR0 xOR1, |iteratedDeriv 1 (vOf w) x| ≤ sG C P) ∧
+          (∀ x ∈ Icc xIR0 xIR1, |zeta x * iteratedDeriv 2 w x| ≤ S1z C (normsOf S w) P) ∧
+            ∀ x ∈ Icc xIR0 xIR1, |zeta x * iteratedDeriv 3 w x| ≤ S2z C (normsOf S w) P
+f : ℝ → ℝ
+hf : ∀ x ∈ Icc xIR1 xOR0, x ∉ B → ∀ (α ω0 ω1 : ℝ), BoxF x α ω0 ω1 → |atB0 S D α x ω0 ω1| ≤ f x
+ifW : IntervalIntegrable (fun x => wW x * f x ^ 2) volume xIR1 xOR0
+ifP : IntervalIntegrable (fun x => wW x * f x ^ 2 * PhiH x) volume xIR1 xOR0
+hh : ∫ (x : ℝ) in xIR1..xOR0, wW x * f x ^ 2 ≤ C.hB0 ^ 2
+hH : ∫ (x : ℝ) in xIR1..xOR0, wW x * f x ^ 2 * PhiH x ≤ C.HB0 ^ 2
+hkA : C.ZA_kU < 1
+hkB : C.ZB_kU < 1
+x : ℝ
+hx : x ∈ Icc xIR1 xOR0
+hB : x ∉ B
+hxI : x ∈ Icc xIR0 xOR1
+hxF : x ∈ Icc xIR1 xOR1
+hxo : x ∈ Ioo xIR0 xOR1
+hal : 1 - S.k x * (u0d D α x 0 + w x) ≠ 0
+hal0 : 1 - S.k x * u0d D α x 0 ≠ 0
+b1 :
+  |atB S D d010C α x (w x) (deriv w x)| ≤ max C.ZA_d010 C.ZB_d010 ∧
+    |atBa S D d010C α x (w x) (deriv w x)| ≤ max C.ZA_d010_a C.ZB_d010_a ∧
+      |atBb S D d010C α x (w x) (deriv w x)| ≤ max C.ZA_d010_b C.ZB_d010_b
+b2 :
+  |atB S D d100C α x (w x) (deriv w x)| ≤ max C.ZA_d100 C.ZB_d100 ∧
+    |atBa S D d100C α x (w x) (deriv w x)| ≤ max C.ZA_d100_a C.ZB_d100_a ∧
+      |atBb S D d100C α x (w x) (deriv w x)| ≤ max C.ZA_d100_b C.ZB_d100_b
+b3 :
+  |atB S D d200C α x (w x) (deriv w x)| ≤ max C.ZA_d200 C.ZB_d200 ∧
+    |atBa S D d200C α x (w x) (deriv w x)| ≤ max C.ZA_d200_a C.ZB_d200_a ∧
+      |atBb S D d200C α x (w x) (deriv w x)| ≤ max C.ZA_d200_b C.ZB_d200_b
+b4 :
+  |atB S D d110C α x (w x) (deriv w x)| ≤ max C.ZA_d110 C.ZB_d110 ∧
+    |atBa S D d110C α x (w x) (deriv w x)| ≤ max C.ZA_d110_a C.ZB_d110_a ∧
+      |atBb S D d110C α x (w x) (deriv w x)| ≤ max C.ZA_d110_b C.ZB_d110_b
+b5 :
+  |atB S D d300C α x (w x) (deriv w x)| ≤ max C.ZA_d300 C.ZB_d300 ∧
+    |atBa S D d300C α x (w x) (deriv w x)| ≤ max C.ZA_d300_a C.ZB_d300_a ∧
+      |atBb S D d300C α x (w x) (deriv w x)| ≤ max C.ZA_d300_b C.ZB_d300_b
+bA : |atB S D A1C α x (w x) (deriv w x)| ≤ max C.ZA_A1 C.ZB_A1
+bE :
+  |E0c (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0) (u0d D α x 1) (u0d D α x 2) (u0d D α x 3) (u0d D α x 4)
+        (u0d D α x 5) (w x) (deriv w x)| ≤
+    |f x| * |w x| + max C.ZA_B1 C.ZB_B1 * |deriv w x|
+hs : |iteratedDeriv 2 w x| ≤ sZ C P
+⊢ ℝ
+CWFlow/Hairclip/EI2/T5Z1L2.lean:127:17: error: don't know how to synthesize implicit argument `w3`
+  @abs_NlowD_core (w x) (deriv w x) (iteratedDeriv 2 w x) ?m.802 ?m.803 (atB S D d010C α x (w x) (deriv w x))
+    (atBa S D d010C α x (w x) (deriv w x)) (atBb S D d010C α x (w x) (deriv w x)) (atB S D d100C α x (w x) (deriv w x))
+    (atBa S D d100C α x (w x) (deriv w x)) (atBb S D d100C α x (w x) (deriv w x)) (atB S D d200C α x (w x) (deriv w x))
+    (atBa S D d200C α x (w x) (deriv w x)) (atBb S D d200C α x (w x) (deriv w x)) (atB S D d110C α x (w x) (deriv w x))
+    (atBa S D d110C α x (w x) (deriv w x)) (atBb S D d110C α x (w x) (deriv w x)) (atB S D d300C α x (w x) (deriv w x))
+    (atBa S D d300C α x (w x) (deriv w x)) (atBb S D d300C α x (w x) (deriv w x)) (atB S D A1C α x (w x) (deriv w x))
+    (E0c (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0) (u0d D α x 1) (u0d D α x 2) (u0d D α x 3) (u0d D α x 4)
+      (u0d D α x 5) (w x) (deriv w x))
+    (max C.ZA_d010 C.ZB_d010) (max C.ZA_d010_a C.ZB_d010_a) (max C.ZA_d010_b C.ZB_d010_b) (max C.ZA_d100 C.ZB_d100)
+    (max C.ZA_d100_a C.ZB_d100_a) (max C.ZA_d100_b C.ZB_d100_b) (max C.ZA_d200 C.ZB_d200) (max C.ZA_d200_a C.ZB_d200_a)
+    (max C.ZA_d200_b C.ZB_d200_b) (max C.ZA_d110 C.ZB_d110) (max C.ZA_d110_a C.ZB_d110_a) (max C.ZA_d110_b C.ZB_d110_b)
+    (max C.ZA_d300 C.ZB_d300) (max C.ZA_d300_a C.ZB_d300_a) (max C.ZA_d300_b C.ZB_d300_b) (max C.ZA_A1 C.ZB_A1) |f x|
+    (max C.ZA_B1 C.ZB_B1) (sZ C P) b1.left b1.right.left b1.right.right b2.left b2.right.left b2.right.right b3.left
+    b3.right.left b3.right.right b4.left b4.right.left b4.right.right b5.left b5.right.left b5.right.right bA bE hs
+context:
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+α : ℝ
+w : ℝ → ℝ
+P : EISup
+hW : NumEIW S C
+hT : NumEIT S D B C
+hA : EIArith C
+hσ0 : -2.25 ≤ S.sigmaTip
+hσ1 : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+hP : SupHyp w P
+hb : EIBox S α w
+hBe : BeBox C w
+h1 : xIR0 ≤ xIR1
+h2 : xIR1 ≤ xOR0
+h3 : xOR0 ≤ xOR1
+hab : xIR0 ≤ xOR1
+sZI : Icc xIR1 xOR0 ⊆ Icc xIR0 xOR1
+sZF : Icc xIR1 xOR0 ⊆ Icc xIR1 xOR1
+T3 :
+  (∀ x ∈ Icc xIR1 xOR0, |iteratedDeriv 2 w x| ≤ sZ C P) ∧
+    (∀ x ∈ Icc xOR0 xOR1, |iteratedDeriv 1 (vOf w) x| ≤ sOR C) ∧
+      (∀ x ∈ Icc xIR0 xOR1, |iteratedDeriv 2 w x| ≤ sg1 C P) ∧
+        (∀ x ∈ Icc xIR0 xOR1, |iteratedDeriv 1 (vOf w) x| ≤ sG C P) ∧
+          (∀ x ∈ Icc xIR0 xIR1, |zeta x * iteratedDeriv 2 w x| ≤ S1z C (normsOf S w) P) ∧
+            ∀ x ∈ Icc xIR0 xIR1, |zeta x * iteratedDeriv 3 w x| ≤ S2z C (normsOf S w) P
+f : ℝ → ℝ
+hf : ∀ x ∈ Icc xIR1 xOR0, x ∉ B → ∀ (α ω0 ω1 : ℝ), BoxF x α ω0 ω1 → |atB0 S D α x ω0 ω1| ≤ f x
+ifW : IntervalIntegrable (fun x => wW x * f x ^ 2) volume xIR1 xOR0
+ifP : IntervalIntegrable (fun x => wW x * f x ^ 2 * PhiH x) volume xIR1 xOR0
+hh : ∫ (x : ℝ) in xIR1..xOR0, wW x * f x ^ 2 ≤ C.hB0 ^ 2
+hH : ∫ (x : ℝ) in xIR1..xOR0, wW x * f x ^ 2 * PhiH x ≤ C.HB0 ^ 2
+hkA : C.ZA_kU < 1
+hkB : C.ZB_kU < 1
+x : ℝ
+hx : x ∈ Icc xIR1 xOR0
+hB : x ∉ B
+hxI : x ∈ Icc xIR0 xOR1
+hxF : x ∈ Icc xIR1 xOR1
+hxo : x ∈ Ioo xIR0 xOR1
+hal : 1 - S.k x * (u0d D α x 0 + w x) ≠ 0
+hal0 : 1 - S.k x * u0d D α x 0 ≠ 0
+b1 :
+  |atB S D d010C α x (w x) (deriv w x)| ≤ max C.ZA_d010 C.ZB_d010 ∧
+    |atBa S D d010C α x (w x) (deriv w x)| ≤ max C.ZA_d010_a C.ZB_d010_a ∧
+      |atBb S D d010C α x (w x) (deriv w x)| ≤ max C.ZA_d010_b C.ZB_d010_b
+b2 :
+  |atB S D d100C α x (w x) (deriv w x)| ≤ max C.ZA_d100 C.ZB_d100 ∧
+    |atBa S D d100C α x (w x) (deriv w x)| ≤ max C.ZA_d100_a C.ZB_d100_a ∧
+      |atBb S D d100C α x (w x) (deriv w x)| ≤ max C.ZA_d100_b C.ZB_d100_b
+b3 :
+  |atB S D d200C α x (w x) (deriv w x)| ≤ max C.ZA_d200 C.ZB_d200 ∧
+    |atBa S D d200C α x (w x) (deriv w x)| ≤ max C.ZA_d200_a C.ZB_d200_a ∧
+      |atBb S D d200C α x (w x) (deriv w x)| ≤ max C.ZA_d200_b C.ZB_d200_b
+b4 :
+  |atB S D d110C α x (w x) (deriv w x)| ≤ max C.ZA_d110 C.ZB_d110 ∧
+    |atBa S D d110C α x (w x) (deriv w x)| ≤ max C.ZA_d110_a C.ZB_d110_a ∧
+      |atBb S D d110C α x (w x) (deriv w x)| ≤ max C.ZA_d110_b C.ZB_d110_b
+b5 :
+  |atB S D d300C α x (w x) (deriv w x)| ≤ max C.ZA_d300 C.ZB_d300 ∧
+    |atBa S D d300C α x (w x) (deriv w x)| ≤ max C.ZA_d300_a C.ZB_d300_a ∧
+      |atBb S D d300C α x (w x) (deriv w x)| ≤ max C.ZA_d300_b C.ZB_d300_b
+bA : |atB S D A1C α x (w x) (deriv w x)| ≤ max C.ZA_A1 C.ZB_A1
+bE :
+  |E0c (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0) (u0d D α x 1) (u0d D α x 2) (u0d D α x 3) (u0d D α x 4)
+        (u0d D α x 5) (w x) (deriv w x)| ≤
+    |f x| * |w x| + max C.ZA_B1 C.ZB_B1 * |deriv w x|
+hs : |iteratedDeriv 2 w x| ≤ sZ C P
+⊢ ℝ
+CWFlow/Hairclip/EI2/T5Z1L2.lean:127:9: error: failed to infer `have` declaration type
+
+== CWFlow/Hairclip/EI2/T5Z1L2.lean: rc=1 killed=False time=20s lowest_commit=14555MB

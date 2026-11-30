@@ -1,0 +1,763 @@
+CWFlow/Hairclip/E02S/E2Nl3.lean:319:64: error: Tactic `assumption` failed
+
+case hb.ha.ha
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+CE : EIC
+C : E02C
+α a b β : ℝ
+w : ℝ → ℝ
+P : EISup
+R : E02Sup
+hC : E02Common S D B CE C α a b β w P R
+hNT : NumE02T S D C
+hT : NumE0T S D C
+hE0 : E0Box α w
+hE2 : E2Box α w
+hJ : JetBox16 w
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+ht : E02Tip w
+hag : 0 < C.AG_MIN
+hb : 0 ≤ S.xChi1
+hb34 : S.xChi1 ≤ 34.25
+hx0lo : 31.249 ≤ S.xChi0
+hx0b : S.xChi0 ≤ S.xChi1
+hα : |α| ≤ 25e-5
+G : ℝ → ℝ := ⋯
+hGd : G = Drho (wTilde S w)
+F : ℝ → ℝ := ⋯
+hFd : F = pNl S D α w
+gG : GA S.xChi1 G
+gF : GA S.xChi1 F
+gw : ∀ j ≤ 4, GA S.xChi1 (iteratedDeriv j w)
+gr : GA S.xChi1 rho
+gI : GA S.xChi1 fun x => rho x * F x * G x
+hz : |0| ≤ etaE2 0
+n1 : |atB S D cC 0 0 0 0| ≤ C.ND1
+n2 : |atB S D d010C 0 0 0 0| ≤ C.ND2
+n3 : |atB S D d100C 0 0 0 0| ≤ C.ND3
+n4 : |atB S D A0C 0 0 0 0| ≤ C.ND4
+n5 : |atB S D A1C 0 0 0 0| ≤ C.ND5
+n6 : |atB S D d200C 0 0 0 0| ≤ C.ND6
+n7 : |atB S D d110C 0 0 0 0| ≤ C.ND7
+n8 : |atB S D d300C 0 0 0 0| ≤ C.ND8
+hz12 : |0| ≤ etaE2 12
+f1 : |atB S D cC 0 12 0 0| ≤ C.NF1
+f2 : |atB S D d010C 0 12 0 0| ≤ C.NF2
+f3 : |atB S D d100C 0 12 0 0| ≤ C.NF3
+f4 : |atB S D d200C 0 12 0 0| ≤ C.NF4
+f5 : |atB S D d110C 0 12 0 0| ≤ C.NF5
+f6 : |atB S D d300C 0 12 0 0| ≤ C.NF6
+f7 : |atB S D A0C 0 12 0 0| ≤ C.NF7
+f7' : |atB S D A1C 0 12 0 0| ≤ C.NF7
+d1 : 0 ≤ C.ND1
+d2 : 0 ≤ C.ND2
+d3 : 0 ≤ C.ND3
+d4 : 0 ≤ C.ND4
+d5 : 0 ≤ C.ND5
+d6 : 0 ≤ C.ND6
+d7 : 0 ≤ C.ND7
+d8 : 0 ≤ C.ND8
+g1 : 0 ≤ C.NF1
+g2 : 0 ≤ C.NF2
+g3 : 0 ≤ C.NF3
+g4 : 0 ≤ C.NF4
+g5 : 0 ≤ C.NF5
+g6 : 0 ≤ C.NF6
+g7 : 0 ≤ C.NF7
+t2 : ℝ := ⋯
+s : ℝ := ⋯
+ht2 : 0 ≤ t2
+hsI : 0 ≤ P.sI2r
+hsP : P.sI2r ≤ s
+hs : 0 ≤ s
+tip_pt : ∀ x ∈ Icc 0 12, |F x| ≤ kf C.ND4 C.ND5 (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) (C.ND2 + C.ND7 * t2) C.ND1 w x
+far_pt : ∀ x ∈ Icc 12 S.xChi1, |F x| ≤ kf C.NF7 C.NF7 (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) (C.NF2 + C.NF5 * s) C.NF1 w x
+K1 : 0 ≤ C.ND4 ∧ 0 ≤ C.ND5 ∧ 0 ≤ C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2 ∧ 0 ≤ C.ND2 + C.ND7 * t2 ∧ 0 ≤ C.ND1
+K2 : 0 ≤ C.NF7 ∧ 0 ≤ C.NF7 ∧ 0 ≤ C.NF3 + C.NF4 * s + C.NF6 * s ^ 2 ∧ 0 ≤ C.NF2 + C.NF5 * s ∧ 0 ≤ C.NF1
+gv : ∀ j ≤ 4, GA S.xChi1 (iteratedDeriv j (wTilde S w))
+sqf : ∀ (f : ℝ → ℝ), GA S.xChi1 f → GA S.xChi1 fun x => f x ^ 2
+coreN :
+  ∀ j ≤ 4,
+    ∀ (lo hi : ℝ),
+      0 ≤ lo →
+        lo ≤ hi → hi ≤ S.xChi0 → wl2 rho lo hi (iteratedDeriv j w) ≤ wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w))
+nA : wl2 rho 0 S.xChi1 (iteratedDeriv 0 (wTilde S w)) = (normsOf S w).A
+nW1 : wl2 rho 0 S.xChi1 (iteratedDeriv 1 (wTilde S w)) = (normsOf S w).W1
+nB : wl2 rho 0 S.xChi1 (iteratedDeriv 2 (wTilde S w)) = (normsOf S w).B
+nW3 : wl2 rho 0 S.xChi1 (iteratedDeriv 3 (wTilde S w)) = (normsOf S w).W3
+nD4 : wl2 rho 0 S.xChi1 (iteratedDeriv 4 (wTilde S w)) = (normsOf S w).D4
+hSRW : ∀ x ∈ Icc S.xChi0 S.xChi1, rho x / wW x ≤ C.RW ∧ √(rho x / wW x) ≤ C.SRW
+hρW : ∀ x ∈ Icc S.xChi0 S.xChi1, rho x ≤ C.SRW ^ 2 * wW x
+hSRW0 : 0 ≤ C.SRW
+gW : GA S.xChi1 wW
+iiS : ∀ (f : ℝ → ℝ), GA S.xChi1 f → IntervalIntegrable f volume S.xChi0 S.xChi1
+stripRW : ∀ j ≤ 4, wl2 rho S.xChi0 S.xChi1 (iteratedDeriv j w) ≤ C.SRW * wl2 wW S.xChi0 S.xChi1 (iteratedDeriv j w)
+hvj : ∀ n ≤ 3, wl2 wW S.xChi0 S.xChi1 (iteratedDeriv (n + 1) w) ≤ wl2 wW xIR0 xOR1 (iteratedDeriv n (vOf w))
+v3 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 4 w) ≤ (normsOf S w).V3
+v2 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 3 w) ≤ (normsOf S w).V2
+v1 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 2 w) ≤ (normsOf S w).V1
+v0 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 1 w) ≤ (normsOf S w).V0
+hS0 : 0 ≤ P.S0s
+hXx0 : S.xChi1 - S.xChi0 = 3
+hw0 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 0 w) ≤ wstrip P
+nG : ℝ := ⋯
+z1 :
+  ∫ (x : ℝ) in 0..12, rho x * F x * G x ≤
+    (C.ND4 * wl2 rho 0 12 (iteratedDeriv 0 w) + C.ND5 * wl2 rho 0 12 (iteratedDeriv 1 w) +
+            (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * wl2 rho 0 12 (iteratedDeriv 2 w) +
+          (C.ND2 + C.ND7 * t2) * wl2 rho 0 12 (iteratedDeriv 3 w) +
+        C.ND1 * wl2 rho 0 12 (iteratedDeriv 4 w)) *
+      nG
+z2 :
+  ∫ (x : ℝ) in 12..S.xChi0, rho x * F x * G x ≤
+    (C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 0 w) + C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 1 w) +
+            (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho 12 S.xChi0 (iteratedDeriv 2 w) +
+          (C.NF2 + C.NF5 * s) * wl2 rho 12 S.xChi0 (iteratedDeriv 3 w) +
+        C.NF1 * wl2 rho 12 S.xChi0 (iteratedDeriv 4 w)) *
+      nG
+z3 :
+  ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * F x * G x ≤
+    (C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 0 w) + C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 1 w) +
+            (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 2 w) +
+          (C.NF2 + C.NF5 * s) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 3 w) +
+        C.NF1 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 4 w)) *
+      nG
+hDq : nG ≤ Dq C (normsOf S w)
+hnG : 0 ≤ nG
+N0 : EINorms
+c0 : ∀ j ≤ 4, wl2 rho 0 12 (iteratedDeriv j w) ≤ wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w))
+c12 : ∀ j ≤ 4, wl2 rho 12 S.xChi0 (iteratedDeriv j w) ≤ wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w))
+sum1 :
+  C.ND4 * wl2 rho 0 12 (iteratedDeriv 0 w) + C.ND5 * wl2 rho 0 12 (iteratedDeriv 1 w) +
+          (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * wl2 rho 0 12 (iteratedDeriv 2 w) +
+        (C.ND2 + C.ND7 * t2) * wl2 rho 0 12 (iteratedDeriv 3 w) +
+      C.ND1 * wl2 rho 0 12 (iteratedDeriv 4 w) ≤
+    C.ND4 * (normsOf S w).A + C.ND5 * (normsOf S w).W1 + (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * (normsOf S w).B +
+        (C.ND2 + C.ND7 * t2) * (normsOf S w).W3 +
+      C.ND1 * (normsOf S w).D4
+sum2 :
+  C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 0 w) + C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 1 w) +
+          (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho 12 S.xChi0 (iteratedDeriv 2 w) +
+        (C.NF2 + C.NF5 * s) * wl2 rho 12 S.xChi0 (iteratedDeriv 3 w) +
+      C.NF1 * wl2 rho 12 S.xChi0 (iteratedDeriv 4 w) ≤
+    C.NF7 * (normsOf S w).A + C.NF7 * (normsOf S w).W1 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).B +
+        (C.NF2 + C.NF5 * s) * (normsOf S w).W3 +
+      C.NF1 * (normsOf S w).D4
+sum3 :
+  C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 0 w) + C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 1 w) +
+          (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 2 w) +
+        (C.NF2 + C.NF5 * s) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 3 w) +
+      C.NF1 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 4 w) ≤
+    C.SRW *
+      (C.NF7 * wstrip P + C.NF7 * (normsOf S w).V0 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).V1 +
+          (C.NF2 + C.NF5 * s) * (normsOf S w).V2 +
+        C.NF1 * (normsOf S w).V3)
+hsplit :
+  ipRho S F G =
+    ((∫ (x : ℝ) in 0..12, rho x * F x * G x) + ∫ (x : ℝ) in 12..S.xChi0, rho x * F x * G x) +
+      ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * F x * G x
+eND :
+  ND C CE (normsOf S w) P R + E2NS C CE (normsOf S w) P R =
+    C.ND4 * (normsOf S w).A + C.ND5 * (normsOf S w).W1 + (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * (normsOf S w).B +
+            (C.ND2 + C.ND7 * t2) * (normsOf S w).W3 +
+          C.ND1 * (normsOf S w).D4 +
+        (C.NF7 * (normsOf S w).A + C.NF7 * (normsOf S w).W1 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).B +
+            (C.NF2 + C.NF5 * s) * (normsOf S w).W3 +
+          C.NF1 * (normsOf S w).D4) +
+      C.SRW *
+        (C.NF7 * wstrip P + C.NF7 * (normsOf S w).V0 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).V1 +
+            (C.NF2 + C.NF5 * s) * (normsOf S w).V2 +
+          C.NF1 * (normsOf S w).V3)
+hA : 0 ≤ (normsOf S w).A
+hW1 : 0 ≤ (normsOf S w).W1
+hB : 0 ≤ (normsOf S w).B
+hW3 : 0 ≤ (normsOf S w).W3
+hD4 : 0 ≤ (normsOf S w).D4
+hV0 : 0 ≤ (normsOf S w).V0
+hV1 : 0 ≤ (normsOf S w).V1
+hV2 : 0 ≤ (normsOf S w).V2
+hV3 : 0 ≤ (normsOf S w).V3
+hws : 0 ≤ wstrip P
+k3 : 0 ≤ C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2
+k4 : 0 ≤ C.ND2 + C.ND7 * t2
+l3 : 0 ≤ C.NF3 + C.NF4 * s + C.NF6 * s ^ 2
+l4 : 0 ≤ C.NF2 + C.NF5 * s
+⊢ 0 ≤ npowRec 0 t2
+CWFlow/Hairclip/E02S/E2Nl3.lean:319:64: error: Tactic `assumption` failed
+
+case hb.ha.ha
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+CE : EIC
+C : E02C
+α a b β : ℝ
+w : ℝ → ℝ
+P : EISup
+R : E02Sup
+hC : E02Common S D B CE C α a b β w P R
+hNT : NumE02T S D C
+hT : NumE0T S D C
+hE0 : E0Box α w
+hE2 : E2Box α w
+hJ : JetBox16 w
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+ht : E02Tip w
+hag : 0 < C.AG_MIN
+hb : 0 ≤ S.xChi1
+hb34 : S.xChi1 ≤ 34.25
+hx0lo : 31.249 ≤ S.xChi0
+hx0b : S.xChi0 ≤ S.xChi1
+hα : |α| ≤ 25e-5
+G : ℝ → ℝ := ⋯
+hGd : G = Drho (wTilde S w)
+F : ℝ → ℝ := ⋯
+hFd : F = pNl S D α w
+gG : GA S.xChi1 G
+gF : GA S.xChi1 F
+gw : ∀ j ≤ 4, GA S.xChi1 (iteratedDeriv j w)
+gr : GA S.xChi1 rho
+gI : GA S.xChi1 fun x => rho x * F x * G x
+hz : |0| ≤ etaE2 0
+n1 : |atB S D cC 0 0 0 0| ≤ C.ND1
+n2 : |atB S D d010C 0 0 0 0| ≤ C.ND2
+n3 : |atB S D d100C 0 0 0 0| ≤ C.ND3
+n4 : |atB S D A0C 0 0 0 0| ≤ C.ND4
+n5 : |atB S D A1C 0 0 0 0| ≤ C.ND5
+n6 : |atB S D d200C 0 0 0 0| ≤ C.ND6
+n7 : |atB S D d110C 0 0 0 0| ≤ C.ND7
+n8 : |atB S D d300C 0 0 0 0| ≤ C.ND8
+hz12 : |0| ≤ etaE2 12
+f1 : |atB S D cC 0 12 0 0| ≤ C.NF1
+f2 : |atB S D d010C 0 12 0 0| ≤ C.NF2
+f3 : |atB S D d100C 0 12 0 0| ≤ C.NF3
+f4 : |atB S D d200C 0 12 0 0| ≤ C.NF4
+f5 : |atB S D d110C 0 12 0 0| ≤ C.NF5
+f6 : |atB S D d300C 0 12 0 0| ≤ C.NF6
+f7 : |atB S D A0C 0 12 0 0| ≤ C.NF7
+f7' : |atB S D A1C 0 12 0 0| ≤ C.NF7
+d1 : 0 ≤ C.ND1
+d2 : 0 ≤ C.ND2
+d3 : 0 ≤ C.ND3
+d4 : 0 ≤ C.ND4
+d5 : 0 ≤ C.ND5
+d6 : 0 ≤ C.ND6
+d7 : 0 ≤ C.ND7
+d8 : 0 ≤ C.ND8
+g1 : 0 ≤ C.NF1
+g2 : 0 ≤ C.NF2
+g3 : 0 ≤ C.NF3
+g4 : 0 ≤ C.NF4
+g5 : 0 ≤ C.NF5
+g6 : 0 ≤ C.NF6
+g7 : 0 ≤ C.NF7
+t2 : ℝ := ⋯
+s : ℝ := ⋯
+ht2 : 0 ≤ t2
+hsI : 0 ≤ P.sI2r
+hsP : P.sI2r ≤ s
+hs : 0 ≤ s
+tip_pt : ∀ x ∈ Icc 0 12, |F x| ≤ kf C.ND4 C.ND5 (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) (C.ND2 + C.ND7 * t2) C.ND1 w x
+far_pt : ∀ x ∈ Icc 12 S.xChi1, |F x| ≤ kf C.NF7 C.NF7 (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) (C.NF2 + C.NF5 * s) C.NF1 w x
+K1 : 0 ≤ C.ND4 ∧ 0 ≤ C.ND5 ∧ 0 ≤ C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2 ∧ 0 ≤ C.ND2 + C.ND7 * t2 ∧ 0 ≤ C.ND1
+K2 : 0 ≤ C.NF7 ∧ 0 ≤ C.NF7 ∧ 0 ≤ C.NF3 + C.NF4 * s + C.NF6 * s ^ 2 ∧ 0 ≤ C.NF2 + C.NF5 * s ∧ 0 ≤ C.NF1
+gv : ∀ j ≤ 4, GA S.xChi1 (iteratedDeriv j (wTilde S w))
+sqf : ∀ (f : ℝ → ℝ), GA S.xChi1 f → GA S.xChi1 fun x => f x ^ 2
+coreN :
+  ∀ j ≤ 4,
+    ∀ (lo hi : ℝ),
+      0 ≤ lo →
+        lo ≤ hi → hi ≤ S.xChi0 → wl2 rho lo hi (iteratedDeriv j w) ≤ wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w))
+nA : wl2 rho 0 S.xChi1 (iteratedDeriv 0 (wTilde S w)) = (normsOf S w).A
+nW1 : wl2 rho 0 S.xChi1 (iteratedDeriv 1 (wTilde S w)) = (normsOf S w).W1
+nB : wl2 rho 0 S.xChi1 (iteratedDeriv 2 (wTilde S w)) = (normsOf S w).B
+nW3 : wl2 rho 0 S.xChi1 (iteratedDeriv 3 (wTilde S w)) = (normsOf S w).W3
+nD4 : wl2 rho 0 S.xChi1 (iteratedDeriv 4 (wTilde S w)) = (normsOf S w).D4
+hSRW : ∀ x ∈ Icc S.xChi0 S.xChi1, rho x / wW x ≤ C.RW ∧ √(rho x / wW x) ≤ C.SRW
+hρW : ∀ x ∈ Icc S.xChi0 S.xChi1, rho x ≤ C.SRW ^ 2 * wW x
+hSRW0 : 0 ≤ C.SRW
+gW : GA S.xChi1 wW
+iiS : ∀ (f : ℝ → ℝ), GA S.xChi1 f → IntervalIntegrable f volume S.xChi0 S.xChi1
+stripRW : ∀ j ≤ 4, wl2 rho S.xChi0 S.xChi1 (iteratedDeriv j w) ≤ C.SRW * wl2 wW S.xChi0 S.xChi1 (iteratedDeriv j w)
+hvj : ∀ n ≤ 3, wl2 wW S.xChi0 S.xChi1 (iteratedDeriv (n + 1) w) ≤ wl2 wW xIR0 xOR1 (iteratedDeriv n (vOf w))
+v3 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 4 w) ≤ (normsOf S w).V3
+v2 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 3 w) ≤ (normsOf S w).V2
+v1 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 2 w) ≤ (normsOf S w).V1
+v0 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 1 w) ≤ (normsOf S w).V0
+hS0 : 0 ≤ P.S0s
+hXx0 : S.xChi1 - S.xChi0 = 3
+hw0 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 0 w) ≤ wstrip P
+nG : ℝ := ⋯
+z1 :
+  ∫ (x : ℝ) in 0..12, rho x * F x * G x ≤
+    (C.ND4 * wl2 rho 0 12 (iteratedDeriv 0 w) + C.ND5 * wl2 rho 0 12 (iteratedDeriv 1 w) +
+            (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * wl2 rho 0 12 (iteratedDeriv 2 w) +
+          (C.ND2 + C.ND7 * t2) * wl2 rho 0 12 (iteratedDeriv 3 w) +
+        C.ND1 * wl2 rho 0 12 (iteratedDeriv 4 w)) *
+      nG
+z2 :
+  ∫ (x : ℝ) in 12..S.xChi0, rho x * F x * G x ≤
+    (C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 0 w) + C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 1 w) +
+            (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho 12 S.xChi0 (iteratedDeriv 2 w) +
+          (C.NF2 + C.NF5 * s) * wl2 rho 12 S.xChi0 (iteratedDeriv 3 w) +
+        C.NF1 * wl2 rho 12 S.xChi0 (iteratedDeriv 4 w)) *
+      nG
+z3 :
+  ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * F x * G x ≤
+    (C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 0 w) + C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 1 w) +
+            (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 2 w) +
+          (C.NF2 + C.NF5 * s) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 3 w) +
+        C.NF1 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 4 w)) *
+      nG
+hDq : nG ≤ Dq C (normsOf S w)
+hnG : 0 ≤ nG
+N0 : EINorms
+c0 : ∀ j ≤ 4, wl2 rho 0 12 (iteratedDeriv j w) ≤ wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w))
+c12 : ∀ j ≤ 4, wl2 rho 12 S.xChi0 (iteratedDeriv j w) ≤ wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w))
+sum1 :
+  C.ND4 * wl2 rho 0 12 (iteratedDeriv 0 w) + C.ND5 * wl2 rho 0 12 (iteratedDeriv 1 w) +
+          (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * wl2 rho 0 12 (iteratedDeriv 2 w) +
+        (C.ND2 + C.ND7 * t2) * wl2 rho 0 12 (iteratedDeriv 3 w) +
+      C.ND1 * wl2 rho 0 12 (iteratedDeriv 4 w) ≤
+    C.ND4 * (normsOf S w).A + C.ND5 * (normsOf S w).W1 + (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * (normsOf S w).B +
+        (C.ND2 + C.ND7 * t2) * (normsOf S w).W3 +
+      C.ND1 * (normsOf S w).D4
+sum2 :
+  C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 0 w) + C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 1 w) +
+          (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho 12 S.xChi0 (iteratedDeriv 2 w) +
+        (C.NF2 + C.NF5 * s) * wl2 rho 12 S.xChi0 (iteratedDeriv 3 w) +
+      C.NF1 * wl2 rho 12 S.xChi0 (iteratedDeriv 4 w) ≤
+    C.NF7 * (normsOf S w).A + C.NF7 * (normsOf S w).W1 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).B +
+        (C.NF2 + C.NF5 * s) * (normsOf S w).W3 +
+      C.NF1 * (normsOf S w).D4
+sum3 :
+  C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 0 w) + C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 1 w) +
+          (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 2 w) +
+        (C.NF2 + C.NF5 * s) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 3 w) +
+      C.NF1 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 4 w) ≤
+    C.SRW *
+      (C.NF7 * wstrip P + C.NF7 * (normsOf S w).V0 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).V1 +
+          (C.NF2 + C.NF5 * s) * (normsOf S w).V2 +
+        C.NF1 * (normsOf S w).V3)
+hsplit :
+  ipRho S F G =
+    ((∫ (x : ℝ) in 0..12, rho x * F x * G x) + ∫ (x : ℝ) in 12..S.xChi0, rho x * F x * G x) +
+      ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * F x * G x
+eND :
+  ND C CE (normsOf S w) P R + E2NS C CE (normsOf S w) P R =
+    C.ND4 * (normsOf S w).A + C.ND5 * (normsOf S w).W1 + (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * (normsOf S w).B +
+            (C.ND2 + C.ND7 * t2) * (normsOf S w).W3 +
+          C.ND1 * (normsOf S w).D4 +
+        (C.NF7 * (normsOf S w).A + C.NF7 * (normsOf S w).W1 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).B +
+            (C.NF2 + C.NF5 * s) * (normsOf S w).W3 +
+          C.NF1 * (normsOf S w).D4) +
+      C.SRW *
+        (C.NF7 * wstrip P + C.NF7 * (normsOf S w).V0 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).V1 +
+            (C.NF2 + C.NF5 * s) * (normsOf S w).V2 +
+          C.NF1 * (normsOf S w).V3)
+hA : 0 ≤ (normsOf S w).A
+hW1 : 0 ≤ (normsOf S w).W1
+hB : 0 ≤ (normsOf S w).B
+hW3 : 0 ≤ (normsOf S w).W3
+hD4 : 0 ≤ (normsOf S w).D4
+hV0 : 0 ≤ (normsOf S w).V0
+hV1 : 0 ≤ (normsOf S w).V1
+hV2 : 0 ≤ (normsOf S w).V2
+hV3 : 0 ≤ (normsOf S w).V3
+hws : 0 ≤ wstrip P
+k3 : 0 ≤ C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2
+k4 : 0 ≤ C.ND2 + C.ND7 * t2
+l3 : 0 ≤ C.NF3 + C.NF4 * s + C.NF6 * s ^ 2
+l4 : 0 ≤ C.NF2 + C.NF5 * s
+⊢ 0 ≤ npowRec 0 s
+CWFlow/Hairclip/E02S/E2Nl3.lean:319:64: error: Tactic `assumption` failed
+
+case hb.ha
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+CE : EIC
+C : E02C
+α a b β : ℝ
+w : ℝ → ℝ
+P : EISup
+R : E02Sup
+hC : E02Common S D B CE C α a b β w P R
+hNT : NumE02T S D C
+hT : NumE0T S D C
+hE0 : E0Box α w
+hE2 : E2Box α w
+hJ : JetBox16 w
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+ht : E02Tip w
+hag : 0 < C.AG_MIN
+hb : 0 ≤ S.xChi1
+hb34 : S.xChi1 ≤ 34.25
+hx0lo : 31.249 ≤ S.xChi0
+hx0b : S.xChi0 ≤ S.xChi1
+hα : |α| ≤ 25e-5
+G : ℝ → ℝ := ⋯
+hGd : G = Drho (wTilde S w)
+F : ℝ → ℝ := ⋯
+hFd : F = pNl S D α w
+gG : GA S.xChi1 G
+gF : GA S.xChi1 F
+gw : ∀ j ≤ 4, GA S.xChi1 (iteratedDeriv j w)
+gr : GA S.xChi1 rho
+gI : GA S.xChi1 fun x => rho x * F x * G x
+hz : |0| ≤ etaE2 0
+n1 : |atB S D cC 0 0 0 0| ≤ C.ND1
+n2 : |atB S D d010C 0 0 0 0| ≤ C.ND2
+n3 : |atB S D d100C 0 0 0 0| ≤ C.ND3
+n4 : |atB S D A0C 0 0 0 0| ≤ C.ND4
+n5 : |atB S D A1C 0 0 0 0| ≤ C.ND5
+n6 : |atB S D d200C 0 0 0 0| ≤ C.ND6
+n7 : |atB S D d110C 0 0 0 0| ≤ C.ND7
+n8 : |atB S D d300C 0 0 0 0| ≤ C.ND8
+hz12 : |0| ≤ etaE2 12
+f1 : |atB S D cC 0 12 0 0| ≤ C.NF1
+f2 : |atB S D d010C 0 12 0 0| ≤ C.NF2
+f3 : |atB S D d100C 0 12 0 0| ≤ C.NF3
+f4 : |atB S D d200C 0 12 0 0| ≤ C.NF4
+f5 : |atB S D d110C 0 12 0 0| ≤ C.NF5
+f6 : |atB S D d300C 0 12 0 0| ≤ C.NF6
+f7 : |atB S D A0C 0 12 0 0| ≤ C.NF7
+f7' : |atB S D A1C 0 12 0 0| ≤ C.NF7
+d1 : 0 ≤ C.ND1
+d2 : 0 ≤ C.ND2
+d3 : 0 ≤ C.ND3
+d4 : 0 ≤ C.ND4
+d5 : 0 ≤ C.ND5
+d6 : 0 ≤ C.ND6
+d7 : 0 ≤ C.ND7
+d8 : 0 ≤ C.ND8
+g1 : 0 ≤ C.NF1
+g2 : 0 ≤ C.NF2
+g3 : 0 ≤ C.NF3
+g4 : 0 ≤ C.NF4
+g5 : 0 ≤ C.NF5
+g6 : 0 ≤ C.NF6
+g7 : 0 ≤ C.NF7
+t2 : ℝ := ⋯
+s : ℝ := ⋯
+ht2 : 0 ≤ t2
+hsI : 0 ≤ P.sI2r
+hsP : P.sI2r ≤ s
+hs : 0 ≤ s
+tip_pt : ∀ x ∈ Icc 0 12, |F x| ≤ kf C.ND4 C.ND5 (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) (C.ND2 + C.ND7 * t2) C.ND1 w x
+far_pt : ∀ x ∈ Icc 12 S.xChi1, |F x| ≤ kf C.NF7 C.NF7 (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) (C.NF2 + C.NF5 * s) C.NF1 w x
+K1 : 0 ≤ C.ND4 ∧ 0 ≤ C.ND5 ∧ 0 ≤ C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2 ∧ 0 ≤ C.ND2 + C.ND7 * t2 ∧ 0 ≤ C.ND1
+K2 : 0 ≤ C.NF7 ∧ 0 ≤ C.NF7 ∧ 0 ≤ C.NF3 + C.NF4 * s + C.NF6 * s ^ 2 ∧ 0 ≤ C.NF2 + C.NF5 * s ∧ 0 ≤ C.NF1
+gv : ∀ j ≤ 4, GA S.xChi1 (iteratedDeriv j (wTilde S w))
+sqf : ∀ (f : ℝ → ℝ), GA S.xChi1 f → GA S.xChi1 fun x => f x ^ 2
+coreN :
+  ∀ j ≤ 4,
+    ∀ (lo hi : ℝ),
+      0 ≤ lo →
+        lo ≤ hi → hi ≤ S.xChi0 → wl2 rho lo hi (iteratedDeriv j w) ≤ wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w))
+nA : wl2 rho 0 S.xChi1 (iteratedDeriv 0 (wTilde S w)) = (normsOf S w).A
+nW1 : wl2 rho 0 S.xChi1 (iteratedDeriv 1 (wTilde S w)) = (normsOf S w).W1
+nB : wl2 rho 0 S.xChi1 (iteratedDeriv 2 (wTilde S w)) = (normsOf S w).B
+nW3 : wl2 rho 0 S.xChi1 (iteratedDeriv 3 (wTilde S w)) = (normsOf S w).W3
+nD4 : wl2 rho 0 S.xChi1 (iteratedDeriv 4 (wTilde S w)) = (normsOf S w).D4
+hSRW : ∀ x ∈ Icc S.xChi0 S.xChi1, rho x / wW x ≤ C.RW ∧ √(rho x / wW x) ≤ C.SRW
+hρW : ∀ x ∈ Icc S.xChi0 S.xChi1, rho x ≤ C.SRW ^ 2 * wW x
+hSRW0 : 0 ≤ C.SRW
+gW : GA S.xChi1 wW
+iiS : ∀ (f : ℝ → ℝ), GA S.xChi1 f → IntervalIntegrable f volume S.xChi0 S.xChi1
+stripRW : ∀ j ≤ 4, wl2 rho S.xChi0 S.xChi1 (iteratedDeriv j w) ≤ C.SRW * wl2 wW S.xChi0 S.xChi1 (iteratedDeriv j w)
+hvj : ∀ n ≤ 3, wl2 wW S.xChi0 S.xChi1 (iteratedDeriv (n + 1) w) ≤ wl2 wW xIR0 xOR1 (iteratedDeriv n (vOf w))
+v3 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 4 w) ≤ (normsOf S w).V3
+v2 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 3 w) ≤ (normsOf S w).V2
+v1 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 2 w) ≤ (normsOf S w).V1
+v0 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 1 w) ≤ (normsOf S w).V0
+hS0 : 0 ≤ P.S0s
+hXx0 : S.xChi1 - S.xChi0 = 3
+hw0 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 0 w) ≤ wstrip P
+nG : ℝ := ⋯
+z1 :
+  ∫ (x : ℝ) in 0..12, rho x * F x * G x ≤
+    (C.ND4 * wl2 rho 0 12 (iteratedDeriv 0 w) + C.ND5 * wl2 rho 0 12 (iteratedDeriv 1 w) +
+            (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * wl2 rho 0 12 (iteratedDeriv 2 w) +
+          (C.ND2 + C.ND7 * t2) * wl2 rho 0 12 (iteratedDeriv 3 w) +
+        C.ND1 * wl2 rho 0 12 (iteratedDeriv 4 w)) *
+      nG
+z2 :
+  ∫ (x : ℝ) in 12..S.xChi0, rho x * F x * G x ≤
+    (C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 0 w) + C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 1 w) +
+            (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho 12 S.xChi0 (iteratedDeriv 2 w) +
+          (C.NF2 + C.NF5 * s) * wl2 rho 12 S.xChi0 (iteratedDeriv 3 w) +
+        C.NF1 * wl2 rho 12 S.xChi0 (iteratedDeriv 4 w)) *
+      nG
+z3 :
+  ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * F x * G x ≤
+    (C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 0 w) + C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 1 w) +
+            (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 2 w) +
+          (C.NF2 + C.NF5 * s) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 3 w) +
+        C.NF1 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 4 w)) *
+      nG
+hDq : nG ≤ Dq C (normsOf S w)
+hnG : 0 ≤ nG
+N0 : EINorms
+c0 : ∀ j ≤ 4, wl2 rho 0 12 (iteratedDeriv j w) ≤ wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w))
+c12 : ∀ j ≤ 4, wl2 rho 12 S.xChi0 (iteratedDeriv j w) ≤ wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w))
+sum1 :
+  C.ND4 * wl2 rho 0 12 (iteratedDeriv 0 w) + C.ND5 * wl2 rho 0 12 (iteratedDeriv 1 w) +
+          (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * wl2 rho 0 12 (iteratedDeriv 2 w) +
+        (C.ND2 + C.ND7 * t2) * wl2 rho 0 12 (iteratedDeriv 3 w) +
+      C.ND1 * wl2 rho 0 12 (iteratedDeriv 4 w) ≤
+    C.ND4 * (normsOf S w).A + C.ND5 * (normsOf S w).W1 + (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * (normsOf S w).B +
+        (C.ND2 + C.ND7 * t2) * (normsOf S w).W3 +
+      C.ND1 * (normsOf S w).D4
+sum2 :
+  C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 0 w) + C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 1 w) +
+          (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho 12 S.xChi0 (iteratedDeriv 2 w) +
+        (C.NF2 + C.NF5 * s) * wl2 rho 12 S.xChi0 (iteratedDeriv 3 w) +
+      C.NF1 * wl2 rho 12 S.xChi0 (iteratedDeriv 4 w) ≤
+    C.NF7 * (normsOf S w).A + C.NF7 * (normsOf S w).W1 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).B +
+        (C.NF2 + C.NF5 * s) * (normsOf S w).W3 +
+      C.NF1 * (normsOf S w).D4
+sum3 :
+  C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 0 w) + C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 1 w) +
+          (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 2 w) +
+        (C.NF2 + C.NF5 * s) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 3 w) +
+      C.NF1 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 4 w) ≤
+    C.SRW *
+      (C.NF7 * wstrip P + C.NF7 * (normsOf S w).V0 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).V1 +
+          (C.NF2 + C.NF5 * s) * (normsOf S w).V2 +
+        C.NF1 * (normsOf S w).V3)
+hsplit :
+  ipRho S F G =
+    ((∫ (x : ℝ) in 0..12, rho x * F x * G x) + ∫ (x : ℝ) in 12..S.xChi0, rho x * F x * G x) +
+      ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * F x * G x
+eND :
+  ND C CE (normsOf S w) P R + E2NS C CE (normsOf S w) P R =
+    C.ND4 * (normsOf S w).A + C.ND5 * (normsOf S w).W1 + (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * (normsOf S w).B +
+            (C.ND2 + C.ND7 * t2) * (normsOf S w).W3 +
+          C.ND1 * (normsOf S w).D4 +
+        (C.NF7 * (normsOf S w).A + C.NF7 * (normsOf S w).W1 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).B +
+            (C.NF2 + C.NF5 * s) * (normsOf S w).W3 +
+          C.NF1 * (normsOf S w).D4) +
+      C.SRW *
+        (C.NF7 * wstrip P + C.NF7 * (normsOf S w).V0 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).V1 +
+            (C.NF2 + C.NF5 * s) * (normsOf S w).V2 +
+          C.NF1 * (normsOf S w).V3)
+hA : 0 ≤ (normsOf S w).A
+hW1 : 0 ≤ (normsOf S w).W1
+hB : 0 ≤ (normsOf S w).B
+hW3 : 0 ≤ (normsOf S w).W3
+hD4 : 0 ≤ (normsOf S w).D4
+hV0 : 0 ≤ (normsOf S w).V0
+hV1 : 0 ≤ (normsOf S w).V1
+hV2 : 0 ≤ (normsOf S w).V2
+hV3 : 0 ≤ (normsOf S w).V3
+hws : 0 ≤ wstrip P
+k3 : 0 ≤ C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2
+k4 : 0 ≤ C.ND2 + C.ND7 * t2
+l3 : 0 ≤ C.NF3 + C.NF4 * s + C.NF6 * s ^ 2
+l4 : 0 ≤ C.NF2 + C.NF5 * s
+⊢ 0 ≤ √(6 * ((1 + 31.25 ^ 2) ^ 2)⁻¹)
+CWFlow/Hairclip/E02S/E2Nl3.lean:319:64: error: Tactic `assumption` failed
+
+case hb.ha.ha
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+CE : EIC
+C : E02C
+α a b β : ℝ
+w : ℝ → ℝ
+P : EISup
+R : E02Sup
+hC : E02Common S D B CE C α a b β w P R
+hNT : NumE02T S D C
+hT : NumE0T S D C
+hE0 : E0Box α w
+hE2 : E2Box α w
+hJ : JetBox16 w
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+ht : E02Tip w
+hag : 0 < C.AG_MIN
+hb : 0 ≤ S.xChi1
+hb34 : S.xChi1 ≤ 34.25
+hx0lo : 31.249 ≤ S.xChi0
+hx0b : S.xChi0 ≤ S.xChi1
+hα : |α| ≤ 25e-5
+G : ℝ → ℝ := ⋯
+hGd : G = Drho (wTilde S w)
+F : ℝ → ℝ := ⋯
+hFd : F = pNl S D α w
+gG : GA S.xChi1 G
+gF : GA S.xChi1 F
+gw : ∀ j ≤ 4, GA S.xChi1 (iteratedDeriv j w)
+gr : GA S.xChi1 rho
+gI : GA S.xChi1 fun x => rho x * F x * G x
+hz : |0| ≤ etaE2 0
+n1 : |atB S D cC 0 0 0 0| ≤ C.ND1
+n2 : |atB S D d010C 0 0 0 0| ≤ C.ND2
+n3 : |atB S D d100C 0 0 0 0| ≤ C.ND3
+n4 : |atB S D A0C 0 0 0 0| ≤ C.ND4
+n5 : |atB S D A1C 0 0 0 0| ≤ C.ND5
+n6 : |atB S D d200C 0 0 0 0| ≤ C.ND6
+n7 : |atB S D d110C 0 0 0 0| ≤ C.ND7
+n8 : |atB S D d300C 0 0 0 0| ≤ C.ND8
+hz12 : |0| ≤ etaE2 12
+f1 : |atB S D cC 0 12 0 0| ≤ C.NF1
+f2 : |atB S D d010C 0 12 0 0| ≤ C.NF2
+f3 : |atB S D d100C 0 12 0 0| ≤ C.NF3
+f4 : |atB S D d200C 0 12 0 0| ≤ C.NF4
+f5 : |atB S D d110C 0 12 0 0| ≤ C.NF5
+f6 : |atB S D d300C 0 12 0 0| ≤ C.NF6
+f7 : |atB S D A0C 0 12 0 0| ≤ C.NF7
+f7' : |atB S D A1C 0 12 0 0| ≤ C.NF7
+d1 : 0 ≤ C.ND1
+d2 : 0 ≤ C.ND2
+d3 : 0 ≤ C.ND3
+d4 : 0 ≤ C.ND4
+d5 : 0 ≤ C.ND5
+d6 : 0 ≤ C.ND6
+d7 : 0 ≤ C.ND7
+d8 : 0 ≤ C.ND8
+g1 : 0 ≤ C.NF1
+g2 : 0 ≤ C.NF2
+g3 : 0 ≤ C.NF3
+g4 : 0 ≤ C.NF4
+g5 : 0 ≤ C.NF5
+g6 : 0 ≤ C.NF6
+g7 : 0 ≤ C.NF7
+t2 : ℝ := ⋯
+s : ℝ := ⋯
+ht2 : 0 ≤ t2
+hsI : 0 ≤ P.sI2r
+hsP : P.sI2r ≤ s
+hs : 0 ≤ s
+tip_pt : ∀ x ∈ Icc 0 12, |F x| ≤ kf C.ND4 C.ND5 (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) (C.ND2 + C.ND7 * t2) C.ND1 w x
+far_pt : ∀ x ∈ Icc 12 S.xChi1, |F x| ≤ kf C.NF7 C.NF7 (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) (C.NF2 + C.NF5 * s) C.NF1 w x
+K1 : 0 ≤ C.ND4 ∧ 0 ≤ C.ND5 ∧ 0 ≤ C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2 ∧ 0 ≤ C.ND2 + C.ND7 * t2 ∧ 0 ≤ C.ND1
+K2 : 0 ≤ C.NF7 ∧ 0 ≤ C.NF7 ∧ 0 ≤ C.NF3 + C.NF4 * s + C.NF6 * s ^ 2 ∧ 0 ≤ C.NF2 + C.NF5 * s ∧ 0 ≤ C.NF1
+gv : ∀ j ≤ 4, GA S.xChi1 (iteratedDeriv j (wTilde S w))
+sqf : ∀ (f : ℝ → ℝ), GA S.xChi1 f → GA S.xChi1 fun x => f x ^ 2
+coreN :
+  ∀ j ≤ 4,
+    ∀ (lo hi : ℝ),
+      0 ≤ lo →
+        lo ≤ hi → hi ≤ S.xChi0 → wl2 rho lo hi (iteratedDeriv j w) ≤ wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w))
+nA : wl2 rho 0 S.xChi1 (iteratedDeriv 0 (wTilde S w)) = (normsOf S w).A
+nW1 : wl2 rho 0 S.xChi1 (iteratedDeriv 1 (wTilde S w)) = (normsOf S w).W1
+nB : wl2 rho 0 S.xChi1 (iteratedDeriv 2 (wTilde S w)) = (normsOf S w).B
+nW3 : wl2 rho 0 S.xChi1 (iteratedDeriv 3 (wTilde S w)) = (normsOf S w).W3
+nD4 : wl2 rho 0 S.xChi1 (iteratedDeriv 4 (wTilde S w)) = (normsOf S w).D4
+hSRW : ∀ x ∈ Icc S.xChi0 S.xChi1, rho x / wW x ≤ C.RW ∧ √(rho x / wW x) ≤ C.SRW
+hρW : ∀ x ∈ Icc S.xChi0 S.xChi1, rho x ≤ C.SRW ^ 2 * wW x
+hSRW0 : 0 ≤ C.SRW
+gW : GA S.xChi1 wW
+iiS : ∀ (f : ℝ → ℝ), GA S.xChi1 f → IntervalIntegrable f volume S.xChi0 S.xChi1
+stripRW : ∀ j ≤ 4, wl2 rho S.xChi0 S.xChi1 (iteratedDeriv j w) ≤ C.SRW * wl2 wW S.xChi0 S.xChi1 (iteratedDeriv j w)
+hvj : ∀ n ≤ 3, wl2 wW S.xChi0 S.xChi1 (iteratedDeriv (n + 1) w) ≤ wl2 wW xIR0 xOR1 (iteratedDeriv n (vOf w))
+v3 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 4 w) ≤ (normsOf S w).V3
+v2 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 3 w) ≤ (normsOf S w).V2
+v1 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 2 w) ≤ (normsOf S w).V1
+v0 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 1 w) ≤ (normsOf S w).V0
+hS0 : 0 ≤ P.S0s
+hXx0 : S.xChi1 - S.xChi0 = 3
+hw0 : wl2 wW S.xChi0 S.xChi1 (iteratedDeriv 0 w) ≤ wstrip P
+nG : ℝ := ⋯
+z1 :
+  ∫ (x : ℝ) in 0..12, rho x * F x * G x ≤
+    (C.ND4 * wl2 rho 0 12 (iteratedDeriv 0 w) + C.ND5 * wl2 rho 0 12 (iteratedDeriv 1 w) +
+            (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * wl2 rho 0 12 (iteratedDeriv 2 w) +
+          (C.ND2 + C.ND7 * t2) * wl2 rho 0 12 (iteratedDeriv 3 w) +
+        C.ND1 * wl2 rho 0 12 (iteratedDeriv 4 w)) *
+      nG
+z2 :
+  ∫ (x : ℝ) in 12..S.xChi0, rho x * F x * G x ≤
+    (C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 0 w) + C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 1 w) +
+            (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho 12 S.xChi0 (iteratedDeriv 2 w) +
+          (C.NF2 + C.NF5 * s) * wl2 rho 12 S.xChi0 (iteratedDeriv 3 w) +
+        C.NF1 * wl2 rho 12 S.xChi0 (iteratedDeriv 4 w)) *
+      nG
+z3 :
+  ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * F x * G x ≤
+    (C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 0 w) + C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 1 w) +
+            (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 2 w) +
+          (C.NF2 + C.NF5 * s) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 3 w) +
+        C.NF1 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 4 w)) *
+      nG
+hDq : nG ≤ Dq C (normsOf S w)
+hnG : 0 ≤ nG
+N0 : EINorms
+c0 : ∀ j ≤ 4, wl2 rho 0 12 (iteratedDeriv j w) ≤ wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w))
+c12 : ∀ j ≤ 4, wl2 rho 12 S.xChi0 (iteratedDeriv j w) ≤ wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w))
+sum1 :
+  C.ND4 * wl2 rho 0 12 (iteratedDeriv 0 w) + C.ND5 * wl2 rho 0 12 (iteratedDeriv 1 w) +
+          (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * wl2 rho 0 12 (iteratedDeriv 2 w) +
+        (C.ND2 + C.ND7 * t2) * wl2 rho 0 12 (iteratedDeriv 3 w) +
+      C.ND1 * wl2 rho 0 12 (iteratedDeriv 4 w) ≤
+    C.ND4 * (normsOf S w).A + C.ND5 * (normsOf S w).W1 + (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * (normsOf S w).B +
+        (C.ND2 + C.ND7 * t2) * (normsOf S w).W3 +
+      C.ND1 * (normsOf S w).D4
+sum2 :
+  C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 0 w) + C.NF7 * wl2 rho 12 S.xChi0 (iteratedDeriv 1 w) +
+          (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho 12 S.xChi0 (iteratedDeriv 2 w) +
+        (C.NF2 + C.NF5 * s) * wl2 rho 12 S.xChi0 (iteratedDeriv 3 w) +
+      C.NF1 * wl2 rho 12 S.xChi0 (iteratedDeriv 4 w) ≤
+    C.NF7 * (normsOf S w).A + C.NF7 * (normsOf S w).W1 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).B +
+        (C.NF2 + C.NF5 * s) * (normsOf S w).W3 +
+      C.NF1 * (normsOf S w).D4
+sum3 :
+  C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 0 w) + C.NF7 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 1 w) +
+          (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 2 w) +
+        (C.NF2 + C.NF5 * s) * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 3 w) +
+      C.NF1 * wl2 rho S.xChi0 S.xChi1 (iteratedDeriv 4 w) ≤
+    C.SRW *
+      (C.NF7 * wstrip P + C.NF7 * (normsOf S w).V0 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).V1 +
+          (C.NF2 + C.NF5 * s) * (normsOf S w).V2 +
+        C.NF1 * (normsOf S w).V3)
+hsplit :
+  ipRho S F G =
+    ((∫ (x : ℝ) in 0..12, rho x * F x * G x) + ∫ (x : ℝ) in 12..S.xChi0, rho x * F x * G x) +
+      ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * F x * G x
+eND :
+  ND C CE (normsOf S w) P R + E2NS C CE (normsOf S w) P R =
+    C.ND4 * (normsOf S w).A + C.ND5 * (normsOf S w).W1 + (C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2) * (normsOf S w).B +
+            (C.ND2 + C.ND7 * t2) * (normsOf S w).W3 +
+          C.ND1 * (normsOf S w).D4 +
+        (C.NF7 * (normsOf S w).A + C.NF7 * (normsOf S w).W1 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).B +
+            (C.NF2 + C.NF5 * s) * (normsOf S w).W3 +
+          C.NF1 * (normsOf S w).D4) +
+      C.SRW *
+        (C.NF7 * wstrip P + C.NF7 * (normsOf S w).V0 + (C.NF3 + C.NF4 * s + C.NF6 * s ^ 2) * (normsOf S w).V1 +
+            (C.NF2 + C.NF5 * s) * (normsOf S w).V2 +
+          C.NF1 * (normsOf S w).V3)
+hA : 0 ≤ (normsOf S w).A
+hW1 : 0 ≤ (normsOf S w).W1
+hB : 0 ≤ (normsOf S w).B
+hW3 : 0 ≤ (normsOf S w).W3
+hD4 : 0 ≤ (normsOf S w).D4
+hV0 : 0 ≤ (normsOf S w).V0
+hV1 : 0 ≤ (normsOf S w).V1
+hV2 : 0 ≤ (normsOf S w).V2
+hV3 : 0 ≤ (normsOf S w).V3
+hws : 0 ≤ wstrip P
+k3 : 0 ≤ C.ND3 + C.ND6 * t2 + C.ND8 * t2 ^ 2
+k4 : 0 ≤ C.ND2 + C.ND7 * t2
+l3 : 0 ≤ C.NF3 + C.NF4 * s + C.NF6 * s ^ 2
+l4 : 0 ≤ C.NF2 + C.NF5 * s
+⊢ 0 ≤ npowRec 0 s
+'CWFlow.Hairclip.E02S.E2N.E2_nl' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/E2Nl3.lean:331:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.E2N.E2_nl' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.E2N.E2_nl' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/E2Nl3.lean: rc=1 killed=False time=35s lowest_commit=13692MB

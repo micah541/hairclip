@@ -1,0 +1,54 @@
+CWFlow/Hairclip/ModM/E0Alg.lean:195:23: error: No goals to be solved
+CWFlow/Hairclip/ModM/E0Alg.lean:195:61: error: linarith failed to find a contradiction
+α a b al A q0 gAG gBG rAG rBG dAG dBG isc gA3 gB3 rA3 rB3 u02 u12 y1 y2 c13' c23' W1X : ℝ
+hal : al = |α|
+hA0 : 0 ≤ A
+halE : al ≤ 25e-5
+hq0 : |q0| ≤ e02C.N3P * A
+hisc0 : 0 ≤ isc
+hisc1 : isc ≤ modC.kIshi
+eu02 : u02 = α * gA3 - rA3
+eu12 : u12 = -(α * gB3) - rB3
+hQ8 : |-(y1 * gAG) + y2 * gBG + c13' * y1 * q0 + c23' * y2 * q0| ≤ modC.Qfull * A ^ 2
+hex13 : |isc * gA3 - c13'| ≤ modC.ex13
+hex23 : |isc * -gB3 - c23'| ≤ modC.ex23
+hgA3 : |gA3| ≤ modC.e13m
+hgB3 : |gB3| ≤ modC.e23m
+hrA3 : |rA3| ≤ e02C.RA2 * al ^ 2 * modC.nf3
+hrB3 : |rB3| ≤ e02C.RB2 * al ^ 2 * modC.nf3
+hrAG : |rAG| ≤ e02C.RA2 * al ^ 2 * A
+hrBG : |rBG| ≤ e02C.RB2 * al ^ 2 * A
+hal0 : 0 ≤ al
+hα : |α| ≤ al
+sn : ℝ := √(a ^ 2 + b ^ 2)
+hdAB : |a * dAG + b * dBG| ≤ sn * ((1 + e02C.CA0 + e02C.CB0) * A + (e02C.CA1 + e02C.CB1) * W1X) * A
+dn : ℝ := √((a - y1) ^ 2 + (b - y2) ^ 2)
+hgabn : |-(a - y1) * gAG + (b - y2) * gBG| ≤ e02C.GABN * dn * A
+yn : ℝ := √(y1 ^ 2 + y2 ^ 2)
+hYn : yn ≤ modC.Ylead * A
+sn0 : 0 ≤ sn
+dn0 : 0 ≤ dn
+yn0 : 0 ≤ yn
+hsyd : sn ≤ yn + dn
+ha : |a| ≤ sn
+hb : |b| ≤ sn
+hN : 0 ≤ e02C.N3P
+hk : 0 ≤ modC.kIshi
+L1 : α * (-(y1 * gAG) + y2 * gBG + c13' * y1 * q0 + c23' * y2 * q0) ≤ al * (modC.Qfull * A ^ 2)
+hexn : √((isc * gA3 - c13') ^ 2 + (isc * -gB3 - c23') ^ 2) ≤ modC.exn
+c2 : |(isc * gA3 - c13') * y1 + (isc * -gB3 - c23') * y2| ≤ modC.exn * (modC.Ylead * A)
+L2 : α * ((isc * gA3 - c13') * y1 + (isc * -gB3 - c23') * y2) * q0 ≤ al * (modC.exn * (modC.Ylead * A)) * (e02C.N3P * A)
+L3 : α * (-(a - y1) * gAG + (b - y2) * gBG) ≤ al * (e02C.GABN * dn * A)
+a✝ : modC.en ^ 2 < modC.e13m ^ 2 + |gB3| ^ 2
+⊢ False
+failed
+CWFlow/Hairclip/ModM/E0Alg.lean:216:50: error: Application type mismatch: The argument
+  add_le_add_right hYn dn
+has type
+  dn + yn ≤ dn + modC.Ylead * A
+but is expected to have type
+  yn + dn ≤ ?m.1796
+in the application
+  LE.le.trans hsyd (add_le_add_right hYn dn)
+
+== CWFlow/Hairclip/ModM/E0Alg.lean: rc=1 killed=False time=30s lowest_commit=13724MB

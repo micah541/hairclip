@@ -1,0 +1,269 @@
+== 2026-11-28T08:46:14-08:00 SAD1/PW2OutInt.lean run d3b
+sha256 start f6f342641377b98ef7db846352efd5c5b3942cc994b8e80a91d315ffc8e696f0
+CWFlow.Hairclip.SAD1.PW2OutInt	4243 modules	2982 MB total	mathlib=1655 core=1062 CWFlow=113 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW2OutInt.lean:136:8: error: ring failed, ring expressions not equal up to an additive constant
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+hN : NumD1.NumD1
+hN2 : NumD1L2.NumD1L2
+hab : l350 ≤ hi
+hsub : Icc l350 hi ⊆ Icc lo hi
+hR : SAReg B τ'
+cz : ∀ (k : ℕ), ContinuousOn (zJ B τ' τ k) (Icc l350 hi)
+hin : ∀ {x : ℝ}, x ∈ Ioo l350 hi → x ∈ Ioo lo hi
+hs0 : l350 ∈ Ioo lo hi
+hy0 : rexp l350 ∈ Icc 350 700
+hU0 : |Usl B τ l350| ≤ 81 / 500
+cm : ((1 + (1 / 2) ^ 2) ^ 2)⁻¹ ≤ aJ B τ 2 0 l350
+ha0 : 0 ≤ aJ B τ 2 0 l350
+c1 : ∫ (s : ℝ) in l350..hi, cQ2 B τ' τ s ≤ ∫ (s : ℝ) in l350..hi, Fo B τ' τ s
+cDd : ContinuousOn (Dd B τ' τ) (Icc l350 hi)
+c2 : ∫ (u : ℝ) in l350..hi, Fo B τ' τ u ≤ ∫ (u : ℝ) in l350..hi, Dd B τ' τ u
+c3 :
+  ∫ (s : ℝ) in l350..hi, Dd B τ' τ s =
+    (((((k0 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 0 s ^ 2) + k1 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 1 s ^ 2) +
+            c2a * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2) +
+          d24 * aO * ∫ (s : ℝ) in l350..hi, Th s * zJ B τ' τ 4 s ^ 2) +
+        Ke * ∫ (s : ℝ) in l350..hi, eo s * |zJ B τ' τ 2 s| ^ 3) +
+      K23 * ∫ (s : ℝ) in l350..hi, eo s * (|zJ B τ' τ 2 s| * |zJ B τ' τ 3 s|)
+tI : ∀ {x : ℝ}, x ∈ Ioo l350 hi → tout x ∈ Ioo 0 1
+hKy : ∀ (x : ℝ), K0 x = NumD1.epsOmY (NumD1.yO (tout x))
+hK0 : ∀ (x : ℝ), 0 < K0 x
+c4 :
+  ∫ (x : ℝ) in l350..hi, eo x * |zJ B τ' τ 2 x| ^ 3 ≤
+    Zo1 *
+      ((e1 * ∫ (x : ℝ) in l350..hi, zJ B τ' τ 2 x ^ 2) +
+        2 * ∫ (x : ℝ) in l350..hi, eo x * (|zJ B τ' τ 2 x| * |zJ B τ' τ 3 x|))
+cth : ∀ x ∈ Ioo l350 hi, 0 < th x
+i1 : IntervalIntegrable (th * zJ B τ' τ 3 ^ 2) volume l350 hi
+i2 : IntervalIntegrable (zJ B τ' τ 2 ^ 2) volume l350 hi
+x : ℝ
+hx : x ∈ Ioo l350 hi
+ht : tout x ∈ Ioo 0 1
+hth : 0 < th x
+hc : 0 < muC / 2 * th x
+y :
+  eo x * |zJ B τ' τ 2 x| * |zJ B τ' τ 3 x| ≤
+    muC / 2 * th x * zJ B τ' τ 3 x ^ 2 + K0 x * (1 - tout x) ^ 5 * zJ B τ' τ 2 x ^ 2 / (2 * muC)
+h1t : 0 < 1 - tout x
+e : (eo x * |zJ B τ' τ 2 x|) ^ 2 / (4 * (muC / 2 * th x)) = K0 x * (1 - tout x) ^ 5 * zJ B τ' τ 2 x ^ 2 / (2 * muC)
+w : K0 x * (1 - tout x) ^ 5 ≤ 53311122344754e-25
+m : K0 x * (1 - tout x) ^ 5 * zJ B τ' τ 2 x ^ 2 / (2 * muC) ≤ 53311122344754e-25 * zJ B τ' τ 2 x ^ 2 / (2 * muC)
+⊢ ((eo * fun x => |zJ B τ' τ 2 x|) * fun x => |zJ B τ' τ 3 x|) x + muC * th x * zJ B τ' τ 3 x ^ 2 * (1 / 2) +
+            muC * (th * zJ B τ' τ 3 ^ 2) x * (-1 / 2) +
+          zJ B τ' τ 2 x ^ 2 * muC⁻¹ * (26655561172377 / 10000000000000000000000000) +
+        muC⁻¹ * (zJ B τ' τ 2 ^ 2) x * (-26655561172377 / 10000000000000000000000000) -
+      eo x * |zJ B τ' τ 2 x| * |zJ B τ' τ 3 x| ≤
+    0
+CWFlow/Hairclip/SAD1/PW2OutInt.lean:186:8: error: ring failed, ring expressions not equal up to an additive constant
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+hN : NumD1.NumD1
+hN2 : NumD1L2.NumD1L2
+hab : l350 ≤ hi
+hsub : Icc l350 hi ⊆ Icc lo hi
+hR : SAReg B τ'
+cz : ∀ (k : ℕ), ContinuousOn (zJ B τ' τ k) (Icc l350 hi)
+hin : ∀ {x : ℝ}, x ∈ Ioo l350 hi → x ∈ Ioo lo hi
+hs0 : l350 ∈ Ioo lo hi
+hy0 : rexp l350 ∈ Icc 350 700
+hU0 : |Usl B τ l350| ≤ 81 / 500
+cm : ((1 + (1 / 2) ^ 2) ^ 2)⁻¹ ≤ aJ B τ 2 0 l350
+ha0 : 0 ≤ aJ B τ 2 0 l350
+c1 : ∫ (s : ℝ) in l350..hi, cQ2 B τ' τ s ≤ ∫ (s : ℝ) in l350..hi, Fo B τ' τ s
+cDd : ContinuousOn (Dd B τ' τ) (Icc l350 hi)
+c2 : ∫ (u : ℝ) in l350..hi, Fo B τ' τ u ≤ ∫ (u : ℝ) in l350..hi, Dd B τ' τ u
+c3 :
+  ∫ (s : ℝ) in l350..hi, Dd B τ' τ s =
+    (((((k0 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 0 s ^ 2) + k1 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 1 s ^ 2) +
+            c2a * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2) +
+          d24 * aO * ∫ (s : ℝ) in l350..hi, Th s * zJ B τ' τ 4 s ^ 2) +
+        Ke * ∫ (s : ℝ) in l350..hi, eo s * |zJ B τ' τ 2 s| ^ 3) +
+      K23 * ∫ (s : ℝ) in l350..hi, eo s * (|zJ B τ' τ 2 s| * |zJ B τ' τ 3 s|)
+tI : ∀ {x : ℝ}, x ∈ Ioo l350 hi → tout x ∈ Ioo 0 1
+hKy : ∀ (x : ℝ), K0 x = NumD1.epsOmY (NumD1.yO (tout x))
+hK0 : ∀ (x : ℝ), 0 < K0 x
+c4 :
+  ∫ (x : ℝ) in l350..hi, eo x * |zJ B τ' τ 2 x| ^ 3 ≤
+    Zo1 *
+      ((e1 * ∫ (x : ℝ) in l350..hi, zJ B τ' τ 2 x ^ 2) +
+        2 * ∫ (x : ℝ) in l350..hi, eo x * (|zJ B τ' τ 2 x| * |zJ B τ' τ 3 x|))
+cth : ∀ x ∈ Ioo l350 hi, 0 < th x
+c5 :
+  ∫ (s : ℝ) in l350..hi, eo s * (|zJ B τ' τ 2 s| * |zJ B τ' τ 3 s|) ≤
+    (muC / 2 * ∫ (s : ℝ) in l350..hi, th s * zJ B τ' τ 3 s ^ 2) +
+      e2 / (2 * muC) * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2
+c6a :
+  ∫ (x : ℝ) in l350..hi, th x * zJ B τ' τ 3 x ^ 2 =
+    ∫ (x : ℝ) in l350..hi,
+      1 / 2 * (K0 x * NumD1L2.auxTh2 (tout x)) * zJ B τ' τ 2 x ^ 2 - th x * (zJ B τ' τ 2 x * zJ B τ' τ 4 x)
+i1 : IntervalIntegrable (Th * zJ B τ' τ 4 ^ 2) volume l350 hi
+i2 : IntervalIntegrable (zJ B τ' τ 2 ^ 2) volume l350 hi
+x : ℝ
+hx : x ∈ Ioo l350 hi
+ht : tout x ∈ Ioo 0 1
+hx' : x ∈ Ioo l350 hi
+h1t : 0 < 1 - tout x
+hq3 : 0 < 1 + 3 * tout x + 6 * tout x ^ 2
+hS : 1 - LemmaO.sPoly (tout x) = (1 - tout x) ^ 3 * (1 + 3 * tout x + 6 * tout x ^ 2)
+hTh : Th x = K0 x * ((1 - tout x) ^ 3 * (1 + 3 * tout x + 6 * tout x ^ 2)) ^ 2
+hThp : 0 < Th x
+hc : 0 < dT5 * aO * Th x
+y :
+  |th x * zJ B τ' τ 2 x| * |zJ B τ' τ 4 x| ≤
+    dT5 * aO * Th x * zJ B τ' τ 4 x ^ 2 +
+      K0 x * (tout x ^ 4 / (1 + 3 * tout x + 6 * tout x ^ 2) ^ 2 / (4 * (93 / 10000000) * (16 / 25))) *
+        zJ B τ' τ 2 x ^ 2
+e :
+  |th x * zJ B τ' τ 2 x| ^ 2 / (4 * (dT5 * aO * Th x)) =
+    K0 x * (tout x ^ 4 / (1 + 3 * tout x + 6 * tout x ^ 2) ^ 2 / (4 * (93 / 10000000) * (16 / 25))) * zJ B τ' τ 2 x ^ 2
+w :
+  K0 x *
+      (tout x ^ 4 / (1 + 3 * tout x + 6 * tout x ^ 2) ^ 2 / (4 * (93 / 10000000) * (16 / 25)) +
+        |NumD1L2.auxTh2 (tout x)| / 2) ≤
+    15598212566782e-23
+a1 : -(th x * (zJ B τ' τ 2 x * zJ B τ' τ 4 x)) ≤ |th x * zJ B τ' τ 2 x| * |zJ B τ' τ 4 x|
+a2 :
+  1 / 2 * (K0 x * NumD1L2.auxTh2 (tout x)) * zJ B τ' τ 2 x ^ 2 ≤
+    K0 x * (|NumD1L2.auxTh2 (tout x)| / 2) * zJ B τ' τ 2 x ^ 2
+m :
+  K0 x *
+        (tout x ^ 4 / (1 + 3 * tout x + 6 * tout x ^ 2) ^ 2 / (4 * (93 / 10000000) * (16 / 25)) +
+          |NumD1L2.auxTh2 (tout x)| / 2) *
+      zJ B τ' τ 2 x ^ 2 ≤
+    15598212566782e-23 * zJ B τ' τ 2 x ^ 2
+⊢ (((fun x => ?m.3419) * fun s => K0 s * NumD1L2.auxTh2 (tout s)) * zJ B τ' τ 2 ^ 2 - th * zJ B τ' τ 2 * zJ B τ' τ 4)
+                  x +
+                K0 x * zJ B τ' τ 2 x ^ 2 * NumD1L2.auxTh2 (tout x) * (-1 / 2) +
+              zJ B τ' τ 2 x * zJ B τ' τ 4 x * th x +
+            zJ B τ' τ 2 x ^ 2 * (7799106283391 / 50000000000000000000000) +
+          dT5 * aO * Th x * zJ B τ' τ 4 x ^ 2 -
+        dT5 * aO * (Th * zJ B τ' τ 4 ^ 2) x +
+      (zJ B τ' τ 2 ^ 2) x * (-7799106283391 / 50000000000000000000000) ≤
+    0
+CWFlow/Hairclip/SAD1/PW2OutInt.lean:199:2: error: ring failed, ring expressions not equal up to an additive constant
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+hN : NumD1.NumD1
+hN2 : NumD1L2.NumD1L2
+hab : l350 ≤ hi
+hsub : Icc l350 hi ⊆ Icc lo hi
+hR : SAReg B τ'
+cz : ∀ (k : ℕ), ContinuousOn (zJ B τ' τ k) (Icc l350 hi)
+hin : ∀ {x : ℝ}, x ∈ Ioo l350 hi → x ∈ Ioo lo hi
+hs0 : l350 ∈ Ioo lo hi
+hy0 : rexp l350 ∈ Icc 350 700
+hU0 : |Usl B τ l350| ≤ 81 / 500
+cm : ((1 + (1 / 2) ^ 2) ^ 2)⁻¹ ≤ aJ B τ 2 0 l350
+ha0 : 0 ≤ aJ B τ 2 0 l350
+c1 : ∫ (s : ℝ) in l350..hi, cQ2 B τ' τ s ≤ ∫ (s : ℝ) in l350..hi, Fo B τ' τ s
+cDd : ContinuousOn (Dd B τ' τ) (Icc l350 hi)
+c2 :
+  ∫ (u : ℝ) in l350..hi, Fo B τ' τ u ≤
+    (((((k0 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 0 s ^ 2) + k1 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 1 s ^ 2) +
+            c2a * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2) +
+          d24 * aO * ∫ (s : ℝ) in l350..hi, Th s * zJ B τ' τ 4 s ^ 2) +
+        Ke * ∫ (s : ℝ) in l350..hi, eo s * |zJ B τ' τ 2 s| ^ 3) +
+      K23 * ∫ (s : ℝ) in l350..hi, eo s * (|zJ B τ' τ 2 s| * |zJ B τ' τ 3 s|)
+c3 :
+  ∫ (s : ℝ) in l350..hi, Dd B τ' τ s =
+    (((((k0 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 0 s ^ 2) + k1 * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 1 s ^ 2) +
+            c2a * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2) +
+          d24 * aO * ∫ (s : ℝ) in l350..hi, Th s * zJ B τ' τ 4 s ^ 2) +
+        Ke * ∫ (s : ℝ) in l350..hi, eo s * |zJ B τ' τ 2 s| ^ 3) +
+      K23 * ∫ (s : ℝ) in l350..hi, eo s * (|zJ B τ' τ 2 s| * |zJ B τ' τ 3 s|)
+tI : ∀ {x : ℝ}, x ∈ Ioo l350 hi → tout x ∈ Ioo 0 1
+hKy : ∀ (x : ℝ), K0 x = NumD1.epsOmY (NumD1.yO (tout x))
+hK0 : ∀ (x : ℝ), 0 < K0 x
+c4 :
+  ∫ (x : ℝ) in l350..hi, eo x * |zJ B τ' τ 2 x| ^ 3 ≤
+    Zo1 *
+      ((e1 * ∫ (x : ℝ) in l350..hi, zJ B τ' τ 2 x ^ 2) +
+        2 * ∫ (x : ℝ) in l350..hi, eo x * (|zJ B τ' τ 2 x| * |zJ B τ' τ 3 x|))
+cth : ∀ x ∈ Ioo l350 hi, 0 < th x
+c5 :
+  ∫ (s : ℝ) in l350..hi, eo s * (|zJ B τ' τ 2 s| * |zJ B τ' τ 3 s|) ≤
+    (muC / 2 * ∫ (s : ℝ) in l350..hi, th s * zJ B τ' τ 3 s ^ 2) +
+      e2 / (2 * muC) * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2
+c6a :
+  ∫ (x : ℝ) in l350..hi, th x * zJ B τ' τ 3 x ^ 2 =
+    ∫ (x : ℝ) in l350..hi,
+      1 / 2 * (K0 x * NumD1L2.auxTh2 (tout x)) * zJ B τ' τ 2 x ^ 2 - th x * (zJ B τ' τ 2 x * zJ B τ' τ 4 x)
+c6 :
+  ∫ (s : ℝ) in l350..hi, th s * zJ B τ' τ 3 s ^ 2 ≤
+    (dT5 * aO * ∫ (s : ℝ) in l350..hi, Th s * zJ B τ' τ 4 s ^ 2) + T5c * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2
+hKe : 0 ≤ Ke
+hCA : 0 ≤ CA
+hCm : 0 ≤ CA * (muC / 2)
+c4' :
+  Ke * ∫ (x : ℝ) in l350..hi, eo x * |zJ B τ' τ 2 x| ^ 3 ≤
+    Ke *
+      (Zo1 *
+        ((e1 * ∫ (x : ℝ) in l350..hi, zJ B τ' τ 2 x ^ 2) +
+          2 * ∫ (x : ℝ) in l350..hi, eo x * (|zJ B τ' τ 2 x| * |zJ B τ' τ 3 x|)))
+c5' :
+  CA * ∫ (s : ℝ) in l350..hi, eo s * (|zJ B τ' τ 2 s| * |zJ B τ' τ 3 s|) ≤
+    CA *
+      ((muC / 2 * ∫ (s : ℝ) in l350..hi, th s * zJ B τ' τ 3 s ^ 2) +
+        e2 / (2 * muC) * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2)
+c6' :
+  CA * (muC / 2) * ∫ (s : ℝ) in l350..hi, th s * zJ B τ' τ 3 s ^ 2 ≤
+    CA * (muC / 2) *
+      ((dT5 * aO * ∫ (s : ℝ) in l350..hi, Th s * zJ B τ' τ 4 s ^ 2) + T5c * ∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2)
+⊢ (-((∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2) * Ke * Zo1 * muC * T5c) -
+                          (∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2) * Ke * Zo1 * e2 * muC⁻¹ +
+                        (∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2) * K23 * muC * T5c * (-1 / 2) +
+                      (∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2) * K23 * e2 * muC⁻¹ * (-1 / 2) +
+                    (∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2) * CA * muC * T5c * (1 / 2) +
+                  (∫ (s : ℝ) in l350..hi, zJ B τ' τ 2 s ^ 2) * CA * e2 * muC⁻¹ * (1 / 2) -
+                (aO * ∫ (s : ℝ) in l350..hi, Th s * zJ B τ' τ 4 s ^ 2) * Ke * Zo1 * muC * dT5 +
+              (aO * ∫ (s : ℝ) in l350..hi, Th s * zJ B τ' τ 4 s ^ 2) * K23 * muC * dT5 * (-1 / 2) +
+            (aO * ∫ (s : ℝ) in l350..hi, Th s * zJ B τ' τ 4 s ^ 2) * CA * muC * dT5 * (1 / 2) +
+          (Ke * ∫ (s : ℝ) in l350..hi, eo s * |zJ B τ' τ 2 s| * |zJ B τ' τ 3 s|) * Zo1 * 2 +
+        K23 * ∫ (s : ℝ) in l350..hi, eo s * |zJ B τ' τ 2 s| * |zJ B τ' τ 3 s|) -
+      (∫ (s : ℝ) in l350..hi, eo s * |zJ B τ' τ 2 s| * |zJ B τ' τ 3 s|) * CA ≤
+    0
+'CWFlow.Hairclip.Step3.SA.D1.PW2.D3.cutOut2_at' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2OutInt.lean:208:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D3.cutOut2_at' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D3.cutOut2_at' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.D3.cutOutSpec2_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+CWFlow/Hairclip/SAD1/PW2OutInt.lean:210:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D3.cutOutSpec2_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D3.cutOutSpec2_holds' depends on axioms: [propext,
++  sorryAx,
++  Classical.choice,
++  Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2OutInt.lean: rc=1 killed=False time=25s lowest_commit=14426MB
+rc=0
+sha256 end f6f342641377b98ef7db846352efd5c5b3942cc994b8e80a91d315ffc8e696f0

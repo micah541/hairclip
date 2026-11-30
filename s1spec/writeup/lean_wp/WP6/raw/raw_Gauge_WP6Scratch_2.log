@@ -1,0 +1,18 @@
+# 2026-11-24T19:05:44-08:00 compile CWFlow/Hairclip/Gauge/WP6Scratch.lean sha256=e2a03627c95e7c2d6ab2fa16482e2a2b33b4ad82bc76850c887011323a5c667e
+# lint: CWFlow.Hairclip.Gauge.WP6Scratch	4132 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+@Eventually.eventually_nhds : ∀ {X : Type u_1} [inst : TopologicalSpace X] {x : X} {p : X → Prop},
+  (∀ᶠ (y : X) in 𝓝 x, p y) → ∀ᶠ (y : X) in 𝓝 x, ∀ᶠ (x : X) in 𝓝 y, p x
+@eventuallyEq_nhdsWithin_iff : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α] {f g : α → β} {s : Set α}
+  {a : α}, f =ᶠ[𝓝[s] a] g ↔ ∀ᶠ (x : α) in 𝓝 a, x ∈ s → f x = g x
+@eventually_nhdsWithin_iff : ∀ {α : Type u_1} [inst : TopologicalSpace α] {a : α} {s : Set α} {p : α → Prop},
+  (∀ᶠ (x : α) in 𝓝[s] a, p x) ↔ ∀ᶠ (x : α) in 𝓝 a, x ∈ s → p x
+@ContDiffAt.contDiffOn : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace 𝕜 F] {f : E → F} {x : E} {m n : ℕ∞ω},
+  ContDiffAt 𝕜 n f x → m ≤ n → (m = ∞ → n = ω) → ∃ u ∈ 𝓝 x, ContDiffOn 𝕜 m f u
+@iteratedDeriv_one : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2} [inst_1 : NormedAddCommGroup F]
+  [inst_2 : NormedSpace 𝕜 F] {f : 𝕜 → F}, iteratedDeriv 1 f = deriv f
+
+== CWFlow/Hairclip/Gauge/WP6Scratch.lean: rc=0 killed=False time=20s lowest_commit=2241MB
+# end 2026-11-24T19:06:19-08:00 source sha256 at end=e2a03627c95e7c2d6ab2fa16482e2a2b33b4ad82bc76850c887011323a5c667e

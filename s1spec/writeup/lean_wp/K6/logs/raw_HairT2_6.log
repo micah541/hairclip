@@ -1,0 +1,288 @@
+== 2026-11-25T06:52:44-08:00 K6 compile CWFlow/Hairclip/K6/HairT2.lean run 6
+sha256_start f5cd36f27bfc91769753518de22e6e1a50295818b946d8bbfd3630be5d602045
+CWFlow.Hairclip.K6.HairT2	4149 modules	2885 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=16 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+token scan: 0 hits
+free commit 3977 MB < 4000 MB, waiting
+free commit 854 MB < 4000 MB, waiting
+free commit 926 MB < 4000 MB, waiting
+free commit 376 MB < 4000 MB, waiting
+free commit 453 MB < 4000 MB, waiting
+free commit 904 MB < 4000 MB, waiting
+free commit 409 MB < 4000 MB, waiting
+free commit 982 MB < 4000 MB, waiting
+free commit 435 MB < 4000 MB, waiting
+free commit 1195 MB < 4000 MB, waiting
+free commit 930 MB < 4000 MB, waiting
+CWFlow/Hairclip/K6/HairT2.lean:24:2: error: Type mismatch: After simplification, term
+  this
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ NormedField.toNormedDivisionRing.toAddCommGroup
+    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun x => (x - xIR0) / 6) 6⁻¹ x
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ tIR 6⁻¹ x
+CWFlow/Hairclip/K6/HairT2.lean:55:25: error: `fun_prop` was unable to prove `ContinuousOn (fun x => wW x * zP x * zP1 x) (Icc a b)`
+
+Issues:
+  Failed to infer `(?t : Set (ℝ × ℝ))` when applying theorem `continuousOn_id'`.
+  No theorems found for `CWFlow.Hairclip.Step3.wW` in order to prove `ContinuousOn (fun x => wW x) (Icc a b)`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/K6/HairT2.lean:60:25: error: unsolved goals
+a b x : ℝ
+x✝ : x ∈ Ioo a b
+h : HasDerivAt (wW * zP * zP1) ((-(dpsi x * wW x) * zP x + wW x * zP1 x) * zP1 x + (wW * zP) x * zP2 x) x
+⊢ -(dpsi x * wW x * zP x * zP1 x) + wW x * zP1 x ^ 2 + (wW * zP) x * zP2 x =
+    -(dpsi x * wW x * zP x * zP1 x) + wW x * zP x * zP2 x + wW x * zP1 x ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/K6/HairT2.lean:70:23: error: unsolved goals
+a b : ℝ
+this✝⁵ : Continuous zP
+this✝⁴ : Continuous zP1
+this✝³ : Continuous zP2
+this✝² : Continuous zP3
+this✝¹ : Continuous dpsi
+this✝ : Continuous psiP2
+this : Continuous wW
+x : ℝ
+x✝ : x ∈ Ioo a b
+hi :
+  HasDerivAt (-dpsi * zP * zP1 + zP * zP2 + zP1 ^ 2)
+    ((-psiP2 x * zP x + (-dpsi) x * zP1 x) * zP1 x + (-dpsi * zP) x * zP2 x + (zP1 x * zP2 x + zP x * zP3 x) +
+      ↑2 * zP1 x ^ (2 - 1) * zP2 x)
+    x
+h :
+  HasDerivAt (wW * (-dpsi * zP * zP1 + zP * zP2 + zP1 ^ 2))
+    (-(dpsi x * wW x) * (-dpsi * zP * zP1 + zP * zP2 + zP1 ^ 2) x +
+      wW x *
+        ((-psiP2 x * zP x + (-dpsi) x * zP1 x) * zP1 x + (-dpsi * zP) x * zP2 x + (zP1 x * zP2 x + zP x * zP3 x) +
+          ↑2 * zP1 x ^ (2 - 1) * zP2 x))
+    x
+⊢ -(dpsi x * wW x * (-(dpsi * zP * zP1) + zP * zP2 + zP1 ^ 2) x) - wW x * psiP2 x * zP x * zP1 x + wW x * zP x * zP3 x +
+          wW x * (-dpsi) x * zP1 x ^ 2 +
+        wW x * zP1 x * zP2 x * 3 +
+      wW x * (-dpsi * zP) x * zP2 x =
+    -(dpsi x * wW x * zP x * zP2 x * 2) - dpsi x * wW x * zP1 x ^ 2 * 2 + dpsi x ^ 2 * wW x * zP x * zP1 x -
+          wW x * psiP2 x * zP x * zP1 x +
+        wW x * zP x * zP3 x +
+      wW x * zP1 x * zP2 x * 3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/K6/HairT2.lean:83:23: error: unsolved goals
+a b : ℝ
+this✝⁷ : Continuous zP
+this✝⁶ : Continuous zP1
+this✝⁵ : Continuous zP2
+this✝⁴ : Continuous zP3
+this✝³ : Continuous zP4
+this✝² : Continuous dpsi
+this✝¹ : Continuous psiP2
+this✝ : Continuous psiP3
+this : Continuous wW
+x : ℝ
+x✝ : x ∈ Ioo a b
+d : HasDerivAt dpsi (psiP2 x) x
+z0 : HasDerivAt zP (zP1 x) x
+z1 : HasDerivAt zP1 (zP2 x) x
+z2 : HasDerivAt zP2 (zP3 x) x
+z3 : HasDerivAt zP3 (zP4 x) x
+p2 : HasDerivAt psiP2 (psiP3 x) x
+hi :
+  HasDerivAt
+    (dpsi ^ 2 * zP * zP1 - (fun y => 2 * dpsi y) * zP * zP2 - (fun y => 2 * dpsi y) * zP1 ^ 2 - psiP2 * zP * zP1 +
+        zP * zP3 +
+      (fun y => 3 * zP1 y) * zP2)
+    ((↑2 * dpsi x ^ (2 - 1) * psiP2 x * zP x + (dpsi ^ 2) x * zP1 x) * zP1 x + (dpsi ^ 2 * zP) x * zP2 x -
+              ((2 * psiP2 x * zP x + 2 * dpsi x * zP1 x) * zP2 x + ((fun y => 2 * dpsi y) * zP) x * zP3 x) -
+            (2 * psiP2 x * (zP1 ^ 2) x + 2 * dpsi x * (↑2 * zP1 x ^ (2 - 1) * zP2 x)) -
+          ((psiP3 x * zP x + psiP2 x * zP1 x) * zP1 x + (psiP2 * zP) x * zP2 x) +
+        (zP1 x * zP3 x + zP x * zP4 x) +
+      (3 * zP2 x * zP2 x + 3 * zP1 x * zP3 x))
+    x
+h :
+  HasDerivAt
+    (wW *
+      (dpsi ^ 2 * zP * zP1 - (fun y => 2 * dpsi y) * zP * zP2 - (fun y => 2 * dpsi y) * zP1 ^ 2 - psiP2 * zP * zP1 +
+          zP * zP3 +
+        (fun y => 3 * zP1 y) * zP2))
+    (-(dpsi x * wW x) *
+        (dpsi ^ 2 * zP * zP1 - (fun y => 2 * dpsi y) * zP * zP2 - (fun y => 2 * dpsi y) * zP1 ^ 2 - psiP2 * zP * zP1 +
+              zP * zP3 +
+            (fun y => 3 * zP1 y) * zP2)
+          x +
+      wW x *
+        ((↑2 * dpsi x ^ (2 - 1) * psiP2 x * zP x + (dpsi ^ 2) x * zP1 x) * zP1 x + (dpsi ^ 2 * zP) x * zP2 x -
+                  ((2 * psiP2 x * zP x + 2 * dpsi x * zP1 x) * zP2 x + ((fun y => 2 * dpsi y) * zP) x * zP3 x) -
+                (2 * psiP2 x * (zP1 ^ 2) x + 2 * dpsi x * (↑2 * zP1 x ^ (2 - 1) * zP2 x)) -
+              ((psiP3 x * zP x + psiP2 x * zP1 x) * zP1 x + (psiP2 * zP) x * zP2 x) +
+            (zP1 x * zP3 x + zP x * zP4 x) +
+          (3 * zP2 x * zP2 x + 3 * zP1 x * zP3 x)))
+    x
+⊢ -(dpsi x * wW x *
+                                  ((dpsi ^ 2 * zP * zP1 - zP * zP1 * psiP2 - (zP * fun y => dpsi y * 2) * zP2 +
+                                          zP * zP3 -
+                                        zP1 ^ 2 * fun y => dpsi y * 2) +
+                                      zP2 * fun y => zP1 y * 3)
+                                    x) +
+                              dpsi x * wW x * psiP2 x * zP x * zP1 x * 2 -
+                            dpsi x * wW x * zP1 x * zP2 x * 6 -
+                          wW x * psiP2 x * zP x * zP2 x * 2 -
+                        wW x * psiP2 x * zP1 x ^ 2 -
+                      wW x * psiP2 x * (zP1 ^ 2) x * 2 -
+                    wW x * zP x * zP1 x * psiP3 x +
+                  wW x * zP x * zP4 x +
+                wW x * (dpsi ^ 2) x * zP1 x ^ 2 +
+              wW x * zP1 x * zP3 x * 4 +
+            wW x * (dpsi ^ 2 * zP) x * zP2 x -
+          wW x * zP2 x * (psiP2 * zP) x +
+        wW x * zP2 x ^ 2 * 3 -
+      wW x * ((fun y => dpsi y * 2) * zP) x * zP3 x =
+    dpsi x * wW x * psiP2 x * zP x * zP1 x * 3 - dpsi x * wW x * zP x * zP3 x * 3 - dpsi x * wW x * zP1 x * zP2 x * 9 +
+                      dpsi x ^ 2 * wW x * zP x * zP2 x * 3 +
+                    dpsi x ^ 2 * wW x * zP1 x ^ 2 * 3 -
+                  dpsi x ^ 3 * wW x * zP x * zP1 x -
+                wW x * psiP2 x * zP x * zP2 x * 3 -
+              wW x * psiP2 x * zP1 x ^ 2 * 3 -
+            wW x * zP x * zP1 x * psiP3 x +
+          wW x * zP x * zP4 x +
+        wW x * zP1 x * zP3 x * 4 +
+      wW x * zP2 x ^ 2 * 3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/K6/HairT2.lean:90:23: error: unsolved goals
+a b : ℝ
+this✝⁴ : Continuous zP
+this✝³ : Continuous zP1
+this✝² : Continuous zP2
+this✝¹ : Continuous zP3
+this✝ : Continuous dpsi
+this : Continuous wW
+x : ℝ
+x✝ : x ∈ Ioo a b
+h : HasDerivAt (wW * zP * zP2) ((-(dpsi x * wW x) * zP x + wW x * zP1 x) * zP2 x + (wW * zP) x * zP3 x) x
+⊢ -(dpsi x * wW x * zP x * zP2 x) + wW x * zP1 x * zP2 x + (wW * zP) x * zP3 x =
+    -(dpsi x * wW x * zP x * zP2 x) + wW x * zP x * zP3 x + wW x * zP1 x * zP2 x
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/K6/HairT2.lean:101:23: error: unsolved goals
+a b : ℝ
+this✝⁶ : Continuous zP
+this✝⁵ : Continuous zP1
+this✝⁴ : Continuous zP2
+this✝³ : Continuous zP3
+this✝² : Continuous zP4
+this✝¹ : Continuous dpsi
+this✝ : Continuous psiP2
+this : Continuous wW
+x : ℝ
+x✝ : x ∈ Ioo a b
+d : HasDerivAt dpsi (psiP2 x) x
+z0 : HasDerivAt zP (zP1 x) x
+z1 : HasDerivAt zP1 (zP2 x) x
+z2 : HasDerivAt zP2 (zP3 x) x
+z3 : HasDerivAt zP3 (zP4 x) x
+hi :
+  HasDerivAt (-dpsi * zP * zP2 + zP * zP3 + zP1 * zP2)
+    ((-psiP2 x * zP x + (-dpsi) x * zP1 x) * zP2 x + (-dpsi * zP) x * zP3 x + (zP1 x * zP3 x + zP x * zP4 x) +
+      (zP2 x * zP2 x + zP1 x * zP3 x))
+    x
+h :
+  HasDerivAt (wW * (-dpsi * zP * zP2 + zP * zP3 + zP1 * zP2))
+    (-(dpsi x * wW x) * (-dpsi * zP * zP2 + zP * zP3 + zP1 * zP2) x +
+      wW x *
+        ((-psiP2 x * zP x + (-dpsi) x * zP1 x) * zP2 x + (-dpsi * zP) x * zP3 x + (zP1 x * zP3 x + zP x * zP4 x) +
+          (zP2 x * zP2 x + zP1 x * zP3 x)))
+    x
+⊢ -(dpsi x * wW x * (-(dpsi * zP * zP2) + zP * zP3 + zP2 * zP1) x) - wW x * psiP2 x * zP x * zP2 x +
+              wW x * zP x * zP4 x +
+            wW x * (-dpsi) x * zP1 x * zP2 x +
+          wW x * zP1 x * zP3 x * 2 +
+        wW x * zP2 x ^ 2 +
+      wW x * (-dpsi * zP) x * zP3 x =
+    -(dpsi x * wW x * zP x * zP3 x * 2) - dpsi x * wW x * zP1 x * zP2 x * 2 + dpsi x ^ 2 * wW x * zP x * zP2 x -
+            wW x * psiP2 x * zP x * zP2 x +
+          wW x * zP x * zP4 x +
+        wW x * zP1 x * zP3 x * 2 +
+      wW x * zP2 x ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/K6/HairT2.lean:108:23: error: unsolved goals
+a b : ℝ
+this✝⁴ : Continuous zP
+this✝³ : Continuous zP1
+this✝² : Continuous zP3
+this✝¹ : Continuous zP4
+this✝ : Continuous dpsi
+this : Continuous wW
+x : ℝ
+x✝ : x ∈ Ioo a b
+h : HasDerivAt (wW * zP * zP3) ((-(dpsi x * wW x) * zP x + wW x * zP1 x) * zP3 x + (wW * zP) x * zP4 x) x
+⊢ -(dpsi x * wW x * zP x * zP3 x) + wW x * zP1 x * zP3 x + (wW * zP) x * zP4 x =
+    -(dpsi x * wW x * zP x * zP3 x) + wW x * zP x * zP4 x + wW x * zP1 x * zP3 x
+CWFlow/Hairclip/K6/HairT2.lean:111:44: error(lean.invalidField): Invalid field `hasDerivAt_m`: The environment does not contain `CWFlow.Hairclip.Shrinker.hasDerivAt_m`, so it is not possible to project the field `hasDerivAt_m` from an expression
+  S
+of type `Shrinker`
+CWFlow/Hairclip/K6/HairT2.lean:113:44: error(lean.invalidField): Invalid field `hasDerivAt_q`: The environment does not contain `CWFlow.Hairclip.Shrinker.hasDerivAt_q`, so it is not possible to project the field `hasDerivAt_q` from an expression
+  S
+of type `Shrinker`
+CWFlow/Hairclip/K6/HairT2.lean:115:44: error(lean.invalidField): Invalid field `hasDerivAt_p`: The environment does not contain `CWFlow.Hairclip.Shrinker.hasDerivAt_p`, so it is not possible to project the field `hasDerivAt_p` from an expression
+  S
+of type `Shrinker`
+CWFlow/Hairclip/K6/HairT2.lean:116:43: error(lean.invalidField): Invalid field `contDiff_k`: The environment does not contain `CWFlow.Hairclip.Shrinker.contDiff_k`, so it is not possible to project the field `contDiff_k` from an expression
+  S
+of type `Shrinker`
+CWFlow/Hairclip/K6/HairT2.lean:122:40: error(lean.invalidField): Invalid field `hasDerivAt_k`: The environment does not contain `CWFlow.Hairclip.Shrinker.hasDerivAt_k`, so it is not possible to project the field `hasDerivAt_k` from an expression
+  S
+of type `Shrinker`
+CWFlow/Hairclip/K6/HairT2.lean:118:42: error: unsolved goals
+S : Shrinker
+a b : ℝ
+this✝⁵ : Continuous zP
+this✝⁴ : Continuous zP1
+this✝³ : Continuous zP2
+this✝² : Continuous dpsi
+this✝¹ : Continuous wW
+this✝ : Continuous S.k
+this : Continuous S.m
+x : ℝ
+x✝ : x ∈ Ioo a b
+⊢ HasDerivAt (KH S) (KH' S x) x
+CWFlow/Hairclip/K6/HairT2.lean:166:51: error: `fun_prop` was unable to prove `Continuous fun x => Real.exp (-((1 + x ^ 2) ^ (2 / 3) / 4))`
+
+Issues:
+  Failed to prove necessary assumption `0 ≤ 2 / 3` when applying theorem `Real.continuous_rpow_const`.
+'CWFlow.Hairclip.K6.t2_IR_hair_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/K6/HairT2.lean:180:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.K6.t2_IR_hair_le' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.K6.t2_IR_hair_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/K6/HairT2.lean: rc=1 killed=False time=25s lowest_commit=1661MB
+sha256_end f5cd36f27bfc91769753518de22e6e1a50295818b946d8bbfd3630be5d602045
+== 2026-11-25T06:58:39-08:00 done

@@ -1,0 +1,52 @@
+PASS 1a snap2: 7 files, all in SHA256SUMS ['All2.lean', 'BmodC.lean', 'GS4A.lean', 'GS4B.lean', 'GS4C.lean', 'GS4D.lean', 'Glue.lean']
+PASS 1b snap2 == SHA256SUMS
+PASS 1c snap2 == live U1P
+PASS 1d snap (18) == SHA256SUMS == live U1P
+FAIL 1e live U1P = snap ∪ snap2 (no unsnapshotted file) ['Join.lean']
+   HEAD = 090371e
+PASS 2 committed statement/definition files unchanged vs 090371e []
+PASS 3a theorem Bmod_closed_holds : Bmod_closed_statement := by
+PASS 3b statement text has the expected shape
+PASS 3c Bmod_closed_zero: same hypotheses + Continuous D.f3; set = (𝔅_mod ∩ {c=0}) ∩ slab
+PASS 4a All2: final log sha(start,end)=snap2, rc=0, no error/sorry raw_U1P_All2_1.log warn=0
+PASS 4a BmodC: final log sha(start,end)=snap2, rc=0, no error/sorry raw_U1P_BmodC_4.log warn=0
+PASS 4a GS4A: final log sha(start,end)=snap2, rc=0, no error/sorry raw_U1P_GS4A_3.log warn=0
+PASS 4a GS4B: final log sha(start,end)=snap2, rc=0, no error/sorry raw_U1P_GS4B_3.log warn=1
+PASS 4a GS4C: final log sha(start,end)=snap2, rc=0, no error/sorry raw_U1P_GS4C_2.log warn=0
+PASS 4a GS4D: final log sha(start,end)=snap2, rc=0, no error/sorry raw_U1P_GS4D_3.log warn=0
+PASS 4a Glue: final log sha(start,end)=snap2, rc=0, no error/sorry raw_U1P_Glue_1.log warn=0
+PASS 4b All final compile ended before All2 final compile started 18:33:22 < 19:19:01
+PASS 4b BmodC final compile ended before All2 final compile started 19:18:43 < 19:19:01
+PASS 4b Glue final compile ended before All2 final compile started 18:57:21 < 19:19:01
+PASS 4b GS4D final compile ended before BmodC final compile started 19:16:57 < 19:18:23
+PASS 4b ModA final compile ended before BmodC final compile started 18:16:42 < 19:18:23
+PASS 4b Graph2 final compile ended before GS4A final compile started 18:27:23 < 18:47:08
+PASS 4b GS4A final compile ended before GS4B final compile started 18:48:28 < 19:02:50
+PASS 4b GS4B final compile ended before GS4C final compile started 19:09:31 < 19:11:52
+PASS 4b GS4C final compile ended before GS4D final compile started 19:15:47 < 19:16:37
+PASS 4b Misc final compile ended before Glue final compile started 18:30:03 < 18:49:15
+PASS 4b U1Main final compile ended before Glue final compile started 17:58:51 < 18:49:15
+PASS 5a All2.lean: every '#print axioms' is under #guard_msgs
+   All2.lean: 31 lines; theorems: 
+PASS 5a BmodC.lean: every '#print axioms' is under #guard_msgs
+   BmodC.lean: 261 lines; theorems: sliceE, contOn_sliceIter, continuousAt_pint0, iteratedDerivWithin_Icc_interior, Bmod_closed_holds, Bmod_closed_zero
+PASS 5a GS4A.lean: every '#print axioms' is under #guard_msgs
+   GS4A.lean: 104 lines; theorems: chart_vec, chart_T, hasDerivAt_footF, rootIn_spec, exists_lower_bound_deriv
+PASS 5a GS4B.lean: every '#print axioms' is under #guard_msgs
+   GS4B.lean: 289 lines; theorems: footF_tip, chart_near
+PASS 5a GS4C.lean: every '#print axioms' is under #guard_msgs
+   GS4C.lean: 165 lines; theorems: uprime_eq, gs_limit_curve
+PASS 5a GS4D.lean: every '#print axioms' is under #guard_msgs
+   GS4D.lean: 108 lines; theorems: frameFam_periodic, deriv_frameFam_periodic, frameFam_slice_hasDerivAt, gs_limit_frame
+PASS 5a Glue.lean: every '#print axioms' is under #guard_msgs
+   Glue.lean: 91 lines; theorems: U1_along_modulation, U1_along_maximal, maximal_noExt, BmodSet_alpha
+PASS 5b token / command scan clean (sorry, axiom, native_decide, macro, notation, attribute, set_option, instance, ...) []
+PASS 5c 13 axiom guards, all standard and name-matched []
+   guarded: Bmod_closed_holds(2), Bmod_closed_zero(2), gs_limit_frame(2), gs_limit_curve(2), U1_along_maximal(2), maximal_noExt(2), chart_near(1)
+PASS 5d no committed statement/definition name re-declared in snap2 []
+PASS 5e key names not shadowed anywhere in live U1P []
+PASS 6 int_lint.py on 7 snap2 files: rc=0 int_lint: 0 hit(s) in 7 file(s)
+PASS 6 int_lint.py on 25 live files: rc=0 int_lint: 0 hit(s) in 26 file(s)
+PASS 6 int_plus_lint.py on 7 snap2 files: rc=0 int_plus_lint: 0 hit(s) in 7 file(s)
+PASS 6 int_plus_lint.py on 25 live files: rc=0 int_plus_lint: 0 hit(s) in 26 file(s)
+SOME FAIL

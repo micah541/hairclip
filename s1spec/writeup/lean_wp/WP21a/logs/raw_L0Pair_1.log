@@ -1,0 +1,96 @@
+== 2026-11-25T08:50:47-08:00 WP21a compile CWFlow/Hairclip/EI/L0Pair.lean run 1
+sha256_start 87f6ef2db699a1532e4b13bbe9d32faf5581cc556dbd6bd69afd419917a9c2ee
+CWFlow.Hairclip.EI.L0Pair	4135 modules	2875 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 CWFlow=6 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/EI/L0Pair.lean:55:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √(W x) * √(W x)
+in the target expression
+  |W x * h x * F x| = |h x| * √(W x) * (√(W x) * |F x|)
+
+a b : ℝ
+hab : a ≤ b
+W ρ h F G : ℝ → ℝ
+hWc : ContinuousOn W (Icc a b)
+hW : ∀ x ∈ Icc a b, 0 ≤ W x
+hρc : ContinuousOn ρ (Icc a b)
+hρ : ∀ x ∈ Icc a b, 0 ≤ ρ x
+hh : ContinuousOn h (Icc a b)
+hG : ContinuousOn G (Icc a b)
+hpt : ∀ x ∈ Icc a b, √(W x) * |F x| ≤ √(ρ x) * G x
+hi : IntervalIntegrable (fun x => W x * h x * F x) volume a b
+c1 : ContinuousOn (fun x => √(W x) * h x) (Icc a b)
+c2 : ContinuousOn (fun x => √(ρ x) * G x) (Icc a b)
+cs : ∫ (x : ℝ) in a..b, 1 * |√(W x) * h x * (√(ρ x) * G x)| ≤ wl2 W a b h * wl2 ρ a b G
+hr : IntervalIntegrable (fun x => 1 * |√(W x) * h x * (√(ρ x) * G x)|) volume a b
+x : ℝ
+hx : x ∈ Icc a b
+hWx : 0 ≤ W x
+⊢ |W x * h x * F x| = |h x| * √(W x) * (√(W x) * |F x|)
+CWFlow/Hairclip/EI/L0Pair.lean:51:70: error: unsolved goals
+case calc.step
+a b : ℝ
+hab : a ≤ b
+W ρ h F G : ℝ → ℝ
+hWc : ContinuousOn W (Icc a b)
+hW : ∀ x ∈ Icc a b, 0 ≤ W x
+hρc : ContinuousOn ρ (Icc a b)
+hρ : ∀ x ∈ Icc a b, 0 ≤ ρ x
+hh : ContinuousOn h (Icc a b)
+hG : ContinuousOn G (Icc a b)
+hpt : ∀ x ∈ Icc a b, √(W x) * |F x| ≤ √(ρ x) * G x
+hi : IntervalIntegrable (fun x => W x * h x * F x) volume a b
+c1 : ContinuousOn (fun x => √(W x) * h x) (Icc a b)
+c2 : ContinuousOn (fun x => √(ρ x) * G x) (Icc a b)
+cs : ∫ (x : ℝ) in a..b, 1 * |√(W x) * h x * (√(ρ x) * G x)| ≤ wl2 W a b h * wl2 ρ a b G
+hr : IntervalIntegrable (fun x => 1 * |√(W x) * h x * (√(ρ x) * G x)|) volume a b
+x : ℝ
+hx : x ∈ Icc a b
+hWx : 0 ≤ W x
+e : |W x * h x * F x| = |h x| * (√(W x) * (√(W x) * |F x|))
+h1 : √(W x) * |F x| ≤ √(ρ x) * |G x|
+h2 : √(W x) * (√(W x) * |F x|) ≤ √(W x) * (√(ρ x) * |G x|)
+h3 : |h x| * (√(W x) * (√(W x) * |F x|)) ≤ |h x| * (√(W x) * (√(ρ x) * |G x|))
+⊢ √(W x) * |h x| * (|√(ρ x)| * |G x|) ≤ √(W x) * |h x| * |√(ρ x) * G x|
+CWFlow/Hairclip/EI/L0Pair.lean:71:60: error: Function expected at
+  Ι
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  a
+
+Hint: The identifier `Ι` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/EI/L0Pair.lean:72:76: error: Function expected at
+  Ι
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  a
+CWFlow/Hairclip/EI/L0Pair.lean:74:12: error: Function expected at
+  Ι
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  a
+CWFlow/Hairclip/EI/L0Pair.lean:75:70: error: Function expected at
+  Ι
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  a
+CWFlow/Hairclip/EI/L0Pair.lean:77:91: error: Function expected at
+  Ι
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  a
+CWFlow/Hairclip/EI/L0Pair.lean:95:12: error(lean.unknownIdentifier): Unknown identifier `Ι`
+
+== CWFlow/Hairclip/EI/L0Pair.lean: rc=1 killed=False time=20s lowest_commit=1774MB
+sha256_end 87f6ef2db699a1532e4b13bbe9d32faf5581cc556dbd6bd69afd419917a9c2ee
+== 2026-11-25T08:51:08-08:00 done

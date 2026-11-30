@@ -1,0 +1,26 @@
+# 2026-11-28T17:25:07-08:00 compile CWFlow/Hairclip/U1P/Chart.lean sha256=58a8981426f1033523fd28aef76ff2c90b4e0e087d03767dcc1719452dfd8f60
+# lint: CWFlow.Hairclip.U1P.Chart	4172 modules	2897 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=25 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/U1P/Chart.lean:138:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Hairclip/U1P/Chart.lean:138:36: error: linarith failed to find a contradiction
+case inl.inl
+v : Set ℝ
+δ : ℝ
+h : Metric.thickening δ (Icc (-XS) XS) ⊆ v
+y : ℝ
+hy : y ∈ Ioo (-XS - δ) (XS + δ)
+h1 : y ≤ XS
+h2 : -XS ≤ y
+hc : δ ≤ 0
+⊢ False
+failed
+CWFlow/Hairclip/U1P/Chart.lean:196:105: error: unexpected identifier; expected '}'
+CWFlow/Hairclip/U1P/Chart.lean:196:9: error: Fields missing: `δ`, `ε_pos`, `eq`, `t_sm`, `lam_sm`, `xi_sm`, `α_sm`, `ode`, `V_open`, `V_sub`, `Icc_V`, `Γ_sm`, `W0_open`, `rect_W0`, `Θ_sm`, `𝒰_sm`, `W0_prop`, `𝒰_gsU`, `T_open`, `Icc_T`, `δ_pos`, `tube`
+
+== CWFlow/Hairclip/U1P/Chart.lean: rc=1 killed=False time=20s lowest_commit=14159MB
+# end 2026-11-28T17:25:28-08:00 source sha256 at end=58a8981426f1033523fd28aef76ff2c90b4e0e087d03767dcc1719452dfd8f60

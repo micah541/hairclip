@@ -1,0 +1,270 @@
+CWFlow/Hairclip/ModM/NlPairGReg.lean:61:67: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [vJ, dirv, Function.update]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ModM/NlPairGReg.lean:94:85: error: Invalid argument name `c` for function `ContDiffAt.clm_apply`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `𝕜`: c̵𝕜̲
+  • `E`: c̵E̲
+  • `F`: c̵F̲
+  • `G`: c̵G̲
+  • `x`: c̵x̲
+  • `n`: c̵n̲
+  • `f`: c̵f̲
+  • `g`: c̵g̲
+  • `hf`: c̵h̲f̲
+  • `hg`: c̵h̲g̲
+  • `m`: c̵m̲
+CWFlow/Hairclip/ModM/NlPairGReg.lean:92:67: error: unsolved goals
+i : Fin 5
+v : Fin 9 → ℝ
+hv : v ∈ Uset
+⊢ ContDiffAt ℝ ∞ (Gi i) v
+CWFlow/Hairclip/ModM/NlPairGReg.lean:113:63: error: No goals to be solved
+CWFlow/Hairclip/ModM/NlPairGReg.lean:114:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dF 2 ?k ?m ?p ?q ?U
+in the target expression
+  dF ((fun i => i) ⟨2, ⋯⟩) k m p q (maskU ((fun i => i) ⟨2, ⋯⟩) U) = dF ((fun i => i) ⟨2, ⋯⟩) k m p q U
+
+case «2»
+k m p q : ℝ
+U : Fin 5 → ℝ
+⊢ dF ((fun i => i) ⟨2, ⋯⟩) k m p q (maskU ((fun i => i) ⟨2, ⋯⟩) U) = dF ((fun i => i) ⟨2, ⋯⟩) k m p q U
+CWFlow/Hairclip/ModM/NlPairGReg.lean:115:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dF 3 ?k ?m ?p ?q ?U
+in the target expression
+  dF ((fun i => i) ⟨3, ⋯⟩) k m p q (maskU ((fun i => i) ⟨3, ⋯⟩) U) = dF ((fun i => i) ⟨3, ⋯⟩) k m p q U
+
+case «3»
+k m p q : ℝ
+U : Fin 5 → ℝ
+⊢ dF ((fun i => i) ⟨3, ⋯⟩) k m p q (maskU ((fun i => i) ⟨3, ⋯⟩) U) = dF ((fun i => i) ⟨3, ⋯⟩) k m p q U
+CWFlow/Hairclip/ModM/NlPairGReg.lean:116:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dF 4 ?k ?m ?p ?q ?U
+in the target expression
+  dF ((fun i => i) ⟨4, ⋯⟩) k m p q (maskU ((fun i => i) ⟨4, ⋯⟩) U) = dF ((fun i => i) ⟨4, ⋯⟩) k m p q U
+
+case «4»
+k m p q : ℝ
+U : Fin 5 → ℝ
+⊢ dF ((fun i => i) ⟨4, ⋯⟩) k m p q (maskU ((fun i => i) ⟨4, ⋯⟩) U) = dF ((fun i => i) ⟨4, ⋯⟩) k m p q U
+CWFlow/Hairclip/ModM/NlPairGReg.lean:148:38: error: unsolved goals
+S : Shrinker
+D : SlowData
+i : Fin 5
+α y : ℝ
+hy : y ∈ Oal S D α
+ha : alG (S.k y) (maskU i (aV D α y) 0) ≠ 0
+hz : zm (vJ (S.k y) (S.m y) (S.p y) (S.q y) (maskU i (aV D α y))) = vJ (S.k y) (S.m y) (S.p y) (S.q y) 0
+⊢ ¬1 - S.k y * maskU i (aV D α y) 0 = 0
+CWFlow/Hairclip/ModM/NlPairGReg.lean:140:54: error: unsolved goals
+S : Shrinker
+D : SlowData
+i : Fin 5
+α y : ℝ
+hy : y ∈ Oal S D α
+ha : alG (S.k y) (maskU i (aV D α y) 0) ≠ 0
+hz : zm (vJ (S.k y) (S.m y) (S.p y) (S.q y) (maskU i (aV D α y))) = vJ (S.k y) (S.m y) (S.p y) (S.q y) 0
+⊢ dF i (S.k y) (S.m y) (S.p y) (S.q y) (maskU i (aV D α y)) - dF i (S.k y) (S.m y) (S.p y) (S.q y) 0 =
+    dF i (S.k y) (S.m y) (S.p y) (S.q y) (maskU i (aV D α y)) -
+      (fderiv ℝ Fv (vJ (S.k y) (S.m y) (S.p y) (S.q y) 0)) (dirv i)
+CWFlow/Hairclip/ModM/NlPairGReg.lean:160:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.bd_smooth`:
+  hX
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hX in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairGReg.lean:163:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.mem_Ioo_of`:
+  hK
+  hX
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hK hX in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairGReg.lean:165:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.notB`:
+  hK
+  hX
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hK hX in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairGReg.lean:177:32: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Oal S D α \ ↑(Ebrk S B Bf)
+but is expected to have type
+  Icc 0 S.xChi1 ⊆ Oal S D ?m.115
+in the application
+  mem_Ioo_of S D hx
+CWFlow/Hairclip/ModM/NlPairGReg.lean:177:46: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Oal S D α \ ↑(Ebrk S B Bf)
+but is expected to have type
+  Icc 0 S.xChi1 ⊆ Oal S D ?m.118
+in the application
+  notB S D hx
+CWFlow/Hairclip/ModM/NlPairGReg.lean:183:13: error: don't know how to synthesize implicit argument `Bf`
+  @bd_slow S D B ?m.30 α hK hX hs D.psi3 D.psi3_contDiff (fun x hx hB => (hs.s5 x hx hB).left)
+    (Exists.intro M fun x hx hB => (hM x hx hB).left)
+context:
+S : Shrinker
+D : SlowData
+B Bf : Finset ℝ
+α : ℝ
+hK : Icc 0 S.xChi1 ⊆ Oal S D α
+hX : S.xChi1 ≤ 60
+hs : S5Reg D B
+M : ℝ
+hM : ∀ x ∈ Icc 0 60, x ∉ B → |iteratedDeriv 5 D.psi3 x| ≤ M ∧ |iteratedDeriv 5 D.h2 x| ≤ M
+⊢ Finset ℝ
+CWFlow/Hairclip/ModM/NlPairGReg.lean:183:7: error: failed to infer `have` declaration type
+CWFlow/Hairclip/ModM/NlPairGReg.lean:181:86: error: unsolved goals
+S : Shrinker
+D : SlowData
+B Bf : Finset ℝ
+α : ℝ
+hK : Icc 0 S.xChi1 ⊆ Oal S D α
+hX : S.xChi1 ≤ 60
+hs : S5Reg D B
+M : ℝ
+hM : ∀ x ∈ Icc 0 60, x ∉ B → |iteratedDeriv 5 D.psi3 x| ≤ M ∧ |iteratedDeriv 5 D.h2 x| ≤ M
+⊢ BD (Oal S D α) 0 S.xChi1 (Ebrk S B Bf) 5 (u0 D α)
+CWFlow/Hairclip/ModM/NlPairGReg.lean:198:35: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Oal S D α \ ↑(Ebrk S B Bf)
+but is expected to have type
+  Icc 0 S.xChi1 ⊆ Oal S D ?m.64
+in the application
+  mem_Ioo_of S D hx
+CWFlow/Hairclip/ModM/NlPairGReg.lean:198:49: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Oal S D α \ ↑(Ebrk S B Bf)
+but is expected to have type
+  Icc 0 S.xChi1 ⊆ Oal S D ?m.67
+in the application
+  notB S D hx
+CWFlow/Hairclip/ModM/NlPairGReg.lean:205:23: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Oal S D α \ ↑(Ebrk S B Bf)
+but is expected to have type
+  Icc 0 S.xChi1 ⊆ Oal S D ?m.60
+in the application
+  notB S D hx
+CWFlow/Hairclip/ModM/NlPairGReg.lean:210:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.contDiff_m`:
+  hK
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hK in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairGReg.lean:213:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.contDiff_q`:
+  hK
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hK in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairGReg.lean:217:13: error: don't know how to synthesize implicit argument `Bf`
+  @bd_chi S D B ?m.20 α hK hX
+context:
+S : Shrinker
+D : SlowData
+B Bf : Finset ℝ
+α : ℝ
+hK : Icc 0 S.xChi1 ⊆ Oal S D α
+hX : S.xChi1 ≤ 60
+hf : F3Reg D Bf
+h0 h1 h2 : ℝ
+hO : IsOpen (Oal S D α)
+⊢ Finset ℝ
+CWFlow/Hairclip/ModM/NlPairGReg.lean:217:7: error: failed to infer `have` declaration type
+CWFlow/Hairclip/ModM/NlPairGReg.lean:215:115: error: unsolved goals
+S : Shrinker
+D : SlowData
+B Bf : Finset ℝ
+α : ℝ
+hK : Icc 0 S.xChi1 ⊆ Oal S D α
+hX : S.xChi1 ≤ 60
+hf : F3Reg D Bf
+h0 h1 h2 : ℝ
+hO : IsOpen (Oal S D α)
+⊢ BD (Oal S D α) 0 S.xChi1 (Ebrk S B Bf) 4 (PsiH S D h0 h1 h2)
+CWFlow/Hairclip/ModM/NlPairGReg.lean:242:30: error: Application type mismatch: The argument
+  contDiff_m S
+has type
+  ∀ (D : SlowData) {α : ℝ}, Icc 0 S.xChi1 ⊆ Oal S D α → ContDiff ℝ ∞ S.m
+but is expected to have type
+  ContDiff ℝ ∞ ?m.1043
+in the application
+  bd_smooth S D hK hX (contDiff_m S)
+CWFlow/Hairclip/ModM/NlPairGReg.lean:244:30: error: Application type mismatch: The argument
+  contDiff_q S
+has type
+  ∀ (D : SlowData) {α : ℝ}, Icc 0 S.xChi1 ⊆ Oal S D α → ContDiff ℝ ∞ S.q
+but is expected to have type
+  ContDiff ℝ ∞ ?m.1053
+in the application
+  bd_smooth S D hK hX (contDiff_q S)
+CWFlow/Hairclip/ModM/NlPairGReg.lean:262:25: error(lean.invalidField): Invalid field `continuous`: The environment does not contain `Function.continuous`, so it is not possible to project the field `continuous` from an expression
+  contDiff_m S
+of type
+  ∀ (D : SlowData) {α : ℝ}, Icc 0 S.xChi1 ⊆ Oal S D α → ContDiff ℝ ∞ S.m
+CWFlow/Hairclip/ModM/NlPairGReg.lean:264:25: error(lean.invalidField): Invalid field `continuous`: The environment does not contain `Function.continuous`, so it is not possible to project the field `continuous` from an expression
+  contDiff_q S
+of type
+  ∀ (D : SlowData) {α : ℝ}, Icc 0 S.xChi1 ⊆ Oal S D α → ContDiff ℝ ∞ S.q
+CWFlow/Hairclip/ModM/NlPairGReg.lean:275:12: error: don't know how to synthesize implicit argument `E`
+  @bd_comp (Oal S D α) 0 S.xChi1 (Ebrk S B ?m.68) hO hK 9 Uset (jc S D i α)
+    (fun l => Continuous.continuousOn (cont_jc S D i l)) hU (↑i) (Gi i) (cd_Gi i) (bd_jc S D hK hX hs i)
+context:
+S : Shrinker
+D : SlowData
+B Bf : Finset ℝ
+α : ℝ
+hK : Icc 0 S.xChi1 ⊆ Oal S D α
+hX : S.xChi1 ≤ 60
+hs : S5Reg D B
+i : Fin 5
+hO : IsOpen (Oal S D α)
+hU : ∀ y ∈ Oal S D α, (fun l => jc S D i α l y) ∈ Uset
+⊢ Finset ℝ
+CWFlow/Hairclip/ModM/NlPairGReg.lean:276:5: error: don't know how to synthesize implicit argument `Bf`
+  @bd_jc S D B ?m.68 α hK hX hs i
+context:
+S : Shrinker
+D : SlowData
+B Bf : Finset ℝ
+α : ℝ
+hK : Icc 0 S.xChi1 ⊆ Oal S D α
+hX : S.xChi1 ≤ 60
+hs : S5Reg D B
+i : Fin 5
+hO : IsOpen (Oal S D α)
+hU : ∀ y ∈ Oal S D α, (fun l => jc S D i α l y) ∈ Uset
+⊢ Finset ℝ
+CWFlow/Hairclip/ModM/NlPairGReg.lean:275:7: error: failed to infer `have` declaration type
+CWFlow/Hairclip/ModM/NlPairGReg.lean:268:104: error: unsolved goals
+S : Shrinker
+D : SlowData
+B Bf : Finset ℝ
+α : ℝ
+hK : Icc 0 S.xChi1 ⊆ Oal S D α
+hX : S.xChi1 ≤ 60
+hs : S5Reg D B
+i : Fin 5
+hO : IsOpen (Oal S D α)
+hU : ∀ y ∈ Oal S D α, (fun l => jc S D i α l y) ∈ Uset
+⊢ BD (Oal S D α) 0 S.xChi1 (Ebrk S B Bf) (↑i) (dCf S D i α)
+'CWFlow.Hairclip.ModM.bd_g' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairGReg.lean:288:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.bd_g' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.bd_g' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/NlPairGReg.lean: rc=1 killed=False time=45s lowest_commit=14233MB

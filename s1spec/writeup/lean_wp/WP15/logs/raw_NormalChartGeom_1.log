@@ -1,0 +1,45 @@
+# 2026-11-24T19:36:24-08:00 compile CWFlow/Hairclip/NormalChartGeom.lean sha256=577b8c0d6cbb84416a5f07f4c3bc98e144d0c1ce1e27340a8100b1fda62309e2
+# lint: CWFlow.Hairclip.NormalChartGeom	4141 modules	2876 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=7 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/NormalChartGeom.lean:134:32: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+CWFlow/Hairclip/NormalChartGeom.lean:136:8: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+CWFlow/Hairclip/NormalChartGeom.lean:132:5: error: unsolved goals
+case fst
+S : Shrinker
+x n : ℝ
+h : alG (S.k x) n ≠ 0
+a b : ℝ
+e1 : ⟪S.T x, a • (↑(alG (S.k x) n) * S.T x) + b • S.nu x⟫ = a * alG (S.k x) n
+e2 : ⟪S.nu x, a • (↑(alG (S.k x) n) * S.T x) + b • S.nu x⟫ = b
+⊢ (alG (S.k x) n)⁻¹ * (a * alG (S.k x) n) = a
+CWFlow/Hairclip/NormalChartGeom.lean:149:32: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+CWFlow/Hairclip/NormalChartGeom.lean:151:8: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+CWFlow/Hairclip/NormalChartGeom.lean:153:65: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟪?y, S.nu x⟫
+in the target expression
+  ↑((alG (S.k x) n)⁻¹ * ⟪z, S.T x⟫) * (↑(alG (S.k x) n) * S.T x) + ↑⟪S.nu x, z⟫ * S.nu x =
+    ↑⟪z, S.T x⟫ * S.T x + ↑⟪z, Complex.I * S.T x⟫ * (Complex.I * S.T x)
+
+S : Shrinker
+x n : ℝ
+h : alG (S.k x) n ≠ 0
+z : ℂ
+⊢ ↑((alG (S.k x) n)⁻¹ * ⟪z, S.T x⟫) * (↑(alG (S.k x) n) * S.T x) + ↑⟪S.nu x, z⟫ * S.nu x =
+    ↑⟪z, S.T x⟫ * S.T x + ↑⟪z, Complex.I * S.T x⟫ * (Complex.I * S.T x)
+CWFlow/Hairclip/NormalChartGeom.lean:146:20: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+== CWFlow/Hairclip/NormalChartGeom.lean: rc=1 killed=False time=20s lowest_commit=2092MB
+# end 2026-11-24T19:36:44-08:00 source sha256 at end=577b8c0d6cbb84416a5f07f4c3bc98e144d0c1ce1e27340a8100b1fda62309e2

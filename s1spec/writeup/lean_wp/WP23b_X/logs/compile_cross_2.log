@@ -1,0 +1,11 @@
+def CWFlow.Hairclip.Step3.SA.D1.Asm2.CrossSpec2 : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+  ((SAHypT S D B τ' N2) →
+    ((B.τ₁ < τ') →
+      (∀ τ ∈ (Icc B.τ₁ τ'),
+        ((xterm2 B τ' τ) ≤
+          ((((abar / 14) * (∫ (s : ℝ) in lo..hi, ((wA s) * ((zJ B τ' τ 2 s) ^ 2)))) +
+              (KX2 * (∫ (s : ℝ) in lo..l28, ((wA s) * ((zJ B τ' τ 2 s) ^ 2))))) +
+            (KX1 * (∫ (s : ℝ) in lo..l28, ((wA s) * ((zJ B τ' τ 1 s) ^ 2)))))))))
+
+== CWFlow/Hairclip/SAD1/PW2Cross.lean: rc=0 killed=False time=20s lowest_commit=14361MB

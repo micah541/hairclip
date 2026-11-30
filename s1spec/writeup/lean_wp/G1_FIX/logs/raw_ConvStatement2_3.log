@@ -1,0 +1,57 @@
+== 2026-11-27T01:10:48-08:00 SAD1/ConvStatement2.lean run 3
+sha256 start a641a7830bf847068fdda12f8507aaf28b265bfd41c402d8b11c0cac830ce956
+CWFlow.Hairclip.SAD1.ConvStatement2	4166 modules	2887 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=18 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+def CWFlow.Hairclip.Step3.SA.D1.Conv.ConvCoreStatement : Prop :=
+∀ (c ct ρ b22 b32 b33 : ℝ) (dWv : (ℕ → ℝ)) (X : ((Fin 4) → ℝ)) (k : (Fin 4)) (F : (ℝ → ℝ)) (tab G : (ℕ → ℝ)) (η : ℝ)
+  (z w d : (ℝ → ℝ)) (W : ChartW),
+  ((xIR0 ≤ (13 + c)) →
+    (((29 + c) ≤ xOR1) →
+      ((∀ y ∈ (Icc 14 28), (0 ≤ (F y))) →
+        ((ContinuousOn F (Icc 14 28)) →
+          ((∀ y ∈ (Icc 14 28), (∀ m ≤ ↑k, ((((F y) * (y ^ ((2 * ↑m) - 1))) / (wW (y + ct))) ≤ (tab m)))) →
+            ((∀ i ≤ ↑k,
+                (∀ σ ∈ (Icc (14 - ws19) (28 + ws19)),
+                  (|((sDer i (fun σ' => (Step3.zeta (σ' + c))⁻¹) (log σ)) - (if (i = 0) then 1 else 0))| ≤ (G i)))) →
+              ((∀ y ∈ (Icc 14 28), (∃ σ ∈ (Icc (14 - ws19) (28 + ws19)), ((W.Y σ) = y))) →
+                ((∀ σ ∈ (Icc (14 - ws19) (28 + ws19)),
+                    ((HasDerivAt W.Y (W.dY σ) σ) ∧
+                      ((0 < (W.dY σ)) ∧
+                        ((ChartIdC c z w d W σ) ∧
+                          ((∀ m ≤ ↑k,
+                              (((((W.dY σ) * ((σ / (W.Y σ)) ^ (2 * m))) * (wW ((W.Y σ) + ct))) / (wW (σ + c))) ≤
+                                (1 + ρ))) ∧
+                            ((|(W.β22 σ)| ≤ b22) ∧ ((|(W.β32 σ)| ≤ b32) ∧ (|(W.β33 σ)| ≤ b33)))))))) →
+                  ((IntervalIntegrable (fun σ => ((wW (σ + c)) * ((W.χ k σ) ^ 2))) volume (14 - ws19) (28 + ws19)) →
+                    (((∫ (σ : ℝ) in (14 - ws19)..(28 + ws19), ((wW (σ + c)) * ((W.χ k σ) ^ 2))) ≤ (X k)) →
+                      ((ContDiffOn ℝ 3 d (Ioo 13 29)) →
+                        ((∀ m ≤ ↑k,
+                            ((∫ (σ : ℝ) in (14 - ws19)..(28 + ws19), ((wW (σ + c)) * ((iteratedDeriv m d σ) ^ 2))) ≤
+                              (dWv m))) →
+                          ((ContDiffOn ℝ 4 w (Icc xIR0 xOR1)) →
+                            ((0 < η) →
+                              ((∫ (s : ℝ) in (log 14)..(log 28), ((F (rexp s)) * ((sDer (↑k) z s) ^ 2))) ≤
+                                (((1 + η) * (convWg ρ b22 b32 b33 tab (fun m => (VSq w m)) G ↑k)) +
+                                  ((1 + η⁻¹) * (convDg ρ dWv X tab k))))))))))))))))))
+def CWFlow.Hairclip.Step3.SA.D1.Conv.ConvRampStatement2 : Prop :=
+∀ (D : SlowData) (B : BSData) (τ : ℝ) (k : (Fin 4)) (F : (ℝ → ℝ)) (tab G : (ℕ → ℝ)) (η : ℝ),
+  ((∀ y ∈ (Icc 14 28), (0 ≤ (F y))) →
+    ((ContinuousOn F (Icc 14 28)) →
+      ((∀ y ∈ (Icc 14 28), (∀ m ≤ ↑k, ((((F y) * (y ^ ((2 * ↑m) - 1))) / (wW (y + yShift))) ≤ (tab m)))) →
+        ((∀ i ≤ 3,
+            (∀ σ ∈ (Icc (14 - ws19) (28 + ws19)),
+              (|((sDer i (fun σ' => (Step3.zeta (σ' + yShift))⁻¹) (log σ)) - (if (i = 0) then 1 else 0))| ≤ (G i)))) →
+          ((RampChartI D B τ) →
+            ((DProfFacts D) →
+              ((|(B.alpha τ)| ≤ alpha1) →
+                ((ContDiffOn ℝ 4 (B.w D τ) (Icc xIR0 xOR1)) →
+                  ((0 < η) →
+                    ((∫ (s : ℝ) in (log 14)..(log 28), ((F (rexp s)) * ((sDer (↑k) (B.vA τ) s) ^ 2))) ≤
+                      (((1 + η) * (convW tab (fun m => (VSq (B.w D τ) m)) G ↑k)) +
+                        ((1 + η⁻¹) * (convD tab k)))))))))))))
+
+== CWFlow/Hairclip/SAD1/ConvStatement2.lean: rc=0 killed=False time=20s lowest_commit=14501MB
+rc=0
+sha256 end a641a7830bf847068fdda12f8507aaf28b265bfd41c402d8b11c0cac830ce956

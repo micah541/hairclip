@@ -1,0 +1,58 @@
+== 2026-11-27T10:26:05-08:00 SAD1/PW1L4Gen.lean run C3
+sha256 start 4279920d9843936158d755267cd747f988e14dd4e1f3104aa256e706797a5f3e
+CWFlow.Hairclip.SAD1.PW1L4Gen	4217 modules	2941 MB total	mathlib=1655 core=1062 CWFlow=72 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW1L4Gen.lean:66:30: error: unsolved goals
+a b : ℝ
+φ φd z1 z2 z3 m k1 k2 W : ℝ → ℝ
+hab : a ≤ b
+hφd : ∀ s ∈ Ioo a b, HasDerivAt φ (φd s) s
+hφc : ContinuousOn φ (Icc a b)
+hφdc : ContinuousOn φd (Icc a b)
+hφ0 : ∀ (s : ℝ), 0 ≤ φ s
+hφa : φ a = 0
+hφb : φ b = 0
+hz1c : ContinuousOn z1 (Icc a b)
+hz2c : ContinuousOn z2 (Icc a b)
+hz3c : ContinuousOn z3 (Icc a b)
+hz1d : ∀ s ∈ Ioo a b, HasDerivAt z1 (z2 s) s
+hz2d : ∀ s ∈ Ioo a b, HasDerivAt z2 (z3 s) s
+hm : ∀ s ∈ Ioo a b, |z1 s| ≤ m s
+hm0 : ∀ (s : ℝ), 0 ≤ m s
+hk : ∀ s ∈ Ioo a b, |φd s| ≤ √(φ s) * (k1 s + k2 s)
+hk1 : ∀ (s : ℝ), 0 ≤ k1 s
+hk2 : ∀ (s : ℝ), 0 ≤ k2 s
+hW0 : ∀ (s : ℝ), 0 ≤ W s
+i1 : IntervalIntegrable (fun s => φ s * m s ^ 2 * z3 s ^ 2) volume a b
+i2 : IntervalIntegrable (fun s => φ s * m s * z2 s ^ 2 * |z3 s|) volume a b
+i3 : IntervalIntegrable (fun s => k1 s ^ 2 * m s ^ 2 * z2 s ^ 2) volume a b
+i4 : IntervalIntegrable (fun s => √(φ s) * k1 s * m s * |z2 s| ^ 3) volume a b
+i5 : IntervalIntegrable (fun s => k2 s ^ 2 * m s ^ 2 * z2 s ^ 2) volume a b
+i6 : IntervalIntegrable (fun s => √(φ s) * k2 s * m s * |z2 s| ^ 3) volume a b
+i7 : IntervalIntegrable (fun s => φ s * W s ^ 2 * z2 s ^ 2) volume a b
+i8 : IntervalIntegrable (fun s => φ s * W s * |z2 s| ^ 3) volume a b
+sq : ∀ (s : ℝ), √(φ s) * √(φ s) = φ s
+sqp : ∀ (s : ℝ), √(φ s) ^ 2 = φ s
+cF' : ContinuousOn (fun s => φd s * z1 s * z2 s ^ 3 + φ s * z2 s ^ 4 + 3 * φ s * z1 s * z2 s ^ 2 * z3 s) (Icc a b)
+s : ℝ
+hs : s ∈ Ioo a b
+this : HasDerivAt (φ * z1 * z2 ^ 3) ((φd s * z1 s + φ s * z2 s) * (z2 ^ 3) s + (φ * z1) s * (3 * z2 s ^ 2 * z3 s)) s
+⊢ φd s * z1 s * (z2 ^ 3) s + φ s * z2 s * (z2 ^ 3) s + z2 s ^ 2 * (φ * z1) s * z3 s * 3 =
+    φd s * z1 s * z2 s ^ 3 + z1 s * φ s * z2 s ^ 2 * z3 s * 3 + φ s * z2 s ^ 4
+'CWFlow.Hairclip.Step3.SA.D1.PW1.l4_gen' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW1L4Gen.lean:180:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW1.l4_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW1.l4_gen' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW1L4Gen.lean: rc=1 killed=False time=25s lowest_commit=14875MB
+rc=0
+sha256 end 4279920d9843936158d755267cd747f988e14dd4e1f3104aa256e706797a5f3e

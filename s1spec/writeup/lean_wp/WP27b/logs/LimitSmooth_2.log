@@ -1,0 +1,25 @@
+def CWFlow.Hairclip.P3.P3_limit_exists_statement : Prop :=
+∀ (a b t0 T Sg K E : ℝ) (h : ((ℝ × ℝ) → ℝ)),
+  ((P3Hyp a b t0 T Sg K E h) →
+    (∀ (c d : ℝ),
+      ((a < c) →
+        ((c ≤ d) →
+          ((d < b) →
+            (∃ g,
+              ((∀ (j : ℕ), (TendstoUniformlyOn (fun t x => (dxk a b h j t x)) (g j) (𝓝[<] T) (Icc c d))) ∧
+                ((∀ (j : ℕ), (∀ x ∈ (Icc c d), (HasDerivAt (g j) (g (j + 1) x) x))) ∧
+                  ((ContDiffOn ℝ ∞ (g 0) (Icc c d)) ∧
+                    (∀ (j : ℕ), (∀ x ∈ (Icc c d), ((iteratedDeriv j (g 0) x) = (g j x)))))))))))))
+def CWFlow.Hairclip.P3.P3_limit_smooth_statement : Prop :=
+∀ (a b t0 T Sg K E : ℝ) (h : ((ℝ × ℝ) → ℝ)),
+  ((P3Hyp a b t0 T Sg K E h) →
+    (∀ (c d : ℝ),
+      ((a < c) →
+        ((c < d) →
+          ((d < b) →
+            (∀ (G : (ℕ → (ℝ → ℝ))),
+              ((∀ (j : ℕ), (TendstoUniformlyOn (fun t x => (dxk a b h j t x)) (G j) (𝓝[<] T) (Icc c d))) →
+                ((ContDiffOn ℝ ∞ (G 0) (Icc c d)) ∧
+                  (∀ (j : ℕ), (∀ x ∈ (Icc c d), ((iteratedDerivWithin j (G 0) (Icc c d) x) = (G j x))))))))))))
+
+== CWFlow/Hairclip/P3/LimitSmooth.lean: rc=0 killed=False time=20s lowest_commit=14700MB

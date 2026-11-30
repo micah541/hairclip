@@ -1,0 +1,138 @@
+CWFlow/Hairclip/ModM/NlPairQRA.lean:80:2: error: `simp` made no progress
+CWFlow/Hairclip/ModM/NlPairQRA.lean:108:46: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/ModM/NlPairQRA.lean:142:73: error: unsolved goals
+S : Shrinker
+D : SlowData
+α x z0 z1 : ℝ
+a0 : shift3 (aV D α x) z0 z1 1 0 = aV D α x 0 + z0
+a1 : shift3 (aV D α x) z0 z1 1 1 = aV D α x 1 + z1
+a2 : shift3 (aV D α x) z0 z1 1 2 = aV D α x 2 + 1
+b0 : shift3 (aV D α x) z0 z1 0 0 = aV D α x 0 + z0
+b1 : shift3 (aV D α x) z0 z1 0 1 = aV D α x 1 + z1
+b2 : shift3 (aV D α x) z0 z1 0 2 = aV D α x 2 + 0
+⊢ Cof c010 (S.k x) (S.m x) (S.p x) (S.q x) (aV D α x 0 + z0) (aV D α x 1 + z1) +
+          Cof c110 (S.k x) (S.m x) (S.p x) (S.q x) (aV D α x 0 + z0) (aV D α x 1 + z1) +
+        Cof c110 (S.k x) (S.m x) (S.p x) (S.q x) (aV D α x 0 + z0) (aV D α x 1 + z1) * aV D α x 2 -
+      dF 3 (S.k x) (S.m x) (S.p x) (S.q x) (shift3 (aV D α x) z0 z1 0) =
+    Cof c110 (S.k x) (S.m x) (S.p x) (S.q x) (aV D α x 0 + z0) (aV D α x 1 + z1)
+CWFlow/Hairclip/ModM/NlPairQRA.lean:147:33: warning: This simp argument is unused:
+  b0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cU, cS, a0, a1, a2, b1, b2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ModM/NlPairQRA.lean:147:37: warning: This simp argument is unused:
+  b1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cU, cS, a0, a1, a2, b0, b2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ModM/NlPairQRA.lean:147:41: warning: This simp argument is unused:
+  b2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cU, cS, a0, a1, a2, b0, b1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ModM/NlPairQRA.lean:180:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv ((fun y => AF S D Ψ α y z0 z1 * t) + fun y => BF S D Ψ α y z0 z1 * ?m.382) x
+in the target expression
+  deriv (fun y => AF S D Ψ α y z0 z1 * t + BF S D Ψ α y z0 z1 * (t ^ 2 / 2)) x +
+        deriv (fun s => AF S D Ψ α x s z1 * t + BF S D Ψ α x s z1 * (t ^ 2 / 2)) z0 * z1 +
+      deriv (fun r => AF S D Ψ α x z0 r * t + BF S D Ψ α x z0 r * (t ^ 2 / 2)) z1 * t =
+    (deriv (fun y => AF S D Ψ α y z0 z1) x + z1 * deriv (fun s => AF S D Ψ α x s z1) z0) * t +
+        (deriv (fun y => BF S D Ψ α y z0 z1) x / 2 + z1 * (deriv (fun s => BF S D Ψ α x s z1) z0 / 2) +
+            deriv (fun r => AF S D Ψ α x z0 r) z1) *
+          t ^ 2 +
+      deriv (fun r => BF S D Ψ α x z0 r) z1 / 2 * t ^ 3
+
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+α x z0 z1 : ℝ
+hAy : DifferentiableAt ℝ (fun y => AF S D Ψ α y z0 z1) x
+hBy : DifferentiableAt ℝ (fun y => BF S D Ψ α y z0 z1) x
+hA0 : DifferentiableAt ℝ (fun s => AF S D Ψ α x s z1) z0
+hB0 : DifferentiableAt ℝ (fun s => BF S D Ψ α x s z1) z0
+hA1 : DifferentiableAt ℝ (fun r => AF S D Ψ α x z0 r) z1
+hB1 : DifferentiableAt ℝ (fun r => BF S D Ψ α x z0 r) z1
+t : ℝ
+ey : (fun y => Pq S D Ψ α y z0 z1 t) = fun y => AF S D Ψ α y z0 z1 * t + BF S D Ψ α y z0 z1 * (t ^ 2 / 2)
+e0 : (fun s => Pq S D Ψ α x s z1 t) = fun s => AF S D Ψ α x s z1 * t + BF S D Ψ α x s z1 * (t ^ 2 / 2)
+e1 : (fun r => Pq S D Ψ α x z0 r t) = fun r => AF S D Ψ α x z0 r * t + BF S D Ψ α x z0 r * (t ^ 2 / 2)
+⊢ deriv (fun y => AF S D Ψ α y z0 z1 * t + BF S D Ψ α y z0 z1 * (t ^ 2 / 2)) x +
+        deriv (fun s => AF S D Ψ α x s z1 * t + BF S D Ψ α x s z1 * (t ^ 2 / 2)) z0 * z1 +
+      deriv (fun r => AF S D Ψ α x z0 r * t + BF S D Ψ α x z0 r * (t ^ 2 / 2)) z1 * t =
+    (deriv (fun y => AF S D Ψ α y z0 z1) x + z1 * deriv (fun s => AF S D Ψ α x s z1) z0) * t +
+        (deriv (fun y => BF S D Ψ α y z0 z1) x / 2 + z1 * (deriv (fun s => BF S D Ψ α x s z1) z0 / 2) +
+            deriv (fun r => AF S D Ψ α x z0 r) z1) *
+          t ^ 2 +
+      deriv (fun r => BF S D Ψ α x z0 r) z1 / 2 * t ^ 3
+CWFlow/Hairclip/ModM/NlPairQRA.lean:193:26: error: `simp` made no progress
+CWFlow/Hairclip/ModM/NlPairQRA.lean:197:2: error: `field_simp` made no progress on the goal
+CWFlow/Hairclip/ModM/NlPairQRA.lean:207:26: error: `simp` made no progress
+CWFlow/Hairclip/ModM/NlPairQRA.lean:211:2: error: `field_simp` made no progress on the goal
+CWFlow/Hairclip/ModM/NlPairQRA.lean:224:4: error: No goals to be solved
+CWFlow/Hairclip/ModM/NlPairQRA.lean:232:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv
+    (fun x => Ψ y * (-fun t => (EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + t))⁻¹ ^ 2) x - Ψ y * dFX S 4 y (aV D α y)) r
+in the target expression
+  deriv (fun t => Ψ y * -(EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + t))⁻¹ ^ 2 - Ψ y * dFX S 4 y (aV D α y)) r =
+    Ψ y * (4 * (aV D α y 1 + r) * (EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + r))⁻¹ ^ 3)
+
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+α y s r : ℝ
+hal : alG (S.k y) (aV D α y 0 + s) ≠ 0
+hY :
+  ∀ (t : ℝ), YD4 S D Ψ α y s t = Ψ y * (-(EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + t))⁻¹ ^ 2 - dFX S 4 y (aV D α y))
+e :
+  (fun t => YD4 S D Ψ α y s t) = fun t =>
+    Ψ y * -(EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + t))⁻¹ ^ 2 - Ψ y * dFX S 4 y (aV D α y)
+h :
+  HasDerivAt
+    (fun x => Ψ y * (-fun t => (EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + t))⁻¹ ^ 2) x - Ψ y * dFX S 4 y (aV D α y))
+    (Ψ y * - -(4 * (aV D α y 1 + r) * (EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + r))⁻¹ ^ 3)) r
+⊢ deriv (fun t => Ψ y * -(EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + t))⁻¹ ^ 2 - Ψ y * dFX S 4 y (aV D α y)) r =
+    Ψ y * (4 * (aV D α y 1 + r) * (EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + r))⁻¹ ^ 3)
+CWFlow/Hairclip/ModM/NlPairQRA.lean:238:91: error: unsolved goals
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+α y s r : ℝ
+hal : alG (S.k y) (aV D α y 0 + s) ≠ 0
+hY :
+  ∀ (t : ℝ), YD4 S D Ψ α y s t = Ψ y * (-(EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + t))⁻¹ ^ 2 - dFX S 4 y (aV D α y))
+hd :
+  deriv (fun t => YD4 S D Ψ α y s t) r =
+    Ψ y * (4 * (aV D α y 1 + r) * (EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + r))⁻¹ ^ 3)
+h3 : D3f S D α y s r 1 - D3f S D α y s r 0 = cS S D c110 α y s r
+e3 : Ψ y * D3f S D α y s r 1 - Ψ y * D3f S D α y s r 0 = Ψ y * cS S D c110 α y s r
+⊢ 10 * (EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + r))⁻¹ ^ 3 * (aV D α y 1 + r) =
+    10 * ((EJq (S.k y) (aV D α y 0 + s) (aV D α y 1 + r))⁻¹ ^ 3 * (aV D α y 1 + r))
+'CWFlow.Hairclip.ModM.cubic_cancel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairQRA.lean:283:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.cubic_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.cubic_cancel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.ModM.Pex_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairQRA.lean:286:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.Pex_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.Pex_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.ModM.dF2_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairQRA.lean:289:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.dF2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.dF2_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/NlPairQRA.lean: rc=1 killed=False time=20s lowest_commit=14257MB

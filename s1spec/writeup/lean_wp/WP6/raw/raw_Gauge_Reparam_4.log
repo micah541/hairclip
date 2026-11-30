@@ -1,0 +1,33 @@
+# 2026-11-24T18:46:12-08:00 compile CWFlow/Hairclip/Gauge/Reparam.lean sha256=827970d820d090d4c65a81ee832070658c995b591e1863bafabd5a29d9ac0156
+# lint: CWFlow.Hairclip.Gauge.Reparam	4132 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/Gauge/Reparam.lean:99:4: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  Complex.addCommGroup = Complex.instNormedAddCommGroup.toAddCommGroup
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.39} {β : α → Sort ?u.38} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e'_4
+k : ℝ → ℝ
+y : ℝ
+hk : DifferentiableAt ℝ k y
+h : HasDerivAt ((fun y => ↑(id y)) + fun y => Complex.I * ↑(k y)) (↑1 + Complex.I * ↑(deriv k y)) y
+⊢ Complex.addCommGroup = Complex.instNormedAddCommGroup.toAddCommGroup
+CWFlow/Hairclip/Gauge/Reparam.lean:96:75: error: unsolved goals
+case e'_8
+k : ℝ → ℝ
+y : ℝ
+hk : DifferentiableAt ℝ k y
+h : HasDerivAt ((fun y => ↑(id y)) + fun y => Complex.I * ↑(k y)) (↑1 + Complex.I * ↑(deriv k y)) y
+⊢ graphCurve k = (fun y => ↑(id y)) + fun y => Complex.I * ↑(k y)
+
+case e'_9
+k : ℝ → ℝ
+y : ℝ
+hk : DifferentiableAt ℝ k y
+h : HasDerivAt ((fun y => ↑(id y)) + fun y => Complex.I * ↑(k y)) (↑1 + Complex.I * ↑(deriv k y)) y
+⊢ 1 + Complex.I * ↑(deriv k y) = ↑1 + Complex.I * ↑(deriv k y)
+
+== CWFlow/Hairclip/Gauge/Reparam.lean: rc=1 killed=False time=20s lowest_commit=2380MB
+# end 2026-11-24T18:46:32-08:00 source sha256 at end=827970d820d090d4c65a81ee832070658c995b591e1863bafabd5a29d9ac0156

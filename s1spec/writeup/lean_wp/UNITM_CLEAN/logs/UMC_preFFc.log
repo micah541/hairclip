@@ -1,0 +1,562 @@
+"@@MARK CWFlow.Hairclip.ModM.FFc.chi_mem01" : String
+@CWFlow.Hairclip.ModM.FFc.chi_mem01 : ∀ {S : CWFlow.Hairclip.Shrinker} (x : ℝ), 0 ≤ S.chi x ∧ S.chi x ≤ 1
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.chi_mem01" : String
+@CWFlow.Hairclip.ModM.FFc.chi_mem01 : ∀ {S : CWFlow.Hairclip.Shrinker} (x : Real),
+  And
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (CWFlow.Hairclip.Shrinker.chi S x))
+    (@LE.le.{0} Real Real.instLE (CWFlow.Hairclip.Shrinker.chi S x)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+"@@MARK CWFlow.Hairclip.ModM.FFc.cont_dpsi3" : String
+@CWFlow.Hairclip.ModM.FFc.cont_dpsi3 : ∀ {D : CWFlow.Hairclip.Step3.SlowData}, Continuous (deriv D.psi3)
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.cont_dpsi3" : String
+@CWFlow.Hairclip.ModM.FFc.cont_dpsi3 : ∀ {D : CWFlow.Hairclip.Step3.SlowData},
+  @Continuous.{0, 0} Real Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@deriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+      Real.instAddCommGroup
+      (@Semiring.toModule.{0} Real
+        (@DivisionSemiring.toSemiring.{0} Real
+          (@Semifield.toDivisionSemiring.{0} Real
+            (@Field.toSemifield.{0} Real
+              (@NormedField.toField.{0} Real
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (CWFlow.Hairclip.Step3.SlowData.psi3 D))
+"@@MARK CWFlow.Hairclip.ModM.FFc.cont_dh2" : String
+@CWFlow.Hairclip.ModM.FFc.cont_dh2 : ∀ {D : CWFlow.Hairclip.Step3.SlowData}, Continuous (deriv D.h2)
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.cont_dh2" : String
+@CWFlow.Hairclip.ModM.FFc.cont_dh2 : ∀ {D : CWFlow.Hairclip.Step3.SlowData},
+  @Continuous.{0, 0} Real Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@deriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+      Real.instAddCommGroup
+      (@Semiring.toModule.{0} Real
+        (@DivisionSemiring.toSemiring.{0} Real
+          (@Semifield.toDivisionSemiring.{0} Real
+            (@Field.toSemifield.{0} Real
+              (@NormedField.toField.{0} Real
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (CWFlow.Hairclip.Step3.SlowData.h2 D))
+"@@MARK CWFlow.Hairclip.ModM.FFc.deriv_u0_eq" : String
+@CWFlow.Hairclip.ModM.FFc.deriv_u0_eq : ∀ {D : CWFlow.Hairclip.Step3.SlowData} (α x : ℝ),
+  deriv (CWFlow.Hairclip.Step3.u0 D α) x = α * deriv D.psi3 x + α ^ 2 * deriv D.h2 x
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.deriv_u0_eq" : String
+@CWFlow.Hairclip.ModM.FFc.deriv_u0_eq : ∀ {D : CWFlow.Hairclip.Step3.SlowData} (α x : Real),
+  @Eq.{1} Real
+    (@deriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+      Real.instAddCommGroup
+      (@Semiring.toModule.{0} Real
+        (@DivisionSemiring.toSemiring.{0} Real
+          (@Semifield.toDivisionSemiring.{0} Real
+            (@Field.toSemifield.{0} Real
+              (@NormedField.toField.{0} Real
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (CWFlow.Hairclip.Step3.u0 D α) x)
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) α
+        (@deriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+          Real.instAddCommGroup
+          (@Semiring.toModule.{0} Real
+            (@DivisionSemiring.toSemiring.{0} Real
+              (@Semifield.toDivisionSemiring.{0} Real
+                (@Field.toSemifield.{0} Real
+                  (@NormedField.toField.{0} Real
+                    (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (CWFlow.Hairclip.Step3.SlowData.psi3 D) x))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@HPow.hPow.{0, 0, 0} Real Nat Real
+          (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) α
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@deriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+          Real.instAddCommGroup
+          (@Semiring.toModule.{0} Real
+            (@DivisionSemiring.toSemiring.{0} Real
+              (@Semifield.toDivisionSemiring.{0} Real
+                (@Field.toSemifield.{0} Real
+                  (@NormedField.toField.{0} Real
+                    (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+          (@UniformSpace.toTopologicalSpace.{0} Real
+            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+          (CWFlow.Hairclip.Step3.SlowData.h2 D) x)))
+"@@MARK CWFlow.Hairclip.ModM.FFc.cont_du0" : String
+@CWFlow.Hairclip.ModM.FFc.cont_du0 : ∀ {D : CWFlow.Hairclip.Step3.SlowData} (α : ℝ),
+  Continuous (deriv (CWFlow.Hairclip.Step3.u0 D α))
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.cont_du0" : String
+@CWFlow.Hairclip.ModM.FFc.cont_du0 : ∀ {D : CWFlow.Hairclip.Step3.SlowData} (α : Real),
+  @Continuous.{0, 0} Real Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@deriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+      Real.instAddCommGroup
+      (@Semiring.toModule.{0} Real
+        (@DivisionSemiring.toSemiring.{0} Real
+          (@Semifield.toDivisionSemiring.{0} Real
+            (@Field.toSemifield.{0} Real
+              (@NormedField.toField.{0} Real
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (CWFlow.Hairclip.Step3.u0 D α))
+"@@MARK CWFlow.Hairclip.ModM.FFc.cont_u0'" : String
+@CWFlow.Hairclip.ModM.FFc.cont_u0' : ∀ {D : CWFlow.Hairclip.Step3.SlowData} (α : ℝ),
+  Continuous (CWFlow.Hairclip.Step3.u0 D α)
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.cont_u0'" : String
+@CWFlow.Hairclip.ModM.FFc.cont_u0' : ∀ {D : CWFlow.Hairclip.Step3.SlowData} (α : Real),
+  @Continuous.{0, 0} Real Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (CWFlow.Hairclip.Step3.u0 D α)
+"@@MARK CWFlow.Hairclip.ModM.FFc.abs_lin_le" : String
+@CWFlow.Hairclip.ModM.FFc.abs_lin_le : ∀ {α a b : ℝ}, |α| ≤ 1e-3 → |α * a + α ^ 2 * b| ≤ |α| * (|a| + 1e-3 * |b|)
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.abs_lin_le" : String
+@CWFlow.Hairclip.ModM.FFc.abs_lin_le : ∀ {α a b : Real}
+  (hα :
+    @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup α)
+      (@OfScientific.ofScientific.{0} Real (@NNRatCast.toOfScientific.{0} Real Real.instNNRatCast) (nat_lit 1) Bool.true
+        (nat_lit 3))),
+  @LE.le.{0} Real Real.instLE
+    (@abs.{0} Real Real.lattice Real.instAddGroup
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) α a)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) α
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          b)))
+    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (@abs.{0} Real Real.lattice Real.instAddGroup α)
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (@abs.{0} Real Real.lattice Real.instAddGroup a)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@OfScientific.ofScientific.{0} Real (@NNRatCast.toOfScientific.{0} Real Real.instNNRatCast) (nat_lit 1)
+            Bool.true (nat_lit 3))
+          (@abs.{0} Real Real.lattice Real.instAddGroup b))))
+"@@MARK CWFlow.Hairclip.ModM.FFc.abs_lin_le'" : String
+@CWFlow.Hairclip.ModM.FFc.abs_lin_le' : ∀ {α a b : ℝ}, |α| ≤ 1e-3 → |α * a + α ^ 2 * b| ≤ 1e-3 * |a| + 1e-6 * |b|
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.abs_lin_le'" : String
+@CWFlow.Hairclip.ModM.FFc.abs_lin_le' : ∀ {α a b : Real}
+  (hα :
+    @LE.le.{0} Real Real.instLE (@abs.{0} Real Real.lattice Real.instAddGroup α)
+      (@OfScientific.ofScientific.{0} Real (@NNRatCast.toOfScientific.{0} Real Real.instNNRatCast) (nat_lit 1) Bool.true
+        (nat_lit 3))),
+  @LE.le.{0} Real Real.instLE
+    (@abs.{0} Real Real.lattice Real.instAddGroup
+      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) α a)
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) α
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          b)))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfScientific.ofScientific.{0} Real (@NNRatCast.toOfScientific.{0} Real Real.instNNRatCast) (nat_lit 1)
+          Bool.true (nat_lit 3))
+        (@abs.{0} Real Real.lattice Real.instAddGroup a))
+      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+        (@OfScientific.ofScientific.{0} Real (@NNRatCast.toOfScientific.{0} Real Real.instNNRatCast) (nat_lit 1)
+          Bool.true (nat_lit 6))
+        (@abs.{0} Real Real.lattice Real.instAddGroup b)))
+"@@MARK CWFlow.Hairclip.ModM.FFc.alG_ge" : String
+@CWFlow.Hairclip.ModM.FFc.alG_ge : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.Step3.SlowData}
+  {C : CWFlow.Hairclip.ModM.ModC},
+  CWFlow.Hairclip.ModM.NumModFF S D C →
+    ∀ {α : ℝ} {w : ℝ → ℝ},
+      CWFlow.Hairclip.ModM.EBox S α w →
+        ∀ {x : ℝ},
+          x ∈ Set.Icc 0 S.xChi1 →
+            CWFlow.Hairclip.ModM.AGL ≤ CWFlow.Hairclip.GraphOp.alG (S.k x) (CWFlow.Hairclip.EIS.uOf D α w x)
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.alG_ge" : String
+@CWFlow.Hairclip.ModM.FFc.alG_ge : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.Step3.SlowData}
+  {C : CWFlow.Hairclip.ModM.ModC} (F : CWFlow.Hairclip.ModM.NumModFF S D C) {α : Real} {w : Real → Real}
+  (he : CWFlow.Hairclip.ModM.EBox S α w) {x : Real}
+  (hx :
+    @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+      (@Set.Icc.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (CWFlow.Hairclip.Shrinker.xChi1 S))
+      x),
+  @LE.le.{0} Real Real.instLE CWFlow.Hairclip.ModM.AGL
+    (CWFlow.Hairclip.GraphOp.alG (CWFlow.Hairclip.Shrinker.k S x) (CWFlow.Hairclip.EIS.uOf D α w x))
+"@@MARK CWFlow.Hairclip.ModM.FFc.iteratedDeriv_chi_left" : String
+@CWFlow.Hairclip.ModM.FFc.iteratedDeriv_chi_left : ∀ {S : CWFlow.Hairclip.Shrinker} {x : ℝ},
+  x < S.xChi0 → ∀ {k : ℕ}, 1 ≤ k → iteratedDeriv k S.chi x = 0
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.iteratedDeriv_chi_left" : String
+@CWFlow.Hairclip.ModM.FFc.iteratedDeriv_chi_left : ∀ {S : CWFlow.Hairclip.Shrinker} {x : Real}
+  (hx : @LT.lt.{0} Real Real.instLT x (CWFlow.Hairclip.Shrinker.xChi0 S)) {k : Nat}
+  (hk : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) k),
+  @Eq.{1} Real
+    (@iteratedDeriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+      Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      k (CWFlow.Hairclip.Shrinker.chi S) x)
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+"@@MARK CWFlow.Hairclip.ModM.FFc.deriv_chi_le" : String
+@CWFlow.Hairclip.ModM.FFc.deriv_chi_le : ∀ {S : CWFlow.Hairclip.Shrinker} {x : ℝ}, x ≤ S.xChi0 → deriv S.chi x = 0
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.deriv_chi_le" : String
+@CWFlow.Hairclip.ModM.FFc.deriv_chi_le : ∀ {S : CWFlow.Hairclip.Shrinker} {x : Real}
+  (hx : @LE.le.{0} Real Real.instLE x (CWFlow.Hairclip.Shrinker.xChi0 S)),
+  @Eq.{1} Real
+    (@deriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+      Real.instAddCommGroup
+      (@Semiring.toModule.{0} Real
+        (@DivisionSemiring.toSemiring.{0} Real
+          (@Semifield.toDivisionSemiring.{0} Real
+            (@Field.toSemifield.{0} Real
+              (@NormedField.toField.{0} Real
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (CWFlow.Hairclip.Shrinker.chi S) x)
+    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+"@@MARK CWFlow.Hairclip.ModM.FFc.ga_abs" : String
+@CWFlow.Hairclip.ModM.FFc.ga_abs : ∀ {b : ℝ} {f : ℝ → ℝ},
+  CWFlow.Hairclip.E02S.GA b f → CWFlow.Hairclip.E02S.GA b fun x => |f x|
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.ga_abs" : String
+@CWFlow.Hairclip.ModM.FFc.ga_abs : ∀ {b : Real} {f : Real → Real} (hf : CWFlow.Hairclip.E02S.GA b f),
+  CWFlow.Hairclip.E02S.GA b fun (x : Real) => @abs.{0} Real Real.lattice Real.instAddGroup (f x)
+"@@MARK CWFlow.Hairclip.ModM.FFc.wl2_dw_le_W1" : String
+@CWFlow.Hairclip.ModM.FFc.wl2_dw_le_W1 : ∀ {S : CWFlow.Hairclip.Shrinker},
+  -2.25 ≤ S.sigmaTip →
+    S.sigmaTip ≤ -2.249 →
+      ∀ {w : ℝ → ℝ},
+        ContDiffOn ℝ 1 w (Set.Ioo (-1) 61) →
+          CWFlow.Hairclip.K6.wl2 CWFlow.Hairclip.Step3.rho 0 S.xChi0 (deriv w) ≤ (CWFlow.Hairclip.EIS.normsOf S w).W1
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.wl2_dw_le_W1" : String
+@CWFlow.Hairclip.ModM.FFc.wl2_dw_le_W1 : ∀ {S : CWFlow.Hairclip.Shrinker}
+  (hlo :
+    @LE.le.{0} Real Real.instLE
+      (@Neg.neg.{0} Real Real.instNeg
+        (@OfScientific.ofScientific.{0} Real (@NNRatCast.toOfScientific.{0} Real Real.instNNRatCast) (nat_lit 225)
+          Bool.true (nat_lit 2)))
+      (CWFlow.Hairclip.Shrinker.sigmaTip S))
+  (hhi :
+    @LE.le.{0} Real Real.instLE (CWFlow.Hairclip.Shrinker.sigmaTip S)
+      (@Neg.neg.{0} Real Real.instNeg
+        (@OfScientific.ofScientific.{0} Real (@NNRatCast.toOfScientific.{0} Real Real.instNNRatCast) (nat_lit 2249)
+          Bool.true (nat_lit 3))))
+  {w : Real → Real}
+  (h1 :
+    @ContDiffOn.{0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+      Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@OfNat.ofNat.{0} (WithTop.{0} ENat) (nat_lit 1)
+        (@One.toOfNat1.{0} (WithTop.{0} ENat)
+          (@WithTop.one.{0} ENat (@AddMonoidWithOne.toOne.{0} ENat instAddMonoidWithOneENat))))
+      w
+      (@Set.Ioo.{0} Real Real.instPreorder
+        (@Neg.neg.{0} Real Real.instNeg (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@OfNat.ofNat.{0} Real (nat_lit 61)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 61) Real.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 60) (instOfNatNat (nat_lit 60)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 59) (instOfNatNat (nat_lit 59))))))))),
+  @LE.le.{0} Real Real.instLE
+    (CWFlow.Hairclip.K6.wl2 CWFlow.Hairclip.Step3.rho
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (CWFlow.Hairclip.Shrinker.xChi0 S)
+      (@deriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+        Real.instAddCommGroup
+        (@Semiring.toModule.{0} Real
+          (@DivisionSemiring.toSemiring.{0} Real
+            (@Semifield.toDivisionSemiring.{0} Real
+              (@Field.toSemifield.{0} Real
+                (@NormedField.toField.{0} Real
+                  (@NontriviallyNormedField.toNormedField.{0} Real
+                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        w))
+    (CWFlow.Hairclip.EIS.EINorms.W1 (CWFlow.Hairclip.EIS.normsOf S w))
+"@@MARK CWFlow.Hairclip.ModM.FFc.cont_fJ" : String
+@CWFlow.Hairclip.ModM.FFc.cont_fJ : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.Step3.SlowData},
+  Continuous D.f3 → ∀ (j : Fin 3), Continuous (CWFlow.Hairclip.ModM.fJ S D j)
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.cont_fJ" : String
+@CWFlow.Hairclip.ModM.FFc.cont_fJ : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.Step3.SlowData}
+  (hf3 :
+    @Continuous.{0, 0} Real Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (CWFlow.Hairclip.Step3.SlowData.f3 D))
+  (j : Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))),
+  @Continuous.{0, 0} Real Real
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    (CWFlow.Hairclip.ModM.fJ S D j)
+"@@MARK CWFlow.Hairclip.ModM.FFc.vec_nn" : String
+@CWFlow.Hairclip.ModM.FFc.vec_nn : ∀ {C : CWFlow.Hairclip.ModM.ModC} {CE : CWFlow.Hairclip.EIS.EIC}
+  {C2 : CWFlow.Hairclip.E02S.E02C},
+  CWFlow.Hairclip.ModM.ModArith C CE C2 →
+    ∀ (j : Fin 3),
+      0 ≤ CWFlow.Hairclip.ModM.e1V C j ∧
+        0 ≤ CWFlow.Hairclip.ModM.Pq1V C j ∧
+          0 ≤ CWFlow.Hairclip.ModM.Pq0V C j ∧
+            0 ≤ CWFlow.Hairclip.ModM.ISqV C j ∧
+              0 ≤ CWFlow.Hairclip.ModM.ISqkV C j ∧
+                0 ≤ CWFlow.Hairclip.ModM.e2V C j ∧
+                  0 ≤ CWFlow.Hairclip.ModM.Pc1V C j ∧
+                    0 ≤ CWFlow.Hairclip.ModM.Pc0V C j ∧
+                      0 ≤ CWFlow.Hairclip.ModM.IScV C j ∧ 0 ≤ CWFlow.Hairclip.ModM.ISckV C j
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.vec_nn" : String
+@CWFlow.Hairclip.ModM.FFc.vec_nn : ∀ {C : CWFlow.Hairclip.ModM.ModC} {CE : CWFlow.Hairclip.EIS.EIC}
+  {C2 : CWFlow.Hairclip.E02S.E02C} (h : CWFlow.Hairclip.ModM.ModArith C CE C2)
+  (j : Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))),
+  And
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (CWFlow.Hairclip.ModM.e1V C j))
+    (And
+      (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (CWFlow.Hairclip.ModM.Pq1V C j))
+      (And
+        (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+          (CWFlow.Hairclip.ModM.Pq0V C j))
+        (And
+          (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (CWFlow.Hairclip.ModM.ISqV C j))
+          (And
+            (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (CWFlow.Hairclip.ModM.ISqkV C j))
+            (And
+              (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (CWFlow.Hairclip.ModM.e2V C j))
+              (And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (CWFlow.Hairclip.ModM.Pc1V C j))
+                (And
+                  (@LE.le.{0} Real Real.instLE
+                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    (CWFlow.Hairclip.ModM.Pc0V C j))
+                  (And
+                    (@LE.le.{0} Real Real.instLE
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                      (CWFlow.Hairclip.ModM.IScV C j))
+                    (@LE.le.{0} Real Real.instLE
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                      (CWFlow.Hairclip.ModM.ISckV C j))))))))))
+"@@MARK CWFlow.Hairclip.ModM.FFc.row_setting" : String
+@CWFlow.Hairclip.ModM.FFc.row_setting : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.Step3.SlowData}
+  {C : CWFlow.Hairclip.ModM.ModC} {CE : CWFlow.Hairclip.EIS.EIC} {C2 : CWFlow.Hairclip.E02S.E02C},
+  CWFlow.Hairclip.ModM.ModArith C CE C2 →
+    CWFlow.Hairclip.ModM.NumModFF S D C →
+      -2.25 ≤ S.sigmaTip →
+        S.sigmaTip ≤ -2.249 →
+          Continuous D.f3 →
+            ∀ {α : ℝ} {w : ℝ → ℝ},
+              CWFlow.Hairclip.ModM.EBox S α w →
+                ContDiffOn ℝ 1 w (Set.Ioo (-1) 61) →
+                  0 ≤ S.xChi0 ∧
+                    S.xChi0 ≤ S.xChi1 ∧
+                      (∀ x ∈ Set.Icc 0 S.xChi1, DifferentiableAt ℝ w x) ∧
+                        ContinuousOn w (Set.Icc 0 S.xChi1) ∧
+                          ContinuousOn (deriv w) (Set.Icc 0 S.xChi1) ∧
+                            ContinuousOn
+                                (fun x => CWFlow.Hairclip.GraphOp.alG (S.k x) (CWFlow.Hairclip.EIS.uOf D α w x))
+                                (Set.Icc 0 S.xChi1) ∧
+                              ∀ x ∈ Set.Icc 0 S.xChi1,
+                                CWFlow.Hairclip.ModM.AGL ≤
+                                  CWFlow.Hairclip.GraphOp.alG (S.k x) (CWFlow.Hairclip.EIS.uOf D α w x)
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.row_setting" : String
+@CWFlow.Hairclip.ModM.FFc.row_setting : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.Step3.SlowData}
+  {C : CWFlow.Hairclip.ModM.ModC} {CE : CWFlow.Hairclip.EIS.EIC} {C2 : CWFlow.Hairclip.E02S.E02C}
+  (h : CWFlow.Hairclip.ModM.ModArith C CE C2) (F : CWFlow.Hairclip.ModM.NumModFF S D C)
+  (hlo :
+    @LE.le.{0} Real Real.instLE
+      (@Neg.neg.{0} Real Real.instNeg
+        (@OfScientific.ofScientific.{0} Real (@NNRatCast.toOfScientific.{0} Real Real.instNNRatCast) (nat_lit 225)
+          Bool.true (nat_lit 2)))
+      (CWFlow.Hairclip.Shrinker.sigmaTip S))
+  (hhi :
+    @LE.le.{0} Real Real.instLE (CWFlow.Hairclip.Shrinker.sigmaTip S)
+      (@Neg.neg.{0} Real Real.instNeg
+        (@OfScientific.ofScientific.{0} Real (@NNRatCast.toOfScientific.{0} Real Real.instNNRatCast) (nat_lit 2249)
+          Bool.true (nat_lit 3))))
+  (hf3 :
+    @Continuous.{0, 0} Real Real
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (CWFlow.Hairclip.Step3.SlowData.f3 D))
+  {α : Real} {w : Real → Real} (he : CWFlow.Hairclip.ModM.EBox S α w)
+  (h1 :
+    @ContDiffOn.{0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+      Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@OfNat.ofNat.{0} (WithTop.{0} ENat) (nat_lit 1)
+        (@One.toOfNat1.{0} (WithTop.{0} ENat)
+          (@WithTop.one.{0} ENat (@AddMonoidWithOne.toOne.{0} ENat instAddMonoidWithOneENat))))
+      w
+      (@Set.Ioo.{0} Real Real.instPreorder
+        (@Neg.neg.{0} Real Real.instNeg (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@OfNat.ofNat.{0} Real (nat_lit 61)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 61) Real.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 60) (instOfNatNat (nat_lit 60)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 59) (instOfNatNat (nat_lit 59))))))))),
+  And
+    (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+      (CWFlow.Hairclip.Shrinker.xChi0 S))
+    (And (@LE.le.{0} Real Real.instLE (CWFlow.Hairclip.Shrinker.xChi0 S) (CWFlow.Hairclip.Shrinker.xChi1 S))
+      (And
+        (∀ (x : Real),
+          @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+              (@Set.Icc.{0} Real Real.instPreorder
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (CWFlow.Hairclip.Shrinker.xChi1 S))
+              x →
+            @DifferentiableAt.{0, 0, 0} Real
+              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+              Real.instAddCommGroup
+              (@Semiring.toModule.{0} Real
+                (@DivisionSemiring.toSemiring.{0} Real
+                  (@Semifield.toDivisionSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              Real Real.instAddCommGroup
+              (@Semiring.toModule.{0} Real
+                (@DivisionSemiring.toSemiring.{0} Real
+                  (@Semifield.toDivisionSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              w x)
+        (And
+          (@ContinuousOn.{0, 0} Real Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            w
+            (@Set.Icc.{0} Real Real.instPreorder
+              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (CWFlow.Hairclip.Shrinker.xChi1 S)))
+          (And
+            (@ContinuousOn.{0, 0} Real Real
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@deriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+                Real.instAddCommGroup
+                (@Semiring.toModule.{0} Real
+                  (@DivisionSemiring.toSemiring.{0} Real
+                    (@Semifield.toDivisionSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                w)
+              (@Set.Icc.{0} Real Real.instPreorder
+                (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                (CWFlow.Hairclip.Shrinker.xChi1 S)))
+            (And
+              (@ContinuousOn.{0, 0} Real Real
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (fun (x : Real) =>
+                  CWFlow.Hairclip.GraphOp.alG (CWFlow.Hairclip.Shrinker.k S x) (CWFlow.Hairclip.EIS.uOf D α w x))
+                (@Set.Icc.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (CWFlow.Hairclip.Shrinker.xChi1 S)))
+              (∀ (x : Real),
+                @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                    (@Set.Icc.{0} Real Real.instPreorder
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                      (CWFlow.Hairclip.Shrinker.xChi1 S))
+                    x →
+                  @LE.le.{0} Real Real.instLE CWFlow.Hairclip.ModM.AGL
+                    (CWFlow.Hairclip.GraphOp.alG (CWFlow.Hairclip.Shrinker.k S x)
+                      (CWFlow.Hairclip.EIS.uOf D α w x))))))))
+"@@MARK CWFlow.Hairclip.ModM.FFc.deriv_uOf_eq" : String
+@CWFlow.Hairclip.ModM.FFc.deriv_uOf_eq : ∀ {D : CWFlow.Hairclip.Step3.SlowData} {α : ℝ} {w : ℝ → ℝ} {x : ℝ},
+  DifferentiableAt ℝ w x → deriv (CWFlow.Hairclip.EIS.uOf D α w) x = deriv (CWFlow.Hairclip.Step3.u0 D α) x + deriv w x
+"@@MARK-PPALL CWFlow.Hairclip.ModM.FFc.deriv_uOf_eq" : String
+@CWFlow.Hairclip.ModM.FFc.deriv_uOf_eq : ∀ {D : CWFlow.Hairclip.Step3.SlowData} {α : Real} {w : Real → Real} {x : Real}
+  (hw :
+    @DifferentiableAt.{0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+      Real Real.instAddCommGroup
+      (@Semiring.toModule.{0} Real
+        (@DivisionSemiring.toSemiring.{0} Real
+          (@Semifield.toDivisionSemiring.{0} Real
+            (@Field.toSemifield.{0} Real
+              (@NormedField.toField.{0} Real
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      Real Real.instAddCommGroup
+      (@Semiring.toModule.{0} Real
+        (@DivisionSemiring.toSemiring.{0} Real
+          (@Semifield.toDivisionSemiring.{0} Real
+            (@Field.toSemifield.{0} Real
+              (@NormedField.toField.{0} Real
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) w
+      x),
+  @Eq.{1} Real
+    (@deriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+      Real.instAddCommGroup
+      (@Semiring.toModule.{0} Real
+        (@DivisionSemiring.toSemiring.{0} Real
+          (@Semifield.toDivisionSemiring.{0} Real
+            (@Field.toSemifield.{0} Real
+              (@NormedField.toField.{0} Real
+                (@NontriviallyNormedField.toNormedField.{0} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      (CWFlow.Hairclip.EIS.uOf D α w) x)
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+      (@deriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+        Real.instAddCommGroup
+        (@Semiring.toModule.{0} Real
+          (@DivisionSemiring.toSemiring.{0} Real
+            (@Semifield.toDivisionSemiring.{0} Real
+              (@Field.toSemifield.{0} Real
+                (@NormedField.toField.{0} Real
+                  (@NontriviallyNormedField.toNormedField.{0} Real
+                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (CWFlow.Hairclip.Step3.u0 D α) x)
+      (@deriv.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+        Real.instAddCommGroup
+        (@Semiring.toModule.{0} Real
+          (@DivisionSemiring.toSemiring.{0} Real
+            (@Semifield.toDivisionSemiring.{0} Real
+              (@Field.toSemifield.{0} Real
+                (@NormedField.toField.{0} Real
+                  (@NontriviallyNormedField.toNormedField.{0} Real
+                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        w x))
+
+== scratch_curve/UMC_preFFc.lean: rc=0 killed=False time=20s lowest_commit=14150MB

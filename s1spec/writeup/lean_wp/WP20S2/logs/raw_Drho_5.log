@@ -1,0 +1,35 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/E02S/Drho.lean:71:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Hairclip/E02S/Drho.lean:139:79: warning: This simp argument is unused:
+  Function.comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [abs_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/E02S/Drho.lean:205:40: error: Application type mismatch: The argument
+  add_le_add_right (abs_sub ?m.1490 ?m.1491) ?m.1492
+has type
+  ?m.1492 + |?m.1490 - ?m.1491| ≤ ?m.1492 + (|?m.1490| + |?m.1491|)
+but is expected to have type
+  |iteratedDeriv 4 v x - 2 * dphi x * iteratedDeriv 3 v x| + |(dphi x ^ 2 - dphi2 x) * iteratedDeriv 2 v x| ≤
+    |iteratedDeriv 4 v x| + |2 * dphi x * iteratedDeriv 3 v x| + |(dphi x ^ 2 - dphi2 x) * iteratedDeriv 2 v x|
+in the application
+  LE.le.trans
+    (abs_add_le (iteratedDeriv 4 v x - 2 * dphi x * iteratedDeriv 3 v x) ((dphi x ^ 2 - dphi2 x) * iteratedDeriv 2 v x))
+    (add_le_add_right (abs_sub ?m.1490 ?m.1491) ?m.1492)
+'CWFlow.Hairclip.E02S.drho' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/Drho.lean:228:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.drho' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.drho' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/Drho.lean: rc=1 killed=False time=25s lowest_commit=14387MB

@@ -1,0 +1,20 @@
+R:gam_prime_le_gam2 {'lhs': 0.001958299136253699, 'rhs': 0.006612362601498581, 'room_abs': 0.004654063465244882, 'room_rel': 0.7038427481563272, 'ok': True, 'note': 'gam_prime=(n1*1e-3+n3*0.02+nv*1e-3)fac'}
+R:A2_cross_into_QB {'lhs': 0.003463314856722307, 'rhs': 0.20090531600104558, 'room_abs': 0.19744200114432328, 'room_rel': 0.9827614573588273, 'ok': True, 'note': 'nv*tau*fac*A^2 <= n2-term*A^2 + (gam2-gam_prime)*tauQ*Q (A^2<=Q)'}
+R:dlead {'lhs': 7.033432601490752e-10, 'rhs': 7.033432601490752e-10, 'room_abs': 5.168112896897196e-30, 'room_rel': 7.347924107215874e-21, 'ok': True, 'note': '= ModArith dlead2_ub with n4 dropped'}
+R:n2_nonneg {'lhs': 0.0, 'rhs': 0.3169499778949417, 'room_abs': 0.3169499778949417, 'room_rel': 1.0, 'ok': True, 'note': ''}
+R:n0_n4_nonneg {'lhs': 0.0, 'rhs': 2.2203580640313286e-26, 'room_abs': 2.2203580640313286e-26, 'room_rel': 1.0, 'ok': True, 'note': ''}
+E0:LOOPC {'lhs': 5.558037510066742, 'rhs': 5.650496737475289, 'room_abs': 0.09245922740854629, 'room_rel': 0.01636302642125906, 'ok': True, 'note': "rn' = nf3*(RA2+RB2) (no sqrt)"}
+E0:HOB {'lhs': 33.231631076215855, 'rhs': 33.369078246793634, 'room_abs': 0.13744717057777536, 'room_rel': 0.0041189981203925636, 'ok': True, 'note': ''}
+E0:H12AB {'lhs': 0.0017135865962919267, 'rhs': 0.0017471626519710744, 'room_abs': 3.357605567914779e-05, 'room_rel': 0.01921747562613516, 'ok': True, 'note': ''}
+E0:H12B {'lhs': 0.00792176815457744, 'rhs': 0.008076987477322092, 'room_abs': 0.00015521932274465222, 'room_rel': 0.019217477206751207, 'ok': True, 'note': ''}
+E0:FNEED_vs_f572 {'lhs': 5.3439457733591595, 'rhs': 5.72, 'room_abs': 0.37605422664084087, 'room_rel': 0.06574374591623092, 'ok': True, 'note': ''}
+E0:N3P_le_b752 {'lhs': 6.588185403479989, 'rhs': 7.52, 'room_abs': 0.931814596520011, 'room_rel': 0.12391151549468231, 'ok': True, 'note': ''}
+E0:Nroute_ge_MODA {'lhs': 25.0, 'rhs': 38.781731341148216, 'room_abs': 13.781731341148218, 'room_rel': 0.3553665827839284, 'ok': True, 'note': 'N_route(aE)+C_DR >= MODA (monotone step)'}
+E0:PI3_direct {'lhs': 0.013669692176165524, 'rhs': 0.01607, 'room_abs': 0.002400307823834476, 'room_rel': 0.14936576377314723, 'ok': True, 'note': "Pi3T' + (N_route(aE)+C_DR-MODA)aE <= PI3"}
+E0:g_c0 {'lhs': 25.0, 'rhs': 36.53290664836267, 'room_abs': 11.53290664836267, 'room_rel': 0.3156854383191969, 'ok': True, 'note': 'Lean g_c0 (E0Num.lean:48): 0 <= c0R + C_DR_CORE - MODA'}
+E0:g_c1 {'lhs': 0.0, 'rhs': 8995.298771142188, 'room_abs': 8995.298771142188, 'room_rel': 1.0, 'ok': True, 'note': 'Lean g_c1 (E0Num.lean:49): 0 <= c1R (step_E0)'}
+E0:c13box {'lhs': -0.8308240567311733, 'rhs': -0.7567314400548202, 'room_abs': 0.07409261667635314, 'room_rel': -0.09791137615609789, 'ok': True, 'note': ''}
+E0:c23box {'lhs': 0.10430728801248432, 'rhs': 0.11403647583165977, 'room_abs': 0.00972918781917545, 'room_rel': 0.08531645465383937, 'ok': True, 'note': ''}
+E0:kIslo_pos {'lhs': 0.0, 'rhs': 30.30715980163857, 'room_abs': 30.30715980163857, 'room_rel': 1.0, 'ok': True, 'note': ''}
+values {'KvA': 0.00043889293020998133, 'KvB': 0.00026026596759997587, 'nv': 0.0005057706180706441, 'gam_prime': 0.001958299136253699, 'rn_prime': 0.6310792926932393, 'c0': 35.98359869186846, 'c1': 8995.298771142188, 'N_route_aE_plus_CDR': 38.781731341148216, 'c0_plus_CDR': 36.53290664836267, 'Pi3T_prime': 0.010224259340878469, 'FNEED_prime': 5.3439457733591595}
+ALL OK

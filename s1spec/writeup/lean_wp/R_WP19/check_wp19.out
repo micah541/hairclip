@@ -1,0 +1,71 @@
+PASS 1a 18 files, all in SHA256SUMS
+PASS 1b snapshot == SHA256SUMS
+PASS 1c snapshot == live repo U1P []
+   HEAD = 090371e
+PASS 2 committed statement/consumer files unchanged vs 090371e []
+PASS 3 U1X_statement hypotheses == U1_statement hypotheses
+PASS 4 theorem U1X_holds : U1X_statement
+PASS 4 theorem U1_holds : U1_statement
+PASS 4 theorem modulation_a_holds : modulation_a_statement
+PASS 4 theorem modulation_b_holds : modulation_b_statement
+PASS 4 theorem modulation_c_holds : modulation_c_statement
+PASS 4 theorem gsGap_open_holds : gsGap_open_statement
+PASS 5a All: final log has snapshot sha at start and end, rc=0, no error raw_U1P_All_2.log
+PASS 5a Chart: final log has snapshot sha at start and end, rc=0, no error raw_U1P_Chart_2.log
+PASS 5a Graph: final log has snapshot sha at start and end, rc=0, no error raw_U1P_Graph_2.log
+PASS 5a Graph2: final log has snapshot sha at start and end, rc=0, no error raw_U1P_Graph2_2.log
+PASS 5a Misc: final log has snapshot sha at start and end, rc=0, no error raw_U1P_Misc_1.log
+PASS 5a ModA: final log has snapshot sha at start and end, rc=0, no error raw_U1P_ModA_3.log
+PASS 5a ModB: final log has snapshot sha at start and end, rc=0, no error raw_U1P_ModB_1.log
+PASS 5a ModC: final log has snapshot sha at start and end, rc=0, no error raw_U1P_ModC_2.log
+PASS 5a ODE: final log has snapshot sha at start and end, rc=0, no error raw_U1P_ODE_1.log
+PASS 5a PInt: final log has snapshot sha at start and end, rc=0, no error raw_U1P_PInt_3.log
+PASS 5a Slice: final log has snapshot sha at start and end, rc=0, no error raw_U1P_Slice_2.log
+PASS 5a Slow: final log has snapshot sha at start and end, rc=0, no error raw_U1P_Slow_2.log
+PASS 5a U1A: final log has snapshot sha at start and end, rc=0, no error raw_U1P_U1A_5.log
+PASS 5a U1B: final log has snapshot sha at start and end, rc=0, no error raw_U1P_U1B_2.log
+PASS 5a U1E: final log has snapshot sha at start and end, rc=0, no error raw_U1P_U1E_4.log
+PASS 5a U1Main: final log has snapshot sha at start and end, rc=0, no error raw_U1P_U1Main_3.log
+PASS 5a U1R: final log has snapshot sha at start and end, rc=0, no error raw_U1P_U1R_2.log
+PASS 5a U1W: final log has snapshot sha at start and end, rc=0, no error raw_U1P_U1W_3.log
+PASS 5b U1Main final compile before All 2026-11-28T17:58:51-08:00 < 2026-11-28T18:33:22-08:00
+PASS 5b Misc final compile before All 2026-11-28T18:30:03-08:00 < 2026-11-28T18:33:22-08:00
+PASS 5b U1W final compile before Graph 2026-11-28T17:43:51-08:00 < 2026-11-28T18:03:27-08:00
+PASS 5b Graph final compile before Graph2 2026-11-28T18:03:27-08:00 < 2026-11-28T18:27:23-08:00
+PASS 5b ModC final compile before Misc 2026-11-28T18:24:04-08:00 < 2026-11-28T18:30:03-08:00
+PASS 5b Graph2 final compile before Misc 2026-11-28T18:27:23-08:00 < 2026-11-28T18:30:03-08:00
+PASS 5b Graph final compile before ModA 2026-11-28T18:03:27-08:00 < 2026-11-28T18:16:42-08:00
+PASS 5b PInt final compile before ModA 2026-11-28T18:08:47-08:00 < 2026-11-28T18:16:42-08:00
+PASS 5b ModA final compile before ModB 2026-11-28T18:16:42-08:00 < 2026-11-28T18:20:19-08:00
+PASS 5b ODE final compile before ModB 2026-11-28T18:18:40-08:00 < 2026-11-28T18:20:19-08:00
+PASS 5b ModB final compile before ModC 2026-11-28T18:20:19-08:00 < 2026-11-28T18:24:04-08:00
+PASS 5b Chart final compile before U1A 2026-11-28T17:26:07-08:00 < 2026-11-28T17:38:56-08:00
+PASS 5b Slice final compile before U1A 2026-11-28T17:30:03-08:00 < 2026-11-28T17:38:56-08:00
+PASS 5b Slow final compile before U1A 2026-11-28T17:36:49-08:00 < 2026-11-28T17:38:56-08:00
+PASS 5b U1E final compile before U1B 2026-11-28T17:52:48-08:00 < 2026-11-28T17:56:24-08:00
+PASS 5b U1R final compile before U1E 2026-11-28T17:47:22-08:00 < 2026-11-28T17:52:48-08:00
+PASS 5b U1B final compile before U1Main 2026-11-28T17:56:24-08:00 < 2026-11-28T17:58:51-08:00
+PASS 5b U1W final compile before U1R 2026-11-28T17:43:51-08:00 < 2026-11-28T17:47:22-08:00
+PASS 5b U1A final compile before U1W 2026-11-28T17:38:56-08:00 < 2026-11-28T17:43:51-08:00
+PASS 6a All.lean: every '#print axioms' is under #guard_msgs
+PASS 6a Chart.lean: every '#print axioms' is under #guard_msgs
+PASS 6a Graph.lean: every '#print axioms' is under #guard_msgs
+PASS 6a Graph2.lean: every '#print axioms' is under #guard_msgs
+PASS 6a Misc.lean: every '#print axioms' is under #guard_msgs
+PASS 6a ModA.lean: every '#print axioms' is under #guard_msgs
+PASS 6a ModB.lean: every '#print axioms' is under #guard_msgs
+PASS 6a ModC.lean: every '#print axioms' is under #guard_msgs
+PASS 6a ODE.lean: every '#print axioms' is under #guard_msgs
+PASS 6a PInt.lean: every '#print axioms' is under #guard_msgs
+PASS 6a Slice.lean: every '#print axioms' is under #guard_msgs
+PASS 6a Slow.lean: every '#print axioms' is under #guard_msgs
+PASS 6a U1A.lean: every '#print axioms' is under #guard_msgs
+PASS 6a U1B.lean: every '#print axioms' is under #guard_msgs
+PASS 6a U1E.lean: every '#print axioms' is under #guard_msgs
+PASS 6a U1Main.lean: every '#print axioms' is under #guard_msgs
+PASS 6a U1R.lean: every '#print axioms' is under #guard_msgs
+PASS 6a U1W.lean: every '#print axioms' is under #guard_msgs
+PASS 6b token scan clean []
+PASS 6c 28 axiom guards, all standard and name-matched []
+PASS 6d no U1/* name re-declared in U1P []
+ALL PASS

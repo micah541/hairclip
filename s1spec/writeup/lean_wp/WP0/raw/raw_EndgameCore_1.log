@@ -1,0 +1,23 @@
+# 2026-11-24T18:11:33-08:00 compile CWFlow/Hairclip/EndgameCore.lean sha256=f20cad86411eab13e55fca49d432ee753b27e53b2b05553d13558ea70d00d0ab
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/EndgameCore.lean:206:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Hairclip/EndgameCore.lean:310:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+
+== CWFlow/Hairclip/EndgameCore.lean: rc=0 killed=False time=25s lowest_commit=2117MB
+# end 2026-11-24T18:13:13-08:00 source sha256 at end=f20cad86411eab13e55fca49d432ee753b27e53b2b05553d13558ea70d00d0ab

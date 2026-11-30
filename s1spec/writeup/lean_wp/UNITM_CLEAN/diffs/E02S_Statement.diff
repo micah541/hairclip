@@ -1,0 +1,11 @@
+--- /home/claude/s1spec/writeup/lean_wp/UNITM_CLEAN/pre/E02S_Statement.lean	2026-11-28 22:56:59.935945400 -0800
++++ E02S/Statement.lean	2026-11-29 15:57:34.440125600 -0800
+@@ -84,7 +84,7 @@
+         ≤ -neg0 C (normsOf S w) + R0p C CE |α| (normsOf S w) P R + forcE0 C CE |α| (normsOf S w)
+ 
+ /-- E0 split, identity: `⟨w̃, ∂_τw̃⟩ = ⟨Lw̃, w̃⟩ − ⟨[L,χ]w, w̃⟩ + ⟨χM, w̃⟩ + ⟨χΦ_F, w̃⟩ + ⟨χN(w), w̃⟩`.
+-S2: the drift table `AG_MIN` (`1 − ku ≥ AG_MIN > 0` on `[0, 34.25]`, so `N(w)`, `Φ_F`, `M` have no junk values) and the
++S2: the drift table `AG_MIN` (`1 − ku ≥ AG_MIN > 0` on `[0, x_χ₁]`, so `N(w)`, `Φ_F`, `M` have no junk values) and the
+ box `E0Box` are hypotheses (without them `1 − ku` may vanish on `[0, 10.25]` and the integrals need not split). -/
+ def E0_split_statement : Prop :=
+   ∀ (S : Shrinker) (D : SlowData) (B : Finset ℝ) (C : E02C) (α a b β : ℝ) (w : ℝ → ℝ),

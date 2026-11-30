@@ -1,0 +1,140 @@
+CWFlow/Hairclip/ModM/NlPairBdry.lean:45:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedDeriv ?n (-?f) ?a
+in the target expression
+  iteratedDeriv j f 0 = iteratedDeriv j (fun y => -f (-y)) 0
+
+f : ℝ → ℝ
+he : ∀ y ∈ Ioo (-1) 1, f (-y) = -f y
+j : ℕ
+hj : Even j
+hev : f =ᶠ[𝓝 0] fun y => -f (-y)
+h : iteratedDeriv j f 0 = iteratedDeriv j (fun y => -f (-y)) 0
+⊢ iteratedDeriv j f 0 = 0
+CWFlow/Hairclip/ModM/NlPairBdry.lean:61:53: error: unsolved goals
+S : Shrinker
+x : ℝ
+⊢ (S.nu x).re * Complex.re 1 - -(S.nu x).im * -Complex.im 1 = (S.nu x).re * Complex.re 1 - (S.nu x).im * -Complex.im 1
+CWFlow/Hairclip/ModM/NlPairBdry.lean:65:60: error: Type mismatch
+  deriv_comp_neg
+has type
+  ∀ (f : ?m.27 → ?m.28) (x : ?m.27), deriv (fun x => f (-x)) x = -deriv f (-x)
+but is expected to have type
+  deriv (fun y => S.k (-y)) x = -deriv S.k (-x)
+CWFlow/Hairclip/ModM/NlPairBdry.lean:91:27: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/ModM/NlPairBdry.lean:91:27: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/ModM/NlPairBdry.lean:100:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  FgrV k m p q (Function.update U i (U i + c * t))
+in the target expression
+  FgrV k (-m) p (-q) (Function.update (reflU U) i (reflU U i + t)) =
+    (fun t' => FgrV k m p q (Function.update U i (U i + t'))) (c * t)
+
+i : Fin 5
+k m p q : ℝ
+U : Fin 5 → ℝ
+c : ℝ := (-1) ^ ↑i
+hc : c * c = 1
+t : ℝ
+⊢ FgrV k (-m) p (-q) (Function.update (reflU U) i (reflU U i + t)) =
+    (fun t' => FgrV k m p q (Function.update U i (U i + t'))) (c * t)
+CWFlow/Hairclip/ModM/NlPairBdry.lean:107:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (fun x => ?f (?c * x)) ?x
+in the target expression
+  deriv (fun t => (fun t' => FgrV k m p q (Function.update U i (U i + t'))) (c * t)) 0 =
+    c * deriv (fun t => FgrV k m p q (Function.update U i (U i + t))) 0
+
+i : Fin 5
+k m p q : ℝ
+U : Fin 5 → ℝ
+c : ℝ := (-1) ^ ↑i
+hc : c * c = 1
+e :
+  (fun t => FgrV k (-m) p (-q) (Function.update (reflU U) i (reflU U i + t))) = fun t =>
+    (fun t' => FgrV k m p q (Function.update U i (U i + t'))) (c * t)
+⊢ deriv (fun t => (fun t' => FgrV k m p q (Function.update U i (U i + t'))) (c * t)) 0 =
+    c * deriv (fun t => FgrV k m p q (Function.update U i (U i + t))) 0
+CWFlow/Hairclip/ModM/NlPairBdry.lean:202:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  AF S D (PsiI S D j) α 0 ?s 0
+in the target expression
+  (fun y => dCf S D 1 α y * PsiI S D j y) 0 * w 0 +
+              ((fun y => dCf S D 2 α y * PsiI S D j y) 0 * iteratedDeriv 1 w 0 -
+                iteratedDeriv 1 (fun y => dCf S D 2 α y * PsiI S D j y) 0 * w 0) +
+            ((fun y => dCf S D 3 α y * PsiI S D j y) 0 * iteratedDeriv 2 w 0 -
+                iteratedDeriv 1 (fun y => dCf S D 3 α y * PsiI S D j y) 0 * iteratedDeriv 1 w 0 +
+              iteratedDeriv 2 (fun y => dCf S D 3 α y * PsiI S D j y) 0 * w 0) +
+          ((fun y => dCf S D 4 α y * PsiI S D j y) 0 * iteratedDeriv 3 w 0 -
+                iteratedDeriv 1 (fun y => dCf S D 4 α y * PsiI S D j y) 0 * iteratedDeriv 2 w 0 +
+              iteratedDeriv 2 (fun y => dCf S D 4 α y * PsiI S D j y) 0 * iteratedDeriv 1 w 0 -
+            iteratedDeriv 3 (fun y => dCf S D 4 α y * PsiI S D j y) 0 * w 0) +
+        YD4 S D (PsiI S D j) α 0 (w 0) (deriv w 0) * iteratedDeriv 3 w 0 +
+      (AF S D (PsiI S D j) α 0 (w 0) (deriv w 0) * iteratedDeriv 2 w 0 +
+        BF S D (PsiI S D j) α 0 (w 0) (deriv w 0) * (iteratedDeriv 2 w 0 ^ 2 / 2)) =
+    0
+
+S : Shrinker
+D : SlowData
+Bf : Finset ℝ
+hf : F3Reg D Bf
+h1x : 1 ≤ S.xChi0
+j : Fin 3
+α : ℝ
+w : ℝ → ℝ
+hw1 : deriv w 0 = 0
+hw3 : iteratedDeriv 3 w 0 = 0
+hal : alG (S.k 0) (aV D α 0 0 + w 0) ≠ 0
+e2 : iteratedDeriv 1 (fun y => dCf S D 2 α y * PsiI S D j y) 0 = 0
+o32 : iteratedDeriv 2 (fun y => dCf S D 3 α y * PsiI S D j y) 0 = 0
+e41 : iteratedDeriv 1 (fun y => dCf S D 4 α y * PsiI S D j y) 0 = 0
+e43 : iteratedDeriv 3 (fun y => dCf S D 4 α y * PsiI S D j y) 0 = 0
+o1 : dCf S D 1 α 0 * PsiI S D j 0 = 0
+o30 : dCf S D 3 α 0 * PsiI S D j 0 = 0
+⊢ (fun y => dCf S D 1 α y * PsiI S D j y) 0 * w 0 +
+              ((fun y => dCf S D 2 α y * PsiI S D j y) 0 * iteratedDeriv 1 w 0 -
+                iteratedDeriv 1 (fun y => dCf S D 2 α y * PsiI S D j y) 0 * w 0) +
+            ((fun y => dCf S D 3 α y * PsiI S D j y) 0 * iteratedDeriv 2 w 0 -
+                iteratedDeriv 1 (fun y => dCf S D 3 α y * PsiI S D j y) 0 * iteratedDeriv 1 w 0 +
+              iteratedDeriv 2 (fun y => dCf S D 3 α y * PsiI S D j y) 0 * w 0) +
+          ((fun y => dCf S D 4 α y * PsiI S D j y) 0 * iteratedDeriv 3 w 0 -
+                iteratedDeriv 1 (fun y => dCf S D 4 α y * PsiI S D j y) 0 * iteratedDeriv 2 w 0 +
+              iteratedDeriv 2 (fun y => dCf S D 4 α y * PsiI S D j y) 0 * iteratedDeriv 1 w 0 -
+            iteratedDeriv 3 (fun y => dCf S D 4 α y * PsiI S D j y) 0 * w 0) +
+        YD4 S D (PsiI S D j) α 0 (w 0) (deriv w 0) * iteratedDeriv 3 w 0 +
+      (AF S D (PsiI S D j) α 0 (w 0) (deriv w 0) * iteratedDeriv 2 w 0 +
+        BF S D (PsiI S D j) α 0 (w 0) (deriv w 0) * (iteratedDeriv 2 w 0 ^ 2 / 2)) =
+    0
+CWFlow/Hairclip/ModM/NlPairBdry.lean:213:35: warning: Variable name `hf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/ModM/NlPairBdry.lean:250:8: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/ModM/NlPairBdry.lean:254:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/ModM/NlPairBdry.lean:218:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'CWFlow.Hairclip.ModM.Rfl_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairBdry.lean:279:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.Rfl_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.Rfl_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.ModM.Rfl_end' does not depend on any axioms
+CWFlow/Hairclip/ModM/NlPairBdry.lean:282:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.Rfl_end' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.Rfl_end' does not depend on any axioms
+
+== CWFlow/Hairclip/ModM/NlPairBdry.lean: rc=1 killed=False time=35s lowest_commit=14121MB

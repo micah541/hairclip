@@ -1,0 +1,54 @@
+# 2026-11-25T08:54:50-08:00 CWFlow/Hairclip/EI/SupsInterp.lean
+sha256_start 3fb57668b04fa4547fa8058e43a4a6825063a0999807553a4916c2b547e883f1
+CWFlow.Hairclip.EI.SupsInterp	4171 modules	2892 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=23 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_lint rc=0
+token scan 0
+CWFlow/Hairclip/EI/SupsInterp.lean:68:53: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/EI/SupsInterp.lean:72:6: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/EI/SupsInterp.lean:93:97: error(lean.inferBinderTypeFailed): Failed to infer type of binder `hB`
+CWFlow/Hairclip/EI/SupsInterp.lean:93:86: error: don't know how to synthesize placeholder for argument `B`
+context:
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+S : Shrinker
+h : EIReg D B w
+hσ : -2.25 ≤ S.sigmaTip
+hσ' : S.sigmaTip ≤ -2.249
+K : ℝ
+hK : ∀ x ∈ Icc 0 S.xChi1, x ∉ {S.xChi0, S.xChi1} → |iteratedDeriv 4 (wTilde S w) x| ≤ K
+Mr : ℝ
+hMr : ∀ x ∈ Icc 0 S.xChi1, ‖rho x‖ ≤ Mr
+⊢ Finset ℝ
+CWFlow/Hairclip/EI/SupsInterp.lean:88:97: error: unsolved goals
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+S : Shrinker
+h : EIReg D B w
+hσ : -2.25 ≤ S.sigmaTip
+hσ' : S.sigmaTip ≤ -2.249
+K : ℝ
+hK : ∀ x ∈ Icc 0 S.xChi1, x ∉ {S.xChi0, S.xChi1} → |iteratedDeriv 4 (wTilde S w) x| ≤ K
+Mr : ℝ
+hMr : ∀ x ∈ Icc 0 S.xChi1, ‖rho x‖ ≤ Mr
+⊢ IntervalIntegrable (fun x => rho x * iteratedDeriv 4 (wTilde S w) x ^ 2) volume 0 S.xChi1
+'CWFlow.Hairclip.EI.interp_statement_proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/SupsInterp.lean:152:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI.interp_statement_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI.interp_statement_proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI/SupsInterp.lean: rc=1 killed=False time=20s lowest_commit=1848MB
+sha256_end 3fb57668b04fa4547fa8058e43a4a6825063a0999807553a4916c2b547e883f1

@@ -1,0 +1,14 @@
+# RC1_FIX log
+- 2026-11-25T08:17:40-08:00 pre-fix copies of all EIS/ and SA/ .lean taken into prefix/ (match WP21S/snap, WP23S/snap)
+- 08:20 checked: current EIS/ and SA/ files byte-identical to WP21S/snap, WP23S/snap; WP21S gen_eis.py reproduces EIS generated files byte-identically (dry run in /tmp).
+- E-2 source: c2_t3d.json tables/0.00025/{ZA,ZB}/sup/kU (sup |k(u0+omega0)| over zone x box; omega0=0 in the box, so it also covers k u0); constants_v4 TQ[0.00025][ZA|ZB][kU] = 1.7038567223792715e-09, 1.9516484546724287e-22 (step3nl_v4 and step3nl_v4c copies of c2_t3d.json identical, sha 3051e721...). No verifier gap.
+- tools/gen_eis_rc1.py (copy of WP21S gen_eis.py: kU kept in ZA/ZB keys, header, logs -> RC1_FIX/logs): regenerated Const, ConstS, ConstT, NumT, NumW (diff: header line + ZA_kU, ZB_kU only).
+- Hyp.lean: EIArith += ZA_kU<1, ZB_kU<1 (E-2), 0 <= hA0,HA0,hB0,HB0,hEA1,HEA1 (E-1); KUBox doc. EIStatement.lean: KUBox dropped from level0/level2/hair statements (derived). New EIS/KUDerive.lean: kuBox_of, kuZero_of, eiArith_eiC (norm_num).
+- EIS compiles run 1: ConstS..Hyp rc=0 (logs/raw_EIS_*_1.log).
+- S-2/S-3/S-1: tools/extract_sa_rc1.py (JSON plain numbers: lo/hi = min/max(text, exact double); outputs padded 1e-9 rel then 12 digits outward; abar/betabar outward of the double; sliver rows dRsl*, dWs*) -> consts_sa_rc1.json, 100/100 rows ok, all leaf ok (logs/extract_sa_rc1.log). tools/gen_consts_rc1.py -> SA/Consts.lean (12 S-2 literals changed, 24 outputs padded (kap02 kept 1e-20), dWs0..3 new, dWram = dW + dWs, dR second clause). SA/Hyp.lean DProfFacts ramp, wnorm on Icc (14 - ws19) (28 + ws19).
+- RC1 spot_sa.py rerun on the new Consts: logs/spot_sa_after.log (one flag: c1W vs the verifier's ulp-padded `value`, not the certificate raw 0.8477; literal unchanged by design).
+- KUDerive run 1 failed (destructuring of EIArith picked the wrong conjunct); fixed; run 2 rc=0; run 3 with `#print axioms`: kuBox_of, kuZero_of, eiArith_eiC depend on [propext, Classical.choice, Quot.sound] only.
+- EIS DerivedSups, EIStatement, Print rc=0 (run 1). SA Consts, Hyp, Statement, All rc=0 (run 1). sha256 start = end in every compile log.
+- Writers' checks rerun: WP21S check_tags.py PASS (165 EIC tags, 139 Num tags); check_sym.py ALL ZERO; fidelity_eval.py on logs/raw_EIS_Print_1.log PASS (mode 1 worst 5.8e-15, mode 2 3.7e-15); numerics_table.py --strict --require-pin on copies of EIS/, SA/: 384 OK, 0 FAIL, 3 UNREADABLE (prose `@cert` in generated module docs, pre-existing), 0 unpinned.
+- int_lint 0 hits in 17 files; import_closure heavy=[] for every compiled module.
+- snap/ + snap/SHA256SUMS (fixed files), snap/SHA256SUMS.tools; logs/diff_prefix_to_fixed.txt.

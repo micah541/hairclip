@@ -1,0 +1,13 @@
+def CWFlow.Hairclip.P3.P3_uniform_shift_statement : Prop :=
+∀ (a b Sg K E τ : ℝ) (h₀ : (ℝ → ℝ)) (c d : ℝ),
+  ((a < c) →
+    ((c ≤ d) →
+      ((d < b) →
+        (∀ (m : ℕ),
+          (∃ C,
+            (∀ (t0 : ℝ) (h : ((ℝ × ℝ) → ℝ)),
+              ((P3Hyp a b t0 (t0 + τ) Sg K E h) →
+                ((∀ x ∈ (Icc a b), ((h (t0, x)) = (h₀ x))) →
+                  (∀ t ∈ (Ico t0 (t0 + τ)), (∀ x ∈ (Icc c d), (|(phi a b h m t x)| ≤ C)))))))))))
+
+== CWFlow/Hairclip/P3/UniformShift.lean: rc=0 killed=False time=20s lowest_commit=14630MB

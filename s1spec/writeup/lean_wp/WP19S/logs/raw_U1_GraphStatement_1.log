@@ -1,0 +1,34 @@
+# 2026-11-25T07:55:31-08:00 compile CWFlow/Hairclip/U1/GraphStatement.lean sha256=5eeb746ad25ec23267aca7c40d1eed43919e61b99725607c6767daf2b1478791
+# lint: CWFlow.Hairclip.U1.GraphStatement	4137 modules	2876 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 CWFlow=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+def CWFlow.Hairclip.U1.graphLemma_statement : Prop :=
+∀ (S : Shrinker) (I : (Set ℝ)) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ),
+  ((IsCDF I γ) →
+    ((SymAbout γ θtip) →
+      ((IsOpen (OGS S I γ θtip)) ∧
+        (∃ V 𝒰,
+          ((IsOpen V) ∧
+            ((((OGS S I γ θtip) ×ˢ (Icc (-XS) XS)) ⊆ V) ∧
+              ((ContDiffOn ℝ ∞ 𝒰 V) ∧
+                ((∀ q ∈ (OGS S I γ θtip),
+                    (∀ (α : ℝ) (u' θ' : (ℝ → ℝ)),
+                      ((IsTipChart S ({ t := q.1, lam := q.2.1, xi := q.2.2, alpha := α }.curve γ) XS u' θ') →
+                        (((θ' 0) = θtip) →
+                          ((∀ x ∈ (Icc (-XS) XS), (|((S.k x) * (u' x))| < 1)) →
+                            (∀ x ∈ (Icc (-XS) XS), ((u' x) = (𝒰 (q, x))))))))) ∧
+                  (∀ q ∈ (OGS S I γ θtip), (∀ x ∈ (Icc (-XS) XS), ((𝒰 (q, (-x))) = (𝒰 (q, x)))))))))))))
+def CWFlow.Hairclip.U1.gsGap_open_statement : Prop :=
+∀ (S : Shrinker) (I : (Set ℝ)) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ),
+  ((IsCDF I γ) →
+    ((SymAbout γ θtip) →
+      (∀ (c₁ c₂ : ℝ),
+        ((c₁ < (1 / 2)) →
+          ((c₂ < 1) →
+            (∀ (q₀ : (ℝ × (ℝ × ℝ))),
+              ((q₀.1 ∈ I) →
+                ((0 < q₀.2.1) →
+                  ((GSWith S ({ t := q₀.1, lam := q₀.2.1, xi := q₀.2.2, alpha := 0 }.curve γ) θtip XS c₁ c₂) →
+                    (∀ᶠ (q : (ℝ × (ℝ × ℝ))) in (𝓝 q₀),
+                      (GS S ({ t := q.1, lam := q.2.1, xi := q.2.2, alpha := 0 }.curve γ) θtip)))))))))))
+
+== CWFlow/Hairclip/U1/GraphStatement.lean: rc=0 killed=False time=20s lowest_commit=1574MB
+# end 2026-11-25T07:55:51-08:00 source sha256 at end=5eeb746ad25ec23267aca7c40d1eed43919e61b99725607c6767daf2b1478791

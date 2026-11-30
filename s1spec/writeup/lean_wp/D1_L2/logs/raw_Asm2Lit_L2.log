@@ -1,0 +1,79 @@
+== 2026-11-28T08:52:05-08:00 SAD1/Asm2Lit.lean run L2
+sha256 start d6d205eade4261e7012e251f82429d4844c7aaf99ab7d20c3410733d7743ba93
+CWFlow.Hairclip.SAD1.Asm2Lit	4243 modules	2970 MB total	mathlib=1656 core=1062 CWFlow=99 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/Asm2Lit.lean:161:4: error: invalid 'calc' step, failed to synthesize `Trans` instance
+  Trans LE.le LE.le ?m.59
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/SAD1/Asm2Lit.lean:239:37: error: unsolved goals
+f0 : PW2.D2.FR 0 = 51.592067778111 / 196
+f1 : PW2.D2.FR 1 = 51.592067778111
+f2 : PW2.D2.FR 2 = 30227.651245118
+hA : √(2 * (51.592067778111 * (dW1 + dWs1) + 30227.651245118 * (dW2 + dWs2))) ≤ 142870293014e-18
+⊢ 7370295396873 / 28000000000000 * ![XR0, XR1, 4724807033927677 / 10000000000000000000000000000000, XR3] 2 ≤
+    124368655493382732721 / 1000000000000000000000000000000000000
+CWFlow/Hairclip/SAD1/Asm2Lit.lean:248:33: error: unsolved goals
+f0 : PW2.D2.FR 0 = 51.592067778111 / 196
+f1 : PW2.D2.FR 1 = 51.592067778111
+f2 : PW2.D2.FR 2 = 30227.651245118
+hA : √(2 * (51.592067778111 * (dW1 + dWs1) + 30227.651245118 * (dW2 + dWs2))) ≤ 142870293014e-18
+hB : √(51.592067778111 / 196 * XRamp 2) ≤ 11152069561e-18
+hs :
+  (√(2 * (51.592067778111 * (dW1 + dWs1) + 30227.651245118 * (dW2 + dWs2))) + √(51.592067778111 / 196 * XRamp 2)) ^ 2 ≤
+    (142870293014e-18 + 11152069561e-18) ^ 2
+hd : 0 ≤ dRamp 2 + chiRamp 2
+he : 0 < PW2.D2.etaP
+hpre : 0 ≤ (1 + PW2.D2.etaP⁻¹) ^ 2 * (dRamp 2 + chiRamp 2)
+⊢ 923672740971142178483076 / 3944068469708761 *
+        (![dR0, dR1, 460700517814791 / 12500000000000000000, dR3] 2 +
+          ![chiR0, chiR1, 4954551327287503 / 500000000000000000000, chiR3] 2) *
+      (23722888198145065699379534844381412580106686797567707447 /
+        1000000000000000000000000000000000000000000000000000000000000000000000) ≤
+    324768226086823 / 1250000000000000000000000
+CWFlow/Hairclip/SAD1/Asm2Lit.lean:349:2: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+hN : NumD1.NumD1
+_hN2 : NumD1L2.NumD1L2
+_hlt : B.τ₁ < τ'
+hi : IntervalIntegrable (rampC3 B) volume B.τ₁ τ'
+hT :
+  Time.TrBound gp2 (rampC3 B) B.τ₁ τ' (cA * k2T gp2 + cB * ggT gp2 + C0 / gp2) (cA * k2T gp2 + cB * ggT gp2)
+    (Asm0.rho0 * (cA * k2T gp2 + cB * ggT gp2) + C0)
+l1 : (Asm2.S.phiT gp2 Asm0.rho0).1 ≤ 3325929055655558e-20
+l2 : (Asm2.S.phiT gp2 Asm0.rho0).2.1 ≤ 3325711722422685e-20
+l3 : (Asm2.S.phiT gp2 Asm0.rho0).2.2 ≤ 2781091012848236e-25
+τa T : ℝ
+hW : Window B.τ₁ τ' τa T
+this : (Asm2.S.phiT gp2 Asm0.rho0).2.2 * T ≤ 2781091012848236e-25 * T
+a✝ :
+  3325711722422685e-20 + 2781091012848236e-25 * T <
+    cA * k2T gp2 + cB * ggT gp2 + (Asm0.rho0 * (cA * k2T gp2 + cB * ggT gp2) + C0) * T
+⊢ False
+failed
+'CWFlow.Hairclip.Step3.SA.D1.Asm2.S.tot2_lit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm2Lit.lean:354:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm2.S.tot2_lit' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm2.S.tot2_lit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm2.S.src2_Src2_all' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm2Lit.lean:356:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm2.S.src2_Src2_all' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm2.S.src2_Src2_all' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.D2.phiSpec_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm2Lit.lean:358:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D2.phiSpec_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.D2.phiSpec_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/Asm2Lit.lean: rc=1 killed=False time=25s lowest_commit=14041MB
+rc=0
+sha256 end d6d205eade4261e7012e251f82429d4844c7aaf99ab7d20c3410733d7743ba93

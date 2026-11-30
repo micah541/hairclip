@@ -1,0 +1,137 @@
+def CWFlow.Hairclip.Step3.SA.D1.PW2.SumSpec2 : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+  ((SAHypT S D B τ' N2) →
+    ((B.τ₁ < τ') →
+      (∀ τ ∈ (Icc B.τ₁ τ'),
+        (((((∫ (s : ℝ) in lo..hi,
+                  (CZ_2_0 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 0 r s)) fun k => (zJ B τ' τ k s))) +
+                (∫ (s : ℝ) in lo..hi,
+                  (CZ_2_1 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 1 r s)) fun k => (zJ B τ' τ k s)))) +
+              (∫ (s : ℝ) in lo..hi,
+                (CZ_2_2 (epsF s) (fun m => (XiJ m s)) (fun r => (aJ B τ 2 r s)) fun k => (zJ B τ' τ k s)))) =
+            (∫ (s : ℝ) in lo..hi, (Qs2 B τ' τ s))) ∧
+          ((IntervalIntegrable (Qs2 B τ' τ) volume lo hi) ∧ (ContinuousOn (bQ2 B τ' τ) (Icc lo hi)))))))
+def CWFlow.Hairclip.Step3.SA.D1.PW2.BaseSpec2 : ℝ → (ℝ → (ℝ → (ℝ → (ℝ → (ℝ → (ℝ → (ℝ → (ℝ → (ℝ → Prop))))))))) :=
+fun ylo yhi YC0 YC1 YC2 YC3 U W2 W3 Ws =>
+  (∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+    ((SAHypT S D B τ' N2) →
+      (NumD1.NumD1 →
+        (NumD1L2.NumD1L2 →
+          ((B.τ₁ < τ') →
+            (∀ τ ∈ (Icc B.τ₁ τ'),
+              (∀ s ∈ (Ioo lo hi),
+                (((rexp s) ∈ (Icc ylo yhi)) →
+                  ((bQ2 B τ' τ s) ≤
+                    (((Th s) *
+                        (((((YC0 * ((zJ B τ' τ 0 s) ^ 2)) + (YC1 * ((zJ B τ' τ 1 s) ^ 2))) +
+                              (YC2 * ((zJ B τ' τ 2 s) ^ 2))) +
+                            (YC3 * ((zJ B τ' τ 3 s) ^ 2))) -
+                          (((2 * (aJ B τ 2 0 s)) - U) * ((zJ B τ' τ 4 s) ^ 2)))) +
+                      ((Th s) *
+                        (((W2 * (|(zJ B τ' τ 2 s)| ^ 3)) + (W3 * (((zJ B τ' τ 2 s) ^ 2) * |(zJ B τ' τ 3 s)|))) +
+                          (Ws * (|(zJ B τ' τ 2 s)| * ((zJ B τ' τ 3 s) ^ 2)))))))))))))))
+def CWFlow.Hairclip.Step3.SA.D1.PW2.L4Spec2 : (ℝ → ℝ) → ((ℝ → ℝ) → ((ℝ → ℝ) → (ℝ → (ℝ → Prop)))) :=
+fun LY2 LY3 LU fw of =>
+  (∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+    ((SAHypT S D B τ' N2) →
+      (NumD1.NumD1 →
+        (NumD1L2.NumD1L2 →
+          ((B.τ₁ < τ') →
+            (∀ τ ∈ (Icc B.τ₁ τ'),
+              ((∫ (s : ℝ) in lo..hi,
+                  ((Th s) *
+                    (((W2f s) * (|(zJ B τ' τ 2 s)| ^ 3)) + ((W3f s) * (((zJ B τ' τ 2 s) ^ 2) * |(zJ B τ' τ 3 s)|))))) ≤
+                (((∫ (s : ℝ) in lo..hi,
+                      ((Th s) *
+                        ((((LY2 s) * ((zJ B τ' τ 2 s) ^ 2)) + ((LY3 s) * ((zJ B τ' τ 3 s) ^ 2))) +
+                          ((LU s) * ((zJ B τ' τ 4 s) ^ 2))))) +
+                    (fw * (∫ (s : ℝ) in lo..l28, ((NumD1.epsOmY (rexp s)) * ((zJ B τ' τ 2 s) ^ 2))))) +
+                  (of * (N2 2))))))))))
+def CWFlow.Hairclip.Step3.SA.D1.PW2.S33Spec : (ℝ → ℝ) → ((ℝ → ℝ) → ((ℝ → ℝ) → (ℝ → (ℝ → Prop)))) :=
+fun LS2 LS3 LSU fw of =>
+  (∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+    ((SAHypT S D B τ' N2) →
+      (NumD1.NumD1 →
+        (NumD1L2.NumD1L2 →
+          ((B.τ₁ < τ') →
+            (∀ τ ∈ (Icc B.τ₁ τ'),
+              ((∫ (s : ℝ) in lo..hi, ((Th s) * ((Wsf s) * (|(zJ B τ' τ 2 s)| * ((zJ B τ' τ 3 s) ^ 2))))) ≤
+                ((((∫ (s : ℝ) in lo..hi,
+                        ((Th s) *
+                          ((((LS2 s) * ((zJ B τ' τ 2 s) ^ 2)) + ((LS3 s) * ((zJ B τ' τ 3 s) ^ 2))) +
+                            ((LSU s) * ((zJ B τ' τ 4 s) ^ 2))))) +
+                      (((Asm2.W33 * 15.835312516429) / 3) *
+                        (∫ (s : ℝ) in lo..l28, ((NumD1.epsOmY (rexp s)) * (|(zJ B τ' τ 2 s)| ^ 3))))) +
+                    (fw * (∫ (s : ℝ) in lo..l28, ((NumD1.epsOmY (rexp s)) * ((zJ B τ' τ 2 s) ^ 2))))) +
+                  (of * (N2 2))))))))))
+def CWFlow.Hairclip.Step3.SA.D1.PW2.CutRampSpec2 : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+  ((SAHypT S D B τ' N2) →
+    (NumD1.NumD1 →
+      (NumD1L2.NumD1L2 →
+        ((B.τ₁ < τ') →
+          (∀ τ ∈ (Icc B.τ₁ τ'),
+            ((∫ (s : ℝ) in lo..l28, (cQ2 B τ' τ s)) ≤
+              ((((((((((∫ (s : ℝ) in lo..l28,
+                                  (((K0 s) * (NumD1.prof NumD1L2.BR NumD1L2.c_F2_ramp_2_q_0_0 (tin s))) *
+                                    ((zJ B τ' τ 0 s) ^ 2))) +
+                                (∫ (s : ℝ) in lo..l28,
+                                  (((K0 s) * (NumD1.prof NumD1L2.BR NumD1L2.c_F2_ramp_2_q_1_1 (tin s))) *
+                                    ((zJ B τ' τ 1 s) ^ 2)))) +
+                              (∫ (s : ℝ) in lo..l28,
+                                (((K0 s) * (NumD1.prof NumD1L2.BR NumD1L2.c_F2_ramp_2_q_2_1 (tin s))) *
+                                  ((zJ B τ' τ 2 s) ^ 2)))) +
+                            (Asm2.Ktop * (∫ (s : ℝ) in lo..l28, ((Asm2.FtopY (rexp s)) * ((zJ B τ' τ 2 s) ^ 2))))) +
+                          (∫ (s : ℝ) in lo..l28, ((Asm2.Ftop2 (rexp s)) * ((zJ B τ' τ 2 s) ^ 2)))) +
+                        (∫ (s : ℝ) in lo..l28, ((Asm2.F22 (rexp s)) * ((zJ B τ' τ 2 s) ^ 2)))) +
+                      (∫ (s : ℝ) in lo..l28, ((Asm2.F23 (rexp s)) * |((zJ B τ' τ 2 s) * (zJ B τ' τ 3 s))|))) +
+                    (Asm2.Ky24 * (∫ (s : ℝ) in lo..l28, ((Asm2.Fy24 (rexp s)) * ((zJ B τ' τ 2 s) ^ 2))))) +
+                  (Kcls * (∫ (s : ℝ) in lo..l28, ((NumD1.epsOmY (rexp s)) * (|(zJ B τ' τ 2 s)| ^ 3))))) +
+                (((Asm2.deltaTop + Asm2.delta24) * Asm0.aminR) *
+                  (∫ (s : ℝ) in lo..l28, ((Th s) * ((zJ B τ' τ 4 s) ^ 2)))))))))))
+def CWFlow.Hairclip.Step3.SA.D1.PW2.PhiSpec : ℝ → (ℝ → (ℝ → Prop)) :=
+fun PhiD PhiC PhiS =>
+  (∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+    ((SAHypT S D B τ' N2) →
+      (NumD1.NumD1 →
+        (NumD1L2.NumD1L2 →
+          ((B.τ₁ < τ') →
+            ((IntervalIntegrable (Asm2.rampC3 B NumD1.epsOmY) volume B.τ₁ τ') ∧
+              ((∀ τ ∈ (Icc B.τ₁ τ'), ((damped (SAlit.gp 2) (Asm2.rampC3 B NumD1.epsOmY) B.τ₁ τ) ≤ PhiD)) ∧
+                (∀ (τa T : ℝ),
+                  ((Window B.τ₁ τ' τa T) →
+                    ((∫ (τ : ℝ) in τa..(τa + T), (Asm2.rampC3 B NumD1.epsOmY τ)) ≤ (PhiC + (PhiS * T))))))))))))
+def CWFlow.Hairclip.Step3.SA.D1.PW2.CutOutSpec2 : ℝ → (ℝ → (ℝ → (ℝ → Prop))) :=
+fun k0 k1 k2 dl =>
+  (∀ (S : Shrinker) (D : SlowData) (B : BSData) (τ' : ℝ) (N2 : ((Fin 3) → ℝ)),
+    ((SAHypT S D B τ' N2) →
+      (NumD1.NumD1 →
+        (NumD1L2.NumD1L2 →
+          ((B.τ₁ < τ') →
+            (∀ τ ∈ (Icc B.τ₁ τ'),
+              ((∫ (s : ℝ) in l350..hi, (cQ2 B τ' τ s)) ≤
+                ((((k0 * (∫ (s : ℝ) in l350..hi, ((zJ B τ' τ 0 s) ^ 2))) +
+                      (k1 * (∫ (s : ℝ) in l350..hi, ((zJ B τ' τ 1 s) ^ 2)))) +
+                    (k2 * (∫ (s : ℝ) in l350..hi, ((zJ B τ' τ 2 s) ^ 2)))) +
+                  ((dl * aO) * (∫ (s : ℝ) in l350..hi, ((Th s) * ((zJ B τ' τ 4 s) ^ 2))))))))))))
+def CWFlow.Hairclip.Step3.SA.D1.PW2.Wsf : ℝ → ℝ :=
+fun s =>
+  (if (s < (log 50)) then WsC
+  else (if (s < (log 60)) then (WsC + ((WsS - WsC) * (sstep (t5060 s)))) else (if (s < l350) then WsS else WsO)))
+def CWFlow.Hairclip.Step3.SA.D1.PW2.wB : ℝ → ℝ :=
+fun s => (if ((PW1.tz s) ≤ (4 / 5)) then WsS else (WsS + ((WsO - WsS) * ((5 * (PW1.tz s)) - 4))))
+def CWFlow.Hairclip.Step3.SA.D1.PW2.wB1 : ℝ → ℝ :=
+fun s => (if ((PW1.tz s) ≤ (4 / 5)) then 0 else ((5 * (WsO - WsS)) / PW1.l75))
+def CWFlow.Hairclip.Step3.SA.D1.PW2.halfY2 : ℝ → ℝ :=
+fun s =>
+  (((((Z1 / 2) * muL4_2) * (PW1.chi2 s)) * (W2S ^ 2)) +
+    ((((cHs2 / 2) * muHs2) * ((√(PW1.chi2 s) + ((qB s) / 5)) ^ 2)) * ((M1S / Z1) ^ 2)))
+def CWFlow.Hairclip.Step3.SA.D1.PW2.halfY3 : ℝ → ℝ :=
+fun s =>
+  ((((((Z1 / 2) * muL4_3) * (PW1.chi2 s)) * (W3S ^ 2)) +
+      (((Z1 / 4) * muS33g) * (((((5 * √(PW1.chi2 s)) + (qB s)) * (wB s)) + (√(PW1.chi2 s) * (wB1 s))) ^ 2))) +
+    ((((cHs3 / 2) * muHs3) * (PW1.chi2 s)) * ((M1S / Z1) ^ 2)))
+def CWFlow.Hairclip.Step3.SA.D1.PW2.halfU : ℝ → ℝ :=
+fun s => ((dlF * (PW1.chi2 s)) * ((wB s) ^ 2))
+
+== CWFlow/Hairclip/SAD1/PW2Spec.lean: rc=0 killed=False time=20s lowest_commit=14422MB

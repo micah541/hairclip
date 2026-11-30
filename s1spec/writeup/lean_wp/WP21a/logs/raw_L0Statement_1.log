@@ -1,0 +1,94 @@
+== 2026-11-25T08:57:20-08:00 WP21a compile CWFlow/Hairclip/EI/L0Statement.lean run 1
+sha256_start b53d20027a3055d6d01a7b14cd86e34ed5b54a68031eddccdd10af508690ee92
+CWFlow.Hairclip.EI.L0Statement	4164 modules	2889 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=20 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+def CWFlow.Hairclip.EI.T4_level0_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : (Finset ℝ)) (C : EIC),
+  ((NumEIW S C) →
+    ((NumEIT S D B C) →
+      ((EIArith C) →
+        (((-2.25) ≤ S.sigmaTip) →
+          ((S.sigmaTip ≤ (-2.249)) →
+            (∀ (α : ℝ) (w : (ℝ → ℝ)) (P : EISup),
+              ((EIReg D B w) →
+                ((SupHyp w P) →
+                  ((EIBox S α w) →
+                    ((∫ (x : ℝ) in xIR0..xIR1,
+                        (((wW x) * (vOf w x)) *
+                          ((-((cAt S D α w x) * (K4 w x))) - ((deriv (cAt S D α w) x) * (K3 w x))))) ≤
+                      ((normsOf S w).V0 * (RQ C (normsOf S w) P))))))))))))
+def CWFlow.Hairclip.EI.T5IR_level0_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : (Finset ℝ)) (C : EIC),
+  ((NumEIW S C) →
+    ((NumEIT S D B C) →
+      ((EIArith C) →
+        (((-2.25) ≤ S.sigmaTip) →
+          ((S.sigmaTip ≤ (-2.249)) →
+            (∀ (α : ℝ) (w : (ℝ → ℝ)) (P : EISup),
+              ((EIReg D B w) →
+                ((SupHyp w P) →
+                  ((EIBox S α w) →
+                    ((-(∫ (x : ℝ) in xIR0..xIR1,
+                          ((deriv (fun y => (((wW y) * (zeta y)) * (vOf w y))) x) * (NlowAt S D α w x)))) ≤
+                      (rowIR C (normsOf S w) P)))))))))))
+def CWFlow.Hairclip.EI.T5Z1_level0_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : (Finset ℝ)) (C : EIC),
+  ((NumEIW S C) →
+    ((NumEIT S D B C) →
+      ((EIArith C) →
+        (((-2.25) ≤ S.sigmaTip) →
+          ((S.sigmaTip ≤ (-2.249)) →
+            (∀ (α : ℝ) (w : (ℝ → ℝ)) (P : EISup),
+              ((EIReg D B w) →
+                ((SupHyp w P) →
+                  ((EIBox S α w) →
+                    ((BeBox C w) →
+                      ((-(∫ (x : ℝ) in xIR1..xOR0,
+                            ((deriv (fun y => (((wW y) * (zeta y)) * (vOf w y))) x) * (NlowAt S D α w x)))) ≤
+                        (rowZ1 C (normsOf S w) P))))))))))))
+def CWFlow.Hairclip.EI.T5_split_statement : Prop :=
+∀ (D : SlowData) (B : (Finset ℝ)) (w f f1 : (ℝ → ℝ)),
+  ((EIReg D B w) →
+    ((ContinuousOn f (Icc xIR0 xOR1)) →
+      ((∀ x ∈ (Ioo xIR0 xOR1), ((x ∉ B) → (HasDerivAt f (f1 x) x))) →
+        ((IntervalIntegrable f1 volume xIR0 xOR1) →
+          ((∫ (x : ℝ) in xIR0..xOR1, (((wW x) * (vOf w x)) * ((zeta x) * (f1 x)))) =
+            (((-(∫ (x : ℝ) in xIR0..xIR1, ((deriv (fun y => (((wW y) * (zeta y)) * (vOf w y))) x) * (f x)))) +
+                (-(∫ (x : ℝ) in xIR1..xOR0, ((deriv (fun y => (((wW y) * (zeta y)) * (vOf w y))) x) * (f x))))) +
+              (-(∫ (x : ℝ) in xOR0..xOR1, ((deriv (fun y => (((wW y) * (zeta y)) * (vOf w y))) x) * (f x))))))))))
+def CWFlow.Hairclip.EI.T6_level0_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B : (Finset ℝ)) (C : EIC),
+  ((NumEIW S C) →
+    ((NumEIT S D B C) →
+      ((EIArith C) →
+        (((-2.25) ≤ S.sigmaTip) →
+          ((S.sigmaTip ≤ (-2.249)) →
+            (∀ (α : ℝ) (w : (ℝ → ℝ)) (P : EISup),
+              ((EIReg D B w) →
+                ((SupHyp w P) →
+                  ((EIBox S α w) →
+                    ((∫ (x : ℝ) in xIR0..xOR0, (((wW x) * (vOf w x)) * (((zeta x) * (c0x' S x)) * (w x)))) ≤
+                      ((normsOf S w).V0 * (C0W C (normsOf S w) P))))))))))))
+def CWFlow.Hairclip.EI.rowZ1 : EIC → (EINorms → (EISup → ℝ)) :=
+fun C N P =>
+  ((N.V1 + (C.KAP_Z1 * N.V0)) *
+    (((((((((max C.ZA_d010 C.ZB_d010) * N.V2) + ((max C.ZA_d100 C.ZB_d100) * N.V1)) + ((max C.ZA_A1 C.ZB_A1) * N.V0)) +
+              (((max C.ZA_d200 C.ZB_d200) * (sZ C P)) * N.V1)) +
+            (((max C.ZA_d110 C.ZB_d110) * (sZ C P)) * N.V2)) +
+          (((max C.ZA_d300 C.ZB_d300) * ((sZ C P) ^ 2)) * N.V1)) +
+        (C.hA0 * P.sw16)) +
+      (C.HA0 * N.V0)))
+def CWFlow.Hairclip.EI.rowIR : EIC → (EINorms → (EISup → ℝ)) :=
+fun C N P =>
+  (((N.V1 + (C.KAP_IR * N.V0)) * C.RWR) *
+    (((((((C.IR_d010 * N.W3) + (C.IR_d100 * N.B)) + (C.IR_A1 * N.W1)) + (C.IR_A0 * N.A)) +
+          ((C.IR_d200 * P.S2r) * N.B)) +
+        ((C.IR_d110 * P.S2r) * N.W3)) +
+      ((C.IR_d300 * (P.S2r ^ 2)) * N.B)))
+
+== CWFlow/Hairclip/EI/L0Statement.lean: rc=0 killed=False time=20s lowest_commit=2009MB
+sha256_end b53d20027a3055d6d01a7b14cd86e34ed5b54a68031eddccdd10af508690ee92
+== 2026-11-25T08:58:11-08:00 done

@@ -1,0 +1,30 @@
+== 2026-11-27T09:18:59-08:00 SAD1/PW0Ramp.lean run 3
+sha256 start 5d43ad7e6beca8da11bef63f089f35d69d3a9213d68c8346f947cf24acd61cce
+CWFlow.Hairclip.SAD1.PW0Ramp	4205 modules	2926 MB total	mathlib=1655 core=1062 aesop=71 CWFlow=57 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW0Ramp.lean:345:93: error: unsolved goals
+t K z0 z2 : ℝ
+ht : 0 ≤ t
+hK : 0 < K
+hq : 0 < 10 - 15 * t + 6 * t ^ 2
+R : ℝ := NumD1.prof NumD1.D3R NumD1.c_F2_ramp_0_cls02_young_0 t / (10 - 15 * t + 6 * t ^ 2)
+hl : ∀ c ∈ NumD1.c_F2_ramp_0_cls02_young_0, c.1 = 1 ∧ c.2.1 = 0 ∨ c.1 = 2 ∧ c.2.1 = 0
+hpe :
+  NumD1.prof NumD1.DR NumD1.c_F2_ramp_0_cls02_young_0 t = t ^ 3 * NumD1.prof NumD1.D3R NumD1.c_F2_ramp_0_cls02_young_0 t
+hS : LemmaO.sPoly t = t ^ 3 * (10 - 15 * t + 6 * t ^ 2)
+hq' : 10 - 15 * t + 6 * t ^ 2 ≠ 0
+⊢ t ^ 3 * NumD1.prof NumD1.D3R NumD1.c_F2_ramp_0_cls02_young_0 t =
+    t ^ 3 * NumD1.prof NumD1.D3R NumD1.c_F2_ramp_0_cls02_young_0 t * (10 - t * 15 + t ^ 2 * 6) /
+      (10 - t * 15 + t ^ 2 * 6)
+CWFlow/Hairclip/SAD1/PW0Ramp.lean:355:32: error: No goals to be solved
+'CWFlow.Hairclip.Step3.SA.D1.PW0.ramp_young_pt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW0Ramp.lean:365:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.ramp_young_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW0.ramp_young_pt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW0Ramp.lean: rc=1 killed=False time=25s lowest_commit=14553MB
+rc=0
+sha256 end 5d43ad7e6beca8da11bef63f089f35d69d3a9213d68c8346f947cf24acd61cce

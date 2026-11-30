@@ -1,0 +1,21 @@
+CWFlow/Hairclip/P3/InductionA.lean:120:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Hairclip/P3/InductionA.lean:96:29: warning: Variable name `hac` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hac
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/P3/InductionA.lean:96:57: warning: Variable name `hdb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hdb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+== CWFlow/Hairclip/P3/InductionA.lean: rc=0 killed=False time=20s lowest_commit=14605MB

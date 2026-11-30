@@ -1,0 +1,97 @@
+== 2026-11-26T23:35:13-08:00 SAD1/UEq.lean run 1
+sha256 start 404f4d12b65d57ea0de07eec09d874cf121cdfea23e3a8db6272092f07df4328
+CWFlow.Hairclip.SAD1.UEq	4157 modules	2885 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=16 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+CWFlow/Hairclip/SAD1/UEq.lean:79:53: error: mod_cast has type
+  ?m.51 ≤ ⊤
+but is expected to have type
+  4 ≤ ∞
+CWFlow/Hairclip/SAD1/UEq.lean:88:28: error: Application type mismatch: The argument
+  le_top
+has type
+  ?m.323 ≤ ⊤
+but is expected to have type
+  ↑2 ≤ ∞
+in the application
+  ContDiff.of_le contDiff_coefB le_top
+CWFlow/Hairclip/SAD1/UEq.lean:125:66: error(lean.invalidField): Invalid field `differentiableAt`: The environment does not contain `Exists.differentiableAt`, so it is not possible to project the field `differentiableAt` from an expression
+  Usl_contDiff B τ
+of type
+  ∃ p, HasFTaylorSeriesUpTo ∞ (Usl B τ) p
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/UEq.lean:107:31: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHyp S D B τ' N2
+cθ : ℝ
+hsl : ∀ τ ∈ Ioo B.τ₁ τ', ∀ s ∈ Ioo (log 14) (log 700), SlopeEqAt (B.a τ) (B.b τ) cθ (fun q => B.f q.1 (rexp q.2)) τ s
+τ s : ℝ
+hτ : τ ∈ Ioo B.τ₁ τ'
+hs : s ∈ Ioo (log 14) (log 700)
+hτI : τ ∈ Icc B.τ₁ τ'
+hV :
+  HasDerivAt (fun σ => B.f σ (rexp s))
+    (-((1 / 4 - B.a τ - B.b τ * cθ * rexp (-s)) * deriv (fun s' => (fun q => B.f q.1 (rexp q.2)) (τ, s')) s) -
+      rexp (-(4 * s)) *
+        (iteratedDeriv 2 (slopeG fun s' => (fun q => B.f q.1 (rexp q.2)) (τ, s')) s -
+            5 * deriv (slopeG fun s' => (fun q => B.f q.1 (rexp q.2)) (τ, s')) s +
+          6 * slopeG (fun s' => (fun q => B.f q.1 (rexp q.2)) (τ, s')) s))
+    τ
+hα : HasDerivAt B.alpha (deriv B.alpha τ) τ
+hU : HasDerivAt (fun σ => Uprof (B.alpha σ) (rexp s)) (cU * deriv B.alpha τ * rexp s ^ pExp) τ
+hO : IsOpen (Ioo (log 14) (log 700))
+hn : Ioo (log 14) (log 700) ∈ 𝓝 s
+hVs : ContDiffOn ℝ ∞ (Vsl B τ) (Ioo (log 14) (log 700))
+hUs : ContDiffOn ℝ ∞ (Usl B τ) (Ioo (log 14) (log 700))
+hGV : ContDiffAt ℝ 2 (slopeG (Vsl B τ)) s
+hGU : ContDiffAt ℝ 2 (slopeG (Usl B τ)) s
+hVd : DifferentiableAt ℝ (Vsl B τ) s
+hUd : DifferentiableAt ℝ (Usl B τ) s
+e1 : sDer 1 (B.vA τ) s = deriv (Vsl B τ) s - deriv (Usl B τ) s
+e2 :
+  iteratedDeriv 2 (fun s' => slopeG (Vsl B τ) s' - slopeG (Usl B τ) s') s =
+    iteratedDeriv 2 (slopeG (Vsl B τ)) s - iteratedDeriv 2 (slopeG (Usl B τ)) s
+e3 :
+  deriv (fun s' => slopeG (Vsl B τ) s' - slopeG (Usl B τ) s') s =
+    deriv (slopeG (Vsl B τ)) s - deriv (slopeG (Usl B τ)) s
+⊢ B.a τ * deriv (Vsl B τ) s + B.b τ * cθ * rexp (-s) * deriv (Vsl B τ) s + deriv (Vsl B τ) s * (-1 / 4) -
+            rexp (-(s * 4)) * iteratedDeriv 2 (slopeG fun s' => B.f τ (rexp s')) s +
+          rexp (-(s * 4)) * deriv (slopeG fun s' => B.f τ (rexp s')) s * 5 -
+        rexp (-(s * 4)) * slopeG (fun s' => B.f τ (rexp s')) s * 6 -
+      cU * deriv B.alpha τ * rexp s ^ pExp =
+    B.a τ * deriv (Vsl B τ) s + B.b τ * cθ * rexp (-s) * deriv (Vsl B τ) s + deriv (Vsl B τ) s * (-1 / 4) -
+            rexp (-(s * 4)) * iteratedDeriv 2 (slopeG (Vsl B τ)) s +
+          rexp (-(s * 4)) * deriv (slopeG (Vsl B τ)) s * 5 -
+        rexp (-(s * 4)) * slopeG (Vsl B τ) s * 6 -
+      cU * deriv B.alpha τ * rexp s ^ pExp
+CWFlow/Hairclip/SAD1/UEq.lean:158:43: error: mod_cast has type
+  ?m.330 ≤ ⊤
+but is expected to have type
+  2 ≤ ∞
+CWFlow/Hairclip/SAD1/UEq.lean:158:82: error: mod_cast has type
+  ?m.336 ≤ ⊤
+but is expected to have type
+  2 ≤ ∞
+'CWFlow.Hairclip.Step3.SA.D1.u_equation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/UEq.lean:176:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.u_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.u_equation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.calG_decomp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/UEq.lean:178:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.calG_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.calG_decomp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/UEq.lean: rc=1 killed=False time=20s lowest_commit=14612MB
+rc=0
+sha256 end 404f4d12b65d57ea0de07eec09d874cf121cdfea23e3a8db6272092f07df4328

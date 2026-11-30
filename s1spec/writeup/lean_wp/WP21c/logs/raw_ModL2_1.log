@@ -1,0 +1,100 @@
+CWFlow/Hairclip/EI2/ModL2.lean:45:13: error(lean.unknownIdentifier): Unknown identifier `reg_jet4_v`
+CWFlow/Hairclip/EI2/ModL2.lean:44:103: error: unsolved goals
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hr : EIReg D B w
+p q : ℝ
+hp : xIR0 ≤ p
+hpq : p ≤ q
+hq : q ≤ xOR1
+F : ℝ → ℝ
+hF : ContinuousOn F (Icc p q)
+⊢ IntervalIntegrable (fun x => wW x * D2v w x * F x) volume p q
+CWFlow/Hairclip/EI2/ModL2.lean:77:2: error: No goals to be solved
+CWFlow/Hairclip/EI2/ModL2.lean:155:81: error(lean.unknownIdentifier): Unknown identifier `EIMod.psi2`
+CWFlow/Hairclip/EI2/ModL2.lean:160:44: error: `fun_prop` was unable to prove `ContinuousOn F2 II`
+
+Issues:
+  No theorems found for `F2` in order to prove `ContinuousOn (fun a => F2 a) II`
+  No theorems found for `b` in order to prove `ContinuousOn (fun i => b) ?t`
+  Failed to infer `(?t : Set ℝ)` when applying theorem `continuousOn_const`.
+  Failed to infer `(?t : Set ℝ)` when applying theorem `continuousOn_id'`.
+  Failed to infer `(?t : Set (ℝ × ℝ))` when applying theorem `continuousOn_id'`.
+  No theorems found for `deriv` in order to prove `ContinuousOn (fun x => deriv sorry x) II`
+  No theorems found for `deriv` in order to prove `ContinuousOn (fun x => deriv S.p x) II`
+  No theorems found for `CWFlow.Hairclip.Step3.zeta` in order to prove `ContinuousOn (fun x => zeta x) II`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI2/ModL2.lean:163:59: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+α : ℝ
+hT : NumEIT S D B C
+a b β : ℝ
+hab : xIR0 ≤ xOR1
+this✝⁴ : Continuous zeta
+this✝³ : Continuous (deriv D.psi3)
+this✝² : Continuous (deriv D.h2)
+this✝¹ : Continuous (deriv S.p)
+this✝ : Continuous (deriv (psi2 S))
+this : Continuous wW
+P3 : ℝ → ℝ := fun x => zeta x * deriv D.psi3 x
+H2 : ℝ → ℝ := fun x => zeta x * deriv D.h2 x
+G : ℝ → ℝ := fun x => P3 x + 2 * α * H2 x
+F1 : ℝ → ℝ := fun x => -β * G x
+F2 : ℝ → ℝ := fun x => -a * (zeta x * deriv S.p x) + -b * (zeta x * deriv sorry x)
+cP3 : ContinuousOn P3 II
+cH2 : ContinuousOn H2 II
+cG : ContinuousOn G II
+cF1 : ContinuousOn F1 II
+cF2 : ContinuousOn F2 II
+ii : ∀ {h : ℝ → ℝ}, ContinuousOn h II → IntervalIntegrable h volume xIR0 xOR1
+x : ℝ
+⊢ -(zeta x * β * deriv D.psi3 x) - zeta x * β * α * deriv D.h2 x * 2 - zeta x * a * deriv S.p x -
+      zeta x * b * deriv (psi2 S) x =
+    -(zeta x * β * deriv D.psi3 x) - zeta x * β * α * deriv D.h2 x * 2 - zeta x * a * deriv S.p x -
+      zeta x * b * deriv sorry x
+CWFlow/Hairclip/EI2/ModL2.lean:185:74: error(lean.unknownIdentifier): Unknown identifier `EIMod.psi2`
+CWFlow/Hairclip/EI2/ModL2.lean:186:10: error: `fun_prop` was unable to prove `ContinuousOn (fun x => zeta x * deriv sorry x) (Icc xIR0 xOR1)`
+
+Issues:
+  Failed to infer `(?t : Set (ℝ × ℝ))` when applying theorem `continuousOn_id'`.
+  No theorems found for `deriv` in order to prove `ContinuousOn (fun x => deriv sorry x) (Icc xIR0 xOR1)`
+  No theorems found for `CWFlow.Hairclip.Step3.zeta` in order to prove `ContinuousOn (fun x => zeta x) (Icc xIR0 xOR1)`
+CWFlow/Hairclip/EI2/ModL2.lean:295:100: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+α : ℝ
+w : ℝ → ℝ
+hW : NumEIW S C
+hT : NumEIT S D B C
+hb : EIBox S α w
+a b x : ℝ
+hx : x ∈ Icc xIR0 xIR1
+s : ℝ := √(a ^ 2 + b ^ 2)
+hs0 : 0 ≤ s
+hkU1 : C.IR_kU < 1
+hQUF : (1 - C.IR_kU)⁻¹ ≤ C.QUF
+hku : |S.k x * (u0 D α x + w x)| ≤ C.IR_kU
+hpos : 0 < 1 - C.IR_kU
+al : ℝ := 1 - S.k x * uOf D α w x
+hal : 1 - C.IR_kU ≤ al
+hal0 : 0 < al
+hQ : al⁻¹ ≤ C.QUF
+r : ℝ := sqWR x
+hr0 : 0 ≤ r
+hdot : |a * S.q x + b * cosTh S x| ≤ s * √(S.q x ^ 2 + 1)
+⊢ -(zj 1 x * (a * S.q x + b * cosTh S x) * deriv w x * al / (1 - S.k x * uOf D α w x)) =
+    -(zj 1 x * (a * S.q x + b * cosTh S x) * deriv w x)
+CWFlow/Hairclip/EI2/ModL2.lean:342:39: error: failed to prove positivity/nonnegativity/nonzeroness
+
+== CWFlow/Hairclip/EI2/ModL2.lean: rc=1 killed=False time=20s lowest_commit=14758MB

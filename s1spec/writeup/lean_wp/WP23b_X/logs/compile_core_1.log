@@ -1,0 +1,188 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:67:59: error: unsolved goals
+s : ℝ
+he : HasDerivAt (fun s => rexp (-s)) (rexp (-s) * -1) s
+ht : HasDerivAt tin (1 / log 2) s
+ht' : HasDerivAt tout (1 / log 2) s
+hz : HasDerivAt zst (sstep1 (2 * tin s - 1) * (2 * (1 / log 2))) s
+ho : HasDerivAt eo (-(sstep1 (tout s) * (1 / log 2))) s
+h :
+  HasDerivAt ((fun y => 28 * ((fun s => rexp (-s)) ^ 2) y) * zst * eo ^ 2)
+    ((28 * (↑2 * rexp (-s) ^ (2 - 1) * (rexp (-s) * -1)) * zst s +
+          28 * ((fun s => rexp (-s)) ^ 2) s * (sstep1 (2 * tin s - 1) * (2 * (1 / log 2)))) *
+        (eo ^ 2) s +
+      ((fun y => 28 * ((fun s => rexp (-s)) ^ 2) y) * zst) s * (↑2 * eo s ^ (2 - 1) * -(sstep1 (tout s) * (1 / log 2))))
+    s
+⊢ -(rexp (-s) ^ 2 * zst s * (eo ^ 2) s * 56) +
+        ((fun s => rexp (-s)) ^ 2) s * sstep1 (-1 + tin s * 2) * (log 2)⁻¹ * (eo ^ 2) s * 56 -
+      (log 2)⁻¹ * ((fun y => ((fun s => rexp (-s)) ^ 2) y * 28) * zst) s * eo s * sstep1 (tout s) * 2 =
+    -(rexp (-s) ^ 2 * zst s * (log 2)⁻¹ * eo s * sstep1 (tout s) * 56) - rexp (-s) ^ 2 * zst s * eo s ^ 2 * 56 +
+      rexp (-s) ^ 2 * sstep1 (-1 + tin s * 2) * (log 2)⁻¹ * eo s ^ 2 * 56
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:77:29: warning: This simp argument is unused:
+  Hh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [HhD, zst1, eo1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:115:28: error: unsolved goals
+z1 z2 : ℝ → ℝ
+c1 : ContinuousOn z1 (Icc lo hi)
+c2 : ContinuousOn z2 (Icc lo hi)
+d : ∀ s ∈ Ioo lo hi, HasDerivAt z1 (z2 s) s
+hab : lo ≤ hi
+x : ℝ
+hx : x ∈ Ioo lo hi
+this : HasDerivAt (Hh * z1 ^ 2) (HhD x * (z1 ^ 2) x + Hh x * (↑2 * z1 x ^ (2 - 1) * z2 x)) x
+⊢ HhD x * (z1 ^ 2) x + Hh x * z1 x * z2 x * 2 = HhD x * z1 x ^ 2 + Hh x * z1 x * z2 x * 2
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:142:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in lo..hi, (-fun x => Hh x * z1 x ^ 2) x + Kz x * z1 x ^ 2 + Hh x * z2 x ^ 2
+in the target expression
+  0 ≤ ∫ (x : ℝ) in lo..hi, -(Hh x * z1 x ^ 2) + Kz x * z1 x ^ 2 + Hh x * z2 x ^ 2
+
+z1 z2 : ℝ → ℝ
+c1 : ContinuousOn z1 (Icc lo hi)
+c2 : ContinuousOn z2 (Icc lo hi)
+d : ∀ s ∈ Ioo lo hi, HasDerivAt z1 (z2 s) s
+hab : lo ≤ hi
+hF : ∀ x ∈ Ioo lo hi, HasDerivAt (fun x => Hh x * z1 x ^ 2) (HhD x * z1 x ^ 2 + Hh x * (2 * z1 x * z2 x)) x
+cF : ContinuousOn (fun x => Hh x * z1 x ^ 2) (Icc lo hi)
+iF : IntervalIntegrable (fun x => HhD x * z1 x ^ 2 + Hh x * (2 * z1 x * z2 x)) volume lo hi
+h0 : ∫ (y : ℝ) in lo..hi, HhD y * z1 y ^ 2 + Hh y * (2 * z1 y * z2 y) = 0
+iA : IntervalIntegrable (fun x => Hh x * z1 x ^ 2) volume lo hi
+iB : IntervalIntegrable (fun x => Kz x * z1 x ^ 2) volume lo hi
+iC : IntervalIntegrable (fun x => Hh x * z2 x ^ 2) volume lo hi
+hle : 0 ≤ ∫ (x : ℝ) in lo..hi, -(Hh x * z1 x ^ 2) + Kz x * z1 x ^ 2 + Hh x * z2 x ^ 2
+⊢ ∫ (s : ℝ) in lo..hi, Hh s * z1 s ^ 2 ≤ (∫ (s : ℝ) in lo..hi, Kz s * z1 s ^ 2) + ∫ (s : ℝ) in lo..hi, Hh s * z2 s ^ 2
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:149:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  rexp (log ?m.46)
+in the target expression
+  (rexp s)⁻¹ ≤ rexp (-lo)
+
+s : ℝ
+hs : lo ≤ s
+this : (rexp s)⁻¹ ≤ rexp (-lo)
+⊢ rexp (-s) ≤ 1 / 14
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:153:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  rexp (log ?m.46)
+in the target expression
+  (rexp s)⁻¹ ≤ rexp (-l28)
+
+s : ℝ
+hs : l28 ≤ s
+this : (rexp s)⁻¹ ≤ rexp (-l28)
+⊢ rexp (-s) ≤ 1 / 28
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:162:36: warning: Unused tactic linter: `unfold tin at this` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:288:10: error: Ambiguous term
+  integral_const_mul
+Possible interpretations:
+  intervalIntegral.integral_const_mul : ∀ (r : ?m.938) (f : ℝ → ?m.938),
+    ∫ (x : ℝ) in ?m.939..?m.940, r * f x ∂?m.941 = r * ∫ (x : ℝ) in ?m.939..?m.940, f x ∂?m.941
+  
+  MeasureTheory.integral_const_mul : ∀ (r : ?m.941) (f : ?m.938 → ?m.941),
+    ∫ (a : ?m.938), r * f a ∂?m.940 = r * ∫ (a : ?m.938), f a ∂?m.940
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:302:6: error: `simp` made no progress
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:316:6: error: `simp` made no progress
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:317:23: error: Ambiguous term
+  integral_const_mul
+Possible interpretations:
+  intervalIntegral.integral_const_mul : ∀ (r : ?m.1430) (f : ℝ → ?m.1430),
+    ∫ (x : ℝ) in ?m.1431..?m.1432, r * f x ∂?m.1433 = r * ∫ (x : ℝ) in ?m.1431..?m.1432, f x ∂?m.1433
+  
+  MeasureTheory.integral_const_mul : ∀ (r : ?m.1433) (f : ?m.1430 → ?m.1433),
+    ∫ (a : ?m.1430), r * f a ∂?m.1432 = r * ∫ (a : ?m.1430), f a ∂?m.1432
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:339:71: error: No goals to be solved
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:348:81: error: Application type mismatch: The argument
+  this
+has type
+  0 ≤ wA s
+but is expected to have type
+  rexp (-s) ≤ 1 / 28
+in the application
+  mul_le_mul_of_nonneg_left this
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:353:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.2533..?m.2534, ?r * ?f x ∂?m.2535
+in the target expression
+  ∫ (s : ℝ) in lo..l28, wA s * rexp (-s) * z2 s ^ 2 + Hh s * z2 s ^ 2 ≤
+    (1 / 14 + 4 / 19) * ∫ (x : ℝ) in lo..l28, wA x * z2 x ^ 2
+
+z1 z2 : ℝ → ℝ
+c1 : ContinuousOn z1 (Icc lo hi)
+c2 : ContinuousOn z2 (Icc lo hi)
+d : ∀ s ∈ Ioo lo hi, HasDerivAt z1 (z2 s) s
+h1 : lo ≤ l28
+h2 : l28 ≤ hi
+h12 : lo ≤ hi
+cw : ContinuousOn wA (Icc lo hi)
+ce : ContinuousOn (rexp ∘ fun a => -a) (Icc lo hi)
+cH : ContinuousOn Hh (Icc lo hi)
+cK : ContinuousOn Kz (Icc lo hi)
+cf : ContinuousOn (fun s => wA s * rexp (-s) * |z1 s * z2 s|) (Icc lo hi)
+cA1 : ContinuousOn (fun s => wA s * rexp (-s) * z1 s ^ 2) (Icc lo hi)
+cA2 : ContinuousOn (fun s => wA s * rexp (-s) * z2 s ^ 2) (Icc lo hi)
+cW1 : ContinuousOn (fun s => wA s * z1 s ^ 2) (Icc lo hi)
+cW2 : ContinuousOn (fun s => wA s * z2 s ^ 2) (Icc lo hi)
+cH1 : ContinuousOn (fun s => Hh s * z1 s ^ 2) (Icc lo hi)
+cH2 : ContinuousOn (fun s => Hh s * z2 s ^ 2) (Icc lo hi)
+cK1 : ContinuousOn (fun s => Kz s * z1 s ^ 2) (Icc lo hi)
+s1 :
+  2 * ∫ (s : ℝ) in lo..hi, wA s * rexp (-s) * |z1 s * z2 s| ≤
+    (∫ (s : ℝ) in lo..hi, wA s * rexp (-s) * z1 s ^ 2) + ∫ (s : ℝ) in lo..hi, wA s * rexp (-s) * z2 s ^ 2
+s2 :
+  (∫ (x : ℝ) in lo..l28, wA x * rexp (-x) * z1 x ^ 2) + ∫ (x : ℝ) in l28..hi, wA x * rexp (-x) * z1 x ^ 2 =
+    ∫ (x : ℝ) in lo..hi, wA x * rexp (-x) * z1 x ^ 2
+s3 : ∫ (s : ℝ) in l28..hi, wA s * rexp (-s) * z1 s ^ 2 ≤ ∫ (s : ℝ) in lo..hi, Hh s * z1 s ^ 2
+s4 :
+  ∫ (s : ℝ) in lo..hi, Hh s * z1 s ^ 2 ≤ (∫ (s : ℝ) in lo..hi, Kz s * z1 s ^ 2) + ∫ (s : ℝ) in lo..hi, Hh s * z2 s ^ 2
+s5 : ∫ (s : ℝ) in lo..hi, Kz s * z1 s ^ 2 ≤ 15 / (19 * log 2) * ∫ (s : ℝ) in lo..l28, wA s * z1 s ^ 2
+cS : ContinuousOn (fun s => wA s * rexp (-s) * z2 s ^ 2 + Hh s * z2 s ^ 2) (Icc lo hi)
+r :
+  ∫ (s : ℝ) in lo..l28, wA s * rexp (-s) * z2 s ^ 2 + Hh s * z2 s ^ 2 ≤
+    (1 / 14 + 4 / 19) * ∫ (x : ℝ) in lo..l28, wA x * z2 x ^ 2
+c :
+  ∫ (s : ℝ) in l28..hi, wA s * rexp (-s) * z2 s ^ 2 + Hh s * z2 s ^ 2 ≤ ∫ (s : ℝ) in l28..hi, 1 / 14 * (wA s * z2 s ^ 2)
+⊢ (∫ (x : ℝ) in lo..l28, wA x * rexp (-x) * z2 x ^ 2 + Hh x * z2 x ^ 2) +
+      ∫ (x : ℝ) in l28..hi, wA x * rexp (-x) * z2 x ^ 2 + Hh x * z2 x ^ 2 ≤
+    1 / 14 * ((∫ (x : ℝ) in lo..l28, wA x * z2 x ^ 2) + ∫ (x : ℝ) in l28..hi, wA x * z2 x ^ 2) +
+      4 / 19 * ∫ (s : ℝ) in lo..l28, wA s * z2 s ^ 2
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:358:10: error: Ambiguous term
+  integral_const_mul
+Possible interpretations:
+  intervalIntegral.integral_const_mul : ∀ (r : ?m.2633) (f : ℝ → ?m.2633),
+    ∫ (x : ℝ) in ?m.2634..?m.2635, r * f x ∂?m.2636 = r * ∫ (x : ℝ) in ?m.2634..?m.2635, f x ∂?m.2636
+  
+  MeasureTheory.integral_const_mul : ∀ (r : ?m.2636) (f : ?m.2633 → ?m.2636),
+    ∫ (a : ?m.2633), r * f a ∂?m.2635 = r * ∫ (a : ?m.2633), f a ∂?m.2635
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:384:13: error(lean.unknownIdentifier): Unknown constant `Real.log_two_gt_d9`
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:383:36: error: unsolved goals
+⊢ KX1 ≤ G21 * e28
+'CWFlow.Hairclip.Step3.SA.D1.Cross.hardy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:395:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Cross.hardy' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Cross.hardy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Cross.cross_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:397:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Cross.cross_core' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Cross.cross_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Cross.KX1_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2CrossCore.lean:399:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Cross.KX1_le' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Cross.KX1_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2CrossCore.lean: rc=1 killed=False time=20s lowest_commit=14574MB

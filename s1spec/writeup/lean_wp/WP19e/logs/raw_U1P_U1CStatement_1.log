@@ -1,0 +1,80 @@
+# 2026-11-28T23:46:54-08:00 compile CWFlow/Hairclip/U1P/U1CStatement.lean sha256=ca53c3fac2cf2745e27af58d75328e5261ba126fdda6dda58582c427a0b4d26c
+# lint: CWFlow.Hairclip.U1P.U1CStatement	4232 modules	2919 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=47 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+def CWFlow.Hairclip.U1P.MOR : (ℝ → ℝ) → (ℕ → ℝ) :=
+fun w l => √(∫ (x : ℝ) in xOR0..xOR1, ((EIS.gj w l x) ^ 2))
+def CWFlow.Hairclip.U1P.NOR : (ℝ → ℝ) → (ℕ → ℝ) :=
+fun w l => √(∫ (x : ℝ) in xOR0..xOR1, ((wW x) * ((EIS.gj w l x) ^ 2)))
+def CWFlow.Hairclip.U1P.s2OR : (ℝ → ℝ) → ℝ :=
+fun w => (sSup ((fun x => |(EIS.gj w 2 x)|) '' (Icc xOR0 xOR1)))
+def CWFlow.Hairclip.U1P.phi2 : Phi2C → ((ℝ → ℝ) → ℝ) :=
+fun C w =>
+  ((((1 / (2 * C.lam1)) + (1 / 2)) * (((C.x3 * (NOR w 3)) + ((C.d110 * C.N2bar) * (s2OR w))) ^ 2)) +
+    (((1 / (2 * C.lam2)) + (1 / 2)) * (((NOR w 4) + (C.a3 * (NOR w 3))) ^ 2)))
+structure CWFlow.Hairclip.U1P.U1cConcl (D : SlowData) (α : (ℝ → ℝ)) (τ₁ τ' : ℝ) (uC : ((ℝ × ℝ) → ℝ)) : Prop
+number of parameters: 5
+fields:
+  CWFlow.Hairclip.U1P.U1cConcl.smooth_OR : ∀ τ ∈ (Icc τ₁ τ'), (ContDiffOn ℝ ∞ (wSl D α uC τ) (Icc xOR0 xOR1))
+  CWFlow.Hairclip.U1P.U1cConcl.M_cont : ∀ (l : ℕ), (ContinuousOn (fun τ => (MOR (wSl D α uC τ) l)) (Icc τ₁ τ'))
+  CWFlow.Hairclip.U1P.U1cConcl.N_cont : ∀ (l : ℕ), (ContinuousOn (fun τ => (NOR (wSl D α uC τ) l)) (Icc τ₁ τ'))
+  CWFlow.Hairclip.U1P.U1cConcl.s2_cont : ContinuousOn (fun τ => (s2OR (wSl D α uC τ))) (Icc τ₁ τ')
+  CWFlow.Hairclip.U1P.U1cConcl.phi2_cont : ∀ (C : Phi2C), (ContinuousOn (fun τ => (phi2 C (wSl D α uC τ))) (Icc τ₁ τ'))
+  CWFlow.Hairclip.U1P.U1cConcl.phi2_nonneg : ∀ (C : Phi2C),
+      ((0 < C.lam1) → ((0 < C.lam2) → (∀ (τ : ℝ), (0 ≤ (phi2 C (wSl D α uC τ))))))
+  CWFlow.Hairclip.U1P.U1cConcl.phi2_ii : ∀ (C : Phi2C),
+      (IntervalIntegrable (fun τ => (phi2 C (wSl D α uC τ))) volume τ₁ τ')
+  CWFlow.Hairclip.U1P.U1cConcl.agmon : ∀ τ ∈ (Icc τ₁ τ'),
+      (((s2OR (wSl D α uC τ)) ^ 2) ≤
+        ((((MOR (wSl D α uC τ) 2) ^ 2) / 3) + ((2 * (MOR (wSl D α uC τ) 2)) * (MOR (wSl D α uC τ) 3))))
+constructor:
+  CWFlow.Hairclip.U1P.U1cConcl.mk {D : SlowData} {α : (ℝ → ℝ)} {τ₁ τ' : ℝ} {uC : ((ℝ × ℝ) → ℝ)}
+    (smooth_OR : (∀ τ ∈ (Icc τ₁ τ'), (ContDiffOn ℝ ∞ (wSl D α uC τ) (Icc xOR0 xOR1))))
+    (M_cont : (∀ (l : ℕ), (ContinuousOn (fun τ => (MOR (wSl D α uC τ) l)) (Icc τ₁ τ'))))
+    (N_cont : (∀ (l : ℕ), (ContinuousOn (fun τ => (NOR (wSl D α uC τ) l)) (Icc τ₁ τ'))))
+    (s2_cont : (ContinuousOn (fun τ => (s2OR (wSl D α uC τ))) (Icc τ₁ τ')))
+    (phi2_cont : (∀ (C : Phi2C), (ContinuousOn (fun τ => (phi2 C (wSl D α uC τ))) (Icc τ₁ τ'))))
+    (phi2_nonneg : (∀ (C : Phi2C), ((0 < C.lam1) → ((0 < C.lam2) → (∀ (τ : ℝ), (0 ≤ (phi2 C (wSl D α uC τ))))))))
+    (phi2_ii : (∀ (C : Phi2C), (IntervalIntegrable (fun τ => (phi2 C (wSl D α uC τ))) volume τ₁ τ')))
+    (agmon :
+      (∀ τ ∈ (Icc τ₁ τ'),
+        (((s2OR (wSl D α uC τ)) ^ 2) ≤
+          ((((MOR (wSl D α uC τ) 2) ^ 2) / 3) + ((2 * (MOR (wSl D α uC τ) 2)) * (MOR (wSl D α uC τ) 3)))))) :
+    (U1cConcl D α τ₁ τ' uC)
+structure CWFlow.Hairclip.U1P.U1cKConcl (S : Shrinker) (D : SlowData) (Aa Ab : (P4 → ℝ)) (t lam xi α : (ℝ → ℝ))
+  (τ₁ τ' : ℝ) (uC : ((ℝ × ℝ) → ℝ)) : Prop
+number of parameters: 11
+fields:
+  CWFlow.Hairclip.U1P.U1cKConcl.K0_cont : ContinuousOn
+      (fun τ => (EIS.K0OR S D (α τ) (Aa (K5.framePt4 t lam xi α τ)) (-(Ab (K5.framePt4 t lam xi α τ))) (wSl D α uC τ)))
+      (Icc τ₁ τ')
+  CWFlow.Hairclip.U1P.U1cKConcl.K2_cont : ContinuousOn
+      (fun τ => (EIS.K2OR S D (α τ) (Aa (K5.framePt4 t lam xi α τ)) (-(Ab (K5.framePt4 t lam xi α τ))) (wSl D α uC τ)))
+      (Icc τ₁ τ')
+constructor:
+  CWFlow.Hairclip.U1P.U1cKConcl.mk {S : Shrinker} {D : SlowData} {Aa Ab : (P4 → ℝ)} {t lam xi α : (ℝ → ℝ)} {τ₁ τ' : ℝ}
+    {uC : ((ℝ × ℝ) → ℝ)}
+    (K0_cont :
+      (ContinuousOn
+        (fun τ =>
+          (EIS.K0OR S D (α τ) (Aa (K5.framePt4 t lam xi α τ)) (-(Ab (K5.framePt4 t lam xi α τ))) (wSl D α uC τ)))
+        (Icc τ₁ τ')))
+    (K2_cont :
+      (ContinuousOn
+        (fun τ =>
+          (EIS.K2OR S D (α τ) (Aa (K5.framePt4 t lam xi α τ)) (-(Ab (K5.framePt4 t lam xi α τ))) (wSl D α uC τ)))
+        (Icc τ₁ τ'))) :
+    (U1cKConcl S D Aa Ab t lam xi α τ₁ τ' uC)
+def CWFlow.Hairclip.U1P.U1c_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData5) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ) (Aa Ab Aβ : (P4 → ℝ)) (t lam xi α : (ℝ → ℝ)) (τ₁ τ' : ℝ)
+  (W : (Set (ℝ × ℝ))) (uC : ((ℝ × ℝ) → ℝ)),
+  ((τ₁ < τ') → ((U1ConclX S D γ θtip Aa Ab Aβ t lam xi α τ₁ τ' W uC) → (U1cConcl D.toSlowData α τ₁ τ' uC)))
+def CWFlow.Hairclip.U1P.U1cK_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData5) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ) (Aa Ab Aβ : (P4 → ℝ)) (t lam xi α : (ℝ → ℝ)) (τ₁ τ' : ℝ)
+  (W : (Set (ℝ × ℝ))) (uC : ((ℝ × ℝ) → ℝ)),
+  ((τ₁ < τ') →
+    ((U1ConclX S D γ θtip Aa Ab Aβ t lam xi α τ₁ τ' W uC) → (U1cKConcl S D.toSlowData Aa Ab t lam xi α τ₁ τ' uC)))
+
+== CWFlow/Hairclip/U1P/U1CStatement.lean: rc=0 killed=False time=20s lowest_commit=14169MB
+# end 2026-11-28T23:47:59-08:00 source sha256 at end=ca53c3fac2cf2745e27af58d75328e5261ba126fdda6dda58582c427a0b4d26c

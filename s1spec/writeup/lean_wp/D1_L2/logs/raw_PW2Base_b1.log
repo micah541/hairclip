@@ -1,0 +1,276 @@
+== 2026-11-28T07:58:15-08:00 SAD1/PW2Base.lean run b1
+sha256 start e2410f0ed79072f79584c0e7b5b12223e555cccb39e6eac2763a89dbe791ed4b
+CWFlow.Hairclip.SAD1.PW2Base	4229 modules	2954 MB total	mathlib=1655 core=1062 CWFlow=85 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW2Base.lean:27:29: error(lean.unknownIdentifier): Unknown constant `CWFlow.Hairclip.Step3.SA.D1.PW1.amgm_abs`
+CWFlow/Hairclip/SAD1/PW2Base.lean:209:38: error(lean.unknownIdentifier): Unknown identifier `sq_eq_abs`
+CWFlow/Hairclip/SAD1/PW2Base.lean:210:38: error(lean.unknownIdentifier): Unknown identifier `sq_eq_abs`
+CWFlow/Hairclip/SAD1/PW2Base.lean:211:38: error(lean.unknownIdentifier): Unknown identifier `sq_eq_abs`
+CWFlow/Hairclip/SAD1/PW2Base.lean:212:38: error(lean.unknownIdentifier): Unknown identifier `sq_eq_abs`
+CWFlow/Hairclip/SAD1/PW2Base.lean:213:41: error(lean.unknownIdentifier): Unknown identifier `amgm_abs`
+CWFlow/Hairclip/SAD1/PW2Base.lean:137:84: error: unsolved goals
+J : Jt
+a00 a01 a02 a03 a10 a11 a12 a13 a20 a21 a22 a23 z0 z1 z2 z3 z4 Z0 Z1 d : ℝ
+hz0 : |z0| ≤ Z0
+hz1 : |z1| ≤ Z1
+hd : 0 < d
+h00 : |a00| ≤ J.A00
+h01 : |a01| ≤ J.A01
+h02 : |a02| ≤ J.A02 + J.T02 * |z2|
+h03 : |a03| ≤ J.A03 + J.T03b * |z2| + J.T03c * |z3|
+h10 : |a10| ≤ J.A10
+h11 : |a11| ≤ J.A11 + J.T11 * |z2|
+h12 : |a12| ≤ J.A12 + J.T12b * |z2| + J.T12c * |z3|
+h13 : |a13| ≤ J.A13 + J.T13b * |z2| + J.T13c * |z3| + J.T13d * |z4| + J.T13e * |z2| ^ 2
+h20 : |a20| ≤ J.A20
+h21 : |a21| ≤ J.A21
+h22 : |a22| ≤ J.A22 + J.T22 * |z2|
+h23 : |a23| ≤ J.A23 + J.T23b * |z2| + J.T23c * |z3|
+nA02 : 0 ≤ J.A02
+nA03 : 0 ≤ J.A03
+nA11 : 0 ≤ J.A11
+nA12 : 0 ≤ J.A12
+nA13 : 0 ≤ J.A13
+nA22 : 0 ≤ J.A22
+nA23 : 0 ≤ J.A23
+nT02 : 0 ≤ J.T02
+nT03b : 0 ≤ J.T03b
+nT03c : 0 ≤ J.T03c
+nT11 : 0 ≤ J.T11
+nT12b : 0 ≤ J.T12b
+nT12c : 0 ≤ J.T12c
+nT13b : 0 ≤ J.T13b
+nT13c : 0 ≤ J.T13c
+nT13d : 0 ≤ J.T13d
+nT13e : 0 ≤ J.T13e
+nT22 : 0 ≤ J.T22
+nT23b : 0 ≤ J.T23b
+nT23c : 0 ≤ J.T23c
+l00 : -J.A00 ≤ a00 ∧ a00 ≤ J.A00
+l01 : -J.A01 ≤ a01 ∧ a01 ≤ J.A01
+l02 : -(J.A02 + J.T02 * |z2|) ≤ a02 ∧ a02 ≤ J.A02 + J.T02 * |z2|
+l03 : -(J.A03 + J.T03b * |z2| + J.T03c * |z3|) ≤ a03 ∧ a03 ≤ J.A03 + J.T03b * |z2| + J.T03c * |z3|
+l10 : -J.A10 ≤ a10 ∧ a10 ≤ J.A10
+l11 : -(J.A11 + J.T11 * |z2|) ≤ a11 ∧ a11 ≤ J.A11 + J.T11 * |z2|
+l12 : -(J.A12 + J.T12b * |z2| + J.T12c * |z3|) ≤ a12 ∧ a12 ≤ J.A12 + J.T12b * |z2| + J.T12c * |z3|
+l13 :
+  -(J.A13 + J.T13b * |z2| + J.T13c * |z3| + J.T13d * |z4| + J.T13e * |z2| ^ 2) ≤ a13 ∧
+    a13 ≤ J.A13 + J.T13b * |z2| + J.T13c * |z3| + J.T13d * |z4| + J.T13e * |z2| ^ 2
+l20 : -J.A20 ≤ a20 ∧ a20 ≤ J.A20
+l21 : -J.A21 ≤ a21 ∧ a21 ≤ J.A21
+l22 : -(J.A22 + J.T22 * |z2|) ≤ a22 ∧ a22 ≤ J.A22 + J.T22 * |z2|
+l23 : -(J.A23 + J.T23b * |z2| + J.T23c * |z3|) ≤ a23 ∧ a23 ≤ J.A23 + J.T23b * |z2| + J.T23c * |z3|
+p0 : 0 ≤ |z0|
+p1 : 0 ≤ |z1|
+p2 : 0 ≤ |z2|
+p3 : 0 ≤ |z3|
+p4 : 0 ≤ |z4|
+hA00 : 0 ≤ J.A00
+hA01 : 0 ≤ J.A01
+hA10 : 0 ≤ J.A10
+hA20 : 0 ≤ J.A20
+hA21 : 0 ≤ J.A21
+hZ0 : 0 ≤ Z0
+hZ1 : 0 ≤ Z1
+q02 : 0 ≤ J.T02 * |z2|
+q03b : 0 ≤ J.T03b * |z2|
+q03c : 0 ≤ J.T03c * |z3|
+q11 : 0 ≤ J.T11 * |z2|
+q12b : 0 ≤ J.T12b * |z2|
+q12c : 0 ≤ J.T12c * |z3|
+q13b : 0 ≤ J.T13b * |z2|
+q13c : 0 ≤ J.T13c * |z3|
+q13d : 0 ≤ J.T13d * |z4|
+q13e : 0 ≤ J.T13e * |z2| ^ 2
+q22 : 0 ≤ J.T22 * |z2|
+q23b : 0 ≤ J.T23b * |z2|
+q23c : 0 ≤ J.T23c * |z3|
+c02 : |-12 * a00 + 10 * a01 - 2 * a02| ≤ J.G02 + J.w02 * |z2| + 0 * 0 + 0 * 0 + 0 * 0
+c03 : |-36 * a00 + 42 * a01 - 16 * a02 + 2 * a03| ≤ J.G03 + J.w03b * |z2| + J.w03c * |z3| + 0 * 0 + 0 * 0
+c12 : |10 * a00 - 4 * a01 - 12 * a10 + 10 * a11 - 2 * a12| ≤ J.G12 + J.w12b * |z2| + J.w12c * |z3| + 0 * 0 + 0 * 0
+c13 :
+  |42 * a00 - 32 * a01 + 6 * a02 - 36 * a10 + 42 * a11 - 16 * a12 + 2 * a13| ≤
+    J.G13 + J.w13b * |z2| + J.w13c * |z3| + J.w13d * |z4| + J.w13e * |z2| ^ 2
+c22 : |-2 * a00 + 10 * a10 - 4 * a11 - 12 * a20 + 10 * a21 - 2 * a22| ≤ J.G22 + J.w22 * |z2| + 0 * 0 + 0 * 0 + 0 * 0
+c23 :
+  |-16 * a00 + 6 * a01 + 40 * a10 - 32 * a11 + 6 * a12 - 36 * a20 + 40 * a21 - 16 * a22 + 2 * a23| ≤
+    J.G23 + J.w23b * |z2| + J.w23c * |z3| + 0 * 0 + 0 * 0
+c33 : |2 * a00 - 11 * a10 + 5 * a11 + 29 * a20 - 19 * a21 + 4 * a22| ≤ J.G33 + J.w33 * |z2| + 0 * 0 + 0 * 0 + 0 * 0
+m02 :
+  (-12 * a00 + 10 * a01 - 2 * a02) * (z0 * z2) ≤
+    J.G02 * (|z0| * |z2|) + J.w02 * (|z2| * (|z0| * |z2|)) + 0 * (0 * (|z0| * |z2|)) + 0 * (0 * (|z0| * |z2|)) +
+      0 * (0 * (|z0| * |z2|))
+m03 :
+  (-36 * a00 + 42 * a01 - 16 * a02 + 2 * a03) * (z0 * z3) ≤
+    J.G03 * (|z0| * |z3|) + J.w03b * (|z2| * (|z0| * |z3|)) + J.w03c * (|z3| * (|z0| * |z3|)) +
+        0 * (0 * (|z0| * |z3|)) +
+      0 * (0 * (|z0| * |z3|))
+m12 :
+  (10 * a00 - 4 * a01 - 12 * a10 + 10 * a11 - 2 * a12) * (z1 * z2) ≤
+    J.G12 * (|z1| * |z2|) + J.w12b * (|z2| * (|z1| * |z2|)) + J.w12c * (|z3| * (|z1| * |z2|)) +
+        0 * (0 * (|z1| * |z2|)) +
+      0 * (0 * (|z1| * |z2|))
+m13 :
+  (42 * a00 - 32 * a01 + 6 * a02 - 36 * a10 + 42 * a11 - 16 * a12 + 2 * a13) * (z1 * z3) ≤
+    J.G13 * (|z1| * |z3|) + J.w13b * (|z2| * (|z1| * |z3|)) + J.w13c * (|z3| * (|z1| * |z3|)) +
+        J.w13d * (|z4| * (|z1| * |z3|)) +
+      J.w13e * (|z2| ^ 2 * (|z1| * |z3|))
+m22 :
+  (-2 * a00 + 10 * a10 - 4 * a11 - 12 * a20 + 10 * a21 - 2 * a22) * (z2 * z2) ≤
+    J.G22 * (|z2| * |z2|) + J.w22 * (|z2| * (|z2| * |z2|)) + 0 * (0 * (|z2| * |z2|)) + 0 * (0 * (|z2| * |z2|)) +
+      0 * (0 * (|z2| * |z2|))
+m23 :
+  (-16 * a00 + 6 * a01 + 40 * a10 - 32 * a11 + 6 * a12 - 36 * a20 + 40 * a21 - 16 * a22 + 2 * a23) * (z2 * z3) ≤
+    J.G23 * (|z2| * |z3|) + J.w23b * (|z2| * (|z2| * |z3|)) + J.w23c * (|z3| * (|z2| * |z3|)) +
+        0 * (0 * (|z2| * |z3|)) +
+      0 * (0 * (|z2| * |z3|))
+m33 :
+  (2 * a00 - 11 * a10 + 5 * a11 + 29 * a20 - 19 * a21 + 4 * a22) * (z3 * z3) ≤
+    J.G33 * (|z3| * |z3|) + J.w33 * (|z2| * (|z3| * |z3|)) + 0 * (0 * (|z3| * |z3|)) + 0 * (0 * (|z3| * |z3|)) +
+      0 * (0 * (|z3| * |z3|))
+nG02 : 0 ≤ J.G02
+nG03 : 0 ≤ J.G03
+nG12 : 0 ≤ J.G12
+nG13 : 0 ≤ J.G13
+nG23 : 0 ≤ J.G23
+nw02 : 0 ≤ J.w02
+nw03b : 0 ≤ J.w03b
+nw03c : 0 ≤ J.w03c
+nw12b : 0 ≤ J.w12b
+nw12c : 0 ≤ J.w12c
+nw13b : 0 ≤ J.w13b
+nw13c : 0 ≤ J.w13c
+nw13d : 0 ≤ J.w13d
+nw13e : 0 ≤ J.w13e
+e00 : |z0| * |z0| = z0 ^ 2
+e11 : |z1| * |z1| = z1 ^ 2
+e22 : |z2| * |z2| = z2 ^ 2
+e33 : |z3| * |z3| = z3 ^ 2
+⊢ baseQ2 a00 a01 a02 a03 a10 a11 a12 a13 a20 a21 a22 a23 z0 z1 z2 z3 z4 ≤
+    J.YC0 * z0 ^ 2 + J.YC1 * z1 ^ 2 + J.YC2 Z0 Z1 * z2 ^ 2 + J.YC3 Z0 Z1 d * z3 ^ 2 - (2 * a20 - d) * z4 ^ 2 +
+      (J.W2 * |z2| ^ 3 + J.W3 Z1 * (z2 ^ 2 * |z3|) + J.Ws * (|z2| * z3 ^ 2))
+CWFlow/Hairclip/SAD1/PW2Base.lean:303:9: error(lean.unknownIdentifier): Unknown identifier `Ab12`
+CWFlow/Hairclip/SAD1/PW2Base.lean:313:10: error(lean.unknownIdentifier): Unknown identifier `At12z2`
+CWFlow/Hairclip/SAD1/PW2Base.lean:314:10: error(lean.unknownIdentifier): Unknown identifier `At12z3`
+CWFlow/Hairclip/SAD1/PW2Base.lean:359:39: error: Application type mismatch: The argument
+  c12
+has type
+  |aJ B τ 1 2 s| ≤ PW1.Ab12 a b M1 Um + PW1.At12z2 a b M1 Um * |zJ B τ' τ 2 s| + PW1.At12z3 b * |zJ B τ' τ 3 s|
+but is expected to have type
+  |aJ B τ 1 2 s| ≤
+    (jt a b a4 b4 M1 Um).A12 + (jt a b a4 b4 M1 Um).T12b * |zJ B τ' τ 2 s| + (jt a b a4 b4 M1 Um).T12c * |zJ B τ' τ 3 s|
+in the application
+  JtOK.mk c00 c01 c02 c03 c10 c11 c12
+CWFlow/Hairclip/SAD1/PW2Base.lean:387:45: error(lean.unknownIdentifier): Unknown identifier `Ab12`
+CWFlow/Hairclip/SAD1/PW2Base.lean:387:97: error(lean.unknownIdentifier): Unknown identifier `At12z2`
+CWFlow/Hairclip/SAD1/PW2Base.lean:387:105: error(lean.unknownIdentifier): Unknown identifier `At12z3`
+CWFlow/Hairclip/SAD1/PW2Base.lean:386:24: error: unsolved goals
+⊢ 0 ≤ sorry ()
+CWFlow/Hairclip/SAD1/PW2Base.lean:387:23: warning: declaration uses `sorry`
+CWFlow/Hairclip/SAD1/PW2Base.lean:392:45: error(lean.unknownIdentifier): Unknown identifier `Ab12`
+CWFlow/Hairclip/SAD1/PW2Base.lean:392:97: error(lean.unknownIdentifier): Unknown identifier `At12z2`
+CWFlow/Hairclip/SAD1/PW2Base.lean:392:105: error(lean.unknownIdentifier): Unknown identifier `At12z3`
+CWFlow/Hairclip/SAD1/PW2Base.lean:391:24: error: unsolved goals
+⊢ 0 ≤ sorry ()
+CWFlow/Hairclip/SAD1/PW2Base.lean:392:23: warning: declaration uses `sorry`
+CWFlow/Hairclip/SAD1/PW2Base.lean:397:45: error(lean.unknownIdentifier): Unknown identifier `Ab12`
+CWFlow/Hairclip/SAD1/PW2Base.lean:397:97: error(lean.unknownIdentifier): Unknown identifier `At12z2`
+CWFlow/Hairclip/SAD1/PW2Base.lean:397:105: error(lean.unknownIdentifier): Unknown identifier `At12z3`
+CWFlow/Hairclip/SAD1/PW2Base.lean:396:24: error: unsolved goals
+⊢ 0 ≤ sorry ()
+CWFlow/Hairclip/SAD1/PW2Base.lean:397:23: warning: declaration uses `sorry`
+CWFlow/Hairclip/SAD1/PW2Base.lean:403:91: error(lean.unknownIdentifier): Unknown identifier `At12z2`
+CWFlow/Hairclip/SAD1/PW2Base.lean:403:99: error(lean.unknownIdentifier): Unknown identifier `At12z3`
+CWFlow/Hairclip/SAD1/PW2Base.lean:405:26: error: linarith failed to find a contradiction
+case h1
+a✝ :
+  40 * FbC 0 + 6 * sorry + 20 * FaC 1 + 2 * (3 * (13 / 25) * FaC 2) + 2 * (3 * FbC 1) * (13 / 25) <
+    26 * FaC 1 + 40 * FbC 0 + 78 / 25 * FaC 2 + 639369 / 50000 * FbC 1
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW2Base.lean:405:39: error: linarith failed to find a contradiction
+case h1
+a✝ : 6 * sorry + 2 * FaC 1 + (5 * FbC 0 + 4 * FaC 1) < 6 * FaC 1 + 11 * FbC 0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW2Base.lean:403:17: warning: declaration uses `sorry`
+CWFlow/Hairclip/SAD1/PW2Base.lean:404:50: warning: This simp argument is unused:
+  pExp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [JC, jt, Jt.W2, Jt.W3, Jt.Ws, Jt.w22, Jt.w23b, Jt.w13e, Jt.w23c, Jt.w33, At11, At12z2, At12z3,
+    At13z22, At22, At23z2, At23z3, W2C, W3C, WsC]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW2Base.lean:407:91: error(lean.unknownIdentifier): Unknown identifier `At12z2`
+CWFlow/Hairclip/SAD1/PW2Base.lean:407:99: error(lean.unknownIdentifier): Unknown identifier `At12z3`
+CWFlow/Hairclip/SAD1/PW2Base.lean:409:26: error: linarith failed to find a contradiction
+case h1
+a✝ :
+  40 * FbS 0 + 6 * sorry + 20 * FaS 1 + 2 * (3 * (13 / 25) * FaS 2) + 2 * (3 * FbS 1) * (61 / 100) <
+    26 * FaS 1 + 40 * FbS 0 + 78 / 25 * FaS 2 + 211122 / 15625 * FbS 1
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW2Base.lean:409:39: error: linarith failed to find a contradiction
+case h1
+a✝ : 6 * sorry + 2 * FaS 1 + (5 * FbS 0 + 4 * FaS 1) < 6 * FaS 1 + 11 * FbS 0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW2Base.lean:407:17: warning: declaration uses `sorry`
+CWFlow/Hairclip/SAD1/PW2Base.lean:408:50: warning: This simp argument is unused:
+  pExp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [JS, jt, Jt.W2, Jt.W3, Jt.Ws, Jt.w22, Jt.w23b, Jt.w13e, Jt.w23c, Jt.w33, At11, At12z2, At12z3,
+    At13z22, At22, At23z2, At23z3, W2S, W3S, WsS]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW2Base.lean:411:91: error(lean.unknownIdentifier): Unknown identifier `At12z2`
+CWFlow/Hairclip/SAD1/PW2Base.lean:411:99: error(lean.unknownIdentifier): Unknown identifier `At12z3`
+CWFlow/Hairclip/SAD1/PW2Base.lean:413:26: error: linarith failed to find a contradiction
+case h1
+a✝ :
+  40 * FbO 0 + 6 * sorry + 20 * FaO 1 + 2 * (3 * 1 * FaO 2) + 2 * (3 * FbO 1) * (583 / 500) <
+    6 * FaO 2 + 26 * FaO 1 + 40 * FbO 0 + 32489889 / 1250000 * FbO 1
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW2Base.lean:413:39: error: linarith failed to find a contradiction
+case h1
+a✝ : 6 * sorry + 2 * FaO 1 + (5 * FbO 0 + 4 * FaO 1) < 6 * FaO 1 + 11 * FbO 0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW2Base.lean:411:17: warning: declaration uses `sorry`
+CWFlow/Hairclip/SAD1/PW2Base.lean:412:50: warning: This simp argument is unused:
+  pExp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [JO, jt, Jt.W2, Jt.W3, Jt.Ws, Jt.w22, Jt.w23b, Jt.w13e, Jt.w23c, Jt.w33, At11, At12z2, At12z3,
+    At13z22, At22, At23z2, At23z3, W2O, W3O, WsO]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.Step3.SA.D1.PW2.B.base_pt2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Base.lean:460:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.B.base_pt2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.B.base_pt2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.B.baseSpec2_C' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Base.lean:462:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.B.baseSpec2_C' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.B.baseSpec2_C' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.B.baseSpec2_S' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Base.lean:464:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.B.baseSpec2_S' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.B.baseSpec2_S' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.B.baseSpec2_O' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Base.lean:466:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.B.baseSpec2_O' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.B.baseSpec2_O' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2Base.lean: rc=1 killed=False time=30s lowest_commit=13961MB
+rc=0
+sha256 end e2410f0ed79072f79584c0e7b5b12223e555cccb39e6eac2763a89dbe791ed4b

@@ -1,0 +1,37 @@
+CWFlow/Hairclip/EI2/T5Prim.lean:60:26: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  NormedAddGroup.toENormedAddMonoid = NormedAddCommGroup.toENormedAddCommMonoid.toENormedAddMonoid
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.390} {β : α → Sort ?u.389} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e'_3
+a b : ℝ
+hab : a ≤ b
+W h F : ℝ → ℝ
+n : ℕ
+G : Fin n → ℝ → ℝ
+E : Finset ℝ
+hWc : ContinuousOn W (Icc a b)
+hW : ∀ x ∈ Icc a b, 0 < W x
+hh : IntervalIntegrable (fun x => W x * h x ^ 2) volume a b
+hG : ∀ (k : Fin n), IntervalIntegrable (fun x => W x * G k x ^ 2) volume a b
+hG0 : ∀ (k : Fin n), ∀ x ∈ Icc a b, 0 ≤ G k x
+hpt : ∀ x ∈ Icc a b, x ∉ E → |F x| ≤ ∑ k, G k x
+hW0 : ∀ x ∈ Icc a b, 0 ≤ W x
+hs : Ι a b ⊆ Icc a b
+hR : 0 ≤ wl2 W a b h * ∑ k, wl2 W a b (G k)
+hi : IntervalIntegrable (fun x => W x * h x * F x) volume a b
+mh : AEStronglyMeasurable (fun x => |h x|) (volume.restrict (Ι a b))
+mW : AEStronglyMeasurable W (volume.restrict (Ι a b))
+iH : ∀ (k : Fin n), IntervalIntegrable (fun x => W x * |h x * G k x|) volume a b
+this : IntervalIntegrable (∑ i, fun x => W x * |h x * G i x|) volume a b
+⊢ NormedAddGroup.toENormedAddMonoid = NormedAddCommGroup.toENormedAddCommMonoid.toENormedAddMonoid
+'CWFlow.Hairclip.EI2.pair_le_sumE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/T5Prim.lean:276:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.pair_le_sumE' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.pair_le_sumE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI2/T5Prim.lean: rc=1 killed=False time=25s lowest_commit=14687MB

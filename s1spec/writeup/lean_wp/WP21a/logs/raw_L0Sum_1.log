@@ -1,0 +1,21 @@
+== 2026-11-25T09:09:40-08:00 WP21a compile CWFlow/Hairclip/EI/L0Sum.lean run 1
+sha256_start 62178a8d9df7bd2044d50a2da9988191cffec0897c5bc20c0390c66165e963e8
+CWFlow.Hairclip.EI.L0Sum	4173 modules	2893 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=24 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/EI/L0Sum.lean:32:6: warning: `continuousOn_finset_sum` has been deprecated: Use `continuousOn_finsetSum` instead
+CWFlow/Hairclip/EI/L0Sum.lean:38:29: error: Type mismatch
+  add_le_add_left (ih hcs hfs) ?m.304
+has type
+  (wl2 W a b fun x => ∑ i ∈ s, c i * |f i x|) + ?m.304 ≤ ∑ i ∈ s, c i * wl2 W a b (f i) + ?m.304
+but is expected to have type
+  (c j * wl2 W a b (f j) + wl2 W a b fun x => ∑ i ∈ s, c i * |f i x|) ≤
+    c j * wl2 W a b (f j) + ∑ i ∈ s, c i * wl2 W a b (f i)
+
+== CWFlow/Hairclip/EI/L0Sum.lean: rc=1 killed=False time=20s lowest_commit=1782MB
+sha256_end 62178a8d9df7bd2044d50a2da9988191cffec0897c5bc20c0390c66165e963e8
+== 2026-11-25T09:11:01-08:00 done

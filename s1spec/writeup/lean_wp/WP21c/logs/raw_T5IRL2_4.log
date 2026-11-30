@@ -1,0 +1,107 @@
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/EI2/T5IRL2.lean:140:51: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+CWFlow/Hairclip/EI2/T5IRL2.lean:181:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  wl2 ?W ?a ?b fun x => ?c * ?f x
+in the target expression
+  ∫ (x : ℝ) in xIR0..xIR1, wW x * D2v w x * (zeta x * deriv (NlowAt S D α w) x) ≤
+    DV C (normsOf S w) * wl2 rho xIR0 xIR1 (C.RWR • G)
+
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+α : ℝ
+w : ℝ → ℝ
+P : EISup
+hW : NumEIW S C
+hT : NumEIT S D B C
+hA : EIArith C
+hσ0 : -2.25 ≤ S.sigmaTip
+hσ1 : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+hP : SupHyp w P
+hb : EIBox S α w
+hBe : BeBox C w
+h1 : xIR0 ≤ xIR1
+hab : xIR0 ≤ xOR1
+sIR : Icc xIR0 xIR1 ⊆ Icc xIR0 xOR1
+T3 :
+  (∀ x ∈ Icc xIR1 xOR0, |iteratedDeriv 2 w x| ≤ sZ C P) ∧
+    (∀ x ∈ Icc xOR0 xOR1, |iteratedDeriv 1 (vOf w) x| ≤ sOR C) ∧
+      (∀ x ∈ Icc xIR0 xOR1, |iteratedDeriv 2 w x| ≤ sg1 C P) ∧
+        (∀ x ∈ Icc xIR0 xOR1, |iteratedDeriv 1 (vOf w) x| ≤ sG C P) ∧
+          (∀ x ∈ Icc xIR0 xIR1, |zeta x * iteratedDeriv 2 w x| ≤ S1z C (normsOf S w) P) ∧
+            ∀ x ∈ Icc xIR0 xIR1, |zeta x * iteratedDeriv 3 w x| ≤ S2z C (normsOf S w) P
+hkU : C.IR_kU < 1
+G : ℝ → ℝ :=
+  fun x =>
+    C.IR_d010 * |iteratedDeriv 4 w x| + (C.IR_d010_a + C.IR_d010_b * P.S2r + C.IR_d100) * |iteratedDeriv 3 w x| +
+                      (C.IR_d100_a + C.IR_d100_b * P.S2r) * |iteratedDeriv 2 w x| +
+                    2 * C.IR_d200 * P.S2r * |iteratedDeriv 3 w x| +
+                  (C.IR_d200_a + C.IR_d200_b * P.S2r) * P.S2r * |iteratedDeriv 2 w x| +
+                (C.IR_d110_a + C.IR_d110_b * P.S2r) * P.S2r * |iteratedDeriv 3 w x| +
+              3 * C.IR_d300 * P.S2r ^ 2 * |iteratedDeriv 3 w x| +
+            (C.IR_d300_a + C.IR_d300_b * P.S2r) * P.S2r ^ 2 * |iteratedDeriv 2 w x| +
+          C.IR_A1 * |iteratedDeriv 2 w x| +
+        (C.IR_B0 * |w x| + C.IR_B1 * |deriv w x|) +
+      C.IR_d110 * (S2z C (normsOf S w) P * |iteratedDeriv 3 w x| + S1z C (normsOf S w) P * |iteratedDeriv 4 w x|)
+hG :
+  G = fun x =>
+    C.IR_d010 * |iteratedDeriv 4 w x| + (C.IR_d010_a + C.IR_d010_b * P.S2r + C.IR_d100) * |iteratedDeriv 3 w x| +
+                      (C.IR_d100_a + C.IR_d100_b * P.S2r) * |iteratedDeriv 2 w x| +
+                    2 * C.IR_d200 * P.S2r * |iteratedDeriv 3 w x| +
+                  (C.IR_d200_a + C.IR_d200_b * P.S2r) * P.S2r * |iteratedDeriv 2 w x| +
+                (C.IR_d110_a + C.IR_d110_b * P.S2r) * P.S2r * |iteratedDeriv 3 w x| +
+              3 * C.IR_d300 * P.S2r ^ 2 * |iteratedDeriv 3 w x| +
+            (C.IR_d300_a + C.IR_d300_b * P.S2r) * P.S2r ^ 2 * |iteratedDeriv 2 w x| +
+          C.IR_A1 * |iteratedDeriv 2 w x| +
+        (C.IR_B0 * |w x| + C.IR_B1 * |deriv w x|) +
+      C.IR_d110 * (S2z C (normsOf S w) P * |iteratedDeriv 3 w x| + S1z C (normsOf S w) P * |iteratedDeriv 4 w x|)
+hpt : ∀ x ∈ Icc xIR0 xIR1, x ∉ B → |zeta x * deriv (NlowAt S D α w) x| ≤ G x
+hx0 : xIR0 ∈ Icc xIR0 xIR1
+bx0 : BoxIR α (w xIR0) (deriv w xIR0)
+y : ℝ
+hyI : y ∈ Icc xIR0 xIR1
+hyB : y ∉ ↑B
+by0 : BoxIR α (w y) (deriv w y)
+hs0 : 0 ≤ P.S2r
+q1 : 0 ≤ C.IR_d010
+q2 : 0 ≤ C.IR_d010_a + C.IR_d010_b * P.S2r
+q3 : 0 ≤ C.IR_d100
+q4 : 0 ≤ C.IR_d100_a + C.IR_d100_b * P.S2r
+q5 : 0 ≤ C.IR_d200
+q6 : 0 ≤ C.IR_d200_a + C.IR_d200_b * P.S2r
+q7 : 0 ≤ C.IR_d110_a + C.IR_d110_b * P.S2r
+q7' : 0 ≤ C.IR_d110
+q8 : 0 ≤ C.IR_d300
+q9 : 0 ≤ C.IR_d300_a + C.IR_d300_b * P.S2r
+q10 : 0 ≤ C.IR_A1
+q11 : 0 ≤ C.IR_B0
+q12 : 0 ≤ C.IR_B1
+qS1 : 0 ≤ S1z C (normsOf S w) P
+qS2 : 0 ≤ S2z C (normsOf S w) P
+qR : 0 ≤ C.RWR
+sO : Icc xIR0 xIR1 ⊆ EI.O61
+cw : ∀ j ≤ 4, ContinuousOn (iteratedDeriv j w) (Icc xIR0 xIR1)
+cw0 : ContinuousOn w (Icc xIR0 xIR1)
+cw1 : ContinuousOn (deriv w) (Icc xIR0 xIR1)
+cw2 : ContinuousOn (iteratedDeriv 2 w) (Icc xIR0 xIR1)
+cw3 : ContinuousOn (iteratedDeriv 3 w) (Icc xIR0 xIR1)
+cw4 : ContinuousOn (iteratedDeriv 4 w) (Icc xIR0 xIR1)
+hGc : ContinuousOn G (Icc xIR0 xIR1)
+hG0 : ∀ x ∈ Icc xIR0 xIR1, 0 ≤ G x
+hpt' : ∀ x ∈ Icc xIR0 xIR1, x ∉ B → √(wW x) * |zeta x * deriv (NlowAt S D α w) x| ≤ √(rho x) * (C.RWR * G x)
+main :
+  ∫ (x : ℝ) in xIR0..xIR1, wW x * D2v w x * (zeta x * deriv (NlowAt S D α w) x) ≤
+    DV C (normsOf S w) * wl2 rho xIR0 xIR1 (C.RWR • G)
+⊢ ∫ (x : ℝ) in xIR0..xIR1, wW x * D2v w x * (zeta x * deriv (NlowAt S D α w) x) ≤
+    DV C (normsOf S w) * (C.RWR * R5 C (normsOf S w) P)
+CWFlow/Hairclip/EI2/T5IRL2.lean:202:6: error: unexpected token '|'; expected command
+'CWFlow.Hairclip.EI2.t5IRL2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/T5IRL2.lean:231:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.t5IRL2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.t5IRL2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI2/T5IRL2.lean: rc=1 killed=False time=25s lowest_commit=14502MB

@@ -1,0 +1,59 @@
+# 2026-11-24T18:36:07-08:00 compile CWFlow/Hairclip/Chart/IFT1D.lean sha256=11012e9ae9abe0a78607c4780a593bbcf28f755bcad3fbd5c5cd508c19eb5c4b
+# lint: CWFlow.Hairclip.Chart.IFT1D	4132 modules	2874 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 CWFlow=5 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/Chart/IFT1D.lean:43:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (∃ u ∈ Icc (um t) (up t), F (t, u) = y)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CWFlow/Hairclip/Chart/IFT1D.lean:81:8: warning: declaration uses `sorry`
+CWFlow/Hairclip/Chart/IFT1D.lean:85:2: warning: Unused tactic linter: `rw [dif_pos h]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/Chart/IFT1D.lean:86:2: warning: Unused tactic linter: `exact h.choose_spec` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/Chart/IFT1D.lean:86:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/Chart/IFT1D.lean:140:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    ↑((ContinuousLinearEquiv.unitsEquivAut ℝ) (Units.mk0 _a hne)) 1 =
+      ((fderiv ℝ F (ι w) ∘SL ι - π2) ∘SL ContinuousLinearMap.inr ℝ (ℝ × ℝ) ℝ) 1
+Error: Application type mismatch: The argument
+  hne
+has type
+  pθ F (t₀, u₀) ≠ 0
+but is expected to have type
+  _a ≠ 0
+in the application
+  Units.mk0 _a hne
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+F : ℝ × ℝ → ℝ
+U : Set (ℝ × ℝ)
+hU : IsOpen U
+hF : ContDiffOn ℝ ∞ F U
+t₀ u₀ : ℝ
+h0 : (t₀, u₀) ∈ U
+hne : pθ F (t₀, u₀) ≠ 0
+hFd : ContDiffAt ℝ ∞ F (t₀, u₀)
+ι : (ℝ × ℝ) × ℝ →L[ℝ] ℝ × ℝ := ⋯
+π2 : (ℝ × ℝ) × ℝ →L[ℝ] ℝ := ⋯
+f : (ℝ × ℝ) × ℝ → ℝ := ⋯
+w : (ℝ × ℝ) × ℝ := ⋯
+hιw : ι w = (t₀, u₀)
+hFd' : ContDiffAt ℝ ∞ F (ι w)
+cdf : ContDiffAt ℝ ∞ f w
+hdiff : DifferentiableAt ℝ F (t₀, u₀)
+hdiff' : DifferentiableAt ℝ F (ι w)
+hfd : HasFDerivAt f (fderiv ℝ F (ι w) ∘SL ι - π2) w
+⊢ ↑((ContinuousLinearEquiv.unitsEquivAut ℝ) (Units.mk0 (pθ F (t₀, u₀)) hne)) 1 =
+    ((fderiv ℝ F (ι w) ∘SL ι - π2) ∘SL ContinuousLinearMap.inr ℝ (ℝ × ℝ) ℝ) 1
+
+== CWFlow/Hairclip/Chart/IFT1D.lean: rc=1 killed=False time=20s lowest_commit=2351MB
+# end 2026-11-24T18:37:12-08:00 source sha256 at end=11012e9ae9abe0a78607c4780a593bbcf28f755bcad3fbd5c5cd508c19eb5c4b

@@ -1,0 +1,25 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlDrift.lean:36:58: error: unsolved goals
+k p q a0 a1 w0 w1 : ℝ
+eG : k * a0 / (1 - k * a0) = 1 / (1 - k * a0) - 1
+eB : 1 - k * (a0 + w0) = 1 - k * a0 - k * w0
+A : ℝ
+h1 : A ≠ 0
+h2 : A - k * w0 ≠ 0
+⊢ A * a1 * q - A ^ 2 * a1 * q * (A - w0 * k)⁻¹ + A ^ 2 * w1 * q - A ^ 2 * w1 * q * (A - w0 * k)⁻¹ =
+    -(A * w0 * w1 * q * k * (A - w0 * k)⁻¹) - A * w1 * q + A ^ 2 * w1 * q - w0 * a1 * q * k -
+      w0 ^ 2 * a1 * q * k ^ 2 * (A - w0 * k)⁻¹
+CWFlow/Hairclip/E02S/NlDrift.lean:157:28: warning: This simp argument is unused:
+  Pi.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+== CWFlow/Hairclip/E02S/NlDrift.lean: rc=1 killed=False time=20s lowest_commit=14273MB

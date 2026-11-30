@@ -1,0 +1,215 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/E02S/NlIBPCurv.lean:73:4: error: `fun_prop` was unable to prove `ContinuousAt
+  (fun y =>
+    (-(S.m y * U0 y + S.k y * U1 y) * U2 y + (1 - S.k y * U0 y) * U3 y + S.m y * (al (S.k y) (U0 y) ^ 2 + U1 y ^ 2) +
+              2 * S.k y * ((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) +
+            U2 y * (S.m y * U0 y + S.k y * U1 y) +
+          U1 y * (S.p y / 4 * U0 y + 2 * S.m y * U1 y + S.k y * U2 y)) /
+        √(EJ (S.k y) (U0 y) (U1 y)) ^ 3 -
+      3 *
+            ((1 - S.k y * U0 y) * U2 y + S.k y * (al (S.k y) (U0 y) ^ 2 + U1 y ^ 2) +
+              U1 y * (S.m y * U0 y + S.k y * U1 y)) *
+          (((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) / √(EJ (S.k y) (U0 y) (U1 y))) /
+        √(EJ (S.k y) (U0 y) (U1 y)) ^ 4)
+  x`
+
+Issues:
+  No theorems found for `CWFlow.Hairclip.E02S.NlJ.al` in order to prove `ContinuousAt (fun i0i1 => al i0i1.1 i0i1.2) (S.k x, U0 x)`
+  No theorems found for `CWFlow.Hairclip.E02S.NlJ.al` in order to prove `ContinuousAt (fun i => al (S.k i) (U0 i)) x`
+  No theorems found for `CWFlow.Hairclip.Shrinker.k` in order to prove `ContinuousAt (fun x => S.k x) x`
+CWFlow/Hairclip/E02S/NlIBPCurv.lean:75:4: error: `fun_prop` was unable to prove `ContinuousAt
+  (fun y =>
+    ((-(S.p y / 4 * U0 y + 2 * S.m y * U1 y + S.k y * U2 y) * U2 y + 2 * -(S.m y * U0 y + S.k y * U1 y) * U3 y +
+                              (1 - S.k y * U0 y) * U4 y +
+                            S.p y / 4 * (al (S.k y) (U0 y) ^ 2 + U1 y ^ 2) +
+                          4 * S.m y * ((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) +
+                        2 * S.k y *
+                          ((-(S.m y * U0 y + S.k y * U1 y)) ^ 2 +
+                                (1 - S.k y * U0 y) * -(S.p y / 4 * U0 y + 2 * S.m y * U1 y + S.k y * U2 y) +
+                              U2 y ^ 2 +
+                            U1 y * U3 y) +
+                      U3 y * (S.m y * U0 y + S.k y * U1 y) +
+                    2 * U2 y * (S.p y / 4 * U0 y + 2 * S.m y * U1 y + S.k y * U2 y) +
+                  U1 y * (-(S.k y * S.q y) / 4 * U0 y + 3 * S.p y / 4 * U1 y + 3 * S.m y * U2 y + S.k y * U3 y)) /
+                √(EJ (S.k y) (U0 y) (U1 y)) ^ 3 -
+              3 *
+                    (-(S.m y * U0 y + S.k y * U1 y) * U2 y + (1 - S.k y * U0 y) * U3 y +
+                            S.m y * (al (S.k y) (U0 y) ^ 2 + U1 y ^ 2) +
+                          2 * S.k y * ((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) +
+                        U2 y * (S.m y * U0 y + S.k y * U1 y) +
+                      U1 y * (S.p y / 4 * U0 y + 2 * S.m y * U1 y + S.k y * U2 y)) *
+                  (((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) / √(EJ (S.k y) (U0 y) (U1 y))) /
+                √(EJ (S.k y) (U0 y) (U1 y)) ^ 4 -
+            3 *
+                ((-(S.m y * U0 y + S.k y * U1 y) * U2 y + (1 - S.k y * U0 y) * U3 y +
+                            S.m y * (al (S.k y) (U0 y) ^ 2 + U1 y ^ 2) +
+                          2 * S.k y * ((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) +
+                        U2 y * (S.m y * U0 y + S.k y * U1 y) +
+                      U1 y * (S.p y / 4 * U0 y + 2 * S.m y * U1 y + S.k y * U2 y)) *
+                    (((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) /
+                      √(EJ (S.k y) (U0 y) (U1 y))) +
+                  ((1 - S.k y * U0 y) * U2 y + S.k y * (al (S.k y) (U0 y) ^ 2 + U1 y ^ 2) +
+                      U1 y * (S.m y * U0 y + S.k y * U1 y)) *
+                    (((-(S.m y * U0 y + S.k y * U1 y)) ^ 2 +
+                              (1 - S.k y * U0 y) * -(S.p y / 4 * U0 y + 2 * S.m y * U1 y + S.k y * U2 y) +
+                            U2 y ^ 2 +
+                          U1 y * U3 y) /
+                        √(EJ (S.k y) (U0 y) (U1 y)) -
+                      ((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) *
+                          (((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) /
+                            √(EJ (S.k y) (U0 y) (U1 y))) /
+                        √(EJ (S.k y) (U0 y) (U1 y)) ^ 2)) /
+              √(EJ (S.k y) (U0 y) (U1 y)) ^ 4 +
+          12 *
+                ((1 - S.k y * U0 y) * U2 y + S.k y * (al (S.k y) (U0 y) ^ 2 + U1 y ^ 2) +
+                  U1 y * (S.m y * U0 y + S.k y * U1 y)) *
+              (((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) / √(EJ (S.k y) (U0 y) (U1 y))) ^ 2 /
+            √(EJ (S.k y) (U0 y) (U1 y)) ^ 5) /
+        √(EJ (S.k y) (U0 y) (U1 y)) -
+      ((-(S.m y * U0 y + S.k y * U1 y) * U2 y + (1 - S.k y * U0 y) * U3 y + S.m y * (al (S.k y) (U0 y) ^ 2 + U1 y ^ 2) +
+                    2 * S.k y * ((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) +
+                  U2 y * (S.m y * U0 y + S.k y * U1 y) +
+                U1 y * (S.p y / 4 * U0 y + 2 * S.m y * U1 y + S.k y * U2 y)) /
+              √(EJ (S.k y) (U0 y) (U1 y)) ^ 3 -
+            3 *
+                  ((1 - S.k y * U0 y) * U2 y + S.k y * (al (S.k y) (U0 y) ^ 2 + U1 y ^ 2) +
+                    U1 y * (S.m y * U0 y + S.k y * U1 y)) *
+                (((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) / √(EJ (S.k y) (U0 y) (U1 y))) /
+              √(EJ (S.k y) (U0 y) (U1 y)) ^ 4) *
+          (((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) / √(EJ (S.k y) (U0 y) (U1 y))) /
+        √(EJ (S.k y) (U0 y) (U1 y)) ^ 2)
+  x`
+
+Issues:
+  No theorems found for `CWFlow.Hairclip.E02S.NlJ.al` in order to prove `ContinuousAt (fun i0i1 => al i0i1.1 i0i1.2) (S.k x, U0 x)`
+  No theorems found for `CWFlow.Hairclip.E02S.NlJ.al` in order to prove `ContinuousAt (fun i => al (S.k i) (U0 i)) x`
+  No theorems found for `CWFlow.Hairclip.Shrinker.k` in order to prove `ContinuousAt (fun x => S.k x) x`
+  Failed to prove necessary assumption `4 ≠ 0` when applying theorem `ContinuousAt.div₀`.
+CWFlow/Hairclip/E02S/NlIBPCurv.lean:76:57: error: Tactic `unfold` failed to unfold `EJ` in
+  ContinuousAt
+    (fun y =>
+      rho y *
+        ((((-(dphi2 y * X0 y) - dphi y * X1 y + X2 y) / (1 - S.k y * U0 y) -
+                            (-(dphi y * X0 y) + X1 y) * -(S.m y * U0 y + S.k y * U1 y) / (1 - S.k y * U0 y) ^ 2 -
+                          (X1 y * -(S.m y * U0 y + S.k y * U1 y) +
+                              X0 y * -(S.p y / 4 * U0 y + 2 * S.m y * U1 y + S.k y * U2 y)) /
+                            (1 - S.k y * U0 y) ^ 2 +
+                        2 * X0 y * (-(S.m y * U0 y + S.k y * U1 y)) ^ 2 / (1 - S.k y * U0 y) ^ 3 -
+                      dphi y *
+                        ((-(dphi y * X0 y) + X1 y) / (1 - S.k y * U0 y) -
+                          X0 y * -(S.m y * U0 y + S.k y * U1 y) / (1 - S.k y * U0 y) ^ 2)) *
+                    sJ (S.k y) (U0 y) (U1 y) -
+                  ((-(dphi y * X0 y) + X1 y) / (1 - S.k y * U0 y) -
+                      X0 y * -(S.m y * U0 y + S.k y * U1 y) / (1 - S.k y * U0 y) ^ 2) *
+                    (((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) / sJ (S.k y) (U0 y) (U1 y))) /
+                sJ (S.k y) (U0 y) (U1 y) ^ 2 *
+              W0 y +
+            (2 *
+                      ((-(dphi y * X0 y) + X1 y) / (1 - S.k y * U0 y) -
+                        X0 y * -(S.m y * U0 y + S.k y * U1 y) / (1 - S.k y * U0 y) ^ 2) *
+                    sJ (S.k y) (U0 y) (U1 y) -
+                  X0 y / (1 - S.k y * U0 y) *
+                    (((1 - S.k y * U0 y) * -(S.m y * U0 y + S.k y * U1 y) + U1 y * U2 y) / sJ (S.k y) (U0 y) (U1 y))) /
+                sJ (S.k y) (U0 y) (U1 y) ^ 2 *
+              W1 y +
+          X0 y / (1 - S.k y * U0 y) * sJ (S.k y) (U0 y) (U1 y) / sJ (S.k y) (U0 y) (U1 y) ^ 2 * W2 y))
+    x
+CWFlow/Hairclip/E02S/NlIBPCurv.lean:138:77: error: No goals to be solved
+CWFlow/Hairclip/E02S/NlIBPCurv.lean:145:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in 0..b, H1 x * κ x ∂?m.957
+in the target expression
+  ∫ (x : ℝ) in 0..b, -(F x * G1 x) =
+    ∫ (x : ℝ) in 0..b,
+      rho x *
+        (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) * W0 x +
+            TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) * W1 x +
+          TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) * W2 x)
+
+S : Shrinker
+b : ℝ
+hb : 0 ≤ b
+U0 U1 U2 U3 U4 X0 X1 X2 W0 W1 W2 : ℝ → ℝ
+h : ∀ x ∈ Icc 0 b, CurvPt S U0 U1 U2 U3 U4 X0 X1 X2 W0 W1 W2 x
+tU1 : U1 0 = 0
+tU3 : U3 0 = 0
+tW1 : W1 0 = 0
+tX1 : X1 0 = 0
+tm : S.m 0 = 0
+eX0 : X0 b = 0
+eX1 : X1 b = 0
+hu : uIcc 0 b = Icc 0 b
+F : ℝ → ℝ := fun y => rho y * X0 y * W0 y / al (S.k y) (U0 y)
+hFd : F = fun y => rho y * X0 y * W0 y / al (S.k y) (U0 y)
+F1 : ℝ → ℝ := fun y => rho y * F1n (S.k y) (S.m y) (X0 y) (X1 y) (dphi y) (U0 y) (U1 y) (W0 y) (W1 y)
+hF1d : F1 = fun y => rho y * F1n (S.k y) (S.m y) (X0 y) (X1 y) (dphi y) (U0 y) (U1 y) (W0 y) (W1 y)
+G : ℝ → ℝ := fun y => Gj (S.k y) (S.m y) (S.p y) (U0 y) (U1 y) (U2 y) (U3 y)
+hGd : G = fun y => Gj (S.k y) (S.m y) (S.p y) (U0 y) (U1 y) (U2 y) (U3 y)
+G1 : ℝ → ℝ := fun y => G1j (S.k y) (S.m y) (S.p y) (S.q y) (U0 y) (U1 y) (U2 y) (U3 y) (U4 y)
+hG1d : G1 = fun y => G1j (S.k y) (S.m y) (S.p y) (S.q y) (U0 y) (U1 y) (U2 y) (U3 y) (U4 y)
+H : ℝ → ℝ :=
+  fun y => rho y * F1n (S.k y) (S.m y) (X0 y) (X1 y) (dphi y) (U0 y) (U1 y) (W0 y) (W1 y) / sJ (S.k y) (U0 y) (U1 y)
+hHd :
+  H = fun y => rho y * F1n (S.k y) (S.m y) (X0 y) (X1 y) (dphi y) (U0 y) (U1 y) (W0 y) (W1 y) / sJ (S.k y) (U0 y) (U1 y)
+H1 : ℝ → ℝ :=
+  fun y =>
+    rho y * Hd (dphi y) (dphi2 y) (S.k y) (S.m y) (S.p y) (X0 y) (X1 y) (X2 y) (U0 y) (U1 y) (U2 y) (W0 y) (W1 y) (W2 y)
+hH1d :
+  H1 = fun y =>
+    rho y * Hd (dphi y) (dphi2 y) (S.k y) (S.m y) (S.p y) (X0 y) (X1 y) (X2 y) (U0 y) (U1 y) (U2 y) (W0 y) (W1 y) (W2 y)
+κ : ℝ → ℝ := fun y => kap (S.k y) (S.m y) (U0 y) (U1 y) (U2 y)
+hκd : κ = fun y => kap (S.k y) (S.m y) (U0 y) (U1 y) (U2 y)
+κ1 : ℝ → ℝ := fun y => kap1 (S.k y) (S.m y) (S.p y) (U0 y) (U1 y) (U2 y) (U3 y)
+hκ1d : κ1 = fun y => kap1 (S.k y) (S.m y) (S.p y) (U0 y) (U1 y) (U2 y) (U3 y)
+dF : ∀ x ∈ uIcc 0 b, HasDerivAt F (F1 x) x
+dG : ∀ x ∈ uIcc 0 b, HasDerivAt G (G1 x) x
+dH : ∀ x ∈ uIcc 0 b, HasDerivAt H (H1 x) x
+dκ : ∀ x ∈ uIcc 0 b, HasDerivAt κ (κ1 x) x
+cAll :
+  ∀ x ∈ Icc 0 b,
+    ContinuousAt (fun y => rho y * F1n (S.k y) (S.m y) (X0 y) (X1 y) (dphi y) (U0 y) (U1 y) (W0 y) (W1 y)) x ∧
+      ContinuousAt (fun y => kap1 (S.k y) (S.m y) (S.p y) (U0 y) (U1 y) (U2 y) (U3 y)) x ∧
+        ContinuousAt (fun y => G1j (S.k y) (S.m y) (S.p y) (S.q y) (U0 y) (U1 y) (U2 y) (U3 y) (U4 y)) x ∧
+          ContinuousAt
+            (fun y =>
+              rho y *
+                Hd (dphi y) (dphi2 y) (S.k y) (S.m y) (S.p y) (X0 y) (X1 y) (X2 y) (U0 y) (U1 y) (U2 y) (W0 y) (W1 y)
+                  (W2 y))
+            x
+iOf : ∀ (f : ℝ → ℝ), (∀ x ∈ Icc 0 b, ContinuousAt f x) → IntervalIntegrable f volume 0 b
+iF1 : IntervalIntegrable F1 volume 0 b
+iκ1 : IntervalIntegrable κ1 volume 0 b
+iG1 : IntervalIntegrable G1 volume 0 b
+iH1 : IntervalIntegrable H1 volume 0 b
+hmid : ∀ x ∈ uIcc 0 b, F1 x * G x = H x * κ1 x
+hG0 : G 0 = 0
+hFb : F b = 0
+hH0 : H 0 = 0
+hHb : H b = 0
+key : ∫ (x : ℝ) in 0..b, F x * G1 x = ∫ (x : ℝ) in 0..b, H1 x * κ x
+e1 :
+  ∀ x ∈ uIcc 0 b,
+    rho x * X0 x * W0 x * GraphOp.Fcurv (S.k x) (S.m x) (S.p x) (S.q x) (U0 x) (U1 x) (U2 x) (U3 x) (U4 x) =
+      -(F x * G1 x)
+e2 :
+  ∀ x ∈ uIcc 0 b,
+    H1 x * κ x =
+      -(rho x *
+          (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) * W0 x +
+              TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) * W1 x +
+            TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) * W2 x))
+⊢ ∫ (x : ℝ) in 0..b, -(F x * G1 x) =
+    ∫ (x : ℝ) in 0..b,
+      rho x *
+        (TcC0 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) * W0 x +
+            TcC1 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) * W1 x +
+          TcC2 (dphi x) (dphi2 x) (S.k x) (S.m x) (S.p x) (X0 x) (X1 x) (X2 x) (U0 x) (U1 x) (U2 x) * W2 x)
+'CWFlow.Hairclip.E02S.NlJ.ibp_curv' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/NlIBPCurv.lean:148:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.NlJ.ibp_curv' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.NlJ.ibp_curv' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/NlIBPCurv.lean: rc=1 killed=False time=35s lowest_commit=14185MB

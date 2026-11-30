@@ -1,0 +1,58 @@
+# 2026-11-24T18:53:49-08:00 compile CWFlow/Hairclip/Gauge/Scale.lean sha256=7ecffd0d60c3dc534f2c95d9d787fad983f28b90514388dc37664427b2716795
+# lint: CWFlow.Hairclip.Gauge.Scale	4135 modules	2875 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 CWFlow=6 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/Gauge/Scale.lean:111:2: error: unsolved goals
+case refine_4
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+C : Cyl
+ta : ℝ
+h : IsCDF I γ
+hL4 : 0 < C.L ^ 4
+m : ℂ := (starRingEnd ℂ) C.e / ↑C.L
+hm : m = (starRingEnd ℂ) C.e / ↑C.L
+hm0 : m ≠ 0
+hcont : Continuous fun τ => ta + C.L ^ 4 * τ
+τ : ℝ
+hτ : τ ∈ {τ | ta + C.L ^ 4 * τ ∈ I}
+θ : ℝ
+t : ℝ := ta + C.L ^ 4 * τ
+c : ℝ → ℂ := fun x => γ (t, x)
+hcdef : c = fun x => γ (t, x)
+hc : ContDiff ℝ ∞ c
+hreg : ∀ (θ : ℝ), deriv c θ ≠ 0
+hcd : Differentiable ℝ c
+hv :
+  HasDerivAt (fun s => γ (s, θ))
+    (-↑(dS (fun θ' => γ (t, θ')) (dS (fun θ' => γ (t, θ')) (curv fun θ' => γ (t, θ'))) θ) *
+      (Complex.I * (deriv (fun θ' => γ (t, θ')) θ / ↑‖deriv (fun θ' => γ (t, θ')) θ‖)))
+    t
+hlin : HasDerivAt (fun s => ta + C.L ^ 4 * s) (C.L ^ 4) τ
+hcomp :
+  HasDerivAt (fun y => (((fun s => γ (s, θ)) ∘ fun s => ta + C.L ^ 4 * s) y - C.z0) * m)
+    (C.L ^ 4 •
+        (-↑(dS (fun θ' => γ (t, θ')) (dS (fun θ' => γ (t, θ')) (curv fun θ' => γ (t, θ'))) θ) *
+          (Complex.I * (deriv (fun θ' => γ (t, θ')) θ / ↑‖deriv (fun θ' => γ (t, θ')) θ‖))) *
+      m)
+    τ
+hfun : (fun s => stdCurve γ C ta (s, θ)) = fun s => (((fun s => γ (s, θ)) ∘ fun s => ta + C.L ^ 4 * s) s - C.z0) * m
+hL : ↑C.L ≠ 0
+hn : ↑‖deriv c θ‖ ≠ 0
+⊢ -(↑(dS (fun θ' => γ (t, θ')) (dS (fun θ' => γ (t, θ')) (curv fun θ' => γ (t, θ'))) θ) *
+            deriv (fun θ' => γ (t, θ')) θ *
+          ↑‖deriv c θ‖ *
+        (↑‖deriv (fun θ' => γ (t, θ')) θ‖)⁻¹) =
+    -(↑(dS c (dS c (curv c)) θ) * deriv c θ)
+
+== CWFlow/Hairclip/Gauge/Scale.lean: rc=1 killed=False time=20s lowest_commit=2274MB
+# end 2026-11-24T18:55:24-08:00 source sha256 at end=7ecffd0d60c3dc534f2c95d9d787fad983f28b90514388dc37664427b2716795

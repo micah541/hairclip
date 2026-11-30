@@ -1,0 +1,122 @@
+CWFlow/Hairclip/ModM/NlPairBD.lean:59:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.BDf.bd_mono`:
+  hO
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hO in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairBD.lean:60:7: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/ModM/NlPairBD.lean:61:11: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/ModM/NlPairBD.lean:90:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.BDf.isOpen_diff`:
+  hK
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hK in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairBD.lean:109:68: error(lean.unknownIdentifier): Unknown identifier `deriv_add`
+CWFlow/Hairclip/ModM/NlPairBD.lean:137:42: error: Type mismatch
+  Eq.symm (Finset.sum_insert hj)
+has type
+  @HAdd.hAdd ?m.84 ?m.84 ?m.84 instHAdd (?m.82 j) (∑ x ∈ s, ?m.82 x) = ∑ x ∈ insert j s, ?m.82 x
+but is expected to have type
+  @HAdd.hAdd ℝ ℝ ℝ instHAdd (f j x) (∑ i ∈ s, f i x) = ∑ i ∈ insert j s, f i x
+CWFlow/Hairclip/ModM/NlPairBD.lean:139:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.BDf.bd_contOn`:
+  hO
+  hK
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hO hK in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairBD.lean:169:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(fderiv ℝ G fun l => J l x) ?x
+in the target expression
+  ∑ i, deriv (J i) x * (fderiv ℝ G fun l => J l x) (Pi.single i 1) = (fderiv ℝ G fun l => J l x) fun l => deriv (J l) x
+
+O : Set ℝ
+a b : ℝ
+E : Finset ℝ
+hO : IsOpen O
+hK : Icc a b ⊆ O
+m : ℕ
+U : Set (Fin m → ℝ)
+J : Fin m → ℝ → ℝ
+hJc : ∀ (l : Fin m), ContinuousOn (J l) O
+hJU : ∀ y ∈ O, (fun l => J l y) ∈ U
+n : ℕ
+G : (Fin m → ℝ) → ℝ
+hG : ∀ v ∈ U, ContDiffAt ℝ ∞ G v
+hJ : ∀ (l : Fin m), BD O a b E (n + 1) (J l)
+hc : ContinuousOn (fun y => G fun l => J l y) O
+hd :
+  ∀ x ∈ O, n ≠ 0 ∨ x ∉ E → HasDerivAt (fun y => G fun l => J l y) ((fderiv ℝ G fun l => J l x) fun l => deriv (J l) x) x
+hP : ∀ (l : Fin m), ∀ v ∈ U, ContDiffAt ℝ ∞ (fun v => (fderiv ℝ G v) (Pi.single l 1)) v
+hterm : ∀ l ∈ Finset.univ, BD O a b E n fun y => deriv (J l) y * (fderiv ℝ G fun l => J l y) (Pi.single l 1)
+x : ℝ
+hx : x ∈ O
+hn : n ≠ 0 ∨ x ∉ E
+⊢ ∑ i, deriv (J i) x * (fderiv ℝ G fun l => J l x) (Pi.single i 1) = (fderiv ℝ G fun l => J l x) fun l => deriv (J l) x
+CWFlow/Hairclip/ModM/NlPairBD.lean:174:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.BDf.bd_iter`:
+  hO
+  hK
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hO hK in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairBD.lean:184:21: error: Application type mismatch: The argument
+  j
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  IsOpen ?m.99
+of sort `Prop` in the application
+  bd_iter j
+CWFlow/Hairclip/ModM/NlPairBD.lean:184:24: error: Type mismatch
+  k + 1
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Icc ?m.100 ?m.101 ⊆ ?m.99
+of sort `Prop`
+CWFlow/Hairclip/ModM/NlPairBD.lean:195:17: error: Application type mismatch: The argument
+  j
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  IsOpen ?m.78
+of sort `Prop` in the application
+  bd_iter j
+CWFlow/Hairclip/ModM/NlPairBD.lean:195:20: error: Type mismatch
+  k + 1
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Icc ?m.79 ?m.80 ⊆ ?m.78
+of sort `Prop`
+CWFlow/Hairclip/ModM/NlPairBD.lean:200:16: error: Application type mismatch: The argument
+  n
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  IsOpen ?m.36
+of sort `Prop` in the application
+  bd_iter n
+CWFlow/Hairclip/ModM/NlPairBD.lean:200:18: error: numerals are data in Lean, but the expected type is a proposition
+  Icc ?m.37 ?m.38 ⊆ ?m.36 : Prop
+CWFlow/Hairclip/ModM/NlPairBD.lean:200:24: error: Type mismatch: After simplification, term
+  h
+ has type
+  BD O a b E n f
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type`
+
+== CWFlow/Hairclip/ModM/NlPairBD.lean: rc=1 killed=False time=15s lowest_commit=14831MB

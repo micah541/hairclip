@@ -1,0 +1,19 @@
+# 2026-11-28T19:24:38-08:00 compile CWFlow/Hairclip/U1P/Join.lean sha256=9e03812acb013b533b8609b83319a60bcce639b6f854c2b5ed9c6b399e824cc9
+# lint: CWFlow.Hairclip.U1P.Join	4233 modules	2919 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=47 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+structure CWFlow.Hairclip.U1P.HandOffObl (S : Shrinker) (D : SlowData) (T : ℝ) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ)
+  (P₁ : P4) : Prop
+number of parameters: 6
+fields:
+  CWFlow.Hairclip.U1P.HandOffObl.t_mem : P₁.1 ∈ (Ioo 0 T)
+  CWFlow.Hairclip.U1P.HandOffObl.lam_pos : 0 < P₁.2.1
+  CWFlow.Hairclip.U1P.HandOffObl.gs : GSat S γ θtip (toFP P₁)
+  CWFlow.Hairclip.U1P.HandOffObl.det : (mMod S D γ θtip P₁).det ≠ 0
+  CWFlow.Hairclip.U1P.HandOffObl.c0 : ∀ (j : (Fin 3)), ((cMod S D γ θtip j P₁) = 0)
+constructor:
+  CWFlow.Hairclip.U1P.HandOffObl.mk {S : Shrinker} {D : SlowData} {T : ℝ} {γ : ((ℝ × ℝ) → ℂ)} {θtip : ℝ} {P₁ : P4}
+    (t_mem : (P₁.1 ∈ (Ioo 0 T))) (lam_pos : (0 < P₁.2.1)) (gs : (GSat S γ θtip (toFP P₁)))
+    (det : ((mMod S D γ θtip P₁).det ≠ 0)) (c0 : (∀ (j : (Fin 3)), ((cMod S D γ θtip j P₁) = 0))) :
+    (HandOffObl S D T γ θtip P₁)
+
+== CWFlow/Hairclip/U1P/Join.lean: rc=0 killed=False time=20s lowest_commit=14027MB
+# end 2026-11-28T19:24:58-08:00 source sha256 at end=9e03812acb013b533b8609b83319a60bcce639b6f854c2b5ed9c6b399e824cc9

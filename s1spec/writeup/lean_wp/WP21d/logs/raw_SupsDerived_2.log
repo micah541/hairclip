@@ -1,0 +1,468 @@
+# 2026-11-25T08:58:52-08:00 CWFlow/Hairclip/EI/SupsDerived.lean
+sha256_start 282314ee3e6b71b87aefe683a8892a8b797352897f382ecf7aee56dd049bc3e8
+CWFlow.Hairclip.EI.SupsDerived	4172 modules	2892 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=23 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_lint rc=0
+token scan 0
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/EI/SupsDerived.lean:168:27: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+w : ℝ → ℝ
+hN : NumEIW S C
+hreg : EIReg D B w
+hσ : -2.25 ≤ S.sigmaTip
+hσ' : S.sigmaTip ≤ -2.249
+hX : 34.249 ≤ S.xChi1
+rs :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ {K x : ℝ},
+        0 ≤ x →
+          x ≤ 16.25 →
+            1 ≤ K * rho x →
+              |iteratedDeriv j w x| ≤
+                √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                    (K *
+                      (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                        2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+k12 : ∀ x ∈ Icc 0 12, 1 ≤ C.K12 * rho x
+ir :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ x ∈ Icc xIR0 xIR1,
+        |iteratedDeriv j w x| ≤
+          max
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (C.K12 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (KR16 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+sw16 : |w xIR1| ≤ sset0 C (normsOf S w) KR16
+x : ℝ
+hx : x ∈ Icc xIR1 34.25
+this : |w x| ≤ |w xIR1| + √(min C.PHI34 C.PHI34_c4) * wl2 wW xIR0 xOR1 (iteratedDeriv 0 (vOf w))
+a✝ :
+  sset0 C (normsOf S w) KR16 + √(min C.PHI34 C.PHI34_c4) * (normsOf S w).V0 <
+    |w xIR1| + √(min C.PHI34 C.PHI34_c4) * wl2 wW xIR0 xOR1 (iteratedDeriv 0 (vOf w))
+⊢ False
+failed
+CWFlow/Hairclip/EI/SupsDerived.lean:175:4: error: Type mismatch: After simplification, term
+  this
+ has type
+  |w x| ≤
+    √(wl2 rho 0 S.xChi1 (wTilde S w) *
+        (K * (C.PHX * wl2 rho 0 S.xChi1 (wTilde S w) + 2 * wl2 rho 0 S.xChi1 (deriv (wTilde S w)))))
+but is expected to have type
+  |w x| ≤ sset0 C (normsOf S w) K
+CWFlow/Hairclip/EI/SupsDerived.lean:177:28: error: Type mismatch: After simplification, term
+  ir
+    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 0))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 3)) (Eq.refl false))
+    x hx
+ has type
+  |w x| ≤
+      √(wl2 rho 0 S.xChi1 (wTilde S w) *
+          (C.K12 * (C.PHX * wl2 rho 0 S.xChi1 (wTilde S w) + 2 * wl2 rho 0 S.xChi1 (deriv (wTilde S w))))) ∨
+    |w x| ≤
+      √(wl2 rho 0 S.xChi1 (wTilde S w) *
+          (KR16 * (C.PHX * wl2 rho 0 S.xChi1 (wTilde S w) + 2 * wl2 rho 0 S.xChi1 (deriv (wTilde S w)))))
+but is expected to have type
+  |w x| ≤ (supsV C (normsOf S w)).S0r
+CWFlow/Hairclip/EI/SupsDerived.lean:178:28: error: Type mismatch: After simplification, term
+  ir
+    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 1))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 3)) (Eq.refl false))
+    x hx
+ has type
+  |deriv w x| ≤
+      √(wl2 rho 0 S.xChi1 (deriv (wTilde S w)) *
+          (C.K12 *
+            (C.PHX * wl2 rho 0 S.xChi1 (deriv (wTilde S w)) + 2 * wl2 rho 0 S.xChi1 (iteratedDeriv 2 (wTilde S w))))) ∨
+    |deriv w x| ≤
+      √(wl2 rho 0 S.xChi1 (deriv (wTilde S w)) *
+          (KR16 *
+            (C.PHX * wl2 rho 0 S.xChi1 (deriv (wTilde S w)) + 2 * wl2 rho 0 S.xChi1 (iteratedDeriv 2 (wTilde S w)))))
+but is expected to have type
+  |deriv w x| ≤ (supsV C (normsOf S w)).S1r
+CWFlow/Hairclip/EI/SupsDerived.lean:180:29: error: Type mismatch: After simplification, term
+  W_sob S hN hreg
+    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 0))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 3)) (Eq.refl false))
+    hx
+ has type
+  |vOf w x| ≤
+    √(wl2 wW xIR0 xOR1 (vOf w) * (C.KW * (C.PSI1W * wl2 wW xIR0 xOR1 (vOf w) + 2 * wl2 wW xIR0 xOR1 (deriv (vOf w)))))
+but is expected to have type
+  |vOf w x| ≤ (supsV C (normsOf S w)).sI1r
+CWFlow/Hairclip/EI/SupsDerived.lean:181:29: error: Type mismatch: After simplification, term
+  W_sob S hN hreg
+    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 1))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 3)) (Eq.refl false))
+    hx
+ has type
+  |deriv (vOf w) x| ≤
+    √(wl2 wW xIR0 xOR1 (deriv (vOf w)) *
+        (C.KW * (C.PSI1W * wl2 wW xIR0 xOR1 (deriv (vOf w)) + 2 * wl2 wW xIR0 xOR1 (iteratedDeriv 2 (vOf w)))))
+but is expected to have type
+  |deriv (vOf w) x| ≤ (supsV C (normsOf S w)).sI2r
+CWFlow/Hairclip/EI/SupsDerived.lean:191:50: error: Tactic `tauto` failed
+
+case inl
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+w : ℝ → ℝ
+hN : NumEIW S C
+hreg : EIReg D B w
+hσ : -2.25 ≤ S.sigmaTip
+hσ' : S.sigmaTip ≤ -2.249
+hX : 34.249 ≤ S.xChi1
+rs :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ {K x : ℝ},
+        0 ≤ x →
+          x ≤ 16.25 →
+            1 ≤ K * rho x →
+              |iteratedDeriv j w x| ≤
+                √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                    (K *
+                      (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                        2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+k12 : ∀ x ∈ Icc 0 12, 1 ≤ C.K12 * rho x
+ir :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ x ∈ Icc xIR0 xIR1,
+        |iteratedDeriv j w x| ≤
+          max
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (C.K12 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (KR16 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+sw16 : |w xIR1| ≤ sset0 C (normsOf S w) KR16
+s0s : ∀ x ∈ Icc xIR1 34.25, |w x| ≤ S0sV C (normsOf S w)
+reg : ∀ {K a b : ℝ}, 0 ≤ a → b ≤ 16.25 → (∀ x ∈ Icc a b, (rho x)⁻¹ ≤ K) → ∀ x ∈ Icc a b, |w x| ≤ sset0 C (normsOf S w) K
+x : ℝ
+hx : x ∈ Icc 0 34.25
+h0 : 0 ≤ x
+a1 : x ≤ 1
+this : |w x| ≤ sset0 C (normsOf S w) C.KREG01
+⊢ (((((sset0 C (normsOf S w) C.KREG01 ≤ sset0 C (normsOf S w) C.KREG01 ∨
+              sset0 C (normsOf S w) C.KREG01 ≤ sset0 C (normsOf S w) C.KREG12) ∨
+            sset0 C (normsOf S w) C.KREG01 ≤ sset0 C (normsOf S w) C.KREG24) ∨
+          sset0 C (normsOf S w) C.KREG01 ≤ sset0 C (normsOf S w) C.KREG48) ∨
+        sset0 C (normsOf S w) C.KREG01 ≤ sset0 C (normsOf S w) C.KREG812) ∨
+      sset0 C (normsOf S w) C.KREG01 ≤ sset0 C (normsOf S w) KR16) ∨
+    sset0 C (normsOf S w) C.KREG01 ≤ S0sV C (normsOf S w)
+CWFlow/Hairclip/EI/SupsDerived.lean:194:50: error: Tactic `tauto` failed
+
+case inr.inl
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+w : ℝ → ℝ
+hN : NumEIW S C
+hreg : EIReg D B w
+hσ : -2.25 ≤ S.sigmaTip
+hσ' : S.sigmaTip ≤ -2.249
+hX : 34.249 ≤ S.xChi1
+rs :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ {K x : ℝ},
+        0 ≤ x →
+          x ≤ 16.25 →
+            1 ≤ K * rho x →
+              |iteratedDeriv j w x| ≤
+                √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                    (K *
+                      (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                        2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+k12 : ∀ x ∈ Icc 0 12, 1 ≤ C.K12 * rho x
+ir :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ x ∈ Icc xIR0 xIR1,
+        |iteratedDeriv j w x| ≤
+          max
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (C.K12 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (KR16 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+sw16 : |w xIR1| ≤ sset0 C (normsOf S w) KR16
+s0s : ∀ x ∈ Icc xIR1 34.25, |w x| ≤ S0sV C (normsOf S w)
+reg : ∀ {K a b : ℝ}, 0 ≤ a → b ≤ 16.25 → (∀ x ∈ Icc a b, (rho x)⁻¹ ≤ K) → ∀ x ∈ Icc a b, |w x| ≤ sset0 C (normsOf S w) K
+x : ℝ
+hx : x ∈ Icc 0 34.25
+h0 : 0 ≤ x
+a1 : 1 ≤ x
+a2 : x ≤ 2
+this : |w x| ≤ sset0 C (normsOf S w) C.KREG12
+⊢ (((((sset0 C (normsOf S w) C.KREG12 ≤ sset0 C (normsOf S w) C.KREG01 ∨
+              sset0 C (normsOf S w) C.KREG12 ≤ sset0 C (normsOf S w) C.KREG12) ∨
+            sset0 C (normsOf S w) C.KREG12 ≤ sset0 C (normsOf S w) C.KREG24) ∨
+          sset0 C (normsOf S w) C.KREG12 ≤ sset0 C (normsOf S w) C.KREG48) ∨
+        sset0 C (normsOf S w) C.KREG12 ≤ sset0 C (normsOf S w) C.KREG812) ∨
+      sset0 C (normsOf S w) C.KREG12 ≤ sset0 C (normsOf S w) KR16) ∨
+    sset0 C (normsOf S w) C.KREG12 ≤ S0sV C (normsOf S w)
+CWFlow/Hairclip/EI/SupsDerived.lean:197:50: error: Tactic `tauto` failed
+
+case inr.inr.inl
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+w : ℝ → ℝ
+hN : NumEIW S C
+hreg : EIReg D B w
+hσ : -2.25 ≤ S.sigmaTip
+hσ' : S.sigmaTip ≤ -2.249
+hX : 34.249 ≤ S.xChi1
+rs :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ {K x : ℝ},
+        0 ≤ x →
+          x ≤ 16.25 →
+            1 ≤ K * rho x →
+              |iteratedDeriv j w x| ≤
+                √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                    (K *
+                      (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                        2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+k12 : ∀ x ∈ Icc 0 12, 1 ≤ C.K12 * rho x
+ir :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ x ∈ Icc xIR0 xIR1,
+        |iteratedDeriv j w x| ≤
+          max
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (C.K12 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (KR16 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+sw16 : |w xIR1| ≤ sset0 C (normsOf S w) KR16
+s0s : ∀ x ∈ Icc xIR1 34.25, |w x| ≤ S0sV C (normsOf S w)
+reg : ∀ {K a b : ℝ}, 0 ≤ a → b ≤ 16.25 → (∀ x ∈ Icc a b, (rho x)⁻¹ ≤ K) → ∀ x ∈ Icc a b, |w x| ≤ sset0 C (normsOf S w) K
+x : ℝ
+hx : x ∈ Icc 0 34.25
+h0 : 0 ≤ x
+a1 : 1 ≤ x
+a2 : 2 ≤ x
+a4 : x ≤ 4
+this : |w x| ≤ sset0 C (normsOf S w) C.KREG24
+⊢ (((((sset0 C (normsOf S w) C.KREG24 ≤ sset0 C (normsOf S w) C.KREG01 ∨
+              sset0 C (normsOf S w) C.KREG24 ≤ sset0 C (normsOf S w) C.KREG12) ∨
+            sset0 C (normsOf S w) C.KREG24 ≤ sset0 C (normsOf S w) C.KREG24) ∨
+          sset0 C (normsOf S w) C.KREG24 ≤ sset0 C (normsOf S w) C.KREG48) ∨
+        sset0 C (normsOf S w) C.KREG24 ≤ sset0 C (normsOf S w) C.KREG812) ∨
+      sset0 C (normsOf S w) C.KREG24 ≤ sset0 C (normsOf S w) KR16) ∨
+    sset0 C (normsOf S w) C.KREG24 ≤ S0sV C (normsOf S w)
+CWFlow/Hairclip/EI/SupsDerived.lean:200:50: error: Tactic `tauto` failed
+
+case inr.inr.inr.inl
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+w : ℝ → ℝ
+hN : NumEIW S C
+hreg : EIReg D B w
+hσ : -2.25 ≤ S.sigmaTip
+hσ' : S.sigmaTip ≤ -2.249
+hX : 34.249 ≤ S.xChi1
+rs :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ {K x : ℝ},
+        0 ≤ x →
+          x ≤ 16.25 →
+            1 ≤ K * rho x →
+              |iteratedDeriv j w x| ≤
+                √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                    (K *
+                      (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                        2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+k12 : ∀ x ∈ Icc 0 12, 1 ≤ C.K12 * rho x
+ir :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ x ∈ Icc xIR0 xIR1,
+        |iteratedDeriv j w x| ≤
+          max
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (C.K12 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (KR16 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+sw16 : |w xIR1| ≤ sset0 C (normsOf S w) KR16
+s0s : ∀ x ∈ Icc xIR1 34.25, |w x| ≤ S0sV C (normsOf S w)
+reg : ∀ {K a b : ℝ}, 0 ≤ a → b ≤ 16.25 → (∀ x ∈ Icc a b, (rho x)⁻¹ ≤ K) → ∀ x ∈ Icc a b, |w x| ≤ sset0 C (normsOf S w) K
+x : ℝ
+hx : x ∈ Icc 0 34.25
+h0 : 0 ≤ x
+a1 : 1 ≤ x
+a2 : 2 ≤ x
+a4 : 4 ≤ x
+a8 : x ≤ 8
+this : |w x| ≤ sset0 C (normsOf S w) C.KREG48
+⊢ (((((sset0 C (normsOf S w) C.KREG48 ≤ sset0 C (normsOf S w) C.KREG01 ∨
+              sset0 C (normsOf S w) C.KREG48 ≤ sset0 C (normsOf S w) C.KREG12) ∨
+            sset0 C (normsOf S w) C.KREG48 ≤ sset0 C (normsOf S w) C.KREG24) ∨
+          sset0 C (normsOf S w) C.KREG48 ≤ sset0 C (normsOf S w) C.KREG48) ∨
+        sset0 C (normsOf S w) C.KREG48 ≤ sset0 C (normsOf S w) C.KREG812) ∨
+      sset0 C (normsOf S w) C.KREG48 ≤ sset0 C (normsOf S w) KR16) ∨
+    sset0 C (normsOf S w) C.KREG48 ≤ S0sV C (normsOf S w)
+CWFlow/Hairclip/EI/SupsDerived.lean:203:50: error: Tactic `tauto` failed
+
+case inr.inr.inr.inr.inl
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+w : ℝ → ℝ
+hN : NumEIW S C
+hreg : EIReg D B w
+hσ : -2.25 ≤ S.sigmaTip
+hσ' : S.sigmaTip ≤ -2.249
+hX : 34.249 ≤ S.xChi1
+rs :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ {K x : ℝ},
+        0 ≤ x →
+          x ≤ 16.25 →
+            1 ≤ K * rho x →
+              |iteratedDeriv j w x| ≤
+                √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                    (K *
+                      (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                        2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+k12 : ∀ x ∈ Icc 0 12, 1 ≤ C.K12 * rho x
+ir :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ x ∈ Icc xIR0 xIR1,
+        |iteratedDeriv j w x| ≤
+          max
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (C.K12 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (KR16 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+sw16 : |w xIR1| ≤ sset0 C (normsOf S w) KR16
+s0s : ∀ x ∈ Icc xIR1 34.25, |w x| ≤ S0sV C (normsOf S w)
+reg : ∀ {K a b : ℝ}, 0 ≤ a → b ≤ 16.25 → (∀ x ∈ Icc a b, (rho x)⁻¹ ≤ K) → ∀ x ∈ Icc a b, |w x| ≤ sset0 C (normsOf S w) K
+x : ℝ
+hx : x ∈ Icc 0 34.25
+h0 : 0 ≤ x
+a1 : 1 ≤ x
+a2 : 2 ≤ x
+a4 : 4 ≤ x
+a8 : 8 ≤ x
+a12 : x ≤ 12
+this : |w x| ≤ sset0 C (normsOf S w) C.KREG812
+⊢ (((((sset0 C (normsOf S w) C.KREG812 ≤ sset0 C (normsOf S w) C.KREG01 ∨
+              sset0 C (normsOf S w) C.KREG812 ≤ sset0 C (normsOf S w) C.KREG12) ∨
+            sset0 C (normsOf S w) C.KREG812 ≤ sset0 C (normsOf S w) C.KREG24) ∨
+          sset0 C (normsOf S w) C.KREG812 ≤ sset0 C (normsOf S w) C.KREG48) ∨
+        sset0 C (normsOf S w) C.KREG812 ≤ sset0 C (normsOf S w) C.KREG812) ∨
+      sset0 C (normsOf S w) C.KREG812 ≤ sset0 C (normsOf S w) KR16) ∨
+    sset0 C (normsOf S w) C.KREG812 ≤ S0sV C (normsOf S w)
+CWFlow/Hairclip/EI/SupsDerived.lean:210:50: error: Tactic `tauto` failed
+
+case inr.inr.inr.inr.inr.inl
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+w : ℝ → ℝ
+hN : NumEIW S C
+hreg : EIReg D B w
+hσ : -2.25 ≤ S.sigmaTip
+hσ' : S.sigmaTip ≤ -2.249
+hX : 34.249 ≤ S.xChi1
+rs :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ {K x : ℝ},
+        0 ≤ x →
+          x ≤ 16.25 →
+            1 ≤ K * rho x →
+              |iteratedDeriv j w x| ≤
+                √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                    (K *
+                      (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                        2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+k12 : ∀ x ∈ Icc 0 12, 1 ≤ C.K12 * rho x
+ir :
+  ∀ {j : ℕ},
+    j < 3 →
+      ∀ x ∈ Icc xIR0 xIR1,
+        |iteratedDeriv j w x| ≤
+          max
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (C.K12 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+            √(wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) *
+                (KR16 *
+                  (C.PHX * wl2 rho 0 S.xChi1 (iteratedDeriv j (wTilde S w)) +
+                    2 * wl2 rho 0 S.xChi1 (iteratedDeriv (j + 1) (wTilde S w)))))
+sw16 : |w xIR1| ≤ sset0 C (normsOf S w) KR16
+s0s : ∀ x ∈ Icc xIR1 34.25, |w x| ≤ S0sV C (normsOf S w)
+reg : ∀ {K a b : ℝ}, 0 ≤ a → b ≤ 16.25 → (∀ x ∈ Icc a b, (rho x)⁻¹ ≤ K) → ∀ x ∈ Icc a b, |w x| ≤ sset0 C (normsOf S w) K
+x : ℝ
+hx : x ∈ Icc 0 34.25
+h0 : 0 ≤ x
+a1 : 1 ≤ x
+a2 : 2 ≤ x
+a4 : 4 ≤ x
+a8 : 8 ≤ x
+a12 : 12 ≤ x
+a16 : x ≤ 16.25
+this : |w x| ≤ sset0 C (normsOf S w) KR16
+⊢ (((((sset0 C (normsOf S w) KR16 ≤ sset0 C (normsOf S w) C.KREG01 ∨
+              sset0 C (normsOf S w) KR16 ≤ sset0 C (normsOf S w) C.KREG12) ∨
+            sset0 C (normsOf S w) KR16 ≤ sset0 C (normsOf S w) C.KREG24) ∨
+          sset0 C (normsOf S w) KR16 ≤ sset0 C (normsOf S w) C.KREG48) ∨
+        sset0 C (normsOf S w) KR16 ≤ sset0 C (normsOf S w) C.KREG812) ∨
+      sset0 C (normsOf S w) KR16 ≤ sset0 C (normsOf S w) KR16) ∨
+    sset0 C (normsOf S w) KR16 ≤ S0sV C (normsOf S w)
+'CWFlow.Hairclip.EI.derivedSups_statement_proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/SupsDerived.lean:215:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI.derivedSups_statement_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI.derivedSups_statement_proof' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI/SupsDerived.lean: rc=1 killed=False time=25s lowest_commit=1760MB
+sha256_end 282314ee3e6b71b87aefe683a8892a8b797352897f382ecf7aee56dd049bc3e8

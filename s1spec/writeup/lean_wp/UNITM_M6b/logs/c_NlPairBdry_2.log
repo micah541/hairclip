@@ -1,0 +1,124 @@
+CWFlow/Hairclip/ModM/NlPairBdry.lean:93:27: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/ModM/NlPairBdry.lean:93:27: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/ModM/NlPairBdry.lean:209:2: error: `simp` made no progress
+CWFlow/Hairclip/ModM/NlPairBdry.lean:218:35: warning: Variable name `hf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/ModM/NlPairBdry.lean:254:8: error: Application type mismatch: The argument
+  DifferentiableAt.hasFDerivAt (ContDiffAt.differentiableAt hY ?m.490)
+has type
+  HasFDerivAt (fun y => PhiY y.1 y.2.1 y.2.2)
+    (fderiv ℝ (fun y => PhiY y.1 y.2.1 y.2.2)
+      ((1, S.k S.xChi1, aV D α S.xChi1 0, aV D α S.xChi1 1), w S.xChi1, deriv w S.xChi1))
+    ((1, S.k S.xChi1, aV D α S.xChi1 0, aV D α S.xChi1 1), w S.xChi1, deriv w S.xChi1)
+but is expected to have type
+  HasFDerivAt YH ?m.465 (?m.466 ?m.478, w S.xChi1, deriv w S.xChi1)
+in the application
+  hd_full (DifferentiableAt.hasFDerivAt (ContDiffAt.differentiableAt hY ?m.490))
+CWFlow/Hairclip/ModM/NlPairBdry.lean:259:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (PsiI S D j * fun y => YH ((1, S.k y, aV D α y 0, aV D α y 1), w S.xChi1, deriv w S.xChi1)) S.xChi1
+in the target expression
+  deriv (fun y => PsiI S D j y * YH ((1, S.k y, aV D α y 0, aV D α y 1), w S.xChi1, deriv w S.xChi1)) S.xChi1 = 0
+
+S : Shrinker
+D : SlowData
+Bf : Finset ℝ
+hf : F3Reg D Bf
+j : Fin 3
+α : ℝ
+w : ℝ → ℝ
+hX : S.xChi1 ∈ Ioo (-1) 61
+hal : alG (S.k S.xChi1) (aV D α S.xChi1 0 + w S.xChi1) ≠ 0
+hb : alG (S.k S.xChi1) (aV D α S.xChi1 0) ≠ 0
+hc : ∀ (i : Fin 5), ∀ n < ↑i, ContinuousAt (iteratedDeriv n fun y => dCf S D i α y * PsiI S D j y) S.xChi1
+hΨ : ContDiffOn ℝ 3 (PsiI S D j) (Ioo (-1) 61)
+hP0 : PsiI S D j S.xChi1 = 0
+hPd : HasDerivAt (PsiI S D j) 0 S.xChi1
+hBF : BF S D (PsiI S D j) α S.xChi1 (w S.xChi1) (deriv w S.xChi1) = 0
+hK : DifferentiableAt ℝ (fun y => YH ((1, S.k y, aV D α y 0, aV D α y 1), w S.xChi1, deriv w S.xChi1)) S.xChi1
+eY :
+  (fun y => YD4 S D (PsiI S D j) α y (w S.xChi1) (deriv w S.xChi1)) = fun y =>
+    PsiI S D j y * YH ((1, S.k y, aV D α y 0, aV D α y 1), w S.xChi1, deriv w S.xChi1)
+⊢ deriv (fun y => PsiI S D j y * YH ((1, S.k y, aV D α y 0, aV D α y 1), w S.xChi1, deriv w S.xChi1)) S.xChi1 = 0
+CWFlow/Hairclip/ModM/NlPairBdry.lean:279:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dCf S D 1 α S.xChi1 * PsiI S D j S.xChi1
+in the target expression
+  dCf S D 1 α S.xChi1 * 0 * w S.xChi1 +
+              (dCf S D 2 α S.xChi1 * 0 * iteratedDeriv 1 w S.xChi1 -
+                iteratedDeriv 1 (fun y => dCf S D 2 α y * PsiI S D j y) S.xChi1 * w S.xChi1) +
+            (dCf S D 3 α S.xChi1 * 0 * iteratedDeriv 2 w S.xChi1 -
+                iteratedDeriv 1 (fun y => dCf S D 3 α y * PsiI S D j y) S.xChi1 * iteratedDeriv 1 w S.xChi1 +
+              iteratedDeriv 2 (fun y => dCf S D 3 α y * PsiI S D j y) S.xChi1 * w S.xChi1) +
+          (dCf S D 4 α S.xChi1 * 0 * iteratedDeriv 3 w S.xChi1 -
+                iteratedDeriv 1 (fun y => dCf S D 4 α y * PsiI S D j y) S.xChi1 * iteratedDeriv 2 w S.xChi1 +
+              iteratedDeriv 2 (fun y => dCf S D 4 α y * PsiI S D j y) S.xChi1 * iteratedDeriv 1 w S.xChi1 -
+            iteratedDeriv 3 (fun y => dCf S D 4 α y * PsiI S D j y) S.xChi1 * w S.xChi1) +
+        0 * D4f S D α S.xChi1 (w S.xChi1) (deriv w S.xChi1) * iteratedDeriv 3 w S.xChi1 +
+      (0 * iteratedDeriv 2 w S.xChi1 + 0 * (iteratedDeriv 2 w S.xChi1 ^ 2 / 2)) =
+    0
+
+S : Shrinker
+D : SlowData
+Bf : Finset ℝ
+hf : F3Reg D Bf
+j : Fin 3
+α : ℝ
+w : ℝ → ℝ
+hX : S.xChi1 ∈ Ioo (-1) 61
+hal : alG (S.k S.xChi1) (aV D α S.xChi1 0 + w S.xChi1) ≠ 0
+hb : alG (S.k S.xChi1) (aV D α S.xChi1 0) ≠ 0
+hc : ∀ (i : Fin 5), ∀ n < ↑i, ContinuousAt (iteratedDeriv n fun y => dCf S D i α y * PsiI S D j y) S.xChi1
+hΨ : ContDiffOn ℝ 3 (PsiI S D j) (Ioo (-1) 61)
+hP0 : PsiI S D j S.xChi1 = 0
+hPd : HasDerivAt (PsiI S D j) 0 S.xChi1
+hBF : BF S D (PsiI S D j) α S.xChi1 (w S.xChi1) (deriv w S.xChi1) = 0
+hAF : AF S D (PsiI S D j) α S.xChi1 (w S.xChi1) (deriv w S.xChi1) = 0
+b21 : iteratedDeriv 1 (fun y => dCf S D 2 α y * PsiI S D j y) S.xChi1 = 0
+b31 : iteratedDeriv 1 (fun y => dCf S D 3 α y * PsiI S D j y) S.xChi1 = 0
+b32 : iteratedDeriv 2 (fun y => dCf S D 3 α y * PsiI S D j y) S.xChi1 = 0
+b41 : iteratedDeriv 1 (fun y => dCf S D 4 α y * PsiI S D j y) S.xChi1 = 0
+b42 : iteratedDeriv 2 (fun y => dCf S D 4 α y * PsiI S D j y) S.xChi1 = 0
+b43 : iteratedDeriv 3 (fun y => dCf S D 4 α y * PsiI S D j y) S.xChi1 = 0
+b1 : dCf S D 1 α S.xChi1 * PsiI S D j S.xChi1 = 0
+b2 : dCf S D 2 α S.xChi1 * PsiI S D j S.xChi1 = 0
+b3 : dCf S D 3 α S.xChi1 * PsiI S D j S.xChi1 = 0
+b4 : dCf S D 4 α S.xChi1 * PsiI S D j S.xChi1 = 0
+⊢ dCf S D 1 α S.xChi1 * 0 * w S.xChi1 +
+              (dCf S D 2 α S.xChi1 * 0 * iteratedDeriv 1 w S.xChi1 -
+                iteratedDeriv 1 (fun y => dCf S D 2 α y * PsiI S D j y) S.xChi1 * w S.xChi1) +
+            (dCf S D 3 α S.xChi1 * 0 * iteratedDeriv 2 w S.xChi1 -
+                iteratedDeriv 1 (fun y => dCf S D 3 α y * PsiI S D j y) S.xChi1 * iteratedDeriv 1 w S.xChi1 +
+              iteratedDeriv 2 (fun y => dCf S D 3 α y * PsiI S D j y) S.xChi1 * w S.xChi1) +
+          (dCf S D 4 α S.xChi1 * 0 * iteratedDeriv 3 w S.xChi1 -
+                iteratedDeriv 1 (fun y => dCf S D 4 α y * PsiI S D j y) S.xChi1 * iteratedDeriv 2 w S.xChi1 +
+              iteratedDeriv 2 (fun y => dCf S D 4 α y * PsiI S D j y) S.xChi1 * iteratedDeriv 1 w S.xChi1 -
+            iteratedDeriv 3 (fun y => dCf S D 4 α y * PsiI S D j y) S.xChi1 * w S.xChi1) +
+        0 * D4f S D α S.xChi1 (w S.xChi1) (deriv w S.xChi1) * iteratedDeriv 3 w S.xChi1 +
+      (0 * iteratedDeriv 2 w S.xChi1 + 0 * (iteratedDeriv 2 w S.xChi1 ^ 2 / 2)) =
+    0
+CWFlow/Hairclip/ModM/NlPairBdry.lean:275:33: warning: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [iteratedDeriv_zero] at b1 b2 b3 b4 b21 b31 b32 b41 b42 b43
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.ModM.Rfl_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairBdry.lean:283:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.Rfl_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.Rfl_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.ModM.Rfl_end' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/ModM/NlPairBdry.lean:286:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.ModM.Rfl_end' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.ModM.Rfl_end' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/ModM/NlPairBdry.lean: rc=1 killed=False time=20s lowest_commit=14220MB

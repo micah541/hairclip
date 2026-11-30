@@ -1,0 +1,84 @@
+# lint: CWFlow.Hairclip.ShrinkerSanity	4136 modules	2876 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 CWFlow=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+# 2026-11-24T18:49:45-08:00 compile CWFlow/Hairclip/ShrinkerSanity.lean sha256=d2c4ef8d358ba2ea7d6395c05a37e3327883c81fecfc974061e589a6f9851f50
+CWFlow/Hairclip/ShrinkerSanity.lean:34:85: error: unsolved goals
+x : ℝ
+⊢ -((deriv Complex.ofReal x).im * (deriv (deriv Complex.ofReal) x).re) +
+        (deriv Complex.ofReal x).re * (deriv (deriv Complex.ofReal) x).im =
+      0 ∨
+    deriv Complex.ofReal x = 0
+CWFlow/Hairclip/ShrinkerSanity.lean:36:14: warning: This simp argument is unused:
+  line_deriv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [curv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ShrinkerSanity.lean:42:19: error: unsolved goals
+x : ℝ
+⊢ ‖deriv Complex.ofReal x‖ = 1
+CWFlow/Hairclip/ShrinkerSanity.lean:44:17: error: unsolved goals
+⊢ deriv Complex.ofReal 0 = 1
+CWFlow/Hairclip/ShrinkerSanity.lean:45:22: error: unsolved goals
+x : ℝ
+⊢ deriv (deriv (curv fun y => -(Complex.I * ↑y))) x = -(4⁻¹ * ((deriv Complex.ofReal x).im * x))
+CWFlow/Hairclip/ShrinkerSanity.lean:50:75: error: unsolved goals
+x : ℝ
+⊢ (deriv Complex.ofReal x).re * x - x = 0
+CWFlow/Hairclip/ShrinkerSanity.lean:42:28: warning: This simp argument is unused:
+  line_deriv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ShrinkerSanity.lean:44:26: warning: This simp argument is unused:
+  line_deriv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ShrinkerSanity.lean:46:10: warning: This simp argument is unused:
+  line_curv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [line_deriv, Complex.inner]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ShrinkerSanity.lean:46:21: warning: This simp argument is unused:
+  line_deriv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [line_curv, Complex.inner]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ShrinkerSanity.lean:52:12: warning: This simp argument is unused:
+  line_deriv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.inner]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ShrinkerSanity.lean:61:57: error: unsolved goals
+x : ℝ
+⊢ curv (fun y => -(Complex.I * ↑y)) x = 0
+CWFlow/Hairclip/ShrinkerSanity.lean:62:20: warning: declaration uses `sorry`
+CWFlow/Hairclip/ShrinkerSanity.lean:62:34: warning: This simp argument is unused:
+  line_curv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Shrinker.k, lineShrinker]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ShrinkerSanity.lean:79:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  derivWithin (fun x => x) (Icc (-XS) XS) x
+in the target expression
+  derivWithin id (Icc (-XS) XS) x ≠ 0
+
+case refine_1
+x : ℝ
+hx : x ∈ Icc (-XS) XS
+⊢ derivWithin id (Icc (-XS) XS) x ≠ 0
+
+== CWFlow/Hairclip/ShrinkerSanity.lean: rc=1 killed=False time=20s lowest_commit=2276MB
+# end 2026-11-24T18:50:05-08:00 source sha256 at end=d2c4ef8d358ba2ea7d6395c05a37e3327883c81fecfc974061e589a6f9851f50

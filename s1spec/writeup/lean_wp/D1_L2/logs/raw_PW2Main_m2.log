@@ -1,0 +1,232 @@
+== 2026-11-28T08:05:06-08:00 SAD1/PW2Main.lean run m2
+sha256 start 7615e9b7b01d141c128a653194aa1681738e8fa86c1b8b3e9807d5428a4247dd
+CWFlow.Hairclip.SAD1.PW2Main	4239 modules	2962 MB total	mathlib=1656 core=1062 CWFlow=91 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/SAD1/PW2Main.lean:292:12: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+YC3C YC3S YC3O A2C A2R A2S A2M A2O UuC UuR UuS UuM UuO fw1 fw2 of1 of2 : ℝ
+LY2 LY3 LU LS2 LS3 LSU : ℝ → ℝ
+hN : NumD1.NumD1
+hN2 : NumD1L2.NumD1L2
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+hL4 : L4Spec2 LY2 LY3 LU fw1 of1
+hS33 : S33Spec LS2 LS3 LSU fw2 of2
+hLi1 : IntervalIntegrable (fL2 LY2 LY3 LU B τ' τ) volume lo hi
+hLi2 : IntervalIntegrable (fL2 LS2 LS3 LSU B τ' τ) volume lo hi
+hR : Reg2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) YC3C YC3S YC3O A2C A2R A2S A2M A2O UuC UuR UuS UuM UuO
+L : ∀ {a b : ℝ}, 0 < a → a ≤ b → log a ≤ log b
+eCL :
+  ∫ (s : ℝ) in lo..hi, Th s * (W2f s * |zJ B τ' τ 2 s| ^ 3 + W3f s * (zJ B τ' τ 2 s ^ 2 * |zJ B τ' τ 3 s|)) =
+    ∫ (s : ℝ) in lo..hi, fCL B τ' τ s
+eCS : ∫ (s : ℝ) in lo..hi, Th s * (Wsf s * (|zJ B τ' τ 2 s| * zJ B τ' τ 3 s ^ 2)) = ∫ (s : ℝ) in lo..hi, fCS B τ' τ s
+e1 :
+  ∫ (s : ℝ) in lo..hi, Th s * (LY2 s * zJ B τ' τ 2 s ^ 2 + LY3 s * zJ B τ' τ 3 s ^ 2 + LU s * zJ B τ' τ 4 s ^ 2) =
+    ∫ (s : ℝ) in lo..hi, fL2 LY2 LY3 LU B τ' τ s
+e2 :
+  ∫ (s : ℝ) in lo..hi, Th s * (LS2 s * zJ B τ' τ 2 s ^ 2 + LS3 s * zJ B τ' τ 3 s ^ 2 + LSU s * zJ B τ' τ 4 s ^ 2) =
+    ∫ (s : ℝ) in lo..hi, fL2 LS2 LS3 LSU B τ' τ s
+hl4 :
+  (((((((∫ (s : ℝ) in lo..l28, fCL B τ' τ s) + ∫ (s : ℝ) in l28..log 40, fCL B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, fCL B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, fCL B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, fCL B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, fCL B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, fCL B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, fCL B τ' τ s ≤
+    ((∫ (s : ℝ) in lo..hi, fL2 LY2 LY3 LU B τ' τ s) +
+        fw1 * ∫ (s : ℝ) in lo..l28, NumD1.epsOmY (rexp s) * zJ B τ' τ 2 s ^ 2) +
+      of1 * N2 2
+hs33 :
+  (((((((∫ (s : ℝ) in lo..l28, fCS B τ' τ s) + ∫ (s : ℝ) in l28..log 40, fCS B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, fCS B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, fCS B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, fCS B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, fCS B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, fCS B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, fCS B τ' τ s ≤
+    (((∫ (s : ℝ) in lo..hi, fL2 LS2 LS3 LSU B τ' τ s) +
+          Asm2.W33 * 15.835312516429 / 3 * ∫ (s : ℝ) in lo..l28, NumD1.epsOmY (rexp s) * |zJ B τ' τ 2 s| ^ 3) +
+        fw2 * ∫ (s : ℝ) in lo..l28, NumD1.epsOmY (rexp s) * zJ B τ' τ 2 s ^ 2) +
+      of2 * N2 2
+hLi : IntervalIntegrable (fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ) volume lo hi
+eS :
+  (∫ (s : ℝ) in lo..hi, fL2 LY2 LY3 LU B τ' τ s) + ∫ (s : ℝ) in lo..hi, fL2 LS2 LS3 LSU B τ' τ s =
+    ∫ (s : ℝ) in lo..hi, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s
+sL :
+  ∫ (s : ℝ) in lo..hi, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s =
+    (((((((∫ (s : ℝ) in lo..l28, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+                  ∫ (s : ℝ) in l28..log 40, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s
+LI :
+  ∀ {a b : ℝ},
+    14 ≤ a →
+      a ≤ b → b ≤ 700 → IntervalIntegrable (fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ) volume (log a) (log b)
+Yp :
+  ∀ {a b YC3 A2 Uk : ℝ},
+    14 ≤ a →
+      a ≤ b →
+        b ≤ 700 →
+          (∀ s ∈ Ioo (log a) (log b), tL2 LY2 LS2 s ≤ A2 ∧ YC3 + tL2 LY3 LS3 s ≤ YL s ∧ tL2 LU LSU s ≤ Uk) →
+            (YC3 * ∫ (s : ℝ) in log a..log b, fT B τ' τ 3 s) +
+                ∫ (s : ℝ) in log a..log b, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s ≤
+              ((∫ (s : ℝ) in log a..log b, fY2 B τ' τ s) + A2 * ∫ (s : ℝ) in log a..log b, fT B τ' τ 2 s) +
+                Uk * ∫ (s : ℝ) in log a..log b, fT B τ' τ 4 s
+a✝¹ b✝ a'✝ b'✝ : ℝ
+ha : 0 < a✝¹
+hb : 0 < b'✝
+h1 : a'✝ ≤ a✝¹
+h2 : b✝ ≤ b'✝
+s : ℝ
+hs : s ∈ Ioo (log a✝¹) (log b✝)
+a✝ : a'✝ ≤ 0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW2Main.lean:292:62: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+YC3C YC3S YC3O A2C A2R A2S A2M A2O UuC UuR UuS UuM UuO fw1 fw2 of1 of2 : ℝ
+LY2 LY3 LU LS2 LS3 LSU : ℝ → ℝ
+hN : NumD1.NumD1
+hN2 : NumD1L2.NumD1L2
+h : SAHypT S D B τ' N2
+hlt : B.τ₁ < τ'
+τ : ℝ
+hτ : τ ∈ Icc B.τ₁ τ'
+hL4 : L4Spec2 LY2 LY3 LU fw1 of1
+hS33 : S33Spec LS2 LS3 LSU fw2 of2
+hLi1 : IntervalIntegrable (fL2 LY2 LY3 LU B τ' τ) volume lo hi
+hLi2 : IntervalIntegrable (fL2 LS2 LS3 LSU B τ' τ) volume lo hi
+hR : Reg2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) YC3C YC3S YC3O A2C A2R A2S A2M A2O UuC UuR UuS UuM UuO
+L : ∀ {a b : ℝ}, 0 < a → a ≤ b → log a ≤ log b
+eCL :
+  ∫ (s : ℝ) in lo..hi, Th s * (W2f s * |zJ B τ' τ 2 s| ^ 3 + W3f s * (zJ B τ' τ 2 s ^ 2 * |zJ B τ' τ 3 s|)) =
+    ∫ (s : ℝ) in lo..hi, fCL B τ' τ s
+eCS : ∫ (s : ℝ) in lo..hi, Th s * (Wsf s * (|zJ B τ' τ 2 s| * zJ B τ' τ 3 s ^ 2)) = ∫ (s : ℝ) in lo..hi, fCS B τ' τ s
+e1 :
+  ∫ (s : ℝ) in lo..hi, Th s * (LY2 s * zJ B τ' τ 2 s ^ 2 + LY3 s * zJ B τ' τ 3 s ^ 2 + LU s * zJ B τ' τ 4 s ^ 2) =
+    ∫ (s : ℝ) in lo..hi, fL2 LY2 LY3 LU B τ' τ s
+e2 :
+  ∫ (s : ℝ) in lo..hi, Th s * (LS2 s * zJ B τ' τ 2 s ^ 2 + LS3 s * zJ B τ' τ 3 s ^ 2 + LSU s * zJ B τ' τ 4 s ^ 2) =
+    ∫ (s : ℝ) in lo..hi, fL2 LS2 LS3 LSU B τ' τ s
+hl4 :
+  (((((((∫ (s : ℝ) in lo..l28, fCL B τ' τ s) + ∫ (s : ℝ) in l28..log 40, fCL B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, fCL B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, fCL B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, fCL B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, fCL B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, fCL B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, fCL B τ' τ s ≤
+    ((∫ (s : ℝ) in lo..hi, fL2 LY2 LY3 LU B τ' τ s) +
+        fw1 * ∫ (s : ℝ) in lo..l28, NumD1.epsOmY (rexp s) * zJ B τ' τ 2 s ^ 2) +
+      of1 * N2 2
+hs33 :
+  (((((((∫ (s : ℝ) in lo..l28, fCS B τ' τ s) + ∫ (s : ℝ) in l28..log 40, fCS B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, fCS B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, fCS B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, fCS B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, fCS B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, fCS B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, fCS B τ' τ s ≤
+    (((∫ (s : ℝ) in lo..hi, fL2 LS2 LS3 LSU B τ' τ s) +
+          Asm2.W33 * 15.835312516429 / 3 * ∫ (s : ℝ) in lo..l28, NumD1.epsOmY (rexp s) * |zJ B τ' τ 2 s| ^ 3) +
+        fw2 * ∫ (s : ℝ) in lo..l28, NumD1.epsOmY (rexp s) * zJ B τ' τ 2 s ^ 2) +
+      of2 * N2 2
+hLi : IntervalIntegrable (fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ) volume lo hi
+eS :
+  (∫ (s : ℝ) in lo..hi, fL2 LY2 LY3 LU B τ' τ s) + ∫ (s : ℝ) in lo..hi, fL2 LS2 LS3 LSU B τ' τ s =
+    ∫ (s : ℝ) in lo..hi, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s
+sL :
+  ∫ (s : ℝ) in lo..hi, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s =
+    (((((((∫ (s : ℝ) in lo..l28, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+                  ∫ (s : ℝ) in l28..log 40, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+                ∫ (s : ℝ) in log 40..log 50, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+              ∫ (s : ℝ) in log 50..log 60, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+            ∫ (s : ℝ) in log 60..log 175, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+          ∫ (s : ℝ) in log 175..log 250, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+        ∫ (s : ℝ) in log 250..l350, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s) +
+      ∫ (s : ℝ) in l350..hi, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s
+LI :
+  ∀ {a b : ℝ},
+    14 ≤ a →
+      a ≤ b → b ≤ 700 → IntervalIntegrable (fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ) volume (log a) (log b)
+Yp :
+  ∀ {a b YC3 A2 Uk : ℝ},
+    14 ≤ a →
+      a ≤ b →
+        b ≤ 700 →
+          (∀ s ∈ Ioo (log a) (log b), tL2 LY2 LS2 s ≤ A2 ∧ YC3 + tL2 LY3 LS3 s ≤ YL s ∧ tL2 LU LSU s ≤ Uk) →
+            (YC3 * ∫ (s : ℝ) in log a..log b, fT B τ' τ 3 s) +
+                ∫ (s : ℝ) in log a..log b, fL2 (tL2 LY2 LS2) (tL2 LY3 LS3) (tL2 LU LSU) B τ' τ s ≤
+              ((∫ (s : ℝ) in log a..log b, fY2 B τ' τ s) + A2 * ∫ (s : ℝ) in log a..log b, fT B τ' τ 2 s) +
+                Uk * ∫ (s : ℝ) in log a..log b, fT B τ' τ 4 s
+a✝¹ b✝ a'✝ b'✝ : ℝ
+ha : 0 < a✝¹
+hb : 0 < b'✝
+h1 : a'✝ ≤ a✝¹
+h2 : b✝ ≤ b'✝
+s : ℝ
+hs : s ∈ Ioo (log a✝¹) (log b✝)
+a✝ : b✝ ≤ 0
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/PW2Main.lean:324:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.Step3.SA.D1.PW2.M.g_L2`:
+  hN
+  hN2
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hN hN2 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CWFlow.Hairclip.Step3.SA.D1.PW2.M.g_Y2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Main.lean:341:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.g_Y2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.g_Y2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2Main.lean: rc=1 killed=False time=25s lowest_commit=14121MB
+rc=0
+sha256 end 7615e9b7b01d141c128a653194aa1681738e8fa86c1b8b3e9807d5428a4247dd

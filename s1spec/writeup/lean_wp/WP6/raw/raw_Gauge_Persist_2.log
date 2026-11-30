@@ -1,0 +1,126 @@
+# 2026-11-24T19:19:45-08:00 compile CWFlow/Hairclip/Gauge/Persist.lean sha256=e6216b8edb96aa521fc815067b33047dc33d4ad8a49e1fa78e0997a96ef043b8
+# lint: CWFlow.Hairclip.Gauge.Persist	4142 modules	2878 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 CWFlow=9 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/Gauge/Persist.lean:127:6: error: unsolved goals
+case hFu
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+C : Cyl
+ta tb a b : ℝ
+hγ : IsCDF I γ
+hsub : Icc ta tb ⊆ I
+htab : ta ≤ tb
+h0 : GraphArc γ C ta ta (fun x => a) fun x => b
+hsl :
+  ∀ s ∈ Icc ta tb,
+    ∀ (um up : ℝ → ℝ),
+      GraphArc γ C ta s um up →
+        um ta = a →
+          up ta = b →
+            ∀ τ ∈ Icc 0 ((s - ta) / C.L ^ 4), ∀ x ∈ Icc (-C.X) C.X, |LemmaO.dx C.X (graphFn γ C ta um up) 1 τ x| ≤ 1 / 4
+F : ℝ × ℝ → ℝ := xiOf C γ
+hFdef : F = xiOf C γ
+hV : IsOpen (I ×ˢ univ)
+hF : ContDiffOn ℝ ∞ F (I ×ˢ univ)
+hL : 0 < C.L
+hL4 : 0 < C.L ^ 4
+htaI : ta ∈ Icc ta ta
+hcont0 : ContinuousOn (fun u => pθ F (ta, u)) (Icc a b)
+u₀ : ℝ
+hu₀ : u₀ ∈ Icc a b
+hmin0 : IsMinOn (fun u => pθ F (ta, u)) (Icc a b) u₀
+hc0 : 0 < pθ F (ta, u₀)
+m₀ : ℝ
+hm₀ : m₀ > 0
+hspeed : ∀ t ∈ Icc ta tb, ∀ (u : ℝ), m₀ ≤ ‖pθ γ (t, u)‖
+c : ℝ := min (m₀ / 2) (pθ F (ta, u₀))
+hc : c = min (m₀ / 2) (pθ F (ta, u₀))
+hcpos : 0 < c
+s : ℝ
+hs : s ∈ Icc ta tb
+um up : ℝ → ℝ
+hJ : MonoArc F (-(C.X * C.L)) (C.X * C.L) ta s um up
+hma : um ta = a
+hpa : up ta = b
+u : ℝ
+hu : u ∈ Icc (um s) (up s)
+hslt : ta < s
+hsubs : Icc ta s ⊆ I
+hsI : s ∈ Icc ta s
+τ : ℝ := (s - ta) / C.L ^ 4
+hτdef : τ = (s - ta) / C.L ^ 4
+hτs : ta + C.L ^ 4 * τ = s
+hτ : τ ∈ Icc 0 ((s - ta) / C.L ^ 4)
+x : ℝ := C.xi (γ (s, u)) / C.L
+hxdef : x = C.xi (γ (s, u)) / C.L
+hFu : F (s, u) ∈ Icc (-(C.X * C.L)) (C.X * C.L)
+hx : x ∈ Icc (-C.X) C.X
+hM : MonoArc (stdXi γ C ta) (-C.X) C.X 0 ((s - ta) / C.L ^ 4) (stdEnd C ta um) (stdEnd C ta up)
+⊢ xiOf C γ (s, u) / C.L = x
+CWFlow/Hairclip/Gauge/Persist.lean:135:78: error: unsolved goals
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+C : Cyl
+ta tb a b : ℝ
+hγ : IsCDF I γ
+hsub : Icc ta tb ⊆ I
+htab : ta ≤ tb
+h0 : GraphArc γ C ta ta (fun x => a) fun x => b
+hsl :
+  ∀ s ∈ Icc ta tb,
+    ∀ (um up : ℝ → ℝ),
+      GraphArc γ C ta s um up →
+        um ta = a →
+          up ta = b →
+            ∀ τ ∈ Icc 0 ((s - ta) / C.L ^ 4), ∀ x ∈ Icc (-C.X) C.X, |LemmaO.dx C.X (graphFn γ C ta um up) 1 τ x| ≤ 1 / 4
+F : ℝ × ℝ → ℝ := xiOf C γ
+hFdef : F = xiOf C γ
+hV : IsOpen (I ×ˢ univ)
+hF : ContDiffOn ℝ ∞ F (I ×ˢ univ)
+hL : 0 < C.L
+hL4 : 0 < C.L ^ 4
+htaI : ta ∈ Icc ta ta
+hcont0 : ContinuousOn (fun u => pθ F (ta, u)) (Icc a b)
+u₀ : ℝ
+hu₀ : u₀ ∈ Icc a b
+hmin0 : IsMinOn (fun u => pθ F (ta, u)) (Icc a b) u₀
+hc0 : 0 < pθ F (ta, u₀)
+m₀ : ℝ
+hm₀ : m₀ > 0
+hspeed : ∀ t ∈ Icc ta tb, ∀ (u : ℝ), m₀ ≤ ‖pθ γ (t, u)‖
+c : ℝ := min (m₀ / 2) (pθ F (ta, u₀))
+hc : c = min (m₀ / 2) (pθ F (ta, u₀))
+hcpos : 0 < c
+s : ℝ
+hs : s ∈ Icc ta tb
+um up : ℝ → ℝ
+hJ : MonoArc F (-(C.X * C.L)) (C.X * C.L) ta s um up
+hma : um ta = a
+hpa : up ta = b
+u : ℝ
+hu : u ∈ Icc (um s) (up s)
+hslt : ta < s
+hsubs : Icc ta s ⊆ I
+hsI : s ∈ Icc ta s
+τ : ℝ := (s - ta) / C.L ^ 4
+hτdef : τ = (s - ta) / C.L ^ 4
+hτs : ta + C.L ^ 4 * τ = s
+hτ : τ ∈ Icc 0 ((s - ta) / C.L ^ 4)
+x : ℝ := C.xi (γ (s, u)) / C.L
+hxdef : x = C.xi (γ (s, u)) / C.L
+hFu : F (s, u) ∈ Icc (-(C.X * C.L)) (C.X * C.L)
+hx : x ∈ Icc (-C.X) C.X
+hM : MonoArc (stdXi γ C ta) (-C.X) C.X 0 ((s - ta) / C.L ^ 4) (stdEnd C ta um) (stdEnd C ta up)
+hpar : stdParam γ C ta um up (τ, x) = u
+hslope : |(pθ γ (s, u) * ((starRingEnd ℂ) C.e / ↑C.L)).im / (pθ γ (s, u) * ((starRingEnd ℂ) C.e / ↑C.L)).re| ≤ 1 / 4
+w : ℂ := pθ γ (s, u) * (starRingEnd ℂ) C.e
+hw : w = pθ γ (s, u) * (starRingEnd ℂ) C.e
+hwF : w.re = pθ F (s, u)
+hwpos : 0 < w.re
+⊢ (pθ γ (s, u) * (starRingEnd ℂ) C.e).im * w.re / (pθ γ (s, u) * (starRingEnd ℂ) C.e).re = w.im
+
+== CWFlow/Hairclip/Gauge/Persist.lean: rc=1 killed=False time=25s lowest_commit=2183MB
+# end 2026-11-24T19:21:10-08:00 source sha256 at end=e6216b8edb96aa521fc815067b33047dc33d4ad8a49e1fa78e0997a96ef043b8

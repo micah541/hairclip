@@ -1,0 +1,204 @@
+def CWFlow.Hairclip.Cells.cells_B1_statement : Table → Prop :=
+fun T =>
+  ((T.tableCheck = true) →
+    (∀ (totS : Rhs),
+      ((CellsCert totS T) →
+        ((JointScaling totS) →
+          (∀ (τ₁ σ s Cp Sp : ℝ) (tr : Traj),
+            ((TrajHyp T totS τ₁ σ s Cp Sp tr) →
+              (∀ τ ∈ (Icc τ₁ σ), ((|(tr.al τ)| ≤ (T.abar τ₁ τ)) ∧ ((tr.Λ τ) ≤ ((T.Lbar τ₁ τ) + (2 * Cp)))))))))))
+def CWFlow.Hairclip.Cells.tail_statement : Prop :=
+∀ (totS : Rhs) (F0 twoC : ℝ) (ac : AlphaEq) (tl : Tail) (τt σ : ℝ) (Λ Y g : (ℝ → ℝ)) (x : (ℝ → VState)),
+  ((ac.nonnegB = true) →
+    ((AnchorBound totS tl) →
+      ((JointScaling totS) →
+        ((τt ≤ σ) →
+          ((0 ≤ F0) →
+            ((0 ≤ twoC) →
+              ((0 < ↑tl.rho) →
+                ((↑tl.rho ≤ (-↑tl.Us)) →
+                  ((↑tl.rho < (2 * ↑ac.lamtAbs)) →
+                    (((2 * F0) ≤ (↑tl.rho * ↑tl.LF)) →
+                      ((0 < ↑tl.LF) →
+                        ((↑tl.LF ≤ ↑tl.N) →
+                          ((↑tl.lo ≤ ↑tl.N) →
+                            (((↑tl.N * (↑tl.LF + twoC)) < (↑tl.hi * ↑tl.LF)) →
+                              ((0 < ↑tl.kappa) →
+                                ((0 ≤ ↑tl.astar) →
+                                  ((((↑tl.kappa ^ 2) * ↑tl.N) ≤ (↑tl.astar ^ 2)) →
+                                    ((∀ l ∈ (Icc ↑tl.LF ↑tl.N),
+                                        ((ac.beta (↑tl.kappa * √l) (l + twoC)) <
+                                          ((↑ac.lamtAbs - (↑tl.rho / 2)) * (↑tl.kappa * √l)))) →
+                                      ((ContinuousOn Λ (Icc τt σ)) →
+                                        ((ContinuousOn Y (Icc τt σ)) →
+                                          ((ContinuousOn g (Icc τt σ)) →
+                                            ((∀ t ∈ (Icc τt σ),
+                                                (((Y t) ≤ (Λ t)) ∧
+                                                  (((Λ t) ≤ ((Y t) + twoC)) ∧
+                                                    (((lyap (x t)) = (Λ t)) ∧ ((x t).Nonneg ∧ (0 ≤ (g t))))))) →
+                                              ((IntervalIntegrable (fun u => (totS (g u) (x u))) volume τt σ) →
+                                                ((∀ (t' t : ℝ),
+                                                    ((τt ≤ t') →
+                                                      ((t' ≤ t) →
+                                                        ((t ≤ σ) →
+                                                          (((Y t) - (Y t')) ≤
+                                                            (2 * (∫ (u : ℝ) in t'..t, ((totS (g u) (x u)) + F0)))))))) →
+                                                  ((∀ t ∈ (Ico τt σ),
+                                                      ((0 < (g t)) →
+                                                        (∃ d,
+                                                          ((HasDerivWithinAt g d (Ici t) t) ∧
+                                                            (d ≤
+                                                              (((-↑ac.lamtAbs) * (g t)) + (ac.beta (g t) (Λ t)))))))) →
+                                                    (((Y τt) ≤ ↑tl.N) →
+                                                      (((g τt) ≤ (↑tl.kappa * √↑tl.N)) →
+                                                        (∀ t ∈ (Icc τt σ),
+                                                          (((Y t) ≤ (ellTail (↑tl.LF) (↑tl.N) (↑tl.rho) τt t)) ∧
+                                                            ((g t) ≤
+                                                              (↑tl.kappa *
+                                                                √(ellTail (↑tl.LF) (↑tl.N) (↑tl.rho) τt
+                                                                    t))))))))))))))))))))))))))))))))
+def CWFlow.Hairclip.Cells.march_step_statement : Prop :=
+∀ (totS : Rhs) (F0 twoC : ℝ) (ac : AlphaEq) (c : Cell) (t₀ D rp au bb cc L0 a0 : ℝ) (Λ Y g : (ℝ → ℝ))
+  (x : (ℝ → VState)),
+  ((ac.nonnegB = true) →
+    ((MarchCellBound totS F0 c) →
+      ((0 < D) →
+        ((0 ≤ twoC) →
+          ((∀ t ∈ (Icc t₀ (t₀ + D)),
+              ((↑c.lo ≤ (L0 * (rexp ((2 * rp) * (t - t₀))))) ∧
+                (((L0 * (rexp ((2 * rp) * (t - t₀)))) + twoC) < ↑c.hi))) →
+            ((↑c.U < rp) →
+              ((((max (↑c.U) 0) * twoC) < ((rp - ↑c.U) * ↑c.lo)) →
+                ((0 ≤ a0) →
+                  (((max a0 cc) ≤ au) →
+                    ((au ≤ ↑c.aup) →
+                      (((ac.beta au ↑c.hi) < bb) →
+                        ((bb ≤ (↑ac.lamtAbs * cc)) →
+                          ((ContinuousOn Λ (Icc t₀ (t₀ + D))) →
+                            ((ContinuousOn Y (Icc t₀ (t₀ + D))) →
+                              ((ContinuousOn g (Icc t₀ (t₀ + D))) →
+                                ((∀ t ∈ (Icc t₀ (t₀ + D)),
+                                    (((Y t) ≤ (Λ t)) ∧
+                                      (((Λ t) ≤ ((Y t) + twoC)) ∧
+                                        (((lyap (x t)) = (Λ t)) ∧ ((x t).Nonneg ∧ (0 ≤ (g t))))))) →
+                                  ((IntervalIntegrable (fun u => (totS (g u) (x u))) volume t₀ (t₀ + D)) →
+                                    ((∀ (t' t : ℝ),
+                                        ((t₀ ≤ t') →
+                                          ((t' ≤ t) →
+                                            ((t ≤ (t₀ + D)) →
+                                              (((Y t) - (Y t')) ≤
+                                                (2 * (∫ (u : ℝ) in t'..t, ((totS (g u) (x u)) + F0)))))))) →
+                                      ((∀ t ∈ (Ico t₀ (t₀ + D)),
+                                          ((0 < (g t)) →
+                                            (∃ d,
+                                              ((HasDerivWithinAt g d (Ici t) t) ∧
+                                                (d ≤ (((-↑ac.lamtAbs) * (g t)) + (ac.beta (g t) (Λ t)))))))) →
+                                        (((Y t₀) ≤ L0) →
+                                          (((g t₀) ≤ a0) →
+                                            (∀ t ∈ (Icc t₀ (t₀ + D)),
+                                              (((Y t) ≤ (L0 * (rexp ((2 * rp) * (t - t₀))))) ∧
+                                                ((g t) ≤
+                                                  (cc +
+                                                    ((a0 - cc) *
+                                                      (rexp ((-↑ac.lamtAbs) * (t - t₀)))))))))))))))))))))))))))))
+def CWFlow.Hairclip.Cells.reflected_integral_statement : Prop :=
+∀ (φ : (ℝ → ℝ)) (s Cp Sp τ₁ τ' : ℝ),
+  ((τ₁ ≤ τ') →
+    ((Sp ≤ s) →
+      ((∀ τ ∈ (Icc τ₁ τ'), (0 ≤ (φ τ))) →
+        ((IntervalIntegrable φ volume τ₁ τ') →
+          ((∀ (σ τ : ℝ), ((τ₁ ≤ σ) → ((σ ≤ τ) → ((τ ≤ τ') → ((∫ (u : ℝ) in σ..τ, (φ u)) ≤ (Cp + (Sp * (τ - σ)))))))) →
+            (((reflZ φ s τ₁ τ₁) = 0) ∧
+              ((∀ τ ∈ (Icc τ₁ τ'), ((0 ≤ (reflZ φ s τ₁ τ)) ∧ ((reflZ φ s τ₁ τ) ≤ (2 * Cp)))) ∧
+                ((ContinuousOn (reflZ φ s τ₁) (Icc τ₁ τ')) ∧
+                  (∀ (t₀ t : ℝ),
+                    ((τ₁ ≤ t₀) →
+                      ((t₀ ≤ t) →
+                        ((t ≤ τ') →
+                          ((2 * (∫ (u : ℝ) in t₀..t, ((φ u) - s))) ≤ ((reflZ φ s τ₁ t) - (reflZ φ s τ₁ t₀)))))))))))))))
+def CWFlow.Hairclip.Cells.reflected_Y_statement : Prop :=
+∀ (Λ G φ : (ℝ → ℝ)) (s Cp Sp τ₁ τ' : ℝ),
+  ((τ₁ ≤ τ') →
+    ((Sp ≤ s) →
+      ((∀ τ ∈ (Icc τ₁ τ'), (0 ≤ (φ τ))) →
+        ((IntervalIntegrable φ volume τ₁ τ') →
+          ((∀ (σ τ : ℝ), ((τ₁ ≤ σ) → ((σ ≤ τ) → ((τ ≤ τ') → ((∫ (u : ℝ) in σ..τ, (φ u)) ≤ (Cp + (Sp * (τ - σ)))))))) →
+            ((ContinuousOn Λ (Icc τ₁ τ')) →
+              ((IntervalIntegrable G volume τ₁ τ') →
+                ((∀ (t₀ t : ℝ),
+                    ((τ₁ ≤ t₀) →
+                      ((t₀ ≤ t) →
+                        ((t ≤ τ') → (((Λ t) - (Λ t₀)) ≤ (2 * (∫ (u : ℝ) in t₀..t, (((G u) - s) + (φ u))))))))) →
+                  ((ContinuousOn (fun τ => ((Λ τ) - (reflZ φ s τ₁ τ))) (Icc τ₁ τ')) ∧
+                    ((∀ τ ∈ (Icc τ₁ τ'),
+                        ((((Λ τ) - (reflZ φ s τ₁ τ)) ≤ (Λ τ)) ∧ ((Λ τ) ≤ (((Λ τ) - (reflZ φ s τ₁ τ)) + (2 * Cp))))) ∧
+                      (∀ (t₀ t : ℝ),
+                        ((τ₁ ≤ t₀) →
+                          ((t₀ ≤ t) →
+                            ((t ≤ τ') →
+                              ((((Λ t) - (reflZ φ s τ₁ t)) - ((Λ t₀) - (reflZ φ s τ₁ t₀))) ≤
+                                (2 * (∫ (u : ℝ) in t₀..t, (G u))))))))))))))))))
+structure CWFlow.Hairclip.Cells.TrajHyp (T : Table) (totS : Rhs) (τ₁ σ s Cp Sp : ℝ) (tr : Traj) : Prop
+number of parameters: 8
+fields:
+  CWFlow.Hairclip.Cells.TrajHyp.le : τ₁ ≤ σ
+  CWFlow.Hairclip.Cells.TrajHyp.lyap_eq : ∀ τ ∈ (Icc τ₁ σ), ((lyap (tr.x τ)) = (tr.Λ τ))
+  CWFlow.Hairclip.Cells.TrajHyp.x_nonneg : ∀ τ ∈ (Icc τ₁ σ), (tr.x τ).Nonneg
+  CWFlow.Hairclip.Cells.TrajHyp.Λ_cont : ContinuousOn tr.Λ (Icc τ₁ σ)
+  CWFlow.Hairclip.Cells.TrajHyp.al_cont : ContinuousOn tr.al (Icc τ₁ σ)
+  CWFlow.Hairclip.Cells.TrajHyp.G_int : IntervalIntegrable (fun τ => (totS |(tr.al τ)| (tr.x τ))) volume τ₁ σ
+  CWFlow.Hairclip.Cells.TrajHyp.φ_nonneg : ∀ τ ∈ (Icc τ₁ σ), (0 ≤ (tr.φ τ))
+  CWFlow.Hairclip.Cells.TrajHyp.φ_int : IntervalIntegrable tr.φ volume τ₁ σ
+  CWFlow.Hairclip.Cells.TrajHyp.flux_win : ∀ (σ' τ : ℝ),
+      ((τ₁ ≤ σ') → ((σ' ≤ τ) → ((τ ≤ σ) → ((∫ (u : ℝ) in σ'..τ, (tr.φ u)) ≤ (Cp + (Sp * (τ - σ')))))))
+  CWFlow.Hairclip.Cells.TrajHyp.s_pos : 0 < s
+  CWFlow.Hairclip.Cells.TrajHyp.Sp_le : Sp ≤ s
+  CWFlow.Hairclip.Cells.TrajHyp.Cp_nonneg : 0 ≤ Cp
+  CWFlow.Hairclip.Cells.TrajHyp.Cp_le : (2 * Cp) ≤ ↑T.twoC
+  CWFlow.Hairclip.Cells.TrajHyp.energy : ∀ (t₀ t : ℝ),
+      ((τ₁ ≤ t₀) →
+        ((t₀ ≤ t) →
+          ((t ≤ σ) →
+            (((tr.Λ t) - (tr.Λ t₀)) ≤
+              (2 * (∫ (u : ℝ) in t₀..t, ((((totS |(tr.al u)| (tr.x u)) + ↑T.F0) - s) + (tr.φ u))))))))
+  CWFlow.Hairclip.Cells.TrajHyp.alpha_ode : ∀ τ ∈ (Ico τ₁ σ),
+      (((tr.al τ) ≠ 0) →
+        (∃ d,
+          ((HasDerivWithinAt (fun t => |(tr.al t)|) d (Ici τ) τ) ∧
+            (d ≤ (((-↑T.ac.lamtAbs) * |(tr.al τ)|) + (T.ac.beta |(tr.al τ)| (tr.Λ τ)))))))
+  CWFlow.Hairclip.Cells.TrajHyp.init_L : (tr.Λ τ₁) ≤ ↑T.Ly1
+  CWFlow.Hairclip.Cells.TrajHyp.init_al : |(tr.al τ₁)| ≤ ↑T.alpha1
+constructor:
+  CWFlow.Hairclip.Cells.TrajHyp.mk {T : Table} {totS : Rhs} {τ₁ σ s Cp Sp : ℝ} {tr : Traj} (le : (τ₁ ≤ σ))
+    (lyap_eq : (∀ τ ∈ (Icc τ₁ σ), ((lyap (tr.x τ)) = (tr.Λ τ)))) (x_nonneg : (∀ τ ∈ (Icc τ₁ σ), (tr.x τ).Nonneg))
+    (Λ_cont : (ContinuousOn tr.Λ (Icc τ₁ σ))) (al_cont : (ContinuousOn tr.al (Icc τ₁ σ)))
+    (G_int : (IntervalIntegrable (fun τ => (totS |(tr.al τ)| (tr.x τ))) volume τ₁ σ))
+    (φ_nonneg : (∀ τ ∈ (Icc τ₁ σ), (0 ≤ (tr.φ τ)))) (φ_int : (IntervalIntegrable tr.φ volume τ₁ σ))
+    (flux_win :
+      (∀ (σ' τ : ℝ), ((τ₁ ≤ σ') → ((σ' ≤ τ) → ((τ ≤ σ) → ((∫ (u : ℝ) in σ'..τ, (tr.φ u)) ≤ (Cp + (Sp * (τ - σ')))))))))
+    (s_pos : (0 < s)) (Sp_le : (Sp ≤ s)) (Cp_nonneg : (0 ≤ Cp)) (Cp_le : ((2 * Cp) ≤ ↑T.twoC))
+    (energy :
+      (∀ (t₀ t : ℝ),
+        ((τ₁ ≤ t₀) →
+          ((t₀ ≤ t) →
+            ((t ≤ σ) →
+              (((tr.Λ t) - (tr.Λ t₀)) ≤
+                (2 * (∫ (u : ℝ) in t₀..t, ((((totS |(tr.al u)| (tr.x u)) + ↑T.F0) - s) + (tr.φ u))))))))))
+    (alpha_ode :
+      (∀ τ ∈ (Ico τ₁ σ),
+        (((tr.al τ) ≠ 0) →
+          (∃ d,
+            ((HasDerivWithinAt (fun t => |(tr.al t)|) d (Ici τ) τ) ∧
+              (d ≤ (((-↑T.ac.lamtAbs) * |(tr.al τ)|) + (T.ac.beta |(tr.al τ)| (tr.Λ τ)))))))))
+    (init_L : ((tr.Λ τ₁) ≤ ↑T.Ly1)) (init_al : (|(tr.al τ₁)| ≤ ↑T.alpha1)) : (TrajHyp T totS τ₁ σ s Cp Sp tr)
+structure CWFlow.Hairclip.Cells.CellsCert (totS : Rhs) (T : Table) : Prop
+number of parameters: 2
+fields:
+  CWFlow.Hairclip.Cells.CellsCert.march : ∀ s ∈ T.steps, (MarchCellBound totS (↑T.F0) s.cell)
+  CWFlow.Hairclip.Cells.CellsCert.anchor : AnchorBound totS T.tail
+constructor:
+  CWFlow.Hairclip.Cells.CellsCert.mk {totS : Rhs} {T : Table}
+    (march : (∀ s ∈ T.steps, (MarchCellBound totS (↑T.F0) s.cell))) (anchor : (AnchorBound totS T.tail)) :
+    (CellsCert totS T)
+
+== CWFlow/Hairclip/Cells/Statement.lean: rc=0 killed=False time=20s lowest_commit=13921MB

@@ -1,0 +1,27 @@
+# 2026-11-28T19:24:05-08:00 compile CWFlow/Hairclip/U1P/Join.lean sha256=32566ac51ee830600fc8e6c5e0994a02264ccc81e464bf9149dfe183b69829cc
+# lint: CWFlow.Hairclip.U1P.Join	4232 modules	2919 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=47 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+CWFlow/Hairclip/U1P/Join.lean:99:9: error(lean.unknownIdentifier): Unknown identifier `mMod`
+
+Note: It is not possible to treat `mMod` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/U1P/Join.lean:101:20: error(lean.unknownIdentifier): Unknown identifier `cMod`
+
+Note: It is not possible to treat `cMod` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/U1P/Join.lean:105:9: error(lean.unknownIdentifier): Unknown identifier `OMod`
+
+Note: It is not possible to treat `OMod` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+structure CWFlow.Hairclip.U1P.HandOffObl (S : Shrinker) (D : SlowData) (T : ℝ) (γ : ((ℝ × ℝ) → ℂ)) (θtip : ℝ)
+  (P₁ : P4) : Prop
+number of parameters: 6
+fields:
+  CWFlow.Hairclip.U1P.HandOffObl.t_mem : P₁.1 ∈ (Ioo 0 T)
+  CWFlow.Hairclip.U1P.HandOffObl.lam_pos : 0 < P₁.2.1
+  CWFlow.Hairclip.U1P.HandOffObl.gs : GSat S γ θtip (toFP P₁)
+  CWFlow.Hairclip.U1P.HandOffObl.det : sorry ≠ 0
+  CWFlow.Hairclip.U1P.HandOffObl.c0 : ∀ (j : (Fin 3)), (sorry = 0)
+constructor:
+  CWFlow.Hairclip.U1P.HandOffObl.mk {S : Shrinker} {D : SlowData} {T : ℝ} {γ : ((ℝ × ℝ) → ℂ)} {θtip : ℝ} {P₁ : P4}
+    (t_mem : (P₁.1 ∈ (Ioo 0 T))) (lam_pos : (0 < P₁.2.1)) (gs : (GSat S γ θtip (toFP P₁))) (det : (sorry ≠ 0))
+    (c0 : (∀ (j : (Fin 3)), (sorry = 0))) : (HandOffObl S D T γ θtip P₁)
+
+== CWFlow/Hairclip/U1P/Join.lean: rc=1 killed=False time=20s lowest_commit=14075MB
+# end 2026-11-28T19:24:25-08:00 source sha256 at end=32566ac51ee830600fc8e6c5e0994a02264ccc81e464bf9149dfe183b69829cc

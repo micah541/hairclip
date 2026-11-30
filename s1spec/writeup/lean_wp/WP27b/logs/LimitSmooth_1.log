@@ -1,0 +1,53 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/P3/LimitSmooth.lean:32:81: warning: `ENat.coe_lt_top` has been deprecated: Use `ENat.natCast_lt_top` instead
+CWFlow/Hairclip/P3/LimitSmooth.lean:45:23: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+def CWFlow.Hairclip.P3.P3_limit_exists_statement : Prop :=
+∀ (a b t0 T Sg K E : ℝ) (h : ((ℝ × ℝ) → ℝ)),
+  ((P3Hyp a b t0 T Sg K E h) →
+    (∀ (c d : ℝ),
+      ((a < c) →
+        ((c ≤ d) →
+          ((d < b) →
+            (∃ g,
+              ((∀ (j : ℕ), (TendstoUniformlyOn (fun t x => (dxk a b h j t x)) (g j) (𝓝[<] T) (Icc c d))) ∧
+                ((∀ (j : ℕ), (∀ x ∈ (Icc c d), (HasDerivAt (g j) (g (j + 1) x) x))) ∧
+                  ((ContDiffOn ℝ ∞ (g 0) (Icc c d)) ∧
+                    (∀ (j : ℕ), (∀ x ∈ (Icc c d), ((iteratedDeriv j (g 0) x) = (g j x)))))))))))))
+def CWFlow.Hairclip.P3.P3_limit_smooth_statement : Prop :=
+∀ (a b t0 T Sg K E : ℝ) (h : ((ℝ × ℝ) → ℝ)),
+  ((P3Hyp a b t0 T Sg K E h) →
+    (∀ (c d : ℝ),
+      ((a < c) →
+        ((c < d) →
+          ((d < b) →
+            (∀ (G : (ℕ → (ℝ → ℝ))),
+              ((∀ (j : ℕ), (TendstoUniformlyOn (fun t x => (dxk a b h j t x)) (G j) (𝓝[<] T) (Icc c d))) →
+                ((ContDiffOn ℝ ∞ (G 0) (Icc c d)) ∧
+                  (∀ (j : ℕ), (∀ x ∈ (Icc c d), ((iteratedDerivWithin j (G 0) (Icc c d) x) = (G j x))))))))))))
+
+== CWFlow/Hairclip/P3/LimitSmooth.lean: rc=0 killed=False time=20s lowest_commit=14750MB

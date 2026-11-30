@@ -1,0 +1,869 @@
+== 2026-11-27T08:00:02-08:00 SAD1/Asm0Time.lean run 1
+sha256 start 7bc4f3ae4d847bf5e3b67eda7b4d4b8dbdf8b8991ec4004d47e21063882809b1
+CWFlow.Hairclip.SAD1.Asm0Time	4197 modules	2915 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=46 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+CWFlow/Hairclip/SAD1/Asm0Time.lean:103:4: error: linarith failed to find a contradiction
+case refine_2
+F G : ℝ → ℝ
+a b : ℝ
+hab : a ≤ b
+hF0 : ∀ (x : ℝ), 0 ≤ F x
+hG0 : ∀ (x : ℝ), 0 ≤ G x
+hF : IntegrableOn F (Ioc a b) volume
+hG : IntegrableOn G (Ioc a b) volume
+x : ℝ
+h1 : √(F x) ^ 2 = F x
+h2 : √(G x) ^ 2 = G x
+a✝ : (F + G) x / 2 < √(F x) * √(G x)
+⊢ False
+failed
+CWFlow/Hairclip/SAD1/Asm0Time.lean:193:4: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  ρ
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:194:9: error: Tactic `unfold` failed: Local variable `convWg` has no definition
+CWFlow/Hairclip/SAD1/Asm0Time.lean:200:37: error: Function expected at
+  convBase
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  a
+
+Hint: The identifier `convBase` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:201:9: error: Tactic `unfold` failed: Local variable `convBase` has no definition
+CWFlow/Hairclip/SAD1/Asm0Time.lean:205:4: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  ρ
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:206:12: error(lean.unknownIdentifier): Unknown identifier `convK`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:207:11: error(lean.unknownIdentifier): Unknown identifier `convK`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:212:9: error: Tactic `unfold` failed: Local variable `convWg` has no definition
+CWFlow/Hairclip/SAD1/Asm0Time.lean:233:24: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  ρc
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:234:7: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  ρc
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:234:49: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  ρc
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:235:11: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  ρc
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:237:22: error: Function expected at
+  convWg
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  ρc
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:238:75: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+hG0 : 0 ≤ G 0
+hm : 0 ∈ {0, 1, 2, 4}
+σ : ℝ
+⊢ G 0 * tab 0 * VSq (B.w D σ) 0 * 3 + G 0 ^ 2 * tab 0 * VSq (B.w D σ) 0 * 3 + G 0 ^ 3 * tab 0 * VSq (B.w D σ) 0 +
+      tab 0 * VSq (B.w D σ) 0 =
+    G 0 * tab 0 * VSq (B.w D σ) 0 * 2 + G 0 * tab 0 * VSq (B.w D σ) 0 * ρc * 2 + G 0 ^ 2 * tab 0 * VSq (B.w D σ) 0 +
+          G 0 ^ 2 * tab 0 * VSq (B.w D σ) 0 * ρc +
+        tab 0 * VSq (B.w D σ) 0 +
+      tab 0 * VSq (B.w D σ) 0 * ρc
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+hG0 : 0 ≤ G 0
+hm : 0 ∈ {0, 1, 2, 4}
+σ : ℝ
+⊢ Sort ?u.129
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+hG0 : 0 ≤ G 0
+hm : 0 ∈ {0, 1, 2, 4}
+σ : ℝ
+⊢ ?m.173
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+hG0 : 0 ≤ G 0
+hm : 0 ∈ {0, 1, 2, 4}
+σ : ℝ
+⊢ ℝ
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+hG0 : 0 ≤ G 0
+hm : 0 ∈ {0, 1, 2, 4}
+σ : ℝ
+⊢ ℝ
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+hG0 : 0 ≤ G 0
+hm : 0 ∈ {0, 1, 2, 4}
+σ : ℝ
+⊢ ℝ
+CWFlow/Hairclip/SAD1/Asm0Time.lean:240:12: error: Function expected at
+  convWg
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  ρc
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:240:103: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+hG0 : 0 ≤ G 0
+hm : 0 ∈ {0, 1, 2, 4}
+eW : (fun σ => sorry) = fun σ => (1 + ρc) * ((1 + G 0) ^ 2 * tab 0) * VSq (B.w D σ) 0
+⊢ G 0 * tab 0 * Je γ 0 * 3 + G 0 ^ 2 * tab 0 * Je γ 0 * 3 + G 0 ^ 3 * tab 0 * Je γ 0 + tab 0 * Je γ 0 =
+    G 0 * tab 0 * Je γ 0 * 2 + G 0 * tab 0 * Je γ 0 * ρc * 2 + G 0 ^ 2 * tab 0 * Je γ 0 +
+          G 0 ^ 2 * tab 0 * Je γ 0 * ρc +
+        tab 0 * Je γ 0 +
+      tab 0 * Je γ 0 * ρc
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+hG0 : 0 ≤ G 0
+hm : 0 ∈ {0, 1, 2, 4}
+eW : (fun σ => sorry) = fun σ => (1 + ρc) * ((1 + G 0) ^ 2 * tab 0) * VSq (B.w D σ) 0
+⊢ Sort ?u.165
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+hG0 : 0 ≤ G 0
+hm : 0 ∈ {0, 1, 2, 4}
+eW : (fun σ => sorry) = fun σ => (1 + ρc) * ((1 + G 0) ^ 2 * tab 0) * VSq (B.w D σ) 0
+⊢ ?m.239
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+hG0 : 0 ≤ G 0
+hm : 0 ∈ {0, 1, 2, 4}
+eW : (fun σ => sorry) = fun σ => (1 + ρc) * ((1 + G 0) ^ 2 * tab 0) * VSq (B.w D σ) 0
+⊢ ℝ
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+hG0 : 0 ≤ G 0
+hm : 0 ∈ {0, 1, 2, 4}
+eW : (fun σ => sorry) = fun σ => (1 + ρc) * ((1 + G 0) ^ 2 * tab 0) * VSq (B.w D σ) 0
+⊢ ℝ
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+hG0 : 0 ≤ G 0
+hm : 0 ∈ {0, 1, 2, 4}
+eW : (fun σ => sorry) = fun σ => (1 + ρc) * ((1 + G 0) ^ 2 * tab 0) * VSq (B.w D σ) 0
+⊢ ℝ
+CWFlow/Hairclip/SAD1/Asm0Time.lean:250:24: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  ρc
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:251:7: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  ρc
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:251:49: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  ρc
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:252:11: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  ρc
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:259:6: error: Function expected at
+  convWg
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  ρc
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:259:76: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+ht1 : 0 ≤ tab 1
+hG0 : 0 ≤ G 0
+hG1 : 0 ≤ G 1
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+P : ℝ := √(1 + ρc) * ((1 + G 0) * √(tab 1))
+Q : ℝ := √(1 + ρc) * (G 1 * √(tab 0))
+hsq : √(1 + ρc) ^ 2 = 1 + ρc
+J : ℕ → ℝ
+hJ0 : 0 ≤ J 0
+hJ1 : 0 ≤ J 1
+⊢ √(1 + ρc) ^ 2 * G 0 * √(tab 1) * √(J 1) * G 1 * √(tab 0) * √(J 0) * 2 +
+              √(1 + ρc) ^ 2 * G 0 * √(tab 1) ^ 2 * √(J 1) ^ 2 * 2 +
+            √(1 + ρc) ^ 2 * G 0 ^ 2 * √(tab 1) ^ 2 * √(J 1) ^ 2 +
+          √(1 + ρc) ^ 2 * √(tab 1) * √(J 1) * G 1 * √(tab 0) * √(J 0) * 2 +
+        √(1 + ρc) ^ 2 * √(tab 1) ^ 2 * √(J 1) ^ 2 +
+      √(1 + ρc) ^ 2 * G 1 ^ 2 * √(tab 0) ^ 2 * √(J 0) ^ 2 =
+    G 0 * √(tab 1) * √(J 1) * G 1 * √(tab 0) * √(J 0) * √(√(1 + ρc) ^ 2) ^ 2 * 2 +
+              G 0 * √(tab 1) ^ 2 * √(J 1) ^ 2 * √(√(1 + ρc) ^ 2) ^ 2 * 2 +
+            G 0 ^ 2 * √(tab 1) ^ 2 * √(J 1) ^ 2 * √(√(1 + ρc) ^ 2) ^ 2 +
+          √(tab 1) * √(J 1) * G 1 * √(tab 0) * √(J 0) * √(√(1 + ρc) ^ 2) ^ 2 * 2 +
+        √(tab 1) ^ 2 * √(J 1) ^ 2 * √(√(1 + ρc) ^ 2) ^ 2 +
+      G 1 ^ 2 * √(tab 0) ^ 2 * √(J 0) ^ 2 * √(√(1 + ρc) ^ 2) ^ 2
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+ht1 : 0 ≤ tab 1
+hG0 : 0 ≤ G 0
+hG1 : 0 ≤ G 1
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+P : ℝ := ⋯
+Q : ℝ := ⋯
+hsq : √(1 + ρc) ^ 2 = 1 + ρc
+J : ℕ → ℝ
+hJ0 : 0 ≤ J 0
+hJ1 : 0 ≤ J 1
+⊢ Sort ?u.225
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+ht1 : 0 ≤ tab 1
+hG0 : 0 ≤ G 0
+hG1 : 0 ≤ G 1
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+P : ℝ := ⋯
+Q : ℝ := ⋯
+hsq : √(1 + ρc) ^ 2 = 1 + ρc
+J : ℕ → ℝ
+hJ0 : 0 ≤ J 0
+hJ1 : 0 ≤ J 1
+⊢ ?m.295
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+ht1 : 0 ≤ tab 1
+hG0 : 0 ≤ G 0
+hG1 : 0 ≤ G 1
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+P : ℝ := ⋯
+Q : ℝ := ⋯
+hsq : √(1 + ρc) ^ 2 = 1 + ρc
+J : ℕ → ℝ
+hJ0 : 0 ≤ J 0
+hJ1 : 0 ≤ J 1
+⊢ ℝ
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+ht1 : 0 ≤ tab 1
+hG0 : 0 ≤ G 0
+hG1 : 0 ≤ G 1
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+P : ℝ := ⋯
+Q : ℝ := ⋯
+hsq : √(1 + ρc) ^ 2 = 1 + ρc
+J : ℕ → ℝ
+hJ0 : 0 ≤ J 0
+hJ1 : 0 ≤ J 1
+⊢ ℝ
+
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝ : Sort u_1
+convWg : x✝
+h : SAHypT S D B τ' N2
+ρc γ ρ : ℝ
+tab G : ℕ → ℝ
+hρc : 0 ≤ 1 + ρc
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+ht0 : 0 ≤ tab 0
+ht1 : 0 ≤ tab 1
+hG0 : 0 ≤ G 0
+hG1 : 0 ≤ G 1
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+P : ℝ := ⋯
+Q : ℝ := ⋯
+hsq : √(1 + ρc) ^ 2 = 1 + ρc
+J : ℕ → ℝ
+hJ0 : 0 ≤ J 0
+hJ1 : 0 ≤ J 1
+⊢ ℝ
+CWFlow/Hairclip/SAD1/Asm0Time.lean:265:22: error: Function expected at
+  convWg
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  ρc
+CWFlow/Hairclip/SAD1/Asm0Time.lean:303:42: error: Function expected at
+  rhoT
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  c
+
+Hint: The identifier `rhoT` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:304:9: error: Tactic `unfold` failed: Local variable `rhoT` has no definition
+CWFlow/Hairclip/SAD1/Asm0Time.lean:309:60: error: Function expected at
+  convDg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT c)
+
+Hint: The identifier `convDg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:310:9: error: Tactic `unfold` failed: Local variable `convDg` has no definition
+CWFlow/Hairclip/SAD1/Asm0Time.lean:319:16: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:322:16: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:325:34: error: Function expected at
+  convDg
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convDg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:326:53: error: Function expected at
+  convDg
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convDg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:335:50: error: unsolved goals
+case succ.succ.succ.succ
+i : ℕ
+⊢ 0 ≤
+    match i + 1 + 1 + 1 + 1 with
+    | 0 => 9769186761819 / 500000000000000000000000000
+    | 1 => 11862371793419 / 10000000000000000000000
+    | 2 => 843948005907 / 15625000000000000
+    | 3 => 16394134304207 / 10000000000000
+    | x => 0
+CWFlow/Hairclip/SAD1/Asm0Time.lean:345:17: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:346:22: error: Function expected at
+  convDg
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convDg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:347:17: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:348:21: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:349:22: error: Function expected at
+  convDg
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convDg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:352:16: error: Function expected at
+  convWg
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+CWFlow/Hairclip/SAD1/Asm0Time.lean:349:69: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝¹ : Sort u_1
+convWg : x✝¹
+x✝ : Sort u_2
+convDg : x✝
+h : SAHypT S D B τ' N2
+hNS : NumD1.NumSliver
+F : ℝ → ℝ
+tab : ℕ → ℝ
+hF0 : ∀ y ∈ Icc 14 28, 0 ≤ F y
+hFc : ContinuousOn F (Icc 14 28)
+htab : ∀ y ∈ Icc 14 28, F y * y ^ (2 * ↑0 - 1) / wW (y + yShift) ≤ tab 0
+ht0 : 0 ≤ tab 0
+η γ ρ : ℝ
+hη : 0 < η
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hm : 0 ∈ {0, 1, 2, 4}
+⊢ TrBound γ (rampG B F 0) B.τ₁ τ' ((1 + η) * sorry + (1 + η⁻¹) * sorry / γ) ((1 + η) * sorry)
+    ((1 + η) * ρ * sorry + (1 + η⁻¹) * sorry)
+CWFlow/Hairclip/SAD1/Asm0Time.lean:370:17: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:371:22: error: Function expected at
+  convDg
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convDg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:372:17: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:373:21: error: Function expected at
+  convWg
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convWg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:374:22: error: Function expected at
+  convDg
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+
+Hint: The identifier `convDg` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CWFlow/Hairclip/SAD1/Asm0Time.lean:378:16: error: Function expected at
+  convWg
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  (rhoT (-S.sigmaTip))
+CWFlow/Hairclip/SAD1/Asm0Time.lean:374:69: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+x✝¹ : Sort u_1
+convWg : x✝¹
+x✝ : Sort u_2
+convDg : x✝
+h : SAHypT S D B τ' N2
+hNS : NumD1.NumSliver
+F : ℝ → ℝ
+tab : ℕ → ℝ
+hF0 : ∀ y ∈ Icc 14 28, 0 ≤ F y
+hFc : ContinuousOn F (Icc 14 28)
+htab : ∀ y ∈ Icc 14 28, ∀ m ≤ 1, F y * y ^ (2 * ↑m - 1) / wW (y + yShift) ≤ tab m
+ht0 : 0 ≤ tab 0
+ht1 : 0 ≤ tab 1
+η γ ρ : ℝ
+hη : 0 < η
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+⊢ TrBound γ (rampG B F 1) B.τ₁ τ' ((1 + η) * sorry + (1 + η⁻¹) * sorry / γ) ((1 + η) * sorry)
+    ((1 + η) * ρ * sorry + (1 + η⁻¹) * sorry)
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.int_sq_comb' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:399:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.int_sq_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.int_sq_comb' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.tr_sq2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:401:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.tr_sq2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.tr_sq2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:403:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:405:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr1' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.convW_tr1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:407:29: error(lean.unknownIdentifier): Unknown constant `ramp_tr`
+CWFlow/Hairclip/SAD1/Asm0Time.lean:407:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `ramp_tr`
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:409:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm0Time.lean:411:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr1' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm0.ramp_tr1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/Asm0Time.lean: rc=1 killed=False time=20s lowest_commit=14526MB
+rc=0
+sha256 end 7bc4f3ae4d847bf5e3b67eda7b4d4b8dbdf8b8991ec4004d47e21063882809b1

@@ -1,0 +1,31 @@
+def CWFlow.Hairclip.ModM.E02_hair_block_statement : Prop :=
+∀ (S : Shrinker) (D : SlowData) (B Bf : (Finset ℝ)) (α a b β : ℝ) (w : (ℝ → ℝ)) (P : EISup) (R : E02Sup),
+  ((E02Common S D B eiC e02C α a b β w P R) →
+    ((NumEIW S eiC) →
+      ((E02Num S D e02C) →
+        ((E0Box α w) →
+          ((H8Box α w) →
+            ((E2Box α w) →
+              ((JetBox16 w) →
+                ((ModHairNum S D B Bf) →
+                  (((pairE0 S D α a b β w) ≤
+                      (((-(neg0 e02C (normsOf S w))) + (R0p e02C eiC |α| (normsOf S w) P R)) +
+                        (forcE0 e02C eiC |α| (normsOf S w)))) ∧
+                    ((pairE2 S D α a b β w) ≤
+                      (((-(neg2 (normsOf S w))) + (R2p e02C eiC |α| (normsOf S w) P R)) +
+                        (forcE2 e02C eiC |α| (normsOf S w)))))))))))))
+structure CWFlow.Hairclip.ModM.ModHairNum (S : Shrinker) (D : SlowData) (B Bf : Finset ℝ) : Prop
+number of parameters: 4
+fields:
+  CWFlow.Hairclip.ModM.ModHairNum.num : NumMod S D modC e02C
+  CWFlow.Hairclip.ModM.ModHairNum.nl0 : NumNl0 S D modC
+  CWFlow.Hairclip.ModM.ModHairNum.f3r : F3Reg D Bf
+  CWFlow.Hairclip.ModM.ModHairNum.e0m : NumModE0 S D modC
+  CWFlow.Hairclip.ModM.ModHairNum.numT : NumEIT S D B eiC
+  CWFlow.Hairclip.ModM.ModHairNum.f3c : Continuous D.f3
+constructor:
+  CWFlow.Hairclip.ModM.ModHairNum.mk {S : Shrinker} {D : SlowData} {B Bf : Finset ℝ} (num : NumMod S D modC e02C)
+    (nl0 : NumNl0 S D modC) (f3r : F3Reg D Bf) (e0m : NumModE0 S D modC) (numT : NumEIT S D B eiC)
+    (f3c : Continuous D.f3) : ModHairNum S D B Bf
+
+== CWFlow/Hairclip/ModM/E02Block.lean: rc=0 killed=False time=20s lowest_commit=14216MB

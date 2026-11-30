@@ -1,0 +1,734 @@
+== 2026-11-28T08:23:14-08:00 SAD1/Asm2Time.lean run t1
+sha256 start cffb1f0053ac6e6d4cea30853ec555ea1776ff8cba4d133a911635e43dd3250d
+CWFlow.Hairclip.SAD1.Asm2Time	4201 modules	2919 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Asm2Time.lean:75:108: error: unsolved goals
+ρ b22 b32 b33 : ℝ
+a J G : ℕ → ℝ
+⊢ True ∨ 1 + ρ = 0
+CWFlow/Hairclip/SAD1/Asm2Time.lean:114:12: error(lean.unknownIdentifier): Unknown identifier `wl2`
+CWFlow/Hairclip/SAD1/Asm2Time.lean:115:11: error(lean.unknownIdentifier): Unknown identifier `wl2`
+CWFlow/Hairclip/SAD1/Asm2Time.lean:116:12: error(lean.unknownIdentifier): Unknown identifier `wl2`
+CWFlow/Hairclip/SAD1/Asm2Time.lean:117:11: error(lean.unknownIdentifier): Unknown identifier `wl2`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Asm2Time.lean:168:66: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+γ ρ : ℝ
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs2 : sm 2 ≤ ρ * (Jm 2 * (1 + kappaJ))
+hs4 : sm 4 ≤ ρ * (Jm 4 * (1 + kappaJ))
+hm2 : 2 ∈ {0, 1, 2, 4}
+hm4 : 4 ∈ {0, 1, 2, 4}
+t2 :
+  TrBound γ (fun σ => VSq (B.w D σ) 2) B.τ₁ τ' (Jm 2 * (1 + kappaJ) + sm 2 / γ) (Jm 2 * (1 + kappaJ) + sm 2 / γ)
+    (ρ * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+t4 :
+  TrBound γ (fun σ => VSq (B.w D σ) 4) B.τ₁ τ' (Jm 4 * (1 + kappaJ) + sm 4 / γ) (Jm 4 * (1 + kappaJ) + sm 4 / γ)
+    (ρ * (Jm 4 * (1 + kappaJ) + sm 4 / γ))
+tP :
+  TrBound γ (fun σ => √(VSq (B.w D σ) 2) * √(VSq (B.w D σ) 4)) B.τ₁ τ'
+    (√(Jm 2 * (1 + kappaJ) + sm 2 / γ) * √(Jm 4 * (1 + kappaJ) + sm 4 / γ))
+    (√(Jm 2 * (1 + kappaJ) + sm 2 / γ) * √(Jm 4 * (1 + kappaJ) + sm 4 / γ))
+    (ρ * (√(Jm 2 * (1 + kappaJ) + sm 2 / γ) * √(Jm 4 * (1 + kappaJ) + sm 4 / γ)))
+iP : IntervalIntegrable (fun x => √(VSq (B.w D x) 2) * √(VSq (B.w D x) 4)) volume B.τ₁ τ'
+tC :
+  TrBound γ (fun σ => c1W * VSq (B.w D σ) 2) B.τ₁ τ' (c1W * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+    (c1W * (Jm 2 * (1 + kappaJ) + sm 2 / γ)) (c1W * (ρ * (Jm 2 * (1 + kappaJ) + sm 2 / γ)))
+tS :
+  TrBound γ (fun τ => √(VSq (B.w D τ) 2) * √(VSq (B.w D τ) 4) + c1W * VSq (B.w D τ) 2) B.τ₁ τ'
+    (√(Jm 2 * (1 + kappaJ) + sm 2 / γ) * √(Jm 4 * (1 + kappaJ) + sm 4 / γ) + c1W * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+    (√(Jm 2 * (1 + kappaJ) + sm 2 / γ) * √(Jm 4 * (1 + kappaJ) + sm 4 / γ) + c1W * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+    (ρ * (√(Jm 2 * (1 + kappaJ) + sm 2 / γ) * √(Jm 4 * (1 + kappaJ) + sm 4 / γ)) +
+      c1W * (ρ * (Jm 2 * (1 + kappaJ) + sm 2 / γ)))
+e : Jx γ 3 = √(Je γ 2 * Je γ 4) + c1W * Je γ 2
+⊢ ρ * Jm 2 * kappaJ * c1W + ρ * Jm 2 * c1W + ρ * sm 2 * γ⁻¹ * c1W +
+      ρ * √(Jm 2 + Jm 2 * kappaJ + sm 2 * γ⁻¹) * √(kappaJ * Jm 4 + γ⁻¹ * sm 4 + Jm 4) =
+    ρ * c1W * Je γ 2 + ρ * √(Je γ 2) * √(Je γ 4)
+CWFlow/Hairclip/SAD1/Asm2Time.lean:258:4: error: Type mismatch
+  IntervalIntegrable.const_mul
+    (IntervalIntegrable.add
+      (IntervalIntegrable.add (IntervalIntegrable.const_mul i1 ?m.616)
+        (IntervalIntegrable.const_mul (IntervalIntegrable.const_mul i2 (a 2)) 3))
+      (IntervalIntegrable.const_mul i3 ?m.657))
+    5
+has type
+  IntervalIntegrable (fun x => 5 * (?m.616 * VSq (B.w D x) 1 + 3 * (a 2 * VSq (B.w D x) 2) + ?m.657 * J3f B D x)) volume
+    B.τ₁ τ'
+but is expected to have type
+  IntervalIntegrable (fun σ => 5 * (a 1 * VSq (B.w D σ) 1 + 3 * a 2 * VSq (B.w D σ) 2 + a 3 * J3f B D σ)) volume B.τ₁ τ'
+CWFlow/Hairclip/SAD1/Asm2Time.lean:266:20: error: Application type mismatch: The argument
+  s3
+has type
+  TrBound γ (fun σ => 5 * (a 1 * VSq (B.w D σ) 1 + 3 * (a 2 * VSq (B.w D σ) 2) + a 3 * J3f B D σ)) B.τ₁ τ'
+    (5 * (a 1 * (Jm 1 * (1 + kappaJ) + sm 1 / γ) + 3 * (a 2 * (Jm 2 * (1 + kappaJ) + sm 2 / γ)) + a 3 * Jx γ 3))
+    (5 * (a 1 * (Jm 1 * (1 + kappaJ) + sm 1 / γ) + 3 * (a 2 * (Jm 2 * (1 + kappaJ) + sm 2 / γ)) + a 3 * Jx γ 3))
+    (5 *
+      (a 1 * (ρ * (Jm 1 * (1 + kappaJ) + sm 1 / γ)) + 3 * (a 2 * (ρ * (Jm 2 * (1 + kappaJ) + sm 2 / γ))) +
+        a 3 * (ρ * Jx γ 3)))
+but is expected to have type
+  TrBound γ (fun σ => 5 * (a 1 * VSq (B.w D σ) 1 + 3 * a 2 * VSq (B.w D σ) 2 + a 3 * J3f B D σ)) B.τ₁ τ' ?m.836 ?m.837
+    ?m.838
+in the application
+  trB_mono s3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Asm2Time.lean:269:107: error: unsolved goals
+case refine_1
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+γ ρ : ℝ
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+hs2 : sm 2 ≤ ρ * (Jm 2 * (1 + kappaJ))
+hs4 : sm 4 ≤ ρ * (Jm 4 * (1 + kappaJ))
+a : ℕ → ℝ
+ha0 : 0 ≤ a 0
+ha1 : 0 ≤ a 1
+ha2 : 0 ≤ a 2
+ha3 : 0 ≤ a 3
+q3 q2 q1 q0 : ℝ
+h3 : 0 ≤ q3
+h2 : 0 ≤ q2
+h1 : 0 ≤ q1
+h0 : 0 ≤ q0
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+hm2 : 2 ∈ {0, 1, 2, 4}
+v0 : ∀ (σ : ℝ), Vf B D σ 0 = VSq (B.w D σ) 0
+v1 : ∀ (σ : ℝ), Vf B D σ 1 = VSq (B.w D σ) 1
+v2 : ∀ (σ : ℝ), Vf B D σ 2 = VSq (B.w D σ) 2
+v3 : ∀ (σ : ℝ), Vf B D σ 3 = J3f B D σ
+j0 : Jx γ 0 = Je γ 0
+j1 : Jx γ 1 = Je γ 1
+j2 : Jx γ 2 = Je γ 2
+i0 : IntervalIntegrable (fun σ => VSq (B.w D σ) 0) volume B.τ₁ τ'
+i1 : IntervalIntegrable (fun σ => VSq (B.w D σ) 1) volume B.τ₁ τ'
+i2 : IntervalIntegrable (fun σ => VSq (B.w D σ) 2) volume B.τ₁ τ'
+t0 :
+  TrBound γ (fun σ => VSq (B.w D σ) 0) B.τ₁ τ' (Jm 0 * (1 + kappaJ) + sm 0 / γ) (Jm 0 * (1 + kappaJ) + sm 0 / γ)
+    (ρ * (Jm 0 * (1 + kappaJ) + sm 0 / γ))
+t1 :
+  TrBound γ (fun σ => VSq (B.w D σ) 1) B.τ₁ τ' (Jm 1 * (1 + kappaJ) + sm 1 / γ) (Jm 1 * (1 + kappaJ) + sm 1 / γ)
+    (ρ * (Jm 1 * (1 + kappaJ) + sm 1 / γ))
+t2 :
+  TrBound γ (fun σ => VSq (B.w D σ) 2) B.τ₁ τ' (Jm 2 * (1 + kappaJ) + sm 2 / γ) (Jm 2 * (1 + kappaJ) + sm 2 / γ)
+    (ρ * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+i3 : IntervalIntegrable (J3f B D) volume B.τ₁ τ'
+t3 : TrBound γ (J3f B D) B.τ₁ τ' (Jx γ 3) (Jx γ 3) (ρ * Jx γ 3)
+J3n : ∀ (σ : ℝ), 0 ≤ J3f B D σ
+iX3 : IntervalIntegrable (fun σ => X3 a (Vf B D σ)) volume B.τ₁ τ'
+tX3 : TrBound γ (fun σ => X3 a (Vf B D σ)) B.τ₁ τ' (X3 a (Jx γ)) (X3 a (Jx γ)) (ρ * X3 a (Jx γ))
+iX2 : IntervalIntegrable (fun σ => X2 a (Vf B D σ)) volume B.τ₁ τ'
+s1 :
+  TrBound γ (fun τ => a 1 * VSq (B.w D τ) 1 + a 2 * VSq (B.w D τ) 2) B.τ₁ τ'
+    (a 1 * (Jm 1 * (1 + kappaJ) + sm 1 / γ) + a 2 * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+    (a 1 * (Jm 1 * (1 + kappaJ) + sm 1 / γ) + a 2 * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+    (a 1 * (ρ * (Jm 1 * (1 + kappaJ) + sm 1 / γ)) + a 2 * (ρ * (Jm 2 * (1 + kappaJ) + sm 2 / γ)))
+⊢ a 1 * Jm 1 * 2 + a 1 * Jm 1 * kappaJ * 2 + a 1 * sm 1 * γ⁻¹ * 2 + kappaJ * a 2 * Jm 2 * 2 + γ⁻¹ * a 2 * sm 2 * 2 +
+      a 2 * Jm 2 * 2 =
+    a 1 * Je γ 1 * 2 + a 2 * Je γ 2 * 2
+
+case refine_2
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+γ ρ : ℝ
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+hs2 : sm 2 ≤ ρ * (Jm 2 * (1 + kappaJ))
+hs4 : sm 4 ≤ ρ * (Jm 4 * (1 + kappaJ))
+a : ℕ → ℝ
+ha0 : 0 ≤ a 0
+ha1 : 0 ≤ a 1
+ha2 : 0 ≤ a 2
+ha3 : 0 ≤ a 3
+q3 q2 q1 q0 : ℝ
+h3 : 0 ≤ q3
+h2 : 0 ≤ q2
+h1 : 0 ≤ q1
+h0 : 0 ≤ q0
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+hm2 : 2 ∈ {0, 1, 2, 4}
+v0 : ∀ (σ : ℝ), Vf B D σ 0 = VSq (B.w D σ) 0
+v1 : ∀ (σ : ℝ), Vf B D σ 1 = VSq (B.w D σ) 1
+v2 : ∀ (σ : ℝ), Vf B D σ 2 = VSq (B.w D σ) 2
+v3 : ∀ (σ : ℝ), Vf B D σ 3 = J3f B D σ
+j0 : Jx γ 0 = Je γ 0
+j1 : Jx γ 1 = Je γ 1
+j2 : Jx γ 2 = Je γ 2
+i0 : IntervalIntegrable (fun σ => VSq (B.w D σ) 0) volume B.τ₁ τ'
+i1 : IntervalIntegrable (fun σ => VSq (B.w D σ) 1) volume B.τ₁ τ'
+i2 : IntervalIntegrable (fun σ => VSq (B.w D σ) 2) volume B.τ₁ τ'
+t0 :
+  TrBound γ (fun σ => VSq (B.w D σ) 0) B.τ₁ τ' (Jm 0 * (1 + kappaJ) + sm 0 / γ) (Jm 0 * (1 + kappaJ) + sm 0 / γ)
+    (ρ * (Jm 0 * (1 + kappaJ) + sm 0 / γ))
+t1 :
+  TrBound γ (fun σ => VSq (B.w D σ) 1) B.τ₁ τ' (Jm 1 * (1 + kappaJ) + sm 1 / γ) (Jm 1 * (1 + kappaJ) + sm 1 / γ)
+    (ρ * (Jm 1 * (1 + kappaJ) + sm 1 / γ))
+t2 :
+  TrBound γ (fun σ => VSq (B.w D σ) 2) B.τ₁ τ' (Jm 2 * (1 + kappaJ) + sm 2 / γ) (Jm 2 * (1 + kappaJ) + sm 2 / γ)
+    (ρ * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+i3 : IntervalIntegrable (J3f B D) volume B.τ₁ τ'
+t3 : TrBound γ (J3f B D) B.τ₁ τ' (Jx γ 3) (Jx γ 3) (ρ * Jx γ 3)
+J3n : ∀ (σ : ℝ), 0 ≤ J3f B D σ
+iX3 : IntervalIntegrable (fun σ => X3 a (Vf B D σ)) volume B.τ₁ τ'
+tX3 : TrBound γ (fun σ => X3 a (Vf B D σ)) B.τ₁ τ' (X3 a (Jx γ)) (X3 a (Jx γ)) (ρ * X3 a (Jx γ))
+iX2 : IntervalIntegrable (fun σ => X2 a (Vf B D σ)) volume B.τ₁ τ'
+s1 :
+  TrBound γ (fun τ => a 1 * VSq (B.w D τ) 1 + a 2 * VSq (B.w D τ) 2) B.τ₁ τ'
+    (a 1 * (Jm 1 * (1 + kappaJ) + sm 1 / γ) + a 2 * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+    (a 1 * (Jm 1 * (1 + kappaJ) + sm 1 / γ) + a 2 * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+    (a 1 * (ρ * (Jm 1 * (1 + kappaJ) + sm 1 / γ)) + a 2 * (ρ * (Jm 2 * (1 + kappaJ) + sm 2 / γ)))
+⊢ a 1 * Jm 1 * 2 + a 1 * Jm 1 * kappaJ * 2 + a 1 * sm 1 * γ⁻¹ * 2 + kappaJ * a 2 * Jm 2 * 2 + γ⁻¹ * a 2 * sm 2 * 2 +
+      a 2 * Jm 2 * 2 =
+    a 1 * Je γ 1 * 2 + a 2 * Je γ 2 * 2
+
+case refine_3
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+γ ρ : ℝ
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+hs2 : sm 2 ≤ ρ * (Jm 2 * (1 + kappaJ))
+hs4 : sm 4 ≤ ρ * (Jm 4 * (1 + kappaJ))
+a : ℕ → ℝ
+ha0 : 0 ≤ a 0
+ha1 : 0 ≤ a 1
+ha2 : 0 ≤ a 2
+ha3 : 0 ≤ a 3
+q3 q2 q1 q0 : ℝ
+h3 : 0 ≤ q3
+h2 : 0 ≤ q2
+h1 : 0 ≤ q1
+h0 : 0 ≤ q0
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+hm2 : 2 ∈ {0, 1, 2, 4}
+v0 : ∀ (σ : ℝ), Vf B D σ 0 = VSq (B.w D σ) 0
+v1 : ∀ (σ : ℝ), Vf B D σ 1 = VSq (B.w D σ) 1
+v2 : ∀ (σ : ℝ), Vf B D σ 2 = VSq (B.w D σ) 2
+v3 : ∀ (σ : ℝ), Vf B D σ 3 = J3f B D σ
+j0 : Jx γ 0 = Je γ 0
+j1 : Jx γ 1 = Je γ 1
+j2 : Jx γ 2 = Je γ 2
+i0 : IntervalIntegrable (fun σ => VSq (B.w D σ) 0) volume B.τ₁ τ'
+i1 : IntervalIntegrable (fun σ => VSq (B.w D σ) 1) volume B.τ₁ τ'
+i2 : IntervalIntegrable (fun σ => VSq (B.w D σ) 2) volume B.τ₁ τ'
+t0 :
+  TrBound γ (fun σ => VSq (B.w D σ) 0) B.τ₁ τ' (Jm 0 * (1 + kappaJ) + sm 0 / γ) (Jm 0 * (1 + kappaJ) + sm 0 / γ)
+    (ρ * (Jm 0 * (1 + kappaJ) + sm 0 / γ))
+t1 :
+  TrBound γ (fun σ => VSq (B.w D σ) 1) B.τ₁ τ' (Jm 1 * (1 + kappaJ) + sm 1 / γ) (Jm 1 * (1 + kappaJ) + sm 1 / γ)
+    (ρ * (Jm 1 * (1 + kappaJ) + sm 1 / γ))
+t2 :
+  TrBound γ (fun σ => VSq (B.w D σ) 2) B.τ₁ τ' (Jm 2 * (1 + kappaJ) + sm 2 / γ) (Jm 2 * (1 + kappaJ) + sm 2 / γ)
+    (ρ * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+i3 : IntervalIntegrable (J3f B D) volume B.τ₁ τ'
+t3 : TrBound γ (J3f B D) B.τ₁ τ' (Jx γ 3) (Jx γ 3) (ρ * Jx γ 3)
+J3n : ∀ (σ : ℝ), 0 ≤ J3f B D σ
+iX3 : IntervalIntegrable (fun σ => X3 a (Vf B D σ)) volume B.τ₁ τ'
+tX3 : TrBound γ (fun σ => X3 a (Vf B D σ)) B.τ₁ τ' (X3 a (Jx γ)) (X3 a (Jx γ)) (ρ * X3 a (Jx γ))
+iX2 : IntervalIntegrable (fun σ => X2 a (Vf B D σ)) volume B.τ₁ τ'
+s1 :
+  TrBound γ (fun τ => a 1 * VSq (B.w D τ) 1 + a 2 * VSq (B.w D τ) 2) B.τ₁ τ'
+    (a 1 * (Jm 1 * (1 + kappaJ) + sm 1 / γ) + a 2 * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+    (a 1 * (Jm 1 * (1 + kappaJ) + sm 1 / γ) + a 2 * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+    (a 1 * (ρ * (Jm 1 * (1 + kappaJ) + sm 1 / γ)) + a 2 * (ρ * (Jm 2 * (1 + kappaJ) + sm 2 / γ)))
+⊢ a 1 * ρ * Jm 1 * 2 + a 1 * ρ * Jm 1 * kappaJ * 2 + a 1 * ρ * sm 1 * γ⁻¹ * 2 + ρ * kappaJ * a 2 * Jm 2 * 2 +
+        ρ * γ⁻¹ * a 2 * sm 2 * 2 +
+      ρ * a 2 * Jm 2 * 2 =
+    a 1 * ρ * Je γ 1 * 2 + ρ * a 2 * Je γ 2 * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Asm2Time.lean:275:107: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+γ ρ : ℝ
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+hs2 : sm 2 ≤ ρ * (Jm 2 * (1 + kappaJ))
+hs4 : sm 4 ≤ ρ * (Jm 4 * (1 + kappaJ))
+a : ℕ → ℝ
+ha0 : 0 ≤ a 0
+ha1 : 0 ≤ a 1
+ha2 : 0 ≤ a 2
+ha3 : 0 ≤ a 3
+q3 q2 q1 q0 : ℝ
+h3 : 0 ≤ q3
+h2 : 0 ≤ q2
+h1 : 0 ≤ q1
+h0 : 0 ≤ q0
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+hm2 : 2 ∈ {0, 1, 2, 4}
+v0 : ∀ (σ : ℝ), Vf B D σ 0 = VSq (B.w D σ) 0
+v1 : ∀ (σ : ℝ), Vf B D σ 1 = VSq (B.w D σ) 1
+v2 : ∀ (σ : ℝ), Vf B D σ 2 = VSq (B.w D σ) 2
+v3 : ∀ (σ : ℝ), Vf B D σ 3 = J3f B D σ
+j0 : Jx γ 0 = Je γ 0
+j1 : Jx γ 1 = Je γ 1
+j2 : Jx γ 2 = Je γ 2
+i0 : IntervalIntegrable (fun σ => VSq (B.w D σ) 0) volume B.τ₁ τ'
+i1 : IntervalIntegrable (fun σ => VSq (B.w D σ) 1) volume B.τ₁ τ'
+i2 : IntervalIntegrable (fun σ => VSq (B.w D σ) 2) volume B.τ₁ τ'
+t0 :
+  TrBound γ (fun σ => VSq (B.w D σ) 0) B.τ₁ τ' (Jm 0 * (1 + kappaJ) + sm 0 / γ) (Jm 0 * (1 + kappaJ) + sm 0 / γ)
+    (ρ * (Jm 0 * (1 + kappaJ) + sm 0 / γ))
+t1 :
+  TrBound γ (fun σ => VSq (B.w D σ) 1) B.τ₁ τ' (Jm 1 * (1 + kappaJ) + sm 1 / γ) (Jm 1 * (1 + kappaJ) + sm 1 / γ)
+    (ρ * (Jm 1 * (1 + kappaJ) + sm 1 / γ))
+t2 :
+  TrBound γ (fun σ => VSq (B.w D σ) 2) B.τ₁ τ' (Jm 2 * (1 + kappaJ) + sm 2 / γ) (Jm 2 * (1 + kappaJ) + sm 2 / γ)
+    (ρ * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+i3 : IntervalIntegrable (J3f B D) volume B.τ₁ τ'
+t3 : TrBound γ (J3f B D) B.τ₁ τ' (Jx γ 3) (Jx γ 3) (ρ * Jx γ 3)
+J3n : ∀ (σ : ℝ), 0 ≤ J3f B D σ
+iX3 : IntervalIntegrable (fun σ => X3 a (Vf B D σ)) volume B.τ₁ τ'
+tX3 : TrBound γ (fun σ => X3 a (Vf B D σ)) B.τ₁ τ' (X3 a (Jx γ)) (X3 a (Jx γ)) (ρ * X3 a (Jx γ))
+iX2 : IntervalIntegrable (fun σ => X2 a (Vf B D σ)) volume B.τ₁ τ'
+tX2 : TrBound γ (fun σ => X2 a (Vf B D σ)) B.τ₁ τ' (X2 a (Jx γ)) (X2 a (Jx γ)) (ρ * X2 a (Jx γ))
+iX1 : IntervalIntegrable (fun σ => X1 a (Vf B D σ)) volume B.τ₁ τ'
+⊢ a 1 * ρ * Jm 1 + a 1 * ρ * Jm 1 * kappaJ + a 1 * ρ * sm 1 * γ⁻¹ = a 1 * ρ * Je γ 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Asm2Time.lean:280:107: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : BSData
+τ' : ℝ
+N2 : Fin 3 → ℝ
+h : SAHypT S D B τ' N2
+γ ρ : ℝ
+hγ : 0 < γ
+hρ : 0 ≤ ρ
+hs0 : sm 0 ≤ ρ * (Jm 0 * (1 + kappaJ))
+hs1 : sm 1 ≤ ρ * (Jm 1 * (1 + kappaJ))
+hs2 : sm 2 ≤ ρ * (Jm 2 * (1 + kappaJ))
+hs4 : sm 4 ≤ ρ * (Jm 4 * (1 + kappaJ))
+a : ℕ → ℝ
+ha0 : 0 ≤ a 0
+ha1 : 0 ≤ a 1
+ha2 : 0 ≤ a 2
+ha3 : 0 ≤ a 3
+q3 q2 q1 q0 : ℝ
+h3 : 0 ≤ q3
+h2 : 0 ≤ q2
+h1 : 0 ≤ q1
+h0 : 0 ≤ q0
+hm0 : 0 ∈ {0, 1, 2, 4}
+hm1 : 1 ∈ {0, 1, 2, 4}
+hm2 : 2 ∈ {0, 1, 2, 4}
+v0 : ∀ (σ : ℝ), Vf B D σ 0 = VSq (B.w D σ) 0
+v1 : ∀ (σ : ℝ), Vf B D σ 1 = VSq (B.w D σ) 1
+v2 : ∀ (σ : ℝ), Vf B D σ 2 = VSq (B.w D σ) 2
+v3 : ∀ (σ : ℝ), Vf B D σ 3 = J3f B D σ
+j0 : Jx γ 0 = Je γ 0
+j1 : Jx γ 1 = Je γ 1
+j2 : Jx γ 2 = Je γ 2
+i0 : IntervalIntegrable (fun σ => VSq (B.w D σ) 0) volume B.τ₁ τ'
+i1 : IntervalIntegrable (fun σ => VSq (B.w D σ) 1) volume B.τ₁ τ'
+i2 : IntervalIntegrable (fun σ => VSq (B.w D σ) 2) volume B.τ₁ τ'
+t0 :
+  TrBound γ (fun σ => VSq (B.w D σ) 0) B.τ₁ τ' (Jm 0 * (1 + kappaJ) + sm 0 / γ) (Jm 0 * (1 + kappaJ) + sm 0 / γ)
+    (ρ * (Jm 0 * (1 + kappaJ) + sm 0 / γ))
+t1 :
+  TrBound γ (fun σ => VSq (B.w D σ) 1) B.τ₁ τ' (Jm 1 * (1 + kappaJ) + sm 1 / γ) (Jm 1 * (1 + kappaJ) + sm 1 / γ)
+    (ρ * (Jm 1 * (1 + kappaJ) + sm 1 / γ))
+t2 :
+  TrBound γ (fun σ => VSq (B.w D σ) 2) B.τ₁ τ' (Jm 2 * (1 + kappaJ) + sm 2 / γ) (Jm 2 * (1 + kappaJ) + sm 2 / γ)
+    (ρ * (Jm 2 * (1 + kappaJ) + sm 2 / γ))
+i3 : IntervalIntegrable (J3f B D) volume B.τ₁ τ'
+t3 : TrBound γ (J3f B D) B.τ₁ τ' (Jx γ 3) (Jx γ 3) (ρ * Jx γ 3)
+J3n : ∀ (σ : ℝ), 0 ≤ J3f B D σ
+iX3 : IntervalIntegrable (fun σ => X3 a (Vf B D σ)) volume B.τ₁ τ'
+tX3 : TrBound γ (fun σ => X3 a (Vf B D σ)) B.τ₁ τ' (X3 a (Jx γ)) (X3 a (Jx γ)) (ρ * X3 a (Jx γ))
+iX2 : IntervalIntegrable (fun σ => X2 a (Vf B D σ)) volume B.τ₁ τ'
+tX2 : TrBound γ (fun σ => X2 a (Vf B D σ)) B.τ₁ τ' (X2 a (Jx γ)) (X2 a (Jx γ)) (ρ * X2 a (Jx γ))
+iX1 : IntervalIntegrable (fun σ => X1 a (Vf B D σ)) volume B.τ₁ τ'
+tX1 : TrBound γ (fun σ => X1 a (Vf B D σ)) B.τ₁ τ' (X1 a (Jx γ)) (X1 a (Jx γ)) (ρ * X1 a (Jx γ))
+iX0 : IntervalIntegrable (fun σ => X0 a (Vf B D σ)) volume B.τ₁ τ'
+⊢ a 0 * ρ * Jm 0 + a 0 * ρ * Jm 0 * kappaJ + a 0 * ρ * sm 0 * γ⁻¹ = a 0 * ρ * Je γ 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Asm2Time.lean:307:71: error: unsolved goals
+ρ b22 b32 b33 : ℝ
+a J G : ℕ → ℝ
+hρ : 0 ≤ 1 + ρ
+hG : ∀ (i : ℕ), 0 ≤ G i
+hs : √(1 + ρ) ^ 2 = 1 + ρ
+⊢ ⋯ + ⋯ + ⋯ * 9 + ⋯ * √(a 0 * J 0) * 6 + ⋯ * ⋯ * ⋯ ^ 2 * 9 + √(1 + ρ) ^ 2 * b33 ^ 2 * G 3 ^ 2 * √(a 0 * J 0) ^ 2 +
+                                                                                            ⋯ * G 0 * √⋯ * G 1 *
+                                                                                                √(a 1 * J 1 * 2 +
+                                                                                                    ⋯ * 2) *
+                                                                                              6 +
+                                                                                          ⋯ * G 0 * √⋯ * G 1 *
+                                                                                                √(a 1 * J 1) *
+                                                                                              b32 *
+                                                                                            4 +
+                                                                                        √(1 + ρ) ^ 2 * G 0 *
+                                                                                                √(⋯ + ⋯ + ⋯ * 5) *
+                                                                                              √(a 1 * J 1 * 2 +
+                                                                                                  a 2 * J 2 * 2) *
+                                                                                            b32 *
+                                                                                          4 +
+                                                                                      √(1 + ρ) ^ 2 * G 0 *
+                                                                                              √(a 1 * J 1 * 5 + ⋯ * 15 +
+                                                                                                  a 3 * J 3 * 5) *
+                                                                                            G 2 *
+                                                                                          √(a 1 * J 1) *
+                                                                                        6 +
+                                                                                    √(1 + ρ) ^ 2 * G 0 *
+                                                                                              √(a 1 * J 1 * 5 + ⋯ * 15 +
+                                                                                                  a 3 * J 3 * 5) *
+                                                                                            G 2 *
+                                                                                          √(a 0 * J 0) *
+                                                                                        b32 *
+                                                                                      2 +
+                                                                                  √(1 + ρ) ^ 2 * G 0 *
+                                                                                          √(a 1 * J 1 * 5 +
+                                                                                                a 2 * J 2 * 15 +
+                                                                                              a 3 * J 3 * 5) *
+                                                                                        G 3 *
+                                                                                      √(a 0 * J 0) *
+                                                                                    2 +
+                                                                                √(1 + ρ) ^ 2 * G 0 *
+                                                                                    √(a 1 * J 1 * 5 + a 2 * J 2 * 15 +
+                                                                                          a 3 * J 3 * 5) ^
+                                                                                      2 *
+                                                                                  2 +
+                                                                              √(1 + ρ) ^ 2 * G 0 * G 1 *
+                                                                                      √(a 1 * J 1 * 2 + a 2 * J 2 * 2) *
+                                                                                    √(a 1 * J 1) *
+                                                                                  b32 ^ 2 *
+                                                                                4 +
+                                                                            √(1 + ρ) ^ 2 * G 0 * G 1 *
+                                                                                  √(a 1 * J 1 * 2 + a 2 * J 2 * 2) ^ 2 *
+                                                                                b32 *
+                                                                              6 +
+                                                                          √(1 + ρ) ^ 2 * G 0 *
+                                                                                    √(a 1 * J 1 * 2 + a 2 * J 2 * 2) *
+                                                                                  G 2 *
+                                                                                √(a 1 * J 1) *
+                                                                              b32 *
+                                                                            6 +
+                                                                        √(1 + ρ) ^ 2 * G 0 *
+                                                                                  √(a 1 * J 1 * 2 + a 2 * J 2 * 2) *
+                                                                                G 2 *
+                                                                              √(a 0 * J 0) *
+                                                                            b32 ^ 2 *
+                                                                          2 +
+                                                                      √(1 + ρ) ^ 2 * G 0 *
+                                                                                √(a 1 * J 1 * 2 + a 2 * J 2 * 2) *
+                                                                              G 3 *
+                                                                            √(a 0 * J 0) *
+                                                                          b32 *
+                                                                        2 +
+                                                                    √(1 + ρ) ^ 2 * G 0 *
+                                                                          √(a 1 * J 1 * 2 + a 2 * J 2 * 2) ^ 2 *
+                                                                        b32 ^ 2 *
+                                                                      2 +
+                                                                  √(1 + ρ) ^ 2 * G 0 ^ 2 *
+                                                                          √(a 1 * J 1 * 5 + a 2 * J 2 * 15 +
+                                                                              a 3 * J 3 * 5) *
+                                                                        √(a 1 * J 1 * 2 + a 2 * J 2 * 2) *
+                                                                      b32 *
+                                                                    2 +
+                                                                √(1 + ρ) ^ 2 * G 0 ^ 2 *
+                                                                  √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) ^
+                                                                    2 +
+                                                              √(1 + ρ) ^ 2 * G 0 ^ 2 *
+                                                                  √(a 1 * J 1 * 2 + a 2 * J 2 * 2) ^ 2 *
+                                                                b32 ^ 2 +
+                                                            √(1 + ρ) ^ 2 *
+                                                                    √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) *
+                                                                  G 1 *
+                                                                √(a 1 * J 1 * 2 + a 2 * J 2 * 2) *
+                                                              6 +
+                                                          √(1 + ρ) ^ 2 *
+                                                                    √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) *
+                                                                  G 1 *
+                                                                √(a 1 * J 1) *
+                                                              b32 *
+                                                            4 +
+                                                        √(1 + ρ) ^ 2 *
+                                                                √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) *
+                                                              √(a 1 * J 1 * 2 + a 2 * J 2 * 2) *
+                                                            b32 *
+                                                          2 +
+                                                      √(1 + ρ) ^ 2 * √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) *
+                                                            G 2 *
+                                                          √(a 1 * J 1) *
+                                                        6 +
+                                                    √(1 + ρ) ^ 2 * √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) *
+                                                            G 2 *
+                                                          √(a 0 * J 0) *
+                                                        b32 *
+                                                      2 +
+                                                  √(1 + ρ) ^ 2 * √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) *
+                                                        G 3 *
+                                                      √(a 0 * J 0) *
+                                                    2 +
+                                                √(1 + ρ) ^ 2 * √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) ^ 2 +
+                                              √(1 + ρ) ^ 2 * G 1 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 2 *
+                                                  √(a 1 * J 1) *
+                                                18 +
+                                            √(1 + ρ) ^ 2 * G 1 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 2 * √(a 0 * J 0) *
+                                                b32 *
+                                              6 +
+                                          √(1 + ρ) ^ 2 * G 1 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * √(a 1 * J 1) *
+                                              b32 ^ 2 *
+                                            4 +
+                                        √(1 + ρ) ^ 2 * G 1 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 3 * √(a 0 * J 0) * 6 +
+                                      √(1 + ρ) ^ 2 * G 1 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) ^ 2 * b32 * 6 +
+                                    √(1 + ρ) ^ 2 * G 1 * G 2 * √(a 1 * J 1) * √(a 0 * J 0) * b32 ^ 2 * 4 +
+                                  √(1 + ρ) ^ 2 * G 1 * G 2 * √(a 1 * J 1) ^ 2 * b32 * 12 +
+                                √(1 + ρ) ^ 2 * G 1 * √(a 1 * J 1) * G 3 * √(a 0 * J 0) * b32 * 4 +
+                              √(1 + ρ) ^ 2 * G 1 ^ 2 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * √(a 1 * J 1) * b32 * 12 +
+                            √(1 + ρ) ^ 2 * G 1 ^ 2 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) ^ 2 * 9 +
+                          √(1 + ρ) ^ 2 * G 1 ^ 2 * √(a 1 * J 1) ^ 2 * b32 ^ 2 * 4 +
+                        √(1 + ρ) ^ 2 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 2 * √(a 1 * J 1) * b32 * 6 +
+                      √(1 + ρ) ^ 2 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 2 * √(a 0 * J 0) * b32 ^ 2 * 2 +
+                    √(1 + ρ) ^ 2 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 3 * √(a 0 * J 0) * b32 * 2 +
+                  √(1 + ρ) ^ 2 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) ^ 2 * b32 ^ 2 +
+                √(1 + ρ) ^ 2 * G 2 * √(a 1 * J 1) * G 3 * √(a 0 * J 0) * 6 +
+              √(1 + ρ) ^ 2 * G 2 * G 3 * √(a 0 * J 0) ^ 2 * b32 * 2 +
+            √(1 + ρ) ^ 2 * G 2 ^ 2 * √(a 1 * J 1) * √(a 0 * J 0) * b32 * 6 +
+          √(1 + ρ) ^ 2 * G 2 ^ 2 * √(a 1 * J 1) ^ 2 * 9 +
+        √(1 + ρ) ^ 2 * G 2 ^ 2 * √(a 0 * J 0) ^ 2 * b32 ^ 2 +
+      √(1 + ρ) ^ 2 * G 3 ^ 2 * √(a 0 * J 0) ^ 2 =
+    ⋯ + ⋯ + ⋯ * 9 + ⋯ * ⋯ * 6 + ⋯ * ⋯ * ⋯ ^ 2 * 9 + b33 ^ 2 * G 3 ^ 2 * √(a 0 * J 0) ^ 2 * √(√(1 + ρ) ^ 2) ^ 2 +
+                                                                                            G 0 * ⋯ * G 1 * √(⋯ + ⋯) *
+                                                                                                √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                                              6 +
+                                                                                          G 0 * ⋯ * G 1 * √(a 1 * J 1) *
+                                                                                                b32 *
+                                                                                              √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                                            4 +
+                                                                                        G 0 * √(⋯ + ⋯) *
+                                                                                                √(a 1 * J 1 * 2 +
+                                                                                                    ⋯ * 2) *
+                                                                                              b32 *
+                                                                                            √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                                          4 +
+                                                                                      G 0 * √(⋯ + ⋯ + ⋯ * 5) * G 2 *
+                                                                                            √(a 1 * J 1) *
+                                                                                          √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                                        6 +
+                                                                                    G 0 * √(⋯ + ⋯ + ⋯ * 5) * G 2 *
+                                                                                            √(a 0 * J 0) *
+                                                                                          b32 *
+                                                                                        √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                                      2 +
+                                                                                  G 0 *
+                                                                                            √(a 1 * J 1 * 5 +
+                                                                                                  a 2 * J 2 * 15 +
+                                                                                                a 3 * J 3 * 5) *
+                                                                                          G 3 *
+                                                                                        √(a 0 * J 0) *
+                                                                                      √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                                    2 +
+                                                                                G 0 *
+                                                                                      √(a 1 * J 1 * 5 + a 2 * J 2 * 15 +
+                                                                                            a 3 * J 3 * 5) ^
+                                                                                        2 *
+                                                                                    √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                                  2 +
+                                                                              G 0 * G 1 *
+                                                                                        √(a 1 * J 1 * 2 +
+                                                                                            a 2 * J 2 * 2) *
+                                                                                      √(a 1 * J 1) *
+                                                                                    b32 ^ 2 *
+                                                                                  √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                                4 +
+                                                                            G 0 * G 1 *
+                                                                                    √(a 1 * J 1 * 2 + a 2 * J 2 * 2) ^
+                                                                                      2 *
+                                                                                  b32 *
+                                                                                √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                              6 +
+                                                                          G 0 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 2 *
+                                                                                  √(a 1 * J 1) *
+                                                                                b32 *
+                                                                              √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                            6 +
+                                                                        G 0 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 2 *
+                                                                                √(a 0 * J 0) *
+                                                                              b32 ^ 2 *
+                                                                            √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                          2 +
+                                                                      G 0 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 3 *
+                                                                              √(a 0 * J 0) *
+                                                                            b32 *
+                                                                          √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                        2 +
+                                                                    G 0 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) ^ 2 *
+                                                                          b32 ^ 2 *
+                                                                        √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                      2 +
+                                                                  G 0 ^ 2 *
+                                                                            √(a 1 * J 1 * 5 + a 2 * J 2 * 15 +
+                                                                                a 3 * J 3 * 5) *
+                                                                          √(a 1 * J 1 * 2 + a 2 * J 2 * 2) *
+                                                                        b32 *
+                                                                      √(√(1 + ρ) ^ 2) ^ 2 *
+                                                                    2 +
+                                                                G 0 ^ 2 *
+                                                                    √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) ^
+                                                                      2 *
+                                                                  √(√(1 + ρ) ^ 2) ^ 2 +
+                                                              G 0 ^ 2 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) ^ 2 * b32 ^ 2 *
+                                                                √(√(1 + ρ) ^ 2) ^ 2 +
+                                                            √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) * G 1 *
+                                                                  √(a 1 * J 1 * 2 + a 2 * J 2 * 2) *
+                                                                √(√(1 + ρ) ^ 2) ^ 2 *
+                                                              6 +
+                                                          √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) * G 1 *
+                                                                  √(a 1 * J 1) *
+                                                                b32 *
+                                                              √(√(1 + ρ) ^ 2) ^ 2 *
+                                                            4 +
+                                                        √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) *
+                                                                √(a 1 * J 1 * 2 + a 2 * J 2 * 2) *
+                                                              b32 *
+                                                            √(√(1 + ρ) ^ 2) ^ 2 *
+                                                          2 +
+                                                      √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) * G 2 *
+                                                            √(a 1 * J 1) *
+                                                          √(√(1 + ρ) ^ 2) ^ 2 *
+                                                        6 +
+                                                    √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) * G 2 *
+                                                            √(a 0 * J 0) *
+                                                          b32 *
+                                                        √(√(1 + ρ) ^ 2) ^ 2 *
+                                                      2 +
+                                                  √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) * G 3 *
+                                                        √(a 0 * J 0) *
+                                                      √(√(1 + ρ) ^ 2) ^ 2 *
+                                                    2 +
+                                                √(a 1 * J 1 * 5 + a 2 * J 2 * 15 + a 3 * J 3 * 5) ^ 2 *
+                                                  √(√(1 + ρ) ^ 2) ^ 2 +
+                                              G 1 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 2 * √(a 1 * J 1) *
+                                                  √(√(1 + ρ) ^ 2) ^ 2 *
+                                                18 +
+                                            G 1 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 2 * √(a 0 * J 0) * b32 *
+                                                √(√(1 + ρ) ^ 2) ^ 2 *
+                                              6 +
+                                          G 1 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * √(a 1 * J 1) * b32 ^ 2 *
+                                              √(√(1 + ρ) ^ 2) ^ 2 *
+                                            4 +
+                                        G 1 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 3 * √(a 0 * J 0) *
+                                            √(√(1 + ρ) ^ 2) ^ 2 *
+                                          6 +
+                                      G 1 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) ^ 2 * b32 * √(√(1 + ρ) ^ 2) ^ 2 * 6 +
+                                    G 1 * G 2 * √(a 1 * J 1) * √(a 0 * J 0) * b32 ^ 2 * √(√(1 + ρ) ^ 2) ^ 2 * 4 +
+                                  G 1 * G 2 * √(a 1 * J 1) ^ 2 * b32 * √(√(1 + ρ) ^ 2) ^ 2 * 12 +
+                                G 1 * √(a 1 * J 1) * G 3 * √(a 0 * J 0) * b32 * √(√(1 + ρ) ^ 2) ^ 2 * 4 +
+                              G 1 ^ 2 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * √(a 1 * J 1) * b32 * √(√(1 + ρ) ^ 2) ^ 2 *
+                                12 +
+                            G 1 ^ 2 * √(a 1 * J 1 * 2 + a 2 * J 2 * 2) ^ 2 * √(√(1 + ρ) ^ 2) ^ 2 * 9 +
+                          G 1 ^ 2 * √(a 1 * J 1) ^ 2 * b32 ^ 2 * √(√(1 + ρ) ^ 2) ^ 2 * 4 +
+                        √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 2 * √(a 1 * J 1) * b32 * √(√(1 + ρ) ^ 2) ^ 2 * 6 +
+                      √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 2 * √(a 0 * J 0) * b32 ^ 2 * √(√(1 + ρ) ^ 2) ^ 2 * 2 +
+                    √(a 1 * J 1 * 2 + a 2 * J 2 * 2) * G 3 * √(a 0 * J 0) * b32 * √(√(1 + ρ) ^ 2) ^ 2 * 2 +
+                  √(a 1 * J 1 * 2 + a 2 * J 2 * 2) ^ 2 * b32 ^ 2 * √(√(1 + ρ) ^ 2) ^ 2 +
+                G 2 * √(a 1 * J 1) * G 3 * √(a 0 * J 0) * √(√(1 + ρ) ^ 2) ^ 2 * 6 +
+              G 2 * G 3 * √(a 0 * J 0) ^ 2 * b32 * √(√(1 + ρ) ^ 2) ^ 2 * 2 +
+            G 2 ^ 2 * √(a 1 * J 1) * √(a 0 * J 0) * b32 * √(√(1 + ρ) ^ 2) ^ 2 * 6 +
+          G 2 ^ 2 * √(a 1 * J 1) ^ 2 * √(√(1 + ρ) ^ 2) ^ 2 * 9 +
+        G 2 ^ 2 * √(a 0 * J 0) ^ 2 * b32 ^ 2 * √(√(1 + ρ) ^ 2) ^ 2 +
+      G 3 ^ 2 * √(a 0 * J 0) ^ 2 * √(√(1 + ρ) ^ 2) ^ 2
+CWFlow/Hairclip/SAD1/Asm2Time.lean:345:2: error: `simp` made no progress
+'CWFlow.Hairclip.Step3.SA.D1.Asm2.S.tr_comb4' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm2Time.lean:370:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm2.S.tr_comb4' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm2.S.tr_comb4' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm2.S.ramp_tr3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm2Time.lean:372:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm2.S.ramp_tr3' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm2.S.ramp_tr3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/Asm2Time.lean: rc=1 killed=False time=25s lowest_commit=14339MB
+rc=0
+sha256 end cffb1f0053ac6e6d4cea30853ec555ea1776ff8cba4d133a911635e43dd3250d

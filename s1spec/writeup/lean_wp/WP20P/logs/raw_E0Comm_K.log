@@ -1,0 +1,243 @@
+lock busy, waiting
+CWFlow/Hairclip/E02S/E0Comm.lean:82:12: error: don't know how to synthesize implicit argument `c0F`
+  @ga_comA_form S.xChi1 (Shrinker.chi ?m.75) (iteratedDeriv (0 + 1) S.chi) (iteratedDeriv (1 + 1) S.chi)
+    (iteratedDeriv (2 + 1) S.chi) (iteratedDeriv (3 + 1) S.chi) dphi (iteratedDeriv 1 dphi) (iteratedDeriv 2 dphi) S.k
+    S.m S.p S.q (ga_cont_global cont_chi) (ga_chij 0) (ga_chij 1) (ga_chij 2) (ga_chij 3)
+    (ga_cont_global continuous_dphiE) (ga_cont_global cP2) (ga_cont_global cP3) (ga_cont_global (EIMod.continuous_k S))
+    (ga_cont_global (EIMod.continuous_m S)) (ga_cont_global (EIMod.continuous_p S))
+    (ga_cont_global (EIMod.continuous_q S))
+context:
+S : Shrinker
+cP2 : Continuous (iteratedDeriv 1 dphi)
+cP3 : Continuous (iteratedDeriv 2 dphi)
+⊢ ℝ → ℝ
+CWFlow/Hairclip/E02S/E0Comm.lean:82:26: error: don't know how to synthesize implicit argument `f`
+  @ga_cont_global S (Shrinker.chi ?m.75) cont_chi
+context:
+S : Shrinker
+cP2 : Continuous (iteratedDeriv 1 dphi)
+cP3 : Continuous (iteratedDeriv 2 dphi)
+⊢ ℝ → ℝ
+CWFlow/Hairclip/E02S/E0Comm.lean:82:50: error: don't know how to synthesize implicit argument `S`
+  @cont_chi ?m.75
+context:
+S : Shrinker
+cP2 : Continuous (iteratedDeriv 1 dphi)
+cP3 : Continuous (iteratedDeriv 2 dphi)
+⊢ Shrinker
+CWFlow/Hairclip/E02S/E0Comm.lean:82:7: error: failed to infer `have` declaration type
+CWFlow/Hairclip/E02S/E0Comm.lean:79:49: error: unsolved goals
+S : Shrinker
+cP2 : Continuous (iteratedDeriv 1 dphi)
+cP3 : Continuous (iteratedDeriv 2 dphi)
+⊢ GA S.xChi1 (comAt S comA)
+CWFlow/Hairclip/E02S/E0Comm.lean:107:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.E02S.ga_sq_wj`:
+  hhi
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hhi in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/E02S/E0Comm.lean:123:55: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hr : EIReg D B w
+x : ℝ
+hx : x ∈ Ioo S.xChi0 S.xChi1
+hlo : -2.25 ≤ S.sigmaTip
+hXhi : S.xChi1 ≤ 34.25
+a✝ : 29 - S.sigmaTip < 0
+⊢ False
+failed
+CWFlow/Hairclip/E02S/E0Comm.lean:210:66: error: Application type mismatch: The argument
+  hr
+has type
+  EIReg D B w
+but is expected to have type
+  S.sigmaTip ≤ -2.249
+in the application
+  ga_sq_wj hlo hr
+CWFlow/Hairclip/E02S/E0Comm.lean:210:69: error: numerals are data in Lean, but the expected type is a proposition
+  EIReg ?m.303 ?m.304 ?m.305 : Prop
+CWFlow/Hairclip/E02S/E0Comm.lean:210:72: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+ht : E02Tip w
+hX0 : 0 ≤ S.xChi1
+hx0X : S.xChi0 ≤ S.xChi1
+h0x0 : 0 ≤ S.xChi0
+gr : GA S.xChi1 rho
+gC : GA S.xChi1 (pComm S w)
+gwt : GA S.xChi1 (wTilde S w)
+h1 : -ipRho S (pComm S w) (wTilde S w) = ∫ (x : ℝ) in S.xChi0..S.xChi1, -(rho x * pComm S w x * wTilde S w x)
+⊢ ℕ
+CWFlow/Hairclip/E02S/E0Comm.lean:213:79: error: Application type mismatch: The argument
+  hr
+has type
+  EIReg D B w
+but is expected to have type
+  S.sigmaTip ≤ -2.249
+in the application
+  ga_sq_wj hlo hr
+CWFlow/Hairclip/E02S/E0Comm.lean:213:82: error: numerals are data in Lean, but the expected type is a proposition
+  EIReg ?m.364 ?m.365 ?m.366 : Prop
+CWFlow/Hairclip/E02S/E0Comm.lean:213:85: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+ht : E02Tip w
+hX0 : 0 ≤ S.xChi1
+hx0X : S.xChi0 ≤ S.xChi1
+h0x0 : 0 ≤ S.xChi0
+gr : GA S.xChi1 rho
+gC : GA S.xChi1 (pComm S w)
+gwt : GA S.xChi1 (wTilde S w)
+h1 : -ipRho S (pComm S w) (wTilde S w) = ∫ (x : ℝ) in S.xChi0..S.xChi1, -(rho x * pComm S w x * wTilde S w x)
+iQA : IntervalIntegrable (fun x => rho x * (comAt S comA x * w x ^ 2)) volume S.xChi0 S.xChi1
+⊢ ℕ
+CWFlow/Hairclip/E02S/E0Comm.lean:218:6: error: Tactic `apply` failed: could not unify the conclusion of the term
+  ∀ {s : Set ?α}, (∀ (a : ?α), a ∈ s) → s ∈ ?f
+with the goal
+  EqOn
+    (fun x =>
+      -(rho x * pComm S w x * wTilde S w x) -
+        (rho x * (comAt S comA x * w x ^ 2) + rho x * (comAt S comB x * iteratedDeriv 1 w x ^ 2)))
+    (fun x =>
+      -(rho x * pComm S w x * wTilde S w x) -
+        rho x * (comAt S comA x * w x ^ 2 + comAt S comB x * iteratedDeriv 1 w x ^ 2))
+    (uIoc S.xChi0 S.xChi1)
+
+Note: The full type of the term is
+  ∀ {α : Type ?u.167} {f : Filter α} {s : Set α}, (∀ (a : α), a ∈ s) → s ∈ f
+
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+ht : E02Tip w
+hX0 : 0 ≤ S.xChi1
+hx0X : S.xChi0 ≤ S.xChi1
+h0x0 : 0 ≤ S.xChi0
+gr : GA S.xChi1 rho
+gC : GA S.xChi1 (pComm S w)
+gwt : GA S.xChi1 (wTilde S w)
+h1 : -ipRho S (pComm S w) (wTilde S w) = ∫ (x : ℝ) in S.xChi0..S.xChi1, -(rho x * pComm S w x * wTilde S w x)
+iQA : IntervalIntegrable (fun x => rho x * (comAt S comA x * w x ^ 2)) volume S.xChi0 S.xChi1
+iQB : IntervalIntegrable (fun x => rho x * (comAt S comB x * iteratedDeriv 1 w x ^ 2)) volume S.xChi0 S.xChi1
+iP : IntervalIntegrable (fun x => -(rho x * pComm S w x * wTilde S w x)) volume S.xChi0 S.xChi1
+⊢ EqOn
+    (fun x =>
+      -(rho x * pComm S w x * wTilde S w x) -
+        (rho x * (comAt S comA x * w x ^ 2) + rho x * (comAt S comB x * iteratedDeriv 1 w x ^ 2)))
+    (fun x =>
+      -(rho x * pComm S w x * wTilde S w x) -
+        rho x * (comAt S comA x * w x ^ 2 + comAt S comB x * iteratedDeriv 1 w x ^ 2))
+    (uIoc S.xChi0 S.xChi1)
+CWFlow/Hairclip/E02S/E0Comm.lean:240:79: error: Application type mismatch: The argument
+  hr
+has type
+  EIReg D B w
+but is expected to have type
+  S.sigmaTip ≤ -2.249
+in the application
+  ga_sq_wj hlo hr
+CWFlow/Hairclip/E02S/E0Comm.lean:240:82: error: numerals are data in Lean, but the expected type is a proposition
+  EIReg ?m.247 ?m.248 ?m.249 : Prop
+CWFlow/Hairclip/E02S/E0Comm.lean:240:85: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+C : E02C
+hT : NumE0T S D C
+hx0X : S.xChi0 ≤ S.xChi1
+hx0lo : 31.249 ≤ S.xChi0
+hXhi : S.xChi1 ≤ 34.25
+hSB : ∀ x ∈ Icc S.xChi0 S.xChi1, max (comAt S comB x) 0 * (rho x / wW x) ≤ C.SB
+gr : GA S.xChi1 rho
+hm : S.xChi0 ∈ Icc S.xChi0 S.xChi1
+SB0 : 0 ≤ C.SB
+⊢ ℕ
+CWFlow/Hairclip/E02S/E0Comm.lean:242:74: error: Application type mismatch: The argument
+  hr
+has type
+  EIReg D B w
+but is expected to have type
+  S.sigmaTip ≤ -2.249
+in the application
+  ga_sq_wj hlo hr
+CWFlow/Hairclip/E02S/E0Comm.lean:242:77: error: numerals are data in Lean, but the expected type is a proposition
+  EIReg ?m.300 ?m.301 ?m.302 : Prop
+CWFlow/Hairclip/E02S/E0Comm.lean:242:80: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+C : E02C
+hT : NumE0T S D C
+hx0X : S.xChi0 ≤ S.xChi1
+hx0lo : 31.249 ≤ S.xChi0
+hXhi : S.xChi1 ≤ 34.25
+hSB : ∀ x ∈ Icc S.xChi0 S.xChi1, max (comAt S comB x) 0 * (rho x / wW x) ≤ C.SB
+gr : GA S.xChi1 rho
+hm : S.xChi0 ∈ Icc S.xChi0 S.xChi1
+SB0 : 0 ≤ C.SB
+iQB : IntervalIntegrable (fun x => rho x * (comAt S comB x * iteratedDeriv 1 w x ^ 2)) volume S.xChi0 S.xChi1
+⊢ ℕ
+CWFlow/Hairclip/E02S/E0Comm.lean:317:59: error: Application type mismatch: The argument
+  hr
+has type
+  EIReg D B w
+but is expected to have type
+  S.sigmaTip ≤ -2.249
+in the application
+  ga_sq_wj hlo hr
+CWFlow/Hairclip/E02S/E0Comm.lean:317:62: error: numerals are data in Lean, but the expected type is a proposition
+  EIReg ?m.466 ?m.467 ?m.468 : Prop
+CWFlow/Hairclip/E02S/E0Comm.lean:317:65: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+w : ℝ → ℝ
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+C : E02C
+hT : NumE0T S D C
+hx0X : S.xChi0 ≤ S.xChi1
+hx0lo : 31.249 ≤ S.xChi0
+hXhi : S.xChi1 ≤ 34.25
+hIA : ∫ (x : ℝ) in S.xChi0..S.xChi1, max (comAt S comA x) 0 * rho x ≤ C.IA
+hSA : 2 * ∫ (x : ℝ) in S.xChi0..S.xChi1, max (comAt S comA x) 0 * rho x * PhiH x ≤ C.SA
+gr : GA S.xChi1 rho
+gA : GA S.xChi1 (comAt S comA)
+hAp : GA S.xChi1 fun x => max (comAt S comA x) 0
+hW16 : ∀ t ∈ Icc xIR1 S.xChi1, 0 < wW t
+hcPhi : ContinuousOn PhiH (uIcc S.xChi0 S.xChi1)
+⊢ ℕ
+'CWFlow.Hairclip.E02S.E0_comm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/E0Comm.lean:383:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.E0_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.E0_comm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/E0Comm.lean: rc=1 killed=False time=20s lowest_commit=13961MB

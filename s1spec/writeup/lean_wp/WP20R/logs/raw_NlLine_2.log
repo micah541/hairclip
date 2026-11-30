@@ -1,0 +1,337 @@
+CWFlow/Hairclip/E02S/NlLine.lean:123:37: error: unsolved goals
+k m c0 c1 c2 d0 d1 d2 : ℝ
+hal : al k c0 ≠ 0
+hs : sJ k c0 c1 ≠ 0
+hs' : sJ k (c0 + 0 * d0) (c1 + 0 * d1) ≠ 0
+h :
+  HasDerivAt
+    ((((fun e => al k (c0 + e * d0)) * fun e => al1 k m (c0 + e * d0) (c1 + e * d1)) +
+        (fun e => c1 + e * d1) * fun e => c2 + e * d2) /
+      fun e => sJ k (c0 + e * d0) (c1 + e * d1))
+    (((pal k d0 * al1 k m (c0 + 0 * d0) (c1 + 0 * d1) + al k (c0 + 0 * d0) * pal1 k m d0 d1 +
+            (d1 * (c2 + 0 * d2) + (c1 + 0 * d1) * d2)) *
+          sJ k (c0 + 0 * d0) (c1 + 0 * d1) -
+        (((fun e => al k (c0 + e * d0)) * fun e => al1 k m (c0 + e * d0) (c1 + e * d1)) +
+              (fun e => c1 + e * d1) * fun e => c2 + e * d2)
+            0 *
+          psJ k c0 c1 d0 d1) /
+      sJ k (c0 + 0 * d0) (c1 + 0 * d1) ^ 2)
+    0
+⊢ (pal k d0 * al1 k m c0 c1 + al k c0 * pal1 k m d0 d1 + (d1 * c2 + c1 * d2)) * sJ k c0 c1 -
+      (((fun e => al k (c0 + e * d0)) * fun e => al1 k m (c0 + d0 * e) (c1 + d1 * e)) +
+            (fun e => c1 + d1 * e) * fun e => c2 + d2 * e)
+          0 *
+        psJ k c0 c1 d0 d1 =
+    sJ k c0 c1 * (pal k d0 * al1 k m c0 c1 + al k c0 * pal1 k m d0 d1 + d1 * c2 + c1 * d2) -
+      psJ k c0 c1 d0 d1 * (al1 k m c0 c1 * al k c0 + c2 * c1)
+CWFlow/Hairclip/E02S/NlLine.lean:130:106: error: unsolved goals
+k X c0 d0 : ℝ
+hal : al k c0 ≠ 0
+hal' : al k (c0 + 0 * d0) ≠ 0
+h :
+  HasDerivAt ((fun x => X) / fun e => al k (c0 + e * d0))
+    ((0 * al k (c0 + 0 * d0) - X * pal k d0) / al k (c0 + 0 * d0) ^ 2) 0
+⊢ 0 - X * pal k d0 = -(X * pal k d0)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlLine.lean:136:41: error: unsolved goals
+f1 k m X X1 c0 c1 d0 d1 : ℝ
+hal : al k c0 ≠ 0
+hal' : al k (c0 + 0 * d0) ≠ 0
+hA : HasDerivAt (fun e => al k (c0 + e * d0)) (pal k d0) 0
+h :
+  HasDerivAt
+    (((fun x => -(f1 * X) + X1) / fun e => al k (c0 + e * d0)) -
+      (fun y => X * al1 k m (c0 + y * d0) (c1 + y * d1)) / (fun e => al k (c0 + e * d0)) ^ 2)
+    ((0 * al k (c0 + 0 * d0) - (-(f1 * X) + X1) * pal k d0) / al k (c0 + 0 * d0) ^ 2 -
+      (X * pal1 k m d0 d1 * ((fun e => al k (c0 + e * d0)) ^ 2) 0 -
+          X * al1 k m (c0 + 0 * d0) (c1 + 0 * d1) * (↑2 * al k (c0 + 0 * d0) ^ (2 - 1) * pal k d0)) /
+        ((fun e => al k (c0 + e * d0)) ^ 2) 0 ^ 2)
+    0
+⊢ al k c0 * f1 * X * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 -
+          al k c0 * X1 * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 -
+        al k c0 ^ 3 * X * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 * pal1 k m d0 d1 +
+      al k c0 ^ 4 * X * pal k d0 * al1 k m c0 c1 * 2 =
+    al k c0 * f1 * X * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 -
+          al k c0 * X * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 * pal1 k m d0 d1 -
+        al k c0 * X1 * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 +
+      X * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 * al1 k m c0 c1 * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlLine.lean:145:57: error: unsolved goals
+f1 f2 k m p X X1 X2 c0 c1 c2 d0 d1 d2 : ℝ
+hal : al k c0 ≠ 0
+hal' : al k (c0 + 0 * d0) ≠ 0
+hA : HasDerivAt (fun e => al k (c0 + e * d0)) (pal k d0) 0
+hA1 : HasDerivAt (fun e => al1 k m (c0 + e * d0) (c1 + e * d1)) (pal1 k m d0 d1) 0
+h :
+  HasDerivAt
+    (((fun x => -(f2 * X) - f1 * X1 + X2) / fun e => al k (c0 + e * d0)) -
+            (fun y => (-(f1 * X) + X1) * al1 k m (c0 + y * d0) (c1 + y * d1)) / (fun e => al k (c0 + e * d0)) ^ 2 -
+          ((fun y => X1 * al1 k m (c0 + y * d0) (c1 + y * d1)) + fun y =>
+              X * al2 k m p (c0 + y * d0) (c1 + y * d1) (c2 + y * d2)) /
+            (fun e => al k (c0 + e * d0)) ^ 2 +
+        (fun y => 2 * X * ((fun e => al1 k m (c0 + e * d0) (c1 + e * d1)) ^ 2) y) / (fun e => al k (c0 + e * d0)) ^ 3 -
+      fun y => f1 * Phi1 f1 k m X X1 (c0 + y * d0) (c1 + y * d1))
+    ((0 * al k (c0 + 0 * d0) - (-(f2 * X) - f1 * X1 + X2) * pal k d0) / al k (c0 + 0 * d0) ^ 2 -
+            ((-(f1 * X) + X1) * pal1 k m d0 d1 * ((fun e => al k (c0 + e * d0)) ^ 2) 0 -
+                (-(f1 * X) + X1) * al1 k m (c0 + 0 * d0) (c1 + 0 * d1) *
+                  (↑2 * al k (c0 + 0 * d0) ^ (2 - 1) * pal k d0)) /
+              ((fun e => al k (c0 + e * d0)) ^ 2) 0 ^ 2 -
+          ((X1 * pal1 k m d0 d1 + X * pal2 k m p d0 d1 d2) * ((fun e => al k (c0 + e * d0)) ^ 2) 0 -
+              ((fun y => X1 * al1 k m (c0 + y * d0) (c1 + y * d1)) + fun y =>
+                    X * al2 k m p (c0 + y * d0) (c1 + y * d1) (c2 + y * d2))
+                  0 *
+                (↑2 * al k (c0 + 0 * d0) ^ (2 - 1) * pal k d0)) /
+            ((fun e => al k (c0 + e * d0)) ^ 2) 0 ^ 2 +
+        (2 * X * (↑2 * al1 k m (c0 + 0 * d0) (c1 + 0 * d1) ^ (2 - 1) * pal1 k m d0 d1) *
+              ((fun e => al k (c0 + e * d0)) ^ 3) 0 -
+            2 * X * ((fun e => al1 k m (c0 + e * d0) (c1 + e * d1)) ^ 2) 0 *
+              (↑3 * al k (c0 + 0 * d0) ^ (3 - 1) * pal k d0)) /
+          ((fun e => al k (c0 + e * d0)) ^ 3) 0 ^ 2 -
+      f1 * pPhi1 f1 k m X X1 c0 c1 d0 d1)
+    0
+⊢ al k c0 ^ 2 * f2 * X * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 *
+                            ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 +
+                          al k c0 ^ 2 * f1 * X1 * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 *
+                            ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 -
+                        al k c0 ^ 2 * X2 * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 *
+                          ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 +
+                      al k c0 ^ 4 * X * f1 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 * pal1 k m d0 d1 *
+                        ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 -
+                    al k c0 ^ 4 * X * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 * pal2 k m p d0 d1 d2 *
+                      ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 +
+                  al k c0 ^ 4 * X * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 * pal1 k m d0 d1 * al1 k m c0 c1 *
+                      ((fun e => al k (c0 + d0 * e)) ^ 3) 0 *
+                    4 -
+                al k c0 ^ 4 * f1 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 *
+                    ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 *
+                  pPhi1 f1 k m X X1 c0 c1 d0 d1 -
+              al k c0 ^ 4 * X1 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 * pal1 k m d0 d1 *
+                  ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 *
+                2 -
+            al k c0 ^ 5 * X * f1 * pal k d0 * al1 k m c0 c1 * ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 * 2 +
+          al k c0 ^ 5 * X1 * pal k d0 * al1 k m c0 c1 * ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 * 2 +
+        al k c0 ^ 5 * pal k d0 *
+              ((fun y => X1 * al1 k m (c0 + d0 * y) (y * d1 + c1)) + fun y =>
+                  X * al2 k m p (c0 + d0 * y) (c1 + d1 * y) (y * d2 + c2))
+                0 *
+            ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 *
+          2 -
+      al k c0 ^ 6 * X * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 *
+          ((fun e => al1 k m (c0 + d0 * e) (c1 + d1 * e)) ^ 2) 0 *
+        6 =
+    -(al k c0 * X * f1 * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 * al1 k m c0 c1 *
+                                ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 *
+                              2) +
+                          al k c0 * X * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 *
+                                ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 *
+                              al2 k m p c0 c1 c2 *
+                            2 +
+                        al k c0 * X * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 * pal1 k m d0 d1 * al1 k m c0 c1 *
+                            ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 *
+                          4 +
+                      al k c0 * X1 * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 * al1 k m c0 c1 *
+                          ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 *
+                        4 +
+                    al k c0 ^ 2 * f2 * X * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 *
+                      ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 +
+                  al k c0 ^ 2 * X * f1 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 * pal1 k m d0 d1 *
+                    ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 -
+                al k c0 ^ 2 * X * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 * pal2 k m p d0 d1 d2 *
+                  ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 +
+              al k c0 ^ 2 * f1 * X1 * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 *
+                ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 -
+            al k c0 ^ 2 * X1 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 * pal1 k m d0 d1 *
+                ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 *
+              2 -
+          al k c0 ^ 2 * X2 * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 *
+            ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 -
+        al k c0 ^ 4 * f1 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 * ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 *
+          pPhi1 f1 k m X X1 c0 c1 d0 d1 -
+      X * pal k d0 * ((fun e => al k (c0 + d0 * e)) ^ 2) 0 ^ 2 * al1 k m c0 c1 ^ 2 *
+          ((fun e => al k (c0 + d0 * e)) ^ 3) 0 ^ 2 *
+        6
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlLine.lean:162:100: error: unsolved goals
+k m c0 c1 c2 d0 d1 d2 : ℝ
+hal : al k c0 ≠ 0
+hs : sJ k c0 c1 ≠ 0
+hs' : sJ k (c0 + 0 * d0) (c1 + 0 * d1) ≠ 0
+h :
+  HasDerivAt
+    ((((fun e => al k (c0 + e * d0)) * fun e => c2 + e * d2) + fun y => k * EJ k (c0 + y * d0) (c1 + y * d1)) +
+      (fun e => c1 + e * d1) * ((fun y => m * (c0 + y * d0)) + fun y => k * (c1 + y * d1)))
+    (pal k d0 * (c2 + 0 * d2) + al k (c0 + 0 * d0) * d2 + k * (2 * (al k c0 * pal k d0 + c1 * d1)) +
+      (d1 * ((fun y => m * (c0 + y * d0)) + fun y => k * (c1 + y * d1)) 0 + (c1 + 0 * d1) * (m * d0 + k * d1)))
+    0
+⊢ pal k d0 * c2 + pal k d0 * al k c0 * k * 2 + al k c0 * d2 + k * c1 * d1 * 3 + c1 * m * d0 +
+      d1 * ((fun y => m * c0 + m * y * d0) + fun y => k * c1 + k * d1 * y) 0 =
+    pal k d0 * c2 + pal k d0 * al k c0 * k * 2 + al k c0 * d2 + k * c1 * d1 * 4 + c1 * m * d0 + d1 * m * c0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlLine.lean:158:38: error: unsolved goals
+k m c0 c1 c2 d0 d1 d2 : ℝ
+hal : al k c0 ≠ 0
+hs : sJ k c0 c1 ≠ 0
+hs' : sJ k (c0 + 0 * d0) (c1 + 0 * d1) ≠ 0
+hN :
+  HasDerivAt
+    (fun e =>
+      al k (c0 + e * d0) * (c2 + e * d2) + k * EJ k (c0 + e * d0) (c1 + e * d1) +
+        (c1 + e * d1) * (m * (c0 + e * d0) + k * (c1 + e * d1)))
+    (pkapN k m c0 c1 c2 d0 d1 d2) 0
+h :
+  HasDerivAt
+    ((fun e =>
+        al k (c0 + e * d0) * (c2 + e * d2) + k * EJ k (c0 + e * d0) (c1 + e * d1) +
+          (c1 + e * d1) * (m * (c0 + e * d0) + k * (c1 + e * d1))) /
+      (fun e => sJ k (c0 + e * d0) (c1 + e * d1)) ^ 3)
+    ((pkapN k m c0 c1 c2 d0 d1 d2 * ((fun e => sJ k (c0 + e * d0) (c1 + e * d1)) ^ 3) 0 -
+        (al k (c0 + 0 * d0) * (c2 + 0 * d2) + k * EJ k (c0 + 0 * d0) (c1 + 0 * d1) +
+            (c1 + 0 * d1) * (m * (c0 + 0 * d0) + k * (c1 + 0 * d1))) *
+          (↑3 * sJ k (c0 + 0 * d0) (c1 + 0 * d1) ^ (3 - 1) * psJ k c0 c1 d0 d1)) /
+      ((fun e => sJ k (c0 + e * d0) (c1 + e * d1)) ^ 3) 0 ^ 2)
+    0
+⊢ pkapN k m c0 c1 c2 d0 d1 d2 * ((fun e => sJ k (c0 + e * d0) (e * d1 + c1)) ^ 3) 0 * sJ k c0 c1 ^ 4 -
+            c0 * c1 * m * sJ k c0 c1 ^ 6 * psJ k c0 c1 d0 d1 * 3 -
+          c1 ^ 2 * k * sJ k c0 c1 ^ 6 * psJ k c0 c1 d0 d1 * 3 -
+        al k c0 * c2 * sJ k c0 c1 ^ 6 * psJ k c0 c1 d0 d1 * 3 -
+      k * EJ k c0 c1 * sJ k c0 c1 ^ 6 * psJ k c0 c1 d0 d1 * 3 =
+    pkapN k m c0 c1 c2 d0 d1 d2 * sJ k c0 c1 * ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 3) 0 ^ 2 -
+            c0 * c1 * m * psJ k c0 c1 d0 d1 * ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 3) 0 ^ 2 * 3 -
+          c1 ^ 2 * k * psJ k c0 c1 d0 d1 * ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 3) 0 ^ 2 * 3 -
+        al k c0 * c2 * psJ k c0 c1 d0 d1 * ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 3) 0 ^ 2 * 3 -
+      k * EJ k c0 c1 * psJ k c0 c1 d0 d1 * ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 3) 0 ^ 2 * 3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlLine.lean:171:57: error: unsolved goals
+f1 f2 k m p X X1 X2 c0 c1 c2 d0 d1 d2 : ℝ
+hal : al k c0 ≠ 0
+hs : sJ k c0 c1 ≠ 0
+hs' : sJ k (c0 + 0 * d0) (c1 + 0 * d1) ≠ 0
+hS : HasDerivAt (fun e => sJ k (c0 + e * d0) (c1 + e * d1)) (psJ k c0 c1 d0 d1) 0
+h :
+  HasDerivAt
+    ((((fun e => Phi2 f1 f2 k m p X X1 X2 (c0 + e * d0) (c1 + e * d1) (c2 + e * d2)) * fun e =>
+          sJ k (c0 + e * d0) (c1 + e * d1)) -
+        (fun e => Phi1 f1 k m X X1 (c0 + e * d0) (c1 + e * d1)) * fun e =>
+          J1 k m (c0 + e * d0) (c1 + e * d1) (c2 + e * d2)) /
+      (fun e => sJ k (c0 + e * d0) (c1 + e * d1)) ^ 2)
+    (((pPhi2 f1 f2 k m p X X1 X2 c0 c1 c2 d0 d1 d2 * sJ k (c0 + 0 * d0) (c1 + 0 * d1) +
+              Phi2 f1 f2 k m p X X1 X2 (c0 + 0 * d0) (c1 + 0 * d1) (c2 + 0 * d2) * psJ k c0 c1 d0 d1 -
+            (pPhi1 f1 k m X X1 c0 c1 d0 d1 * J1 k m (c0 + 0 * d0) (c1 + 0 * d1) (c2 + 0 * d2) +
+              Phi1 f1 k m X X1 (c0 + 0 * d0) (c1 + 0 * d1) * pJ1 k m c0 c1 c2 d0 d1 d2)) *
+          ((fun e => sJ k (c0 + e * d0) (c1 + e * d1)) ^ 2) 0 -
+        (((fun e => Phi2 f1 f2 k m p X X1 X2 (c0 + e * d0) (c1 + e * d1) (c2 + e * d2)) * fun e =>
+                sJ k (c0 + e * d0) (c1 + e * d1)) -
+              (fun e => Phi1 f1 k m X X1 (c0 + e * d0) (c1 + e * d1)) * fun e =>
+                J1 k m (c0 + e * d0) (c1 + e * d1) (c2 + e * d2))
+            0 *
+          (↑2 * sJ k (c0 + 0 * d0) (c1 + 0 * d1) ^ (2 - 1) * psJ k c0 c1 d0 d1)) /
+      ((fun e => sJ k (c0 + e * d0) (c1 + e * d1)) ^ 2) 0 ^ 2)
+    0
+⊢ sJ k c0 c1 ^ 3 * Phi2 f1 f2 k m p X X1 X2 c0 c1 c2 * psJ k c0 c1 d0 d1 *
+              ((fun e => sJ k (c0 + e * d0) (e * d1 + c1)) ^ 2) 0 -
+            sJ k c0 c1 ^ 3 * pPhi1 f1 k m X X1 c0 c1 d0 d1 * J1 k m c0 c1 c2 *
+              ((fun e => sJ k (c0 + e * d0) (e * d1 + c1)) ^ 2) 0 -
+          sJ k c0 c1 ^ 3 * Phi1 f1 k m X X1 c0 c1 * pJ1 k m c0 c1 c2 d0 d1 d2 *
+            ((fun e => sJ k (c0 + e * d0) (e * d1 + c1)) ^ 2) 0 +
+        sJ k c0 c1 ^ 4 * pPhi2 f1 f2 k m p X X1 X2 c0 c1 c2 d0 d1 d2 *
+          ((fun e => sJ k (c0 + e * d0) (e * d1 + c1)) ^ 2) 0 -
+      sJ k c0 c1 ^ 4 * psJ k c0 c1 d0 d1 *
+          (((fun e => Phi2 f1 f2 k m p X X1 X2 (c0 + d0 * e) (c1 + d1 * e) (e * d2 + c2)) * fun e =>
+                sJ k (c0 + d0 * e) (c1 + d1 * e)) -
+              (fun e => Phi1 f1 k m X X1 (c0 + d0 * e) (c1 + d1 * e)) * fun e =>
+                J1 k m (c0 + d0 * e) (c1 + d1 * e) (c2 + d2 * e))
+            0 *
+        2 =
+    -(sJ k c0 c1 * Phi2 f1 f2 k m p X X1 X2 c0 c1 c2 * psJ k c0 c1 d0 d1 *
+                ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 2) 0 ^ 2) -
+            sJ k c0 c1 * pPhi1 f1 k m X X1 c0 c1 d0 d1 * J1 k m c0 c1 c2 *
+              ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 2) 0 ^ 2 -
+          sJ k c0 c1 * Phi1 f1 k m X X1 c0 c1 * pJ1 k m c0 c1 c2 d0 d1 d2 *
+            ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 2) 0 ^ 2 +
+        sJ k c0 c1 ^ 2 * pPhi2 f1 f2 k m p X X1 X2 c0 c1 c2 d0 d1 d2 *
+          ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 2) 0 ^ 2 +
+      psJ k c0 c1 d0 d1 * J1 k m c0 c1 c2 * Phi1 f1 k m X X1 c0 c1 *
+          ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 2) 0 ^ 2 *
+        2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlLine.lean:181:49: error: unsolved goals
+f1 k m X X1 c0 c1 c2 d0 d1 d2 : ℝ
+hal : al k c0 ≠ 0
+hs : sJ k c0 c1 ≠ 0
+hs' : sJ k (c0 + 0 * d0) (c1 + 0 * d1) ≠ 0
+hS : HasDerivAt (fun e => sJ k (c0 + e * d0) (c1 + e * d1)) (psJ k c0 c1 d0 d1) 0
+h :
+  HasDerivAt
+    ((((fun y => 2 * Phi1 f1 k m X X1 (c0 + y * d0) (c1 + y * d1)) * fun e => sJ k (c0 + e * d0) (c1 + e * d1)) -
+        (fun e => Phi k X (c0 + e * d0)) * fun e => J1 k m (c0 + e * d0) (c1 + e * d1) (c2 + e * d2)) /
+      (fun e => sJ k (c0 + e * d0) (c1 + e * d1)) ^ 2)
+    (((2 * pPhi1 f1 k m X X1 c0 c1 d0 d1 * sJ k (c0 + 0 * d0) (c1 + 0 * d1) +
+              2 * Phi1 f1 k m X X1 (c0 + 0 * d0) (c1 + 0 * d1) * psJ k c0 c1 d0 d1 -
+            (pPhi k X c0 d0 * J1 k m (c0 + 0 * d0) (c1 + 0 * d1) (c2 + 0 * d2) +
+              Phi k X (c0 + 0 * d0) * pJ1 k m c0 c1 c2 d0 d1 d2)) *
+          ((fun e => sJ k (c0 + e * d0) (c1 + e * d1)) ^ 2) 0 -
+        (((fun y => 2 * Phi1 f1 k m X X1 (c0 + y * d0) (c1 + y * d1)) * fun e => sJ k (c0 + e * d0) (c1 + e * d1)) -
+              (fun e => Phi k X (c0 + e * d0)) * fun e => J1 k m (c0 + e * d0) (c1 + e * d1) (c2 + e * d2))
+            0 *
+          (↑2 * sJ k (c0 + 0 * d0) (c1 + 0 * d1) ^ (2 - 1) * psJ k c0 c1 d0 d1)) /
+      ((fun e => sJ k (c0 + e * d0) (c1 + e * d1)) ^ 2) 0 ^ 2)
+    0
+⊢ sJ k c0 c1 ^ 3 * Phi1 f1 k m X X1 c0 c1 * psJ k c0 c1 d0 d1 * ((fun e => sJ k (c0 + e * d0) (e * d1 + c1)) ^ 2) 0 *
+              2 -
+            sJ k c0 c1 ^ 3 * pPhi k X c0 d0 * J1 k m c0 c1 c2 * ((fun e => sJ k (c0 + e * d0) (e * d1 + c1)) ^ 2) 0 -
+          sJ k c0 c1 ^ 3 * Phi k X c0 * pJ1 k m c0 c1 c2 d0 d1 d2 *
+            ((fun e => sJ k (c0 + e * d0) (e * d1 + c1)) ^ 2) 0 +
+        sJ k c0 c1 ^ 4 * pPhi1 f1 k m X X1 c0 c1 d0 d1 * ((fun e => sJ k (c0 + e * d0) (e * d1 + c1)) ^ 2) 0 * 2 -
+      sJ k c0 c1 ^ 4 * psJ k c0 c1 d0 d1 *
+          (((fun y => Phi1 f1 k m X X1 (c0 + d0 * y) (c1 + d1 * y) * 2) * fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) -
+              (fun e => Phi k X (c0 + d0 * e)) * fun e => J1 k m (c0 + d0 * e) (c1 + d1 * e) (e * d2 + c2))
+            0 *
+        2 =
+    -(sJ k c0 c1 * Phi1 f1 k m X X1 c0 c1 * psJ k c0 c1 d0 d1 *
+                  ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 2) 0 ^ 2 *
+                2) -
+            sJ k c0 c1 * pPhi k X c0 d0 * J1 k m c0 c1 c2 * ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 2) 0 ^ 2 -
+          sJ k c0 c1 * Phi k X c0 * pJ1 k m c0 c1 c2 d0 d1 d2 *
+            ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 2) 0 ^ 2 +
+        sJ k c0 c1 ^ 2 * pPhi1 f1 k m X X1 c0 c1 d0 d1 * ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 2) 0 ^ 2 * 2 +
+      psJ k c0 c1 d0 d1 * J1 k m c0 c1 c2 * Phi k X c0 * ((fun e => sJ k (c0 + d0 * e) (c1 + d1 * e)) ^ 2) 0 ^ 2 * 2
+CWFlow/Hairclip/E02S/NlLine.lean:219:47: error: No goals to be solved
+CWFlow/Hairclip/E02S/NlLine.lean:231:47: error: No goals to be solved
+CWFlow/Hairclip/E02S/NlLine.lean:242:47: error: No goals to be solved
+'CWFlow.Hairclip.E02S.NlJ.l_tc0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/NlLine.lean:247:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.NlJ.l_tc0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.NlJ.l_tc0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/NlLine.lean: rc=1 killed=False time=20s lowest_commit=14061MB

@@ -1,0 +1,209 @@
+{
+ "all_ok": true,
+ "argv": [],
+ "inputs": {
+  "/home/claude/s1spec/step3nl_v4c_d1export/d1_replay_v3.py": "53e9394c63f4fbf3978bf85aa7e6f1bcbf0fbde43e1539735e564d7d8259f11b",
+  "/home/claude/s1spec/step3nl_v4c_d1export/out/d1_export.json": "b0851f5bb37866ca70a830ff09fa3129ed35610bae70493796069f912cd638d1",
+  "/home/claude/s1spec/writeup/lean_wp/WP23b_DESIGN/tools/l2_replay.py": "aa8d235b6592c07759676be9c657c0146c2ef56835ac5878fc1d7bc3ecaec5b8"
+ },
+ "parts": {
+  "Phi": 3.325929055468871e-05,
+  "S33": 0.0010619874812913266,
+  "classes": [
+   {
+    "I": [
+     2,
+     2
+    ],
+    "cost": 0.00011009317239072877,
+    "handler": "pair",
+    "route": "data",
+    "tag": "pairs"
+   },
+   {
+    "I": [
+     2,
+     2,
+     2
+    ],
+    "cost": 0.00811523097205935,
+    "handler": "phi",
+    "route": null,
+    "tag": "pairs"
+   },
+   {
+    "I": [
+     2,
+     2,
+     3
+    ],
+    "cost": 0.00018582716249816028,
+    "handler": "ibp223",
+    "route": null,
+    "tag": "pairs"
+   },
+   {
+    "I": [
+     2,
+     2,
+     3
+    ],
+    "cost": 0.0005574814874937384,
+    "handler": "ibp223",
+    "route": null,
+    "tag": "pairs"
+   },
+   {
+    "I": [
+     2,
+     3
+    ],
+    "cost": 0.0033025779772445363,
+    "handler": "pair",
+    "route": "data",
+    "tag": "pairs"
+   },
+   {
+    "I": [
+     2,
+     4
+    ],
+    "cost": 1.9222855519009097e-05,
+    "handler": "pair",
+    "route": "young",
+    "tag": "pairs"
+   },
+   {
+    "I": [
+     2,
+     2,
+     2
+    ],
+    "cost": 0.005044368025788559,
+    "handler": "phi",
+    "route": null,
+    "tag": "top"
+   },
+   {
+    "I": [
+     2,
+     2,
+     3
+    ],
+    "cost": 0.00037165432499632056,
+    "handler": "ibp223",
+    "route": null,
+    "tag": "top"
+   },
+   {
+    "I": [
+     2,
+     2,
+     3
+    ],
+    "cost": 0.0002090555578101519,
+    "handler": "ibp223",
+    "route": null,
+    "tag": "top"
+   }
+  ],
+  "cls": 0.012290433627206276,
+  "deltas": {
+   "5": "[0.001900000000000 +/- 9.83e-17]",
+   "top": "[0.3236000000000 +/- 1.53e-14]"
+  },
+  "extra": 0.0014341546533133687,
+  "foot": 0.00037216717202200045,
+  "inflow": 0.019538483475085577,
+  "ramp_comm": 0.011754734406441258,
+  "top": {
+   "J_route_for_comparison": 3.165265490793786,
+   "cpp": 0.0013511171854052595,
+   "delta": 0.3236000000000132,
+   "route": "IBP",
+   "young": 0.003257773827787025
+  }
+ },
+ "targets": {
+  "D_window_const2<=Dsrc2": {
+   "lit": "0.0552517751291",
+   "ok": true,
+   "rel": "<=",
+   "replay": "5.520141853486393e-02",
+   "room": "9.1223e-04",
+   "room_over_pad": "912233.6993"
+  },
+  "Ds2": {
+   "lit": "6.05040280256e-06",
+   "ok": true,
+   "rel": "<=",
+   "replay": "6.050402796546400e-06",
+   "room": "9.9392e-10",
+   "room_over_pad": "0.9939"
+  },
+  "Dsrc2": {
+   "lit": "0.0552517751291",
+   "ok": true,
+   "rel": "<=",
+   "replay": "5.525177508383727e-02",
+   "room": "8.1921e-10",
+   "room_over_pad": "0.8192"
+  },
+  "F2_2": {
+   "lit": "4.1572066869e-13",
+   "ok": true,
+   "rel": "<=",
+   "replay": "4.157206682737317e-13",
+   "room": "1.0013e-09",
+   "room_over_pad": "1.0013"
+  },
+  "G20 (chain raw)": {
+   "lit": "3.01543762439",
+   "ok": true,
+   "rel": "<=",
+   "replay": "3.015437621365550e+00",
+   "room": "1.0030e-09",
+   "room_over_pad": "1.0030"
+  },
+  "G21 (chain raw)": {
+   "lit": "118.552128707",
+   "ok": true,
+   "rel": "<=",
+   "replay": "1.185521285875402e+02",
+   "room": "1.0077e-09",
+   "room_over_pad": "1.0077"
+  },
+  "gp2": {
+   "lit": "0.119546641549",
+   "ok": true,
+   "rel": ">=",
+   "replay": "1.195466416692881e-01",
+   "room": "1.0062e-09",
+   "room_over_pad": "1.0062"
+  },
+  "kap20 (chain raw)": {
+   "lit": "6.23115865475e-09",
+   "ok": true,
+   "rel": "<=",
+   "replay": "6.231158648516789e-09",
+   "room": "1.0003e-09",
+   "room_over_pad": "1.0003"
+  },
+  "kap21 (chain raw)": {
+   "lit": "3.91448135496e-08",
+   "ok": true,
+   "rel": "<=",
+   "replay": "3.914481351037124e-08",
+   "room": "1.0021e-09",
+   "room_over_pad": "1.0021"
+  },
+  "kap22 (chain raw)": {
+   "lit": "1.24150809521e-05",
+   "ok": true,
+   "rel": "<=",
+   "replay": "1.241508093963043e-05",
+   "room": "1.0044e-09",
+   "room_over_pad": "1.0044"
+  }
+ }
+}

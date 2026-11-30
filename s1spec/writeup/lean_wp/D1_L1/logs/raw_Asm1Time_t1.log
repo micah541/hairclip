@@ -1,0 +1,82 @@
+== 2026-11-27T10:13:35-08:00 SAD1/Asm1Time.lean run t1
+sha256 start 60b56555bc6f6c6bef1043e39171562645f9ab633ac81d391317fdbddb45f524
+CWFlow.Hairclip.SAD1.Asm1Time	4200 modules	2918 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=49 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/Asm1Time.lean:36:5: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/SAD1/Asm1Time.lean:87:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √(Z σ) ^ 2
+in the target expression
+  (P * √(X σ) + Q * √(Y σ) + R * √(Z σ)) ^ 2 =
+    (P * √(X σ) + Q * √(Y σ)) ^ 2 + 2 * R * ((P * √(X σ) + Q * √(Y σ)) * √(Z σ)) + R ^ 2 * Z σ
+
+X Y Z : ℝ → ℝ
+γ τ₁ τ' Xd Yd Zd P Q R ρ : ℝ
+hle : τ₁ ≤ τ'
+hP : 0 ≤ P
+hQ : 0 ≤ Q
+hR : 0 ≤ R
+hρ : 0 ≤ ρ
+hX0 : ∀ (σ : ℝ), 0 ≤ X σ
+hY0 : ∀ (σ : ℝ), 0 ≤ Y σ
+hZ0 : ∀ (σ : ℝ), 0 ≤ Z σ
+hXi : IntervalIntegrable X volume τ₁ τ'
+hYi : IntervalIntegrable Y volume τ₁ τ'
+hZi : IntervalIntegrable Z volume τ₁ τ'
+hX : TrBound γ X τ₁ τ' Xd Xd (ρ * Xd)
+hY : TrBound γ Y τ₁ τ' Yd Yd (ρ * Yd)
+hZ : TrBound γ Z τ₁ τ' Zd Zd (ρ * Zd)
+W : ℝ → ℝ := fun σ => (P * √(X σ) + Q * √(Y σ)) ^ 2
+hW0 : ∀ (σ : ℝ), 0 ≤ W σ
+hsW : ∀ (σ : ℝ), √(W σ) = P * √(X σ) + Q * √(Y σ)
+eW : W = fun σ => P ^ 2 * X σ + 2 * P * Q * (√(X σ) * √(Y σ)) + Q ^ 2 * Y σ
+hWi : IntervalIntegrable W volume τ₁ τ'
+hWt :
+  TrBound γ (fun σ => (P * √(X σ) + Q * √(Y σ)) ^ 2) τ₁ τ' ((P * √Xd + Q * √Yd) ^ 2) ((P * √Xd + Q * √Yd) ^ 2)
+    (ρ * (P * √Xd + Q * √Yd) ^ 2)
+hWd0 : 0 ≤ P * √Xd + Q * √Yd
+hT :
+  TrBound γ (fun σ => (P * √(X σ) + Q * √(Y σ) + R * √(Z σ)) ^ 2) τ₁ τ' ((P * √Xd + Q * √Yd + R * √Zd) ^ 2)
+    ((P * √Xd + Q * √Yd + R * √Zd) ^ 2) (ρ * (P * √Xd + Q * √Yd + R * √Zd) ^ 2)
+ef : (fun σ => (1 * √(W σ) + R * √(Z σ)) ^ 2) = fun σ => (P * √(X σ) + Q * √(Y σ) + R * √(Z σ)) ^ 2
+e2 : 1 * (P * √Xd + Q * √Yd) + R * √Zd = P * √Xd + Q * √Yd + R * √Zd
+σ : ℝ
+⊢ (P * √(X σ) + Q * √(Y σ) + R * √(Z σ)) ^ 2 =
+    (P * √(X σ) + Q * √(Y σ)) ^ 2 + 2 * R * ((P * √(X σ) + Q * √(Y σ)) * √(Z σ)) + R ^ 2 * Z σ
+CWFlow/Hairclip/SAD1/Asm1Time.lean:98:53: warning: Variable name `hJ0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hJ0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/SAD1/Asm1Time.lean:98:69: warning: Variable name `hJ1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hJ1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CWFlow.Hairclip.Step3.SA.D1.Asm1.tr_sq3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm1Time.lean:178:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.tr_sq3' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.tr_sq3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm1.convW_tr2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm1Time.lean:180:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.convW_tr2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.convW_tr2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.Asm1.ramp_tr2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Asm1Time.lean:182:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.ramp_tr2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Asm1.ramp_tr2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/Asm1Time.lean: rc=1 killed=False time=20s lowest_commit=15003MB
+rc=0
+sha256 end 60b56555bc6f6c6bef1043e39171562645f9ab633ac81d391317fdbddb45f524

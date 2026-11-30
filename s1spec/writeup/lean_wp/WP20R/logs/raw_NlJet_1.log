@@ -1,0 +1,330 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/E02S/NlJet.lean:82:2: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlJet.lean:85:91: error: unsolved goals
+f1 k m p X X1 X2 U0 U1 U2 f2 : ℝ
+hal : 1 - k * U0 ≠ 0
+hs : sJ k U0 U1 ≠ 0
+hal' : 1 + -1 * U0 * k ≠ 0
+hEJ : EJ k U0 U1 = (1 - k * U0) ^ 2 + U1 ^ 2
+⊢ ⋯ - ⋯ - ⋯ * U2 + ⋯ * U2 * 2 + X * k * U0 ^ 2 * m * U2 * 3 + X * k * U0 ^ 3 * m ^ 2 * U1 * 2 -
+                                                                                              X * k * U1 *
+                                                                                                    sJ k U0 U1 ^ 2 *
+                                                                                                  U2 *
+                                                                                                2 +
+                                                                                            X * k * U1 ^ 3 * U2 * 2 +
+                                                                                          X * k ^ 2 * U0 * U1 *
+                                                                                                sJ k U0 U1 ^ 2 *
+                                                                                              U2 *
+                                                                                            2 -
+                                                                                        X * k ^ 2 * U0 * U1 ^ 3 * U2 *
+                                                                                          2 +
+                                                                                      X * k ^ 2 * U0 ^ 2 * m * 4 +
+                                                                                    X * k ^ 2 * U0 ^ 2 * m * U1 ^ 2 *
+                                                                                      6 +
+                                                                                  X * k ^ 2 * U0 ^ 2 * m *
+                                                                                      sJ k U0 U1 ^ 2 *
+                                                                                    4 +
+                                                                                X * k ^ 2 * U0 ^ 2 * U1 * U2 ^ 2 -
+                                                                              X * k ^ 2 * U0 ^ 3 * m * U2 * 3 -
+                                                                            X * k ^ 2 * U0 ^ 4 * m ^ 2 * U1 -
+                                                                          X * k ^ 2 * U1 -
+                                                                        X * k ^ 2 * U1 * sJ k U0 U1 ^ 2 * 2 -
+                                                                      X * k ^ 2 * U1 ^ 3 * 2 -
+                                                                    X * k ^ 2 * U1 ^ 3 * sJ k U0 U1 ^ 2 * 4 +
+                                                                  X * k ^ 3 * U0 * U1 * 4 +
+                                                                X * k ^ 3 * U0 * U1 * sJ k U0 U1 ^ 2 * 4 +
+                                                              X * k ^ 3 * U0 * U1 ^ 3 * 4 -
+                                                            X * k ^ 3 * U0 ^ 3 * m * 6 -
+                                                          X * k ^ 3 * U0 ^ 3 * m * U1 ^ 2 * 3 -
+                                                        X * k ^ 3 * U0 ^ 3 * m * sJ k U0 U1 ^ 2 * 2 +
+                                                      X * k ^ 3 * U0 ^ 4 * m * U2 -
+                                                    X * k ^ 4 * U0 ^ 2 * U1 * 6 -
+                                                  X * k ^ 4 * U0 ^ 2 * U1 * sJ k U0 U1 ^ 2 * 2 -
+                                                X * k ^ 4 * U0 ^ 2 * U1 ^ 3 * 2 +
+                                              X * k ^ 4 * U0 ^ 4 * m * 4 +
+                                            X * k ^ 5 * U0 ^ 3 * U1 * 4 -
+                                          X * k ^ 5 * U0 ^ 5 * m -
+                                        X * k ^ 6 * U0 ^ 4 * U1 +
+                                      X * U0 * m * U1 ^ 2 * U2 -
+                                    X * U0 * m * sJ k U0 U1 ^ 2 * U2 * 2 -
+                                  X * U0 * m * U2 -
+                                X * U0 ^ 2 * m ^ 2 * U1 -
+                              X * U0 ^ 2 * m ^ 2 * U1 * sJ k U0 U1 ^ 2 * 2 +
+                            X * U1 * U2 ^ 2 +
+                          X1 * k * U0 * sJ k U0 U1 ^ 2 * U2 * 4 +
+                        X1 * k * U0 ^ 2 * m * U1 * sJ k U0 U1 ^ 2 * 2 -
+                      X1 * k * U1 ^ 2 * sJ k U0 U1 ^ 2 * 4 -
+                    X1 * k * sJ k U0 U1 ^ 2 * 2 +
+                  X1 * k ^ 2 * U0 * U1 ^ 2 * sJ k U0 U1 ^ 2 * 4 +
+                X1 * k ^ 2 * U0 * sJ k U0 U1 ^ 2 * 6 -
+              X1 * k ^ 2 * U0 ^ 2 * sJ k U0 U1 ^ 2 * U2 * 2 -
+            X1 * k ^ 3 * U0 ^ 2 * sJ k U0 U1 ^ 2 * 6 +
+          X1 * k ^ 4 * U0 ^ 3 * sJ k U0 U1 ^ 2 * 2 -
+        X1 * U0 * m * U1 * sJ k U0 U1 ^ 2 * 2 -
+      X1 * sJ k U0 U1 ^ 2 * U2 * 2 =
+    ⋯ - ⋯ + ⋯ * 4 + ⋯ * ⋯ * 8 + X * k ^ 5 * U0 ^ 3 * U1 * 4 + ⋯ * U1 * sJ k U0 U1 ^ 2 * (1 - k * U0 * 2 + ⋯)⁻¹ * 8 +
+                                                                                              X * k ^ 5 * U0 ^ 4 * U1 *
+                                                                                                  U2 *
+                                                                                                (1 - k * U0)⁻¹ -
+                                                                                            X * k ^ 5 * U0 ^ 5 * m -
+                                                                                          X * k ^ 5 * U0 ^ 5 * m *
+                                                                                                sJ k U0 U1 ^ 2 *
+                                                                                              (1 - k * U0 * 2 +
+                                                                                                  k ^ 2 * U0 ^ 2)⁻¹ *
+                                                                                            2 -
+                                                                                        X * k ^ 6 * U0 ^ 4 * U1 -
+                                                                                      X * k ^ 6 * U0 ^ 4 * U1 *
+                                                                                            sJ k U0 U1 ^ 2 *
+                                                                                          (1 - k * U0 * 2 +
+                                                                                              k ^ 2 * U0 ^ 2)⁻¹ *
+                                                                                        2 +
+                                                                                    X * U0 * m * U1 ^ 2 * U2 *
+                                                                                      (1 - k * U0)⁻¹ -
+                                                                                  X * U0 * m * sJ k U0 U1 ^ 2 * U2 *
+                                                                                      (1 - k * U0 * 2 +
+                                                                                          k ^ 2 * U0 ^ 2)⁻¹ *
+                                                                                    2 -
+                                                                                X * U0 * m * U2 -
+                                                                              X * U0 ^ 2 * m ^ 2 * U1 -
+                                                                            X * U0 ^ 2 * m ^ 2 * U1 * sJ k U0 U1 ^ 2 *
+                                                                                (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ *
+                                                                              2 +
+                                                                          X * U1 * U2 ^ 2 * (1 - k * U0)⁻¹ +
+                                                                        X1 * k * U0 * sJ k U0 U1 ^ 2 * U2 *
+                                                                            (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ *
+                                                                          4 +
+                                                                      X1 * k * U0 * sJ k U0 U1 ^ 2 * U2 *
+                                                                          (1 - k * U0)⁻¹ *
+                                                                        3 +
+                                                                    X1 * k * U0 ^ 2 * m * U1 * sJ k U0 U1 ^ 2 *
+                                                                        (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ *
+                                                                      3 +
+                                                                  X1 * k * U0 ^ 2 * m * U1 * sJ k U0 U1 ^ 2 *
+                                                                      (1 - k * U0)⁻¹ *
+                                                                    2 -
+                                                                X1 * k * U1 ^ 2 * sJ k U0 U1 ^ 2 *
+                                                                    (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ *
+                                                                  2 -
+                                                              X1 * k * U1 ^ 2 * sJ k U0 U1 ^ 2 * (1 - k * U0)⁻¹ * 2 -
+                                                            X1 * k * sJ k U0 U1 ^ 2 *
+                                                              (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ -
+                                                          X1 * k * sJ k U0 U1 ^ 2 * (1 - k * U0)⁻¹ +
+                                                        X1 * k ^ 2 * U0 * U1 ^ 2 * sJ k U0 U1 ^ 2 *
+                                                            (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ *
+                                                          6 +
+                                                      X1 * k ^ 2 * U0 * U1 ^ 2 * sJ k U0 U1 ^ 2 * (1 - k * U0)⁻¹ * 4 +
+                                                    X1 * k ^ 2 * U0 * sJ k U0 U1 ^ 2 *
+                                                        (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ *
+                                                      5 +
+                                                  X1 * k ^ 2 * U0 * sJ k U0 U1 ^ 2 * (1 - k * U0)⁻¹ * 4 -
+                                                X1 * k ^ 2 * U0 ^ 2 * sJ k U0 U1 ^ 2 * U2 *
+                                                    (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ *
+                                                  6 -
+                                              X1 * k ^ 2 * U0 ^ 2 * sJ k U0 U1 ^ 2 * U2 * (1 - k * U0)⁻¹ * 3 -
+                                            X1 * k ^ 2 * U0 ^ 3 * m * U1 * sJ k U0 U1 ^ 2 *
+                                                (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ *
+                                              3 -
+                                          X1 * k ^ 2 * U0 ^ 3 * m * U1 * sJ k U0 U1 ^ 2 * (1 - k * U0)⁻¹ -
+                                        X1 * k ^ 3 * U0 ^ 2 * U1 ^ 2 * sJ k U0 U1 ^ 2 *
+                                            (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ *
+                                          6 -
+                                      X1 * k ^ 3 * U0 ^ 2 * U1 ^ 2 * sJ k U0 U1 ^ 2 * (1 - k * U0)⁻¹ * 2 -
+                                    X1 * k ^ 3 * U0 ^ 2 * sJ k U0 U1 ^ 2 * (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ * 10 -
+                                  X1 * k ^ 3 * U0 ^ 2 * sJ k U0 U1 ^ 2 * (1 - k * U0)⁻¹ * 6 +
+                                X1 * k ^ 3 * U0 ^ 3 * sJ k U0 U1 ^ 2 * U2 * (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ * 4 +
+                              X1 * k ^ 3 * U0 ^ 3 * sJ k U0 U1 ^ 2 * U2 * (1 - k * U0)⁻¹ +
+                            X1 * k ^ 3 * U0 ^ 4 * m * U1 * sJ k U0 U1 ^ 2 * (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ +
+                          X1 * k ^ 4 * U0 ^ 3 * U1 ^ 2 * sJ k U0 U1 ^ 2 * (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ * 2 +
+                        X1 * k ^ 4 * U0 ^ 3 * sJ k U0 U1 ^ 2 * (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ * 10 +
+                      X1 * k ^ 4 * U0 ^ 3 * sJ k U0 U1 ^ 2 * (1 - k * U0)⁻¹ * 4 -
+                    X1 * k ^ 4 * U0 ^ 4 * sJ k U0 U1 ^ 2 * U2 * (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ -
+                  X1 * k ^ 5 * U0 ^ 4 * sJ k U0 U1 ^ 2 * (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ * 5 -
+                X1 * k ^ 5 * U0 ^ 4 * sJ k U0 U1 ^ 2 * (1 - k * U0)⁻¹ +
+              X1 * k ^ 6 * U0 ^ 5 * sJ k U0 U1 ^ 2 * (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ -
+            X1 * U0 * m * U1 * sJ k U0 U1 ^ 2 * (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ -
+          X1 * U0 * m * U1 * sJ k U0 U1 ^ 2 * (1 - k * U0)⁻¹ -
+        X1 * sJ k U0 U1 ^ 2 * U2 * (1 - k * U0 * 2 + k ^ 2 * U0 ^ 2)⁻¹ -
+      X1 * sJ k U0 U1 ^ 2 * U2 * (1 - k * U0)⁻¹
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlJet.lean:98:80: error: unsolved goals
+f1 f2 k m p X X1 X2 U0 U1 U2 : ℝ
+hal : 1 - k * U0 ≠ 0
+hs : sJ k U0 U1 ≠ 0
+hal' : 1 + -1 * U0 * k ≠ 0
+h4 : sJ k U0 U1 ^ 4 = (U1 ^ 2 + (1 + -1 * U0 * k) ^ 2) ^ 2
+hE : U1 ^ 2 + (1 + -1 * U0 * k) ^ 2 ≠ 0
+e :
+  -(HdC2 k X U0 U1 * kap k m U0 U1 U2) =
+    -(X * (al k U0 * U2 + k * EJ k U0 U1 + U1 * (m * U0 + k * U1))) / (al k U0 * sJ k U0 U1 ^ 4)
+⊢ X * k * U0 * U2 *
+                  (1 - k * U0 * 4 - k * U0 * U1 ^ 2 * 4 + k ^ 2 * U0 ^ 2 * 6 + k ^ 2 * U0 ^ 2 * U1 ^ 2 * 2 -
+                            k ^ 3 * U0 ^ 3 * 4 +
+                          k ^ 4 * U0 ^ 4 +
+                        U1 ^ 2 * 2 +
+                      U1 ^ 4)⁻¹ -
+                X * k * U1 ^ 2 *
+                    (1 - k * U0 * 4 - k * U0 * U1 ^ 2 * 4 + k ^ 2 * U0 ^ 2 * 6 + k ^ 2 * U0 ^ 2 * U1 ^ 2 * 2 -
+                              k ^ 3 * U0 ^ 3 * 4 +
+                            k ^ 4 * U0 ^ 4 +
+                          U1 ^ 2 * 2 +
+                        U1 ^ 4)⁻¹ *
+                  2 -
+              X * k *
+                (1 - k * U0 * 4 - k * U0 * U1 ^ 2 * 4 + k ^ 2 * U0 ^ 2 * 6 + k ^ 2 * U0 ^ 2 * U1 ^ 2 * 2 -
+                          k ^ 3 * U0 ^ 3 * 4 +
+                        k ^ 4 * U0 ^ 4 +
+                      U1 ^ 2 * 2 +
+                    U1 ^ 4)⁻¹ +
+            X * k ^ 2 * U0 *
+                (1 - k * U0 * 4 - k * U0 * U1 ^ 2 * 4 + k ^ 2 * U0 ^ 2 * 6 + k ^ 2 * U0 ^ 2 * U1 ^ 2 * 2 -
+                          k ^ 3 * U0 ^ 3 * 4 +
+                        k ^ 4 * U0 ^ 4 +
+                      U1 ^ 2 * 2 +
+                    U1 ^ 4)⁻¹ *
+              2 -
+          X * k ^ 3 * U0 ^ 2 *
+            (1 - k * U0 * 4 - k * U0 * U1 ^ 2 * 4 + k ^ 2 * U0 ^ 2 * 6 + k ^ 2 * U0 ^ 2 * U1 ^ 2 * 2 -
+                      k ^ 3 * U0 ^ 3 * 4 +
+                    k ^ 4 * U0 ^ 4 +
+                  U1 ^ 2 * 2 +
+                U1 ^ 4)⁻¹ -
+        X * U0 * U1 * m *
+          (1 - k * U0 * 4 - k * U0 * U1 ^ 2 * 4 + k ^ 2 * U0 ^ 2 * 6 + k ^ 2 * U0 ^ 2 * U1 ^ 2 * 2 -
+                    k ^ 3 * U0 ^ 3 * 4 +
+                  k ^ 4 * U0 ^ 4 +
+                U1 ^ 2 * 2 +
+              U1 ^ 4)⁻¹ -
+      X * U2 *
+        (1 - k * U0 * 4 - k * U0 * U1 ^ 2 * 4 + k ^ 2 * U0 ^ 2 * 6 + k ^ 2 * U0 ^ 2 * U1 ^ 2 * 2 - k ^ 3 * U0 ^ 3 * 4 +
+                k ^ 4 * U0 ^ 4 +
+              U1 ^ 2 * 2 +
+            U1 ^ 4)⁻¹ =
+    X * k * U0 * U2 *
+                            (1 - k * U0 * 5 - k * U0 * U1 ^ 2 * 6 - k * U0 * U1 ^ 4 + k ^ 2 * U0 ^ 2 * 10 +
+                                            k ^ 2 * U0 ^ 2 * U1 ^ 2 * 6 -
+                                          k ^ 3 * U0 ^ 3 * 10 -
+                                        k ^ 3 * U0 ^ 3 * U1 ^ 2 * 2 +
+                                      k ^ 4 * U0 ^ 4 * 5 -
+                                    k ^ 5 * U0 ^ 5 +
+                                  U1 ^ 2 * 2 +
+                                U1 ^ 4)⁻¹ *
+                          2 +
+                        X * k * U0 ^ 2 * U1 * m *
+                          (1 - k * U0 * 5 - k * U0 * U1 ^ 2 * 6 - k * U0 * U1 ^ 4 + k ^ 2 * U0 ^ 2 * 10 +
+                                          k ^ 2 * U0 ^ 2 * U1 ^ 2 * 6 -
+                                        k ^ 3 * U0 ^ 3 * 10 -
+                                      k ^ 3 * U0 ^ 3 * U1 ^ 2 * 2 +
+                                    k ^ 4 * U0 ^ 4 * 5 -
+                                  k ^ 5 * U0 ^ 5 +
+                                U1 ^ 2 * 2 +
+                              U1 ^ 4)⁻¹ -
+                      X * k * U1 ^ 2 *
+                          (1 - k * U0 * 5 - k * U0 * U1 ^ 2 * 6 - k * U0 * U1 ^ 4 + k ^ 2 * U0 ^ 2 * 10 +
+                                          k ^ 2 * U0 ^ 2 * U1 ^ 2 * 6 -
+                                        k ^ 3 * U0 ^ 3 * 10 -
+                                      k ^ 3 * U0 ^ 3 * U1 ^ 2 * 2 +
+                                    k ^ 4 * U0 ^ 4 * 5 -
+                                  k ^ 5 * U0 ^ 5 +
+                                U1 ^ 2 * 2 +
+                              U1 ^ 4)⁻¹ *
+                        2 -
+                    X * k *
+                      (1 - k * U0 * 5 - k * U0 * U1 ^ 2 * 6 - k * U0 * U1 ^ 4 + k ^ 2 * U0 ^ 2 * 10 +
+                                      k ^ 2 * U0 ^ 2 * U1 ^ 2 * 6 -
+                                    k ^ 3 * U0 ^ 3 * 10 -
+                                  k ^ 3 * U0 ^ 3 * U1 ^ 2 * 2 +
+                                k ^ 4 * U0 ^ 4 * 5 -
+                              k ^ 5 * U0 ^ 5 +
+                            U1 ^ 2 * 2 +
+                          U1 ^ 4)⁻¹ +
+                  X * k ^ 2 * U0 * U1 ^ 2 *
+                      (1 - k * U0 * 5 - k * U0 * U1 ^ 2 * 6 - k * U0 * U1 ^ 4 + k ^ 2 * U0 ^ 2 * 10 +
+                                      k ^ 2 * U0 ^ 2 * U1 ^ 2 * 6 -
+                                    k ^ 3 * U0 ^ 3 * 10 -
+                                  k ^ 3 * U0 ^ 3 * U1 ^ 2 * 2 +
+                                k ^ 4 * U0 ^ 4 * 5 -
+                              k ^ 5 * U0 ^ 5 +
+                            U1 ^ 2 * 2 +
+                          U1 ^ 4)⁻¹ *
+                    2 +
+                X * k ^ 2 * U0 *
+                    (1 - k * U0 * 5 - k * U0 * U1 ^ 2 * 6 - k * U0 * U1 ^ 4 + k ^ 2 * U0 ^ 2 * 10 +
+                                    k ^ 2 * U0 ^ 2 * U1 ^ 2 * 6 -
+                                  k ^ 3 * U0 ^ 3 * 10 -
+                                k ^ 3 * U0 ^ 3 * U1 ^ 2 * 2 +
+                              k ^ 4 * U0 ^ 4 * 5 -
+                            k ^ 5 * U0 ^ 5 +
+                          U1 ^ 2 * 2 +
+                        U1 ^ 4)⁻¹ *
+                  3 -
+              X * k ^ 2 * U0 ^ 2 * U2 *
+                (1 - k * U0 * 5 - k * U0 * U1 ^ 2 * 6 - k * U0 * U1 ^ 4 + k ^ 2 * U0 ^ 2 * 10 +
+                                k ^ 2 * U0 ^ 2 * U1 ^ 2 * 6 -
+                              k ^ 3 * U0 ^ 3 * 10 -
+                            k ^ 3 * U0 ^ 3 * U1 ^ 2 * 2 +
+                          k ^ 4 * U0 ^ 4 * 5 -
+                        k ^ 5 * U0 ^ 5 +
+                      U1 ^ 2 * 2 +
+                    U1 ^ 4)⁻¹ -
+            X * k ^ 3 * U0 ^ 2 *
+                (1 - k * U0 * 5 - k * U0 * U1 ^ 2 * 6 - k * U0 * U1 ^ 4 + k ^ 2 * U0 ^ 2 * 10 +
+                                k ^ 2 * U0 ^ 2 * U1 ^ 2 * 6 -
+                              k ^ 3 * U0 ^ 3 * 10 -
+                            k ^ 3 * U0 ^ 3 * U1 ^ 2 * 2 +
+                          k ^ 4 * U0 ^ 4 * 5 -
+                        k ^ 5 * U0 ^ 5 +
+                      U1 ^ 2 * 2 +
+                    U1 ^ 4)⁻¹ *
+              3 +
+          X * k ^ 4 * U0 ^ 3 *
+            (1 - k * U0 * 5 - k * U0 * U1 ^ 2 * 6 - k * U0 * U1 ^ 4 + k ^ 2 * U0 ^ 2 * 10 +
+                            k ^ 2 * U0 ^ 2 * U1 ^ 2 * 6 -
+                          k ^ 3 * U0 ^ 3 * 10 -
+                        k ^ 3 * U0 ^ 3 * U1 ^ 2 * 2 +
+                      k ^ 4 * U0 ^ 4 * 5 -
+                    k ^ 5 * U0 ^ 5 +
+                  U1 ^ 2 * 2 +
+                U1 ^ 4)⁻¹ -
+        X * U0 * U1 * m *
+          (1 - k * U0 * 5 - k * U0 * U1 ^ 2 * 6 - k * U0 * U1 ^ 4 + k ^ 2 * U0 ^ 2 * 10 + k ^ 2 * U0 ^ 2 * U1 ^ 2 * 6 -
+                        k ^ 3 * U0 ^ 3 * 10 -
+                      k ^ 3 * U0 ^ 3 * U1 ^ 2 * 2 +
+                    k ^ 4 * U0 ^ 4 * 5 -
+                  k ^ 5 * U0 ^ 5 +
+                U1 ^ 2 * 2 +
+              U1 ^ 4)⁻¹ -
+      X * U2 *
+        (1 - k * U0 * 5 - k * U0 * U1 ^ 2 * 6 - k * U0 * U1 ^ 4 + k ^ 2 * U0 ^ 2 * 10 + k ^ 2 * U0 ^ 2 * U1 ^ 2 * 6 -
+                      k ^ 3 * U0 ^ 3 * 10 -
+                    k ^ 3 * U0 ^ 3 * U1 ^ 2 * 2 +
+                  k ^ 4 * U0 ^ 4 * 5 -
+                k ^ 5 * U0 ^ 5 +
+              U1 ^ 2 * 2 +
+            U1 ^ 4)⁻¹
+'CWFlow.Hairclip.E02S.NlJ.tc_jet' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/NlJet.lean:123:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.NlJ.tc_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.NlJ.tc_jet' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/NlJet.lean: rc=1 killed=False time=20s lowest_commit=14050MB

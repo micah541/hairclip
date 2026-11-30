@@ -1,0 +1,111 @@
+== 2026-11-28T08:42:11-08:00 SAD1/PW2Reg.lean run m1
+sha256 start 759cb7e2b1dd92e563837c8fcb9775e8a2d94d768e288d23dd0e60b677746a77
+CWFlow.Hairclip.SAD1.PW2Reg	4267 modules	2989 MB total	mathlib=1667 core=1062 CWFlow=109 aesop=71 batteries=50 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+int_plus_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/SAD1/PW2Reg.lean:88:37: error(lean.unknownIdentifier): Unknown constant `Real.pi_lt_d2`
+CWFlow/Hairclip/SAD1/PW2Reg.lean:87:49: error: unsolved goals
+hl : 0 < PW1.l75
+⊢ π * (15 / 8 / PW1.l75) ≤ Qm
+CWFlow/Hairclip/SAD1/PW2Reg.lean:105:25: warning: Variable name `h1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/SAD1/PW2Reg.lean:121:29: warning: This simp argument is unused:
+  abs_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [c1, c2, c3, hM]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/SAD1/PW2Reg.lean:284:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √(NumD1.chiA t)
+in the target expression
+  YC3S +
+      (PW1.chi1 s * C1.LY3a + PW1.chi2 s * C1.LY3b +
+        (C2.KG1 * ((5 * C2.cc s + C2.qq s) * C2.w1 s + C2.cc s * |C2.wd1 s|) ^ 2 +
+                C2.KQ1 * C2.cc s ^ 2 * PW1.M1f s ^ 2 +
+              C2.KG2 * C2.gs2 s ^ 2 +
+            C2.KQ2 * C2.ss s ^ 2 * PW1.M1f s ^ 2 +
+          cHs3 / 2 * muHs3 * C2.ss s ^ 2 * (PW1.M1f s / Z1) ^ 2)) ≤
+    (840.96366057958 + 11.901112992203 / log 2) * c ^ 2 +
+            (22.013882107988 + 1.031900729494 / log 2) * √(c ^ 2) * NumD1.qZ t +
+          (2.2013882106975 + 0.10319007237768 / log 2) * NumD1.qZ t ^ 2 +
+        ((1805.9374786437 + 0 / log 2) * sn ^ 2 + (15689171680607e-22 + 0 / log 2) * √(sn ^ 2) * NumD1.qZ t +
+          (12532387051915e-25 + 0 / log 2) * NumD1.qZ t ^ 2) +
+      93380108272694e-15 * NumD1L2.gZ2 t ^ 2
+
+hN2 : NumD1L2.NumD1L2
+YC3S s : ℝ
+h1 : log 250 < s
+h2 : s < l350
+ha : CAa YC3S ≤ 840.96366057958 + 11.901112992203 / log 2
+hb : CBa ≤ 22.013882107988 + 1.031900729494 / log 2
+hc : CCa ≤ 2.2013882106975 + 0.10319007237768 / log 2
+hd : CAb YC3S ≤ 1805.9374786437 + 0 / log 2
+h60 : log 60 ≤ s
+hM : PW1.M1f s = 61 / 100
+w : C2.w1 s = WsS
+wd : C2.wd1 s = 0
+t : ℝ := PW1.tz s
+ht : t = PW1.tz s
+t0 : 0 ≤ t
+t1 : t ≤ 1
+hS : sstep t = sPoly t
+hS1 : sstep1 t = sPoly1 t
+c : ℝ := cos (PW1.th s)
+hcdef : c = cos (PW1.th s)
+sn : ℝ := sin (PW1.th s)
+hsdef : sn = sin (PW1.th s)
+Q : ℝ := NumD1.qZ t
+hQdef : Q = NumD1.qZ t
+hcA : NumD1.chiA t = c ^ 2
+hcB : NumD1.chiB t = sn ^ 2
+hQ : 2 * |PW1.thd s| = Q
+hQ0 : 0 ≤ Q
+sc : c ^ 2 + sn ^ 2 = 1
+hw2 : C2.w2 s = wB s
+hwd2 : C2.wd2 s = wB1 s
+wle : wB s ≤ NumD1L2.wBz t
+wdle : wB1 s ≤ NumD1L2.wB1z t
+wb0 : 0 ≤ wB s
+wd0 : 0 ≤ wB1 s
+hssq : √(NumD1.chiB t) = |sn|
+hcsq : √(NumD1.chiA t) = |c|
+gle : C2.gs2 s ≤ NumD1L2.gZ2 t
+g0 : 0 ≤ C2.gs2 s
+gsq : C2.gs2 s ^ 2 ≤ NumD1L2.gZ2 t ^ 2
+kg : C2.KG2 ≤ 93380108272694e-15
+G : C2.KG2 * C2.gs2 s ^ 2 ≤ 93380108272694e-15 * NumD1L2.gZ2 t ^ 2
+hc2 : |c| ^ 2 = c ^ 2
+hs2 : |sn| ^ 2 = sn ^ 2
+⊢ YC3S +
+      (PW1.chi1 s * C1.LY3a + PW1.chi2 s * C1.LY3b +
+        (C2.KG1 * ((5 * C2.cc s + C2.qq s) * C2.w1 s + C2.cc s * |C2.wd1 s|) ^ 2 +
+                C2.KQ1 * C2.cc s ^ 2 * PW1.M1f s ^ 2 +
+              C2.KG2 * C2.gs2 s ^ 2 +
+            C2.KQ2 * C2.ss s ^ 2 * PW1.M1f s ^ 2 +
+          cHs3 / 2 * muHs3 * C2.ss s ^ 2 * (PW1.M1f s / Z1) ^ 2)) ≤
+    (840.96366057958 + 11.901112992203 / log 2) * c ^ 2 +
+            (22.013882107988 + 1.031900729494 / log 2) * √(c ^ 2) * NumD1.qZ t +
+          (2.2013882106975 + 0.10319007237768 / log 2) * NumD1.qZ t ^ 2 +
+        ((1805.9374786437 + 0 / log 2) * sn ^ 2 + (15689171680607e-22 + 0 / log 2) * √(sn ^ 2) * NumD1.qZ t +
+          (12532387051915e-25 + 0 / log 2) * NumD1.qZ t ^ 2) +
+      93380108272694e-15 * NumD1L2.gZ2 t ^ 2
+'CWFlow.Hairclip.Step3.SA.D1.PW2.M.link_M' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Reg.lean:357:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.link_M' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.link_M' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.SA.D1.PW2.M.reg2_of' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/PW2Reg.lean:359:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.reg2_of' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.PW2.M.reg2_of' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/PW2Reg.lean: rc=1 killed=False time=30s lowest_commit=14151MB
+rc=0
+sha256 end 759cb7e2b1dd92e563837c8fcb9775e8a2d94d768e288d23dd0e60b677746a77

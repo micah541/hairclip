@@ -1,0 +1,117 @@
+CWFlow/Hairclip/EI2/T5Z1L2.lean:47:14: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/EI2/T5Z1L2.lean:62:8: warning: Variable name `S` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _S
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/EI2/T5Z1L2.lean:160:45: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+CWFlow/Hairclip/EI2/T5Z1L2.lean:182:62: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |?a| ^ 2
+in the target expression
+  wW x * (max C.ZA_B1 C.ZB_B1 ^ 2 * iteratedDeriv 0 (vOf w) x ^ 2) = w x ^ 2 * (wW x * f x ^ 2)
+
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+α : ℝ
+w : ℝ → ℝ
+P : EISup
+hW : NumEIW S C
+hT : NumEIT S D B C
+hA : EIArith C
+hσ0 : -2.25 ≤ S.sigmaTip
+hσ1 : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+hP : SupHyp w P
+hb : EIBox S α w
+hBe : BeBox C w
+h1 : xIR0 ≤ xIR1
+h2 : xIR1 ≤ xOR0
+h3 : xOR0 ≤ xOR1
+hab : xIR0 ≤ xOR1
+sZI : Icc xIR1 xOR0 ⊆ Icc xIR0 xOR1
+sZF : Icc xIR1 xOR0 ⊆ Icc xIR1 xOR1
+T3 :
+  (∀ x ∈ Icc xIR1 xOR0, |iteratedDeriv 2 w x| ≤ sZ C P) ∧
+    (∀ x ∈ Icc xOR0 xOR1, |iteratedDeriv 1 (vOf w) x| ≤ sOR C) ∧
+      (∀ x ∈ Icc xIR0 xOR1, |iteratedDeriv 2 w x| ≤ sg1 C P) ∧
+        (∀ x ∈ Icc xIR0 xOR1, |iteratedDeriv 1 (vOf w) x| ≤ sG C P) ∧
+          (∀ x ∈ Icc xIR0 xIR1, |zeta x * iteratedDeriv 2 w x| ≤ S1z C (normsOf S w) P) ∧
+            ∀ x ∈ Icc xIR0 xIR1, |zeta x * iteratedDeriv 3 w x| ≤ S2z C (normsOf S w) P
+f : ℝ → ℝ
+hf : ∀ x ∈ Icc xIR1 xOR0, x ∉ B → ∀ (α ω0 ω1 : ℝ), BoxF x α ω0 ω1 → |atB0 S D α x ω0 ω1| ≤ f x
+ifW : IntervalIntegrable (fun x => wW x * f x ^ 2) volume xIR1 xOR0
+ifP : IntervalIntegrable (fun x => wW x * f x ^ 2 * PhiH x) volume xIR1 xOR0
+hh : ∫ (x : ℝ) in xIR1..xOR0, wW x * f x ^ 2 ≤ C.hB0 ^ 2
+hH : ∫ (x : ℝ) in xIR1..xOR0, wW x * f x ^ 2 * PhiH x ≤ C.HB0 ^ 2
+hkA : C.ZA_kU < 1
+hkB : C.ZB_kU < 1
+hpt : ∀ x ∈ Icc xIR1 xOR0, x ∉ B → |zeta x * deriv (NlowAt S D α w) x| ≤ ∑ k, GZ S C P w f k x
+hx1F : xIR1 ∈ Icc xIR1 xOR1
+hx1Z : xIR1 ∈ Icc xIR1 xOR0
+n1 :
+  |atB S D d010C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d010 C.ZB_d010 ∧
+    |atBa S D d010C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d010_a C.ZB_d010_a ∧
+      |atBb S D d010C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d010_b C.ZB_d010_b
+n2 :
+  |atB S D d100C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d100 C.ZB_d100 ∧
+    |atBa S D d100C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d100_a C.ZB_d100_a ∧
+      |atBb S D d100C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d100_b C.ZB_d100_b
+n3 :
+  |atB S D d200C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d200 C.ZB_d200 ∧
+    |atBa S D d200C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d200_a C.ZB_d200_a ∧
+      |atBb S D d200C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d200_b C.ZB_d200_b
+n4 :
+  |atB S D d110C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d110 C.ZB_d110 ∧
+    |atBa S D d110C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d110_a C.ZB_d110_a ∧
+      |atBb S D d110C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d110_b C.ZB_d110_b
+n5 :
+  |atB S D d300C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d300 C.ZB_d300 ∧
+    |atBa S D d300C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d300_a C.ZB_d300_a ∧
+      |atBb S D d300C α xIR1 (w xIR1) (deriv w xIR1)| ≤ max C.ZA_d300_b C.ZB_d300_b
+p1 : 0 ≤ max C.ZA_d010 C.ZB_d010
+p1a : 0 ≤ max C.ZA_d010_a C.ZB_d010_a
+p1b : 0 ≤ max C.ZA_d010_b C.ZB_d010_b
+p2 : 0 ≤ max C.ZA_d100 C.ZB_d100
+p2a : 0 ≤ max C.ZA_d100_a C.ZB_d100_a
+p2b : 0 ≤ max C.ZA_d100_b C.ZB_d100_b
+p3 : 0 ≤ max C.ZA_d200 C.ZB_d200
+p3a : 0 ≤ max C.ZA_d200_a C.ZB_d200_a
+p3b : 0 ≤ max C.ZA_d200_b C.ZB_d200_b
+p4 : 0 ≤ max C.ZA_d110 C.ZB_d110
+p4a : 0 ≤ max C.ZA_d110_a C.ZB_d110_a
+p4b : 0 ≤ max C.ZA_d110_b C.ZB_d110_b
+p5 : 0 ≤ max C.ZA_d300 C.ZB_d300
+p5a : 0 ≤ max C.ZA_d300_a C.ZB_d300_a
+p5b : 0 ≤ max C.ZA_d300_b C.ZB_d300_b
+pA : 0 ≤ max C.ZA_A1 C.ZB_A1
+y : ℝ
+hyI : y ∈ Icc xIR1 34.25
+hyB : y ∉ ↑B
+pB : 0 ≤ max C.ZA_B1 C.ZB_B1
+psZ : 0 ≤ sZ C P
+psG : 0 ≤ sG C P
+hx0 : xIR0 ∈ Icc xIR0 xOR1
+pPS : 0 ≤ C.PSI1
+hv :
+  Jet4 xIR0 xOR1 B (iteratedDeriv 0 (vOf w)) (iteratedDeriv 1 (vOf w)) (iteratedDeriv 2 (vOf w))
+    (iteratedDeriv 3 (vOf w)) (iteratedDeriv 4 (vOf w))
+cv : ∀ j ≤ 3, ContinuousOn (iteratedDeriv j (vOf w)) (Icc xIR1 xOR0)
+cv0 : ContinuousOn (vOf w) (Icc xIR1 xOR0)
+cw : ContinuousOn w (Icc xIR1 xOR0)
+cW : ContinuousOn wW (Icc xIR1 xOR0)
+c1 : ContinuousOn (iteratedDeriv 1 (vOf w)) (Icc xIR1 xOR0)
+c2 : ContinuousOn (iteratedDeriv 2 (vOf w)) (Icc xIR1 xOR0)
+c3 : ContinuousOn (iteratedDeriv 3 (vOf w)) (Icc xIR1 xOR0)
+this : IntervalIntegrable (fun x => w x ^ 2 * (wW x * f x ^ 2)) volume xIR1 xOR0
+x : ℝ
+⊢ wW x * (max C.ZA_B1 C.ZB_B1 ^ 2 * iteratedDeriv 0 (vOf w) x ^ 2) = w x ^ 2 * (wW x * f x ^ 2)
+
+== CWFlow/Hairclip/EI2/T5Z1L2.lean: rc=1 killed=False time=30s lowest_commit=14433MB

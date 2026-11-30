@@ -1,0 +1,278 @@
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/EI2/Coef9.lean:41:34: error(lean.unknownIdentifier): Unknown identifier `hasDerivAt_update`
+CWFlow/Hairclip/EI2/Coef9.lean:47:26: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U9, v9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI2/Coef9.lean:49:26: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U9, v9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI2/Coef9.lean:51:26: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U9, v9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI2/Coef9.lean:53:26: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U9, v9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI2/Coef9.lean:55:26: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U9, v9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI2/Coef9.lean:57:26: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U9, v9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI2/Coef9.lean:59:26: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U9, v9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI2/Coef9.lean:61:26: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U9, v9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI2/Coef9.lean:63:26: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U9, v9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/EI2/Coef9.lean:74:81: error: unsolved goals
+F : Coef9
+k m p q U0 U1 a2 a3 a4 a5 : ℝ
+h : DifferentiableAt ℝ (U9 F) (v9 k m p q U0 U1 a2 a3 a4)
+e0 : deriv (fun t => F t m p q U0 U1 a2 a3 a4) k = pd F ![k, m, p, q, U0, U1, a2, a3, a4] 0
+e1 : deriv (fun t => F k t p q U0 U1 a2 a3 a4) m = pd F ![k, m, p, q, U0, U1, a2, a3, a4] 1
+e2 : deriv (fun t => F k m t q U0 U1 a2 a3 a4) p = pd F ![k, m, p, q, U0, U1, a2, a3, a4] 2
+e3 : deriv (fun t => F k m p t U0 U1 a2 a3 a4) q = pd F ![k, m, p, q, U0, U1, a2, a3, a4] 3
+e4 : deriv (fun t => F k m p q t U1 a2 a3 a4) U0 = pd F ![k, m, p, q, U0, U1, a2, a3, a4] 4
+e5 : deriv (fun t => F k m p q U0 t a2 a3 a4) U1 = pd F ![k, m, p, q, U0, U1, a2, a3, a4] 5
+e6 : deriv (fun t => F k m p q U0 U1 t a3 a4) a2 = pd F ![k, m, p, q, U0, U1, a2, a3, a4] 6
+e7 : deriv (fun t => F k m p q U0 U1 a2 t a4) a3 = pd F ![k, m, p, q, U0, U1, a2, a3, a4] 7
+e8 : deriv (fun t => F k m p q U0 U1 a2 a3 t) a4 = pd F ![k, m, p, q, U0, U1, a2, a3, a4] 8
+⊢ pd F ![k, m, p, q, U0, U1, a2, a3, a4] 0 * m + pd F ![k, m, p, q, U0, U1, a2, a3, a4] 1 * (p / 4) +
+                  -(pd F ![k, m, p, q, U0, U1, a2, a3, a4] 2 * (k * q)) +
+                pd F ![k, m, p, q, U0, U1, a2, a3, a4] 3 * (1 + k * p) +
+              pd F ![k, m, p, q, U0, U1, a2, a3, a4] 4 * U1 +
+            pd F ![k, m, p, q, U0, U1, a2, a3, a4] 5 * a2 +
+          pd F ![k, m, p, q, U0, U1, a2, a3, a4] 6 * a3 +
+        pd F ![k, m, p, q, U0, U1, a2, a3, a4] 7 * a4 +
+      pd F ![k, m, p, q, U0, U1, a2, a3, a4] 8 * a5 =
+    pd F ![k, m, p, q, U0, U1, a2, a3, a4] 0 * m +
+      (pd F ![k, m, p, q, U0, U1, a2, a3, a4] 1 * (p / 4) +
+        (-(pd F ![k, m, p, q, U0, U1, a2, a3, a4] 2 * (k * q)) +
+          (pd F ![k, m, p, q, U0, U1, a2, a3, a4] 3 * (1 + k * p) +
+            (pd F ![k, m, p, q, U0, U1, a2, a3, a4] 4 * U1 +
+              (pd F ![k, m, p, q, U0, U1, a2, a3, a4] 5 * a2 +
+                (pd F ![k, m, p, q, U0, U1, a2, a3, a4] 6 * a3 +
+                  (pd F ![k, m, p, q, U0, U1, a2, a3, a4] 7 * a4 + pd F ![k, m, p, q, U0, U1, a2, a3, a4] 8 * a5)))))))
+CWFlow/Hairclip/EI2/Coef9.lean:92:73: error: unsolved goals
+F : Coef9
+k m p q U0 U1 a2 a3 a4 : ℝ
+h : DifferentiableAt ℝ (U9 F) (v9 k m p q U0 U1 a2 a3 a4)
+e5 : deriv (fun t => F k m p q U0 t a2 a3 a4) U1 = pd F ![k, m, p, q, U0, U1, a2, a3, a4] 5
+⊢ v9 k m p q U0 U1 a2 a3 a4 = ![k, m, p, q, U0, U1, a2, a3, a4]
+CWFlow/Hairclip/EI2/Coef9.lean:106:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  γ'
+in the target expression
+  Real.normedAddCommGroup.toAddCommGroup
+
+F : Coef9
+γ : Fin 9 → ℝ → ℝ
+γ' : Fin 9 → ℝ
+x : ℝ
+hF : DifferentiableAt ℝ (U9 F) fun i => γ i x
+hγ : ∀ (i : Fin 9), HasDerivAt (γ i) (γ' i) x
+h : HasDerivAt (U9 F ∘ fun x i => γ i x) ((fderiv ℝ (U9 F) fun i => γ i x) γ') x
+e : γ' = ∑ i, γ' i • Pi.single i 1
+| Real.normedAddCommGroup.toAddCommGroup
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/EI2/Coef9.lean:151:103: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+α : ℝ
+w : ℝ → ℝ
+hr : EIReg D B w
+F : Coef9
+x : ℝ
+hx : x ∈ Ioo xIR0 xOR1
+hB : x ∉ B
+hF :
+  DifferentiableAt ℝ (U9 F)
+    (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2) (u0d D α x 3)
+      (u0d D α x 4))
+hxI : x ∈ Icc xIR0 xOR1
+hO : x ∈ EI.O61
+γ' : Fin 9 → ℝ :=
+  ![S.m x, S.p x / 4, -(S.k x * S.q x), 1 + S.k x * S.p x, u0d D α x 1 + deriv w x, u0d D α x 2 + iteratedDeriv 2 w x,
+    u0d D α x 3, u0d D α x 4, u0d D α x 5]
+hγ : ∀ (i : Fin 9), HasDerivAt (gU S D α w i) (γ' i) x
+h : HasDerivAt (fun y => U9 F fun i => gU S D α w i y) (∑ i, pd F (fun i => gU S D α w i x) i * γ' i) x
+e : (fun y => atB S D F α y (w y) (deriv w y)) = fun y => U9 F fun i => gU S D α w i y
+⊢ u0d D α x 1 *
+                            pd F
+                              (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                                (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                              (Fin.succ 0).succ.succ.succ +
+                          deriv w x *
+                            pd F
+                              (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                                (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                              (Fin.succ 0).succ.succ.succ +
+                        pd F
+                            (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                              (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                            0 *
+                          S.m x +
+                      pd F
+                            (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                              (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                            (Fin.succ 0) *
+                          S.p x *
+                        (1 / 4) +
+                    S.p x * S.k x *
+                      pd F
+                        (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                          (u0d D α x 3) (u0d D α x 4))
+                        (Fin.succ 0).succ.succ -
+                  pd F
+                        (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                          (u0d D α x 3) (u0d D α x 4))
+                        (Fin.succ 0).succ *
+                      S.k x *
+                    S.q x +
+                pd F
+                  (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                    (u0d D α x 3) (u0d D α x 4))
+                  (Fin.succ 0).succ.succ +
+              pd F
+                  (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                    (u0d D α x 3) (u0d D α x 4))
+                  (Fin.succ 0).succ.succ.succ.succ *
+                u0d D α x 2 +
+            pd F
+                (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                  (u0d D α x 3) (u0d D α x 4))
+                (Fin.succ 0).succ.succ.succ.succ.succ *
+              u0d D α x 3 +
+          pd F
+              (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                (u0d D α x 3) (u0d D α x 4))
+              (Fin.succ 0).succ.succ.succ.succ.succ.succ *
+            u0d D α x 4 +
+        pd F
+            (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+              (u0d D α x 3) (u0d D α x 4))
+            (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ *
+          u0d D α x 5 +
+      pd F
+          (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2) (u0d D α x 3)
+            (u0d D α x 4))
+          5 *
+        iteratedDeriv 2 w x =
+    u0d D α x 1 *
+                            pd F
+                              (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                                (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                              (Fin.succ 0).succ.succ.succ +
+                          deriv w x *
+                            pd F
+                              (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                                (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                              (Fin.succ 0).succ.succ.succ +
+                        pd F
+                            (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                              (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                            0 *
+                          S.m x +
+                      pd F
+                            (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x)
+                              (u0d D α x 2) (u0d D α x 3) (u0d D α x 4))
+                            (Fin.succ 0) *
+                          S.p x *
+                        (1 / 4) +
+                    S.p x * S.k x *
+                      pd F
+                        (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                          (u0d D α x 3) (u0d D α x 4))
+                        (Fin.succ 0).succ.succ -
+                  pd F
+                        (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                          (u0d D α x 3) (u0d D α x 4))
+                        (Fin.succ 0).succ *
+                      S.k x *
+                    S.q x +
+                pd F
+                  (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                    (u0d D α x 3) (u0d D α x 4))
+                  (Fin.succ 0).succ.succ +
+              pd F
+                  (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                    (u0d D α x 3) (u0d D α x 4))
+                  (Fin.succ 0).succ.succ.succ.succ *
+                u0d D α x 2 +
+            pd F
+                (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                  (u0d D α x 3) (u0d D α x 4))
+                (Fin.succ 0).succ.succ.succ.succ *
+              iteratedDeriv 2 w x +
+          pd F
+              (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+                (u0d D α x 3) (u0d D α x 4))
+              (Fin.succ 0).succ.succ.succ.succ.succ *
+            u0d D α x 3 +
+        pd F
+            (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2)
+              (u0d D α x 3) (u0d D α x 4))
+            (Fin.succ 0).succ.succ.succ.succ.succ.succ *
+          u0d D α x 4 +
+      pd F
+          (v9 (S.k x) (S.m x) (S.p x) (S.q x) (u0d D α x 0 + w x) (u0d D α x 1 + deriv w x) (u0d D α x 2) (u0d D α x 3)
+            (u0d D α x 4))
+          (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ *
+        u0d D α x 5
+'CWFlow.Hairclip.EI2.hasDerivAt_atB' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/Coef9.lean:207:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.hasDerivAt_atB' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.hasDerivAt_atB' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.EI2.hasDerivAt_at0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI2/Coef9.lean:209:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI2.hasDerivAt_at0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI2.hasDerivAt_at0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI2/Coef9.lean: rc=1 killed=False time=20s lowest_commit=14546MB

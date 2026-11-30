@@ -1,0 +1,53 @@
+K6/NumericsK6.lean:26 MU1 (primary key is a derived min over regions; make the verifier constant the primary, keep script key in prose)
+  decl: MU1 : ∀ x ∈ Icc xIR0 xOR1, (0.1555226466184065 : ℝ) ≤ mu1Hair S x
+  NEW : @cert file=s1spec/step3nl_v4c/v4cert/out/constants_v4.json key=constants.MU1 raw=0.15552264661840653 lit=0.1555226466184065 dir=down kind=c
+        -> OK 
+K6/NumericsK6.lean:66 coup_le (raw is 0 +/- 4.95e-324, literal 1e-20 is a deliberate slack)
+  decl: coup_le : coup ≤ 1e-20
+  NEW : @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.coup[0] raw=0 lit=1e-20 dir=up kind=c
+        -> OK (re-checked with raw=0)
+K6/NumericsK6.lean:73 oh_le (composite: one tag per factor; the sum is closed arithmetic, kind a)
+  decl: oh_le : oh ≤ 5.84251055786477e-9 * 0.071470377045385746 + 1.70282351482779e-9 * 0.33010950945996509     + 1e-20
+  NEW : @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.kappa_o[0].0 raw=5.842510557864756e-09 lit=5.84251055786477e-9 dir=up kind=c
+        -> OK 
+  NEW : @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.kappa_o[0].1 raw=1.7028235148277762e-09 lit=1.70282351482779e-9 dir=up kind=c
+        -> OK 
+  NEW : @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/U_cert_v36_pass2.json key=supersolution.N2.0 raw=0.07147037704538575 lit=0.071470377045385746 dir=up kind=c
+        -> OK 
+  NEW : @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/U_cert_v36_pass2.json key=supersolution.N2.1 raw=0.3301095094599651 lit=0.33010950945996509 dir=up kind=c
+        -> OK 
+K6/NumericsK6C.lean:37/40/44 IR/ZA/ZB tuples: add dir (inherit from verifier copy); suggested primary shown for IR
+  decl: IR : CoefSup S D xIR0 xIR1 (fun _ => 1e-3) 1e-3 6.921919145952418e-05 1.776851482304665e-05 0.023534269304946072
+  NEW : @cert file=s1spec/step3nl_v4c/v4cert/out/c2_t3d.json key=tables/0.00025/IR/sup/{c,c_a,c_b} raw=(6.921919145952417e-05, 1.7768514823046647e-05, 0.02353426930494607) lit=(6.921919145952418e-05, 1.776851482304665e-05, 0.023534269304946072) dir=up kind=c
+        -> OK 
+M1Tip.lean:31 / Numerics.lean:55 turning (last box hull of theta, sign flipped)
+  decl: turning_ge : (3.4321 : ℝ) ≤ |S.turning S.X0|
+  NEW : @cert file=s1_tight/prof/prof_tight.txt key="-re:^(?:\S+ ){22}(\S+)\s*\nEND\s*\Z" raw=3.4321117641018279 lit=3.4321 dir=down kind=c
+        -> OK 
+M1Tip.lean:34 / Numerics.lean:58 X0_le (X0 = tau_tip, upper end; tip_cond.txt of s1_tight/ext_tip)
+  decl: X0_le : S.X0 ≤ 10.2491
+  NEW : @cert file=s1_tight/ext_tip/tip_cond.txt key="re:^tau_tip\s+\S+\s+(\S+)" raw=10.249077651121361 lit=10.2491 dir=up kind=c
+        -> OK 
+M1Tip.lean:37 X0_nonneg (lower end of tau_tip)
+  decl: X0_nonneg : 0 ≤ S.X0
+  NEW : @cert file=s1_tight/ext_tip/tip_cond.txt key="re:^tau_tip\s+(\S+)" raw=10.249077651120778 lit=0 dir=down kind=c
+        -> OK 
+M1Tip.lean:40 / Numerics.lean:61 k0_ge
+  decl: k0_ge : (1.5398 : ℝ) ≤ S.k 0
+  NEW : @cert file=s1_tight/README.md key="re:k\(0\) ∈ \[([^,]*)," raw=1.53982063762 lit=1.5398 dir=down kind=c
+        -> OK 
+M1Tip.lean:43 / Numerics.lean:64 D_le
+  decl: D_le : S.D ≤ 2.5009
+  NEW : @cert file=s1_tight/README.md key="re:D ∈ \[[^,]*, ([^\]]*)\]" raw=2.50080627668 lit=2.5009 dir=up kind=c
+        -> OK 
+Numerics.lean:81 NYbarStep (the certificate value is the LIMIT; the Lean bound must stay below it: dir=down)
+  decl: NYbarStep : Ybar ≤ 1e-12
+  NEW : @cert file=s1spec/step4/p2/out/t9_h1_clam_s180.json key=Ybar_limit_H1 raw=1.1252489218183113e-09 lit=1e-12 dir=down kind=d
+        -> OK 
+Numerics.lean:145 H1_alpha_margin (closed arithmetic; direction was not inferable)
+  decl: theorem H1_alpha_margin : (1.27 : ℝ) * 1.1739e-4 ≤ 1.5e-4 := by norm_num
+  NEW : @cert file=s1spec/step4/p2/out/h1slab/summary.json key=alpha_abs_max raw=0.00011738738414036986 lit=1.1739e-4 dir=up kind=a
+        -> OK 
+
+NOT HANDLED BY THE TOOL (no exp transform): Numerics.lean:40 NLambdaOneUpper -- certificate gives ln(lam1) <= -9.604850949657664 (t1clock.json lnlam.1); the Lean bound lam1 <= 6.75e-5 needs a kind=a closed-arithmetic step exp(-9.60485...) <= 6.75e-5 (ln 6.75e-5 = -9.60342...). Suggested: tag `file=s1spec/step4/p2/out/t1clock.json key=lnlam.1 raw=-9.604850949657664 lit=-9.6034 dir=up kind=d` on a new field/theorem `Real.log lam1 <= -9.6034`, and prove 6.75e-5-form by norm_num/exp bound.
+bad 0 (after the coup raw=0 fix)

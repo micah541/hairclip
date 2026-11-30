@@ -1,0 +1,619 @@
+# 2026-11-28T18:59:58-08:00 compile CWFlow/Hairclip/U1P/GS4B.lean sha256=216bfc52501d0405215be71a2f22860e63f1898f63a640720bec0104a21cdd37
+# lint: CWFlow.Hairclip.U1P.GS4B	4183 modules	2902 MB total	mathlib=1658 core=1062 aesop=71 batteries=50 CWFlow=30 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/U1P/GS4B.lean:77:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CWFlow/Hairclip/U1P/GS4B.lean:155:18: error: don't know how to synthesize implicit argument `f`
+  @intermediate_value_Icc ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    Real.instConditionallyCompleteLinearOrder instOrderTopologyReal LinearOrderedSemiField.toDenselyOrdered ℝ
+    Real.linearOrder PseudoMetricSpace.toUniformSpace.toTopologicalSpace HasSolidNorm.orderClosedTopology (θn x - δ)
+    (θn x + δ)
+    (have this :=
+      le_of_not_gt fun a =>
+        Mathlib.Tactic.Linarith.lt_irrefl
+          (Eq.mp
+            (congrArg (fun _a => _a < 0)
+              (Mathlib.Tactic.Ring.of_eq
+                (Mathlib.Tactic.Ring.Common.add_congr
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                      (Mathlib.Tactic.Ring.Common.div_congr
+                        (Mathlib.Tactic.Ring.Common.mul_congr
+                          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 40)))
+                          (Mathlib.Tactic.Ring.Common.atom_pf ε rfl
+                            (Eq.mpr
+                              (id
+                                (congrArg (fun _a => ε ^ Nat.rawCast 1 * Nat.rawCast 1 = ε ^ Nat.rawCast 1 * _a)
+                                  (Eq.symm rfl)))
+                              (Eq.refl (ε ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                          (Mathlib.Tactic.Ring.Common.add_mul
+                            (Mathlib.Tactic.Ring.Common.mul_add
+                              (Mathlib.Tactic.Ring.Common.mul_pf_right ε (Nat.rawCast 1)
+                                (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                  (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 40) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                    (Eq.refl 40))))
+                              (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 40))
+                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 40 + 0)))
+                            (Mathlib.Tactic.Ring.Common.zero_mul (ε ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 40 + 0))))
+                        (Mathlib.Tactic.Ring.Common.atom_pf c0 rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => c0 ^ Nat.rawCast 1 * Nat.rawCast 1 = c0 ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (c0 ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.Common.div_pf
+                          (Mathlib.Tactic.Ring.Common.inv_single
+                            (Mathlib.Tactic.Ring.Common.inv_mul (Eq.refl c0⁻¹)
+                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)))))
+                              (Eq.symm
+                                  (Eq.mpr
+                                    (id
+                                      (congrArg
+                                        (fun _a => c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 1 = c0⁻¹ ^ Nat.rawCast 1 * _a)
+                                        (Eq.symm rfl)))
+                                    (Eq.refl (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 1))) ▸
+                                Mathlib.Tactic.Ring.Common.mul_pf_right c0⁻¹ (Nat.rawCast 1)
+                                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                      (Eq.refl 1))))))
+                          (Mathlib.Tactic.Ring.Common.add_mul
+                            (Mathlib.Tactic.Ring.Common.mul_add
+                              (Mathlib.Tactic.Ring.Common.mul_pf_left ε (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.Common.mul_pf_right c0⁻¹ (Nat.rawCast 1)
+                                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 40) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                      (Eq.refl 40)))))
+                              (Mathlib.Tactic.Ring.Common.mul_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 40))
+                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                (ε ^ Nat.rawCast 1 * (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 40) + 0)))
+                            (Mathlib.Tactic.Ring.Common.zero_mul (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                              (ε ^ Nat.rawCast 1 * (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 40) + 0)))))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul ε (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.Common.neg_mul c0⁻¹ (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 40))
+                                  (Eq.refl (Int.negOfNat 40))))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                          (ε ^ Nat.rawCast 1 * (c0⁻¹ ^ Nat.rawCast 1 * (Int.negOfNat 40).rawCast) + 0))))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right ε (Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.Common.mul_pf_right c0⁻¹ (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 40)) (Eq.refl (Int.negOfNat 80))))))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 2))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                          (ε ^ Nat.rawCast 1 * (c0⁻¹ ^ Nat.rawCast 1 * (Int.negOfNat 80).rawCast) + 0)))
+                      (Mathlib.Tactic.Ring.Common.zero_mul
+                        (ε ^ Nat.rawCast 1 * (c0⁻¹ ^ Nat.rawCast 1 * (Int.negOfNat 40).rawCast) + 0))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                        (ε ^ Nat.rawCast 1 * (c0⁻¹ ^ Nat.rawCast 1 * (Int.negOfNat 80).rawCast) + 0))))
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.Common.add_congr
+                      (Mathlib.Tactic.Ring.Common.atom_pf (θn x) rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => θn x ^ Nat.rawCast 1 * Nat.rawCast 1 = θn x ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (θn x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.div_congr
+                        (Mathlib.Tactic.Ring.Common.mul_congr
+                          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 40)))
+                          (Mathlib.Tactic.Ring.Common.atom_pf ε rfl
+                            (Eq.mpr
+                              (id
+                                (congrArg (fun _a => ε ^ Nat.rawCast 1 * Nat.rawCast 1 = ε ^ Nat.rawCast 1 * _a)
+                                  (Eq.symm rfl)))
+                              (Eq.refl (ε ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                          (Mathlib.Tactic.Ring.Common.add_mul
+                            (Mathlib.Tactic.Ring.Common.mul_add
+                              (Mathlib.Tactic.Ring.Common.mul_pf_right ε (Nat.rawCast 1)
+                                (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                  (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 40) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                    (Eq.refl 40))))
+                              (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 40))
+                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 40 + 0)))
+                            (Mathlib.Tactic.Ring.Common.zero_mul (ε ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 40 + 0))))
+                        (Mathlib.Tactic.Ring.Common.atom_pf c0 rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => c0 ^ Nat.rawCast 1 * Nat.rawCast 1 = c0 ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (c0 ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.Common.div_pf
+                          (Mathlib.Tactic.Ring.Common.inv_single
+                            (Mathlib.Tactic.Ring.Common.inv_mul (Eq.refl c0⁻¹)
+                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)))))
+                              (Eq.symm
+                                  (Eq.mpr
+                                    (id
+                                      (congrArg
+                                        (fun _a => c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 1 = c0⁻¹ ^ Nat.rawCast 1 * _a)
+                                        (Eq.symm rfl)))
+                                    (Eq.refl (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 1))) ▸
+                                Mathlib.Tactic.Ring.Common.mul_pf_right c0⁻¹ (Nat.rawCast 1)
+                                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                      (Eq.refl 1))))))
+                          (Mathlib.Tactic.Ring.Common.add_mul
+                            (Mathlib.Tactic.Ring.Common.mul_add
+                              (Mathlib.Tactic.Ring.Common.mul_pf_left ε (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.Common.mul_pf_right c0⁻¹ (Nat.rawCast 1)
+                                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 40) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                      (Eq.refl 40)))))
+                              (Mathlib.Tactic.Ring.Common.mul_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 40))
+                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                (ε ^ Nat.rawCast 1 * (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 40) + 0)))
+                            (Mathlib.Tactic.Ring.Common.zero_mul (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                              (ε ^ Nat.rawCast 1 * (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 40) + 0)))))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_gt
+                        (ε ^ Nat.rawCast 1 * (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 40))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (θn x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.atom_pf (θn x) rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => θn x ^ Nat.rawCast 1 * Nat.rawCast 1 = θn x ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (θn x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.div_congr
+                        (Mathlib.Tactic.Ring.Common.mul_congr
+                          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 40)))
+                          (Mathlib.Tactic.Ring.Common.atom_pf ε rfl
+                            (Eq.mpr
+                              (id
+                                (congrArg (fun _a => ε ^ Nat.rawCast 1 * Nat.rawCast 1 = ε ^ Nat.rawCast 1 * _a)
+                                  (Eq.symm rfl)))
+                              (Eq.refl (ε ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                          (Mathlib.Tactic.Ring.Common.add_mul
+                            (Mathlib.Tactic.Ring.Common.mul_add
+                              (Mathlib.Tactic.Ring.Common.mul_pf_right ε (Nat.rawCast 1)
+                                (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                  (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 40) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                    (Eq.refl 40))))
+                              (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 40))
+                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 40 + 0)))
+                            (Mathlib.Tactic.Ring.Common.zero_mul (ε ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 40 + 0))))
+                        (Mathlib.Tactic.Ring.Common.atom_pf c0 rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => c0 ^ Nat.rawCast 1 * Nat.rawCast 1 = c0 ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (c0 ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.Common.div_pf
+                          (Mathlib.Tactic.Ring.Common.inv_single
+                            (Mathlib.Tactic.Ring.Common.inv_mul (Eq.refl c0⁻¹)
+                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)))))
+                              (Eq.symm
+                                  (Eq.mpr
+                                    (id
+                                      (congrArg
+                                        (fun _a => c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 1 = c0⁻¹ ^ Nat.rawCast 1 * _a)
+                                        (Eq.symm rfl)))
+                                    (Eq.refl (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 1))) ▸
+                                Mathlib.Tactic.Ring.Common.mul_pf_right c0⁻¹ (Nat.rawCast 1)
+                                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                      (Eq.refl 1))))))
+                          (Mathlib.Tactic.Ring.Common.add_mul
+                            (Mathlib.Tactic.Ring.Common.mul_add
+                              (Mathlib.Tactic.Ring.Common.mul_pf_left ε (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.Common.mul_pf_right c0⁻¹ (Nat.rawCast 1)
+                                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 40) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                      (Eq.refl 40)))))
+                              (Mathlib.Tactic.Ring.Common.mul_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 40))
+                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                                (ε ^ Nat.rawCast 1 * (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 40) + 0)))
+                            (Mathlib.Tactic.Ring.Common.zero_mul (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                              (ε ^ Nat.rawCast 1 * (c0⁻¹ ^ Nat.rawCast 1 * Nat.rawCast 40) + 0)))))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul ε (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.Common.neg_mul c0⁻¹ (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 40))
+                                  (Eq.refl (Int.negOfNat 40))))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_gt
+                          (ε ^ Nat.rawCast 1 * (c0⁻¹ ^ Nat.rawCast 1 * (Int.negOfNat 40).rawCast))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (θn x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0)))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Tactic.Ring.Common.neg_mul ε (Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.Common.neg_mul c0⁻¹ (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                  (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 40)) (Eq.refl (Int.ofNat 40)))))))
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul (θn x) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Eq.refl (Int.negOfNat 1)))))
+                          Mathlib.Tactic.Ring.Common.neg_zero))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_overlap
+                        (Mathlib.Tactic.Ring.Common.add_overlap_pf ε (Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.Common.add_overlap_pf c0⁻¹ (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 40) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 40)
+                                (Eq.refl 80)))))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                          (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (θn x) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_isNat
+                              (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                    (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero ε (Nat.rawCast 1)
+                      (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero c0⁻¹ (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_isNat
+                          (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 80))
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 80))
+                            (Eq.refl (Int.ofNat 0))))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))
+                (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+            (Mathlib.Tactic.Linarith.add_neg
+              (Mathlib.Tactic.Linarith.mul_neg (Mathlib.Tactic.Linarith.sub_neg_of_lt hδ0)
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false)))
+              (Mathlib.Tactic.Linarith.sub_neg_of_lt a)));
+    this)
+    ((fun x => ?m.3471) * footF S c x) (Continuous.continuousOn (Continuous.mul continuous_const (hFc x)))
+context:
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+θtip : ℝ
+htip : (c θtip).im = 0
+c0 Kb C1 ρ ε : ℝ
+hc0 : 0 < c0
+hlow : ∀ (θ : ℝ), c0 ≤ ‖deriv c θ‖
+hρ : 0 < ρ
+hρ1 : ρ ≤ 1
+hε : 0 < ε
+hε1 : ε ≤ c0 / 40
+cn : ℝ → ℂ
+hcn : Differentiable ℝ cn
+hcl : ∀ (θ : ℝ), ‖cn θ - c θ‖ ≤ ε ∧ ‖deriv cn θ - deriv c θ‖ ≤ ε
+un θn : ℝ → ℝ
+hch : IsTipChart S cn XS un θn
+h0 : θn 0 = θtip
+Ic : Set ℝ := ⋯
+hKb : ∀ x ∈ Ic, |S.k x| ≤ Kb
+hk : ∀ x ∈ Ic, |S.k x * un x| ≤ 1 / 2
+hd : ∀ x ∈ Ic, |derivWithin un Ic x| ≤ 1
+hIc : Ic = Icc (-XS) XS
+R : ℝ := ⋯
+hR : R = 300 / c0 + 1
+J : Set ℝ := ⋯
+hC1 : ∀ θ ∈ J, ‖deriv c θ‖ ≤ C1
+huc : ∀ a ∈ J, ∀ b ∈ J, |a - b| ≤ ρ → ‖deriv c a - deriv c b‖ ≤ c0 / 40
+hJ : J = Icc (θtip - R) (θtip + R)
+δ : ℝ := ⋯
+hε2 : δ ≤ ρ / 4
+hε3 : Kb * (C1 * δ + ε) ≤ 1 / 4
+hδ : δ = 40 * ε / c0
+hL : 0 < XS
+hcd : Differentiable ℝ c
+hδ0 : 0 < δ
+hθnd : DifferentiableOn ℝ θn Ic
+hund : DifferentiableOn ℝ un Ic
+hcnl : ∀ (θ : ℝ), c0 / 2 ≤ ‖deriv cn θ‖
+hal : ∀ x ∈ Ic, 1 / 2 ≤ alG (S.k x) (un x) ∧ alG (S.k x) (un x) ≤ 3 / 2
+hchT :
+  ∀ x ∈ Ic,
+    derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.T x⟫ = alG (S.k x) (un x) ∧
+      derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.nu x⟫ = derivWithin un (Icc (-XS) XS) x ∧
+        |derivWithin θn (Icc (-XS) XS) x| * ‖deriv cn (θn x)‖ ≤ |alG (S.k x) (un x)| + |derivWithin un (Icc (-XS) XS) x|
+hθ' : ∀ x ∈ Ic, |derivWithin θn Ic x| ≤ 5 / c0
+hX0 : ∀ x ∈ Ic, c0 / 10 ≤ |⟪deriv cn (θn x), S.T x⟫|
+hrange : ∀ x ∈ Ic, |θn x - θtip| ≤ 300 / c0
+hwinJ : ∀ x ∈ Ic, ∀ (θ : ℝ), |θ - θn x| ≤ ρ → θ ∈ J
+hnJ : ∀ x ∈ Ic, θn x ∈ J
+hslope : ∀ x ∈ Ic, ∃ s, (s = 1 ∨ s = -1) ∧ ∀ (θ : ℝ), |θ - θn x| ≤ ρ → c0 / 40 ≤ s * ⟪deriv c θ, S.T x⟫
+hFd : ∀ (x θ : ℝ), HasDerivAt (footF S c x) ⟪deriv c θ, S.T x⟫ θ
+hFc : ∀ (x : ℝ), Continuous (footF S c x)
+x : ℝ
+hx : x ∈ Ic
+s : ℝ
+hs : s = 1 ∨ s = -1
+hsl : ∀ (θ : ℝ), |θ - θn x| ≤ ρ → c0 / 40 ≤ s * ⟪deriv c θ, S.T x⟫
+hs0 : s ≠ 0
+W : Set ℝ := ⋯
+hmono : ∀ a ∈ W, ∀ b ∈ W, a ≤ b → c0 / 40 * (b - a) ≤ s * footF S c x b - s * footF S c x a
+hFa : |footF S c x (θn x)| ≤ ε
+hδρ : δ ≤ ρ
+hW1 : θn x - δ ∈ W
+hW2 : θn x + δ ∈ W
+hWc : θn x ∈ W
+hup : c0 / 40 * (θn x + δ - θn x) ≤ s * footF S c x (θn x + δ) - s * footF S c x (θn x)
+hdn : c0 / 40 * (θn x - (θn x - δ)) ≤ s * footF S c x (θn x) - s * footF S c x (θn x - δ)
+hcδ : c0 / 40 * δ = ε
+hsF : |s * footF S c x (θn x)| ≤ ε
+⊢ ℝ → ℝ
+CWFlow/Hairclip/U1P/GS4B.lean:156:9: error: don't know how to synthesize implicit argument `f`
+  @Continuous.continuousOn ℝ ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ((fun x => ?m.3471) * footF S c x) (Icc (θn x - δ) (θn x + δ))
+    (Continuous.mul continuous_const (hFc x))
+context:
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+θtip : ℝ
+htip : (c θtip).im = 0
+c0 Kb C1 ρ ε : ℝ
+hc0 : 0 < c0
+hlow : ∀ (θ : ℝ), c0 ≤ ‖deriv c θ‖
+hρ : 0 < ρ
+hρ1 : ρ ≤ 1
+hε : 0 < ε
+hε1 : ε ≤ c0 / 40
+cn : ℝ → ℂ
+hcn : Differentiable ℝ cn
+hcl : ∀ (θ : ℝ), ‖cn θ - c θ‖ ≤ ε ∧ ‖deriv cn θ - deriv c θ‖ ≤ ε
+un θn : ℝ → ℝ
+hch : IsTipChart S cn XS un θn
+h0 : θn 0 = θtip
+Ic : Set ℝ := ⋯
+hKb : ∀ x ∈ Ic, |S.k x| ≤ Kb
+hk : ∀ x ∈ Ic, |S.k x * un x| ≤ 1 / 2
+hd : ∀ x ∈ Ic, |derivWithin un Ic x| ≤ 1
+hIc : Ic = Icc (-XS) XS
+R : ℝ := ⋯
+hR : R = 300 / c0 + 1
+J : Set ℝ := ⋯
+hC1 : ∀ θ ∈ J, ‖deriv c θ‖ ≤ C1
+huc : ∀ a ∈ J, ∀ b ∈ J, |a - b| ≤ ρ → ‖deriv c a - deriv c b‖ ≤ c0 / 40
+hJ : J = Icc (θtip - R) (θtip + R)
+δ : ℝ := ⋯
+hε2 : δ ≤ ρ / 4
+hε3 : Kb * (C1 * δ + ε) ≤ 1 / 4
+hδ : δ = 40 * ε / c0
+hL : 0 < XS
+hcd : Differentiable ℝ c
+hδ0 : 0 < δ
+hθnd : DifferentiableOn ℝ θn Ic
+hund : DifferentiableOn ℝ un Ic
+hcnl : ∀ (θ : ℝ), c0 / 2 ≤ ‖deriv cn θ‖
+hal : ∀ x ∈ Ic, 1 / 2 ≤ alG (S.k x) (un x) ∧ alG (S.k x) (un x) ≤ 3 / 2
+hchT :
+  ∀ x ∈ Ic,
+    derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.T x⟫ = alG (S.k x) (un x) ∧
+      derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.nu x⟫ = derivWithin un (Icc (-XS) XS) x ∧
+        |derivWithin θn (Icc (-XS) XS) x| * ‖deriv cn (θn x)‖ ≤ |alG (S.k x) (un x)| + |derivWithin un (Icc (-XS) XS) x|
+hθ' : ∀ x ∈ Ic, |derivWithin θn Ic x| ≤ 5 / c0
+hX0 : ∀ x ∈ Ic, c0 / 10 ≤ |⟪deriv cn (θn x), S.T x⟫|
+hrange : ∀ x ∈ Ic, |θn x - θtip| ≤ 300 / c0
+hwinJ : ∀ x ∈ Ic, ∀ (θ : ℝ), |θ - θn x| ≤ ρ → θ ∈ J
+hnJ : ∀ x ∈ Ic, θn x ∈ J
+hslope : ∀ x ∈ Ic, ∃ s, (s = 1 ∨ s = -1) ∧ ∀ (θ : ℝ), |θ - θn x| ≤ ρ → c0 / 40 ≤ s * ⟪deriv c θ, S.T x⟫
+hFd : ∀ (x θ : ℝ), HasDerivAt (footF S c x) ⟪deriv c θ, S.T x⟫ θ
+hFc : ∀ (x : ℝ), Continuous (footF S c x)
+x : ℝ
+hx : x ∈ Ic
+s : ℝ
+hs : s = 1 ∨ s = -1
+hsl : ∀ (θ : ℝ), |θ - θn x| ≤ ρ → c0 / 40 ≤ s * ⟪deriv c θ, S.T x⟫
+hs0 : s ≠ 0
+W : Set ℝ := ⋯
+hmono : ∀ a ∈ W, ∀ b ∈ W, a ≤ b → c0 / 40 * (b - a) ≤ s * footF S c x b - s * footF S c x a
+hFa : |footF S c x (θn x)| ≤ ε
+hδρ : δ ≤ ρ
+hW1 : θn x - δ ∈ W
+hW2 : θn x + δ ∈ W
+hWc : θn x ∈ W
+hup : c0 / 40 * (θn x + δ - θn x) ≤ s * footF S c x (θn x + δ) - s * footF S c x (θn x)
+hdn : c0 / 40 * (θn x - (θn x - δ)) ≤ s * footF S c x (θn x) - s * footF S c x (θn x - δ)
+hcδ : c0 / 40 * δ = ε
+hsF : |s * footF S c x (θn x)| ≤ ε
+⊢ ℝ → ℝ
+CWFlow/Hairclip/U1P/GS4B.lean:156:10: error: don't know how to synthesize implicit argument `f`
+  @Continuous.mul ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instMul
+    instIsTopologicalRingReal.toContinuousMul ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => ?m.3471)
+    (footF S c x) continuous_const (hFc x)
+context:
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+θtip : ℝ
+htip : (c θtip).im = 0
+c0 Kb C1 ρ ε : ℝ
+hc0 : 0 < c0
+hlow : ∀ (θ : ℝ), c0 ≤ ‖deriv c θ‖
+hρ : 0 < ρ
+hρ1 : ρ ≤ 1
+hε : 0 < ε
+hε1 : ε ≤ c0 / 40
+cn : ℝ → ℂ
+hcn : Differentiable ℝ cn
+hcl : ∀ (θ : ℝ), ‖cn θ - c θ‖ ≤ ε ∧ ‖deriv cn θ - deriv c θ‖ ≤ ε
+un θn : ℝ → ℝ
+hch : IsTipChart S cn XS un θn
+h0 : θn 0 = θtip
+Ic : Set ℝ := ⋯
+hKb : ∀ x ∈ Ic, |S.k x| ≤ Kb
+hk : ∀ x ∈ Ic, |S.k x * un x| ≤ 1 / 2
+hd : ∀ x ∈ Ic, |derivWithin un Ic x| ≤ 1
+hIc : Ic = Icc (-XS) XS
+R : ℝ := ⋯
+hR : R = 300 / c0 + 1
+J : Set ℝ := ⋯
+hC1 : ∀ θ ∈ J, ‖deriv c θ‖ ≤ C1
+huc : ∀ a ∈ J, ∀ b ∈ J, |a - b| ≤ ρ → ‖deriv c a - deriv c b‖ ≤ c0 / 40
+hJ : J = Icc (θtip - R) (θtip + R)
+δ : ℝ := ⋯
+hε2 : δ ≤ ρ / 4
+hε3 : Kb * (C1 * δ + ε) ≤ 1 / 4
+hδ : δ = 40 * ε / c0
+hL : 0 < XS
+hcd : Differentiable ℝ c
+hδ0 : 0 < δ
+hθnd : DifferentiableOn ℝ θn Ic
+hund : DifferentiableOn ℝ un Ic
+hcnl : ∀ (θ : ℝ), c0 / 2 ≤ ‖deriv cn θ‖
+hal : ∀ x ∈ Ic, 1 / 2 ≤ alG (S.k x) (un x) ∧ alG (S.k x) (un x) ≤ 3 / 2
+hchT :
+  ∀ x ∈ Ic,
+    derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.T x⟫ = alG (S.k x) (un x) ∧
+      derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.nu x⟫ = derivWithin un (Icc (-XS) XS) x ∧
+        |derivWithin θn (Icc (-XS) XS) x| * ‖deriv cn (θn x)‖ ≤ |alG (S.k x) (un x)| + |derivWithin un (Icc (-XS) XS) x|
+hθ' : ∀ x ∈ Ic, |derivWithin θn Ic x| ≤ 5 / c0
+hX0 : ∀ x ∈ Ic, c0 / 10 ≤ |⟪deriv cn (θn x), S.T x⟫|
+hrange : ∀ x ∈ Ic, |θn x - θtip| ≤ 300 / c0
+hwinJ : ∀ x ∈ Ic, ∀ (θ : ℝ), |θ - θn x| ≤ ρ → θ ∈ J
+hnJ : ∀ x ∈ Ic, θn x ∈ J
+hslope : ∀ x ∈ Ic, ∃ s, (s = 1 ∨ s = -1) ∧ ∀ (θ : ℝ), |θ - θn x| ≤ ρ → c0 / 40 ≤ s * ⟪deriv c θ, S.T x⟫
+hFd : ∀ (x θ : ℝ), HasDerivAt (footF S c x) ⟪deriv c θ, S.T x⟫ θ
+hFc : ∀ (x : ℝ), Continuous (footF S c x)
+x : ℝ
+hx : x ∈ Ic
+s : ℝ
+hs : s = 1 ∨ s = -1
+hsl : ∀ (θ : ℝ), |θ - θn x| ≤ ρ → c0 / 40 ≤ s * ⟪deriv c θ, S.T x⟫
+hs0 : s ≠ 0
+W : Set ℝ := ⋯
+hmono : ∀ a ∈ W, ∀ b ∈ W, a ≤ b → c0 / 40 * (b - a) ≤ s * footF S c x b - s * footF S c x a
+hFa : |footF S c x (θn x)| ≤ ε
+hδρ : δ ≤ ρ
+hW1 : θn x - δ ∈ W
+hW2 : θn x + δ ∈ W
+hWc : θn x ∈ W
+hup : c0 / 40 * (θn x + δ - θn x) ≤ s * footF S c x (θn x + δ) - s * footF S c x (θn x)
+hdn : c0 / 40 * (θn x - (θn x - δ)) ≤ s * footF S c x (θn x) - s * footF S c x (θn x - δ)
+hcδ : c0 / 40 * δ = ε
+hsF : |s * footF S c x (θn x)| ≤ ε
+⊢ ℝ → ℝ
+CWFlow/Hairclip/U1P/GS4B.lean:156:27: error: don't know how to synthesize placeholder
+context:
+S : Shrinker
+c : ℝ → ℂ
+hc : ContDiff ℝ ∞ c
+θtip : ℝ
+htip : (c θtip).im = 0
+c0 Kb C1 ρ ε : ℝ
+hc0 : 0 < c0
+hlow : ∀ (θ : ℝ), c0 ≤ ‖deriv c θ‖
+hρ : 0 < ρ
+hρ1 : ρ ≤ 1
+hε : 0 < ε
+hε1 : ε ≤ c0 / 40
+cn : ℝ → ℂ
+hcn : Differentiable ℝ cn
+hcl : ∀ (θ : ℝ), ‖cn θ - c θ‖ ≤ ε ∧ ‖deriv cn θ - deriv c θ‖ ≤ ε
+un θn : ℝ → ℝ
+hch : IsTipChart S cn XS un θn
+h0 : θn 0 = θtip
+Ic : Set ℝ := ⋯
+hKb : ∀ x ∈ Ic, |S.k x| ≤ Kb
+hk : ∀ x ∈ Ic, |S.k x * un x| ≤ 1 / 2
+hd : ∀ x ∈ Ic, |derivWithin un Ic x| ≤ 1
+hIc : Ic = Icc (-XS) XS
+R : ℝ := ⋯
+hR : R = 300 / c0 + 1
+J : Set ℝ := ⋯
+hC1 : ∀ θ ∈ J, ‖deriv c θ‖ ≤ C1
+huc : ∀ a ∈ J, ∀ b ∈ J, |a - b| ≤ ρ → ‖deriv c a - deriv c b‖ ≤ c0 / 40
+hJ : J = Icc (θtip - R) (θtip + R)
+δ : ℝ := ⋯
+hε2 : δ ≤ ρ / 4
+hε3 : Kb * (C1 * δ + ε) ≤ 1 / 4
+hδ : δ = 40 * ε / c0
+hL : 0 < XS
+hcd : Differentiable ℝ c
+hδ0 : 0 < δ
+hθnd : DifferentiableOn ℝ θn Ic
+hund : DifferentiableOn ℝ un Ic
+hcnl : ∀ (θ : ℝ), c0 / 2 ≤ ‖deriv cn θ‖
+hal : ∀ x ∈ Ic, 1 / 2 ≤ alG (S.k x) (un x) ∧ alG (S.k x) (un x) ≤ 3 / 2
+hchT :
+  ∀ x ∈ Ic,
+    derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.T x⟫ = alG (S.k x) (un x) ∧
+      derivWithin θn (Icc (-XS) XS) x * ⟪deriv cn (θn x), S.nu x⟫ = derivWithin un (Icc (-XS) XS) x ∧
+        |derivWithin θn (Icc (-XS) XS) x| * ‖deriv cn (θn x)‖ ≤ |alG (S.k x) (un x)| + |derivWithin un (Icc (-XS) XS) x|
+hθ' : ∀ x ∈ Ic, |derivWithin θn Ic x| ≤ 5 / c0
+hX0 : ∀ x ∈ Ic, c0 / 10 ≤ |⟪deriv cn (θn x), S.T x⟫|
+hrange : ∀ x ∈ Ic, |θn x - θtip| ≤ 300 / c0
+hwinJ : ∀ x ∈ Ic, ∀ (θ : ℝ), |θ - θn x| ≤ ρ → θ ∈ J
+hnJ : ∀ x ∈ Ic, θn x ∈ J
+hslope : ∀ x ∈ Ic, ∃ s, (s = 1 ∨ s = -1) ∧ ∀ (θ : ℝ), |θ - θn x| ≤ ρ → c0 / 40 ≤ s * ⟪deriv c θ, S.T x⟫
+hFd : ∀ (x θ : ℝ), HasDerivAt (footF S c x) ⟪deriv c θ, S.T x⟫ θ
+hFc : ∀ (x : ℝ), Continuous (footF S c x)
+x : ℝ
+hx : x ∈ Ic
+s : ℝ
+hs : s = 1 ∨ s = -1
+hsl : ∀ (θ : ℝ), |θ - θn x| ≤ ρ → c0 / 40 ≤ s * ⟪deriv c θ, S.T x⟫
+hs0 : s ≠ 0
+W : Set ℝ := ⋯
+hmono : ∀ a ∈ W, ∀ b ∈ W, a ≤ b → c0 / 40 * (b - a) ≤ s * footF S c x b - s * footF S c x a
+hFa : |footF S c x (θn x)| ≤ ε
+hδρ : δ ≤ ρ
+hW1 : θn x - δ ∈ W
+hW2 : θn x + δ ∈ W
+hWc : θn x ∈ W
+hup : c0 / 40 * (θn x + δ - θn x) ≤ s * footF S c x (θn x + δ) - s * footF S c x (θn x)
+hdn : c0 / 40 * (θn x - (θn x - δ)) ≤ s * footF S c x (θn x) - s * footF S c x (θn x - δ)
+hcδ : c0 / 40 * δ = ε
+hsF : |s * footF S c x (θn x)| ≤ ε
+⊢ ℝ
+CWFlow/Hairclip/U1P/GS4B.lean:155:11: error: failed to infer `have` declaration type
+'CWFlow.Hairclip.U1P.chart_near' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/U1P/GS4B.lean:286:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.U1P.chart_near' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.U1P.chart_near' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/U1P/GS4B.lean: rc=1 killed=False time=30s lowest_commit=13902MB
+# end 2026-11-28T19:02:43-08:00 source sha256 at end=216bfc52501d0405215be71a2f22860e63f1898f63a640720bec0104a21cdd37

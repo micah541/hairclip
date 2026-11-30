@@ -1,0 +1,85 @@
+CWFlow/Hairclip/ModM/NlPairCont.lean:172:15: error: don't know how to synthesize implicit argument `v`
+  @cA (fun x => (CCd S D Ψ ?m.311 x, 0, 0)) (ContinuousAt.prodMk (cont_CCd S D hΨ hx) continuousAt_const)
+context:
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+hΨ : ContDiffOn ℝ 3 Ψ (Ioo (-1) 61)
+w : ℝ → ℝ
+hw : ContDiffOn ℝ 4 w (Ioo (-1) 61)
+α x : ℝ
+hx : x ∈ Ioo (-1) 61
+h0 : alG (S.k x) (aV D α x 0 + w x) ≠ 0
+hb : alG (S.k x) (aV D α x 0 + 0) ≠ 0
+hA : ContDiffAt ℝ ∞ (fun q => PhiA q.1 q.2.1 q.2.2) (CCof S D Ψ α x, w x, deriv w x)
+hB : ContDiffAt ℝ ∞ (fun q => PhiB q.1 q.2.1 q.2.2) (cY S D Ψ α x, w x, deriv w x)
+pA : ContinuousAt (fun y => (CCof S D Ψ α y, w y, deriv w y)) x
+pB : ContinuousAt (fun y => (cY S D Ψ α y, w y, deriv w y)) x
+cA : ∀ {v : ℝ → CC × ℝ × ℝ}, ContinuousAt v x → ContinuousAt (fun y => (LAf S D Ψ α y (w y) (deriv w y)) (v y)) x
+cB : ∀ {v : ℝ → P4 × ℝ × ℝ}, ContinuousAt v x → ContinuousAt (fun y => (LBf S D Ψ α y (w y) (deriv w y)) (v y)) x
+c2 : ContinuousAt (iteratedDeriv 2 w) x
+c1 : ContinuousAt (deriv w) x
+⊢ ℝ → CC × ℝ × ℝ
+CWFlow/Hairclip/ModM/NlPairCont.lean:172:19: error: don't know how to synthesize implicit argument `f`
+  @ContinuousAt.prodMk ℝ CC (ℝ × ℝ) PseudoMetricSpace.toUniformSpace.toTopologicalSpace instTopologicalSpaceProd
+    instTopologicalSpaceProd (CCd S D Ψ ?m.311) (fun x => (0, 0)) x (cont_CCd S D hΨ hx) continuousAt_const
+context:
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+hΨ : ContDiffOn ℝ 3 Ψ (Ioo (-1) 61)
+w : ℝ → ℝ
+hw : ContDiffOn ℝ 4 w (Ioo (-1) 61)
+α x : ℝ
+hx : x ∈ Ioo (-1) 61
+h0 : alG (S.k x) (aV D α x 0 + w x) ≠ 0
+hb : alG (S.k x) (aV D α x 0 + 0) ≠ 0
+hA : ContDiffAt ℝ ∞ (fun q => PhiA q.1 q.2.1 q.2.2) (CCof S D Ψ α x, w x, deriv w x)
+hB : ContDiffAt ℝ ∞ (fun q => PhiB q.1 q.2.1 q.2.2) (cY S D Ψ α x, w x, deriv w x)
+pA : ContinuousAt (fun y => (CCof S D Ψ α y, w y, deriv w y)) x
+pB : ContinuousAt (fun y => (cY S D Ψ α y, w y, deriv w y)) x
+cA : ∀ {v : ℝ → CC × ℝ × ℝ}, ContinuousAt v x → ContinuousAt (fun y => (LAf S D Ψ α y (w y) (deriv w y)) (v y)) x
+cB : ∀ {v : ℝ → P4 × ℝ × ℝ}, ContinuousAt v x → ContinuousAt (fun y => (LBf S D Ψ α y (w y) (deriv w y)) (v y)) x
+c2 : ContinuousAt (iteratedDeriv 2 w) x
+c1 : ContinuousAt (deriv w) x
+⊢ ℝ → CC
+CWFlow/Hairclip/ModM/NlPairCont.lean:172:20: error: don't know how to synthesize implicit argument `α`
+  @cont_CCd S D Ψ hΨ ?m.311 x hx
+context:
+S : Shrinker
+D : SlowData
+Ψ : ℝ → ℝ
+hΨ : ContDiffOn ℝ 3 Ψ (Ioo (-1) 61)
+w : ℝ → ℝ
+hw : ContDiffOn ℝ 4 w (Ioo (-1) 61)
+α x : ℝ
+hx : x ∈ Ioo (-1) 61
+h0 : alG (S.k x) (aV D α x 0 + w x) ≠ 0
+hb : alG (S.k x) (aV D α x 0 + 0) ≠ 0
+hA : ContDiffAt ℝ ∞ (fun q => PhiA q.1 q.2.1 q.2.2) (CCof S D Ψ α x, w x, deriv w x)
+hB : ContDiffAt ℝ ∞ (fun q => PhiB q.1 q.2.1 q.2.2) (cY S D Ψ α x, w x, deriv w x)
+pA : ContinuousAt (fun y => (CCof S D Ψ α y, w y, deriv w y)) x
+pB : ContinuousAt (fun y => (cY S D Ψ α y, w y, deriv w y)) x
+cA : ∀ {v : ℝ → CC × ℝ × ℝ}, ContinuousAt v x → ContinuousAt (fun y => (LAf S D Ψ α y (w y) (deriv w y)) (v y)) x
+cB : ∀ {v : ℝ → P4 × ℝ × ℝ}, ContinuousAt v x → ContinuousAt (fun y => (LBf S D Ψ α y (w y) (deriv w y)) (v y)) x
+c2 : ContinuousAt (iteratedDeriv 2 w) x
+c1 : ContinuousAt (deriv w) x
+⊢ ℝ
+CWFlow/Hairclip/ModM/NlPairCont.lean:172:9: error: failed to infer `have` declaration type
+CWFlow/Hairclip/ModM/NlPairCont.lean:155:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.cont_PexJ`:
+  hΨ
+  hw
+  hx
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hΨ hw hx in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairCont.lean:185:0: warning: automatically included section variable(s) unused in theorem `CWFlow.Hairclip.ModM.cont_RrJ`:
+  hΨ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hΨ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CWFlow/Hairclip/ModM/NlPairCont.lean:249:18: error: Tactic `unfold` failed: Local variable `c0` has no definition
+
+== CWFlow/Hairclip/ModM/NlPairCont.lean: rc=1 killed=False time=20s lowest_commit=14213MB

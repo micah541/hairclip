@@ -1,0 +1,162 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlDrift.lean:36:58: error: unsolved goals
+k p q a0 a1 w0 w1 : ℝ
+h1 : 1 - k * a0 ≠ 0
+h2 : 1 - k * (a0 + w0) ≠ 0
+⊢ -(a1 * q * (1 - a0 * k - w0 * k)⁻¹) + a1 * q * (1 - a0 * k)⁻¹ + w1 * q - w1 * q * (1 - a0 * k - w0 * k)⁻¹ =
+    a0 * w0 * w1 * q * k ^ 2 * (1 - a0 * k - w0 * k)⁻¹ * (1 - a0 * k * 2 + a0 ^ 2 * k ^ 2)⁻¹ -
+              a0 * w1 * q * k * (1 - a0 * k * 2 + a0 ^ 2 * k ^ 2)⁻¹ +
+            a0 ^ 2 * w1 * q * k ^ 2 * (1 - a0 * k * 2 + a0 ^ 2 * k ^ 2)⁻¹ -
+          w0 * a1 * q * k * (1 - a0 * k * 2 + a0 ^ 2 * k ^ 2)⁻¹ -
+        w0 * w1 * q * k * (1 - a0 * k - w0 * k)⁻¹ * (1 - a0 * k * 2 + a0 ^ 2 * k ^ 2)⁻¹ -
+      w0 ^ 2 * a1 * q * k ^ 2 * (1 - a0 * k - w0 * k)⁻¹ * (1 - a0 * k * 2 + a0 ^ 2 * k ^ 2)⁻¹
+CWFlow/Hairclip/E02S/NlDrift.lean:83:28: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/E02S/NlDrift.lean:100:102: error: unsolved goals
+S : Shrinker
+A0 A1 X0 X1 W0 W1 : ℝ → ℝ
+x : ℝ
+h : DriftPt S A0 A1 X0 X1 W0 W1 x
+hk : HasDerivAt S.k (S.m x) x
+hq : HasDerivAt S.q (1 + S.k x * S.p x) x
+hal : 1 - S.k x * A0 x ≠ 0
+hG :
+  HasDerivAt (S.k * A0 / ((fun x => 1) - S.k * A0))
+    (((S.m x * A0 x + S.k x * A1 x) * ((fun x => 1) - S.k * A0) x -
+        (S.k * A0) x * (0 - (S.m x * A0 x + S.k x * A1 x))) /
+      ((fun x => 1) - S.k * A0) x ^ 2)
+    x
+hR :
+  HasDerivAt ((fun y => -(1 / 8) * rho y) * S.q * X0 * (S.k * A0 / ((fun x => 1) - S.k * A0)) * W0 ^ 2)
+    ((((-(1 / 8) * -(dphi x * rho x) * S.q x + -(1 / 8) * rho x * (1 + S.k x * S.p x)) * X0 x +
+              ((fun y => -(1 / 8) * rho y) * S.q) x * X1 x) *
+            (S.k * A0 / ((fun x => 1) - S.k * A0)) x +
+          ((fun y => -(1 / 8) * rho y) * S.q * X0) x *
+            (((S.m x * A0 x + S.k x * A1 x) * ((fun x => 1) - S.k * A0) x -
+                (S.k * A0) x * (0 - (S.m x * A0 x + S.k x * A1 x))) /
+              ((fun x => 1) - S.k * A0) x ^ 2)) *
+        (W0 ^ 2) x +
+      ((fun y => -(1 / 8) * rho y) * S.q * X0 * (S.k * A0 / ((fun x => 1) - S.k * A0))) x *
+        (↑2 * W0 x ^ (2 - 1) * W1 x))
+    x
+⊢ rho x * S.k x * dphi x * S.q x * X0 x * A0 x * W0 x ^ 2 * 4 - rho x * S.k x * S.q x * X0 x * A0 x * W0 x * W1 x * 8 -
+                        rho x * S.k x * S.q x * X0 x * A1 x * W0 x ^ 2 * 4 -
+                      rho x * S.k x * S.q x * X1 x * A0 x * W0 x ^ 2 * 4 -
+                    rho x * S.k x * X0 x * A0 x * W0 x ^ 2 * 4 -
+                  rho x * S.k x ^ 2 * dphi x * S.q x * X0 x * A0 x ^ 2 * W0 x ^ 2 * 4 +
+                rho x * S.k x ^ 2 * S.q x * X0 x * A0 x ^ 2 * W0 x * W1 x * 8 +
+              rho x * S.k x ^ 2 * S.q x * X1 x * A0 x ^ 2 * W0 x ^ 2 * 4 -
+            rho x * S.k x ^ 2 * S.p x * X0 x * A0 x * W0 x ^ 2 * 4 +
+          rho x * S.k x ^ 2 * X0 x * A0 x ^ 2 * W0 x ^ 2 * 4 +
+        rho x * S.k x ^ 3 * S.p x * X0 x * A0 x ^ 2 * W0 x ^ 2 * 4 -
+      rho x * S.q x * X0 x * A0 x * S.m x * W0 x ^ 2 * 4 =
+    rho x * S.k x * dphi x * S.q x * X0 x * A0 x * W0 x ^ 2 * (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ * 4 -
+                                                    rho x * S.k x * S.q x * X0 x * A0 x * W0 x * W1 x * 8 +
+                                                  rho x * S.k x * S.q x * X0 x * A0 x ^ 2 * S.m x * W0 x ^ 2 *
+                                                      (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                                                    8 -
+                                                rho x * S.k x * S.q x * X0 x * A1 x * W0 x ^ 2 * 8 +
+                                              rho x * S.k x * S.q x * X0 x * A1 x * W0 x ^ 2 *
+                                                  (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                                                4 -
+                                            rho x * S.k x * S.q x * X1 x * A0 x * W0 x ^ 2 *
+                                                (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                                              4 -
+                                          rho x * S.k x * X0 x * A0 x * W0 x ^ 2 *
+                                              (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                                            4 -
+                                        rho x * S.k x ^ 2 * dphi x * S.q x * X0 x * A0 x ^ 2 * W0 x ^ 2 *
+                                            (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                                          12 -
+                                      rho x * S.k x ^ 2 * S.q x * X0 x * A0 x * A1 x * W0 x ^ 2 *
+                                          (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                                        8 +
+                                    rho x * S.k x ^ 2 * S.q x * X0 x * A0 x ^ 2 * W0 x * W1 x * 8 -
+                                  rho x * S.k x ^ 2 * S.q x * X0 x * A0 x ^ 3 * S.m x * W0 x ^ 2 *
+                                      (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                                    4 +
+                                rho x * S.k x ^ 2 * S.q x * X1 x * A0 x ^ 2 * W0 x ^ 2 *
+                                    (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                                  12 -
+                              rho x * S.k x ^ 2 * S.p x * X0 x * A0 x * W0 x ^ 2 *
+                                  (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                                4 +
+                            rho x * S.k x ^ 2 * X0 x * A0 x ^ 2 * W0 x ^ 2 *
+                                (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                              12 +
+                          rho x * S.k x ^ 3 * dphi x * S.q x * X0 x * A0 x ^ 3 * W0 x ^ 2 *
+                              (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                            12 +
+                        rho x * S.k x ^ 3 * S.q x * X0 x * A0 x ^ 2 * A1 x * W0 x ^ 2 *
+                            (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                          4 -
+                      rho x * S.k x ^ 3 * S.q x * X1 x * A0 x ^ 3 * W0 x ^ 2 *
+                          (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                        12 +
+                    rho x * S.k x ^ 3 * S.p x * X0 x * A0 x ^ 2 * W0 x ^ 2 *
+                        (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                      12 -
+                  rho x * S.k x ^ 3 * X0 x * A0 x ^ 3 * W0 x ^ 2 * (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                    12 -
+                rho x * S.k x ^ 4 * dphi x * S.q x * X0 x * A0 x ^ 4 * W0 x ^ 2 *
+                    (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                  4 +
+              rho x * S.k x ^ 4 * S.q x * X1 x * A0 x ^ 4 * W0 x ^ 2 * (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+                4 -
+            rho x * S.k x ^ 4 * S.p x * X0 x * A0 x ^ 3 * W0 x ^ 2 * (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ *
+              12 +
+          rho x * S.k x ^ 4 * X0 x * A0 x ^ 4 * W0 x ^ 2 * (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ * 4 +
+        rho x * S.k x ^ 5 * S.p x * X0 x * A0 x ^ 4 * W0 x ^ 2 * (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ * 4 -
+      rho x * S.q x * X0 x * A0 x * S.m x * W0 x ^ 2 * (1 - S.k x * A0 x * 2 + S.k x ^ 2 * A0 x ^ 2)⁻¹ * 4
+CWFlow/Hairclip/E02S/NlDrift.lean:107:68: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [DlinJ, cdrF, Pi.pow_apply, Pi.mul_apply, Pi.sub_apply, Pi.div_apply, Nat.cast_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/E02S/NlDrift.lean:151:28: warning: This simp argument is unused:
+  Pi.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.E02S.NlJ.int_dlin' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/E02S/NlDrift.lean:157:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.E02S.NlJ.int_dlin' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.E02S.NlJ.int_dlin' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/E02S/NlDrift.lean: rc=1 killed=False time=20s lowest_commit=14284MB

@@ -1,0 +1,35 @@
+--- pre/Statement.lean	2026-11-28 22:53:41.276637925 -0800
++++ /mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip/E02S/Statement.lean	2026-11-28 22:56:59.935945400 -0800
+@@ -79,7 +79,7 @@
+ def E0_block_statement : Prop :=
+   ∀ (S : Shrinker) (D : SlowData) (B : Finset ℝ) (CE : EIC) (C : E02C) (α a b β : ℝ) (w : ℝ → ℝ)
+     (P : EISup) (R : E02Sup),
+-    E02Common S D B CE C α a b β w P R → E02Num S D C → E0Box α w → H8Box α w → JetBox16 w →
++    E02Common S D B CE C α a b β w P R → NumEIW S CE → E02Num S D C → E0Box α w → H8Box α w → JetBox16 w →
+       pairE0 S D α a b β w
+         ≤ -neg0 C (normsOf S w) + R0p C CE |α| (normsOf S w) P R + forcE0 C CE |α| (normsOf S w)
+ 
+@@ -101,11 +101,12 @@
+     E02Common S D B CE C α a b β w P R →
+       ipRho S (pLin S w) (wTilde S w) ≤ rhsE0lin C (normsOf S w)
+ 
+-/-- E0 `comm`: the strip commutator (`rhs_iv.py:283`; E0-6). -/
++/-- E0 `comm`: the strip commutator (`rhs_iv.py:283`; E0-6). WP20P (review R_WP20S2 F-2(a)): `NumEIW S CE` gives
++the meaning `φ′ ≤ PHX` of the constant `CE.PHX` in `stripE0` (also in `E0_block`, `E02_hair`). -/
+ def E0_comm_statement : Prop :=
+   ∀ (S : Shrinker) (D : SlowData) (B : Finset ℝ) (CE : EIC) (C : E02C) (α a b β : ℝ) (w : ℝ → ℝ)
+     (P : EISup) (R : E02Sup),
+-    E02Common S D B CE C α a b β w P R → NumE0T S D C →
++    E02Common S D B CE C α a b β w P R → NumEIW S CE → NumE0T S D C →
+       -ipRho S (pComm S w) (wTilde S w) ≤ stripE0 C CE (normsOf S w)
+ 
+ /-- E0 `nl` (S2): `⟨χN(w), w̃⟩ ≤ alin + cub + 𝓗₈ + 𝓗₁ + 𝓗₂ + C_dr|α|A²` (review §6 item 2, N-4). -/
+@@ -178,7 +179,7 @@
+ /-- **E0 and E2 blocks at the verifier's constants** (`eiC`, `e02C`). -/
+ def E02_hair_statement : Prop :=
+   ∀ (S : Shrinker) (D : SlowData) (B : Finset ℝ) (α a b β : ℝ) (w : ℝ → ℝ) (P : EISup) (R : E02Sup),
+-    E02Common S D B eiC e02C α a b β w P R → E02Num S D e02C → E0Box α w → H8Box α w → E2Box α w → JetBox16 w →
++    E02Common S D B eiC e02C α a b β w P R → NumEIW S eiC → E02Num S D e02C → E0Box α w → H8Box α w → E2Box α w → JetBox16 w →
+       pairE0 S D α a b β w
+           ≤ -neg0 e02C (normsOf S w) + R0p e02C eiC |α| (normsOf S w) P R + forcE0 e02C eiC |α| (normsOf S w) ∧
+         pairE2 S D α a b β w

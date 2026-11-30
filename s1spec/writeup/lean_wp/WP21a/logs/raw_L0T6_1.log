@@ -1,0 +1,133 @@
+== 2026-11-25T09:02:19-08:00 WP21a compile CWFlow/Hairclip/EI/L0T6.lean run 1
+sha256_start df99eb13de35f4be0e694bf734a8d7c4604d4761b3c8027f9e5539547a087201
+CWFlow.Hairclip.EI.L0T6	4174 modules	2894 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=25 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+CWFlow/Hairclip/EI/L0T6.lean:94:22: error: Application type mismatch: The argument
+  integral_congr fun t ht => ?m.889
+has type
+  ∫ (x : ℝ) in ?m.885..?m.886, ?m.882 x ∂?m.884 = ∫ (x : ℝ) in ?m.885..?m.886, ?m.883 x ∂?m.884
+but is expected to have type
+  ∫ (x : ℝ) in b..c, wW x * |c0x' S x| ^ 2 = √(∫ (x : ℝ) in b..c, wW x * Z x ^ 2) ^ 2
+in the application
+  le_of_eq (integral_congr fun t ht => ?m.889)
+CWFlow/Hairclip/EI/L0T6.lean:97:4: error: unsolved goals
+case refine_4
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+hWn : NumEIW S C
+hT : NumEIT S D B C
+hA : EIArith C
+hσ0 : -2.25 ≤ S.sigmaTip
+hσ1 : S.sigmaTip ≤ -2.249
+α : ℝ
+w : ℝ → ℝ
+P : EISup
+hw : EIReg D B w
+hP : SupHyp w P
+hB : EIBox S α w
+a : ℝ := xIR0
+b : ℝ := 34.25
+c : ℝ := xOR0
+hab : a ≤ b
+hbc : b ≤ c
+hac : a ≤ c
+hcO : c ≤ xOR1
+sAC : Icc a c ⊆ O61
+W0 : ∀ x ∈ Icc a c, 0 ≤ wW x
+cW : ContinuousOn wW (Icc a c)
+F : ℝ → ℝ := fun x => zeta x * c0x' S x * w x
+hF : F = fun x => zeta x * c0x' S x * w x
+Z : ℝ → ℝ := fun x => zeta x * c0x' S x
+hZ : Z = fun x => zeta x * c0x' S x
+cz : Continuous zeta
+cZ : Continuous Z
+cF : ContinuousOn F (Icc a c)
+cv : ContinuousOn (vOf w) (Icc a c)
+h1 : ∫ (x : ℝ) in a..c, wW x * vOf w x * F x ≤ wl2 wW a c (vOf w) * wl2 wW a c F
+hv : wl2 wW a c (vOf w) ≤ (normsOf S w).V0
+hS0 : 0 ≤ P.Sall34
+cFab : ContinuousOn F (Icc a b)
+cFbc : ContinuousOn F (Icc b c)
+x1le : wl2 wW a b F ≤ P.Sall34 * wl2 wW a b Z
+sBC : Icc b c ⊆ Icc xIR1 xOR0
+X : ℝ := ∫ (x : ℝ) in 34.25..xOR0, wW x * c0x' S x ^ 2 * (PhiH x - PhiH 34.25)
+hC0Hb : √X ≤ C.C0Hb
+hX0 : 0 ≤ X
+hH0 : 0 ≤ C.C0Hb
+hXle : X ≤ C.C0Hb ^ 2
+t : ℝ
+ht : t ∈ uIcc b c
+⊢ wW t * c0x' S t ^ 2 * (PhiH t - PhiH b) = wW t * c0x' S t ^ 2 * (PhiH t - PhiH 34.25)
+CWFlow/Hairclip/EI/L0T6.lean:125:4: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+C : EIC
+hWn : NumEIW S C
+hT : NumEIT S D B C
+hA : EIArith C
+hσ0 : -2.25 ≤ S.sigmaTip
+hσ1 : S.sigmaTip ≤ -2.249
+α : ℝ
+w : ℝ → ℝ
+P : EISup
+hw : EIReg D B w
+hP : SupHyp w P
+hB : EIBox S α w
+a : ℝ := xIR0
+b : ℝ := 34.25
+c : ℝ := xOR0
+hab : a ≤ b
+hbc : b ≤ c
+hac : a ≤ c
+hcO : c ≤ xOR1
+sAC : Icc a c ⊆ O61
+W0 : ∀ x ∈ Icc a c, 0 ≤ wW x
+cW : ContinuousOn wW (Icc a c)
+F : ℝ → ℝ := fun x => zeta x * c0x' S x * w x
+hF : F = fun x => zeta x * c0x' S x * w x
+Z : ℝ → ℝ := fun x => zeta x * c0x' S x
+hZ : Z = fun x => zeta x * c0x' S x
+cz : Continuous zeta
+cZ : Continuous Z
+cF : ContinuousOn F (Icc a c)
+cv : ContinuousOn (vOf w) (Icc a c)
+h1 : ∫ (x : ℝ) in a..c, wW x * vOf w x * F x ≤ wl2 wW a c (vOf w) * wl2 wW a c F
+hv : wl2 wW a c (vOf w) ≤ (normsOf S w).V0
+hS0 : 0 ≤ P.Sall34
+cFab : ContinuousOn F (Icc a b)
+cFbc : ContinuousOn F (Icc b c)
+x1le : wl2 wW a b F ≤ P.Sall34 * wl2 wW a b Z
+sBC : Icc b c ⊆ Icc xIR1 xOR0
+X : ℝ := ∫ (x : ℝ) in 34.25..xOR0, wW x * c0x' S x ^ 2 * (PhiH x - PhiH 34.25)
+hC0Hb : √X ≤ C.C0Hb
+hX0 : 0 ≤ X
+hH0 : 0 ≤ C.C0Hb
+hXle : X ≤ C.C0Hb ^ 2
+x2le : wl2 wW b c F ≤ wl2 wW b c Z * |w b| + C.C0Hb * wl2 wW b c (vOf w)
+hwb : |w b| ≤ P.Sall34
+hvbc : wl2 wW b c (vOf w) ≤ (normsOf S w).V0
+x2le' : wl2 wW b c F ≤ P.Sall34 * wl2 wW b c Z + C.C0Hb * (normsOf S w).V0
+iFac : IntervalIntegrable (fun x => wW x * F x ^ 2) volume a c
+iZac : IntervalIntegrable (fun x => wW x * Z x ^ 2) volume a c
+hsF : wl2 wW a c F ^ 2 = wl2 wW a b F ^ 2 + wl2 wW b c F ^ 2
+hsZ : wl2 wW a c Z ^ 2 = wl2 wW a b Z ^ 2 + wl2 wW b c Z ^ 2
+hZle : wl2 wW a c Z ≤ C.C0P
+e : wl2 wW a c F = √(wl2 wW a b F ^ 2 + wl2 wW b c F ^ 2)
+eZ : wl2 wW a c Z = √(wl2 wW a b Z ^ 2 + wl2 wW b c Z ^ 2)
+this : P.Sall34 * wl2 wW a c Z ≤ P.Sall34 * C.C0P
+a✝ : P.Sall34 * C.C0P + C.C0Hb * (normsOf S w).V0 < P.Sall34 * wl2 wW a c Z + C.C0Hb * √(VSq w 0)
+⊢ False
+failed
+'CWFlow.Hairclip.EI.t6_level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/EI/L0T6.lean:136:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.EI.t6_level0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.EI.t6_level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/EI/L0T6.lean: rc=1 killed=False time=20s lowest_commit=2004MB
+sha256_end df99eb13de35f4be0e694bf734a8d7c4604d4761b3c8027f9e5539547a087201
+== 2026-11-25T09:02:40-08:00 done

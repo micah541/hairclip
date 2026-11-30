@@ -1,0 +1,54 @@
+== 2026-11-25T07:31:54-08:00 WP18a compile CWFlow/Hairclip/Toolkit/CutoffIBP.lean run 1
+sha256_start 2583aa615feafed3a635475ebf4f8f972372bf2d7756369edd26a49fa9903849
+CWFlow.Hairclip.Toolkit.CutoffIBP	4136 modules	2876 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 Qq=12 plausible=7 CWFlow=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: rc=0
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/Toolkit/CutoffIBP.lean:39:104: error: unsolved goals
+a b : ℝ
+B : Finset ℝ
+W P1 ζ ζ1 v v1 f f1 : ℝ → ℝ
+hab : a ≤ b
+hW : WJet1 a b W P1
+hζ : ContinuousOn ζ (Icc a b)
+hζ1 : ContinuousOn ζ1 (Icc a b)
+dζ : ∀ x ∈ Ioo a b, HasDerivAt ζ (ζ1 x) x
+hv : ContinuousOn v (Icc a b)
+hv1 : ContinuousOn v1 (Icc a b)
+dv : ∀ x ∈ Ioo a b, HasDerivAt v (v1 x) x
+hf : ContinuousOn f (Icc a b)
+df : ∀ x ∈ Ioo a b, x ∉ B → HasDerivAt f (f1 x) x
+hf1 : IntervalIntegrable f1 volume a b
+hRa : W a * ζ a * v a * f a = 0
+hRb : W b * ζ b * v b * f b = 0
+cW : ContinuousOn W (Icc a b)
+cP : ContinuousOn P1 (Icc a b)
+iL : IntervalIntegrable (fun x => W x * v x * (ζ x * f1 x)) volume a b
+x : ℝ
+hx : x ∈ Ioo a b
+hxB : x ∉ B
+h :
+  HasDerivAt (W * ζ * v * f)
+    (((-(P1 x * W x) * ζ x + W x * ζ1 x) * v x + (W * ζ) x * v1 x) * f x + (W * ζ * v) x * f1 x) x
+⊢ -(P1 x * W x * ζ x * v x * f x) + W x * ζ1 x * v x * f x + (W * ζ) x * v1 x * f x + (W * ζ * v) x * f1 x =
+    -(P1 x * W x * ζ x * v x * f x) + W x * ζ x * v x * f1 x + W x * ζ x * v1 x * f x + W x * ζ1 x * v x * f x
+'CWFlow.Hairclip.Toolkit.cutoff_ibp_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Toolkit/CutoffIBP.lean:149:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Toolkit.cutoff_ibp_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Toolkit.cutoff_ibp_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Toolkit.cutoff_ibp_three_zones' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Toolkit/CutoffIBP.lean:153:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Toolkit.cutoff_ibp_three_zones' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Toolkit.cutoff_ibp_three_zones' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/Toolkit/CutoffIBP.lean: rc=1 killed=False time=20s lowest_commit=1386MB
+sha256_end 2583aa615feafed3a635475ebf4f8f972372bf2d7756369edd26a49fa9903849
+== 2026-11-25T07:32:15-08:00 done

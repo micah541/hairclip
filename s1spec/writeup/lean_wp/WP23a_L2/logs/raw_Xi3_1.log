@@ -1,0 +1,54 @@
+== 2026-11-27T00:05:18-08:00 SAD1/Xi3.lean run 1
+sha256 start 02c2ae51eec6ef728240416e89975e3065798280dc030c1cb35fa0bd8b0698a1
+CWFlow.Hairclip.SAD1.Xi3	4156 modules	2883 MB total	mathlib=1655 core=1062 aesop=71 batteries=50 CWFlow=14 Qq=12 plausible=7 proofwidgets=6 importGraph=3 LeanSearchClient=3	heavy=[]
+int_lint: 0 hit(s) in 1 file(s)
+token scan: 0 hits (lines: )
+CWFlow/Hairclip/SAD1/Xi3.lean:67:81: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+CWFlow/Hairclip/SAD1/Xi3.lean:95:53: error: Tactic `unfold` failed to unfold `tout` in
+  (s - log 14) / log 2 = 0
+CWFlow/Hairclip/SAD1/Xi3.lean:95:53: error: Tactic `unfold` failed to unfold `tout` in
+  (s - log 14) / log 2 = 1
+CWFlow/Hairclip/SAD1/Xi3.lean:95:49: error: Tactic `unfold` failed to unfold `tin` in
+  tout s = 0
+CWFlow/Hairclip/SAD1/Xi3.lean:95:49: error: Tactic `unfold` failed to unfold `tin` in
+  tout s = 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/SAD1/Xi3.lean:138:76: error: unsolved goals
+s : ℝ
+hs : s ∉ brk
+ho : HasDerivAt om (-om s) s
+he : HasDerivAt eta (eta1 s) s
+he1 : HasDerivAt eta1 (eta2 s) s
+he2 : HasDerivAt eta2 (eta3 s) s
+h :
+  HasDerivAt
+    (om * (eta * eta) +
+      om * (((fun y => -4 * eta y) * eta1 + fun y => 2 * (eta1 * eta1) y) + (fun y => 2 * eta y) * eta2))
+    (-om s * (eta * eta) s + om s * (eta1 s * eta s + eta s * eta1 s) +
+      (-om s * (((fun y => -4 * eta y) * eta1 + fun y => 2 * (eta1 * eta1) y) + (fun y => 2 * eta y) * eta2) s +
+        om s *
+          (-4 * eta1 s * eta1 s + -4 * eta s * eta2 s + 2 * (eta2 s * eta1 s + eta1 s * eta2 s) +
+            (2 * eta1 s * eta2 s + 2 * eta s * eta3 s))))
+    s
+e : Xi2 = fun s => om s * (eta s * eta s) + om s * (-4 * eta s * eta1 s + 2 * (eta1 s * eta1 s) + 2 * eta s * eta2 s)
+⊢ -(om s * (eta * eta) s) + om s * eta1 s * eta s * 2 + om s * eta1 s * eta2 s * 6 - om s * eta1 s ^ 2 * 4 -
+          om s * eta s * eta2 s * 4 +
+        om s * eta s * eta3 s * 2 -
+      om s * (((fun y => -(eta y * 4)) * eta1 + fun y => (eta1 * eta1) y * 2) + (fun y => eta y * 2) * eta2) s =
+    om s * eta1 s * eta s * 6 + om s * eta1 s * eta2 s * 6 - om s * eta1 s ^ 2 * 6 - om s * eta s * eta2 s * 6 +
+        om s * eta s * eta3 s * 2 -
+      om s * eta s ^ 2
+'CWFlow.Hairclip.Step3.SA.D1.Cut.hasDerivAt_Xi2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/SAD1/Xi3.lean:198:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.SA.D1.Cut.hasDerivAt_Xi2' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.SA.D1.Cut.hasDerivAt_Xi2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/SAD1/Xi3.lean: rc=1 killed=False time=165s lowest_commit=14475MB
+rc=0
+sha256 end 02c2ae51eec6ef728240416e89975e3065798280dc030c1cb35fa0bd8b0698a1

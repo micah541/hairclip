@@ -1,0 +1,114 @@
+CWFlow/Hairclip/ModM/E0Mod2.lean:71:41: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [eRow, hn.1, hn.2, mul_zero, add_zero] at a0 a1 b0 b1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/ModM/E0Mod2.lean:211:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mOf S D α a b β w P).l2
+in the target expression
+  -(?m.932 * ipRho S (g0 S D) (wTilde S w)) ≤ 1 / 2 * (e02C.EPS1 * e02C.N3E2 + e02C.XU3) * (normsOf S w).A ^ 2
+
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+α a b β : ℝ
+w : ℝ → ℝ
+P : EISup
+H : ModHyp S D modC eiC e02C B α a b β w
+E : NumModE0 S D modC
+F : NumModFF S D modC
+hP : SupHyp w P
+hlo : -2.25 ≤ S.sigmaTip
+hhi : S.sigmaTip ≤ -2.249
+hr : EIReg D B w
+ht : E02Tip w
+h0 : E0Box α w
+hα : |α| ≤ 25e-5
+h : ModArith modC eiC e02C
+G' : ℝ × ℝ × ℝ
+sp : StatePieces S D modC e02C α a b β w (min P.S0s 2e-2) (min P.sI1r 2e-2) (min P.sI2r 2e-2) P.supv2 G'
+la : ℝ
+hla : |la| ≤ modC.mI2 * (|α| * (normsOf S w).A)
+hR :
+  |β - Lin2 (gvOf S D G') (mOf S D α a b β w P) - la +
+        ELoop (gvOf S D G') (mOf S D α a b β w P) (-ipRho S (chiA0 S D α) (f1 S)) (-ipRho S (chiA0 S D α) (f2 S))
+          (-ipRho S (chiA0 S D α) D.f3) (-ipRho S (chiB0 S D α) (f1 S)) (-ipRho S (chiB0 S D α) (f2 S))
+          (-ipRho S (chiB0 S D α) D.f3)| ≤
+    eiC.BETA0_dlead * (normsOf S w).A + eiC.QB * Qs (normsOf S w) + BTs eiC |α| P + eiC.BETAF * Fn eiC |α|
+o : ChainOut modC (gvOf S D G')
+sc : SpecClass S (wTilde S w)
+hc : Constraints S D w
+nG : nrm S (wTilde S w) = (normsOf S w).A
+gG : GA S.xChi1 (wTilde S w)
+hq0 : |ipRho S (g0 S D) (wTilde S w)| ≤ e02C.N3P * (normsOf S w).A
+hA0 : 0 ≤ (normsOf S w).A
+u3' : ℝ → ℝ
+hu3' : ∀ (v : ℝ → ℝ), SpecClass S v → ipRho S (LAt S v) D.f3 = ipRho S v u3' + D.lamt * ipRho S v D.f3
+hn' : nrm S u3' ≤ e02C.EPS1
+hii' : IntervalIntegrable (fun x => rho x * u3' x ^ 2) volume 0 S.xChi1
+hm' : AEStronglyMeasurable u3' (volume.restrict (Ioc 0 S.xChi1))
+u3 : ℝ → ℝ
+hu3 : ∀ (v : ℝ → ℝ), SpecClass S v → ipRho S (LAt S v) D.f3 = ipRho S v u3 + D.lamt * ipRho S v D.f3
+hn : nrm S u3 ≤ e02C.EPS1
+hX : |ipRho S u3 (g0 S D)| ≤ e02C.XU3
+sg : SpecClass S (g0 S D)
+hX' : |ipRho S u3' (g0 S D)| ≤ e02C.XU3
+hl2 : (mOf S D α a b β w P).l2 = ipRho S (wTilde S w) u3'
+hEPS : 0 < e02C.EPS1
+hN3 : 0 < e02C.N3E2
+rk :
+  -(ipRho S (wTilde S w) u3' * ipRho S (g0 S D) (wTilde S w)) ≤
+    1 / 2 * (e02C.EPS1 * e02C.N3E2 + e02C.XU3) * (normsOf S w).A ^ 2
+p0 : |ipRho S (chiA0 S D α) (f1 S)| ≤ modC.e1_0 * |α|
+p1 : |ipRho S (chiA0 S D α) (f2 S)| ≤ modC.e1_1 * |α|
+p2 : |ipRho S (chiB0 S D α) (f1 S)| ≤ modC.e2_0 * |α|
+p3 : |ipRho S (chiB0 S D α) (f2 S)| ≤ modC.e2_1 * |α|
+hm : MPieces modC e02C (gvOf S D G') (msOf S D α a b β w (min P.S0s 2e-2) (min P.sI1r 2e-2) (min P.sI2r 2e-2) P.supv2)
+hMB : ModBounds eiC α a b β (normsOf S w) P
+hh0w : |ipRho S (chiH2 S D) (wTilde S w)| ≤ e02C.NH2R * (normsOf S w).A
+he22 : |2 * α * ipRho S (chiH2 S D) D.f3| ≤ 2 * |α| * modC.h2chi
+hbt : |β| ≤ BTx eiC |α| (normsOf S w) P + eiC.BETAF * Fn eiC |α|
+⊢ -(?m.932 * ipRho S (g0 S D) (wTilde S w)) ≤ 1 / 2 * (e02C.EPS1 * e02C.N3E2 + e02C.XU3) * (normsOf S w).A ^ 2
+CWFlow/Hairclip/ModM/E0Mod2.lean:212:8: error: Type mismatch: After simplification, term
+  hR
+ has type
+  @LE.le ℝ Real.instLE
+    |β -
+            (H20 (gvOf S D G') * (mOf S D α a b β w P).l0 + H21 (gvOf S D G') * (mOf S D α a b β w P).l1 +
+              ischur (gvOf S D G') * (mOf S D α a b β w P).l2) -
+          la +
+        (H20 (gvOf S D G') *
+              ((mOf S D α a b β w P).a * -ipRho S (chiA0 S D α) (f1 S) +
+                  (mOf S D α a b β w P).b * -ipRho S (chiB0 S D α) (f1 S) +
+                (mOf S D α a b β w P).β * (mOf S D α a b β w P).e20) +
+            H21 (gvOf S D G') *
+              ((mOf S D α a b β w P).a * -ipRho S (chiA0 S D α) (f2 S) +
+                  (mOf S D α a b β w P).b * -ipRho S (chiB0 S D α) (f2 S) +
+                (mOf S D α a b β w P).β * (mOf S D α a b β w P).e21) +
+          ischur (gvOf S D G') *
+            ((mOf S D α a b β w P).a * -ipRho S (chiA0 S D α) D.f3 +
+                (mOf S D α a b β w P).b * -ipRho S (chiB0 S D α) D.f3 +
+              (mOf S D α a b β w P).β * (mOf S D α a b β w P).e22))|
+    (eiC.BETA0_dlead * (normsOf S w).A + eiC.QB * Qs (normsOf S w) + BTs eiC |α| P + eiC.BETAF * Fn eiC |α|)
+but is expected to have type
+  @LE.le ℝ Real.instLE
+    |β -
+            (H20 (gvOf S D G') * (msOf S D α a b β w (min P.S0s 2e-2) (min P.sI1r 2e-2) (min P.sI2r 2e-2) P.supv2).l0 +
+                H21 (gvOf S D G') *
+                  (msOf S D α a b β w (min P.S0s 2e-2) (min P.sI1r 2e-2) (min P.sI2r 2e-2) P.supv2).l1 +
+              ischur (gvOf S D G') * (mOf S D α a b β w P).l2) -
+          la +
+        (H20 (gvOf S D G') *
+              (a * -ipRho S (chiA0 S D α) (f1 S) + b * -ipRho S (chiB0 S D α) (f1 S) +
+                β * (msOf S D α a b β w (min P.S0s 2e-2) (min P.sI1r 2e-2) (min P.sI2r 2e-2) P.supv2).e20) +
+            H21 (gvOf S D G') *
+              (a * -ipRho S (chiA0 S D α) (f2 S) + b * -ipRho S (chiB0 S D α) (f2 S) +
+                β * (msOf S D α a b β w (min P.S0s 2e-2) (min P.sI1r 2e-2) (min P.sI2r 2e-2) P.supv2).e21) +
+          ischur (gvOf S D G') *
+            (a * -ipRho S (chiA0 S D α) D.f3 + b * -ipRho S (chiB0 S D α) D.f3 +
+              β * (2 * α * ipRho S (chiH2 S D) D.f3)))|
+    (eiC.BETA0_dlead * (normsOf S w).A + eiC.QB * Qs (normsOf S w) + BTs eiC |α| P + eiC.BETAF * Fn eiC |α|)
+
+== CWFlow/Hairclip/ModM/E0Mod2.lean: rc=1 killed=False time=30s lowest_commit=13941MB
