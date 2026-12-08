@@ -22,26 +22,26 @@ open CWFlow.Hairclip.Step3
 
 /-- `T₁` (`ei_lemma_v4c_v44.tex:129`): the Gårding function is at least `MU1` on `[10.25, 60]`. -/
 structure Garding (S : Shrinker) : Prop where
-  /-- `μ₁(x) ≥ MU1` for `x ∈ [10.25, 60]`.
-  @cert s1spec/step3nl_v4c/agent_int/v2/v2_T4_P2_0.25.json key=sup[region]["-mu1"] (min over the 5 regions of minus the value; binding region [10.25,16.25]: -0.15552264661840653) value=0.15552264661840653 kind=c ; verifier copy s1spec/step3nl_v4c/v4cert/out/constants_v4.json key=constants.MU1 value=0.1555226466184065 dir=down -/
+  /-- `μ₁(x) ≥ MU1` for `x ∈ [10.25, 60]` (min over the 5 regions of minus `-mu1`; binding region `[10.25, 16.25]`: `-0.15552264661840653`).
+  @cert file=s1spec/step3nl_v4c/agent_int/v2/v2_T4_P2_0.25.json key="sup/*/%2Dmu1 (min over regions of -value)" raw=0.15552264661840653 lit=0.1555226466184065 dir=down kind=c ; file=s1spec/step3nl_v4c/v4cert/out/constants_v4.json key=constants.MU1 raw=0.15552264661840653 lit=0.1555226466184065 dir=down kind=c -/
   MU1 : ∀ x ∈ Icc xIR0 xOR1, (0.1555226466184065 : ℝ) ≤ mu1Hair S x
 
 /-- Weight sups on `[10.25, 60]` (`EI_SPEC.md` §3; `v4cert/c1_cut_sups.py:80–86`). -/
 structure WeightSups : Prop where
   /-- `ψ′ ≤ PSI1` on `[10.25, 60]` (`PSI1 = sup ψ′`; `ψ′ ≥ 0` is `dpsi_nonneg`).
-  @cert s1spec/step3nl_v4/v4cert/out/c1_cut_sups.json key=weight/PSI1 value=1.304871325847093 kind=c ; constants_v4.json key=constants.PSI1 value=1.3048713258470932 dir=up -/
+  @cert file=s1spec/step3nl_v4/v4cert/out/c1_cut_sups.json key=weight/PSI1 raw=1.304871325847093 lit=1.3048713258470932 dir=up kind=c ; file=s1spec/step3nl_v4c/v4cert/out/constants_v4.json key=constants.PSI1 raw=1.304871325847093 lit=1.3048713258470932 dir=up kind=c -/
   PSI1 : ∀ x ∈ Icc xIR0 xOR1, dpsi x ≤ 1.3048713258470932
   /-- `|ψ′² − ψ″| ≤ PSI2` on `[10.25, 60]`.
-  @cert s1spec/step3nl_v4/v4cert/out/c1_cut_sups.json key=weight/PSI2 value=1.6954376780660843 kind=c ; constants_v4.json key=constants.PSI2 value=1.6954376780660845 dir=up -/
+  @cert file=s1spec/step3nl_v4/v4cert/out/c1_cut_sups.json key=weight/PSI2 raw=1.6954376780660843 lit=1.6954376780660845 dir=up kind=c ; file=s1spec/step3nl_v4c/v4cert/out/constants_v4.json key=constants.PSI2 raw=1.6954376780660843 lit=1.6954376780660845 dir=up kind=c -/
   PSI2 : ∀ x ∈ Icc xIR0 xOR1, |dpsi x ^ 2 - psiP2 x| ≤ 1.6954376780660845
 
 /-- `T₂` on IR (`ei_lemma_v4c_v44.tex:130`; `a_f = sup_IR (A_z W⁻¹ · W/ρ)₊`, `run_coup.py:65–66`, i.e. `A_z ≤ a_f ρ`). -/
 structure T2IR (S : Shrinker) : Prop where
   /-- `A_z ≤ a_f ρ` on IR.
-  @cert s1spec/step3nl_v4/agent_coup/coupling_constants.json key=P/2/rigorous/a_f value=0.06955503763448806 kind=c ; constants_v4.json key=constants.AF value=0.06955503763448807 dir=up -/
+  @cert file=s1spec/step3nl_v4/agent_coup/coupling_constants.json key=P/2/rigorous/a_f raw=0.06955503763448806 lit=0.06955503763448807 dir=up kind=c ; file=s1spec/step3nl_v4c/v4cert/out/constants_v4.json key=constants.AF raw=0.06955503763448806 lit=0.06955503763448807 dir=up kind=c -/
   AF : ∀ x ∈ Icc xIR0 xIR1, AzHair S x ≤ 0.06955503763448807 * rho x
   /-- `B_z ≤ b_f ρ` on IR.
-  @cert s1spec/step3nl_v4/agent_coup/coupling_constants.json key=P/2/rigorous/b_f value=0.03935891543587018 kind=c ; constants_v4.json key=constants.BF value=0.03935891543587019 dir=up -/
+  @cert file=s1spec/step3nl_v4/agent_coup/coupling_constants.json key=P/2/rigorous/b_f raw=0.03935891543587018 lit=0.03935891543587019 dir=up kind=c ; file=s1spec/step3nl_v4c/v4cert/out/constants_v4.json key=constants.BF raw=0.03935891543587018 lit=0.03935891543587019 dir=up kind=c -/
   BF : ∀ x ∈ Icc xIR0 xIR1, BzHair x ≤ 0.03935891543587019 * rho x
 
 /-- **Lemma D at `k = 0`: the certified constants** (`lemmaU_v44.tex:173–197`, "Inputs"; `lemmaS_A_v44.tex:316–330`).
@@ -50,31 +50,31 @@ The constants are the ones (D1)–(D3) are stated with; each field is the certif
 `…/t4_cert/out/U_cert_v36_pass2.json` (sha256 `645b3a80…`). -/
 structure LemmaD0 (Eh Dsrc F2 gp coup oh Ds : ℝ) : Prop where
   /-- `Ê₀` (D3), the energy bound at the supersolution.
-  @cert writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/U_cert_v36_pass2.json key=supersolution.EA[0] value=1.2003045211715114232e-6 (± 3.03e-27) kind=c -/
+  @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/U_cert_v36_pass2.json key=supersolution.EA[0] raw=1.2003045211715114232e-6 lit=1.2003045211715115e-6 dir=up kind=c -/
   Eh_le : Eh ≤ 1.2003045211715115e-6
   /-- `D₀^src` (D2), the window constant (`D₀^c ≤ D₀^src`).
-  @cert writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.Dsrc[0] value=1.80864916425478e-7 (± 3.89e-22) kind=c -/
+  @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.Dsrc[0] raw=1.80864916425478e-7 lit=1.808649164254785e-7 dir=up kind=c -/
   Dsrc_le : Dsrc ≤ 1.808649164254785e-7
   /-- `F₀²` (D1), forcing.
-  @cert writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.F2[0] value=3.59312391541699e-13 (± 2.61e-28) kind=c -/
+  @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.F2[0] raw=3.59312391541699e-13 lit=3.593123915417e-13 dir=up kind=c -/
   F2_le : F2 ≤ 3.593123915417e-13
   F2_nonneg : 0 ≤ F2
   /-- `γ′₀` (D1), lower bound.
-  @cert writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.gp[0] value=0.242926424882122 (± 2.13e-16, bound lo) kind=c -/
+  @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.gp[0] raw=0.242926424882122 lit=0.242926424882121 dir=down kind=c -/
   gp_ge : (0.242926424882121 : ℝ) ≤ gp
   /-- `coup₀ = 0` (no lower level; `lemmaS_A_v44.tex`, `coup_j = Σ_{k<j}`); the chain stores `≤ 1e-323`.
-  @cert writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.coup[0] value=1e-323 kind=c -/
+  @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.coup[0] raw=0 lit=1e-20 dir=up kind=c -/
   coup_le : coup ≤ 1e-20
   coup_nonneg : 0 ≤ coup
   /-- `oh₀ = Σ_i κᵒ_{0i} N̄_i²` at the supersolution (`κᵒ` = `res.tight.kappa_o[0]`, `N̄²` = `U` `supersolution.N2`):
   `5.84251055786476e-9·0.071470377045385745542 + 1.70282351482778e-9·0.33010950945996508613
    + κᵒ₀₂·5.0425572628186599205 ≤ 9.797e-10` with `κᵒ₀₂·N̄₂² ≤ 9.89e-324·5.05 ≤ 10⁻²⁰` (the last term, and `coup₀ ≤ 1e-323`, are bounded by `10⁻²⁰`) (the bound is closed arithmetic over the certified factors,
   `oh0_const` below).
-  @cert writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.kappa_o[0] ; U_cert_v36_pass2.json key=supersolution.N2 kind=c -/
+  @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.kappa_o[0].{0,1,2} raw=(5.84251055786476e-9, 1.70282351482778e-9, 0) lit=(5.84251055786477e-9, 1.70282351482779e-9, 1e-20) dir=up kind=c ; file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/U_cert_v36_pass2.json key=supersolution.N2.{0,1} raw=(0.071470377045385745542, 0.33010950945996508613) lit=(0.071470377045385746, 0.33010950945996509) dir=up kind=c -/
   oh_le : oh ≤ 5.84251055786477e-9 * 0.071470377045385746 + 1.70282351482779e-9 * 0.33010950945996509
     + 1e-20
   /-- `D₀^s` (D2), the window slope.
-  @cert writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.B0.D_window_slope[0] value=8.73827264919033e-10 (± 4.64e-25) kind=c -/
+  @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json key=res.tight.B0.D_window_slope[0] raw=8.73827264919033e-10 lit=8.738272649190335e-10 dir=up kind=c -/
   Ds_le : Ds ≤ 8.738272649190335e-10
 
 /-! ### Closed arithmetic (kind a) -/

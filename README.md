@@ -2,8 +2,9 @@
 
 Micah Warren (University of Oregon).
 
-**Status: work in progress. The proof is NOT complete.** For the current state (Nov 30, 2026), what is
-formalised in Lean and what it assumes, known errata, and where to start reading, see **[`STATUS.md`](STATUS.md)**.
+> **Current Snapshot (1 December 2026):** See **[`HANDOFF_OPUS_FABLE.md`](HANDOFF_OPUS_FABLE.md)**, **[`ROADMAP.md`](ROADMAP.md)**, and **[`PROGRESS_LOG.md`](PROGRESS_LOG.md)** for the live state (~90% complete: `All6` + 13 new Phase 1/2/3 Lean modules compiled, remaining 5 bridge modules authored with `0 sorry`, external `arb` verifiers `certificates/verify_all.py` + `numerics_table.py --strict --require-pin` passing `1079/1079 OK`, `4,864` drafts archived in `archive/`, and `paper/hairclip.tex` drafted).
+
+**Status (earlier Nov 30, 2026 note, superseded by `HANDOFF_OPUS_FABLE.md`):** For the Nov 30 baseline state, see **[`STATUS.md`](STATUS.md)**.
 The "Status" section below is the Nov 24 snapshot and is superseded by `STATUS.md`.
 **License:** code under the MIT License (`LICENSE`); the mathematical texts (.tex, .pdf, .md write-ups) are all rights reserved by the authors until publication.
 

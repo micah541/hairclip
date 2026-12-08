@@ -1,5 +1,7 @@
 # Status of the hair-clip CDF blow-up project (30 November 2026)
 
+> **Updated Snapshot (1 December 2026):** Many of the open items listed below (`SA_coreChartT_statement`, guarded `U1cK`, Flux v2, C-1 identification, `H6` `>700λ₁` & drift, `BmodM` `ContSet`, `totS` scaling/monotonicity, `agC` 256-bit `arb` addendum, and `lambdify_arb` fixes) have now been formalised/verified. See **[`HANDOFF_OPUS_FABLE.md`](HANDOFF_OPUS_FABLE.md)**, **[`ROADMAP.md`](ROADMAP.md)**, and **[`PROGRESS_LOG.md`](PROGRESS_LOG.md)** for the exact current module inventory and remaining 4-step completion plan.
+
 Author: Micah Warren.
 
 This note is for an outside reader who wants to judge where the project stands. It is short by design and

@@ -28,11 +28,9 @@ closure (`AK/`, `Weinstein/Radial.lean`, `Weinstein/Intrinsic.lean` and a few ot
   `origin/main`. That GitHub repository is public. It pins
   DifferentialGeometry v0.1.3 (qinz1yang/differential-geometry) and Mathlib v4.33.1.
 - Toolchain: `leanprover/lean4:v4.33.1` (`lean-toolchain`).
-- The original `lakefile.toml` and `lake-manifest.json` are kept as `lakefile.orig.toml` and
-  `lake-manifest.orig.json`. They are for reference only, because they point at `../MM`. A fresh `lake update`
-  writes a new manifest.
+- `lake-manifest.json` pins `ShortTime` at `7b15b01b2d957ffa977396b3d555ad37b27cb515` together with exact commits for `DifferentialGeometry`, `mathlib`, and all transitive dependencies. Do **not** run `lake update` (which would float transitive `"main"`/`"master"` dependencies); `lake exe cache get` or `lake build` will materialize `.lake/packages` at the pinned commits. (`lakefile.orig.toml` and `lake-manifest.orig.json` are kept for provenance only.)
 - The library roots (`roots` in `lakefile.toml`) are `CWFlow.Curve.All`, `CWFlow.Curve.EndgameAll`,
-  `CWFlow.Hairclip.All6`, `CWFlow.HairclipGlue.OfFlow` and `CWFlow.HairclipGlue.SymInst`. The original `CWFlow.lean`
+  `CWFlow.Hairclip.All6`, `CWFlow.HairclipGlue.OfFlow` and `CWFlow.HairclipGlue.SymInst`, with `globs = ["CWFlow.+"]` so Lake registers all vendored `CWFlow.*` submodules. The original `CWFlow.lean`
   (which imports the whole library) is not vendored.
 
 ## Status

@@ -1,4 +1,5 @@
 import CWFlow.Hairclip.ModM.FromHyp
+import CWFlow.Hairclip.ModM.TipCongr
 import CWFlow.Hairclip.U1.ModStatement
 
 /-!
@@ -57,6 +58,16 @@ structure CoreBoxes (S : Shrinker) (α : ℝ) (w : ℝ → ℝ) : Prop where
   d1core : ∀ x ∈ Icc (16.25 : ℝ) S.xChi0, |deriv w x| ≤ 0.02
   ebox : EBox S α w
 
+/-- `CoreBoxes` only reads `w` on `[−60, 60]` (PROGRESS_LOG §44). -/
+theorem CoreBoxes.congr_XS {S : Shrinker} {α : ℝ} {w₁ w₂ : ℝ → ℝ} (hlo : -2.25 ≤ S.sigmaTip)
+    (hhi : S.sigmaTip ≤ -2.249) (h : EqOn w₁ w₂ (Icc (-XS) XS)) (hb : CoreBoxes S α w₂) : CoreBoxes S α w₁ where
+  e0box := e0Box_congr_XS h hb.e0box
+  jet16 := jetBox16_congr_XS h hb.jet16
+  d1core := fun x hx => by
+    have hx' : x ∈ Ioo (-XS) XS := Icc_xChi0_sub_Ioo_XS hlo ⟨by linarith [hx.1], hx.2⟩
+    rw [deriv_congr_XS h hx']; exact hb.d1core x hx
+  ebox := eBox_congr_XS hlo hhi h hb.ebox
+
 /-- **`𝔅` of unit M**: `𝔅_mod ∩ {t ∈ I, λ > 0} ∩ {c_j = 0} ∩ CoreBoxes`. -/
 def BmodM (S : Shrinker) (D : SlowData) (I : Set ℝ) (γ : ℝ × ℝ → ℂ) (θtip Λbar : ℝ) : Set P4 :=
   {P | P ∈ BmodSet S D γ θtip Λbar ∧ P.1 ∈ I ∧ 0 < P.2.1 ∧ (∀ j : Fin 3, cMod S D γ θtip j P = 0) ∧
@@ -80,14 +91,15 @@ def cbarM (Bbar : ℝ) : ℝ := max (cbarBeta Bbar) (cbarAB Bbar)
 def bridgeM_statement : Prop :=
   ∀ (S : Shrinker) (D : SlowData) (I : Set ℝ) (γ : ℝ × ℝ → ℂ) (θtip : ℝ) (B : Finset ℝ) (P : P4),
     IsCDF I γ → SymAbout I γ θtip → SigmaTipBox S → Continuous D.f3 → P ∈ OMod S D I γ θtip →
-    EIReg D B (wAt S D γ θtip P) →
+    (∃ wb : ℝ → ℝ, EIReg D B wb ∧ EqOn wb (wAt S D γ θtip P) (Icc (-XS) XS)) →
       ModEq S D P.2.2.2 (AMod S D γ θtip P 0) (-(AMod S D γ θtip P 1)) (AMod S D γ θtip P 2) (wAt S D γ θtip P)
 
 /-- **`ContSet.sub` on unit M's `𝔅`** (statement; not proved, see the module doc). -/
 def subM_statement : Prop :=
   ∀ (S : Shrinker) (D : SlowData) (I : Set ℝ) (γ : ℝ × ℝ → ℂ) (θtip Λbar : ℝ) (B : Finset ℝ),
     IsCDF I γ → SymAbout I γ θtip → ModNum S D B →
-    (∀ P ∈ BmodM S D I γ θtip Λbar, EIReg D B (wAt S D γ θtip P) ∧ E02Tip (wAt S D γ θtip P)) →
+    (∀ P ∈ BmodM S D I γ θtip Λbar,
+      ∃ wb : ℝ → ℝ, EIReg D B wb ∧ E02Tip wb ∧ EqOn wb (wAt S D γ θtip P) (Icc (-XS) XS)) →
       BmodM S D I γ θtip Λbar ⊆ OMod S D I γ θtip
 
 /-- **`ContSet.modBound` on unit M's `𝔅`**, `c̄ = cbarM B̄`, given the bridge (`ModEq` at `AMod`) and the regularity
@@ -95,7 +107,8 @@ on `𝔅`. -/
 def contSetM_modBound_statement (Bbar : ℝ) : Prop :=
   ∀ (S : Shrinker) (D : SlowData) (I : Set ℝ) (γ : ℝ × ℝ → ℂ) (θtip Λbar : ℝ) (B : Finset ℝ),
     ModNum S D B → 0 ≤ Bbar → Λbar ≤ epsE * Bbar ^ 2 →
-    (∀ P ∈ BmodM S D I γ θtip Λbar, EIReg D B (wAt S D γ θtip P) ∧ E02Tip (wAt S D γ θtip P) ∧
+    (∀ P ∈ BmodM S D I γ θtip Λbar,
+      (∃ wb : ℝ → ℝ, EIReg D B wb ∧ E02Tip wb ∧ EqOn wb (wAt S D γ θtip P) (Icc (-XS) XS)) ∧
       ModEq S D P.2.2.2 (AMod S D γ θtip P 0) (-(AMod S D γ θtip P 1)) (AMod S D γ θtip P 2) (wAt S D γ θtip P)) →
     ∀ P ∈ BmodM S D I γ θtip Λbar, ∀ i : Fin 3, |AMod S D γ θtip P i| ≤ cbarM Bbar
 
@@ -130,25 +143,32 @@ theorem contSetM_modBound (Bbar : ℝ) : contSetM_modBound_statement Bbar := by
   intro S D I γ θtip Λbar B N hB0 hΛ hreg P hP i
   have hP' := hP
   obtain ⟨⟨_, hV, hL⟩, _, _, hc, hcb⟩ := hP
-  obtain ⟨hr, ht, hm⟩ := hreg P hP'
-  have hcons : Constraints S D (wAt S D γ θtip P) := by
+  obtain ⟨⟨wb, hr, ht, hwb⟩, hm⟩ := hreg P hP'
+  have hcons0 : Constraints S D (wAt S D γ θtip P) := by
     refine ⟨?_, ?_, ?_⟩
     · have := hc 0; simpa [cMod, fMod, wAt] using this
     · have := hc 1; simpa [cMod, fMod, wAt] using this
     · have := hc 2; simpa [cMod, fMod, wAt] using this
+  have hV' := validityBox_congr_XS N.tip.1 N.tip.2 hwb hV
+  have hcb' := CoreBoxes.congr_XS N.tip.1 N.tip.2 hwb hcb
   have H : ModHyp S D modC eiC e02C B P.2.2.2 (AMod S D γ θtip P 0) (-(AMod S D γ θtip P 1))
-      (AMod S D γ θtip P 2) (wAt S D γ θtip P) :=
+      (AMod S D γ θtip P 2) wb :=
     { arith := N.arith, num := N.num, spec := N.spec, e0t := N.e0t, e0n := N.e0n, nl := N.nl,
-      tipLo := N.tip.1, tipHi := N.tip.2, reg := hr, tip := ht, f3c := N.f3c, cons := hcons, modEq := hm,
-      valid := hV, e0box := hcb.e0box, jet16 := hcb.jet16, agmin := N.agmin, ebox := hcb.ebox, numT := N.numT,
-      d1core := hcb.d1core }
+      tipLo := N.tip.1, tipHi := N.tip.2, reg := hr, tip := ht, f3c := N.f3c,
+      cons := constraints_congr_XS N.tip.1 N.tip.2 hwb hcons0, modEq := modEq_congr_XS N.tip.1 N.tip.2 hwb hm,
+      valid := hV', e0box := hcb'.e0box, jet16 := hcb'.jet16, agmin := N.agmin, ebox := hcb'.ebox,
+      numT := N.numT, d1core := hcb'.d1core }
   have hα := hcb.e0box.1
   obtain ⟨hβ, hab⟩ := modBoundsR2_holds S D B _ _ _ _ _ H hα
   have h := N.arith
-  set w := wAt S D γ θtip P
-  have hA : (normsOf S w).A ≤ 1e-3 := sqrt_le_milli hV.A
-  have hW : (normsOf S w).W1 ≤ 1e-3 := sqrt_le_milli hV.W1
-  have hBb : (normsOf S w).B ≤ Bbar := B_le_of_Lam N.tip.2 hB0 hL hΛ
+  set w := wb
+  have hA : (normsOf S w).A ≤ 1e-3 := sqrt_le_milli hV'.A
+  have hW : (normsOf S w).W1 ≤ 1e-3 := sqrt_le_milli hV'.W1
+  have hBb : (normsOf S w).B ≤ Bbar := by
+    have hB' := B_le_of_Lam N.tip.2 hB0 hL hΛ
+    show Real.sqrt (shapeRhoSq S wb 2) ≤ Bbar
+    rw [shapeRhoSq_congr_XS N.tip.1 N.tip.2 hwb 2]
+    exact hB'
   have hA0 : 0 ≤ (normsOf S w).A := Real.sqrt_nonneg _
   have hW0 : 0 ≤ (normsOf S w).W1 := Real.sqrt_nonneg _
   have hB00 : 0 ≤ (normsOf S w).B := Real.sqrt_nonneg _

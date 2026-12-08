@@ -34,14 +34,14 @@ def CoefSup (S : Shrinker) (D : SlowData) (x0 x1 : ℝ) (e0 : ℝ → ℝ) (e1 c
 /-- Stage C2 tables at `α`-level `2.5·10⁻⁴`. -/
 structure CTables (S : Shrinker) (D : SlowData) : Prop where
   /-- IR = [10.25, 16.25], box `10⁻³`.
-  @cert s1spec/step3nl_v4c/v4cert/out/c2_t3d.json key=tables/0.00025/IR/sup/{c,c_a,c_b} value=(6.921919145952418e-05, 1.776851482304665e-05, 0.023534269304946072) kind=c ; constants_v4.json TQ[0.00025][IR][*] dir=up -/
+  @cert file=s1spec/step3nl_v4c/v4cert/out/c2_t3d.json key=tables/0.00025/IR/sup/{c,c_a,c_b} raw=(6.921919145952417e-05, 1.7768514823046647e-05, 0.02353426930494607) lit=(6.921919145952418e-05, 1.776851482304665e-05, 0.023534269304946072) dir=up kind=c ; file=s1spec/step3nl_v4c/v4cert/out/constants_v4.json key=TQ[0.00025][IR][*] raw=(6.921919145952417e-05, 1.7768514823046647e-05, 0.02353426930494607) lit=(6.921919145952418e-05, 1.776851482304665e-05, 0.023534269304946072) dir=up kind=c -/
   IR : CoefSup S D xIR0 xIR1 (fun _ => 1e-3) 1e-3 6.921919145952418e-05 1.776851482304665e-05 0.023534269304946072
   /-- ZA = [16.25, 34.25], box `|w′| ≤ 0.02`, `|w| ≤ 0.02` (`x < 26`) / `0.5`.
-  @cert s1spec/step3nl_v4c/v4cert/out/c2_t3d.json key=tables/0.00025/ZA/sup/{c,c_a,c_b} value=(0.0019776843109866613, 4.6238196659942346e-05, 0.12625007936730986) kind=c ; constants_v4.json TQ[0.00025][ZA][*] dir=up -/
+  @cert file=s1spec/step3nl_v4c/v4cert/out/c2_t3d.json key=tables/0.00025/ZA/sup/{c,c_a,c_b} raw=(0.001977684310986661, 4.623819665994234e-05, 0.12625007936730984) lit=(0.0019776843109866613, 4.6238196659942346e-05, 0.12625007936730986) dir=up kind=c ; file=s1spec/step3nl_v4c/v4cert/out/constants_v4.json key=TQ[0.00025][ZA][*] raw=(0.001977684310986661, 4.623819665994234e-05, 0.12625007936730984) lit=(0.0019776843109866613, 4.6238196659942346e-05, 0.12625007936730986) dir=up kind=c -/
   ZA : CoefSup S D xIR1 34.25 (fun x => if x < 26 then 0.02 else 0.5) 0.02 0.0019776843109866613
     4.6238196659942346e-05 0.12625007936730986
   /-- ZB = [34.25, 60], box `|w| ≤ 0.5`, `|w′| ≤ 0.02`.
-  @cert s1spec/step3nl_v4c/v4cert/out/c2_t3d.json key=tables/0.00025/ZB/sup/{c,c_a,c_b} value=(0.0033654761100478945, 6.164049716517186e-05, 0.1651209793053568) kind=c ; constants_v4.json TQ[0.00025][ZB][*] dir=up -/
+  @cert file=s1spec/step3nl_v4c/v4cert/out/c2_t3d.json key=tables/0.00025/ZB/sup/{c,c_a,c_b} raw=(0.003365476110047894, 6.164049716517185e-05, 0.16512097930535677) lit=(0.0033654761100478945, 6.164049716517186e-05, 0.1651209793053568) dir=up kind=c ; file=s1spec/step3nl_v4c/v4cert/out/constants_v4.json key=TQ[0.00025][ZB][*] raw=(0.003365476110047894, 6.164049716517185e-05, 0.16512097930535677) lit=(0.0033654761100478945, 6.164049716517186e-05, 0.1651209793053568) dir=up kind=c -/
   ZB : CoefSup S D 34.25 xOR1 (fun _ => 0.5) 0.02 0.0033654761100478945 6.164049716517186e-05 0.1651209793053568
 
 end CWFlow.Hairclip.K6.NumK6

@@ -14,11 +14,16 @@ the rescaled slice `Γ = (γ − ξ)/λ`:
   `continuation_v44.tex:38`), anchored at the tip arc, `|h(Y₀)| ≤ 65` (`|Γ| ≤ 65` on the tip arc, `author_items.tex`
   Thm 9 (b) proof);
 * the covering (S4)+(S5): every point with `|Γ| ≥ R` is either on the ray part at some `y`, where
-  `|κ_Γ| ≤ C_ray/y` (the conversion `(f, y f_y) → κ` of `continuation_v44.tex:68` from B2′, B3U(b), Z1), or in the
-  middle third of a Lemma O graph arc, where the physical curvature is `≤ K_far = 0.3/(50 λ₁)` (B4, `(S5)`).
+  `|κ_Γ| ≤ C_ray/y` (the conversion `(f, y f_y) → κ` of `continuation_v44.tex:68` from B2′, B3U(b), Z1), or on the
+  mirror arm (`conj Γ` on the ray part at some `y`, the image of the ray arm under the symmetry `U1.SymAbout`, with
+  the same bound `|κ_Γ| ≤ C_ray/y`), or in the middle third of a Lemma O graph arc, where the physical curvature is
+  `≤ K_far = 0.3/(50 λ₁)` (B4, `(S5)`). The mirror disjunct was added in PROGRESS_LOG §51: without it the cover is
+  unsatisfiable, since mirror-arm points with `|Γ| ∈ [130, ~700]` are not on the ray graph and their curvature is
+  not `≤ K_far` as `λ → 0`.
 
 Proved: for `R ≥ 130`, `|κ| ≤ 3 C_ray/|γ − ξ| + K_far` at every point with `|γ − ξ| ≥ R λ`. The distance comparison
-(`|Γ| ≤ 1.5 y + 65` on the ray part, so `y ≥ |Γ|/3`) is proved, not assumed (the `R ≈ 66` of `REVIEW_M1.md` §5).
+(`|Γ| ≤ 1.5 y + 65` on the ray part, so `y ≥ |Γ|/3`; on the mirror arm via `‖conj Γ‖ = ‖Γ‖`) is proved, not
+assumed (the `R ≈ 66` of `REVIEW_M1.md` §5).
 
 **(d) Energy** (`energy_of_regions`, the field `energy` of `TrappedCoreL`). The hypothesis `EnergyRegions` at one
 time is the split of `continuation_v44.tex:96–97`: an arc `[a, b]`, `b ≤ a + 2π`, carrying `∫ κ² ds ≤ E_tip/λ`
@@ -38,14 +43,17 @@ open CWFlow.Curve CWFlow.Hairclip.Step3
 
 /-! ### (c) Far field -/
 
-/-- **(S4) + (S5) at one time** (see the module doc). `c` is the rescaled slice, `cphys` the physical one. -/
+/-- **(S4) + (S5) at one time** (see the module doc). `c` is the rescaled slice, `cphys` the physical one.
+`cover`: ray arm, mirror arm (`conj (c θ)` on the ray graph), or `|κ_phys| ≤ K_far`. -/
 structure FarCover (S : Shrinker) (c cphys : ℝ → ℂ) (h : ℝ → ℝ) (Y₀ Y₁ R Cray Kfar : ℝ) : Prop where
   Y₀_nonneg : 0 ≤ Y₀
   h_contDiffOn : ContDiffOn ℝ 1 h (Icc Y₀ Y₁)
   slope : ∀ y ∈ Icc Y₀ Y₁, |derivWithin h (Icc Y₀ Y₁) y| ≤ 1 / 2
   anchor : |h Y₀| ≤ 65
   cover : ∀ θ, R ≤ ‖c θ‖ →
-    (∃ y ∈ Icc Y₀ Y₁, c θ = S.rayPt y (h y) ∧ |curv c θ| ≤ Cray / y) ∨ |curv cphys θ| ≤ Kfar
+    (∃ y ∈ Icc Y₀ Y₁, c θ = S.rayPt y (h y) ∧ |curv c θ| ≤ Cray / y) ∨
+    (∃ y ∈ Icc Y₀ Y₁, (starRingEnd ℂ) (c θ) = S.rayPt y (h y) ∧ |curv c θ| ≤ Cray / y) ∨
+    |curv cphys θ| ≤ Kfar
 
 /-- On the ray part `|Γ| ≤ 1.5 y + 65`. -/
 theorem FarCover.norm_rayPt_le {S : Shrinker} {c cphys : ℝ → ℂ} {h : ℝ → ℝ} {Y₀ Y₁ R Cray Kfar : ℝ}
@@ -77,9 +85,11 @@ theorem far_phys {S : Shrinker} {c0 : ℝ → ℂ} {ξ ℓ : ℝ} {h : ℝ → �
     rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hℓ.le]
   have hRn : R ≤ d / ℓ := by rw [le_div_iff₀ hℓ]; exact hθ
   have h3 : 0 ≤ 3 * Cray / d := div_nonneg (by linarith) hd0.le
-  rcases H.cover θ (by rw [hn_eq]; exact hRn) with ⟨y, hy, hpt, hκ⟩ | hκ
-  · have hb := H.norm_rayPt_le hy
-    rw [← hpt, hn_eq] at hb
+  -- Ray and mirror arms share this step: only `|Γ| = d/ℓ ≤ 1.5 y + 65` and `|κ_Γ| ≤ C_ray/y` are used.
+  have key : ∀ y : ℝ, d / ℓ ≤ 3 / 2 * y + 65 →
+      |curv (fun θ => (c0 θ - (ξ : ℂ)) / (ℓ : ℂ)) θ| ≤ Cray / y →
+      |curv c0 θ| ≤ 3 * Cray / d + Kfar := by
+    intro y hb hκ
     have hy3 : d / ℓ / 3 ≤ y := by linarith
     have hpos : 0 < d / ℓ / 3 := by positivity
     have hk : |curv (fun θ => (c0 θ - (ξ : ℂ)) / (ℓ : ℂ)) θ| ≤ 3 * Cray / (d / ℓ) :=
@@ -88,6 +98,15 @@ theorem far_phys {S : Shrinker} {c0 : ℝ → ℂ} {ξ ℓ : ℝ} {h : ℝ → �
     have e : 3 * Cray / (d / ℓ) = ℓ * (3 * Cray / d) := by field_simp
     rw [e] at hk
     linarith [le_of_mul_le_mul_left hk hℓ]
+  rcases H.cover θ (by rw [hn_eq]; exact hRn) with ⟨y, hy, hpt, hκ⟩ | ⟨y, hy, hpt, hκ⟩ | hκ
+  · -- ray arm
+    have hb := H.norm_rayPt_le hy
+    rw [← hpt, hn_eq] at hb
+    exact key y hb hκ
+  · -- mirror arm: `‖conj Γ‖ = ‖Γ‖`
+    have hb := H.norm_rayPt_le hy
+    rw [← hpt, Complex.norm_conj, hn_eq] at hb
+    exact key y hb hκ
   · linarith
 
 /-! ### (d) Energy -/

@@ -96,21 +96,28 @@ structure BootstrapHyp {ι : Type u} (D : BootstrapData ι) : Prop where
   reg_closed : ∀ σ : ℝ, D.τ₁ < σ → (σ : WithTop ℝ) < D.τmod →
     (∀ τ ∈ Ico D.τ₁ σ, D.Mem τ) → D.Reg σ
   /-- Open, Step 1, first part: GS and G on a right neighbourhood `[σ, σ + δ]` (Lemma GS-3, Lemma `C:lem:G`
-  "Open"), given all members on `[τ₁, σ]`. -/
-  reg_open : ∀ σ : ℝ, (σ : WithTop ℝ) < D.τmod → D.BS σ →
+  "Open"), given all members on `[τ₁, σ]`. The premise `τ₁ ≤ σ` is part of the statement: nothing is known
+  before `τ₁`, and the only use is at `σ ≥ τ₁`. -/
+  reg_open : ∀ σ : ℝ, D.τ₁ ≤ σ → (σ : WithTop ℝ) < D.τmod → D.BS σ →
     ∃ δ > 0, ∀ τ ∈ Icc σ (σ + δ), D.Reg τ
-  /-- Theorem U-1: wherever GS and G hold on `[τ₁, σ]` (and `σ < τ_mod`), every scalar member function is
-  continuous on `[τ₁, σ]`. -/
-  cont : ∀ σ : ℝ, (σ : WithTop ℝ) < D.τmod → (∀ τ ∈ Icc D.τ₁ σ, D.Reg τ) →
-    ∀ i, ContinuousOn (D.Q i) (Icc D.τ₁ σ)
+  /-- Theorem U-1, left-sided at the closing point `σ`: given all members on `[τ₁, σ)` and GS, G on `[τ₁, σ]`
+  (`σ < τ_mod`), every scalar member function is continuous at `σ` from the left (within `[τ₁, σ)`). Weaker than
+  continuity on `[τ₁, σ]` assuming only `Reg` (which is false for real data: it also needs F2, `a ≤ ¼`). -/
+  cont_left : ∀ σ : ℝ, D.τ₁ < σ → (σ : WithTop ℝ) < D.τmod → (∀ τ ∈ Ico D.τ₁ σ, D.Mem τ) →
+    (∀ τ ∈ Icc D.τ₁ σ, D.Reg τ) → ∀ i, ContinuousWithinAt (D.Q i) (Ico D.τ₁ σ) σ
+  /-- Theorem U-1, right-sided at the open point `σ`: given all members on `[τ₁, σ]` and GS, G on `[τ₁, ρ]` for
+  some `ρ > σ` (`ρ < τ_mod`), every scalar member function is continuous at `σ` within `[σ, ∞)`. -/
+  cont_right : ∀ σ ρ : ℝ, D.τ₁ ≤ σ → σ < ρ → (ρ : WithTop ℝ) < D.τmod → D.BS σ →
+    (∀ τ ∈ Icc D.τ₁ ρ, D.Reg τ) → ∀ i, ContinuousWithinAt (D.Q i) (Ici σ) σ
   /-- Closed, (F1) and B3U(a): from the members on `[τ₁, σ)` and GS, G on `[τ₁, σ]` (U-1(d); joint continuity
   of `(τ, ρ) ↦ E^ρ_j(τ)`). -/
   late_closed : ∀ σ : ℝ, D.τ₁ < σ → (σ : WithTop ℝ) < D.τmod →
     (∀ τ ∈ Ico D.τ₁ σ, D.Mem τ) → (∀ τ ∈ Icc D.τ₁ σ, D.Reg τ) → D.Late σ
   /-- Open, Step 1, (F1) and B3U(a): given all members on `[τ₁, σ]` and GS, G on `[τ₁, ρ]` for some `ρ > σ`
   (so U-1 applies there), they hold on a right neighbourhood of `σ` ("the extra piece of a window beyond `τ*`
-  tends to `0` uniformly in the window start … so the gap of `×2` persists for `δ` small"). -/
-  late_open : ∀ σ ρ : ℝ, σ < ρ → (ρ : WithTop ℝ) < D.τmod → D.BS σ →
+  tends to `0` uniformly in the window start … so the gap of `×2` persists for `δ` small"). The premise
+  `τ₁ ≤ σ` is part of the statement: nothing is known before `τ₁`, and the only use is at `σ ≥ τ₁`. -/
+  late_open : ∀ σ ρ : ℝ, D.τ₁ ≤ σ → σ < ρ → (ρ : WithTop ℝ) < D.τmod → D.BS σ →
     (∀ τ ∈ Icc D.τ₁ ρ, D.Reg τ) → ∀ᶠ τ in 𝓝[≥] σ, D.Late τ
   /-- Open, Step 2 (first touch): if all members except B1(a,b) hold on `[τ₁, σ]`, `σ < τ_mod`, then B1(a,b) hold
   on `[τ₁, σ]` (Proposition `F:prop:abs`, `TAIL_LEMMA.tex` "Tail contraction (first touch)"; B1(a,b) are not

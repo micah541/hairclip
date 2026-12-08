@@ -28,9 +28,11 @@ Modes: default table; --markdown OUT.md  (field <-> certificate table for the pa
 import argparse, glob, hashlib, json, os, re, sys
 from fractions import Fraction
 
-ROOT = '/home/claude'
-LEAN_DIR = '/mnt/c/Users/micahw/agents/lean/CWFlow/CWFlow/Hairclip'
-MANIFESTS = ['s1spec/step4/p2/out_v38/FINAL_manifest_v38.json',
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
+LEAN_DIR = os.path.join(ROOT, 'lean', 'CWFlow', 'Hairclip')
+MANIFESTS = [os.path.join(ROOT, 'certificates/MANIFEST_addendum.json'),
+             's1spec/step4/p2/out_v39/FINAL_manifest_v39.json',
+             's1spec/step4/p2/out_v38/FINAL_manifest_v38.json',
              's1spec/step4/p2/out_v33/FINAL_manifest_v33.json',
              's1spec/step4/p2/out/FINAL_manifest.json']
 SEARCH_DIRS = ['s1spec/step3nl_v4c/v4cert/out', 's1spec/step3nl_v4/v4cert/out',
@@ -81,6 +83,42 @@ def _mk(frac):
     return o
 
 
+def _mk_iv(lo, hi):
+    mid = (lo + hi) / 2
+    o = Fraction.__new__(Iv, mid)
+    o.text = '%.17g' % float(mid)
+    o.lo, o.hi = lo, hi
+    return o
+
+
+def _exp_iv(q):
+    """Rigorous exact-Fraction interval enclosure of exp(q)."""
+    if q == 0:
+        return _mk_iv(Fraction(1), Fraction(1))
+    neg = q < 0
+    p = -q if neg else q
+    k = 0
+    r = Fraction(p)
+    while r > Fraction(1, 2):
+        r /= 2
+        k += 1
+    term = Fraction(1)
+    s = Fraction(1)
+    for idx in range(1, 31):
+        term = term * r / idx
+        s += term
+    rem = 2 * term * r / 31
+    lo, hi = s, s + rem
+    D = 10 ** 30
+    for _ in range(k):
+        lo = Fraction((lo.numerator * D) // lo.denominator, D)
+        hi = Fraction((hi.numerator * D + hi.denominator - 1) // hi.denominator, D)
+        lo, hi = lo * lo, hi * hi
+    if neg:
+        lo, hi = Fraction(1) / hi, Fraction(1) / lo
+    return _mk_iv(lo, hi)
+
+
 def hi_lo(x):
     return ends(x)
 
@@ -103,7 +141,7 @@ def exact_value(R):
 
 
 def load_json(path):
-    with open(path) as f:
+    with open(path, encoding='utf-8') as f:
         return json.load(f, parse_float=ExactFr, parse_int=exact_int)
 
 
@@ -182,7 +220,7 @@ def read_raw(path, key):
     if key.startswith('re:') or key.startswith('-re:'):
         neg = key.startswith('-')
         pat = key[4:] if neg else key[3:]
-        with open(path, errors='replace') as f:
+        with open(path, encoding='utf-8', errors='replace') as f:
             txt = f.read()
         m = re.search(pat, txt, re.M)
         if not m:
@@ -203,6 +241,15 @@ def read_raw(path, key):
         if len(x) != 1 or hi_lo(x[0])[0] != hi_lo(x[0])[1]:
             raise KeyError('derived key needs a point value')
         return [_mk(Fraction(1) / (1 - x[0]))]
+    m_exp = re.match(r'^exp\((.+)\)$', key)
+    if m_exp:  # derived: exp(x), rigorous rational interval over the certified interval of x
+        x = read_raw(path, m_exp.group(1))
+        if len(x) != 1:
+            raise KeyError('exp(key) needs a scalar value')
+        xlo, xhi = hi_lo(x[0])
+        elo, _ = hi_lo(_exp_iv(xlo))
+        _, ehi = hi_lo(_exp_iv(xhi))
+        return [_mk_iv(elo, ehi)]
     if '/*/' in key:  # aggregate over the children: max of |.| entries, min of a '-name' entry (= -max of values)
         pre, post = key.split('/*/', 1)
         base = resolve(obj, pre)
@@ -218,16 +265,19 @@ def read_raw(path, key):
 
 
 def locate(fpath, hint_dir=None):
-    cands = [os.path.join(ROOT, fpath), os.path.join(ROOT, 's1spec', fpath)]
+    norm = fpath.replace('\\', '/')
+    if norm.startswith('/home/claude/'):
+        norm = norm[len('/home/claude/'):]
+    cands = [os.path.join(ROOT, norm), os.path.join(ROOT, 's1spec', norm)]
     for c in cands:
         if os.path.isfile(c):
-            return c, (None if c == cands[0] else 'path should read s1spec/' + fpath)
-    if '/' not in fpath:  # bare basename of a verifier copy
+            return c, (None if c == cands[0] else 'path should read s1spec/' + norm)
+    if '/' not in norm:  # bare basename of a verifier copy
         dirs = ([hint_dir] if hint_dir else []) + [os.path.join(ROOT, d) for d in SEARCH_DIRS]
         for d in dirs:
-            c = os.path.join(d, fpath)
+            c = os.path.join(d, norm)
             if os.path.isfile(c):
-                return c, 'bare file name; use ' + os.path.relpath(c, ROOT)
+                return c, 'bare file name; use ' + os.path.relpath(c, ROOT).replace('\\', '/')
     return None, None
 
 
@@ -239,7 +289,7 @@ def pinned(path):
         for m in MANIFESTS + ['s1spec/step3nl_v4c/v4cert/out/constants_v4.json']:
             p = os.path.join(ROOT, m)
             if os.path.isfile(p):
-                _manifest_txt += open(p, errors='replace').read().lower()
+                _manifest_txt += open(p, encoding='utf-8', errors='replace').read().lower()
     h = hashlib.sha256(open(path, 'rb').read()).hexdigest()
     return h in _manifest_txt, h
 
@@ -299,6 +349,9 @@ def scan_lean(path):
     for l in lines:
         offs.append(offs[-1] + len(l) + 1)
     for m in re.finditer(r'@cert\b', txt):
+        op = txt.rfind('/-', 0, m.start())
+        if op < 0 or txt.find('-/', op, m.start()) >= 0 or txt[op:op + 3] != '/--':
+            continue
         end = txt.find('-/', m.end())
         if end < 0:
             continue
@@ -513,7 +566,12 @@ def check_tag_text(body, decl, leanfile=None, field=None):
     clauses, legacy = parse_tag(body)
     rows, hint = [], None
     fb = next((c['dir'] for c in clauses if c.get('dir') in ('up', 'down')), None)
+    mt = re.search(r'\{([^}]*)\}$', clauses[0].get('key', '')) if clauses else None
     for ci, c in enumerate(clauses):
+        if ci > 0 and 'kind' not in c:
+            c['kind'] = clauses[0].get('kind')
+        if mt:
+            c['_tuple'] = [x.strip() for x in mt.group(1).split(',')]
         r = check_clause(c, decl, legacy, hint, clauses[0].get('kind'), fb, leanfile, field)
         r['legacy'] = legacy
         if hint is None and r.get('path'):
@@ -522,10 +580,11 @@ def check_tag_text(body, decl, leanfile=None, field=None):
     return rows
 
 
-def run(files):
+def run(files, lean_dir=None):
     rows = []
+    base_dir = lean_dir or LEAN_DIR
     for f in files:
-        rel = os.path.relpath(f, LEAN_DIR)
+        rel = os.path.relpath(f, base_dir).replace('\\', '/')
         for lineno, body, dtxt, field in scan_lean(f):
             clauses, legacy = parse_tag(body)
             if not clauses:
@@ -559,7 +618,7 @@ def migration(row, c_all=None):
         return ('MANUAL: %s:%d %s -- %s. Supply `file= key= raw= lit= dir= kind=` by hand '
                 '(for a non-JSON file use key=re:<regex> with one capture group).' % (
                     row['lean'], row['line'], row['field'], row['msg']))
-    rel = os.path.relpath(row['path'], ROOT)
+    rel = os.path.relpath(row['path'], ROOT).replace('\\', '/')
     key = row['key']
     if ' ' in key or '"' in key:
         key = '"' + key.replace('"', "'") + '"'
@@ -607,28 +666,34 @@ def markdown(rows):
             mg = '%.4g' % (float(r['lit'][0]) / float(r['raw'][0]))
         key = (r['key'] or '').replace('|', '\\|')
         L.append('| %s:%d | `%s` | `%s` | `%s` | %s | %s | %s | %s | %s | %s |' % (
-            r['lean'], r['line'], r['field'], os.path.relpath(r['path'], ROOT), key, raw, lit, r['dir'],
+            r['lean'], r['line'], r['field'], os.path.relpath(r['path'], ROOT).replace('\\', '/'), key, raw, lit, r['dir'],
             r['kind'] or '', mg, {True: 'yes', False: 'no', None: '?'}[r.get('pin')]))
     return '\n'.join(L) + '\n'
 
 
 def main(argv=None):
+    global ROOT, _manifest_txt
     ap = argparse.ArgumentParser()
-    ap.add_argument('--lean-dir', default=LEAN_DIR)
+    ap.add_argument('--root', default=None)
+    ap.add_argument('--lean-dir', default=None)
     ap.add_argument('--markdown')
     ap.add_argument('--migrate')
     ap.add_argument('--strict', action='store_true')
     ap.add_argument('--require-pin', action='store_true')
     ap.add_argument('--selftest', action='store_true')
     a = ap.parse_args(argv)
+    if a.root:
+        ROOT = os.path.abspath(a.root)
+        _manifest_txt = None
+    lean_dir = a.lean_dir or os.path.join(ROOT, 'lean', 'CWFlow', 'Hairclip')
     if a.selftest:
         import unittest
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import test_numerics_table
         r = unittest.main(module=test_numerics_table, argv=['x'], exit=False)
         return 0 if r.result.wasSuccessful() else 1
-    files = sorted(glob.glob(os.path.join(a.lean_dir, '**', '*.lean'), recursive=True))
-    rows = run(files)
+    files = sorted(glob.glob(os.path.join(lean_dir, '**', '*.lean'), recursive=True))
+    rows = run(files, lean_dir)
     print(table(rows))
     nfail = sum(r['status'] == 'FAIL' for r in rows)
     nunr = sum(r['status'] == 'UNREADABLE' for r in rows)
@@ -641,7 +706,7 @@ def main(argv=None):
           '%d file(s) not pinned' % (len(rows), len({(r['lean'], r['line']) for r in rows}),
                                      sum(r['status'] == 'OK' for r in rows), nfail, nunr, nleg, nunp))
     if a.markdown:
-        open(a.markdown, 'w').write(markdown(rows))
+        open(a.markdown, 'w', encoding='utf-8').write(markdown(rows))
         print('markdown written:', a.markdown)
     if a.migrate or nleg:
         seen, out = set(), []
@@ -659,7 +724,7 @@ def main(argv=None):
                     out.append('  NEW: ' + mg + ver + ('   [%s]' % x['msg'] if x['msg'] else '') +
                                ('   [' + '; '.join(x['notes']) + ']' if x['notes'] else ''))
         if a.migrate:
-            open(a.migrate, 'w').write('\n'.join(out) + '\n')
+            open(a.migrate, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
             print('migration list written:', a.migrate)
     code = 1 if (nfail or nunr) else 0
     if a.strict and nleg:

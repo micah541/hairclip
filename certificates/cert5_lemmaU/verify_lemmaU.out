@@ -1,0 +1,301 @@
+[cert5] inputs read (0.0s)
+[cert5] weight / forcing / ramp constants done (48.1s)
+[cert5] launch constants done (81.8s)
+[cert5]   sweeps y_c=56 done (83.2s)
+[cert5]   sweeps y_c=60 done (84.4s)
+[cert5]   sweeps y_c=64 done (85.6s)
+[cert5]   sweeps y_c=70 done (86.8s)
+[cert5]   sweeps y_c=76 done (88.0s)
+[cert5]   sweeps y_c=84 done (89.4s)
+[cert5]   sweeps y_c=92 done (90.8s)
+[cert5]   sweeps y_c=100 done (92.1s)
+[cert5]   sweeps y_c=110 done (93.5s)
+[cert5]   sweeps y_c=120 done (94.8s)
+[cert5]   sweeps y_c=130 done (96.4s)
+[cert5]   sweeps y_c=140 done (97.5s)
+[cert5]   sweeps y_c=150 done (98.6s)
+[cert5]   sweeps y_c=159 done (99.7s)
+[cert5]   sweeps y_c=16867/100 done (101.0s)
+[cert5]   sweeps y_c=185 done (102.2s)
+[cert5]   sweeps y_c=200 done (103.3s)
+[cert5]   sweeps y_c=220 done (104.4s)
+[cert5] rates done (104.4s)
+[cert5] assembly done (104.4s)
+[cert5] NumU literal re-check done (104.4s)
+
+id           fact                                                             status      ours                     stored / paper
+IN-CERT_U    input s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/U_ce PASS        645b3a80ac2fc042...      645b3a80ac2fc042...
+IN-U1G       input s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u1_g PASS        6f9790f82927e7cd...      6f9790f82927e7cd...
+IN-U2K       input s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u2_K PASS        d559a3e48bb1e236...      d559a3e48bb1e236...
+IN-U34       input s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u34_ PASS        a97046dc9eba8214...      a97046dc9eba8214...
+IN-CERT_Z    input s1spec/writeup/lemmaU/bulk/fix13_v37chain/t5_zone3/out/zon PASS        9fcafb6bcbe8da97...      9fcafb6bcbe8da97...
+IN-A_INT     input s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_inter PASS        c48791b2eb78ff7b...      c48791b2eb78ff7b...
+IN-PAPER     input s1spec/writeup/lemmaU/bulk/fix27_texts_v44/lemmaU_v44.tex  PASS        5535e826f3bd31f6...      unpinned (read only)
+IN-V32       input archive/s1spec/writeup/step3_proof_v32/step3_proof_v32.tex PASS        c35f79c6610df0ba...      unpinned (read only)
+U01          w_min = min_[0,l1] W = W(0) >= 0.73492                           PASS        0.73492159               [0.73492159622070925536 +/- 2.94e-21] / paper 0.73492
+U01b         stored double of launch.wmin is <= true w_min (direction of roun PASS        0.73492159               0.7349215962207092
+U02          c_dU = 1.3056(bbeta + D_L a1 + p abar a1)/(p(1/4-abar)) <= 1.463 PASS        1.4634274e-8             [1.4634273777631559975e-8 +/- 4.34e-28] / paper 1.46343e-8
+U03a         D(28) = 1 + g/28^4                                               PASS        1.5875596                [1.5875595455018742191 +/- 2.47e-20] / paper 1.5876
+U03b         D(56)                                                            PASS        1.0367225                [1.0367224715938671387 +/- 7.80e-21] / paper 1.0368
+U03c         theta(28) = g/(28^4+g) <= 0.37011 <= 3/5                         PASS        0.37010237               [0.37010236697366169196 +/- 3.66e-22] / paper 0.37011
+U03d         phi(28) = exp(K_b/28)                                            PASS        1.0000358                [1.0000357149234769801 +/- 4.56e-20] / paper None
+U04.0        c'_0 = sup_{0<U<=0.1} |(D-4)^0(D-2)(D-3)Phi|/U                   PASS        0.051948027              None / paper 0.0520
+U04.1        c'_1 = sup_{0<U<=0.1} |(D-4)^1(D-2)(D-3)Phi|/U                   PASS        0.14450159               None / paper 0.1446
+U04.2        c'_2 = sup_{0<U<=0.1} |(D-4)^2(D-2)(D-3)Phi|/U                   PASS        0.43198154               None / paper 0.4324
+U04.3        c'_3 = sup_{0<U<=0.1} |(D-4)^3(D-2)(D-3)Phi|/U                   PASS        1.2795134                None / paper 1.2807
+U05          int_R W(s) e^{-2s} ds <= 1.28799                                 PASS        1.2710233                [1.2879907413982577589 +/- 4.61e-20] / paper 1.28799
+U06.0        forcing Phi_0 (late centre, y_c = 56)                            PASS        6.3729030e-9             [6.3862260018640126122e-9 +/- 3.95e-29] / paper 6.387e-9
+U06.1        forcing Phi_1 (late centre, y_c = 56)                            PASS        1.4155262E-8             [1.4168584043656751229e-8 +/- 3.27e-28] / paper 1.4169e-8
+U06.2        forcing Phi_2 (late centre, y_c = 56)                            PASS        3.8342763e-8             [3.8356085603353837342e-8 +/- 1.43e-28] / paper 3.8357e-8
+U07a         L_max = sup |Xi'/Xi| on the inner ramp <= 3.5352                 PASS        3.4311853                [3.5351472183206853472 +/- 3.71e-20] / paper 3.5352
+U07b         R = sup Xi/inf Xi on [ln28,ln56] <= exp(L_max ln2) <= 11.593     PASS        10.786727                [11.592720143199666533 +/- 1.88e-20] / paper 11.593
+U07c         C_eta = sup_ramp |L eta eta' + eta'^2 + eta eta''| <= 13.376     PASS        13.193208                [13.375091759195219865 +/- 1.36e-19] / paper 13.376
+U08a         C_A^D = sup_[28,350] W(ln(y/56)) D phi y/28 <= 2.2429            PASS        2.2412440                [2.2428362733230467504 +/- 1.26e-20] / paper 2.2429
+U08b         q = sum_i W(sigma_0 + i l1)/w_min                                PASS        0.018507915              [0.018507914841407871522 +/- 2.64e-22] / paper None
+U08c         q^D = D(350)phi(350) q <= 0.018509                               PASS        0.018508414              [0.018508413142115980405 +/- 2.92e-22] / paper 0.018509
+U08d.0       Delta^in_0 = p^{2j} c_dU^2 int W(s-ln56) D phi e^{2ps}           PASS        2.2670379E-12            [2.2701927117816423126e-12 +/- 1.51e-32] / paper 2.271e-12
+U08d.1       Delta^in_1 = p^{2j} c_dU^2 int W(s-ln56) D phi e^{2ps}           PASS        2.3799481E-12            [2.3832600230227608930e-12 +/- 2.61e-32] / paper 2.384e-12
+U08d.2       Delta^in_2 = p^{2j} c_dU^2 int W(s-ln56) D phi e^{2ps}           PASS        2.4984818E-12            [2.5019586697910131829e-12 +/- 4.50e-32] / paper 2.502e-12
+U08e.c56_60  c_2 on y_c-cell [56,60] (value at left end)                      PASS        1.6852907                [1.6858499120923132952 +/- 4.06e-20] / paper None
+U08f.c56_60  c_3 on y_c-cell [56,60]                                          PASS        11.467399                [11.467398584825421928 +/- 1.98e-19] / paper None
+U08e.c60_64  c_2 on y_c-cell [60,64] (value at left end)                      PASS        1.6187437                [1.6191806673863501532 +/- 9.27e-21] / paper None
+U08f.c60_64  c_3 on y_c-cell [60,64]                                          PASS        12.418312                [12.418311206832208430 +/- 2.88e-19] / paper None
+U08e.c64_70  c_2 on y_c-cell [64,70] (value at left end)                      PASS        1.5339923                [1.5343379416488164729 +/- 2.96e-21] / paper None
+U08f.c64_70  c_3 on y_c-cell [64,70]                                          PASS        13.832069                [13.832068941446921897 +/- 1.44e-19] / paper None
+U08e.c70_76  c_2 on y_c-cell [70,76] (value at left end)                      PASS        1.3851888                [1.3854387048021575887 +/- 4.14e-20] / paper None
+U08f.c70_76  c_3 on y_c-cell [70,76]                                          PASS        15.161331                [15.161330372342994605 +/- 1.73e-19] / paper None
+U08e.c76_84  c_2 on y_c-cell [76,84] (value at left end)                      PASS        1.2247196                [1.2249063235415956159 +/- 2.31e-20] / paper None
+U08f.c76_84  c_3 on y_c-cell [76,84]                                          PASS        16.813725                [16.813724806003381091 +/- 2.06e-19] / paper None
+U08e.c84_92  c_2 on y_c-cell [84,92] (value at left end)                      PASS        1.0138329                [1.0139653478667826034 +/- 3.45e-20] / paper None
+U08f.c84_92  c_3 on y_c-cell [84,92]                                          PASS        18.236521                [18.236520086385843517 +/- 3.65e-19] / paper None
+U08e.c92_100 c_2 on y_c-cell [92,100] (value at left end)                     PASS        0.82319493               [0.82329280830285273612 +/- 1.92e-21] / paper None
+U08f.c92_100 c_3 on y_c-cell [92,100]                                         PASS        19.511876                [19.511875916381894863 +/- 4.98e-19] / paper None
+U08e.c100_110 c_2 on y_c-cell [100,110] (value at left end)                    PASS        0.66109821               [0.66117251675193222522 +/- 4.09e-21] / paper None
+U08f.c100_110 c_3 on y_c-cell [100,110]                                        PASS        20.96664                 [20.966639479013439318 +/- 2.41e-19] / paper None
+U08e.c110_120 c_2 on y_c-cell [110,120] (value at left end)                    PASS        0.49969790               [0.49975194032367439043 +/- 1.75e-21] / paper None
+U08f.c110_120 c_3 on y_c-cell [110,120]                                        PASS        22.063358                [22.063357527255203238 +/- 4.44e-19] / paper None
+U08e.c120_130 c_2 on y_c-cell [120,130] (value at left end)                    PASS        0.37827120               [0.37831131045754025950 +/- 2.26e-21] / paper None
+U08f.c120_130 c_3 on y_c-cell [120,130]                                        PASS        22.866829                [22.866828540493239661 +/- 4.06e-19] / paper None
+U08e.c130_140 c_2 on y_c-cell [130,140] (value at left end)                    PASS        0.28828580               [0.28831605528107848516 +/- 1.94e-21] / paper None
+U08f.c130_140 c_3 on y_c-cell [130,140]                                        PASS        23.397372                [23.397371176330582599 +/- 4.30e-19] / paper None
+U08e.c140_150 c_2 on y_c-cell [140,150] (value at left end)                    PASS        0.22181346               [0.22183661078814874460 +/- 2.71e-21] / paper None
+U08f.c140_150 c_3 on y_c-cell [140,150]                                        PASS        23.755077                [23.755076196543651816 +/- 2.54e-19] / paper None
+U08e.c150_159 c_2 on y_c-cell [150,159] (value at left end)                    PASS        0.17252454               [0.17254249087925437457 +/- 4.53e-21] / paper None
+U08f.c150_159 c_3 on y_c-cell [150,159]                                        PASS        23.879640                [23.879639654150368514 +/- 2.52e-19] / paper None
+U08e.c159_16867o100 c_2 on y_c-cell [159,16867/100] (value at left end)              PASS        0.13892412               [0.13893854919052021385 +/- 4.30e-21] / paper None
+U08f.c159_16867o100 c_3 on y_c-cell [159,16867/100]                                  PASS        23.931496                [23.931495058242116444 +/- 3.77e-19] / paper None
+U08e.c16867o100_185 c_2 on y_c-cell [16867/100,185] (value at left end)              PASS        0.11118028               [0.11119181002053127341 +/- 4.82e-21] / paper None
+U08f.c16867o100_185 c_3 on y_c-cell [16867/100,185]                                  PASS        23.980912                [23.980911628502588769 +/- 2.01e-19] / paper None
+U08e.c185_200 c_2 on y_c-cell [185,200] (value at left end)                    PASS        0.078042462              [0.078050554117034063862 +/- 9.23e-23] / paper None
+U08f.c185_200 c_3 on y_c-cell [185,200]                                        PASS        23.402832                [23.402831236990273357 +/- 1.88e-19] / paper None
+U08e.c200_220 c_2 on y_c-cell [200,220] (value at left end)                    PASS        0.0576826                [0.057688578516005960478 +/- 4.59e-23] / paper None
+U08f.c200_220 c_3 on y_c-cell [200,220]                                        PASS        22.737031                [22.737030831189940478 +/- 1.86e-19] / paper None
+U08e.c220_253 c_2 on y_c-cell [220,253] (value at left end)                    PASS        0.039728056              [0.039732172418621470303 +/- 3.11e-22] / paper None
+U08f.c220_253 c_3 on y_c-cell [220,253]                                        PASS        21.852499                [21.852498235591884151 +/- 1.48e-19] / paper None
+U09.56.Sigma_in Sigma_in at y_c = 56                                             PASS        5.0660048                5.0891837 / paper 5.0892
+U09.56.Sigma_E Sigma_E at y_c = 56                                              PASS        0.30621783               0.30845771 / paper 0.30846
+U09.56.S_X   S_X at y_c = 56                                                  PASS        1.5238467                1.5242227 / paper 1.5243
+U09.56.Sigma_X Sigma_X at y_c = 56                                              PASS        2.9925533                3.00802 / paper 3.0081
+U09.56.Sigma_rs2 Sigma_rs2 at y_c = 56                                            PASS-COND   0.0042876076             0.0043349189 / paper 4.3350e-3
+U09.60.Sigma_in Sigma_in at y_c = 60                                             PASS        4.2005971                4.2226967 / paper None
+U09.60.Sigma_E Sigma_E at y_c = 60                                              PASS        0.23844614               0.24032651 / paper None
+U09.60.S_X   S_X at y_c = 60                                                  PASS        1.4378573                1.4382121 / paper None
+U09.60.Sigma_X Sigma_X at y_c = 60                                              PASS        2.5832987                2.5978797 / paper None
+U09.60.Sigma_rs2 Sigma_rs2 at y_c = 60                                            PASS-COND   0.0035209031             0.0035617381 / paper None
+U09.64.Sigma_in Sigma_in at y_c = 64                                             PASS        3.4863628                3.5069208 / paper None
+U09.64.Sigma_E Sigma_E at y_c = 64                                              PASS        0.18809898               0.18967856 / paper None
+U09.64.S_X   S_X at y_c = 64                                                  PASS        1.3388541                1.3391845 / paper None
+U09.64.Sigma_X Sigma_X at y_c = 64                                              PASS        2.2244732                2.2380410 / paper None
+U09.64.Sigma_rs2 Sigma_rs2 at y_c = 64                                            PASS-COND   0.0028975651             0.0029326926 / paper None
+U09.70.Sigma_in Sigma_in at y_c = 70                                             PASS        2.6467678                2.6646273 / paper None
+U09.70.Sigma_E Sigma_E at y_c = 70                                              PASS        0.13492119               0.13614285 / paper None
+U09.70.S_X   S_X at y_c = 70                                                  PASS        1.1783112                1.1786019 / paper None
+U09.70.Sigma_X Sigma_X at y_c = 70                                              PASS        1.7725902                1.7845227 / paper None
+U09.70.Sigma_rs2 Sigma_rs2 at y_c = 70                                            PASS-COND   0.0021766049             0.0022045364 / paper None
+U09.76.Sigma_in Sigma_in at y_c = 76                                             PASS        2.0238118                2.0389342 / paper None
+U09.76.Sigma_E Sigma_E at y_c = 76                                              PASS        0.099382474              0.10033427 / paper None
+U09.76.S_X   S_X at y_c = 76                                                  PASS        1.0167627                1.0170136 / paper None
+U09.76.Sigma_X Sigma_X at y_c = 76                                              PASS        1.4112666                1.4215586 / paper None
+U09.76.Sigma_rs2 Sigma_rs2 at y_c = 76                                            PASS-COND   0.0016505104             0.0016726957 / paper None
+U09.84.Sigma_in Sigma_in at y_c = 84                                             PASS        1.4351108                1.4469526 / paper None
+U09.84.Sigma_E Sigma_E at y_c = 84                                              PASS        0.06866692               0.069359295 / paper None
+U09.84.S_X   S_X at y_c = 84                                                  PASS        0.81744249               0.81764419 / paper None
+U09.84.Sigma_X Sigma_X at y_c = 84                                              PASS        1.0442316                1.0525033 / paper None
+U09.84.Sigma_rs2 Sigma_rs2 at y_c = 84                                            PASS-COND   0.001160758              0.0011771264 / paper None
+U09.92.Sigma_in Sigma_in at y_c = 92                                             PASS        1.0360116                1.0451757 / paper None
+U09.92.Sigma_E Sigma_E at y_c = 92                                              PASS        0.049346892              0.049859682 / paper None
+U09.92.S_X   S_X at y_c = 92                                                  PASS        0.64751515               0.64767492 / paper None
+U09.92.Sigma_X Sigma_X at y_c = 92                                              PASS        0.77815083               0.78470214 / paper None
+U09.92.Sigma_rs2 Sigma_rs2 at y_c = 92                                            PASS-COND   0.00083306965            0.00084523893 / paper None
+U09.100.Sigma_in Sigma_in at y_c = 100                                            PASS        0.76172725               0.76880412 / paper None
+U09.100.Sigma_E Sigma_E at y_c = 100                                             PASS        0.036741886              0.037129951 / paper None
+U09.100.S_X  S_X at y_c = 100                                                 PASS        0.50964525               0.50977100 / paper None
+U09.100.Sigma_X Sigma_X at y_c = 100                                             PASS        0.58569495               0.59085108 / paper None
+U09.100.Sigma_rs2 Sigma_rs2 at y_c = 100                                           PASS-COND   0.00060998458            0.00061912785 / paper None
+U09.110.Sigma_in Sigma_in at y_c = 110                                            PASS        0.53168358               0.53683654 / paper None
+U09.110.Sigma_E Sigma_E at y_c = 110                                             PASS        0.026178149              0.0264637 / paper None
+U09.110.S_X  S_X at y_c = 110                                                 PASS        0.37782156               0.37791479 / paper None
+U09.110.Sigma_X Sigma_X at y_c = 110                                             PASS        0.41740128               0.42122370 / paper None
+U09.110.Sigma_rs2 Sigma_rs2 at y_c = 110                                           PASS-COND   0.00042425885            0.00043076404 / paper None
+U09.120.Sigma_in Sigma_in at y_c = 120                                            PASS        0.38077035               0.38456617 / paper None
+U09.120.Sigma_E Sigma_E at y_c = 120                                             PASS        0.019017029              0.019229239 / paper None
+U09.120.S_X  S_X at y_c = 120                                                 PASS        0.28197247               0.28204204 / paper None
+U09.120.Sigma_X Sigma_X at y_c = 120                                             PASS        0.30321976               0.30607252 / paper None
+U09.120.Sigma_rs2 Sigma_rs2 at y_c = 120                                           PASS-COND   0.00030311791            0.00030783827 / paper None
+U09.130.Sigma_in Sigma_in at y_c = 130                                            PASS        0.27909956               0.28193696 / paper None
+U09.130.Sigma_E Sigma_E at y_c = 130                                             PASS        0.014078039              0.014237644 / paper None
+U09.130.S_X  S_X at y_c = 130                                                 PASS        0.21268171               0.21273419 / paper None
+U09.130.Sigma_X Sigma_X at y_c = 130                                             PASS        0.22446932               0.22662111 / paper None
+U09.130.Sigma_rs2 Sigma_rs2 at y_c = 130                                           PASS-COND   0.00022182296            0.00022531483 / paper None
+U09.140.Sigma_in Sigma_in at y_c = 140                                            PASS        0.20887167               0.21102353 / paper None
+U09.140.Sigma_E Sigma_E at y_c = 140                                             PASS        0.010609614              0.010731251 / paper None
+U09.140.S_X  S_X at y_c = 140                                                 PASS        0.16241049               0.16245056 / paper None
+U09.140.Sigma_X Sigma_X at y_c = 140                                             PASS        0.16916652               0.17080972 / paper None
+U09.140.Sigma_rs2 Sigma_rs2 at y_c = 140                                           PASS-COND   0.00016582071            0.00016845043 / paper None
+U09.150.Sigma_in Sigma_in at y_c = 150                                            PASS        0.15923750               0.16089398 / paper None
+U09.150.Sigma_E Sigma_E at y_c = 150                                             PASS        0.0081291472             0.0082230987 / paper None
+U09.150.S_X  S_X at y_c = 150                                                 PASS        0.12562203               0.12565303 / paper None
+U09.150.Sigma_X Sigma_X at y_c = 150                                             PASS        0.12961636               0.13088738 / paper None
+U09.150.Sigma_rs2 Sigma_rs2 at y_c = 150                                           PASS-COND   0.00012631572            0.00012833012 / paper None
+U09.159.Sigma_in Sigma_in at y_c = 159                                            PASS        0.12651804               0.12784293 / paper None
+U09.159.Sigma_E Sigma_E at y_c = 159                                             PASS        0.0064804272             0.0065557268 / paper None
+U09.159.S_X  S_X at y_c = 159                                                 PASS        0.10077643               0.10080129 / paper None
+U09.159.Sigma_X Sigma_X at y_c = 159                                             PASS        0.10332811               0.10434775 / paper None
+U09.159.Sigma_rs2 Sigma_rs2 at y_c = 159                                           PASS-COND   0.00010030777            0.00010191318 / paper None
+U09.16867o100.Sigma_in Sigma_in at y_c = 16867/100                                      PASS        0.10015224               0.10120672 / paper None
+U09.16867o100.Sigma_E Sigma_E at y_c = 16867/100                                       PASS        0.0051438839             0.0052039146 / paper None
+U09.16867o100.S_X S_X at y_c = 16867/100                                           PASS        0.080401878              0.080421717 / paper None
+U09.16867o100.Sigma_X Sigma_X at y_c = 16867/100                                       PASS        0.082017399              0.082830904 / paper None
+U09.16867o100.Sigma_rs2 Sigma_rs2 at y_c = 16867/100                                     PASS-COND   7.9370214e-5             8.0644101e-5 / paper None
+U09.185.Sigma_in Sigma_in at y_c = 185                                            PASS        0.069402193              0.070137505 / paper None
+U09.185.Sigma_E Sigma_E at y_c = 185                                             PASS        0.0035759385             0.0036178852 / paper None
+U09.185.S_X  S_X at y_c = 185                                                 PASS        0.056230579              0.056244453 / paper None
+U09.185.Sigma_X Sigma_X at y_c = 185                                             PASS        0.057017067              0.057586015 / paper None
+U09.185.Sigma_rs2 Sigma_rs2 at y_c = 185                                           PASS-COND   5.4973506e-5             0.00005585874 / paper None
+U09.200.Sigma_in Sigma_in at y_c = 200                                            PASS        0.050896840              0.051438091 / paper None
+U09.200.Sigma_E Sigma_E at y_c = 200                                             PASS        0.0026275291             0.0026584466 / paper None
+U09.200.S_X  S_X at y_c = 200                                                 PASS        0.041467613              0.041477845 / paper None
+U09.200.Sigma_X Sigma_X at y_c = 200                                             PASS        0.041895016              0.042314594 / paper None
+U09.200.Sigma_rs2 Sigma_rs2 at y_c = 200                                           PASS-COND   4.0303275e-5             0.000040953561 / paper None
+U09.220.Sigma_in Sigma_in at y_c = 220                                            PASS        0.034815498              0.035186882 / paper None
+U09.220.Sigma_E Sigma_E at y_c = 220                                             PASS        0.0018003718             0.0018216139 / paper None
+U09.220.S_X  S_X at y_c = 220                                                 PASS        0.028503746              0.028510779 / paper None
+U09.220.Sigma_X Sigma_X at y_c = 220                                             PASS        0.028706287              0.028994696 / paper None
+U09.220.Sigma_rs2 Sigma_rs2 at y_c = 220                                           PASS-COND   0.000027561844           0.000028007305 / paper None
+U10a         (R2) margin (1-4abar)56^4/(G22 e^{K_b/28}) >= 28.231             PASS-COND   28.231347                [28.231347709150800913 +/- 5.44e-20] / paper 28.231
+U10b         (R2) (1-4abar) g >= G22 (1 + g 56^-4) e^{K_b/28}                 PASS-COND                            
+U10c.0       (R<2) margin level 0 >= 4.432                                    PASS-COND   4.4323105                [4.4323105752904992427 +/- 2.19e-20] / paper 4.432
+U10c.1       (R<2) margin level 1 >= 6.697                                    PASS-COND   6.6978259                [6.6978259009660321461 +/- 1.21e-20] / paper 6.697
+U11          b-absorber c^- K_b >= 2 bbar (C_2 + K_b/28): factor >= 71        PASS-COND   73.000326                None / paper 71
+U12.1        Gamma_1(Theta phi) by Leibniz from Gamma(Theta)                  PASS-COND   4.0000358                [4.0000357142857142857 +/- 1.49e-20] / paper 4.0000358
+U12.2        Gamma_2(Theta phi) by Leibniz from Gamma(Theta)                  PASS-COND   16.000322                [16.000321429846938776 +/- 1.01e-19] / paper 16.000322
+U12.3        Gamma_3(Theta phi) by Leibniz from Gamma(Theta)                  PASS-COND   64.002179                [64.002178590561270062 +/- 1.89e-19] / paper 64.00218
+U13.0        Lemma N: Nbar^2_0 at beta = 2, B^                                PASS-COND   0.071470378              [0.071470377045385745542 +/- 9.86e-23] / paper 0.071471
+U13.1        Lemma N: Nbar^2_1 at beta = 2, B^                                PASS-COND   0.33010951               [0.33010950945996508613 +/- 2.13e-21] / paper 0.33011
+U13.2        Lemma N: Nbar^2_2 at beta = 2, B^                                PASS-COND   5.0425573                [5.0425572628186599205 +/- 1.69e-21] / paper 5.0426
+U13.4        Nbar^2 <= 4 x N2_ref (domination of SA_4)                        PASS-COND   ['0.1787', '0.4127', '0. 
+U14.0        (K1) A_0(2) <= E^_0 by rule (R-sup)                              PASS-COND   0.0000012003046          0.0000012003046 / paper 1.2004e-6
+U14.1        (K1) A_1(2) <= E^_1 by rule (R-sup)                              PASS-COND   0.00010441307            0.00010441307 / paper 1.0442e-4
+U14.2        (K1) A_2(2) <= E^_2 by rule (R-sup)                              PASS-COND   0.056788303              0.056788303 / paper 0.056789
+U15a.0       C0_0 = (E^_k + Dsrc_k)/(r_k a_c)                                 PASS-COND   1.1327430e-6             [1.1327429583700525068e-6 +/- 1.76e-26] / paper 1.1328e-6
+U15b.0       C1_0 = C1^0 + sum kappa^o Nbar^2/(r a_c)                         PASS-COND   1.5225529e-9             [1.5225528541663529883e-9 +/- 9.95e-30] / paper 1.5226e-9
+U15a.1       C0_1 = (E^_k + Dsrc_k)/(r_k a_c)                                 PASS-COND   0.00016625123            [0.00016625122230276441367 +/- 7.35e-25] / paper 1.6626e-4
+U15b.1       C1_1 = C1^0 + sum kappa^o Nbar^2/(r a_c)                         PASS-COND   5.5257381e-8             [5.5257380823664089906e-8 +/- 3.47e-28] / paper 5.5258e-8
+U16.0        Delta^{R,b}_0 = 8 bbar sup|chi'|/(r_chi(1-4abar)) sup(D phi) N_j PASS-COND   2.5916635e-12            [2.5918145320851177205e-12 +/- 1.40e-32] / paper 2.60e-12
+U16.1        Delta^{R,b}_1 = 8 bbar sup|chi'|/(r_chi(1-4abar)) sup(D phi) N_j PASS-COND   3.1764779E-9             [3.1766630089582938239e-9 +/- 2.21e-30] / paper 3.18e-9
+U16.2        Delta^{R,b}_2 = 8 bbar sup|chi'|/(r_chi(1-4abar)) sup(D phi) N_j PASS-COND   4.2464594e-8             [4.2467068885339896619e-8 +/- 3.44e-28] / paper 4.25e-8
+U17.0        data term D_0 = S_X C0 + C1 Sigma_X (late)                       PASS-COND   0.000001730683           1.7311323640130343e-06 / paper 1.7312e-6
+U17.1        data term D_1 = S_X C0 + C1 Sigma_X (late)                       PASS-COND   0.00025350674            0.00025357009700042576 / paper 2.5358e-4
+U18          (K2) U_j(2) = B_j(centre) <= B^_j for the late centre and all 18 PASS-COND   min B^/B = 1.0000677 at  B^ = (4.873430319479918e-06, 0.0005594034731993234, 0.367115
+U18b         certified B^ <= Lean hBh (4.8735e-6, 5.5941e-4, 0.36712)         PASS                                 
+U19.0        U-fine B^fine_0 = max of B_j over cells [150,159],[159,168.67]   PASS-COND   0.0000048716292          0.0000048721402 / paper 4.8722e-6
+U19.1        U-fine B^fine_1 = max of B_j over cells [150,159],[159,168.67]   PASS-COND   0.00026261138            0.00026266257 / paper 2.6267e-4
+U19.2        U-fine B^fine_2 = max of B_j over cells [150,159],[159,168.67]   PASS-COND   0.025819149              0.025847157 / paper 0.025848
+U20.late.M0  (K3) late window M0 margin 0.15/(U(84)+S0)                       PASS-COND   4.8949805                [4.8931432038437330408 +/- 7.30e-21] / paper 4.893
+U20.late.M1  (K3) late window M1 margin 0.52/(pU(84)+S1)                      PASS-COND   2.3548170                [2.3532086796282491508 +/- 3.68e-20] / paper 2.353
+U20.late.M0z (K3) late window M0z margin 0.16/S0                              PASS-COND   13.009583                [12.997423714075502979 +/- 3.94e-19] / paper 12.99
+U20.present.M0 (K3) min over present cells of [56,168.67]: M0 margin (at c159_1 PASS-COND   2.2251565                2.225136285230426 / paper 2.225
+U20.present.M1 (K3) min over present cells of [56,168.67]: M1 margin (at c56_60 PASS-COND   2.7725082                2.770321466561414 / paper 2.770
+U20.present.M0z (K3) min over present cells of [56,168.67]: M0z margin (at c56_6 PASS-COND   14.392302                14.379118354503643 / paper 14.37
+U20          (K3) all window margins > 1 (late + present cells of [56,168.67] PASS-COND                            
+U21a         M1z check zones I/II: S_1(2B^) <= 0.28593 <= M1z = 0.534         PASS        0.28592383               0.2859238276568365 / paper 0.28593
+U21b         M1z check zone III: b1 + p U1(379.5) <= 0.50786                  PASS-COND   0.50785961               0.5078596043825294 / paper 0.50786
+U21c         M1z check core: 0.52 + p U1(60) + p c_dU 60^p < 0.534            PASS        0.53331626               None / paper 0.534
+U22          tau_III = ln(700/r_chi)/c^- <= 4.0708                            PASS        4.0707669                [4.0707668704750185115 +/- 5.07e-22] / paper 4.0708
+U23a         U-fine K2 (no frame factor) <= 0.046957                          PASS-COND   0.046956635              0.0469566347205974 / paper 0.046957
+U23b         cone slope.ufine = tan(atan s0 + 2 S0(B^fine))                   PASS-COND   0.10150276               0.10150275384121377 / paper None
+U23c         cone K2.ufine = (1+s^2)^{3/2} K2                                 PASS-COND   0.047684179              0.04768417851433584 / paper None
+U23d         cone K3.parts.ufine (strip part) <= 0.054146                     PASS-COND   0.054145224              0.054145223354421707 / paper 0.054146
+U24          (K2) re-checked with the 6-digit NumU literals only              PASS-COND   min B^/B = 1.0000640 at  
+U25          U-fine re-checked with the 6-digit NumU literals: B_j <= Lean Bh PASS-COND   ['0.00000487165', '0.000 
+V01          Ghat_00                                                          UNVERIFIED  -                        51322.51397 / paper 51322.6
+V02          Ghat_11                                                          UNVERIFIED  -                        33962.85971 / paper 33962.9
+V03          Ghat_22                                                          UNVERIFIED  -                        348341.0164 / paper 348341.1
+V04          Ghat_10                                                          UNVERIFIED  -                        4.937938895 / paper 4.938
+V05          Ghat_20                                                          UNVERIFIED  -                        27.98309245 / paper 27.984
+V06          Ghat_21                                                          UNVERIFIED  -                        458.5258135 / paper 458.53
+V07          K_00                                                             UNVERIFIED  -                        8034.200936 / paper 8034.21
+V08          K_01                                                             UNVERIFIED  -                        724.8810380 / paper 724.89
+V09          K_10                                                             UNVERIFIED  -                        0.08151807851 / paper 0.08152
+V10          K_11                                                             UNVERIFIED  -                        6336.936270 / paper 6336.94
+V11          K_12                                                             UNVERIFIED  -                        545.581338 / paper 545.59
+V12          K_13                                                             UNVERIFIED  -                        0.5869978101 / paper 0.58700
+V13          K_20                                                             UNVERIFIED  -                        0.8718514764 / paper 0.87186
+V14          K_21                                                             UNVERIFIED  -                        528.6186651 / paper 528.62
+V15          K_22                                                             UNVERIFIED  -                        23425.97675 / paper 23425.98
+V16          K_23                                                             UNVERIFIED  -                        555.6175495 / paper 555.62
+V17          footw_1                                                          UNVERIFIED  -                        2.636044464 / paper 2.6361
+V18          footw_2                                                          UNVERIFIED  -                        2663.291411 / paper 2663.3
+V19          c33                                                              UNVERIFIED  -                        108.0197669 / paper 108.02
+V20          c223                                                             UNVERIFIED  -                        7.328312234 / paper 7.3284
+V21          Gamma_1(Theta) - 4 <= 5.4e-22                                    UNVERIFIED  -                        4.000000001 / paper 4.00000000000000000000054
+V22          kappa~ (Theta phi)                                               UNVERIFIED  -                        8.000035715 / paper 8.0000358
+V23          kappa~_2 (Theta phi)                                             UNVERIFIED  -                        64.00060715 / paper 64.00061
+V24          Y_next primary_0                                                 UNVERIFIED  -                        457.0915921 / paper 457.092
+V25          Y_next primary_1                                                 UNVERIFIED  -                        356.9396106 / paper 356.940
+V26          Y_next primary_2                                                 UNVERIFIED  -                        1320.21914 / paper 1320.220
+V27          outer-ramp N^2_0                                                 UNVERIFIED  -                        8.279956852e-5 / paper 8.280e-5
+V28          N^2_1                                                            UNVERIFIED  -                        0.1014834678 / paper 0.10149
+V29          N^2_2                                                            UNVERIFIED  -                        1.35667693 / paper 1.3567
+V30          N^2_3                                                            UNVERIFIED  -                        25349.01128 / paper 25350
+V31          Z1 b0                                                            UNVERIFIED  -                        0.1003144047 / paper 0.10032
+V32          Z1 b1                                                            UNVERIFIED  -                        0.4197311524 / paper 0.41974
+V33          Z1 bz                                                            UNVERIFIED  -                        0.01429016664 / paper 0.014291
+V34          DeltaR_0                                                         UNVERIFIED  -                        4.498520958E-8 / paper 4.4986e-8
+V35          DeltaR_1                                                         UNVERIFIED  -                        6.797147594e-6 / paper 6.7972e-6
+V36          DeltaR_2                                                         UNVERIFIED  -                        0.01147999068 / paper 0.011480
+V37          n_III_0                                                          UNVERIFIED  -                        0.0714437404 / paper 0.071444
+V38          n_III_1                                                          UNVERIFIED  -                        0.3270635865 / paper 0.32707
+V39          n_III_2                                                          UNVERIFIED  -                        3.044406559 / paper 3.0445
+V40          E^_0 (=A(2), certified)                                          UNVERIFIED  -                        0.000001200304522 / paper 1.2004e-6
+V41          E^_1                                                             UNVERIFIED  -                        0.0001044130627 / paper 1.0442e-4
+V42          E^_2                                                             UNVERIFIED  -                        0.05678830235 / paper 0.056789
+V43          abar = bbar (D1 verifier)                                        UNVERIFIED  -                        2.140390001E-7 / paper 2.14039e-7
+V44          bbeta (D1 verifier)                                              UNVERIFIED  -                        2.354880001E-9 / paper 2.35488e-9
+V45          CERT-U copies of Ghat (u1_ghat) and DeltaR (CERT-Z) agree with t PASS                                 
+L01          Lean literal LemmaU/Weight.lean:21 wminU = 0.73492 (down bound)  PASS        0.73492159               0.73492
+L02          Lean literal LemmaU/Profile.lean:50 cdU_le = 1.46343e-8 (up boun PASS        1.4634274e-8             1.46343e-8
+L03          Lean literal LemmaU/Spec.lean:37 BhFine 0 = 4.8722e-6 (up bound) PASS        0.0000048716292          4.8722e-6
+L04          Lean literal LemmaU/Spec.lean BhFine 1 = 2.6267e-4 (up bound)    PASS        0.00026261138            2.6267e-4
+L05          Lean literal LemmaU/Spec.lean BhFine 2 = 0.025848 (up bound)     PASS        0.025819149              0.025848
+L06          Lean literal LemmaU/B3bcStrict.lean:296 hBh 0 = 4.8735e-6 (up bo PASS        0.0000048734304          4.8735e-6
+L07          Lean literal hBh 1 = 5.5941e-4 (up bound)                        PASS        0.00055940348            5.5941e-4
+L08          Lean literal hBh 2 = 0.36712 (up bound)                          PASS        0.36711512               0.36712
+L09          Lean literal LemmaU/Spec.lean:44 rampN2 0 = 8.280e-5 (up bound)  PASS        8.2799569e-5             8.280e-5
+L10          Lean literal rampN2 1 = 0.10149 (up bound)                       PASS        0.10148347               0.10149
+L11          Lean literal rampN2 2 = 1.3567 (up bound)                        PASS        1.356677                 1.3567
+L12          Lean literal rampN2 3 = 25350 (up bound)                         PASS        25349.012                25350
+L13          Lean literal LemmaU/Spec.lean zoneIIIBox_input |f| = 0.10032 (up PASS        0.10031441               0.10032
+L14          Lean literal zoneIIIBox_input |y f_y| = 0.41974 (up bound)       PASS        0.41973116               0.41974
+L15          Lean literal zoneIIIBox_input |v| = 0.014291 (up bound)          PASS        0.014290167              0.014291
+L16          Lean literal SA/Consts.lean:168 abar = 2.140390000000001e-7 (up  PASS        2.1403901E-7             2.140390000000001e-7
+L17          Lean literal SA/Consts.lean:172 betabar = 2.354880000000001e-9 ( PASS        2.3548801E-9             2.354880000000001e-9
+L18          Lean literal SA/Consts.lean:381 DL = 3.2224577463e-6 (up bound)  PASS        0.0000032224578          3.2224577463e-6
+L19          Lean literal B3bcStrict.lean:11 |U1| on r <= 150 lambda_1 = 0.03 PASS        0.033229554              0.0353
+L20          Lean literal Closure.lean:51 |U1| on r < 253 lambda_1 = 0.06 (up PASS        0.056772588              0.06
+L21          Lean literal Closure.lean:316 ray_to_cyl slope = 0.1015028 (up b PASS        0.10150276               0.1015028
+L22          Lean literal Closure.lean:316 ray_to_cyl K2 = 0.0476842 (up boun PASS        0.047684179              0.0476842
+L23          Lean literal Closure.lean:316 ray_to_cyl K3 (Closure.lean is dep FAIL-KNOWN  0.054145224              0.0541452   # Lean literal is on the wrong side of the certified value
+
+counts: {'PASS': 167, 'PASS-COND': 60, 'INCONCL': 0, 'UNVERIFIED': 44, 'FAIL': 0, 'FAIL-KNOWN': 1}  runtime 104.4s
+wrote certificates\cert5_lemmaU\lemmaU_cert.json

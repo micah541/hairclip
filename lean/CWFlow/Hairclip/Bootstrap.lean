@@ -63,11 +63,10 @@ theorem bootstrap_closure_upTo {ι : Type u} [Finite ι] (D : BootstrapData ι) 
       · exact (hIco τ ⟨hτ.1, h⟩).1.1
     have hgap : ∀ i, D.Q i s ≤ D.c i := by
       intro i
-      have hc := H.cont s (hlt s hsb) hreg i
+      have hc := H.cont_left s hgt (hlt s hsb) hIco hreg i
       have hcl : s ∈ closure (Ico D.τ₁ s) := by
         rw [closure_Ico hgt.ne]; exact ⟨hs1, le_rfl⟩
-      exact ContinuousWithinAt.closure_le hcl
-        ((hc s ⟨hs1, le_rfl⟩).mono Ico_subset_Icc_self) continuousWithinAt_const
+      exact ContinuousWithinAt.closure_le hcl hc continuousWithinAt_const
         (fun y hy => (hIco y hy).1.2.1 i)
     have hlate : D.Late s := H.late_closed s hgt (hlt s hsb) hIco hreg
     have hO : ∀ τ ∈ Icc D.τ₁ s, D.Others τ := by
@@ -81,7 +80,7 @@ theorem bootstrap_closure_upTo {ι : Type u} [Finite ι] (D : BootstrapData ι) 
   · rw [← hsb']; exact hBSs
   exfalso
   -- Step 1: GS and G on `[s, s + δ₁]`
-  obtain ⟨δ₁, hδ₁, hreg1⟩ := H.reg_open s (hlt s hsb) hBSs
+  obtain ⟨δ₁, hδ₁, hreg1⟩ := H.reg_open s hs1 (hlt s hsb) hBSs
   set ρ := min (s + δ₁) b with hρ
   have hsρ : s < ρ := lt_min (by linarith) hsb'
   have hρb : ρ ≤ b := min_le_right _ _
@@ -94,14 +93,12 @@ theorem bootstrap_closure_upTo {ι : Type u} [Finite ι] (D : BootstrapData ι) 
   have hQev : ∀ᶠ τ in 𝓝[≥] s, ∀ i, D.Q i τ < D.c i := by
     rw [eventually_all]
     intro i
-    have hc := H.cont ρ (hlt ρ hρb) hregρ i
-    have hcw : ContinuousWithinAt (D.Q i) (Ici s) s := by
-      refine (hc s ⟨hs1, hsρ.le⟩).mono_of_mem_nhdsWithin ?_
-      exact mem_of_superset (Icc_mem_nhdsGE hsρ) (Icc_subset_Icc_left hs1)
+    have hcw : ContinuousWithinAt (D.Q i) (Ici s) s :=
+      H.cont_right s ρ hs1 hsρ (hlt ρ hρb) hBSs hregρ i
     have hval : D.Q i s < D.c i :=
       lt_of_le_of_lt (H.improve s (hlt s hsb) hBSs i s ⟨hs1, le_rfl⟩) (H.gap i)
     exact hcw.eventually_lt_const hval
-  have hLev : ∀ᶠ τ in 𝓝[≥] s, D.Late τ := H.late_open s ρ hsρ (hlt ρ hρb) hBSs hregρ
+  have hLev : ∀ᶠ τ in 𝓝[≥] s, D.Late τ := H.late_open s ρ hs1 hsρ (hlt ρ hρb) hBSs hregρ
   have hρev : ∀ᶠ τ in 𝓝[≥] s, τ ≤ ρ := mem_of_superset (Icc_mem_nhdsGE hsρ) fun x hx => hx.2
   obtain ⟨v, hsv, hv⟩ := mem_nhdsGE_iff_exists_Icc_subset.1 ((hQev.and hLev).and hρev)
   have hvρ : v ≤ ρ := (hv ⟨hsv.le, le_rfl⟩).2
@@ -132,10 +129,11 @@ example : BootstrapHyp (ι := Unit)
   init_late := trivial
   improve _ _ _ _ _ _ := le_rfl
   reg_closed _ _ _ _ := trivial
-  reg_open _ _ _ := ⟨1, one_pos, fun _ _ => trivial⟩
-  cont _ _ _ _ := continuousOn_const
+  reg_open _ _ _ _ := ⟨1, one_pos, fun _ _ => trivial⟩
+  cont_left _ _ _ _ _ _ := continuousWithinAt_const
+  cont_right _ _ _ _ _ _ _ _ := continuousWithinAt_const
   late_closed _ _ _ _ _ := trivial
-  late_open _ _ _ _ _ _ := Eventually.of_forall fun _ => trivial
+  late_open _ _ _ _ _ _ _ := Eventually.of_forall fun _ => trivial
   first_touch _ _ _ _ _ := trivial
 
 /-- info: 'CWFlow.Hairclip.bootstrap_closure' depends on axioms: [propext, Classical.choice, Quot.sound] -/

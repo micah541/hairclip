@@ -31,13 +31,13 @@ structure Endgame where
   /-- `ā = sup |a|` (frame law, `U1_regularity_v44`). -/
   abar : ℝ
   abar_nonneg : 0 ≤ abar
-  /-- typed bound of the flux lemma, `ā ≤ 10⁻⁶`.
-  @cert s1spec/step3nl_v4c/runs/P/modsups_fin13v4c/final_alpha_points_5e-8.json key=1.5e-4.sup_ab value=2.14039e-07 kind=c (certified 2.14039e-7 below the typed 1e-6, ratio 4.67) -/
+  /-- typed bound of the flux lemma, `ā ≤ 10⁻⁶` (certified `2.14039e-7` below typed `1e-6`, ratio `4.67`).
+  @cert file=s1spec/step3nl_v4c/runs/P/modsups_fin13v4c/final_alpha_points_5e-8.json key=1.5e-4.sup_ab raw=2.14039e-07 lit=1e-6 dir=up kind=c -/
   NAbarUpper : abar ≤ 1e-6
   /-- `λ₁ = λ(t₁)`. -/
   lam1 : ℝ
-  /-- `λ₁ ≤ 6.75·10⁻⁵` (Main Theorem (i)).
-  @cert s1spec/step4/p2/out/t1clock.json key=lnlam.1 value=-9.604850949657664 (ln λ₁, so λ₁ ≤ 6.7401e-5) kind=d -/
+  /-- `λ₁ ≤ 6.75·10⁻⁵` (Main Theorem (i); `ln λ₁ ≤ -9.604850949657664`, so `λ₁ ≤ 6.7401e-5`).
+  @cert file=s1spec/step4/p2/out/t1clock.json key=exp(lnlam.1) raw=6.740098339934878e-05 lit=6.75e-5 dir=up kind=d -/
   NLambdaOneUpper : lam1 ≤ 6.75e-5
 
 /-- Tip arc inputs (author_items Theorem 9(b), inputs (S2), (S3)); these are numbers about `S₁`.
@@ -51,17 +51,17 @@ structure Tip where
   k0 : ℝ
   /-- distance of the tip from the origin -/
   D : ℝ
-  /-- turning `≥ 3.4321` per half branch.
-  @cert s1_tight/prof/prof_tight.txt key=hull of the angle on the last box, in [-3.43242,-3.43211] value=3.4321 kind=c (sha256 c55625ae...; read from author_items.tex:216 / S3) -/
+  /-- turning `≥ 3.4321` per half branch (`prof_tight.txt` sha256 `c55625ae…`; `author_items.tex:216` / S3).
+  @cert file=s1_tight/prof/prof_tight.txt key="-re:^(?:\S+ ){22}(\S+)\s*\nEND\s*\Z" raw=3.4321117641018279 lit=3.4321 dir=down kind=c -/
   turnHalf_ge : (3.4321 : ℝ) ≤ turnHalf
-  /-- `X₀ ≤ 10.2491`.
-  @cert s1_tight/prof/prof_tight.txt key=X0 value=10.2491 kind=c (author_items.tex S3) -/
+  /-- `X₀ ≤ 10.2491` (`author_items.tex` S3).
+  @cert file=s1_tight/prof/prof_tight.txt key="re:^\S+ (\S+) (?:\S+ ){20}\S+\s*\nEND\s*\Z" raw=10.249077651519443 lit=10.2491 dir=up kind=c -/
   X0_le : X0 ≤ 10.2491
   /-- `k(0) ≥ 1.5398`.
-  @cert s1_tight/README.md key=k(0) in [1.53982063762, 1.53982063822] value=1.5398 kind=c -/
+  @cert file=s1_tight/README.md key="re:k\(0\)\s∈\s\[([0-9.]+)," raw=1.53982063762 lit=1.5398 dir=down kind=c -/
   k0_ge : (1.5398 : ℝ) ≤ k0
   /-- `D ≤ 2.5009`.
-  @cert s1_tight/README.md key=D in [2.50080627654, 2.50080627668] value=2.5009 kind=c -/
+  @cert file=s1_tight/README.md key="re:D\s∈\s\[[0-9.]+,\s([0-9.]+)\]" raw=2.50080627668 lit=2.5009 dir=up kind=c -/
   D_le : D ≤ 2.5009
 
 /-! ### Hand-off (H1) -/
@@ -72,13 +72,13 @@ structure HandOffH1 where
   sqrtLam : ℝ
   Ybar : ℝ
   /-- `|α| ≤ 1.1739·10⁻⁴` over all of slab 180 (`×1.27` below the threshold).
-  @cert s1spec/step4/p2/out/h1slab/summary.json key=alpha_abs_max value=0.00011738738414036986 kind=d -/
+  @cert file=s1spec/step4/p2/out/h1slab/summary.json key=alpha_abs_max raw=0.00011738738414036986 lit=1.1739e-4 dir=up kind=d -/
   NHOneAlphaBase : |alpha| ≤ 1.1739e-4
   /-- `√Λ ≤ 2.29·10⁻⁸` (`×2.18`).
-  @cert s1spec/step4/p2/out/t9_h1_clam_s180.json key=sqrtLam_total_Wp value=2.283694843023718e-08 kind=d -/
+  @cert file=s1spec/step4/p2/out/t9_h1_clam_s180.json key=sqrtLam_total_Wp raw=2.283694843023718e-08 lit=2.29e-8 dir=up kind=d -/
   NHOneSqrtLamTotal : sqrtLam ≤ 2.29e-8
-  /-- the step-4 `Ȳ` chosen for the chain (hand, exact).  Requirement `NHOneYbarLimit`.
-  @cert s1spec/step4/p2/out/t9_h1_clam_s180.json key=Ybar_limit_H1 value=1.1252489218183113e-09 kind=d (limit; typed Ȳ = 1e-12) -/
+  /-- the step-4 `Ȳ` chosen for the chain (hand, exact `1e-12`; below `NHOneYbarLimit` via `H1_Ybar_margin`).
+  @cert file=s1spec/step4/p2/out/t1clock.json key=args.ybar raw=1e-12 lit=1e-12 dir=up kind=d -/
   NYbarStep : Ybar ≤ 1e-12
 
 /-! ### Hand-off (H2), tightened, variable `f − U₁`, and (H2f) -/
@@ -88,11 +88,11 @@ structure HandOffH2 where
   E0 : ℝ
   E1 : ℝ
   E2 : ℝ
-  /-- `@cert s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2_tightened_fU1.rows.0.bound value=3.658e-10 (printed; margin 27.34) kind=d` -/
+  /-- `@cert file=s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2_tightened_fU1.rows.0.bound raw=3.657475843962008e-10 lit=3.658e-10 dir=up kind=d` -/
   NSfourResultsMNineHTwoTightenedFUOneRowsZeroBound : E0 ≤ 3.658e-10
-  /-- `@cert s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2_tightened_fU1.rows.1.bound value=1.777e-9 (margin 562.8) kind=d` -/
+  /-- `@cert file=s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2_tightened_fU1.rows.1.bound raw=1.7767974297799727e-09 lit=1.777e-9 dir=up kind=d` -/
   NSfourResultsMNineHTwoTightenedFUOneRowsOneBound : E1 ≤ 1.777e-9
-  /-- `@cert s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2_tightened_fU1.rows.2.bound value=1.665e-6 (margin 600.9) kind=d` -/
+  /-- `@cert file=s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2_tightened_fU1.rows.2.bound raw=1.6640061365694932e-06 lit=1.665e-6 dir=up kind=d` -/
   NSfourResultsMNineHTwoTightenedFUOneRowsTwoBound : E2 ≤ 1.665e-6
 
 /-- (H2f) far datum `G_j = ∫_{ln 60}^{ln 700} (28/y)(∂ₛʲ(f−U₁))² ds`, with step-4 error. -/
@@ -100,11 +100,11 @@ structure HandOffH2f where
   G0 : ℝ
   G1 : ℝ
   G2 : ℝ
-  /-- `@cert s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2f.rows.0.with_error value=3.136241956055503e-07 (margin 3.1885) kind=d` -/
+  /-- `@cert file=s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2f.rows.0.with_error raw=3.136241956055503e-07 lit=3.1363e-7 dir=up kind=d` -/
   NHThreeErrZero : G0 ≤ 3.1363e-7
-  /-- `@cert s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2f.rows.1.with_error value=1.0033298561582159e-06 (margin 4.9834) kind=d` -/
+  /-- `@cert file=s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2f.rows.1.with_error raw=1.0033298561582159e-06 lit=1.0034e-6 dir=up kind=d` -/
   NHThreeErrOne : G1 ≤ 1.0034e-6
-  /-- `@cert s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2f.rows.2.with_error value=2.435022378793254e-06 (margin 4.1067) kind=d` -/
+  /-- `@cert file=s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2f.rows.2.with_error raw=2.435022378793254e-06 lit=2.4351e-6 dir=up kind=d` -/
   NHThreeErrTwo : G2 ≤ 2.4351e-6
 
 -- TODO(WP-9/WP-12): (H3) windows (`NHFour*`), (H4) graph coverage, (H5) Lemma O data, (H6)/(GS) (`NMinRhoC`,
@@ -141,14 +141,15 @@ theorem rate_const : ((0.33 : ℝ) * 20.53 / 6.782) ^ 4 * (1 + 4 * 1e-6) ≤ 1 :
 /-- Time constant: `λ₁⁴/(1 − 4ā) ≤ 2.1·10⁻¹⁷` for `λ₁ ≤ 6.75·10⁻⁵`, `ā ≤ 10⁻⁶`. -/
 theorem time_const : (6.75e-5 : ℝ) ^ 4 / (1 - 4 * 1e-6) ≤ 2.1e-17 := by norm_num
 
-/-- Margin of (H1), `α`: threshold `1.5·10⁻⁴` against `1.1739·10⁻⁴` (stated `×1.27`).
-@cert s1spec/step4/p2/out/h1slab/summary.json key=alpha_abs_max value=0.00011738738414036986 kind=a (threshold NHOneAlphaThr, hand exact 1.5e-4) -/
+/-- Margin of (H1), `α`: threshold `1.5·10⁻⁴` against `1.1739·10⁻⁴` (stated `×1.27`; threshold `NHOneAlphaThr`, hand exact `1.5e-4`).
+@cert file=s1spec/step4/p2/out/h1slab/summary.json key=alpha_abs_max raw=0.00011738738414036986 lit=1.1739e-4 dir=up kind=a -/
 theorem H1_alpha_margin : (1.27 : ℝ) * 1.1739e-4 ≤ 1.5e-4 := by norm_num
 
 /-- Margin of (H1), `√Λ`: threshold `5·10⁻⁸` against `2.29·10⁻⁸` (`×2.18`). -/
 theorem H1_sqrtLam_margin : (2.18 : ℝ) * 2.29e-8 ≤ 5e-8 := by norm_num
 
-/-- `Ȳ = 10⁻¹²` below the H1 limit `1.12·10⁻⁹` (`NHOneYbarLimit`). -/
+/-- `Ȳ = 10⁻¹²` below the H1 limit `1.12·10⁻⁹` (`NHOneYbarLimit`).
+@cert file=s1spec/step4/p2/out/t9_h1_clam_s180.json key=Ybar_limit_H1 raw=1.1252489218183113e-09 lit=1.12e-9 dir=down kind=a -/
 theorem H1_Ybar_margin : (1e-12 : ℝ) ≤ 1.12e-9 := by norm_num
 
 /-- (H2) tightened thresholds `(10⁻⁸, 10⁻⁶, 10⁻³)` against the `f − U₁` bounds (margins 27.34, 562.8, 600.9). -/

@@ -27,20 +27,20 @@ namespace Hairclip.Num
 
 /-- **Tip arc inputs about `S₁`** (`author_items.tex:205`, input (S3)), as statements about the profile `S`. -/
 structure TipS (S : CWFlow.Hairclip.Shrinker) : Prop where
-  /-- turning of the tangent angle of `S₁` between the tip and `x = X₀`, `|∫_0^{X₀} k| ≥ 3.4321`.
-  @cert s1_tight/prof/prof_tight.txt key=hull of the angle on the last box, in [-3.43242,-3.43211] value=3.4321 kind=c (sha256 c55625ae...; author_items.tex:205) -/
+  /-- turning of the tangent angle of `S₁` between the tip and `x = X₀`, `|∫_0^{X₀} k| ≥ 3.4321` (`prof_tight.txt` sha256 `c55625ae…`; `author_items.tex:205`).
+  @cert file=s1_tight/prof/prof_tight.txt key="-re:^(?:\S+ ){22}(\S+)\s*\nEND\s*\Z" raw=3.4321117641018279 lit=3.4321 dir=down kind=c -/
   turning_ge : (3.4321 : ℝ) ≤ |S.turning S.X0|
-  /-- `X₀ = 8 − σ_tip ≤ 10.2491`.
-  @cert s1_tight/prof/prof_tight.txt key=X0 value=10.2491 kind=c (author_items.tex:205) -/
+  /-- `X₀ = 8 − σ_tip ≤ 10.2491` (`author_items.tex:205`).
+  @cert file=s1_tight/prof/prof_tight.txt key="re:^\S+ (\S+) (?:\S+ ){20}\S+\s*\nEND\s*\Z" raw=10.249077651519443 lit=10.2491 dir=up kind=c -/
   X0_le : S.X0 ≤ 10.2491
   /-- `X₀ ≥ 0`, i.e. `σ_tip ≤ 8` (certified `X₀ ≈ 10.249`).
-  @cert s1_tight/prof/prof_tight.txt key=X0 value=10.2491 kind=c (lower side: sigma_tip ≈ -2.249) -/
+  @cert file=s1_tight/prof/prof_tight.txt key="re:^(\S+) (?:\S+ ){21}\S+\s*\nEND\s*\Z" raw=10.248877653906918 lit=0 dir=down kind=c -/
   X0_nonneg : 0 ≤ S.X0
   /-- `k(0) ≥ 1.5398`.
-  @cert s1_tight/README.md key=k(0) in [1.53982063762, 1.53982063822] value=1.5398 kind=c -/
+  @cert file=s1_tight/README.md key="re:k\(0\)\s∈\s\[([0-9.]+)," raw=1.53982063762 lit=1.5398 dir=down kind=c -/
   k0_ge : (1.5398 : ℝ) ≤ S.k 0
   /-- `D = |S₁(0)| ≤ 2.5009`.
-  @cert s1_tight/README.md key=D in [2.50080627654, 2.50080627668] value=2.5009 kind=c -/
+  @cert file=s1_tight/README.md key="re:D\s∈\s\[[0-9.]+,\s([0-9.]+)\]" raw=2.50080627668 lit=2.5009 dir=up kind=c -/
   D_le : S.D ≤ 2.5009
 
 end Hairclip.Num

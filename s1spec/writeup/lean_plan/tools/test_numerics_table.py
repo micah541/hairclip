@@ -154,8 +154,14 @@ class ExactDoubleAndDefs(unittest.TestCase):
 class RealCerts(unittest.TestCase):
     """A few tags against the real certificate files (skipped if the tree is absent)."""
     def setUp(self):
-        if not os.path.isfile('/home/claude/s1spec/step4/p2/out/h1slab/summary.json'):
+        if not os.path.isfile(os.path.join(n.ROOT, 's1spec', 'step4', 'p2', 'out', 'h1slab', 'summary.json')):
             self.skipTest('proof tree absent')
+
+    def test_t1clock_exp_lnlam(self):
+        b = 'file=s1spec/step4/p2/out/t1clock.json key=exp(lnlam.1) raw=6.740098339934878e-05 lit=6.75e-5 dir=up kind=d'
+        self.assertEqual(chk(b, 'NLambdaOneUpper : lam1 ≤ 6.75e-5')[0]['status'], 'OK')
+        b_bad = b.replace('lit=6.75e-5', 'lit=6.74e-5')
+        self.assertEqual(chk(b_bad, 'NLambdaOneUpper : lam1 ≤ 6.74e-5')[0]['status'], 'FAIL')
 
     def test_h1_alpha_up_ok_and_too_small_fails(self):
         b = 'file=s1spec/step4/p2/out/h1slab/summary.json key=alpha_abs_max raw=0.00011738738414036986 lit=%s dir=up kind=d'

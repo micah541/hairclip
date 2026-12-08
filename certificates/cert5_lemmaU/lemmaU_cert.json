@@ -1,0 +1,5265 @@
+{
+ "meta": {
+  "note": "cert5_lemmaU: independent arb (128-bit) re-verification of the Lemma U numeric facts; see README.md. Each leaf {arb, decimal, double, bound, status}: `bound` up = the quantity is <= decimal (decimal >= arb upper end), lo = >= .",
+  "generator": "certificates/cert5_lemmaU/verify_lemmaU.py",
+  "prec": 128,
+  "inputs": {
+   "CERT_U": {
+    "path": "s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/U_cert_v36_pass2.json",
+    "sha256": "645b3a80ac2fc0427dbd78faa9ee963366d12d7d5752ea45f0ea488495171517"
+   },
+   "U1G": {
+    "path": "s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u1_ghat.json",
+    "sha256": "6f9790f82927e7cd5160443c863e6cfbe834e7b857b949988c1d1ac18545cd4f"
+   },
+   "U2K": {
+    "path": "s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u2_K.json",
+    "sha256": "d559a3e48bb1e2360053ae2243213e48f09b46ee719116a8f67b7fe5d5e27d8e"
+   },
+   "U34": {
+    "path": "s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u34_primary.json",
+    "sha256": "a97046dc9eba82140aeb4cd4e33ceffcd10057671e241eeb006f9282158bc98f"
+   },
+   "CERT_Z": {
+    "path": "s1spec/writeup/lemmaU/bulk/fix13_v37chain/t5_zone3/out/zone3_interface.json",
+    "sha256": "9fcafb6bcbe8da9770218ba319e70f89ee92b66f3ac1b58011abc45b3d1ea600"
+   },
+   "A_INT": {
+    "path": "s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json",
+    "sha256": "c48791b2eb78ff7bd7d87944651d726f41029f91cb629a945e97e6fafa967b42"
+   },
+   "PAPER": {
+    "path": "s1spec/writeup/lemmaU/bulk/fix27_texts_v44/lemmaU_v44.tex",
+    "sha256": "5535e826f3bd31f60c62300879056af9f04d34bacd46b3aae54adbcf647216fe"
+   },
+   "V32": {
+    "path": "archive/s1spec/writeup/step3_proof_v32/step3_proof_v32.tex",
+    "sha256": "c35f79c6610df0ba20dec8447fb352226a7344852cd76641acc5a20b0f4f2d8f"
+   }
+  },
+  "counts": {
+   "PASS": 167,
+   "PASS-COND": 60,
+   "INCONCL": 0,
+   "UNVERIFIED": 44,
+   "FAIL": 0,
+   "FAIL-KNOWN": 1
+  }
+ },
+ "weight": {
+  "wmin": {
+   "arb": "[0.7349215962207092553571 +/- 3.49e-23]",
+   "bound": "lo",
+   "status": "PASS",
+   "decimal": "0.7349215962",
+   "double": 0.7349215962,
+   "paper": "0.73492",
+   "stored": "[0.73492159622070925536 +/- 2.94e-21]",
+   "note": "min at the ends by log-concavity [P]; Lean: LemmaU/Weight.lean WU_ge_wmin"
+  },
+  "D28": {
+   "arb": "[1.587559545501874219075 +/- 3.86e-22]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "1.587559546",
+   "double": 1.587559546,
+   "paper": "1.5876",
+   "stored": "[1.5875595455018742191 +/- 2.47e-20]"
+  },
+  "D56": {
+   "arb": "[1.036722471593867138692 +/- 2.12e-22]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "1.036722472",
+   "double": 1.036722472,
+   "paper": "1.0368",
+   "stored": "[1.0367224715938671387 +/- 7.80e-21]"
+  },
+  "theta28": {
+   "arb": "[0.3701023669736616919604 +/- 3.51e-23]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "0.3701023670",
+   "double": 0.370102367,
+   "paper": "0.37011",
+   "stored": "[0.37010236697366169196 +/- 3.66e-22]"
+  },
+  "phi28": {
+   "arb": "[1.000035714923476980146 +/- 4.66e-22]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "1.000035715",
+   "double": 1.000035715,
+   "stored": "[1.0000357149234769801 +/- 4.56e-20]"
+  },
+  "Gamma_Thetaphi_1": {
+   "arb": "[4.000035714285714285715 +/- 1.79e-22]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "4.000035715",
+   "double": 4.000035715,
+   "paper": "4.0000358",
+   "stored": "[4.0000357142857142857 +/- 1.49e-20]",
+   "note": "Gamma_m(Theta) imported (UNVERIFIED: 2-D sup over (s, sigma) not recomputed)"
+  },
+  "Gamma_Thetaphi_2": {
+   "arb": "[16.00032142984693877590 +/- 2.05e-22]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "16.00032143",
+   "double": 16.00032143,
+   "paper": "16.000322",
+   "stored": "[16.000321429846938776 +/- 1.01e-19]",
+   "note": "Gamma_m(Theta) imported (UNVERIFIED: 2-D sup over (s, sigma) not recomputed)"
+  },
+  "Gamma_Thetaphi_3": {
+   "arb": "[64.00217859056127006219 +/- 1.19e-21]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "64.0021786",
+   "double": 64.0021786,
+   "paper": "64.00218",
+   "stored": "[64.002178590561270062 +/- 1.89e-19]",
+   "note": "Gamma_m(Theta) imported (UNVERIFIED: 2-D sup over (s, sigma) not recomputed)"
+  }
+ },
+ "profile": {
+  "c_dU": {
+   "arb": "[1.463427377763155997543e-8 +/- 3.58e-30]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "1.463427378e-8",
+   "double": 1.463427378e-08,
+   "paper": "1.46343e-8",
+   "stored": "[1.4634273777631559975e-8 +/- 4.34e-28]",
+   "note": "inputs abar, bbeta (D1, (U6)) and alpha_1 (H1) are hypotheses"
+  }
+ },
+ "forcing": {
+  "cprime_0": {
+   "arb": "[0.05194802633368940381065 +/- 4.96e-24]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "0.05194802634",
+   "double": 0.05194802634,
+   "paper": "0.0520",
+   "note": "Phi from step3_proof_v32.tex l.241 (|U| <= 0.1 covers U_max = 0.09)"
+  },
+  "cprime_1": {
+   "arb": "[0.1445015875212993933241 +/- 7.64e-24]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "0.1445015876",
+   "double": 0.1445015876,
+   "paper": "0.1446",
+   "note": "Phi from step3_proof_v32.tex l.241 (|U| <= 0.1 covers U_max = 0.09)"
+  },
+  "cprime_2": {
+   "arb": "[0.4319815319517056207560 +/- 9.31e-25]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "0.4319815320",
+   "double": 0.431981532,
+   "paper": "0.4324",
+   "note": "Phi from step3_proof_v32.tex l.241 (|U| <= 0.1 covers U_max = 0.09)"
+  },
+  "cprime_3": {
+   "arb": "[1.279513305073561438285 +/- 3.46e-22]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "1.279513306",
+   "double": 1.279513306,
+   "paper": "1.2807",
+   "note": "Phi from step3_proof_v32.tex l.241 (|U| <= 0.1 covers U_max = 0.09)"
+  },
+  "int_W_em2s": {
+   "arb": "[1.271023256014546911369 +/- 3.64e-22]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "1.271023257",
+   "double": 1.271023257,
+   "paper": "1.28799",
+   "stored": "[1.2879907413982577589 +/- 4.61e-20]"
+  },
+  "Phi_late_0": {
+   "arb": "[6.372902959178688680417e-9 +/- 2.63e-31]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "6.37290296E-9",
+   "double": 6.37290296e-09,
+   "paper": "6.387e-9",
+   "stored": "[6.3862260018640126122e-9 +/- 3.95e-29]",
+   "note": "c'_j as verified in U04"
+  },
+  "Phi_late_1": {
+   "arb": "[1.415526100097142729758e-8 +/- 2.63e-30]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "1.415526101E-8",
+   "double": 1.415526101e-08,
+   "paper": "1.4169e-8",
+   "stored": "[1.4168584043656751229e-8 +/- 3.27e-28]",
+   "note": "c'_j as verified in U04"
+  },
+  "Phi_late_2": {
+   "arb": "[3.834276256066851341011e-8 +/- 3.34e-30]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "3.834276257E-8",
+   "double": 3.834276257e-08,
+   "paper": "3.8357e-8",
+   "stored": "[3.8356085603353837342e-8 +/- 1.43e-28]",
+   "note": "c'_j as verified in U04"
+  }
+ },
+ "ramp": {
+  "L_max": {
+   "arb": "[3.431185221361710421809 +/- 3.12e-22]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "3.431185222",
+   "double": 3.431185222,
+   "paper": "3.5352",
+   "stored": "[3.5351472183206853472 +/- 3.71e-20]",
+   "note": "L = -4 + W'/W - 4 theta - K_b/y < 0; W'/W decreasing in sigma [P]"
+  },
+  "R_ratio": {
+   "arb": "[10.78672662606937818603 +/- 2.34e-21]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "10.78672663",
+   "double": 10.78672663,
+   "paper": "11.593",
+   "stored": "[11.592720143199666533 +/- 1.88e-20]"
+  },
+  "C_eta": {
+   "arb": "[13.19320700210992609581 +/- 4.69e-21]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "13.19320701",
+   "double": 13.19320701,
+   "paper": "13.376",
+   "stored": "[13.375091759195219865 +/- 1.36e-19]"
+  }
+ },
+ "launch": {
+  "CA_D": {
+   "arb": "[2.241243967164513589434 +/- 1.55e-22]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "2.241243968",
+   "double": 2.241243968,
+   "paper": "2.2429",
+   "stored": "[2.2428362733230467504 +/- 1.26e-20]"
+  },
+  "q": {
+   "arb": "[0.01850791484140787152226 +/- 3.03e-24]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "0.01850791485",
+   "double": 0.01850791485,
+   "stored": "[0.018507914841407871522 +/- 2.64e-22]"
+  },
+  "qD": {
+   "arb": "[0.01850841314211598040529 +/- 1.01e-24]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "0.01850841315",
+   "double": 0.01850841315,
+   "paper": "0.018509",
+   "stored": "[0.018508413142115980405 +/- 2.92e-22]"
+  },
+  "Delta_in_0": {
+   "arb": "[2.267037846086181359584e-12 +/- 2.80e-34]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "2.267037847E-12",
+   "double": 2.267037847e-12,
+   "paper": "2.271e-12",
+   "stored": "[2.2701927117816423126e-12 +/- 1.51e-32]"
+  },
+  "Delta_in_1": {
+   "arb": "[2.379948028736558995987e-12 +/- 1.95e-34]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "2.379948029e-12",
+   "double": 2.379948029e-12,
+   "paper": "2.384e-12",
+   "stored": "[2.3832600230227608930e-12 +/- 2.61e-32]"
+  },
+  "Delta_in_2": {
+   "arb": "[2.498481721099467914631e-12 +/- 3.68e-34]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "2.498481722E-12",
+   "double": 2.498481722e-12,
+   "paper": "2.502e-12",
+   "stored": "[2.5019586697910131829e-12 +/- 4.50e-32]"
+  },
+  "c56_60": {
+   "c2": {
+    "arb": "[1.685290653877261262860 +/- 1.44e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.685290654",
+    "double": 1.685290654,
+    "stored": "[1.6858499120923132952 +/- 4.06e-20]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[11.46739858482542192780 +/- 2.06e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "11.46739859",
+    "double": 11.46739859,
+    "stored": "[11.467398584825421928 +/- 1.98e-19]"
+   }
+  },
+  "c60_64": {
+   "c2": {
+    "arb": "[1.618743681349203354538 +/- 4.55e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.618743682",
+    "double": 1.618743682,
+    "stored": "[1.6191806673863501532 +/- 9.27e-21]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[12.41831120683220843029 +/- 2.78e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "12.41831121",
+    "double": 12.41831121,
+    "stored": "[12.418311206832208430 +/- 2.88e-19]"
+   }
+  },
+  "c64_70": {
+   "c2": {
+    "arb": "[1.533992221357884048868 +/- 4.10e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.533992222",
+    "double": 1.533992222,
+    "stored": "[1.5343379416488164729 +/- 2.96e-21]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[13.83206894144692189686 +/- 3.08e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "13.83206895",
+    "double": 13.83206895,
+    "stored": "[13.832068941446921897 +/- 1.44e-19]"
+   }
+  },
+  "c70_76": {
+   "c2": {
+    "arb": "[1.385188769113385798875 +/- 2.85e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.38518877",
+    "double": 1.38518877,
+    "stored": "[1.3854387048021575887 +/- 4.14e-20]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[15.16133037234299460483 +/- 2.74e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "15.16133038",
+    "double": 15.16133038,
+    "stored": "[15.161330372342994605 +/- 1.73e-19]"
+   }
+  },
+  "c76_84": {
+   "c2": {
+    "arb": "[1.224719564672739833916 +/- 3.62e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.224719565",
+    "double": 1.224719565,
+    "stored": "[1.2249063235415956159 +/- 2.31e-20]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[16.81372480600338109121 +/- 4.89e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "16.81372481",
+    "double": 16.81372481,
+    "stored": "[16.813724806003381091 +/- 2.06e-19]"
+   }
+  },
+  "c84_92": {
+   "c2": {
+    "arb": "[1.013832816217121472575 +/- 1.68e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.013832817",
+    "double": 1.013832817,
+    "stored": "[1.0139653478667826034 +/- 3.45e-20]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[18.23652008638584351736 +/- 4.10e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "18.23652009",
+    "double": 18.23652009,
+    "stored": "[18.236520086385843517 +/- 3.65e-19]"
+   }
+  },
+  "c92_100": {
+   "c2": {
+    "arb": "[0.8231949237495510547394 +/- 1.91e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.8231949238",
+    "double": 0.8231949238,
+    "stored": "[0.82329280830285273612 +/- 1.92e-21]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[19.51187591638189486250 +/- 2.85e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "19.51187592",
+    "double": 19.51187592,
+    "stored": "[19.511875916381894863 +/- 4.98e-19]"
+   }
+  },
+  "c100_110": {
+   "c2": {
+    "arb": "[0.6610982014740312742705 +/- 3.59e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.6610982015",
+    "double": 0.6610982015,
+    "stored": "[0.66117251675193222522 +/- 4.09e-21]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[20.96663947901343931824 +/- 8.59e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "20.96663948",
+    "double": 20.96663948,
+    "stored": "[20.966639479013439318 +/- 2.41e-19]"
+   }
+  },
+  "c110_120": {
+   "c2": {
+    "arb": "[0.4996978972151051585341 +/- 4.87e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.4996978973",
+    "double": 0.4996978973,
+    "stored": "[0.49975194032367439043 +/- 1.75e-21]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[22.06335752725520323756 +/- 3.06e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "22.06335753",
+    "double": 22.06335753,
+    "stored": "[22.063357527255203238 +/- 4.44e-19]"
+   }
+  },
+  "c120_130": {
+   "c2": {
+    "arb": "[0.3782711990866179430518 +/- 6.10e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.3782711991",
+    "double": 0.3782711991,
+    "stored": "[0.37831131045754025950 +/- 2.26e-21]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[22.86682854049323966141 +/- 4.78e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "22.86682855",
+    "double": 22.86682855,
+    "stored": "[22.866828540493239661 +/- 4.06e-19]"
+   }
+  },
+  "c130_140": {
+   "c2": {
+    "arb": "[0.2882857987375357877522 +/- 1.56e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.2882857988",
+    "double": 0.2882857988,
+    "stored": "[0.28831605528107848516 +/- 1.94e-21]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[23.39737117633058259943 +/- 5.53e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "23.39737118",
+    "double": 23.39737118,
+    "stored": "[23.397371176330582599 +/- 4.30e-19]"
+   }
+  },
+  "c140_150": {
+   "c2": {
+    "arb": "[0.2218134582550581934244 +/- 2.46e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.2218134583",
+    "double": 0.2218134583,
+    "stored": "[0.22183661078814874460 +/- 2.71e-21]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[23.75507619654365181575 +/- 3.00e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "23.75507620",
+    "double": 23.7550762,
+    "stored": "[23.755076196543651816 +/- 2.54e-19]"
+   }
+  },
+  "c150_159": {
+   "c2": {
+    "arb": "[0.1725245376568538878760 +/- 9.15e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.1725245377",
+    "double": 0.1725245377,
+    "stored": "[0.17254249087925437457 +/- 4.53e-21]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[23.87963965415036851425 +/- 1.93e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "23.87963966",
+    "double": 23.87963966,
+    "stored": "[23.879639654150368514 +/- 2.52e-19]"
+   }
+  },
+  "c159_16867o100": {
+   "c2": {
+    "arb": "[0.1389241147933513538104 +/- 1.71e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.1389241148",
+    "double": 0.1389241148,
+    "stored": "[0.13893854919052021385 +/- 4.30e-21]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[23.93149505824211644362 +/- 3.75e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "23.93149506",
+    "double": 23.93149506,
+    "stored": "[23.931495058242116444 +/- 3.77e-19]"
+   }
+  },
+  "c16867o100_185": {
+   "c2": {
+    "arb": "[0.1111802700466085180145 +/- 4.28e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.1111802701",
+    "double": 0.1111802701,
+    "stored": "[0.11119181002053127341 +/- 4.82e-21]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[23.98091162850258876920 +/- 3.28e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "23.98091163",
+    "double": 23.98091163,
+    "stored": "[23.980911628502588769 +/- 2.01e-19]"
+   }
+  },
+  "c185_200": {
+   "c2": {
+    "arb": "[0.07804246114399094714151 +/- 2.43e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.07804246115",
+    "double": 0.07804246115,
+    "stored": "[0.078050554117034063862 +/- 9.23e-23]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[23.40283123699027335681 +/- 2.31e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "23.40283124",
+    "double": 23.40283124,
+    "stored": "[23.402831236990273357 +/- 1.88e-19]"
+   }
+  },
+  "c200_220": {
+   "c2": {
+    "arb": "[0.05768259920426574893361 +/- 3.47e-25]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.05768259921",
+    "double": 0.05768259921,
+    "stored": "[0.057688578516005960478 +/- 4.59e-23]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[22.73703083118994047781 +/- 4.41e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "22.73703084",
+    "double": 22.73703084,
+    "stored": "[22.737030831189940478 +/- 1.86e-19]"
+   }
+  },
+  "c220_253": {
+   "c2": {
+    "arb": "[0.03972805525843014296518 +/- 2.61e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.03972805526",
+    "double": 0.03972805526,
+    "stored": "[0.039732172418621470303 +/- 3.11e-22]",
+    "note": "sup over the cell at its left end [P]"
+   },
+   "c3": {
+    "arb": "[21.85249823559188415085 +/- 2.31e-21]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "21.85249824",
+    "double": 21.85249824,
+    "stored": "[21.852498235591884151 +/- 1.48e-19]"
+   }
+  }
+ },
+ "sweeps": {
+  "yc56": {
+   "Sigma_in": {
+    "arb": "[5.066004744124814950987 +/- 7.29e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "5.066004745",
+    "double": 5.066004745,
+    "paper": "5.0892",
+    "stored": "5.0891837"
+   },
+   "Sigma_E": {
+    "arb": "[0.3062178223515589777218 +/- 3.27e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.3062178224",
+    "double": 0.3062178224,
+    "paper": "0.30846",
+    "stored": "0.30845771"
+   },
+   "S_X": {
+    "arb": "[1.523846678640730474776 +/- 2.39e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.523846679",
+    "double": 1.523846679,
+    "paper": "1.5243",
+    "stored": "1.5242227"
+   },
+   "Sigma_X": {
+    "arb": "[2.992553267777595736125 +/- 6.26e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "2.992553268",
+    "double": 2.992553268,
+    "paper": "3.0081",
+    "stored": "3.00802"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.004287607514973150588501 +/- 3.98e-25]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.004287607515",
+    "double": 0.004287607515,
+    "paper": "4.3350e-3",
+    "stored": "0.0043349189",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc60": {
+   "Sigma_in": {
+    "arb": "[4.200597065339234061393 +/- 1.78e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "4.200597066",
+    "double": 4.200597066,
+    "stored": "4.2226967"
+   },
+   "Sigma_E": {
+    "arb": "[0.2384461364844430185550 +/- 9.94e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.2384461365",
+    "double": 0.2384461365,
+    "stored": "0.24032651"
+   },
+   "S_X": {
+    "arb": "[1.437857295535254434518 +/- 1.79e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.437857296",
+    "double": 1.437857296,
+    "stored": "1.4382121"
+   },
+   "Sigma_X": {
+    "arb": "[2.583298615886034121276 +/- 4.04e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "2.583298616",
+    "double": 2.583298616,
+    "stored": "2.5978797"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.003520903066487691572025 +/- 1.49e-25]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.003520903067",
+    "double": 0.003520903067,
+    "stored": "0.0035617381",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc64": {
+   "Sigma_in": {
+    "arb": "[3.486362742579302607318 +/- 2.84e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "3.486362743",
+    "double": 3.486362743,
+    "stored": "3.5069208"
+   },
+   "Sigma_E": {
+    "arb": "[0.1880989786046021297808 +/- 4.45e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.1880989787",
+    "double": 0.1880989787,
+    "stored": "0.18967856"
+   },
+   "S_X": {
+    "arb": "[1.338854081031643295447 +/- 3.83e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.338854082",
+    "double": 1.338854082,
+    "stored": "1.3391845"
+   },
+   "Sigma_X": {
+    "arb": "[2.224473113038977031437 +/- 2.43e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "2.224473114",
+    "double": 2.224473114,
+    "stored": "2.2380410"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.002897565037284875196057 +/- 4.09e-25]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.002897565038",
+    "double": 0.002897565038,
+    "stored": "0.0029326926",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc70": {
+   "Sigma_in": {
+    "arb": "[2.646767742730651940102 +/- 3.94e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "2.646767743",
+    "double": 2.646767743,
+    "stored": "2.6646273"
+   },
+   "Sigma_E": {
+    "arb": "[0.1349211860303238308632 +/- 2.95e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.1349211861",
+    "double": 0.1349211861,
+    "stored": "0.13614285"
+   },
+   "S_X": {
+    "arb": "[1.178311154278770962429 +/- 4.42e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.178311155",
+    "double": 1.178311155,
+    "stored": "1.1786019"
+   },
+   "Sigma_X": {
+    "arb": "[1.772590190111145833092 +/- 4.01e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.772590191",
+    "double": 1.772590191,
+    "stored": "1.7845227"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.002176604830066911186686 +/- 4.74e-25]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.002176604831",
+    "double": 0.002176604831,
+    "stored": "0.0022045364",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc76": {
+   "Sigma_in": {
+    "arb": "[2.023811713438991370634 +/- 1.02e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "2.023811714",
+    "double": 2.023811714,
+    "stored": "2.0389342"
+   },
+   "Sigma_E": {
+    "arb": "[0.09938247342319261429341 +/- 3.80e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.09938247343",
+    "double": 0.09938247343,
+    "stored": "0.10033427"
+   },
+   "S_X": {
+    "arb": "[1.016762647427952006336 +/- 3.70e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.016762648",
+    "double": 1.016762648,
+    "stored": "1.0170136"
+   },
+   "Sigma_X": {
+    "arb": "[1.411266581204598668963 +/- 1.71e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.411266582",
+    "double": 1.411266582,
+    "stored": "1.4215586"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.001650510387068365998125 +/- 2.07e-25]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.001650510388",
+    "double": 0.001650510388,
+    "stored": "0.0016726957",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc84": {
+   "Sigma_in": {
+    "arb": "[1.435110728620601820367 +/- 1.54e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.435110729",
+    "double": 1.435110729,
+    "stored": "1.4469526"
+   },
+   "Sigma_E": {
+    "arb": "[0.06866691907170771375525 +/- 2.06e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.06866691908",
+    "double": 0.06866691908,
+    "stored": "0.069359295"
+   },
+   "S_X": {
+    "arb": "[0.8174424891346007881015 +/- 2.84e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.8174424892",
+    "double": 0.8174424892,
+    "stored": "0.81764419"
+   },
+   "Sigma_X": {
+    "arb": "[1.044231511509877653837 +/- 1.72e-22]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.044231512",
+    "double": 1.044231512,
+    "stored": "1.0525033"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.001160757915217539466345 +/- 3.94e-25]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.001160757916",
+    "double": 0.001160757916,
+    "stored": "0.0011771264",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc92": {
+   "Sigma_in": {
+    "arb": "[1.036011588982412263219 +/- 1.53e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "1.036011589",
+    "double": 1.036011589,
+    "stored": "1.0451757"
+   },
+   "Sigma_E": {
+    "arb": "[0.04934689170438453710492 +/- 1.61e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.04934689171",
+    "double": 0.04934689171,
+    "stored": "0.049859682"
+   },
+   "S_X": {
+    "arb": "[0.6475151462759184645872 +/- 4.83e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.6475151463",
+    "double": 0.6475151463,
+    "stored": "0.64767492"
+   },
+   "Sigma_X": {
+    "arb": "[0.7781508208682021173397 +/- 1.47e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.7781508209",
+    "double": 0.7781508209,
+    "stored": "0.78470214"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.0008330696420598544783395 +/- 8.13e-27]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0008330696421",
+    "double": 0.0008330696421,
+    "stored": "0.00084523893",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc100": {
+   "Sigma_in": {
+    "arb": "[0.7617272465133260072475 +/- 1.50e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.7617272466",
+    "double": 0.7617272466,
+    "stored": "0.76880412"
+   },
+   "Sigma_E": {
+    "arb": "[0.03674188581063655587923 +/- 6.15e-25]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.03674188582",
+    "double": 0.03674188582,
+    "stored": "0.037129951"
+   },
+   "S_X": {
+    "arb": "[0.5096452488461463885147 +/- 8.95e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.5096452489",
+    "double": 0.5096452489,
+    "stored": "0.50977100"
+   },
+   "Sigma_X": {
+    "arb": "[0.5856949437612280312333 +/- 1.58e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.5856949438",
+    "double": 0.5856949438,
+    "stored": "0.59085108"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.0006099845720840044189920 +/- 6.29e-27]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0006099845721",
+    "double": 0.0006099845721,
+    "stored": "0.00061912785",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc110": {
+   "Sigma_in": {
+    "arb": "[0.5316835751432566065667 +/- 2.23e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.5316835752",
+    "double": 0.5316835752,
+    "stored": "0.53683654"
+   },
+   "Sigma_E": {
+    "arb": "[0.02617814898023113074268 +/- 2.74e-25]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.02617814899",
+    "double": 0.02617814899,
+    "stored": "0.0264637"
+   },
+   "S_X": {
+    "arb": "[0.3778215586928052212576 +/- 3.86e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.3778215587",
+    "double": 0.3778215587,
+    "stored": "0.37791479"
+   },
+   "Sigma_X": {
+    "arb": "[0.4174012714417057816201 +/- 3.77e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.4174012715",
+    "double": 0.4174012715,
+    "stored": "0.42122370"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.0004242588463187328674542 +/- 3.25e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0004242588464",
+    "double": 0.0004242588464,
+    "stored": "0.00043076404",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc120": {
+   "Sigma_in": {
+    "arb": "[0.3807703457890569623962 +/- 2.49e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.3807703458",
+    "double": 0.3807703458,
+    "stored": "0.38456617"
+   },
+   "Sigma_E": {
+    "arb": "[0.01901702849660058806360 +/- 3.48e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.01901702850",
+    "double": 0.0190170285,
+    "stored": "0.019229239"
+   },
+   "S_X": {
+    "arb": "[0.2819724637670269498832 +/- 1.76e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.2819724638",
+    "double": 0.2819724638,
+    "stored": "0.28204204"
+   },
+   "Sigma_X": {
+    "arb": "[0.3032197532193184373313 +/- 4.48e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.3032197533",
+    "double": 0.3032197533,
+    "stored": "0.30607252"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.0003031179070967937697584 +/- 1.66e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0003031179071",
+    "double": 0.0003031179071,
+    "stored": "0.00030783827",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc130": {
+   "Sigma_in": {
+    "arb": "[0.2790995581141684657495 +/- 3.06e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.2790995582",
+    "double": 0.2790995582,
+    "stored": "0.28193696"
+   },
+   "Sigma_E": {
+    "arb": "[0.01407803875175651144624 +/- 4.21e-25]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.01407803876",
+    "double": 0.01407803876,
+    "stored": "0.014237644"
+   },
+   "S_X": {
+    "arb": "[0.2126817057762678511390 +/- 7.31e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.2126817058",
+    "double": 0.2126817058,
+    "stored": "0.21273419"
+   },
+   "Sigma_X": {
+    "arb": "[0.2244693190044214772552 +/- 1.01e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.2244693191",
+    "double": 0.2244693191,
+    "stored": "0.22662111"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.0002218229547202514173748 +/- 1.51e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002218229548",
+    "double": 0.0002218229548,
+    "stored": "0.00022531483",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc140": {
+   "Sigma_in": {
+    "arb": "[0.2088716627026272642652 +/- 3.56e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.2088716628",
+    "double": 0.2088716628,
+    "stored": "0.21102353"
+   },
+   "Sigma_E": {
+    "arb": "[0.01060961343136204837993 +/- 5.00e-25]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.01060961344",
+    "double": 0.01060961344,
+    "stored": "0.010731251"
+   },
+   "S_X": {
+    "arb": "[0.1624104833405741302782 +/- 3.81e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.1624104834",
+    "double": 0.1624104834,
+    "stored": "0.16245056"
+   },
+   "Sigma_X": {
+    "arb": "[0.1691665113182657984451 +/- 2.07e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.1691665114",
+    "double": 0.1691665114,
+    "stored": "0.17080972"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.0001658207005745072126343 +/- 4.52e-27]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0001658207006",
+    "double": 0.0001658207006,
+    "stored": "0.00016845043",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc150": {
+   "Sigma_in": {
+    "arb": "[0.1592374961359295609305 +/- 1.60e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.1592374962",
+    "double": 0.1592374962,
+    "stored": "0.16089398"
+   },
+   "Sigma_E": {
+    "arb": "[0.008129147110066484741130 +/- 4.82e-25]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.008129147111",
+    "double": 0.008129147111,
+    "stored": "0.0082230987"
+   },
+   "S_X": {
+    "arb": "[0.1256220289497212866337 +/- 1.45e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.125622029",
+    "double": 0.125622029,
+    "stored": "0.12565303"
+   },
+   "Sigma_X": {
+    "arb": "[0.1296163583621129112558 +/- 4.48e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.1296163584",
+    "double": 0.1296163584,
+    "stored": "0.13088738"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.0001263157199763452100795 +/- 1.20e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0001263157200",
+    "double": 0.00012631572,
+    "stored": "0.00012833012",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc159": {
+   "Sigma_in": {
+    "arb": "[0.1265180336996140351265 +/- 2.80e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.1265180337",
+    "double": 0.1265180337,
+    "stored": "0.12784293"
+   },
+   "Sigma_E": {
+    "arb": "[0.006480427158120406251663 +/- 4.61e-25]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.006480427159",
+    "double": 0.006480427159,
+    "stored": "0.0065557268"
+   },
+   "S_X": {
+    "arb": "[0.1007764239141999271132 +/- 2.23e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.100776424",
+    "double": 0.100776424,
+    "stored": "0.10080129"
+   },
+   "Sigma_X": {
+    "arb": "[0.1033281053342425963176 +/- 7.01e-25]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.1033281054",
+    "double": 0.1033281054,
+    "stored": "0.10434775"
+   },
+   "Sigma_rs2": {
+    "arb": "[0.0001003077667854346142820 +/- 3.37e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0001003077668",
+    "double": 0.0001003077668,
+    "stored": "0.00010191318",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc16867o100": {
+   "Sigma_in": {
+    "arb": "[0.1001522375713925405397 +/- 3.30e-23]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.1001522376",
+    "double": 0.1001522376,
+    "stored": "0.10120672"
+   },
+   "Sigma_E": {
+    "arb": "[0.005143883878180370896079 +/- 6.43e-26]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.005143883879",
+    "double": 0.005143883879,
+    "stored": "0.0052039146"
+   },
+   "S_X": {
+    "arb": "[0.08040187789241910229624 +/- 3.11e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.0804018779",
+    "double": 0.0804018779,
+    "stored": "0.080421717"
+   },
+   "Sigma_X": {
+    "arb": "[0.08201739827068638242865 +/- 4.13e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.08201739828",
+    "double": 0.08201739828,
+    "stored": "0.082830904"
+   },
+   "Sigma_rs2": {
+    "arb": "[7.937021361442105286897e-5 +/- 5.16e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.00007937021362",
+    "double": 7.937021362e-05,
+    "stored": "8.0644101e-5",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc185": {
+   "Sigma_in": {
+    "arb": "[0.06940219201257013274691 +/- 4.27e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.06940219202",
+    "double": 0.06940219202,
+    "stored": "0.070137505"
+   },
+   "Sigma_E": {
+    "arb": "[0.003575938476422879692339 +/- 3.77e-26]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.003575938477",
+    "double": 0.003575938477,
+    "stored": "0.0036178852"
+   },
+   "S_X": {
+    "arb": "[0.05623057820067168006199 +/- 1.61e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.05623057821",
+    "double": 0.05623057821,
+    "stored": "0.056244453"
+   },
+   "Sigma_X": {
+    "arb": "[0.05701706670641186869136 +/- 3.92e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.05701706671",
+    "double": 0.05701706671,
+    "stored": "0.057586015"
+   },
+   "Sigma_rs2": {
+    "arb": "[5.497350550381626249872e-5 +/- 1.43e-27]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.00005497350551",
+    "double": 5.497350551e-05,
+    "stored": "0.00005585874",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc200": {
+   "Sigma_in": {
+    "arb": "[0.05089683959766658508895 +/- 6.08e-25]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.05089683960",
+    "double": 0.0508968396,
+    "stored": "0.051438091"
+   },
+   "Sigma_E": {
+    "arb": "[0.002627529033427908181505 +/- 4.43e-25]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.002627529034",
+    "double": 0.002627529034,
+    "stored": "0.0026584466"
+   },
+   "S_X": {
+    "arb": "[0.04146761279279255333149 +/- 6.28e-25]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.0414676128",
+    "double": 0.0414676128,
+    "stored": "0.041477845"
+   },
+   "Sigma_X": {
+    "arb": "[0.04189501557696161836139 +/- 3.78e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.04189501558",
+    "double": 0.04189501558,
+    "stored": "0.042314594"
+   },
+   "Sigma_rs2": {
+    "arb": "[4.030327467729744359481e-5 +/- 1.42e-27]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "4.030327468e-5",
+    "double": 4.030327468e-05,
+    "stored": "0.000040953561",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  },
+  "yc220": {
+   "Sigma_in": {
+    "arb": "[0.03481549752736628192728 +/- 1.39e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.03481549753",
+    "double": 0.03481549753,
+    "stored": "0.035186882"
+   },
+   "Sigma_E": {
+    "arb": "[0.001800371729337026995615 +/- 2.87e-25]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.00180037173",
+    "double": 0.00180037173,
+    "stored": "0.0018216139"
+   },
+   "S_X": {
+    "arb": "[0.02850374595947959940726 +/- 2.26e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.02850374596",
+    "double": 0.02850374596,
+    "stored": "0.028510779"
+   },
+   "Sigma_X": {
+    "arb": "[0.02870628666146214100616 +/- 2.21e-24]",
+    "bound": "up",
+    "status": "PASS",
+    "decimal": "0.02870628667",
+    "double": 0.02870628667,
+    "stored": "0.028994696"
+   },
+   "Sigma_rs2": {
+    "arb": "[2.756184304469706802202e-5 +/- 6.84e-29]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.00002756184305",
+    "double": 2.756184305e-05,
+    "stored": "0.000028007305",
+    "note": "Ghat_22 imported (UNVERIFIED)"
+   }
+  }
+ },
+ "rates": {
+  "R2_margin": {
+   "arb": "[28.23134770915080091295 +/- 4.44e-21]",
+   "bound": "lo",
+   "status": "PASS-COND",
+   "decimal": "28.2313477",
+   "double": 28.2313477,
+   "paper": "28.231",
+   "stored": "[28.231347709150800913 +/- 5.44e-20]",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  "Rlt2_margin_0": {
+   "arb": "[4.432310575290499242722 +/- 1.48e-22]",
+   "bound": "lo",
+   "status": "PASS-COND",
+   "decimal": "4.432310575",
+   "double": 4.432310575,
+   "paper": "4.432",
+   "stored": "[4.4323105752904992427 +/- 2.19e-20]",
+   "note": "Ghat imported (UNVERIFIED)"
+  },
+  "Rlt2_margin_1": {
+   "arb": "[6.697825900966032145928 +/- 2.85e-22]",
+   "bound": "lo",
+   "status": "PASS-COND",
+   "decimal": "6.6978259",
+   "double": 6.6978259,
+   "paper": "6.697",
+   "stored": "[6.6978259009660321461 +/- 1.21e-20]",
+   "note": "Ghat imported (UNVERIFIED)"
+  },
+  "b_absorber_factor": {
+   "arb": "[73.00032642868513303864 +/- 2.14e-21]",
+   "bound": "lo",
+   "status": "PASS-COND",
+   "decimal": "73.00032642",
+   "double": 73.00032642,
+   "paper": "71",
+   "note": "Gamma_1(Theta) imported (UNVERIFIED)"
+  }
+ },
+ "lemmaN": {
+  "N2bar_0": {
+   "arb": "[0.07147037704538572990184 +/- 4.98e-24]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.07147037705",
+   "double": 0.07147037705,
+   "paper": "0.071471",
+   "stored": "[0.071470377045385745542 +/- 9.86e-23]",
+   "note": "n_III (CERT-Z, zone III, Lemma O) imported (UNVERIFIED)"
+  },
+  "N2bar_1": {
+   "arb": "[0.3301095094599650047734 +/- 1.75e-23]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.3301095095",
+   "double": 0.3301095095,
+   "paper": "0.33011",
+   "stored": "[0.33010950945996508613 +/- 2.13e-21]",
+   "note": "n_III (CERT-Z, zone III, Lemma O) imported (UNVERIFIED)"
+  },
+  "N2bar_2": {
+   "arb": "[5.042557262818659385758 +/- 1.27e-22]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "5.042557263",
+   "double": 5.042557263,
+   "paper": "5.0426",
+   "stored": "[5.0425572628186599205 +/- 1.69e-21]",
+   "note": "n_III (CERT-Z, zone III, Lemma O) imported (UNVERIFIED)"
+  }
+ },
+ "K1": {
+  "A2_0": {
+   "arb": "[1.200304521171514483778e-6 +/- 1.26e-28]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.000001200304522",
+   "double": 1.200304522e-06,
+   "paper": "1.2004e-6",
+   "stored": "0.0000012003046",
+   "note": "A-interface keys A0_Rsup, Fg, kappa_o, gp, EA0, Ghat_core imported (Lemma S(A) chain, UNVERIFIED here)"
+  },
+  "A2_1": {
+   "arb": "[0.0001044130626167560444304 +/- 4.34e-26]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.0001044130627",
+   "double": 0.0001044130627,
+   "paper": "1.0442e-4",
+   "stored": "0.00010441307",
+   "note": "A-interface keys A0_Rsup, Fg, kappa_o, gp, EA0, Ghat_core imported (Lemma S(A) chain, UNVERIFIED here)"
+  },
+  "A2_2": {
+   "arb": "[0.05678830234449402512332 +/- 2.10e-24]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.05678830235",
+   "double": 0.05678830235,
+   "paper": "0.056789",
+   "stored": "0.056788303",
+   "note": "A-interface keys A0_Rsup, Fg, kappa_o, gp, EA0, Ghat_core imported (Lemma S(A) chain, UNVERIFIED here)"
+  }
+ },
+ "lemmaD": {
+  "C0_0": {
+   "arb": "[1.132742958370053179407e-6 +/- 9.06e-29]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.000001132742959",
+   "double": 1.132742959e-06,
+   "paper": "1.1328e-6",
+   "stored": "[1.1327429583700525068e-6 +/- 1.76e-26]",
+   "note": "Dsrc, r, a_c imported"
+  },
+  "C1_0": {
+   "arb": "[1.522552854166355897096e-9 +/- 1.24e-31]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "1.522552855E-9",
+   "double": 1.522552855e-09,
+   "paper": "1.5226e-9",
+   "stored": "[1.5225528541663529883e-9 +/- 9.95e-30]",
+   "note": "C1_0, kappa^o imported"
+  },
+  "C0_1": {
+   "arb": "[0.0001662512223027645126300 +/- 3.23e-26]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.0001662512224",
+   "double": 0.0001662512224,
+   "paper": "1.6626e-4",
+   "stored": "[0.00016625122230276441367 +/- 7.35e-25]",
+   "note": "Dsrc, r, a_c imported"
+  },
+  "C1_1": {
+   "arb": "[5.525738082366416490349e-8 +/- 5.00e-30]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "5.525738083E-8",
+   "double": 5.525738083e-08,
+   "paper": "5.5258e-8",
+   "stored": "[5.5257380823664089906e-8 +/- 3.47e-28]",
+   "note": "C1_0, kappa^o imported"
+  }
+ },
+ "outer": {
+  "DeltaR_b_0": {
+   "arb": "[2.591663458358792528811e-12 +/- 7.64e-35]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "2.591663459E-12",
+   "double": 2.591663459e-12,
+   "paper": "2.60e-12",
+   "stored": "[2.5918145320851177205e-12 +/- 1.40e-32]",
+   "note": "N_j^2 (CERT-Z) imported (UNVERIFIED); sup(D phi) = D(253)phi(253) at g = 361147"
+  },
+  "DeltaR_b_1": {
+   "arb": "[3.176477845123419946465e-9 +/- 1.52e-31]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "3.176477846E-9",
+   "double": 3.176477846e-09,
+   "paper": "3.18e-9",
+   "stored": "[3.1766630089582938239e-9 +/- 2.21e-30]",
+   "note": "N_j^2 (CERT-Z) imported (UNVERIFIED); sup(D phi) = D(253)phi(253) at g = 361147"
+  },
+  "DeltaR_b_2": {
+   "arb": "[4.246459353138875741784e-8 +/- 1.06e-30]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "4.246459354E-8",
+   "double": 4.246459354e-08,
+   "paper": "4.25e-8",
+   "stored": "[4.2467068885339896619e-8 +/- 3.44e-28]",
+   "note": "N_j^2 (CERT-Z) imported (UNVERIFIED); sup(D phi) = D(253)phi(253) at g = 361147"
+  }
+ },
+ "propU": {
+  "late": {
+   "D_0": {
+    "arb": "[1.730682915384980399147e-6 +/- 5.89e-29]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.000001730682916",
+    "double": 1.730682916e-06,
+    "paper": "1.7312e-6",
+    "stored": 1.7311323640130343e-06,
+    "note": "C0, C1 from U15"
+   },
+   "D_1": {
+    "arb": "[0.0002535067335815821246369 +/- 2.30e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002535067336",
+    "double": 0.0002535067336,
+    "paper": "2.5358e-4",
+    "stored": 0.00025357009700042576,
+    "note": "C0, C1 from U15"
+   },
+   "B_0": {
+    "arb": "[4.485337677925657984729e-6 +/- 3.44e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "4.485337678e-6",
+    "double": 4.485337678e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0005584784327577248279439 +/- 4.61e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0005584784328",
+    "double": 0.0005584784328,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.3666313612699093440281 +/- 4.51e-23]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.3666313613",
+    "double": 0.3666313613,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c56_60": {
+   "B_0": {
+    "arb": "[3.920152965027006910150e-6 +/- 4.81e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.000003920152966",
+    "double": 3.920152966e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0004200679150478278828564 +/- 3.06e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0004200679151",
+    "double": 0.0004200679151,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.2275638646481783109124 +/- 4.65e-23]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.2275638647",
+    "double": 0.2275638647,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c60_64": {
+   "B_0": {
+    "arb": "[3.840210140732636584704e-6 +/- 1.65e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "3.840210141e-6",
+    "double": 3.840210141e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0003950064791455949665474 +/- 3.02e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0003950064792",
+    "double": 0.0003950064792,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.2069986630514428746446 +/- 1.01e-23]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.2069986631",
+    "double": 0.2069986631,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c64_70": {
+   "B_0": {
+    "arb": "[3.900500822271888614957e-6 +/- 1.62e-29]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.000003900500823",
+    "double": 3.900500823e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0003781349780278775865381 +/- 3.19e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0003781349781",
+    "double": 0.0003781349781,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.1874208306435045780619 +/- 1.82e-23]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.1874208307",
+    "double": 0.1874208307,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c70_76": {
+   "B_0": {
+    "arb": "[3.905188469829087039753e-6 +/- 4.55e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "3.905188470e-6",
+    "double": 3.90518847e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0003509265822194284589807 +/- 7.67e-27]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0003509265823",
+    "double": 0.0003509265823,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.1602811330143888352953 +/- 2.87e-23]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.1602811331",
+    "double": 0.1602811331,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c76_84": {
+   "B_0": {
+    "arb": "[4.041934050646221414903e-6 +/- 4.96e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "4.041934051e-6",
+    "double": 4.041934051e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0003334109409677945684851 +/- 4.15e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0003334109410",
+    "double": 0.000333410941,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.1361833619690940968309 +/- 4.85e-23]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.1361833620",
+    "double": 0.136183362,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c84_92": {
+   "B_0": {
+    "arb": "[4.143218452922915092552e-6 +/- 1.50e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "4.143218453e-6",
+    "double": 4.143218453e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0003110063939909438628629 +/- 3.16e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0003110063940",
+    "double": 0.000311006394,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.1090393059168111979249 +/- 2.09e-23]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.109039306",
+    "double": 0.109039306,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c92_100": {
+   "B_0": {
+    "arb": "[4.273773743679118904359e-6 +/- 2.74e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "4.273773744e-6",
+    "double": 4.273773744e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0002955588477667752223774 +/- 2.20e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002955588478",
+    "double": 0.0002955588478,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.08737601517198819620558 +/- 9.13e-25]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.08737601518",
+    "double": 0.08737601518,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c100_110": {
+   "B_0": {
+    "arb": "[4.478934404091383966469e-6 +/- 2.42e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.000004478934405",
+    "double": 4.478934405e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0002886706963558514498962 +/- 2.95e-27]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002886706964",
+    "double": 0.0002886706964,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.07051288619092127585602 +/- 5.1e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0705128862",
+    "double": 0.0705128862,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c110_120": {
+   "B_0": {
+    "arb": "[4.626070131134501155788e-6 +/- 2.49e-29]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.000004626070132",
+    "double": 4.626070132e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0002800542035772975282403 +/- 1.18e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002800542036",
+    "double": 0.0002800542036,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.05484435164343098199172 +/- 1.69e-24]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.05484435165",
+    "double": 0.05484435165,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c120_130": {
+   "B_0": {
+    "arb": "[4.739206785265446276231e-6 +/- 3.30e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.000004739206786",
+    "double": 4.739206786e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0002742995880521413150096 +/- 8.64e-27]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002742995881",
+    "double": 0.0002742995881,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.04368271173520741997764 +/- 2.49e-25]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.04368271174",
+    "double": 0.04368271174,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c130_140": {
+   "B_0": {
+    "arb": "[4.813177754393393436784e-6 +/- 4.15e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.000004813177755",
+    "double": 4.813177755e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0002698406153404204979359 +/- 1.97e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002698406154",
+    "double": 0.0002698406154,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.03571781929735594917106 +/- 4.04e-24]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.03571781930",
+    "double": 0.0357178193,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c140_150": {
+   "B_0": {
+    "arb": "[4.862468935337085792021e-6 +/- 3.65e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.000004862468936",
+    "double": 4.862468936e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0002664305970529466491637 +/- 8.40e-27]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002664305971",
+    "double": 0.0002664305971,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.02998855856819106122433 +/- 4.98e-24]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.02998855857",
+    "double": 0.02998855857,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c150_159": {
+   "B_0": {
+    "arb": "[4.871629125206145425900e-6 +/- 9.66e-29]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.000004871629126",
+    "double": 4.871629126e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0002626113794058020260924 +/- 1.28e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002626113795",
+    "double": 0.0002626113795,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.02581914824596139883922 +/- 3.24e-24]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.02581914825",
+    "double": 0.02581914825,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c159_16867o100": {
+   "B_0": {
+    "arb": "[4.871602921847164531377e-6 +/- 1.96e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "4.871602922e-6",
+    "double": 4.871602922e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0002597313141795892728619 +/- 1.03e-27]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002597313142",
+    "double": 0.0002597313142,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.02301416716422671877185 +/- 3.92e-24]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.02301416717",
+    "double": 0.02301416717,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c16867o100_185": {
+   "B_0": {
+    "arb": "[4.873100114902055276335e-6 +/- 1.36e-29]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "4.873100115e-6",
+    "double": 4.873100115e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0002574512307552123895787 +/- 2.90e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002574512308",
+    "double": 0.0002574512308,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.02072052748778188694670 +/- 4.98e-24]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.02072052749",
+    "double": 0.02072052749,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c185_200": {
+   "B_0": {
+    "arb": "[4.747694190983509282329e-6 +/- 3.02e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "4.747694191e-6",
+    "double": 4.747694191e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0002483937052414738189942 +/- 3.93e-27]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002483937053",
+    "double": 0.0002483937053,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.01800046695710499800630 +/- 3.89e-24]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.01800046696",
+    "double": 0.01800046696,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c200_220": {
+   "B_0": {
+    "arb": "[4.608637642047283887989e-6 +/- 3.67e-28]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.000004608637643",
+    "double": 4.608637643e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0002397419530656181896464 +/- 3.92e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002397419531",
+    "double": 0.0002397419531,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.01633985734072591982315 +/- 2.85e-24]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.01633985735",
+    "double": 0.01633985735,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  },
+  "c220_253": {
+   "B_0": {
+    "arb": "[4.426603901199708494795e-6 +/- 4.78e-29]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.000004426603902",
+    "double": 4.426603902e-06,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_1": {
+    "arb": "[0.0002291504741905423589766 +/- 4.47e-26]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.0002291504742",
+    "double": 0.0002291504742,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "B_2": {
+    "arb": "[0.01488096265825048514870 +/- 1.80e-24]",
+    "bound": "up",
+    "status": "PASS-COND",
+    "decimal": "0.01488096266",
+    "double": 0.01488096266,
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   }
+  }
+ },
+ "Bhat": {
+  "B_0": {
+   "arb": "[4.873430319479918045120e-6 +/- 3.54e-28]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.00000487343032",
+   "double": 4.87343032e-06,
+   "note": "the certified constant B^ (CERT-U supersolution.Bhat); (K2) checked in propU.*"
+  },
+  "B_1": {
+   "arb": "[0.0005594034731993233503997 +/- 4.13e-26]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.0005594034732",
+   "double": 0.0005594034732,
+   "note": "the certified constant B^ (CERT-U supersolution.Bhat); (K2) checked in propU.*"
+  },
+  "B_2": {
+   "arb": "[0.3671151163229652292230 +/- 2.99e-23]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.3671151164",
+   "double": 0.3671151164,
+   "note": "the certified constant B^ (CERT-U supersolution.Bhat); (K2) checked in propU.*"
+  }
+ },
+ "ufine": {
+  "Bfine_0": {
+   "arb": "[4.871629125206145425900e-6 +/- 9.66e-29]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.000004871629126",
+   "double": 4.871629126e-06,
+   "paper": "4.8722e-6",
+   "stored": "0.0000048721402",
+   "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+  },
+  "Bfine_1": {
+   "arb": "[0.0002626113794058020260924 +/- 1.28e-26]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.0002626113795",
+   "double": 0.0002626113795,
+   "paper": "2.6267e-4",
+   "stored": "0.00026266257",
+   "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+  },
+  "Bfine_2": {
+   "arb": "[0.02581914824596139883922 +/- 3.24e-24]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.02581914825",
+   "double": 0.02581914825,
+   "paper": "0.025848",
+   "stored": "0.025847157",
+   "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+  }
+ },
+ "K3": {
+  "late": {
+   "M0": {
+    "arb": "[4.894980514737181364630 +/- 3.32e-22]",
+    "bound": "lo",
+    "status": "PASS-COND",
+    "decimal": "4.894980514",
+    "double": 4.894980514,
+    "paper": "4.893",
+    "stored": "[4.8931432038437330408 +/- 7.30e-21]",
+    "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+   },
+   "M1": {
+    "arb": "[2.354817017508623508464 +/- 3.37e-23]",
+    "bound": "lo",
+    "status": "PASS-COND",
+    "decimal": "2.354817017",
+    "double": 2.354817017,
+    "paper": "2.353",
+    "stored": "[2.3532086796282491508 +/- 3.68e-20]"
+   },
+   "M0z": {
+    "arb": "[13.00958377391409207714 +/- 1.80e-21]",
+    "bound": "lo",
+    "status": "PASS-COND",
+    "decimal": "13.00958377",
+    "double": 13.00958377,
+    "paper": "12.99",
+    "stored": "[12.997423714075502979 +/- 3.94e-19]"
+   }
+  },
+  "present_min": {
+   "M0": {
+    "arb": "[2.225156556183152835000 +/- 2.72e-22]",
+    "bound": "lo",
+    "status": "PASS-COND",
+    "decimal": "2.225156556",
+    "double": 2.225156556,
+    "paper": "2.225",
+    "stored": "2.225136285230426"
+   },
+   "M1": {
+    "arb": "[2.772508205704934987864 +/- 2.89e-22]",
+    "bound": "lo",
+    "status": "PASS-COND",
+    "decimal": "2.772508205",
+    "double": 2.772508205,
+    "paper": "2.770",
+    "stored": "2.770321466561414"
+   },
+   "M0z": {
+    "arb": "[14.39230237385452256257 +/- 4.88e-21]",
+    "bound": "lo",
+    "status": "PASS-COND",
+    "decimal": "14.39230237",
+    "double": 14.39230237,
+    "paper": "14.37",
+    "stored": "14.379118354503643"
+   }
+  }
+ },
+ "M1z": {
+  "S1_2Bhat": {
+   "arb": "[0.2859238276568364278336 +/- 2.63e-23]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "0.2859238277",
+   "double": 0.2859238277,
+   "paper": "0.28593",
+   "stored": "0.2859238276568365"
+  },
+  "zoneIII": {
+   "arb": "[0.5078596043825292533745 +/- 3.07e-23]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.5078596044",
+   "double": 0.5078596044,
+   "paper": "0.50786",
+   "stored": "0.5078596043825294",
+   "note": "b1 (CERT-Z box_III_380, Lemma O) imported (UNVERIFIED)"
+  },
+  "core": {
+   "arb": "[0.5333162510685642768187 +/- 4.85e-23]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "0.5333162511",
+   "double": 0.5333162511,
+   "paper": "0.534"
+  }
+ },
+ "zone3": {
+  "tau_III": {
+   "arb": "[4.070766870475018511501 +/- 4.95e-22]",
+   "bound": "up",
+   "status": "PASS",
+   "decimal": "4.070766871",
+   "double": 4.070766871,
+   "paper": "4.0708",
+   "stored": "[4.0707668704750185115 +/- 5.07e-22]"
+  },
+  "ufine_K2": {
+   "arb": "[0.04695663472059738747509 +/- 4.62e-24]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.04695663473",
+   "double": 0.04695663473,
+   "paper": "0.046957",
+   "stored": "0.0469566347205974",
+   "note": "formula re-implemented from zone3.py l.150-207 (paper LU:475 quotes only the result); s0 = 0.08 is (H5) [hyp]; input B^fine"
+  },
+  "cone_slope_ufine": {
+   "arb": "[0.1015027538412137541759 +/- 9.06e-24]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.1015027539",
+   "double": 0.1015027539,
+   "stored": "0.10150275384121377",
+   "note": "formula re-implemented from zone3.py l.150-207 (paper LU:475 quotes only the result); s0 = 0.08 is (H5) [hyp]; input B^fine"
+  },
+  "cone_K2_ufine": {
+   "arb": "[0.04768417851433582833037 +/- 1.66e-24]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.04768417852",
+   "double": 0.04768417852,
+   "stored": "0.04768417851433584",
+   "note": "formula re-implemented from zone3.py l.150-207 (paper LU:475 quotes only the result); s0 = 0.08 is (H5) [hyp]; input B^fine"
+  },
+  "cone_K3_strip_ufine": {
+   "arb": "[0.05414522335442169769210 +/- 1.84e-24]",
+   "bound": "up",
+   "status": "PASS-COND",
+   "decimal": "0.05414522336",
+   "double": 0.05414522336,
+   "paper": "0.054146",
+   "stored": "0.054145223354421707",
+   "note": "formula re-implemented from zone3.py l.150-207 (paper LU:475 quotes only the result); s0 = 0.08 is (H5) [hyp]; input B^fine"
+  }
+ },
+ "numU_literals": {
+  "note": "6-significant-digit outward decimals of every input of the Prop. U sum (upper bounds); (K2) and U-fine re-checked with exactly these (rows U24, U25). Keys of imported tables (Ghat, K, footw, c33, c223, outer, C0, C1) are NOT certified by this verifier.",
+  "values": {
+   "sweep_Sigma_in_yc56": "5.06601",
+   "sweep_Sigma_E_yc56": "0.306218",
+   "sweep_Sigma_X_yc56": "2.99256",
+   "sweep_Sigma_rs2_yc56": "0.00428761",
+   "sweep_S_X_yc56": "1.52385",
+   "sweep_Sigma_in_yc60": "4.20060",
+   "sweep_Sigma_E_yc60": "0.238447",
+   "sweep_Sigma_X_yc60": "2.58330",
+   "sweep_Sigma_rs2_yc60": "0.00352091",
+   "sweep_S_X_yc60": "1.43786",
+   "sweep_Sigma_in_yc64": "3.48637",
+   "sweep_Sigma_E_yc64": "0.188099",
+   "sweep_Sigma_X_yc64": "2.22448",
+   "sweep_Sigma_rs2_yc64": "0.00289757",
+   "sweep_S_X_yc64": "1.33886",
+   "sweep_Sigma_in_yc70": "2.64677",
+   "sweep_Sigma_E_yc70": "0.134922",
+   "sweep_Sigma_X_yc70": "1.7726",
+   "sweep_Sigma_rs2_yc70": "0.00217661",
+   "sweep_S_X_yc70": "1.17832",
+   "sweep_Sigma_in_yc76": "2.02382",
+   "sweep_Sigma_E_yc76": "0.0993825",
+   "sweep_Sigma_X_yc76": "1.41127",
+   "sweep_Sigma_rs2_yc76": "0.00165052",
+   "sweep_S_X_yc76": "1.01677",
+   "sweep_Sigma_in_yc84": "1.43512",
+   "sweep_Sigma_E_yc84": "0.068667",
+   "sweep_Sigma_X_yc84": "1.04424",
+   "sweep_Sigma_rs2_yc84": "0.00116076",
+   "sweep_S_X_yc84": "0.817443",
+   "sweep_Sigma_in_yc92": "1.03602",
+   "sweep_Sigma_E_yc92": "0.0493469",
+   "sweep_Sigma_X_yc92": "0.778151",
+   "sweep_Sigma_rs2_yc92": "0.000833070",
+   "sweep_S_X_yc92": "0.647516",
+   "sweep_Sigma_in_yc100": "0.761728",
+   "sweep_Sigma_E_yc100": "0.0367419",
+   "sweep_Sigma_X_yc100": "0.585695",
+   "sweep_Sigma_rs2_yc100": "0.000609985",
+   "sweep_S_X_yc100": "0.509646",
+   "sweep_Sigma_in_yc110": "0.531684",
+   "sweep_Sigma_E_yc110": "0.0261782",
+   "sweep_Sigma_X_yc110": "0.417402",
+   "sweep_Sigma_rs2_yc110": "0.000424259",
+   "sweep_S_X_yc110": "0.377822",
+   "sweep_Sigma_in_yc120": "0.380771",
+   "sweep_Sigma_E_yc120": "0.0190171",
+   "sweep_Sigma_X_yc120": "0.303220",
+   "sweep_Sigma_rs2_yc120": "0.000303118",
+   "sweep_S_X_yc120": "0.281973",
+   "sweep_Sigma_in_yc130": "0.279100",
+   "sweep_Sigma_E_yc130": "0.0140781",
+   "sweep_Sigma_X_yc130": "0.22447",
+   "sweep_Sigma_rs2_yc130": "0.000221823",
+   "sweep_S_X_yc130": "0.212682",
+   "sweep_Sigma_in_yc140": "0.208872",
+   "sweep_Sigma_E_yc140": "0.0106097",
+   "sweep_Sigma_X_yc140": "0.169167",
+   "sweep_Sigma_rs2_yc140": "0.000165821",
+   "sweep_S_X_yc140": "0.162411",
+   "sweep_Sigma_in_yc150": "0.159238",
+   "sweep_Sigma_E_yc150": "0.00812915",
+   "sweep_Sigma_X_yc150": "0.129617",
+   "sweep_Sigma_rs2_yc150": "0.000126316",
+   "sweep_S_X_yc150": "0.125623",
+   "sweep_Sigma_in_yc159": "0.126519",
+   "sweep_Sigma_E_yc159": "0.00648043",
+   "sweep_Sigma_X_yc159": "0.103329",
+   "sweep_Sigma_rs2_yc159": "0.000100308",
+   "sweep_S_X_yc159": "0.100777",
+   "sweep_Sigma_in_yc16867o100": "0.100153",
+   "sweep_Sigma_E_yc16867o100": "0.00514389",
+   "sweep_Sigma_X_yc16867o100": "0.0820174",
+   "sweep_Sigma_rs2_yc16867o100": "0.0000793703",
+   "sweep_S_X_yc16867o100": "0.0804019",
+   "sweep_Sigma_in_yc185": "0.0694022",
+   "sweep_Sigma_E_yc185": "0.00357594",
+   "sweep_Sigma_X_yc185": "0.0570171",
+   "sweep_Sigma_rs2_yc185": "0.0000549736",
+   "sweep_S_X_yc185": "0.0562306",
+   "sweep_Sigma_in_yc200": "0.0508969",
+   "sweep_Sigma_E_yc200": "0.00262753",
+   "sweep_Sigma_X_yc200": "0.0418951",
+   "sweep_Sigma_rs2_yc200": "4.03033e-5",
+   "sweep_S_X_yc200": "0.0414677",
+   "sweep_Sigma_in_yc220": "0.0348155",
+   "sweep_Sigma_E_yc220": "0.00180038",
+   "sweep_Sigma_X_yc220": "0.0287063",
+   "sweep_Sigma_rs2_yc220": "0.0000275619",
+   "sweep_S_X_yc220": "0.0285038",
+   "L_max": "3.43119",
+   "R_ratio": "10.7868",
+   "D28phi28": "1.58762",
+   "deltaU_0": "5.67488E-13",
+   "deltaU_1": "5.95752E-13",
+   "deltaU_2": "6.25423e-13",
+   "CA_D": "2.24125",
+   "qD": "0.0185085",
+   "Delta_in_0": "2.26704e-12",
+   "Delta_in_1": "2.37995e-12",
+   "Delta_in_2": "2.49849E-12",
+   "C0_0": "0.00000113275",
+   "C0_1": "0.000166252",
+   "C1_0": "1.52256E-9",
+   "C1_1": "5.52574e-8",
+   "outer_0": "4.4992E-8",
+   "outer_1": "0.00000680096",
+   "outer_2": "0.0114811",
+   "c33": "108.020",
+   "c223": "7.32832",
+   "footw_0": "0",
+   "footw_1": "2.63605",
+   "footw_2": "2663.3",
+   "K_00": "8034.21",
+   "K_01": "724.882",
+   "K_10": "0.0815181",
+   "K_11": "6336.94",
+   "K_12": "545.582",
+   "K_13": "0.586998",
+   "K_20": "0.871852",
+   "K_21": "528.619",
+   "K_22": "23426.0",
+   "K_23": "555.618",
+   "Ghat_00": "51322.6",
+   "Ghat_10": "4.93794",
+   "Ghat_11": "33962.9",
+   "Ghat_20": "27.9831",
+   "Ghat_21": "458.526",
+   "Ghat_22": "348342",
+   "int_W_em2s": "1.27103",
+   "EA_0": "0.00000120031",
+   "EA_1": "0.000104414",
+   "EA_2": "0.0567884",
+   "Phi_0_yc56": "6.37292E-9",
+   "Phi_1_yc56": "1.41553e-8",
+   "Phi_2_yc56": "3.83429E-8",
+   "Phi_0_yc60": "5.67613E-9",
+   "Phi_1_yc60": "1.24555E-8",
+   "Phi_2_yc60": "3.35255e-8",
+   "Phi_0_yc64": "5.09831E-9",
+   "Phi_1_yc64": "1.10567e-8",
+   "Phi_2_yc64": "2.95753e-8",
+   "Phi_0_yc70": "4.3991E-9",
+   "Phi_1_yc70": "9.37981e-9",
+   "Phi_2_yc70": "2.48599E-8",
+   "Phi_0_yc76": "3.84842e-9",
+   "Phi_1_yc76": "8.07375e-9",
+   "Phi_2_yc76": "2.12061E-8",
+   "Phi_0_yc84": "3.27745e-9",
+   "Phi_1_yc84": "6.73628e-9",
+   "Phi_2_yc84": "1.74863e-8",
+   "Phi_0_yc92": "2.83824e-9",
+   "Phi_1_yc92": "5.72169e-9",
+   "Phi_2_yc92": "1.46835E-8",
+   "Phi_0_yc100": "2.49201e-9",
+   "Phi_1_yc100": "4.93256e-9",
+   "Phi_2_yc100": "1.25178e-8",
+   "Phi_0_yc110": "2.15220e-9",
+   "Phi_1_yc110": "4.16918e-9",
+   "Phi_2_yc110": "1.0438E-8",
+   "Phi_0_yc120": "1.88633E-9",
+   "Phi_1_yc120": "3.58116E-9",
+   "Phi_2_yc120": "8.84866e-9",
+   "Phi_0_yc130": "1.67365E-9",
+   "Phi_1_yc130": "3.11776e-9",
+   "Phi_2_yc130": "7.60605e-9",
+   "Phi_0_yc140": "1.50031e-9",
+   "Phi_1_yc140": "2.74549e-9",
+   "Phi_2_yc140": "6.6155E-9",
+   "Phi_0_yc150": "1.35679E-9",
+   "Phi_1_yc150": "2.44147e-9",
+   "Phi_2_yc150": "5.81268E-9",
+   "Phi_0_yc159": "1.24746e-9",
+   "Phi_1_yc159": "2.21283E-9",
+   "Phi_2_yc159": "5.21319E-9",
+   "Phi_0_yc16867o100": "1.14664e-9",
+   "Phi_1_yc16867o100": "2.0045E-9",
+   "Phi_2_yc16867o100": "4.67069e-9",
+   "Phi_0_yc185": "1.00666e-9",
+   "Phi_1_yc185": "1.71975e-9",
+   "Phi_2_yc185": "3.93603E-9",
+   "Phi_0_yc200": "9.03378E-10",
+   "Phi_1_yc200": "1.51352E-9",
+   "Phi_2_yc200": "3.40982e-9",
+   "Phi_0_yc220": "7.92936e-10",
+   "Phi_1_yc220": "1.29719E-9",
+   "Phi_2_yc220": "2.86438E-9",
+   "c2_c56_60": "1.6853",
+   "c3_c56_60": "11.4674",
+   "c2_c60_64": "1.61875",
+   "c3_c60_64": "12.4184",
+   "c2_c64_70": "1.534",
+   "c3_c64_70": "13.8321",
+   "c2_c70_76": "1.38519",
+   "c3_c70_76": "15.1614",
+   "c2_c76_84": "1.22472",
+   "c3_c76_84": "16.8138",
+   "c2_c84_92": "1.01384",
+   "c3_c84_92": "18.2366",
+   "c2_c92_100": "0.823195",
+   "c3_c92_100": "19.5119",
+   "c2_c100_110": "0.661099",
+   "c3_c100_110": "20.9667",
+   "c2_c110_120": "0.499698",
+   "c3_c110_120": "22.0634",
+   "c2_c120_130": "0.378272",
+   "c3_c120_130": "22.8669",
+   "c2_c130_140": "0.288286",
+   "c3_c130_140": "23.3974",
+   "c2_c140_150": "0.221814",
+   "c3_c140_150": "23.7551",
+   "c2_c150_159": "0.172525",
+   "c3_c150_159": "23.8797",
+   "c2_c159_16867o100": "0.138925",
+   "c3_c159_16867o100": "23.9315",
+   "c2_c16867o100_185": "0.111181",
+   "c3_c16867o100_185": "23.981",
+   "c2_c185_200": "0.0780425",
+   "c3_c185_200": "23.4029",
+   "c2_c200_220": "0.0576826",
+   "c3_c200_220": "22.7371",
+   "c2_c220_253": "0.0397281",
+   "c3_c220_253": "21.8525"
+  }
+ },
+ "rows": [
+  {
+   "id": "IN-CERT_U",
+   "name": "input s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/U_cert_v36_pass2.json",
+   "ref": "LU:47-49",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "645b3a80ac2fc042...",
+   "stored": "645b3a80ac2fc042...",
+   "note": ""
+  },
+  {
+   "id": "IN-U1G",
+   "name": "input s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u1_ghat.json",
+   "ref": "LU:47-49",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "6f9790f82927e7cd...",
+   "stored": "6f9790f82927e7cd...",
+   "note": ""
+  },
+  {
+   "id": "IN-U2K",
+   "name": "input s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u2_K.json",
+   "ref": "LU:47-49",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "d559a3e48bb1e236...",
+   "stored": "d559a3e48bb1e236...",
+   "note": ""
+  },
+  {
+   "id": "IN-U34",
+   "name": "input s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u34_primary.json",
+   "ref": "LU:47-49",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "a97046dc9eba8214...",
+   "stored": "a97046dc9eba8214...",
+   "note": ""
+  },
+  {
+   "id": "IN-CERT_Z",
+   "name": "input s1spec/writeup/lemmaU/bulk/fix13_v37chain/t5_zone3/out/zone3_interface.json",
+   "ref": "LU:47-49",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "9fcafb6bcbe8da97...",
+   "stored": "9fcafb6bcbe8da97...",
+   "note": ""
+  },
+  {
+   "id": "IN-A_INT",
+   "name": "input s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json",
+   "ref": "LU:47-49",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "c48791b2eb78ff7b...",
+   "stored": "c48791b2eb78ff7b...",
+   "note": ""
+  },
+  {
+   "id": "IN-PAPER",
+   "name": "input s1spec/writeup/lemmaU/bulk/fix27_texts_v44/lemmaU_v44.tex",
+   "ref": "-",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "5535e826f3bd31f6...",
+   "stored": "unpinned (read only)",
+   "note": ""
+  },
+  {
+   "id": "IN-V32",
+   "name": "input archive/s1spec/writeup/step3_proof_v32/step3_proof_v32.tex",
+   "ref": "-",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "c35f79c6610df0ba...",
+   "stored": "unpinned (read only)",
+   "note": ""
+  },
+  {
+   "id": "U01",
+   "name": "w_min = min_[0,l1] W = W(0) >= 0.73492",
+   "ref": "LU:93",
+   "cls": "a (Lean WU_ge_wmin)",
+   "status": "PASS",
+   "mine": "0.73492159",
+   "stored": "[0.73492159622070925536 +/- 2.94e-21] / paper 0.73492",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); min at the ends by log-concavity [P]; Lean: LemmaU/Weight.lean WU_ge_wmin"
+  },
+  {
+   "id": "U01b",
+   "name": "stored double of launch.wmin is <= true w_min (direction of rounding)",
+   "ref": "CERT-U launch.wmin.double",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.73492159",
+   "stored": "0.7349215962207092",
+   "note": "assemble_U.py divides by this double; it must be a lower bound"
+  },
+  {
+   "id": "U02",
+   "name": "c_dU = 1.3056(bbeta + D_L a1 + p abar a1)/(p(1/4-abar)) <= 1.46343e-8",
+   "ref": "LU:80",
+   "cls": "a (Lean cdU_le)",
+   "status": "PASS",
+   "mine": "1.4634274e-8",
+   "stored": "[1.4634273777631559975e-8 +/- 4.34e-28] / paper 1.46343e-8",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); inputs abar, bbeta (D1, (U6)) and alpha_1 (H1) are hypotheses"
+  },
+  {
+   "id": "U03a",
+   "name": "D(28) = 1 + g/28^4",
+   "ref": "LU:94; tab:cert",
+   "cls": "b",
+   "status": "PASS",
+   "mine": "1.5875596",
+   "stored": "[1.5875595455018742191 +/- 2.47e-20] / paper 1.5876",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U03b",
+   "name": "D(56)",
+   "ref": "tab:cert",
+   "cls": "b",
+   "status": "PASS",
+   "mine": "1.0367225",
+   "stored": "[1.0367224715938671387 +/- 7.80e-21] / paper 1.0368",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U03c",
+   "name": "theta(28) = g/(28^4+g) <= 0.37011 <= 3/5",
+   "ref": "(U2)",
+   "cls": "b",
+   "status": "PASS",
+   "mine": "0.37010237",
+   "stored": "[0.37010236697366169196 +/- 3.66e-22] / paper 0.37011",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U03d",
+   "name": "phi(28) = exp(K_b/28)",
+   "ref": "LU:94",
+   "cls": "b",
+   "status": "PASS",
+   "mine": "1.0000358",
+   "stored": "[1.0000357149234769801 +/- 4.56e-20] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U04.0",
+   "name": "c'_0 = sup_{0<U<=0.1} |(D-4)^0(D-2)(D-3)Phi|/U",
+   "ref": "v32 l.245; LU:275",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.051948027",
+   "stored": "None / paper 0.0520",
+   "note": "Phi from step3_proof_v32.tex l.241 (|U| <= 0.1 covers U_max = 0.09)"
+  },
+  {
+   "id": "U04.1",
+   "name": "c'_1 = sup_{0<U<=0.1} |(D-4)^1(D-2)(D-3)Phi|/U",
+   "ref": "v32 l.245; LU:275",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.14450159",
+   "stored": "None / paper 0.1446",
+   "note": "Phi from step3_proof_v32.tex l.241 (|U| <= 0.1 covers U_max = 0.09)"
+  },
+  {
+   "id": "U04.2",
+   "name": "c'_2 = sup_{0<U<=0.1} |(D-4)^2(D-2)(D-3)Phi|/U",
+   "ref": "v32 l.245; LU:275",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.43198154",
+   "stored": "None / paper 0.4324",
+   "note": "Phi from step3_proof_v32.tex l.241 (|U| <= 0.1 covers U_max = 0.09)"
+  },
+  {
+   "id": "U04.3",
+   "name": "c'_3 = sup_{0<U<=0.1} |(D-4)^3(D-2)(D-3)Phi|/U",
+   "ref": "v32 l.245; LU:275",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.2795134",
+   "stored": "None / paper 1.2807",
+   "note": "Phi from step3_proof_v32.tex l.241 (|U| <= 0.1 covers U_max = 0.09)"
+  },
+  {
+   "id": "U05",
+   "name": "int_R W(s) e^{-2s} ds <= 1.28799",
+   "ref": "LU:Step 9",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.2710233",
+   "stored": "[1.2879907413982577589 +/- 4.61e-20] / paper 1.28799",
+   "note": ""
+  },
+  {
+   "id": "U06.0",
+   "name": "forcing Phi_0 (late centre, y_c = 56)",
+   "ref": "Prop. U; LU:Step 9",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "6.3729030e-9",
+   "stored": "[6.3862260018640126122e-9 +/- 3.95e-29] / paper 6.387e-9",
+   "note": "c'_j as verified in U04"
+  },
+  {
+   "id": "U06.1",
+   "name": "forcing Phi_1 (late centre, y_c = 56)",
+   "ref": "Prop. U; LU:Step 9",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.4155262E-8",
+   "stored": "[1.4168584043656751229e-8 +/- 3.27e-28] / paper 1.4169e-8",
+   "note": "c'_j as verified in U04"
+  },
+  {
+   "id": "U06.2",
+   "name": "forcing Phi_2 (late centre, y_c = 56)",
+   "ref": "Prop. U; LU:Step 9",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "3.8342763e-8",
+   "stored": "[3.8356085603353837342e-8 +/- 1.43e-28] / paper 3.8357e-8",
+   "note": "c'_j as verified in U04"
+  },
+  {
+   "id": "U07a",
+   "name": "L_max = sup |Xi'/Xi| on the inner ramp <= 3.5352",
+   "ref": "LU:Step 4",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "3.4311853",
+   "stored": "[3.5351472183206853472 +/- 3.71e-20] / paper 3.5352",
+   "note": "L = -4 + W'/W - 4 theta - K_b/y < 0; W'/W decreasing in sigma [P]"
+  },
+  {
+   "id": "U07b",
+   "name": "R = sup Xi/inf Xi on [ln28,ln56] <= exp(L_max ln2) <= 11.593",
+   "ref": "LU:Step 4",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "10.786727",
+   "stored": "[11.592720143199666533 +/- 1.88e-20] / paper 11.593",
+   "note": ""
+  },
+  {
+   "id": "U07c",
+   "name": "C_eta = sup_ramp |L eta eta' + eta'^2 + eta eta''| <= 13.376",
+   "ref": "LU:Step 5",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "13.193208",
+   "stored": "[13.375091759195219865 +/- 1.36e-19] / paper 13.376",
+   "note": ""
+  },
+  {
+   "id": "U08a",
+   "name": "C_A^D = sup_[28,350] W(ln(y/56)) D phi y/28 <= 2.2429",
+   "ref": "LU:155",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "2.2412440",
+   "stored": "[2.2428362733230467504 +/- 1.26e-20] / paper 2.2429",
+   "note": ""
+  },
+  {
+   "id": "U08b",
+   "name": "q = sum_i W(sigma_0 + i l1)/w_min",
+   "ref": "LU:155",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.018507915",
+   "stored": "[0.018507914841407871522 +/- 2.64e-22] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08c",
+   "name": "q^D = D(350)phi(350) q <= 0.018509",
+   "ref": "LU:155",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.018508414",
+   "stored": "[0.018508413142115980405 +/- 2.92e-22] / paper 0.018509",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08d.0",
+   "name": "Delta^in_0 = p^{2j} c_dU^2 int W(s-ln56) D phi e^{2ps}",
+   "ref": "LU:155",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "2.2670379E-12",
+   "stored": "[2.2701927117816423126e-12 +/- 1.51e-32] / paper 2.271e-12",
+   "note": ""
+  },
+  {
+   "id": "U08d.1",
+   "name": "Delta^in_1 = p^{2j} c_dU^2 int W(s-ln56) D phi e^{2ps}",
+   "ref": "LU:155",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "2.3799481E-12",
+   "stored": "[2.3832600230227608930e-12 +/- 2.61e-32] / paper 2.384e-12",
+   "note": ""
+  },
+  {
+   "id": "U08d.2",
+   "name": "Delta^in_2 = p^{2j} c_dU^2 int W(s-ln56) D phi e^{2ps}",
+   "ref": "LU:155",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "2.4984818E-12",
+   "stored": "[2.5019586697910131829e-12 +/- 4.50e-32] / paper 2.502e-12",
+   "note": ""
+  },
+  {
+   "id": "U08e.c56_60",
+   "name": "c_2 on y_c-cell [56,60] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.6852907",
+   "stored": "[1.6858499120923132952 +/- 4.06e-20] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c56_60",
+   "name": "c_3 on y_c-cell [56,60]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "11.467399",
+   "stored": "[11.467398584825421928 +/- 1.98e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c60_64",
+   "name": "c_2 on y_c-cell [60,64] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.6187437",
+   "stored": "[1.6191806673863501532 +/- 9.27e-21] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c60_64",
+   "name": "c_3 on y_c-cell [60,64]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "12.418312",
+   "stored": "[12.418311206832208430 +/- 2.88e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c64_70",
+   "name": "c_2 on y_c-cell [64,70] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.5339923",
+   "stored": "[1.5343379416488164729 +/- 2.96e-21] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c64_70",
+   "name": "c_3 on y_c-cell [64,70]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "13.832069",
+   "stored": "[13.832068941446921897 +/- 1.44e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c70_76",
+   "name": "c_2 on y_c-cell [70,76] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.3851888",
+   "stored": "[1.3854387048021575887 +/- 4.14e-20] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c70_76",
+   "name": "c_3 on y_c-cell [70,76]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "15.161331",
+   "stored": "[15.161330372342994605 +/- 1.73e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c76_84",
+   "name": "c_2 on y_c-cell [76,84] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.2247196",
+   "stored": "[1.2249063235415956159 +/- 2.31e-20] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c76_84",
+   "name": "c_3 on y_c-cell [76,84]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "16.813725",
+   "stored": "[16.813724806003381091 +/- 2.06e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c84_92",
+   "name": "c_2 on y_c-cell [84,92] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.0138329",
+   "stored": "[1.0139653478667826034 +/- 3.45e-20] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c84_92",
+   "name": "c_3 on y_c-cell [84,92]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "18.236521",
+   "stored": "[18.236520086385843517 +/- 3.65e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c92_100",
+   "name": "c_2 on y_c-cell [92,100] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.82319493",
+   "stored": "[0.82329280830285273612 +/- 1.92e-21] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c92_100",
+   "name": "c_3 on y_c-cell [92,100]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "19.511876",
+   "stored": "[19.511875916381894863 +/- 4.98e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c100_110",
+   "name": "c_2 on y_c-cell [100,110] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.66109821",
+   "stored": "[0.66117251675193222522 +/- 4.09e-21] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c100_110",
+   "name": "c_3 on y_c-cell [100,110]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "20.96664",
+   "stored": "[20.966639479013439318 +/- 2.41e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c110_120",
+   "name": "c_2 on y_c-cell [110,120] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.49969790",
+   "stored": "[0.49975194032367439043 +/- 1.75e-21] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c110_120",
+   "name": "c_3 on y_c-cell [110,120]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "22.063358",
+   "stored": "[22.063357527255203238 +/- 4.44e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c120_130",
+   "name": "c_2 on y_c-cell [120,130] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.37827120",
+   "stored": "[0.37831131045754025950 +/- 2.26e-21] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c120_130",
+   "name": "c_3 on y_c-cell [120,130]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "22.866829",
+   "stored": "[22.866828540493239661 +/- 4.06e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c130_140",
+   "name": "c_2 on y_c-cell [130,140] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.28828580",
+   "stored": "[0.28831605528107848516 +/- 1.94e-21] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c130_140",
+   "name": "c_3 on y_c-cell [130,140]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "23.397372",
+   "stored": "[23.397371176330582599 +/- 4.30e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c140_150",
+   "name": "c_2 on y_c-cell [140,150] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.22181346",
+   "stored": "[0.22183661078814874460 +/- 2.71e-21] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c140_150",
+   "name": "c_3 on y_c-cell [140,150]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "23.755077",
+   "stored": "[23.755076196543651816 +/- 2.54e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c150_159",
+   "name": "c_2 on y_c-cell [150,159] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.17252454",
+   "stored": "[0.17254249087925437457 +/- 4.53e-21] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c150_159",
+   "name": "c_3 on y_c-cell [150,159]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "23.879640",
+   "stored": "[23.879639654150368514 +/- 2.52e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c159_16867o100",
+   "name": "c_2 on y_c-cell [159,16867/100] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.13892412",
+   "stored": "[0.13893854919052021385 +/- 4.30e-21] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c159_16867o100",
+   "name": "c_3 on y_c-cell [159,16867/100]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "23.931496",
+   "stored": "[23.931495058242116444 +/- 3.77e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c16867o100_185",
+   "name": "c_2 on y_c-cell [16867/100,185] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.11118028",
+   "stored": "[0.11119181002053127341 +/- 4.82e-21] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c16867o100_185",
+   "name": "c_3 on y_c-cell [16867/100,185]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "23.980912",
+   "stored": "[23.980911628502588769 +/- 2.01e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c185_200",
+   "name": "c_2 on y_c-cell [185,200] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.078042462",
+   "stored": "[0.078050554117034063862 +/- 9.23e-23] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c185_200",
+   "name": "c_3 on y_c-cell [185,200]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "23.402832",
+   "stored": "[23.402831236990273357 +/- 1.88e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c200_220",
+   "name": "c_2 on y_c-cell [200,220] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.0576826",
+   "stored": "[0.057688578516005960478 +/- 4.59e-23] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c200_220",
+   "name": "c_3 on y_c-cell [200,220]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "22.737031",
+   "stored": "[22.737030831189940478 +/- 1.86e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U08e.c220_253",
+   "name": "c_2 on y_c-cell [220,253] (value at left end)",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.039728056",
+   "stored": "[0.039732172418621470303 +/- 3.11e-22] / paper None",
+   "note": "sup over the cell at its left end [P]"
+  },
+  {
+   "id": "U08f.c220_253",
+   "name": "c_3 on y_c-cell [220,253]",
+   "ref": "LU:146",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "21.852499",
+   "stored": "[21.852498235591884151 +/- 1.48e-19] / paper None",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U09.56.Sigma_in",
+   "name": "Sigma_in at y_c = 56",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "5.0660048",
+   "stored": "5.0891837 / paper 5.0892",
+   "note": ""
+  },
+  {
+   "id": "U09.56.Sigma_E",
+   "name": "Sigma_E at y_c = 56",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.30621783",
+   "stored": "0.30845771 / paper 0.30846",
+   "note": ""
+  },
+  {
+   "id": "U09.56.S_X",
+   "name": "S_X at y_c = 56",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.5238467",
+   "stored": "1.5242227 / paper 1.5243",
+   "note": ""
+  },
+  {
+   "id": "U09.56.Sigma_X",
+   "name": "Sigma_X at y_c = 56",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "2.9925533",
+   "stored": "3.00802 / paper 3.0081",
+   "note": ""
+  },
+  {
+   "id": "U09.56.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 56",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.0042876076",
+   "stored": "0.0043349189 / paper 4.3350e-3",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.60.Sigma_in",
+   "name": "Sigma_in at y_c = 60",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "4.2005971",
+   "stored": "4.2226967 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.60.Sigma_E",
+   "name": "Sigma_E at y_c = 60",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.23844614",
+   "stored": "0.24032651 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.60.S_X",
+   "name": "S_X at y_c = 60",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.4378573",
+   "stored": "1.4382121 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.60.Sigma_X",
+   "name": "Sigma_X at y_c = 60",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "2.5832987",
+   "stored": "2.5978797 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.60.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 60",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.0035209031",
+   "stored": "0.0035617381 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.64.Sigma_in",
+   "name": "Sigma_in at y_c = 64",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "3.4863628",
+   "stored": "3.5069208 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.64.Sigma_E",
+   "name": "Sigma_E at y_c = 64",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.18809898",
+   "stored": "0.18967856 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.64.S_X",
+   "name": "S_X at y_c = 64",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.3388541",
+   "stored": "1.3391845 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.64.Sigma_X",
+   "name": "Sigma_X at y_c = 64",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "2.2244732",
+   "stored": "2.2380410 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.64.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 64",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.0028975651",
+   "stored": "0.0029326926 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.70.Sigma_in",
+   "name": "Sigma_in at y_c = 70",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "2.6467678",
+   "stored": "2.6646273 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.70.Sigma_E",
+   "name": "Sigma_E at y_c = 70",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.13492119",
+   "stored": "0.13614285 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.70.S_X",
+   "name": "S_X at y_c = 70",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.1783112",
+   "stored": "1.1786019 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.70.Sigma_X",
+   "name": "Sigma_X at y_c = 70",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.7725902",
+   "stored": "1.7845227 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.70.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 70",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.0021766049",
+   "stored": "0.0022045364 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.76.Sigma_in",
+   "name": "Sigma_in at y_c = 76",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "2.0238118",
+   "stored": "2.0389342 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.76.Sigma_E",
+   "name": "Sigma_E at y_c = 76",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.099382474",
+   "stored": "0.10033427 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.76.S_X",
+   "name": "S_X at y_c = 76",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.0167627",
+   "stored": "1.0170136 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.76.Sigma_X",
+   "name": "Sigma_X at y_c = 76",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.4112666",
+   "stored": "1.4215586 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.76.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 76",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.0016505104",
+   "stored": "0.0016726957 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.84.Sigma_in",
+   "name": "Sigma_in at y_c = 84",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.4351108",
+   "stored": "1.4469526 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.84.Sigma_E",
+   "name": "Sigma_E at y_c = 84",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.06866692",
+   "stored": "0.069359295 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.84.S_X",
+   "name": "S_X at y_c = 84",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.81744249",
+   "stored": "0.81764419 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.84.Sigma_X",
+   "name": "Sigma_X at y_c = 84",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.0442316",
+   "stored": "1.0525033 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.84.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 84",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.001160758",
+   "stored": "0.0011771264 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.92.Sigma_in",
+   "name": "Sigma_in at y_c = 92",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "1.0360116",
+   "stored": "1.0451757 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.92.Sigma_E",
+   "name": "Sigma_E at y_c = 92",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.049346892",
+   "stored": "0.049859682 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.92.S_X",
+   "name": "S_X at y_c = 92",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.64751515",
+   "stored": "0.64767492 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.92.Sigma_X",
+   "name": "Sigma_X at y_c = 92",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.77815083",
+   "stored": "0.78470214 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.92.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 92",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.00083306965",
+   "stored": "0.00084523893 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.100.Sigma_in",
+   "name": "Sigma_in at y_c = 100",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.76172725",
+   "stored": "0.76880412 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.100.Sigma_E",
+   "name": "Sigma_E at y_c = 100",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.036741886",
+   "stored": "0.037129951 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.100.S_X",
+   "name": "S_X at y_c = 100",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.50964525",
+   "stored": "0.50977100 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.100.Sigma_X",
+   "name": "Sigma_X at y_c = 100",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.58569495",
+   "stored": "0.59085108 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.100.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 100",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.00060998458",
+   "stored": "0.00061912785 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.110.Sigma_in",
+   "name": "Sigma_in at y_c = 110",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.53168358",
+   "stored": "0.53683654 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.110.Sigma_E",
+   "name": "Sigma_E at y_c = 110",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.026178149",
+   "stored": "0.0264637 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.110.S_X",
+   "name": "S_X at y_c = 110",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.37782156",
+   "stored": "0.37791479 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.110.Sigma_X",
+   "name": "Sigma_X at y_c = 110",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.41740128",
+   "stored": "0.42122370 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.110.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 110",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.00042425885",
+   "stored": "0.00043076404 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.120.Sigma_in",
+   "name": "Sigma_in at y_c = 120",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.38077035",
+   "stored": "0.38456617 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.120.Sigma_E",
+   "name": "Sigma_E at y_c = 120",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.019017029",
+   "stored": "0.019229239 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.120.S_X",
+   "name": "S_X at y_c = 120",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.28197247",
+   "stored": "0.28204204 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.120.Sigma_X",
+   "name": "Sigma_X at y_c = 120",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.30321976",
+   "stored": "0.30607252 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.120.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 120",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.00030311791",
+   "stored": "0.00030783827 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.130.Sigma_in",
+   "name": "Sigma_in at y_c = 130",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.27909956",
+   "stored": "0.28193696 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.130.Sigma_E",
+   "name": "Sigma_E at y_c = 130",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.014078039",
+   "stored": "0.014237644 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.130.S_X",
+   "name": "S_X at y_c = 130",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.21268171",
+   "stored": "0.21273419 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.130.Sigma_X",
+   "name": "Sigma_X at y_c = 130",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.22446932",
+   "stored": "0.22662111 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.130.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 130",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.00022182296",
+   "stored": "0.00022531483 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.140.Sigma_in",
+   "name": "Sigma_in at y_c = 140",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.20887167",
+   "stored": "0.21102353 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.140.Sigma_E",
+   "name": "Sigma_E at y_c = 140",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.010609614",
+   "stored": "0.010731251 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.140.S_X",
+   "name": "S_X at y_c = 140",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.16241049",
+   "stored": "0.16245056 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.140.Sigma_X",
+   "name": "Sigma_X at y_c = 140",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.16916652",
+   "stored": "0.17080972 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.140.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 140",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.00016582071",
+   "stored": "0.00016845043 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.150.Sigma_in",
+   "name": "Sigma_in at y_c = 150",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.15923750",
+   "stored": "0.16089398 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.150.Sigma_E",
+   "name": "Sigma_E at y_c = 150",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.0081291472",
+   "stored": "0.0082230987 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.150.S_X",
+   "name": "S_X at y_c = 150",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.12562203",
+   "stored": "0.12565303 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.150.Sigma_X",
+   "name": "Sigma_X at y_c = 150",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.12961636",
+   "stored": "0.13088738 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.150.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 150",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.00012631572",
+   "stored": "0.00012833012 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.159.Sigma_in",
+   "name": "Sigma_in at y_c = 159",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.12651804",
+   "stored": "0.12784293 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.159.Sigma_E",
+   "name": "Sigma_E at y_c = 159",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.0064804272",
+   "stored": "0.0065557268 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.159.S_X",
+   "name": "S_X at y_c = 159",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.10077643",
+   "stored": "0.10080129 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.159.Sigma_X",
+   "name": "Sigma_X at y_c = 159",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.10332811",
+   "stored": "0.10434775 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.159.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 159",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.00010030777",
+   "stored": "0.00010191318 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.16867o100.Sigma_in",
+   "name": "Sigma_in at y_c = 16867/100",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.10015224",
+   "stored": "0.10120672 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.16867o100.Sigma_E",
+   "name": "Sigma_E at y_c = 16867/100",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.0051438839",
+   "stored": "0.0052039146 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.16867o100.S_X",
+   "name": "S_X at y_c = 16867/100",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.080401878",
+   "stored": "0.080421717 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.16867o100.Sigma_X",
+   "name": "Sigma_X at y_c = 16867/100",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.082017399",
+   "stored": "0.082830904 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.16867o100.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 16867/100",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "7.9370214e-5",
+   "stored": "8.0644101e-5 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.185.Sigma_in",
+   "name": "Sigma_in at y_c = 185",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.069402193",
+   "stored": "0.070137505 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.185.Sigma_E",
+   "name": "Sigma_E at y_c = 185",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.0035759385",
+   "stored": "0.0036178852 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.185.S_X",
+   "name": "S_X at y_c = 185",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.056230579",
+   "stored": "0.056244453 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.185.Sigma_X",
+   "name": "Sigma_X at y_c = 185",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.057017067",
+   "stored": "0.057586015 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.185.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 185",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "5.4973506e-5",
+   "stored": "0.00005585874 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.200.Sigma_in",
+   "name": "Sigma_in at y_c = 200",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.050896840",
+   "stored": "0.051438091 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.200.Sigma_E",
+   "name": "Sigma_E at y_c = 200",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.0026275291",
+   "stored": "0.0026584466 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.200.S_X",
+   "name": "S_X at y_c = 200",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.041467613",
+   "stored": "0.041477845 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.200.Sigma_X",
+   "name": "Sigma_X at y_c = 200",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.041895016",
+   "stored": "0.042314594 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.200.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 200",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "4.0303275e-5",
+   "stored": "0.000040953561 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U09.220.Sigma_in",
+   "name": "Sigma_in at y_c = 220",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.034815498",
+   "stored": "0.035186882 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.220.Sigma_E",
+   "name": "Sigma_E at y_c = 220",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.0018003718",
+   "stored": "0.0018216139 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.220.S_X",
+   "name": "S_X at y_c = 220",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.028503746",
+   "stored": "0.028510779 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.220.Sigma_X",
+   "name": "Sigma_X at y_c = 220",
+   "ref": "LU:204-210",
+   "cls": "c",
+   "status": "PASS",
+   "mine": "0.028706287",
+   "stored": "0.028994696 / paper None",
+   "note": ""
+  },
+  {
+   "id": "U09.220.Sigma_rs2",
+   "name": "Sigma_rs2 at y_c = 220",
+   "ref": "LU:204-210",
+   "cls": "c (uses imported G22)",
+   "status": "PASS-COND",
+   "mine": "0.000027561844",
+   "stored": "0.000028007305 / paper None",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U10a",
+   "name": "(R2) margin (1-4abar)56^4/(G22 e^{K_b/28}) >= 28.231",
+   "ref": "(U2)",
+   "cls": "b | Ghat",
+   "status": "PASS-COND",
+   "mine": "28.231347",
+   "stored": "[28.231347709150800913 +/- 5.44e-20] / paper 28.231",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U10b",
+   "name": "(R2) (1-4abar) g >= G22 (1 + g 56^-4) e^{K_b/28}",
+   "ref": "(U2)",
+   "cls": "b | Ghat",
+   "status": "PASS-COND",
+   "mine": "",
+   "stored": "",
+   "note": "Ghat_22 imported (UNVERIFIED)"
+  },
+  {
+   "id": "U10c.0",
+   "name": "(R<2) margin level 0 >= 4.432",
+   "ref": "(U2)",
+   "cls": "b | Ghat",
+   "status": "PASS-COND",
+   "mine": "4.4323105",
+   "stored": "[4.4323105752904992427 +/- 2.19e-20] / paper 4.432",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); Ghat imported (UNVERIFIED)"
+  },
+  {
+   "id": "U10c.1",
+   "name": "(R<2) margin level 1 >= 6.697",
+   "ref": "(U2)",
+   "cls": "b | Ghat",
+   "status": "PASS-COND",
+   "mine": "6.6978259",
+   "stored": "[6.6978259009660321461 +/- 1.21e-20] / paper 6.697",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); Ghat imported (UNVERIFIED)"
+  },
+  {
+   "id": "U11",
+   "name": "b-absorber c^- K_b >= 2 bbar (C_2 + K_b/28): factor >= 71",
+   "ref": "LU:122",
+   "cls": "b | Gamma_1",
+   "status": "PASS-COND",
+   "mine": "73.000326",
+   "stored": "None / paper 71",
+   "note": "Gamma_1(Theta) imported (UNVERIFIED)"
+  },
+  {
+   "id": "U12.1",
+   "name": "Gamma_1(Theta phi) by Leibniz from Gamma(Theta)",
+   "ref": "LU:139",
+   "cls": "b | Gamma(Theta)",
+   "status": "PASS-COND",
+   "mine": "4.0000358",
+   "stored": "[4.0000357142857142857 +/- 1.49e-20] / paper 4.0000358",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); Gamma_m(Theta) imported (UNVERIFIED: 2-D sup over (s, sigma) not recomputed)"
+  },
+  {
+   "id": "U12.2",
+   "name": "Gamma_2(Theta phi) by Leibniz from Gamma(Theta)",
+   "ref": "LU:139",
+   "cls": "b | Gamma(Theta)",
+   "status": "PASS-COND",
+   "mine": "16.000322",
+   "stored": "[16.000321429846938776 +/- 1.01e-19] / paper 16.000322",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); Gamma_m(Theta) imported (UNVERIFIED: 2-D sup over (s, sigma) not recomputed)"
+  },
+  {
+   "id": "U12.3",
+   "name": "Gamma_3(Theta phi) by Leibniz from Gamma(Theta)",
+   "ref": "LU:139",
+   "cls": "b | Gamma(Theta)",
+   "status": "PASS-COND",
+   "mine": "64.002179",
+   "stored": "[64.002178590561270062 +/- 1.89e-19] / paper 64.00218",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); Gamma_m(Theta) imported (UNVERIFIED: 2-D sup over (s, sigma) not recomputed)"
+  },
+  {
+   "id": "U13.0",
+   "name": "Lemma N: Nbar^2_0 at beta = 2, B^",
+   "ref": "LU:67,72",
+   "cls": "b | n_III",
+   "status": "PASS-COND",
+   "mine": "0.071470378",
+   "stored": "[0.071470377045385745542 +/- 9.86e-23] / paper 0.071471",
+   "note": "n_III (CERT-Z, zone III, Lemma O) imported (UNVERIFIED)"
+  },
+  {
+   "id": "U13.1",
+   "name": "Lemma N: Nbar^2_1 at beta = 2, B^",
+   "ref": "LU:67,72",
+   "cls": "b | n_III",
+   "status": "PASS-COND",
+   "mine": "0.33010951",
+   "stored": "[0.33010950945996508613 +/- 2.13e-21] / paper 0.33011",
+   "note": "n_III (CERT-Z, zone III, Lemma O) imported (UNVERIFIED)"
+  },
+  {
+   "id": "U13.2",
+   "name": "Lemma N: Nbar^2_2 at beta = 2, B^",
+   "ref": "LU:67,72",
+   "cls": "b | n_III",
+   "status": "PASS-COND",
+   "mine": "5.0425573",
+   "stored": "[5.0425572628186599205 +/- 1.69e-21] / paper 5.0426",
+   "note": "n_III (CERT-Z, zone III, Lemma O) imported (UNVERIFIED)"
+  },
+  {
+   "id": "U13.4",
+   "name": "Nbar^2 <= 4 x N2_ref (domination of SA_4)",
+   "ref": "LU:72",
+   "cls": "b",
+   "status": "PASS-COND",
+   "mine": "['0.1787', '0.4127', '0.2522']",
+   "stored": "",
+   "note": "ratios Nbar^2/(4 N2_ref)"
+  },
+  {
+   "id": "U14.0",
+   "name": "(K1) A_0(2) <= E^_0 by rule (R-sup)",
+   "ref": "LU:113,117,127",
+   "cls": "b | (A)-interface",
+   "status": "PASS-COND",
+   "mine": "0.0000012003046",
+   "stored": "0.0000012003046 / paper 1.2004e-6",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); A-interface keys A0_Rsup, Fg, kappa_o, gp, EA0, Ghat_core imported (Lemma S(A) chain, UNVERIFIED here)"
+  },
+  {
+   "id": "U14.1",
+   "name": "(K1) A_1(2) <= E^_1 by rule (R-sup)",
+   "ref": "LU:113,117,127",
+   "cls": "b | (A)-interface",
+   "status": "PASS-COND",
+   "mine": "0.00010441307",
+   "stored": "0.00010441307 / paper 1.0442e-4",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); A-interface keys A0_Rsup, Fg, kappa_o, gp, EA0, Ghat_core imported (Lemma S(A) chain, UNVERIFIED here)"
+  },
+  {
+   "id": "U14.2",
+   "name": "(K1) A_2(2) <= E^_2 by rule (R-sup)",
+   "ref": "LU:113,117,127",
+   "cls": "b | (A)-interface",
+   "status": "PASS-COND",
+   "mine": "0.056788303",
+   "stored": "0.056788303 / paper 0.056789",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); A-interface keys A0_Rsup, Fg, kappa_o, gp, EA0, Ghat_core imported (Lemma S(A) chain, UNVERIFIED here)"
+  },
+  {
+   "id": "U15a.0",
+   "name": "C0_0 = (E^_k + Dsrc_k)/(r_k a_c)",
+   "ref": "LU:187",
+   "cls": "b | (A)",
+   "status": "PASS-COND",
+   "mine": "1.1327430e-6",
+   "stored": "[1.1327429583700525068e-6 +/- 1.76e-26] / paper 1.1328e-6",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); Dsrc, r, a_c imported"
+  },
+  {
+   "id": "U15b.0",
+   "name": "C1_0 = C1^0 + sum kappa^o Nbar^2/(r a_c)",
+   "ref": "LU:193",
+   "cls": "b | (A)",
+   "status": "PASS-COND",
+   "mine": "1.5225529e-9",
+   "stored": "[1.5225528541663529883e-9 +/- 9.95e-30] / paper 1.5226e-9",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); C1_0, kappa^o imported"
+  },
+  {
+   "id": "U15a.1",
+   "name": "C0_1 = (E^_k + Dsrc_k)/(r_k a_c)",
+   "ref": "LU:187",
+   "cls": "b | (A)",
+   "status": "PASS-COND",
+   "mine": "0.00016625123",
+   "stored": "[0.00016625122230276441367 +/- 7.35e-25] / paper 1.6626e-4",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); Dsrc, r, a_c imported"
+  },
+  {
+   "id": "U15b.1",
+   "name": "C1_1 = C1^0 + sum kappa^o Nbar^2/(r a_c)",
+   "ref": "LU:193",
+   "cls": "b | (A)",
+   "status": "PASS-COND",
+   "mine": "5.5257381e-8",
+   "stored": "[5.5257380823664089906e-8 +/- 3.47e-28] / paper 5.5258e-8",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.); C1_0, kappa^o imported"
+  },
+  {
+   "id": "U16.0",
+   "name": "Delta^{R,b}_0 = 8 bbar sup|chi'|/(r_chi(1-4abar)) sup(D phi) N_j^2",
+   "ref": "LU:129",
+   "cls": "b | N^2",
+   "status": "PASS-COND",
+   "mine": "2.5916635e-12",
+   "stored": "[2.5918145320851177205e-12 +/- 1.40e-32] / paper 2.60e-12",
+   "note": "N_j^2 (CERT-Z) imported (UNVERIFIED); sup(D phi) = D(253)phi(253) at g = 361147"
+  },
+  {
+   "id": "U16.1",
+   "name": "Delta^{R,b}_1 = 8 bbar sup|chi'|/(r_chi(1-4abar)) sup(D phi) N_j^2",
+   "ref": "LU:129",
+   "cls": "b | N^2",
+   "status": "PASS-COND",
+   "mine": "3.1764779E-9",
+   "stored": "[3.1766630089582938239e-9 +/- 2.21e-30] / paper 3.18e-9",
+   "note": "N_j^2 (CERT-Z) imported (UNVERIFIED); sup(D phi) = D(253)phi(253) at g = 361147"
+  },
+  {
+   "id": "U16.2",
+   "name": "Delta^{R,b}_2 = 8 bbar sup|chi'|/(r_chi(1-4abar)) sup(D phi) N_j^2",
+   "ref": "LU:129",
+   "cls": "b | N^2",
+   "status": "PASS-COND",
+   "mine": "4.2464594e-8",
+   "stored": "[4.2467068885339896619e-8 +/- 3.44e-28] / paper 4.25e-8",
+   "note": "N_j^2 (CERT-Z) imported (UNVERIFIED); sup(D phi) = D(253)phi(253) at g = 361147"
+  },
+  {
+   "id": "U17.0",
+   "name": "data term D_0 = S_X C0 + C1 Sigma_X (late)",
+   "ref": "LU:217",
+   "cls": "b",
+   "status": "PASS-COND",
+   "mine": "0.000001730683",
+   "stored": "1.7311323640130343e-06 / paper 1.7312e-6",
+   "note": "C0, C1 from U15"
+  },
+  {
+   "id": "U17.1",
+   "name": "data term D_1 = S_X C0 + C1 Sigma_X (late)",
+   "ref": "LU:217",
+   "cls": "b",
+   "status": "PASS-COND",
+   "mine": "0.00025350674",
+   "stored": "0.00025357009700042576 / paper 2.5358e-4",
+   "note": "C0, C1 from U15"
+  },
+  {
+   "id": "U18",
+   "name": "(K2) U_j(2) = B_j(centre) <= B^_j for the late centre and all 18 present cells of [56,253]",
+   "ref": "LU:118,127,456",
+   "cls": "c | tables",
+   "status": "PASS-COND",
+   "mine": "min B^/B = 1.0000677 at c16867o100_185 level 0",
+   "stored": "B^ = (4.873430319479918e-06, 0.0005594034731993234, 0.36711511632296523)",
+   "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+  },
+  {
+   "id": "U18b",
+   "name": "certified B^ <= Lean hBh (4.8735e-6, 5.5941e-4, 0.36712)",
+   "ref": "B3bcStrict.lean:296",
+   "cls": "b",
+   "status": "PASS",
+   "mine": "",
+   "stored": "",
+   "note": ""
+  },
+  {
+   "id": "U19.0",
+   "name": "U-fine B^fine_0 = max of B_j over cells [150,159],[159,168.67]",
+   "ref": "LU:474-477",
+   "cls": "c | tables",
+   "status": "PASS-COND",
+   "mine": "0.0000048716292",
+   "stored": "0.0000048721402 / paper 4.8722e-6",
+   "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+  },
+  {
+   "id": "U19.1",
+   "name": "U-fine B^fine_1 = max of B_j over cells [150,159],[159,168.67]",
+   "ref": "LU:474-477",
+   "cls": "c | tables",
+   "status": "PASS-COND",
+   "mine": "0.00026261138",
+   "stored": "0.00026266257 / paper 2.6267e-4",
+   "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+  },
+  {
+   "id": "U19.2",
+   "name": "U-fine B^fine_2 = max of B_j over cells [150,159],[159,168.67]",
+   "ref": "LU:474-477",
+   "cls": "c | tables",
+   "status": "PASS-COND",
+   "mine": "0.025819149",
+   "stored": "0.025847157 / paper 0.025848",
+   "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+  },
+  {
+   "id": "U20.late.M0",
+   "name": "(K3) late window M0 margin 0.15/(U(84)+S0)",
+   "ref": "LU:127",
+   "cls": "c | tables",
+   "status": "PASS-COND",
+   "mine": "4.8949805",
+   "stored": "[4.8931432038437330408 +/- 7.30e-21] / paper 4.893",
+   "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+  },
+  {
+   "id": "U20.late.M1",
+   "name": "(K3) late window M1 margin 0.52/(pU(84)+S1)",
+   "ref": "LU:127",
+   "cls": "c | tables",
+   "status": "PASS-COND",
+   "mine": "2.3548170",
+   "stored": "[2.3532086796282491508 +/- 3.68e-20] / paper 2.353",
+   "note": ""
+  },
+  {
+   "id": "U20.late.M0z",
+   "name": "(K3) late window M0z margin 0.16/S0",
+   "ref": "LU:127",
+   "cls": "c | tables",
+   "status": "PASS-COND",
+   "mine": "13.009583",
+   "stored": "[12.997423714075502979 +/- 3.94e-19] / paper 12.99",
+   "note": ""
+  },
+  {
+   "id": "U20.present.M0",
+   "name": "(K3) min over present cells of [56,168.67]: M0 margin (at c159_16867o100)",
+   "ref": "LU:127",
+   "cls": "c | tables",
+   "status": "PASS-COND",
+   "mine": "2.2251565",
+   "stored": "2.225136285230426 / paper 2.225",
+   "note": ""
+  },
+  {
+   "id": "U20.present.M1",
+   "name": "(K3) min over present cells of [56,168.67]: M1 margin (at c56_60)",
+   "ref": "LU:127",
+   "cls": "c | tables",
+   "status": "PASS-COND",
+   "mine": "2.7725082",
+   "stored": "2.770321466561414 / paper 2.770",
+   "note": ""
+  },
+  {
+   "id": "U20.present.M0z",
+   "name": "(K3) min over present cells of [56,168.67]: M0z margin (at c56_60)",
+   "ref": "LU:127",
+   "cls": "c | tables",
+   "status": "PASS-COND",
+   "mine": "14.392302",
+   "stored": "14.379118354503643 / paper 14.37",
+   "note": ""
+  },
+  {
+   "id": "U20",
+   "name": "(K3) all window margins > 1 (late + present cells of [56,168.67])",
+   "ref": "LU:119",
+   "cls": "c | tables",
+   "status": "PASS-COND",
+   "mine": "",
+   "stored": "",
+   "note": ""
+  },
+  {
+   "id": "U21a",
+   "name": "M1z check zones I/II: S_1(2B^) <= 0.28593 <= M1z = 0.534",
+   "ref": "LU:254,356",
+   "cls": "b",
+   "status": "PASS",
+   "mine": "0.28592383",
+   "stored": "0.2859238276568365 / paper 0.28593",
+   "note": ""
+  },
+  {
+   "id": "U21b",
+   "name": "M1z check zone III: b1 + p U1(379.5) <= 0.50786",
+   "ref": "LU:254",
+   "cls": "b | Z1",
+   "status": "PASS-COND",
+   "mine": "0.50785961",
+   "stored": "0.5078596043825294 / paper 0.50786",
+   "note": "b1 (CERT-Z box_III_380, Lemma O) imported (UNVERIFIED)"
+  },
+  {
+   "id": "U21c",
+   "name": "M1z check core: 0.52 + p U1(60) + p c_dU 60^p < 0.534",
+   "ref": "LU:356",
+   "cls": "b",
+   "status": "PASS",
+   "mine": "0.53331626",
+   "stored": "None / paper 0.534",
+   "note": ""
+  },
+  {
+   "id": "U22",
+   "name": "tau_III = ln(700/r_chi)/c^- <= 4.0708",
+   "ref": "LU:370",
+   "cls": "b",
+   "status": "PASS",
+   "mine": "4.0707669",
+   "stored": "[4.0707668704750185115 +/- 5.07e-22] / paper 4.0708",
+   "note": "agrees with stored value (same quantity; enclosures overlap or differ < 1e-12 rel.)"
+  },
+  {
+   "id": "U23a",
+   "name": "U-fine K2 (no frame factor) <= 0.046957",
+   "ref": "LU:475",
+   "cls": "b",
+   "status": "PASS-COND",
+   "mine": "0.046956635",
+   "stored": "0.0469566347205974 / paper 0.046957",
+   "note": "formula re-implemented from zone3.py l.150-207 (paper LU:475 quotes only the result); s0 = 0.08 is (H5) [hyp]; input B^fine"
+  },
+  {
+   "id": "U23b",
+   "name": "cone slope.ufine = tan(atan s0 + 2 S0(B^fine))",
+   "ref": "LO:79-94",
+   "cls": "b",
+   "status": "PASS-COND",
+   "mine": "0.10150276",
+   "stored": "0.10150275384121377 / paper None",
+   "note": "formula re-implemented from zone3.py l.150-207 (paper LU:475 quotes only the result); s0 = 0.08 is (H5) [hyp]; input B^fine"
+  },
+  {
+   "id": "U23c",
+   "name": "cone K2.ufine = (1+s^2)^{3/2} K2",
+   "ref": "LO:82",
+   "cls": "b",
+   "status": "PASS-COND",
+   "mine": "0.047684179",
+   "stored": "0.04768417851433584 / paper None",
+   "note": "formula re-implemented from zone3.py l.150-207 (paper LU:475 quotes only the result); s0 = 0.08 is (H5) [hyp]; input B^fine"
+  },
+  {
+   "id": "U23d",
+   "name": "cone K3.parts.ufine (strip part) <= 0.054146",
+   "ref": "LU:475",
+   "cls": "b",
+   "status": "PASS-COND",
+   "mine": "0.054145224",
+   "stored": "0.054145223354421707 / paper 0.054146",
+   "note": "formula re-implemented from zone3.py l.150-207 (paper LU:475 quotes only the result); s0 = 0.08 is (H5) [hyp]; input B^fine"
+  },
+  {
+   "id": "U24",
+   "name": "(K2) re-checked with the 6-digit NumU literals only",
+   "ref": "README NumU",
+   "cls": "b",
+   "status": "PASS-COND",
+   "mine": "min B^/B = 1.0000640 at c16867o100_185 level 0",
+   "stored": "",
+   "note": "Ghat, K, footw, c33, c223 (u1_ghat/u2_K), DeltaR, N^2, n_III (CERT-Z), E^ and the (A)-interface (CERT-A) imported; everything else recomputed here"
+  },
+  {
+   "id": "U25",
+   "name": "U-fine re-checked with the 6-digit NumU literals: B_j <= Lean BhFine",
+   "ref": "README NumU",
+   "cls": "b",
+   "status": "PASS-COND",
+   "mine": "['0.00000487165', '0.000262613', '0.0258194']",
+   "stored": "",
+   "note": ""
+  },
+  {
+   "id": "V01",
+   "name": "Ghat_00",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "51322.51397 / paper 51322.6",
+   "note": "Ghat/Y_next need the exact divergence-form tables of (A) (tables_exact.pkl) and the L4_general_weight.md class weights; not re-derived in this pass"
+  },
+  {
+   "id": "V02",
+   "name": "Ghat_11",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "33962.85971 / paper 33962.9",
+   "note": "Ghat/Y_next need the exact divergence-form tables of (A) (tables_exact.pkl) and the L4_general_weight.md class weights; not re-derived in this pass"
+  },
+  {
+   "id": "V03",
+   "name": "Ghat_22",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "348341.0164 / paper 348341.1",
+   "note": "Ghat/Y_next need the exact divergence-form tables of (A) (tables_exact.pkl) and the L4_general_weight.md class weights; not re-derived in this pass"
+  },
+  {
+   "id": "V04",
+   "name": "Ghat_10",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "4.937938895 / paper 4.938",
+   "note": "Ghat/Y_next need the exact divergence-form tables of (A) (tables_exact.pkl) and the L4_general_weight.md class weights; not re-derived in this pass"
+  },
+  {
+   "id": "V05",
+   "name": "Ghat_20",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "27.98309245 / paper 27.984",
+   "note": "Ghat/Y_next need the exact divergence-form tables of (A) (tables_exact.pkl) and the L4_general_weight.md class weights; not re-derived in this pass"
+  },
+  {
+   "id": "V06",
+   "name": "Ghat_21",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "458.5258135 / paper 458.53",
+   "note": "Ghat/Y_next need the exact divergence-form tables of (A) (tables_exact.pkl) and the L4_general_weight.md class weights; not re-derived in this pass"
+  },
+  {
+   "id": "V07",
+   "name": "K_00",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "8034.200936 / paper 8034.21",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V08",
+   "name": "K_01",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "724.8810380 / paper 724.89",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V09",
+   "name": "K_10",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.08151807851 / paper 0.08152",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V10",
+   "name": "K_11",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "6336.936270 / paper 6336.94",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V11",
+   "name": "K_12",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "545.581338 / paper 545.59",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V12",
+   "name": "K_13",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.5869978101 / paper 0.58700",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V13",
+   "name": "K_20",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.8718514764 / paper 0.87186",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V14",
+   "name": "K_21",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "528.6186651 / paper 528.62",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V15",
+   "name": "K_22",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "23425.97675 / paper 23425.98",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V16",
+   "name": "K_23",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "555.6175495 / paper 555.62",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V17",
+   "name": "footw_1",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "2.636044464 / paper 2.6361",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V18",
+   "name": "footw_2",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "2663.291411 / paper 2663.3",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V19",
+   "name": "c33",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "108.0197669 / paper 108.02",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V20",
+   "name": "c223",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "7.328312234 / paper 7.3284",
+   "note": "K/footw/c33/c223: branch-and-bound over the (A) tables (u2_K.py) with g in [3e5,6.4e5]; not re-derived in this pass"
+  },
+  {
+   "id": "V21",
+   "name": "Gamma_1(Theta) - 4 <= 5.4e-22",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "4.000000001 / paper 4.00000000000000000000054",
+   "note": "Gamma_m(Theta), kappa~, kappa~_2: 2-D sup over (s, sigma) with infinite tails; not re-derived (only the phi-Leibniz step, U12)"
+  },
+  {
+   "id": "V22",
+   "name": "kappa~ (Theta phi)",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "8.000035715 / paper 8.0000358",
+   "note": "Gamma_m(Theta), kappa~, kappa~_2: 2-D sup over (s, sigma) with infinite tails; not re-derived (only the phi-Leibniz step, U12)"
+  },
+  {
+   "id": "V23",
+   "name": "kappa~_2 (Theta phi)",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "64.00060715 / paper 64.00061",
+   "note": "Gamma_m(Theta), kappa~, kappa~_2: 2-D sup over (s, sigma) with infinite tails; not re-derived (only the phi-Leibniz step, U12)"
+  },
+  {
+   "id": "V24",
+   "name": "Y_next primary_0",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "457.0915921 / paper 457.092",
+   "note": "Ghat/Y_next need the exact divergence-form tables of (A) (tables_exact.pkl) and the L4_general_weight.md class weights; not re-derived in this pass"
+  },
+  {
+   "id": "V25",
+   "name": "Y_next primary_1",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "356.9396106 / paper 356.940",
+   "note": "Ghat/Y_next need the exact divergence-form tables of (A) (tables_exact.pkl) and the L4_general_weight.md class weights; not re-derived in this pass"
+  },
+  {
+   "id": "V26",
+   "name": "Y_next primary_2",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "1320.21914 / paper 1320.220",
+   "note": "Ghat/Y_next need the exact divergence-form tables of (A) (tables_exact.pkl) and the L4_general_weight.md class weights; not re-derived in this pass"
+  },
+  {
+   "id": "V27",
+   "name": "outer-ramp N^2_0",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "8.279956852e-5 / paper 8.280e-5",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V28",
+   "name": "N^2_1",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.1014834678 / paper 0.10149",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V29",
+   "name": "N^2_2",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "1.35667693 / paper 1.3567",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V30",
+   "name": "N^2_3",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "25349.01128 / paper 25350",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V31",
+   "name": "Z1 b0",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.1003144047 / paper 0.10032",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V32",
+   "name": "Z1 b1",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.4197311524 / paper 0.41974",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V33",
+   "name": "Z1 bz",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.01429016664 / paper 0.014291",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V34",
+   "name": "DeltaR_0",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "4.498520958E-8 / paper 4.4986e-8",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V35",
+   "name": "DeltaR_1",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "6.797147594e-6 / paper 6.7972e-6",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V36",
+   "name": "DeltaR_2",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.01147999068 / paper 0.011480",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V37",
+   "name": "n_III_0",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.0714437404 / paper 0.071444",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V38",
+   "name": "n_III_1",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.3270635865 / paper 0.32707",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V39",
+   "name": "n_III_2",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "3.044406559 / paper 3.0445",
+   "note": "zone III (D5a): Lemma O members, ramp_U.py outer K^o tables; outside Lemma U proper; not re-derived"
+  },
+  {
+   "id": "V40",
+   "name": "E^_0 (=A(2), certified)",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.000001200304522 / paper 1.2004e-6",
+   "note": "Lemma S(A) chain output (A_interface.json); only the (R-sup) rule is re-applied (U14)"
+  },
+  {
+   "id": "V41",
+   "name": "E^_1",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.0001044130627 / paper 1.0442e-4",
+   "note": "Lemma S(A) chain output (A_interface.json); only the (R-sup) rule is re-applied (U14)"
+  },
+  {
+   "id": "V42",
+   "name": "E^_2",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "0.05678830235 / paper 0.056789",
+   "note": "Lemma S(A) chain output (A_interface.json); only the (R-sup) rule is re-applied (U14)"
+  },
+  {
+   "id": "V43",
+   "name": "abar = bbar (D1 verifier)",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "2.140390001E-7 / paper 2.14039e-7",
+   "note": "D1 verifier outputs: hypotheses (U6) of Prop. U, not Lemma U facts"
+  },
+  {
+   "id": "V44",
+   "name": "bbeta (D1 verifier)",
+   "ref": "tab:cert",
+   "cls": "c",
+   "status": "UNVERIFIED",
+   "mine": "-",
+   "stored": "2.354880001E-9 / paper 2.35488e-9",
+   "note": "D1 verifier outputs: hypotheses (U6) of Prop. U, not Lemma U facts"
+  },
+  {
+   "id": "V45",
+   "name": "CERT-U copies of Ghat (u1_ghat) and DeltaR (CERT-Z) agree with their sources",
+   "ref": "-",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "",
+   "stored": "",
+   "note": ""
+  },
+  {
+   "id": "L01",
+   "name": "Lean literal LemmaU/Weight.lean:21 wminU = 0.73492 (down bound)",
+   "ref": "lean/CWFlow/Hairclip/LemmaU/Weight.lean:21",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.73492159",
+   "stored": "0.73492",
+   "note": ""
+  },
+  {
+   "id": "L02",
+   "name": "Lean literal LemmaU/Profile.lean:50 cdU_le = 1.46343e-8 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/LemmaU/Profile.lean:50",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "1.4634274e-8",
+   "stored": "1.46343e-8",
+   "note": ""
+  },
+  {
+   "id": "L03",
+   "name": "Lean literal LemmaU/Spec.lean:37 BhFine 0 = 4.8722e-6 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/LemmaU/Spec.lean:37",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.0000048716292",
+   "stored": "4.8722e-6",
+   "note": ""
+  },
+  {
+   "id": "L04",
+   "name": "Lean literal LemmaU/Spec.lean BhFine 1 = 2.6267e-4 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/LemmaU/Spec.lean",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.00026261138",
+   "stored": "2.6267e-4",
+   "note": ""
+  },
+  {
+   "id": "L05",
+   "name": "Lean literal LemmaU/Spec.lean BhFine 2 = 0.025848 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/LemmaU/Spec.lean",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.025819149",
+   "stored": "0.025848",
+   "note": ""
+  },
+  {
+   "id": "L06",
+   "name": "Lean literal LemmaU/B3bcStrict.lean:296 hBh 0 = 4.8735e-6 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/LemmaU/B3bcStrict.lean:296",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.0000048734304",
+   "stored": "4.8735e-6",
+   "note": ""
+  },
+  {
+   "id": "L07",
+   "name": "Lean literal hBh 1 = 5.5941e-4 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/hBh",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.00055940348",
+   "stored": "5.5941e-4",
+   "note": ""
+  },
+  {
+   "id": "L08",
+   "name": "Lean literal hBh 2 = 0.36712 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/hBh",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.36711512",
+   "stored": "0.36712",
+   "note": ""
+  },
+  {
+   "id": "L09",
+   "name": "Lean literal LemmaU/Spec.lean:44 rampN2 0 = 8.280e-5 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/LemmaU/Spec.lean:44",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "8.2799569e-5",
+   "stored": "8.280e-5",
+   "note": ""
+  },
+  {
+   "id": "L10",
+   "name": "Lean literal rampN2 1 = 0.10149 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/rampN2",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.10148347",
+   "stored": "0.10149",
+   "note": ""
+  },
+  {
+   "id": "L11",
+   "name": "Lean literal rampN2 2 = 1.3567 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/rampN2",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "1.356677",
+   "stored": "1.3567",
+   "note": ""
+  },
+  {
+   "id": "L12",
+   "name": "Lean literal rampN2 3 = 25350 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/rampN2",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "25349.012",
+   "stored": "25350",
+   "note": ""
+  },
+  {
+   "id": "L13",
+   "name": "Lean literal LemmaU/Spec.lean zoneIIIBox_input |f| = 0.10032 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/LemmaU/Spec.lean",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.10031441",
+   "stored": "0.10032",
+   "note": ""
+  },
+  {
+   "id": "L14",
+   "name": "Lean literal zoneIIIBox_input |y f_y| = 0.41974 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/zoneIIIBox_input",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.41973116",
+   "stored": "0.41974",
+   "note": ""
+  },
+  {
+   "id": "L15",
+   "name": "Lean literal zoneIIIBox_input |v| = 0.014291 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/zoneIIIBox_input",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.014290167",
+   "stored": "0.014291",
+   "note": ""
+  },
+  {
+   "id": "L16",
+   "name": "Lean literal SA/Consts.lean:168 abar = 2.140390000000001e-7 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/SA/Consts.lean:168",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "2.1403901E-7",
+   "stored": "2.140390000000001e-7",
+   "note": ""
+  },
+  {
+   "id": "L17",
+   "name": "Lean literal SA/Consts.lean:172 betabar = 2.354880000000001e-9 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/SA/Consts.lean:172",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "2.3548801E-9",
+   "stored": "2.354880000000001e-9",
+   "note": ""
+  },
+  {
+   "id": "L18",
+   "name": "Lean literal SA/Consts.lean:381 DL = 3.2224577463e-6 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/SA/Consts.lean:381",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.0000032224578",
+   "stored": "3.2224577463e-6",
+   "note": ""
+  },
+  {
+   "id": "L19",
+   "name": "Lean literal B3bcStrict.lean:11 |U1| on r <= 150 lambda_1 = 0.0353 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/B3bcStrict.lean:11",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.033229554",
+   "stored": "0.0353",
+   "note": ""
+  },
+  {
+   "id": "L20",
+   "name": "Lean literal Closure.lean:51 |U1| on r < 253 lambda_1 = 0.06 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/Closure.lean:51",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.056772588",
+   "stored": "0.06",
+   "note": ""
+  },
+  {
+   "id": "L21",
+   "name": "Lean literal Closure.lean:316 ray_to_cyl slope = 0.1015028 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/Closure.lean:316",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.10150276",
+   "stored": "0.1015028",
+   "note": ""
+  },
+  {
+   "id": "L22",
+   "name": "Lean literal Closure.lean:316 ray_to_cyl K2 = 0.0476842 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/Closure.lean:316",
+   "cls": "-",
+   "status": "PASS",
+   "mine": "0.047684179",
+   "stored": "0.0476842",
+   "note": ""
+  },
+  {
+   "id": "L23",
+   "name": "Lean literal Closure.lean:316 ray_to_cyl K3 (Closure.lean is deprecated, GAPS) = 0.0541452 (up bound)",
+   "ref": "lean/CWFlow/Hairclip/Closure.lean:316",
+   "cls": "-",
+   "status": "FAIL-KNOWN",
+   "mine": "0.054145224",
+   "stored": "0.0541452",
+   "note": "Lean literal is on the wrong side of the certified value"
+  }
+ ]
+}
