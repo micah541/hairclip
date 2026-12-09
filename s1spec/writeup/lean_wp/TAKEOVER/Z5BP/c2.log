@@ -1,0 +1,216 @@
+'\\wsl.localhost\Ubuntu\home\claude\s1spec\writeup\lean_wp\TAKEOVER\Z5BP'
+CMD.EXE was started with the above path as the current directory.
+UNC paths are not supported.  Defaulting to Windows directory.
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/Zone3V2/Mirror.lean:125:4: error: Tactic `rfl` failed: The left-hand side
+  - -(D.X * D.L)
+is not definitionally equal to the right-hand side
+  (Cyl.mirror D).X * (Cyl.mirror D).L
+
+case refine_3
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+c : ℝ
+hR : ReflAbout I γ c
+D : Cyl
+ta tb : ℝ
+um up : ℝ → ℝ
+hsub : Icc ta tb ⊆ I
+hJ : GraphArc γ D ta tb um up
+s : ℝ
+hs : s ∈ Icc ta tb
+⊢ - -(D.X * D.L) = (Cyl.mirror D).X * (Cyl.mirror D).L
+CWFlow/Hairclip/Zone3V2/Mirror.lean:174:6: warning: Variable name `τ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _τ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/Zone3V2/Mirror.lean:174:11: warning: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/Zone3V2/Mirror.lean:175:36: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/Zone3V2/Mirror.lean:302:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |dx D.X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 1 τ ?x -
+      dx D.X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 1 0 ?x|
+in the target expression
+  |dx (Cyl.mirror D).X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 1 τ x -
+          dx (Cyl.mirror D).X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 1 0 x| ≤
+      d.d1 ∧
+    |dx (Cyl.mirror D).X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 2 τ x -
+          dx (Cyl.mirror D).X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 2 0 x| ≤
+      d.d2
+
+case refine_1
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+c : ℝ
+hR : ReflAbout I γ c
+F : OFamily
+t₁ lam1 t : ℝ
+Θ : Set ℝ
+d : Dev
+hsub : Icc t₁ t ⊆ I
+htt : t₁ ≤ t
+h : MemberDev F γ t₁ lam1 Θ t d
+ht : t₁ ∈ I
+θ' : ℝ
+hθ' : θ' ∈ Θ
+D : Cyl
+hθ : 2 * c - θ' ∈ reflectSet c Θ
+hD : IsMemberCyl (fun θ => γ (t₁, θ)) θ' (F.Lrel * lam1) F.X D
+hC : IsMemberCyl (fun θ => γ (t₁, θ)) (2 * c - θ') (F.Lrel * lam1) F.X (Cyl.mirror D)
+um up : ℝ → ℝ
+hJ : GraphArc γ D t₁ t um up
+hmem : θ' ∈ Icc (um t₁) (up t₁)
+hA : HypA D.X ((t - t₁) / D.L ^ 4) F.K F.K (graphFn γ D t₁ um up)
+hdev :
+  ∀ τ ∈ Icc 0 ((t - t₁) / D.L ^ 4),
+    (∀ x ∈ Icc (-1) 1,
+        |dx D.X (graphFn γ D t₁ um up) 1 τ x - dx D.X (graphFn γ D t₁ um up) 1 0 x| ≤ d.d1 ∧
+          |dx D.X (graphFn γ D t₁ um up) 2 τ x - dx D.X (graphFn γ D t₁ um up) 2 0 x| ≤ d.d2) ∧
+      ∫ (x : ℝ) in -1..1, (dx D.X (graphFn γ D t₁ um up) 3 τ x - dx D.X (graphFn γ D t₁ um up) 3 0 x) ^ 2 ≤ d.d3 ^ 2
+hN :
+  NegRel D.X ((t - t₁) / D.L ^ 4) (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s)
+    (graphFn γ D t₁ um up)
+hT : 0 ≤ (t - t₁) / D.L ^ 4
+τ : ℝ
+hτ : τ ∈ Icc 0 ((t - t₁) / (Cyl.mirror D).L ^ 4)
+hpt :
+  ∀ x ∈ Icc (-1) 1,
+    |dx D.X (graphFn γ D t₁ um up) 1 τ x - dx D.X (graphFn γ D t₁ um up) 1 0 x| ≤ d.d1 ∧
+      |dx D.X (graphFn γ D t₁ um up) 2 τ x - dx D.X (graphFn γ D t₁ um up) 2 0 x| ≤ d.d2
+hint : ∫ (x : ℝ) in -1..1, (dx D.X (graphFn γ D t₁ um up) 3 τ x - dx D.X (graphFn γ D t₁ um up) 3 0 x) ^ 2 ≤ d.d3 ^ 2
+x : ℝ
+hx : x ∈ Icc (-1) 1
+hx' : -x ∈ Icc (-1) 1
+⊢ |dx (Cyl.mirror D).X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 1 τ x -
+          dx (Cyl.mirror D).X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 1 0 x| ≤
+      d.d1 ∧
+    |dx (Cyl.mirror D).X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 2 τ x -
+          dx (Cyl.mirror D).X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 2 0 x| ≤
+      d.d2
+CWFlow/Hairclip/Zone3V2/Mirror.lean:304:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in -?a..?a,
+    (dx D.X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) ?m.274 τ x -
+        dx D.X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) ?m.274 0 x) ^
+      2
+in the target expression
+  ∫ (x : ℝ) in -1..1,
+      (dx (Cyl.mirror D).X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 3 τ x -
+          dx (Cyl.mirror D).X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 3 0 x) ^
+        2 ≤
+    d.d3 ^ 2
+
+case refine_2
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+c : ℝ
+hR : ReflAbout I γ c
+F : OFamily
+t₁ lam1 t : ℝ
+Θ : Set ℝ
+d : Dev
+hsub : Icc t₁ t ⊆ I
+htt : t₁ ≤ t
+h : MemberDev F γ t₁ lam1 Θ t d
+ht : t₁ ∈ I
+θ' : ℝ
+hθ' : θ' ∈ Θ
+D : Cyl
+hθ : 2 * c - θ' ∈ reflectSet c Θ
+hD : IsMemberCyl (fun θ => γ (t₁, θ)) θ' (F.Lrel * lam1) F.X D
+hC : IsMemberCyl (fun θ => γ (t₁, θ)) (2 * c - θ') (F.Lrel * lam1) F.X (Cyl.mirror D)
+um up : ℝ → ℝ
+hJ : GraphArc γ D t₁ t um up
+hmem : θ' ∈ Icc (um t₁) (up t₁)
+hA : HypA D.X ((t - t₁) / D.L ^ 4) F.K F.K (graphFn γ D t₁ um up)
+hdev :
+  ∀ τ ∈ Icc 0 ((t - t₁) / D.L ^ 4),
+    (∀ x ∈ Icc (-1) 1,
+        |dx D.X (graphFn γ D t₁ um up) 1 τ x - dx D.X (graphFn γ D t₁ um up) 1 0 x| ≤ d.d1 ∧
+          |dx D.X (graphFn γ D t₁ um up) 2 τ x - dx D.X (graphFn γ D t₁ um up) 2 0 x| ≤ d.d2) ∧
+      ∫ (x : ℝ) in -1..1, (dx D.X (graphFn γ D t₁ um up) 3 τ x - dx D.X (graphFn γ D t₁ um up) 3 0 x) ^ 2 ≤ d.d3 ^ 2
+hN :
+  NegRel D.X ((t - t₁) / D.L ^ 4) (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s)
+    (graphFn γ D t₁ um up)
+hT : 0 ≤ (t - t₁) / D.L ^ 4
+τ : ℝ
+hτ : τ ∈ Icc 0 ((t - t₁) / (Cyl.mirror D).L ^ 4)
+hpt :
+  ∀ x ∈ Icc (-1) 1,
+    |dx D.X (graphFn γ D t₁ um up) 1 τ x - dx D.X (graphFn γ D t₁ um up) 1 0 x| ≤ d.d1 ∧
+      |dx D.X (graphFn γ D t₁ um up) 2 τ x - dx D.X (graphFn γ D t₁ um up) 2 0 x| ≤ d.d2
+hint : ∫ (x : ℝ) in -1..1, (dx D.X (graphFn γ D t₁ um up) 3 τ x - dx D.X (graphFn γ D t₁ um up) 3 0 x) ^ 2 ≤ d.d3 ^ 2
+⊢ ∫ (x : ℝ) in -1..1,
+      (dx (Cyl.mirror D).X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 3 τ x -
+          dx (Cyl.mirror D).X (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s) 3 0 x) ^
+        2 ≤
+    d.d3 ^ 2
+CWFlow/Hairclip/Zone3V2/Mirror.lean:304:34: error: unsolved goals
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+c : ℝ
+hR : ReflAbout I γ c
+F : OFamily
+t₁ lam1 t : ℝ
+Θ : Set ℝ
+d : Dev
+hsub : Icc t₁ t ⊆ I
+htt : t₁ ≤ t
+h : MemberDev F γ t₁ lam1 Θ t d
+ht : t₁ ∈ I
+θ' : ℝ
+hθ' : θ' ∈ Θ
+D : Cyl
+hθ : 2 * c - θ' ∈ reflectSet c Θ
+hD : IsMemberCyl (fun θ => γ (t₁, θ)) θ' (F.Lrel * lam1) F.X D
+hC : IsMemberCyl (fun θ => γ (t₁, θ)) (2 * c - θ') (F.Lrel * lam1) F.X (Cyl.mirror D)
+um up : ℝ → ℝ
+hJ : GraphArc γ D t₁ t um up
+hmem : θ' ∈ Icc (um t₁) (up t₁)
+hA : HypA D.X ((t - t₁) / D.L ^ 4) F.K F.K (graphFn γ D t₁ um up)
+hdev :
+  ∀ τ ∈ Icc 0 ((t - t₁) / D.L ^ 4),
+    (∀ x ∈ Icc (-1) 1,
+        |dx D.X (graphFn γ D t₁ um up) 1 τ x - dx D.X (graphFn γ D t₁ um up) 1 0 x| ≤ d.d1 ∧
+          |dx D.X (graphFn γ D t₁ um up) 2 τ x - dx D.X (graphFn γ D t₁ um up) 2 0 x| ≤ d.d2) ∧
+      ∫ (x : ℝ) in -1..1, (dx D.X (graphFn γ D t₁ um up) 3 τ x - dx D.X (graphFn γ D t₁ um up) 3 0 x) ^ 2 ≤ d.d3 ^ 2
+hN :
+  NegRel D.X ((t - t₁) / D.L ^ 4) (graphFn γ (Cyl.mirror D) t₁ (fun s => 2 * c - up s) fun s => 2 * c - um s)
+    (graphFn γ D t₁ um up)
+hT : 0 ≤ (t - t₁) / D.L ^ 4
+τ : ℝ
+hτ : τ ∈ Icc 0 ((t - t₁) / (Cyl.mirror D).L ^ 4)
+hpt :
+  ∀ x ∈ Icc (-1) 1,
+    |dx D.X (graphFn γ D t₁ um up) 1 τ x - dx D.X (graphFn γ D t₁ um up) 1 0 x| ≤ d.d1 ∧
+      |dx D.X (graphFn γ D t₁ um up) 2 τ x - dx D.X (graphFn γ D t₁ um up) 2 0 x| ≤ d.d2
+hint : ∫ (x : ℝ) in -1..1, (dx D.X (graphFn γ D t₁ um up) 3 τ x - dx D.X (graphFn γ D t₁ um up) 3 0 x) ^ 2 ≤ d.d3 ^ 2
+⊢ 1 ≤ ?m.274
+'CWFlow.Hairclip.Zone3V2.mirror_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Zone3V2/Mirror.lean:352:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Zone3V2.mirror_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Zone3V2.mirror_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Zone3V2.mirror_end' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Zone3V2/Mirror.lean:355:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Zone3V2.mirror_end' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Zone3V2.mirror_end' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Zone3V2.mirror_symAbout' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Zone3V2/Mirror.lean:358:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Zone3V2.mirror_symAbout' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Zone3V2.mirror_symAbout' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/Zone3V2/Mirror.lean: rc=1 killed=False time=25s lowest_commit=12749MB

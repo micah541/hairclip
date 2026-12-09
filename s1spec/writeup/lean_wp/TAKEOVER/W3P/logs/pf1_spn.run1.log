@@ -1,0 +1,33 @@
+chart4_shell: shell [54.75, 57.76], alpha box 2.5e-4, 49 cells                                       True
+SPN dShI0: up double >= arb upper; lit 8.31165e-10 >= up (exact)                                     True
+SPN dShI1: up double >= arb upper; lit 2.84762e-9 >= up (exact)                                      True
+SPN dShI2: up double >= arb upper; lit 1.0725e-8 >= up (exact)                                       True
+SPN dShI3: up double >= arb upper; lit 4.26808e-8 >= up (exact)                                      True
+SPN dShI4: up double >= arb upper; lit 1.7588e-7 >= up (exact)                                       True
+SPN PShI2: up double >= arb upper; lit 2.82572e-15 >= up (exact)                                     True
+SPN PShI3: up double >= arb upper; lit 4.40497e-19 >= up (exact)                                     True
+SPN PShI4: up double >= arb upper; lit 5.3376e-22 >= up (exact)                                      True
+SPN P2sqSh: up double >= arb upper; lit 1.49258e-28 >= up (exact)                                    True
+|S|_s Lean bound 3/54.75 = 4/73 >= certified log(57.76/54.75)                                        True
+ChartNum shell literals parsed (AshK x5, Bsh x6, Bsh422, rhoSh, eSh)                                 True
+hairK text (Eh, C0, C1) as transcribed                                                               True
+theta: 4 (level 3) + 15 (level 4) exact rationals, positive, sums <= 1                               True
+level-2 absorption factor 1 - Bsh22/smin^2 > 0                                                       True
+  node M0: smax*ypt0^2 <= M0^2      room +4.5662e-03  OK   (M_0 <= smax^1/2 y_0)
+  node M1: ypt1^2 <= smin*M1^2      room +4.9183e-04  OK   (M_1 <= smin^-1/2 y_1)
+  node M2: (r2+ypt1)^2 <= smin^3 d22^2 M2^2 room +1.3026e-02  OK   (M_2 <= smin^-3/2 (y_2 + y_1), y_2 <= r_2 + Bsh22 smin^-1/2 M_2)
+  node m3c: sum w^2 a/theta <= FWL.m3c room +5.4192e-04  OK   (int_I M_3^2 <= m3c + m3s T (constant part))
+  node m3s: sum w^2 b/theta <= FWL.m3s room +3.3589e-02  OK   (slope part)
+  node s2c (DataArith): M2 m3c <= FC.sig2c room +1.2437e-06  OK   (Agmon window, lam_s = 1 (Lean dataArith_hairR))
+  node s2s (DataArith): M2^2/3 + M2 + M2 m3s <= FC.sig2s room +4.8867e-06  OK   (Agmon window slope)
+  node m4c: sum w^2 a/theta <= FWL.m4c room +4.0697e-06  OK   (int_I M_4^2 <= m4c + m4s T, s2 window = FC.sig2c/s (F4 order m3 -> s2 -> m4))
+  node m4s: sum w^2 b/theta <= FWL.m4s room +1.2516e-03  OK   (slope part)
+PF1: every MDataArith node holds exactly at hairK and the FWL literals                               True
+witnesses: r >= 0 and r^2 * (x or 1/x) relation exact                                                True
+vs GATES hairK replay (differences: Sds 4/73 vs log, y_2 with literal M2, witnesses, sig2 = FC literals): {"m3c": {"exact_node": 1.578818407657983e-05, "gates_hairK_replay": 1.578818407658e-05, "rel": -1.0769163338864018e-14}, "m3s": {"exact_node": 2.7185949692855386e-07, "gates_hairK_replay": 2.718594969282e-07, "rel": 1.3016254740705335e-12}, "m4c": {"exact_node": 0.003675869040286358, "gates_hairK_replay": 0.003675869040286, "rel": 9.747758156208874e-14}, "m4s": {"exact_node": 8.451542753371932e-06, "gates_hairK_replay": 8.451542753372e-06, "rel": -7.993605777301127e-15}}
+spn_literals.json 9392561f169c4e001e96a71381f6dcf45ef80d4987bb4201782f8910872d33b0
+pf1_exact.json 028e0a04236ab11e890fd25790fc126e7157401fe5ca268a4f2eb84660a059c1
+def dShI : Fin 5 → ℝ := ![8.31165e-10, 2.84762e-9, 1.0725e-8, 4.26808e-8, 1.7588e-7]
+def PShI : Fin 3 → ℝ := ![2.82572e-15, 4.40497e-19, 5.3376e-22]   -- i = 2, 3, 4
+def P2sqSh : ℝ := 1.49258e-28
+

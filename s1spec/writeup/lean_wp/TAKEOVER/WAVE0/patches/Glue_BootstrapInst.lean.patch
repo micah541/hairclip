@@ -1,0 +1,40 @@
+--- pre/Glue/BootstrapInst.lean	2026-12-08 19:09:53.224758007 -0800
++++ work/Glue/BootstrapInst.lean	2026-12-08 19:10:53.760316534 -0800
+@@ -132,16 +132,18 @@
+   | .b2E j => 2 * K.Eh j
+   | _ => 1
+ 
+-/-- The improved bounds `c' i`: certified worst ratios. B1(c): `0.7892` (`\BdV`, `box_hypotheses.max_ratio`);
+-(F2): `ā = 2.14039·10⁻⁷` against `10⁻⁶`; B2′ core: `×2.116` (worst of `×2.116, 5.745, 4.407, 5.450`); B2′ energy:
+-`E^A ≤ Ê^A` ((K1)); B3U(b,c): `0.48` (provisional; certificate U_cert_v36_pass2.json gives 0.449411 per-cell, ≈0.462 with uniform B̂ — see GAPS.md);
+-the per-cell margins were `×2.225` (worst of (K3): `2.353, 4.893, 2.770, 2.225`, M0z `12.99`). -/
++/-- The improved bounds `c' i`. Only `c' < c` is used (`bs_gap`), so `c'` is chosen with room (TAKEOVER DESIGN1
++decision D6, Dec 8 2026): B1(c) `0.9`, (F2) `0.5`, B2′ core `0.6`, B2′ energy `E^A ≤ Ê^A` ((K1)), B3U(b,c) `0.52`
++(`LemmaU.qB3bc_le_052` proves it from U-crude alone; with U-fine `≤ 0.48`, `LemmaU.qB3bc_le_048`). The certified
++worst ratios are smaller: B1(c) `0.7892` (`\BdV`, `box_hypotheses.max_ratio`); (F2) `ā = 2.14039·10⁻⁷` against
++`10⁻⁶`; B2′ core `×2.116` (worst of `×2.116, 5.745, 4.407, 5.450`); B3U(b,c) `0.449411` per cell (certificate
++U_cert_v36_pass2.json; see GAPS.md). (Before D6: `0.79, 0.2141, 0.473, 0.48`.) -/
+ def bsC' (K : BSConsts) : BSIdx → ℝ
+-  | .b1c => 0.79
+-  | .f2 => 0.2141
+-  | .b2core => 0.473
++  | .b1c => 0.9
++  | .f2 => 0.5
++  | .b2core => 0.6
+   | .b2E j => K.Eh j
+-  | .b3bc => 0.48
++  | .b3bc => 0.52
+ 
+ /-- The late members: (F1), B3U(a), B4. -/
+ def LateMem (γ : ℝ × ℝ → ℂ) (B : BSData) (K : BSConsts) (τ : ℝ) : Prop :=
+@@ -296,8 +298,8 @@
+ for (F1), medium for B3U(a) (G2) and B4 (hand-off cone data). -/
+ def init_late_statement : Prop := LateMem γ B K B.τ₁
+ 
+-/-- **Open (improve), the implication step.** Under `BS(σ)`: every B1(c) box quantity `≤ 0.79 ×` its bound,
+-`|a|, |b| ≤ 2.141·10⁻⁷`, B2′ core `≤ 0.473 ×`, `E^A_j ≤ Ê^A_j`, B3U(b,c) `≤ 0.48 ×`. Intended producers:
++/-- **Open (improve), the implication step.** Under `BS(σ)`: every B1(c) box quantity `≤ 0.9 ×` its bound,
++`|a|, |b| ≤ 0.5·10⁻⁶`, B2′ core `≤ 0.6 ×`, `E^A_j ≤ Ê^A_j`, B3U(b,c) `≤ 0.52 ×` (the `c'` of `bsC'`). Intended producers:
+ B1(c): verifier asserted boxes (no Lean producer; needs B1(b) ⇒ boxes via Sobolev, Cert3 table);
+ (F2): D1 `mod_sups` (none); B2′/energies: `SA_theorem_holdsT` (`SAD1/CoreChartProof.lean:158`) via
+ `SAHypT` (28 state fields, unproduced) and `lemmaU_closure` (`LemmaU/Closure.lean:240`; currently returns its own

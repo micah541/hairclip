@@ -1,0 +1,54 @@
+import CWFlow.Hairclip.Zone3V2.Assemble
+import CWFlow.Hairclip.Zone3V2.Strip
+import CWFlow.Hairclip.Zone3V2.Cover
+
+/-! # Zone III v2: `#print` of every statement and definition (for the statement review). Not imported anywhere. -/
+
+open CWFlow.Hairclip.Zone3V2
+set_option pp.proofs false
+#print stripSet2
+#print AxisAngles
+#print axisAngle_statement
+#print frameChange_statement
+#print Cyl.mirror
+#print reflectSet
+#print mirror_statement
+#print PathData
+#print StripReg
+#print ufineStrip2_statement
+#print h6Geom_v2_statement
+#print b4Open_v2_statement
+#print coneSlope2
+#print coneK2_2
+#print coneK3_2
+#print farSlope2
+#print farK2_2
+#print farK3_2
+#check @memB4_closure_v2
+#check @h6_numbers_v2
+#check @h6_strict_v2
+#check @h6_consumed_v2
+#check @wminExt_le_WU
+#check @strip_numbers
+#print S0X
+#print S1X
+#print nWin
+#print stripSS
+#print stripKS
+#print stripNS
+#check @regions_cuts
+#check @cone_base_hi
+#check @lowEnd_cells
+#print lowEndXi
+#check @cone_pieces_300_380
+#check @cone_piece_490
+#print coneP490
+#check @far_R1_cells
+#print farP300
+#print farP490
+#check @far_piece_380
+#check @far_R2_side
+#check @side_cover
+#print sint
+#print ovl
+#print regHalf

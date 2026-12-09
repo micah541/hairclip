@@ -1,0 +1,52 @@
+--- pre/LemmaU/Spec.lean	2026-12-08 19:09:53.193890097 -0800
++++ work/LemmaU/Spec.lean	2026-12-08 19:10:53.759785826 -0800
+@@ -44,12 +44,14 @@
+ 
+ /-! ### Certified constants (fixed numbers) -/
+ 
+-/-- `B̂^fine = (4.8722e-6, 2.6267e-4, 0.025848)` (`LU:475`; CERT-U `ufine.Bhat`). Same values as `LemmaU.Bfine`
+-(`LemmaU/Closure.lean:34`, not imported: heavy imports). -/
++/-- `B̂^fine = (4.87165e-6, 2.62614e-4, 0.02582)`: the certified per-cell maxima (re-tune bhat101,
++`s1spec/step3nl_v4c_lemmaU_bhat101/out/lemmaU_bhat101_cert.json` `facts.ufine`; was `(4.8722e-6, 2.6267e-4,
++0.025848)`, `LU:475`). Same values as `LemmaU.Bfine` (`LemmaU/Closure.lean:34`, not imported: heavy imports).
++@cert file=s1spec/step3nl_v4c_lemmaU_bhat101/out/lemmaU_bhat101_cert.json key=facts.ufine.{0,1,2} raw=(4.8716452883806515617e-6,0.00026261304598309062738,0.025819965621368158593) lit=(4.87165e-6,2.62614e-4,0.02582) dir=up kind=c -/
+ def BhFine : ℕ → ℝ
+-  | 0 => 4.8722e-6
+-  | 1 => 2.6267e-4
+-  | _ => 0.025848
++  | 0 => 4.87165e-6
++  | 1 => 2.62614e-4
++  | _ => 0.02582
+ 
+ /-- Outer-ramp norms `N² ≤ (8.280e-5, 0.10149, 1.3567, 25350)` (`LU:341`; CERT-Z `DeltaR_detail.N_sq`). -/
+ def rampN2 : ℕ → ℝ
+@@ -277,21 +279,25 @@
+ /-! ### Glue 1: U-crude + U-fine ⟹ the `.b3bc` part of `improve` -/
+ 
+ /-- **Glue 1.** `uCrude_statement` and `uFine_statement` (with their premises) give
+-`Q .b3bc τ ≤ c' .b3bc = 0.48` on `[τ₁, σ]`, via `qB3bc_le_048`. `hBh` is the certified value of `B̂` at the
++`Q .b3bc τ ≤ 0.48 ≤ c' .b3bc = 0.52` on `[τ₁, σ]`, via `qB3bc_le_048`. `hBh` is the certified value of `B̂` at the
+ instantiated `K` (fixed numbers). -/
+ theorem b3bc_improve_of_uCrude {NumU : Prop} {S : Shrinker} {Ds : SlowData} {γ : ℝ × ℝ → ℂ} {θ₀ : ℝ}
+     {B : BSData} {K : BSConsts} {σ : ℝ}
+     (hUc : uCrude_statement NumU S Ds γ θ₀ B K) (hUf : uFine_statement NumU S Ds γ θ₀ B K) (hNum : NumU)
+     (hBS : Step3.BS S Ds γ θ₀ B K σ) (hIn : UInputs B K σ)
+-    (hBh : K.Bh 0 ≤ 4.8735e-6 ∧ K.Bh 1 ≤ 5.5941e-4 ∧ K.Bh 2 ≤ 0.36712) :
++    (hBh : K.Bh 0 ≤ 4.92217e-6 ∧ K.Bh 1 ≤ 5.64998e-4 ∧ K.Bh 2 ≤ 0.370787) :
+     ∀ τ ∈ Icc B.τ₁ σ, Glue.bsQ S Ds B .b3bc τ ≤ Glue.bsC' K .b3bc := by
+   obtain ⟨h1, hα, -, -, hpos, hF, hab, -, hsm, -⟩ := id hIn
+   intro τ hτ
+   have hl := hpos τ hτ
+   have hle := lam_le_lam1 hF hpos hab hτ
+   obtain ⟨hv, hint⟩ := regularity_of_smooth hsm hτ h1 hl hle
+-  exact qB3bc_le_048 (Bf := BhFine) h1 hl hle hτ.1 ((lam_continuousOn hF).mono (Icc_subset_Icc_right hτ.2))
+-    (le_of_le_of_eq hα (by norm_num [alpha1])) hBh (by norm_num [BhFine]) (hUc hNum σ hBS hIn τ hτ) (hUf hNum σ hBS hIn τ hτ) hv hint
++  refine (qB3bc_le_048 (S := S) (Ds := Ds) (Bf := BhFine) h1 hl hle hτ.1
++    ((lam_continuousOn hF).mono (Icc_subset_Icc_right hτ.2))
++    (le_of_le_of_eq hα (by norm_num [alpha1])) hBh (by norm_num [BhFine]) (hUc hNum σ hBS hIn τ hτ)
++    (hUf hNum σ hBS hIn τ hτ) hv hint).trans ?_
++  show (0.48 : ℝ) ≤ 0.52
++  norm_num
+ 
+ /-! ### Glue 2: U-crude at `σ` ⟹ B3U(a) on `[σ, σ + δ)` (the B3U(a) part of `late_open`) -/
+ 

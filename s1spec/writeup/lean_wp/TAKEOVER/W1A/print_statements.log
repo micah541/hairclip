@@ -1,0 +1,193 @@
+def CWFlow.Hairclip.TipRay.Top : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun Y g σ => Y σ / deriv Y σ * deriv g σ
+class _root_.Top.{u_1} (α : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  Top.top : α
+constructor:
+  Top.mk.{u_1} {α : Type u_1} (top : α) : _root_.Top α
+def CWFlow.Hairclip.TipRay.Ttop : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun r g σ => r σ * deriv g σ
+def CWFlow.Hairclip.TipRay.ratio : (ℝ → ℝ) → ℝ → ℝ :=
+fun Y σ => Y σ / deriv Y σ
+def CWFlow.Hairclip.TipRay.eps : (ℝ → ℝ) → ℝ → ℝ :=
+fun Y σ => Y σ / (σ * deriv Y σ) - 1
+@sDer_comp_eq : ∀ {v Y G : ℝ → ℝ} {σ : ℝ} (k : ℕ),
+  ContDiffAt ℝ (↑⊤) Y σ →
+    ContDiffAt ℝ (↑⊤) G σ →
+      0 < deriv Y σ →
+        0 < Y σ →
+          (∀ᶠ (s : ℝ) in nhds σ, v (Y s) = G s) →
+            CWFlow.Hairclip.Step3.sDer k v (Real.log (Y σ)) = (CWFlow.Hairclip.TipRay.Top Y)^[k] G σ
+@Ttop_iter_two : ∀ {r g : ℝ → ℝ} {σ : ℝ},
+  DifferentiableAt ℝ r σ →
+    DifferentiableAt ℝ (deriv g) σ → (Ttop r)^[2] g σ = r σ ^ 2 * deriv (deriv g) σ + r σ * deriv r σ * deriv g σ
+@Ttop_iter_three : ∀ {r g : ℝ → ℝ} {N : Set ℝ},
+  IsOpen N →
+    (∀ x ∈ N, DifferentiableAt ℝ r x) →
+      (∀ x ∈ N, DifferentiableAt ℝ (deriv r) x) →
+        (∀ x ∈ N, DifferentiableAt ℝ (deriv g) x) →
+          (∀ x ∈ N, DifferentiableAt ℝ (deriv (deriv g)) x) →
+            ∀ {σ : ℝ},
+              σ ∈ N →
+                (Ttop r)^[3] g σ =
+                  r σ ^ 3 * deriv (deriv (deriv g)) σ + 3 * r σ ^ 2 * deriv r σ * deriv (deriv g) σ +
+                    (r σ ^ 2 * deriv (deriv r) σ + r σ * deriv r σ ^ 2) * deriv g σ
+@Ttop_iter_four : ∀ {r g : ℝ → ℝ} {N : Set ℝ},
+  IsOpen N →
+    (∀ x ∈ N, DifferentiableAt ℝ r x) →
+      (∀ x ∈ N, DifferentiableAt ℝ (deriv r) x) →
+        (∀ x ∈ N, DifferentiableAt ℝ (deriv (deriv r)) x) →
+          (∀ x ∈ N, DifferentiableAt ℝ (deriv g) x) →
+            (∀ x ∈ N, DifferentiableAt ℝ (deriv (deriv g)) x) →
+              (∀ x ∈ N, DifferentiableAt ℝ (deriv (deriv (deriv g))) x) →
+                ∀ {σ : ℝ},
+                  σ ∈ N →
+                    (Ttop r)^[4] g σ =
+                      r σ ^ 4 * deriv (deriv (deriv (deriv g))) σ +
+                            6 * r σ ^ 3 * deriv r σ * deriv (deriv (deriv g)) σ +
+                          (4 * r σ ^ 3 * deriv (deriv r) σ + 7 * r σ ^ 2 * deriv r σ ^ 2) * deriv (deriv g) σ +
+                        (r σ ^ 3 * deriv (deriv (deriv r)) σ + 4 * r σ ^ 2 * deriv r σ * deriv (deriv r) σ +
+                            r σ * deriv r σ ^ 3) *
+                          deriv g σ
+@Top_iter_two : ∀ {Y g : ℝ → ℝ} {σ : ℝ},
+  DifferentiableAt ℝ (ratio Y) σ →
+    DifferentiableAt ℝ (deriv g) σ →
+      (CWFlow.Hairclip.TipRay.Top Y)^[2] g σ =
+        ratio Y σ ^ 2 * deriv (deriv g) σ + ratio Y σ * deriv (ratio Y) σ * deriv g σ
+@Top_iter_three : ∀ {Y g : ℝ → ℝ} {N : Set ℝ},
+  IsOpen N →
+    (∀ x ∈ N, DifferentiableAt ℝ (ratio Y) x) →
+      (∀ x ∈ N, DifferentiableAt ℝ (deriv (ratio Y)) x) →
+        (∀ x ∈ N, DifferentiableAt ℝ (deriv g) x) →
+          (∀ x ∈ N, DifferentiableAt ℝ (deriv (deriv g)) x) →
+            ∀ {σ : ℝ},
+              σ ∈ N →
+                (CWFlow.Hairclip.TipRay.Top Y)^[3] g σ =
+                  ratio Y σ ^ 3 * deriv (deriv (deriv g)) σ +
+                      3 * ratio Y σ ^ 2 * deriv (ratio Y) σ * deriv (deriv g) σ +
+                    (ratio Y σ ^ 2 * deriv (deriv (ratio Y)) σ + ratio Y σ * deriv (ratio Y) σ ^ 2) * deriv g σ
+@Top_iter_four : ∀ {Y g : ℝ → ℝ} {N : Set ℝ},
+  IsOpen N →
+    (∀ x ∈ N, DifferentiableAt ℝ (ratio Y) x) →
+      (∀ x ∈ N, DifferentiableAt ℝ (deriv (ratio Y)) x) →
+        (∀ x ∈ N, DifferentiableAt ℝ (deriv (deriv (ratio Y))) x) →
+          (∀ x ∈ N, DifferentiableAt ℝ (deriv g) x) →
+            (∀ x ∈ N, DifferentiableAt ℝ (deriv (deriv g)) x) →
+              (∀ x ∈ N, DifferentiableAt ℝ (deriv (deriv (deriv g))) x) →
+                ∀ {σ : ℝ},
+                  σ ∈ N →
+                    (CWFlow.Hairclip.TipRay.Top Y)^[4] g σ =
+                      ratio Y σ ^ 4 * deriv (deriv (deriv (deriv g))) σ +
+                            6 * ratio Y σ ^ 3 * deriv (ratio Y) σ * deriv (deriv (deriv g)) σ +
+                          (4 * ratio Y σ ^ 3 * deriv (deriv (ratio Y)) σ + 7 * ratio Y σ ^ 2 * deriv (ratio Y) σ ^ 2) *
+                            deriv (deriv g) σ +
+                        (ratio Y σ ^ 3 * deriv (deriv (deriv (ratio Y))) σ +
+                              4 * ratio Y σ ^ 2 * deriv (ratio Y) σ * deriv (deriv (ratio Y)) σ +
+                            ratio Y σ * deriv (ratio Y) σ ^ 3) *
+                          deriv g σ
+@ratio_eq_eps : ∀ {Y : ℝ → ℝ} {σ : ℝ}, σ ≠ 0 → deriv Y σ ≠ 0 → ratio Y σ = (1 + eps Y σ) * σ
+@contDiffOn_Top_iter : ∀ {Y G : ℝ → ℝ} {N : Set ℝ} {k : ℕ},
+  IsOpen N →
+    ContDiffOn ℝ (↑(k + 1)) Y N →
+      ContDiffOn ℝ (↑(k + 1)) G N →
+        (∀ x ∈ N, deriv Y x ≠ 0) →
+          ∀ (j m : ℕ), j + m ≤ k + 1 → ContDiffOn ℝ (↑m) ((CWFlow.Hairclip.TipRay.Top Y)^[j] G) N
+@contDiffOn_ratio : ∀ {Y : ℝ → ℝ} {N : Set ℝ} {m : ℕ},
+  IsOpen N → ContDiffOn ℝ (↑(m + 1)) Y N → (∀ x ∈ N, deriv Y x ≠ 0) → ContDiffOn ℝ (↑m) (ratio Y) N
+@differentiableAt_iterate_deriv : ∀ {f : ℝ → ℝ} {N : Set ℝ},
+  IsOpen N → ∀ (j : ℕ), ContDiffOn ℝ (↑(j + 1)) f N → ∀ x ∈ N, DifferentiableAt ℝ (deriv^[j] f) x
+@slopeOf_restrict : ∀ {Ymax : ℝ} {h : ℝ → ℝ},
+  DifferentiableOn ℝ h (Set.Icc CWFlow.Hairclip.Step3.yG0 Ymax) →
+    700 ≤ Ymax →
+      ∀ {y : ℝ},
+        y ∈ Set.Icc CWFlow.Hairclip.Step3.yG0 700 →
+          CWFlow.Hairclip.Step3.slopeOf 700 h y = CWFlow.Hairclip.Step3.slopeOf Ymax h y
+tip_ray_first_gen : ∀ (S : CWFlow.Hairclip.Shrinker),
+  Hairclip.Num.TipS S →
+    CWFlow.Hairclip.Glue.ArmCoreS S →
+      ∀ {c : ℝ → ℂ},
+        Differentiable ℝ c →
+          ∀ {θ₀ Ymax : ℝ} {u θ h ϑ : ℝ → ℝ},
+            CWFlow.Hairclip.Step3.IsCharts S c θ₀ Ymax u θ h ϑ →
+              700 ≤ Ymax →
+                (∀ x ∈ Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS, |u x| ≤ 61) →
+                  ∀ x ∈ Set.Icc 34.25 60,
+                    S.rayY (S.Psi x (u x)) ∈ Set.Icc 31 58 ∧
+                      |S.rayY (S.Psi x (u x)) - (x - CWFlow.Hairclip.Step3.yShift)| ≤ 11e-4 ∧
+                        CWFlow.Hairclip.Step3.slopeOf Ymax h (S.rayY (S.Psi x (u x))) *
+                            (CWFlow.Hairclip.GraphOp.alG (S.k x) (u x) * S.rayY (S.T x) -
+                              derivWithin u (Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS) x *
+                                S.rayH (S.T x)) =
+                          CWFlow.Hairclip.GraphOp.alG (S.k x) (u x) * S.rayH (S.T x) +
+                            derivWithin u (Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS) x *
+                              S.rayY (S.T x)
+tip_to_ray_of_link_le : ∀ (S : CWFlow.Hairclip.Shrinker),
+  Hairclip.Num.TipS S →
+    ∀ {c : ℝ → ℂ} {θ₀ : ℝ} {u θ h ϑ : ℝ → ℝ},
+      CWFlow.Hairclip.Step3.IsCharts S c θ₀ 700 u θ h ϑ →
+        (∀ x ∈ Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS, |u x| ≤ 61) →
+          ∀ {x : ℝ},
+            x ∈ Set.Icc 0 CWFlow.Hairclip.Step3.XS →
+              (∀ x₀ ∈ Set.Icc 0 CWFlow.Hairclip.Step3.XS, ϑ CWFlow.Hairclip.Step3.yG0 = θ x₀ → x₀ ≤ x) →
+                ∃ z ∈ Set.Icc CWFlow.Hairclip.Step3.yG0 700, ϑ z = θ x
+tipY_monotoneOn : ∀ (S : CWFlow.Hairclip.Shrinker),
+  CWFlow.Hairclip.Glue.ArmRampS S →
+    ∀ {u : ℝ → ℝ},
+      ContDiffOn ℝ 1 u (Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS) →
+        (∀ x ∈ Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS, |S.k x * u x| ≤ 1 / 2) →
+          (∀ x ∈ Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS,
+              |derivWithin u (Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS) x| ≤ 1) →
+            MonotoneOn (fun z => S.rayY (S.Γ z) - u z * S.rayH (S.T z)) (Set.Icc 15 60)
+tip_ray_first_ramp : ∀ (S : CWFlow.Hairclip.Shrinker),
+  Hairclip.Num.TipS S →
+    CWFlow.Hairclip.Glue.ArmRampS S →
+      ∀ {c : ℝ → ℂ},
+        Differentiable ℝ c →
+          ∀ {θ₀ Ymax : ℝ} {u θ h ϑ : ℝ → ℝ},
+            CWFlow.Hairclip.Step3.IsCharts S c θ₀ Ymax u θ h ϑ →
+              700 ≤ Ymax →
+                (∀ x ∈ Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS, |S.k x * u x| ≤ 1 / 2) →
+                  (∀ x ∈ Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS,
+                      |derivWithin u (Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS) x| ≤ 1) →
+                    ∀ x ∈ Set.Icc 15 60,
+                      14 < S.rayY (S.Psi x (u x)) →
+                        S.rayY (S.Psi x (u x)) ∈ Set.Icc CWFlow.Hairclip.Step3.yG0 700 ∧
+                          CWFlow.Hairclip.Step3.slopeOf Ymax h (S.rayY (S.Psi x (u x))) *
+                              (CWFlow.Hairclip.GraphOp.alG (S.k x) (u x) * S.rayY (S.T x) -
+                                derivWithin u (Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS) x *
+                                  S.rayH (S.T x)) =
+                            CWFlow.Hairclip.GraphOp.alG (S.k x) (u x) * S.rayH (S.T x) +
+                              derivWithin u (Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS) x *
+                                S.rayY (S.T x)
+@trc_level1_core : ∀ {F rY rH al u1 : ℝ},
+  F * (al * rY - u1 * rH) = al * rH + u1 * rY →
+    |F| ≤ 0.11 → 0.99 ≤ rY → rY ≤ 1 → |rH| ≤ 1e-6 → |al - 1| ≤ 61e-6 → |u1 - F| ≤ 1e-5
+@Uprof_lip_b1c : ∀ {α a b : ℝ},
+  |α| ≤ 25e-5 →
+    a ∈ Set.Icc 14 700 →
+      b ∈ Set.Icc 14 700 → |CWFlow.Hairclip.Step3.Uprof α a - CWFlow.Hairclip.Step3.Uprof α b| ≤ 67e-5 * |a - b|
+be0_of_s0 : ∀ (S : CWFlow.Hairclip.Shrinker),
+  Hairclip.Num.TipS S →
+    CWFlow.Hairclip.Glue.ArmRampS S →
+      CWFlow.Hairclip.Glue.ArmCoreS S →
+        ∀ {Ds : CWFlow.Hairclip.Step3.SlowData} {I : Set ℝ} {γ : ℝ × ℝ → ℂ} {θ₀ : ℝ} {B : CWFlow.Hairclip.Step3.BSData}
+          {τ r : ℝ},
+          CWFlow.Curve.IsCDF I γ →
+            (B.P τ).t ∈ I →
+              CWFlow.Hairclip.Step3.MemGS S γ θ₀ B τ →
+                CWFlow.Hairclip.Step3.MemG S γ θ₀ B τ →
+                  700 ≤ B.Ymax τ →
+                    |B.alpha τ| ≤ 25e-5 →
+                      (∀ y ∈ Set.Icc 28 60, |B.f τ y| ≤ 0.11) →
+                        (∀ y ∈ Set.Icc 28 60,
+                            ∀ y' ∈ Set.Icc 28 60,
+                              |B.vA τ y| + |CWFlow.Hairclip.Step3.dProf Ds (B.alpha τ) y'| ≤ r * 153e-4) →
+                          ∀ x ∈ Set.Icc 34.25 60, |CWFlow.Hairclip.Step3.wD1 (B.w Ds τ) x| ≤ r * 153e-4 + 11e-6
+'CWFlow.Hairclip.TipRay.sDer_comp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.TipRay.Top_iter_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.TipRay.tip_ray_first_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.TipRay.tip_ray_first_ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.TipRay.be0_of_s0' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== ScratchW1A/Print.lean: rc=0 killed=False time=25s lowest_commit=7727MB

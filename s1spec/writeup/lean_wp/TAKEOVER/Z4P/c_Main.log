@@ -1,0 +1,117 @@
+'\\wsl.localhost\Ubuntu\home\claude\s1spec\writeup\lean_wp\TAKEOVER\Z4P'
+CMD.EXE was started with the above path as the current directory.
+UNC paths are not supported.  Defaulting to Windows directory.
+CWFlow/Hairclip/Zone3V2/Z4Main.lean:94:55: error: unsolved goals
+S : Shrinker
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θ₀ : ℝ
+B : BSData
+τ' : ℝ
+hγ : IsCDF I γ
+hI : Icc B.t1 (B.P τ').t ⊆ I
+hP : PathData S γ θ₀ B τ'
+hϑc : ContinuousOn (fun p => B.ϑ p) (U1P.regionV B.τ₁ τ' yG0 B.Ymax)
+h5 : H5 γ B.t1 B.lam1 B.ϑ₁ B.θend
+hB4 : MemB4 γ B τ'
+hax : AxisAngles (B.f B.τ₁)
+yc : ℝ
+hyc : yc ∈ Icc 300 380
+C : Cyl
+hC : IsMemberCyl (fun θ => γ (B.t1, θ)) (B.ϑ₁ yc) (coneFam.Lrel * B.lam1) coneFam.X C
+um up : ℝ → ℝ
+hJ : GraphArc γ C B.t1 (B.P τ').t um up
+hθ : B.ϑ₁ yc ∈ Icc (um B.t1) (up B.t1)
+τc τ : ℝ
+hτc : τc ∈ Icc 0 (((B.P τ').t - B.t1) / C.L ^ 4)
+hτ : τ ∈ Icc B.τ₁ τ'
+hτt : (B.P τ).t = B.t1 + C.L ^ 4 * τc
+w : ℂ := (starRingEnd ℂ) S.rayDir * C.e
+A0 : ℝ := ((starRingEnd ℂ) S.rayDir * (C.z0 - ↑(B.P τ).xi)).re / B.lam τ
+B0 : ℝ := ((starRingEnd ℂ) S.rayDir * (C.z0 - ↑(B.P τ).xi)).im / B.lam τ
+lamr : ℝ := C.L / B.lam τ
+G : ℝ → ℝ := fun x => graphFn γ C B.t1 um up (τc, x)
+hl1 : 0 < B.lam1
+hlτ : 0 < B.lam τ
+htm : ∀ τ ∈ Icc B.τ₁ τ', B.t1 ≤ (B.P τ).t ∧ (B.P τ).t ≤ (B.P τ').t
+hlle : ∀ τ ∈ Icc B.τ₁ τ', B.lam τ ≤ B.lam1
+hdrift : ∀ τ ∈ Icc B.τ₁ τ', |(B.P τ).xi - (B.P B.τ₁).xi| ≤ 1 / 100000 * B.lam1
+hD : ‖S.rayDir‖ = 1
+x : ℝ
+hx : x ∈ Icc (-C.X) C.X
+u : ℝ
+hu : u ∈ Icc (um (B.P τ).t) (up (B.P τ).t)
+hxi : C.xi (γ ((B.P τ).t, u)) = C.L * x
+hGx : graphFn γ C B.t1 um up (τc, x) = C.eta (γ ((B.P τ).t, u)) / C.L
+y : ℝ
+hy : y ∈ Icc yG0 (B.Ymax τ)
+hyu : B.ϑ (τ, y) = u
+hray : (B.P τ).curve γ (B.ϑ (τ, y)) = S.rayPt y (B.h (τ, y))
+hz : γ ((B.P τ).t, u) = ↑(B.lam τ) * S.rayPt y (B.h (τ, y)) + ↑(B.P τ).xi
+he : C.e * (starRingEnd ℂ) C.e = 1
+hL : ↑C.L ≠ 0
+⊢ C.eta (γ ((B.P τ).t, u)) * C.L / C.L = C.eta (γ ((B.P τ).t, u))
+CWFlow/Hairclip/Zone3V2/Z4Main.lean:118:15: error: No goals to be solved
+CWFlow/Hairclip/Zone3V2/Z4Main.lean:121:13: error: No goals to be solved
+CWFlow/Hairclip/Zone3V2/Z4Main.lean:143:57: error: unsolved goals
+S : Shrinker
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θ₀ : ℝ
+B : BSData
+τ' : ℝ
+hγ : IsCDF I γ
+hI : Icc B.t1 (B.P τ').t ⊆ I
+hP : PathData S γ θ₀ B τ'
+hϑc : ContinuousOn (fun p => B.ϑ p) (U1P.regionV B.τ₁ τ' yG0 B.Ymax)
+h5 : H5 γ B.t1 B.lam1 B.ϑ₁ B.θend
+hB4 : MemB4 γ B τ'
+hax : AxisAngles (B.f B.τ₁)
+yc : ℝ
+hyc : yc ∈ Icc 300 380
+C : Cyl
+hC : IsMemberCyl (fun θ => γ (B.t1, θ)) (B.ϑ₁ yc) (coneFam.Lrel * B.lam1) coneFam.X C
+um up : ℝ → ℝ
+hJ : GraphArc γ C B.t1 (B.P τ').t um up
+hθ : B.ϑ₁ yc ∈ Icc (um B.t1) (up B.t1)
+τc τ : ℝ
+hτc : τc ∈ Icc 0 (((B.P τ').t - B.t1) / C.L ^ 4)
+hτ : τ ∈ Icc B.τ₁ τ'
+hτt : (B.P τ).t = B.t1 + C.L ^ 4 * τc
+w : ℂ := (starRingEnd ℂ) S.rayDir * C.e
+A0 : ℝ := ((starRingEnd ℂ) S.rayDir * (C.z0 - ↑(B.P τ).xi)).re / B.lam τ
+B0 : ℝ := ((starRingEnd ℂ) S.rayDir * (C.z0 - ↑(B.P τ).xi)).im / B.lam τ
+lamr : ℝ := C.L / B.lam τ
+G : ℝ → ℝ := fun x => graphFn γ C B.t1 um up (τc, x)
+hl1 : 0 < B.lam1
+hlτ : 0 < B.lam τ
+htm : ∀ τ ∈ Icc B.τ₁ τ', B.t1 ≤ (B.P τ).t ∧ (B.P τ).t ≤ (B.P τ').t
+hlle : ∀ τ ∈ Icc B.τ₁ τ', B.lam τ ≤ B.lam1
+hdrift : ∀ τ ∈ Icc B.τ₁ τ', |(B.P τ).xi - (B.P B.τ₁).xi| ≤ 1 / 100000 * B.lam1
+hD : ‖S.rayDir‖ = 1
+hpt :
+  ∀ x ∈ Icc (-C.X) C.X, ∃ y ∈ Icc yG0 (B.Ymax τ), cylPt C x (G x) = ↑(B.lam τ) * S.rayPt y (B.h (τ, y)) + ↑(B.P τ).xi
+hrel :
+  ∀ x ∈ Icc (-C.X) C.X,
+    A0 + lamr * (w.re * x - w.im * G x) ∈ Icc yG0 (B.Ymax τ) ∧
+      B.h (τ, A0 + lamr * (w.re * x - w.im * G x)) = B0 + lamr * (w.im * x + w.re * G x) ∧
+        cylPt C x (G x) =
+          ↑(B.lam τ) * S.rayPt (A0 + lamr * (w.re * x - w.im * G x)) (B.h (τ, A0 + lamr * (w.re * x - w.im * G x))) +
+            ↑(B.P τ).xi
+x : ℝ
+hxb : x ∈ Icc (-C.X) C.X
+h146 : Rlo + 1 ≤ S.rayY ((cylPt C x (graphFn γ C B.t1 um up (τc, x)) - ↑(B.P B.τ₁).xi) / ↑B.lam1)
+h252 : S.rayY ((cylPt C x (graphFn γ C B.t1 um up (τc, x)) - ↑(B.P B.τ₁).xi) / ↑B.lam1) < 252
+Xf : ℝ := A0 + lamr * (w.re * x - w.im * G x)
+hz : cylPt C x (G x) = ↑(B.lam τ) * S.rayPt Xf (B.h (τ, Xf)) + ↑(B.P τ).xi
+hzz : cylPt C x (graphFn γ C B.t1 um up (τc, x)) = cylPt C x (G x)
+⊢ (↑(B.lam τ) * S.rayPt Xf (B.h (τ, Xf)) + ↑(B.P τ).xi - ↑(B.P B.τ₁).xi) / ↑B.lam1 =
+    (↑(B.lam τ) * S.rayPt Xf (B.h (τ, Xf)) + (↑(B.P τ).xi - ↑(B.P B.τ₁).xi)) / ↑B.lam1
+CWFlow/Hairclip/Zone3V2/Z4Main.lean:327:2: warning: Try this: intro S I γ θ₀ B τ' hγ hI hP hϑc hα h5 hB4 hax hreg hU θc hθc C hC um up hJ hθ τc hτc
+'CWFlow.Hairclip.Zone3V2.Z4.ufineStrip2c_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Zone3V2/Z4Main.lean:334:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Zone3V2.Z4.ufineStrip2c_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Zone3V2.Z4.ufineStrip2c_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/Zone3V2/Z4Main.lean: rc=1 killed=False time=40s lowest_commit=8357MB

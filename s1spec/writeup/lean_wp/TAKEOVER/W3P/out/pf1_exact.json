@@ -1,0 +1,333 @@
+{
+ "all_pass": true,
+ "args": {
+  "argv": [
+   "tools/pf1_spn.py"
+  ],
+  "env": {
+   "NBOX": null,
+   "PYTHONHASHSEED": "0"
+  },
+  "flint": "0.9.0",
+  "inputs": {
+   "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/W3P/tools/common.py": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "94c5583a6e92fb1785df0562ac9fb96c6e52af583f62891e568c587d6543a2f3"
+   },
+   "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/W3P/tools/pf1_spn.py": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "e7a07e21f53aa8f7d64db774ef5d3de3aaf1fdc923397c94bf2305dfdd0ae6f0"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/flux/out/chart4_shell.json": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "88307694104cc8eb23925a1af5f0e7ea0f2150c1eb0228c489d401b6f4b8456f"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/flux/out/flux2_data.json": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "f54a7774bf94112cbd02210033dfa69a9a1114ab919a66a25eaf03738505b0af"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/Flux2/ConstsR.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "e2078df7c484d5f13b4224fcc99ff398c9619d2faabada678a5373d4f109a9ba"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/Flux3/Window.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "fc657840cc54a76e1146a99ccbcc36e530ea8c785b13f2ff2c7114bdc0edf0a8"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/Glue/HairConsts.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "21fad7f39bc70b351ea2839072f407cc11c2d3c793a6e525107982462c2e03a2"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/TipRay/ChartNum.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "25e245d6778acdee7e134fbc66e9d5de0cd635565c35a6419609584286c6912c"
+   }
+  },
+  "lean_repo": {
+   "git_head": "2e66bc2a08043382de337b0fd4815dd4fef5425a",
+   "note": "Lean files read as text (literals); their sha256 are in inputs; not pinned",
+   "path": "/mnt/c/Users/micahw/hairclip"
+  },
+  "manifest": {
+   "path": "/home/claude/s1spec/step4/p2/out_v39/FINAL_manifest_v39.json",
+   "sha256": "72bf1de50b1c9a8aeae6ed2015a48bec5ecff085625cc44f2b34091bf23b9415"
+  },
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "sympy": "1.14.0"
+ },
+ "checks": {
+  "ChartNum shell literals parsed (AshK x5, Bsh x6, Bsh422, rhoSh, eSh)": true,
+  "PF1: every MDataArith node holds exactly at hairK and the FWL literals": true,
+  "SPN P2sqSh: up double >= arb upper; lit 1.49258e-28 >= up (exact)": true,
+  "SPN PShI2: up double >= arb upper; lit 2.82572e-15 >= up (exact)": true,
+  "SPN PShI3: up double >= arb upper; lit 4.40497e-19 >= up (exact)": true,
+  "SPN PShI4: up double >= arb upper; lit 5.3376e-22 >= up (exact)": true,
+  "SPN dShI0: up double >= arb upper; lit 8.31165e-10 >= up (exact)": true,
+  "SPN dShI1: up double >= arb upper; lit 2.84762e-9 >= up (exact)": true,
+  "SPN dShI2: up double >= arb upper; lit 1.0725e-8 >= up (exact)": true,
+  "SPN dShI3: up double >= arb upper; lit 4.26808e-8 >= up (exact)": true,
+  "SPN dShI4: up double >= arb upper; lit 1.7588e-7 >= up (exact)": true,
+  "chart4_shell: shell [54.75, 57.76], alpha box 2.5e-4, 49 cells": true,
+  "hairK text (Eh, C0, C1) as transcribed": true,
+  "level-2 absorption factor 1 - Bsh22/smin^2 > 0": true,
+  "theta: 4 (level 3) + 15 (level 4) exact rationals, positive, sums <= 1": true,
+  "witnesses: r >= 0 and r^2 * (x or 1/x) relation exact": true,
+  "|S|_s Lean bound 3/54.75 = 4/73 >= certified log(57.76/54.75)": true
+ },
+ "exact_values": {
+  "M0_needed": "0.01713232211464796",
+  "M1_needed": "0.00281231840442707",
+  "M2_needed": "0.0012464652082875899",
+  "m3c": "1.578818407657983e-05",
+  "m3s": "2.7185949692855386e-07",
+  "m4c": "0.003675869040286358",
+  "m4s": "8.451542753371932e-06"
+ },
+ "inputs": {
+  "FC": {
+   "sig2c": "1.99466e-8",
+   "sig2s": "0.00126324"
+  },
+  "FWL": {
+   "M0": "0.017210551",
+   "M1": "0.0028137016",
+   "M2": "0.001262702",
+   "m3c": "0.00001579674",
+   "m3s": "2.809911e-7",
+   "m4c": "0.003675884",
+   "m4s": "0.000008462121"
+  },
+  "beta_A": "2",
+  "hairK": {
+   "C0_1": "0.00016626",
+   "C0_2": "116.3593",
+   "C1_1": "5.52694e-8",
+   "C1_2": "0.2605999",
+   "Eh": [
+    "0.0000012004",
+    "0.00010442",
+    "0.0567904"
+   ]
+  },
+  "shell": {
+   "AshK": [
+    "1.68492e-44",
+    "2.25973e-42",
+    "3.02299e-40",
+    "4.07569e-38",
+    "5.54553e-36"
+   ],
+   "Bsh": {
+    "22": "3.54039e-40",
+    "32": "9.61483e-38",
+    "33": "2.58601e-38",
+    "42": "2.18232e-35",
+    "43": "8.83222e-36",
+    "44": "1.77122e-36"
+   },
+   "Bsh422": "1.39685e-36",
+   "eSh": "1.60368e-44",
+   "rhoSh": "2.22045e-16"
+  },
+  "sigma_max": "57.76",
+  "sigma_min": "54.75",
+  "spn": {
+   "P2sqSh": "1.49258e-28",
+   "PShI": {
+    "2": "2.82572e-15",
+    "3": "4.40497e-19",
+    "4": "5.3376e-22"
+   },
+   "Sds": "4/73",
+   "dShI": [
+    "8.31165e-10",
+    "2.84762e-9",
+    "1.0725e-8",
+    "4.26808e-8",
+    "1.7588e-7"
+   ]
+  },
+  "theta": {
+   "level3": [
+    "982975891/1000000004",
+    "2323/1000000004",
+    "8276789/500000002",
+    "234103/500000002"
+   ],
+   "level4": [
+    "198561828/200000003",
+    "1/200000003",
+    "1/1000000015",
+    "1/1000000015",
+    "1/1000000015",
+    "1/1000000015",
+    "1/1000000015",
+    "1423182/200000003",
+    "16/1000000015",
+    "1/1000000015",
+    "1/1000000015",
+    "1/1000000015",
+    "1/1000000015",
+    "73231/1000000015",
+    "242/142857145"
+   ]
+  },
+  "y_max": "57.76 + eSh"
+ },
+ "nodes": {
+  "M0: smax*ypt0^2 <= M0^2": {
+   "holds": true,
+   "lhs": 0.00029351646104005554,
+   "note": "M_0 <= smax^1/2 y_0",
+   "rhs": 0.000296203065723601,
+   "room": 0.004566157747241784,
+   "squared": true
+  },
+  "M1: ypt1^2 <= smin*M1^2": {
+   "holds": true,
+   "lhs": 0.0004330251307313873,
+   "note": "M_1 <= smin^-1/2 y_1",
+   "rhs": 0.00043345118898788015,
+   "room": 0.0004918346268163454,
+   "squared": true
+  },
+  "M2: (r2+ypt1)^2 <= smin^3 d22^2 M2^2": {
+   "holds": true,
+   "lhs": 0.25498386056340583,
+   "note": "M_2 <= smin^-3/2 (y_2 + y_1), y_2 <= r_2 + Bsh22 smin^-1/2 M_2",
+   "rhs": 0.26167010413382563,
+   "room": 0.01302626948947605,
+   "squared": true
+  },
+  "m3c: sum w^2 a/theta <= FWL.m3c": {
+   "holds": true,
+   "lhs": 1.578818407657983e-05,
+   "note": "int_I M_3^2 <= m3c + m3s T (constant part)",
+   "rhs": 1.579674e-05,
+   "room": 0.0005419194112932235,
+   "squared": false
+  },
+  "m3s: sum w^2 b/theta <= FWL.m3s": {
+   "holds": true,
+   "lhs": 2.7185949692855386e-07,
+   "note": "slope part",
+   "rhs": 2.809911e-07,
+   "room": 0.03358942091269301,
+   "squared": false
+  },
+  "m4c: sum w^2 a/theta <= FWL.m4c": {
+   "holds": true,
+   "lhs": 0.003675869040286358,
+   "note": "int_I M_4^2 <= m4c + m4s T, s2 window = FC.sig2c/s (F4 order m3 -> s2 -> m4)",
+   "rhs": 0.003675884,
+   "room": 4.069708000375982e-06,
+   "squared": false
+  },
+  "m4s: sum w^2 b/theta <= FWL.m4s": {
+   "holds": true,
+   "lhs": 8.451542753371932e-06,
+   "note": "slope part",
+   "rhs": 8.462121e-06,
+   "room": 0.0012516349898186174,
+   "squared": false
+  },
+  "s2c (DataArith): M2 m3c <= FC.sig2c": {
+   "holds": true,
+   "lhs": 1.994657519148e-08,
+   "note": "Agmon window, lam_s = 1 (Lean dataArith_hairR)",
+   "rhs": 1.99466e-08,
+   "room": 1.2437483509764036e-06,
+   "squared": false
+  },
+  "s2s (DataArith): M2^2/3 + M2 + M2 m3s <= FC.sig2s": {
+   "holds": true,
+   "lhs": 0.0012632338269216252,
+   "note": "Agmon window slope",
+   "rhs": 0.00126324,
+   "room": 4.886726624242499e-06,
+   "squared": false
+  }
+ },
+ "stage": "W3P PF1: MDataArith exact rational node at hairK and FWL",
+ "vs_gates_hairK": {
+  "m3c": {
+   "exact_node": 1.578818407657983e-05,
+   "gates_hairK_replay": 1.578818407658e-05,
+   "rel": -1.0769163338864018e-14
+  },
+  "m3s": {
+   "exact_node": 2.7185949692855386e-07,
+   "gates_hairK_replay": 2.718594969282e-07,
+   "rel": 1.3016254740705335e-12
+  },
+  "m4c": {
+   "exact_node": 0.003675869040286358,
+   "gates_hairK_replay": 0.003675869040286,
+   "rel": 9.747758156208874e-14
+  },
+  "m4s": {
+   "exact_node": 8.451542753371932e-06,
+   "gates_hairK_replay": 8.451542753372e-06,
+   "rel": -7.993605777301127e-15
+  }
+ },
+ "witnesses": {
+  "isqSmin": {
+   "r": "0.13514747568",
+   "x": 0.0182648401826484
+  },
+  "rD0": {
+   "r": "0.0000288299323621",
+   "x": 8.31165e-10
+  },
+  "rD1": {
+   "r": "0.0000533630958623",
+   "x": 2.84762e-09
+  },
+  "rD2": {
+   "r": "0.000103561575887",
+   "x": 1.0725e-08
+  },
+  "rD3": {
+   "r": "0.000206593320318",
+   "x": 4.26808e-08
+  },
+  "rD4": {
+   "r": "0.000419380495494",
+   "x": 1.7588e-07
+  },
+  "rP2": {
+   "r": "5.31575018225e-8",
+   "x": 2.82572e-15
+  },
+  "rP2sq": {
+   "r": "1.22171191367e-14",
+   "x": 1.49258e-28
+  },
+  "rP3": {
+   "r": "6.63699480187e-10",
+   "x": 4.40497e-19
+  },
+  "rP4": {
+   "r": "2.31032465252e-11",
+   "x": 5.3376e-22
+  },
+  "rS": {
+   "r": "0.234082294393",
+   "x": 0.0547945205479452
+  },
+  "zq0": {
+   "r": "0.00222542297746",
+   "x": 4.9525074285714295e-06
+  },
+  "zq1": {
+   "r": "0.020755892795",
+   "x": 0.00043080708571428583
+  },
+  "zq2": {
+   "r": "0.484046448775",
+   "x": 0.23430096457142863
+  }
+ }
+}

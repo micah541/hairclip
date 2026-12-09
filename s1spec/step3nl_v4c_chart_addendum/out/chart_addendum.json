@@ -1,0 +1,492 @@
+{
+ "a_core_two_zone": {
+  "corebox": {
+   "far": "sigma > 32: |w| <= 1/2, |w'| <= 0.02, |w''| <= 0.6/32, |alpha| <= 1.5e-4",
+   "near": "sigma <= 32: RampBox, |alpha| <= 1.5e-4"
+  },
+  "one_zone_replay": {
+   "e": 3.3381890826597627e-20,
+   "sup_add": [
+    3.948644210952588e-19,
+    2.140015886974352e-17
+   ]
+  },
+  "rampbox": {
+   "cert_boxes": {
+    "w0": 0.0007475057733935294,
+    "w1": 0.0011605649362786243,
+    "w2": 0.01545920832219733
+   },
+   "lean_decimals": {
+    "w0": "7.475057733935293e-4",
+    "w1": "0.001160564936278624",
+    "w2": "0.015459208322197328"
+   }
+  },
+  "results": {
+   "main_alpha1_w2_0.6over32": {
+    "argmax_cell_sigma0": {
+     "chiC0": "28.0"
+    },
+    "far_box": {
+     "alpha": "[0.00015000000000000000000000000000000000000 +/- 1.13e-42]",
+     "w0": "1/2",
+     "w1": "0.02",
+     "w2": "0.6/32"
+    },
+    "far_eta_max": 1.7907201930021616e-22,
+    "fields": {
+     "chiC0": {
+      "far": 1.485163370940902e-22,
+      "far_over_literal": 0.0003761198253368628,
+      "holds": true,
+      "lean_literal": 3.948644210952588e-19,
+      "lean_literal_exact": "987161052738147/2500000000000000000000000000000000",
+      "near": 3.948644210952588e-19,
+      "near_equals_pinned_one_zone": true,
+      "rel_room": 4.285436108962086e-17,
+      "two_zone": 3.948644210952588e-19
+     },
+     "chiC1": {
+      "far": 9.80792699971262e-21,
+      "far_over_literal": 0.000458310943363112,
+      "holds": true,
+      "lean_literal": 2.140015886974352e-17,
+      "lean_literal_exact": "133750992935897/6250000000000000000000000000000",
+      "near": 2.140015886974352e-17,
+      "near_equals_pinned_one_zone": true,
+      "rel_room": 2.1422130312635453e-17,
+      "two_zone": 2.140015886974352e-17
+     },
+     "eC": {
+      "far": 8.760411514228532e-23,
+      "far_over_literal": 0.0026243005705502203,
+      "holds": true,
+      "lean_literal": 3.338189082659763e-20,
+      "lean_literal_exact": "3338189082659763/100000000000000000000000000000000000",
+      "near": 3.3381890826597627e-20,
+      "near_equals_pinned_one_zone": true,
+      "rel_room": 9.857514061152357e-17,
+      "two_zone": 3.3381890826597627e-20
+     }
+    },
+    "near_eta_max": 6.668740327088554e-20
+   },
+   "variant_alpha2.5e-4_w2_0.6over31": {
+    "argmax_cell_sigma0": {
+     "chiC0": "28.0"
+    },
+    "far_box": {
+     "alpha": "[0.00025000000000000000000000000000000000000 +/- 1.36e-42]",
+     "w0": "1/2",
+     "w1": "0.02",
+     "w2": "0.6/31"
+    },
+    "far_eta_max": 2.0079056145610926e-22,
+    "fields": {
+     "chiC0": {
+      "far": 1.5004201914014628e-22,
+      "far_over_literal": 0.00037998363773562036,
+      "holds": true,
+      "lean_literal": 3.948644210952588e-19,
+      "lean_literal_exact": "987161052738147/2500000000000000000000000000000000",
+      "near": 3.948644210952588e-19,
+      "near_equals_pinned_one_zone": true,
+      "rel_room": 4.285436108962086e-17,
+      "two_zone": 3.948644210952588e-19
+     },
+     "chiC1": {
+      "far": 9.94487349890555e-21,
+      "far_over_literal": 0.00046471026497686647,
+      "holds": true,
+      "lean_literal": 2.140015886974352e-17,
+      "lean_literal_exact": "133750992935897/6250000000000000000000000000000",
+      "near": 2.140015886974352e-17,
+      "near_equals_pinned_one_zone": true,
+      "rel_room": 2.1422130312635453e-17,
+      "two_zone": 2.140015886974352e-17
+     },
+     "eC": {
+      "far": 9.813241499652669e-23,
+      "far_over_literal": 0.0029396901303846428,
+      "holds": true,
+      "lean_literal": 3.338189082659763e-20,
+      "lean_literal_exact": "3338189082659763/100000000000000000000000000000000000",
+      "near": 3.3381890826597627e-20,
+      "near_equals_pinned_one_zone": true,
+      "rel_room": 9.857514061152357e-17,
+      "two_zone": 3.3381890826597627e-20
+     }
+    },
+    "near_eta_max": 6.668740327088554e-20
+   }
+  }
+ },
+ "all_pass": true,
+ "args": {
+  "argv": [
+   "code/chart_addendum.py"
+  ],
+  "env": {
+   "NBOX": null,
+   "PYTHONHASHSEED": "0"
+  },
+  "flint": "0.9.0",
+  "inputs": {
+   "/home/claude/s1spec/lin/lintail2.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "a7231c8d678097b3d88f9e17daa97b69945c48fa6534679de15c388c2f755b1d"
+   },
+   "/home/claude/s1spec/step3/hstail.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "ab86d9fac5b17ccc2f4e4dcdf902624d4f6d7e1e01ccea6dda2778c1eda16c49"
+   },
+   "/home/claude/s1spec/step3nl/agent_int/v3/c4fun.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "2b9ded5d015ea1e48705788d4a0c5b8524c30548cde7c01cb7c39a73ae71a886"
+   },
+   "/home/claude/s1spec/step3nl/h2fun.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "87f88e8fcc0ed3fbeb97d1b2e05b30d92885cdfaa9d1468e8a75967ceb4727ad"
+   },
+   "/home/claude/s1spec/step3nl/psi3fun.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "0e1c49c2f906f8fa06229f058ff5a84cc721c0b84231b2d223473758a257529f"
+   },
+   "/home/claude/s1spec/step3nl_v4c/runs/P/rate_table_fin13v4c_a0.00015.json": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "0f2abffba2a98a406ff81b070dfdf8274b501d73722db9d9361494a5449649bd"
+   },
+   "/home/claude/s1spec/step3nl_v4c_chart_addendum/code/chart_addendum.py": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "ce02efcf0ec56b456bc7ea39ba22ec14410b3cce2075538cb54197254389ba3e"
+   },
+   "/home/claude/s1spec/step3nl_v4c_chart_addendum/code/common.py": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "397e343bd8421b83ec44169498f5f8f0ddc05e6ed9a36bf9a77b0ad73dacd875"
+   },
+   "/home/claude/s1spec/step4/p2/out_v38/f12/f12_sliver.json": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "6f400290e9f4719f87f4330fd7286499a229a6259d0b614530e07fe3f78d1447"
+   },
+   "/home/claude/s1spec/step4/p2/t9h/s1chart.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "9e5081a456aaba969117af606215a97623b371dfe81ae2d8c8e4713f78d7a973"
+   },
+   "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/GATES/GATES_REPORT.md": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "d67fe4565bce34dd52574a5785f87fe6204853714ec59eff85507fc3ac422180"
+   },
+   "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/R_A5/DESIGN_A5.md": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "97e6ed6c60d16bcc2324b4ad9a0f5a41b57a012b48029472942b43caf1d794b3"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/flux/code/chart4_shell.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "97e66ce9534e34ae907a77685d91ecf7ddc7853b089894705020de336ecd60f6"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/flux/out/chart4_shell.json": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "88307694104cc8eb23925a1af5f0e7ea0f2150c1eb0228c489d401b6f4b8456f"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/n1/n1_chart.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "c29f4d77d82c38d90f7c3d8c5b4e97b7340c006faecd313dd2888c8fee662298"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/n1/out/n1_chart_fin13v4c.json": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "459fa058df41fd3190c75fc91116fe46a8272a8a45ad25b1aac5938cb73f193c"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/BSMembers.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "b8a11f5f871de5fb077c43bcafa7f4a3d0bace201c5a2ecd2cd4c76bc3ab094e"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/DefsCutoff.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "4251bededd1ca8daa11aa9d05ea605c1b59e7064527a1164ea6f0573b3025d61"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/DefsEnergy.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "2685a64df13add16d8cb1195617c1c82bbdbde62e637819d53dbd90a64b7f6b8"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/EIS/Const.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "ee64b6600e1a6cad5941d8a87c872879cdd2a4476dd37e6f9aca45ce8c54c1b8"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/EIS/Defs.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "9c69fe389e9ed09b1fda6838fcd6e5b3fae10a9ff5c3c086590bce27e3bd8675"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/EIS/DerivedSups.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "94792064f3be8928206a0fa2d432190ea716b70b7e0f925b72e94a0b9abfc03f"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/HandOff.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "0d6baefaf529edbae8ccd4344a50a116df827215e16bd928670d90d70a7abe51"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/SA/Consts.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "9767f67c589d1e71190dc723aef27b97ab63048e7ac1a9c4c2ca3b95464a0e09"
+   }
+  },
+  "lean_repo": {
+   "git_head": "fa9efc4c274247c27f0d05efbe509acb0cfd5a3d",
+   "note": "Lean files read as text (literals); their sha256 are in inputs; not pinned",
+   "path": "/mnt/c/Users/micahw/hairclip"
+  },
+  "manifest": {
+   "path": "/home/claude/s1spec/step4/p2/out_v39/FINAL_manifest_v39.json",
+   "sha256": "72bf1de50b1c9a8aeae6ed2015a48bec5ecff085625cc44f2b34091bf23b9415"
+  },
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "sympy": "1.14.0"
+ },
+ "b_shell": {
+  "boxes": {
+   "alpha": "2.5e-4",
+   "note": "standing boxes B-a, B-d, B-e of fin13v4c",
+   "w": "0.5",
+   "w1": 0.015300000000000003,
+   "w2": 0.010958904109589045
+  },
+  "literals": {
+   "Abar0": {
+    "certified_upper": 1.6849117486140952e-44,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "AshK 0",
+    "literal": "1.68492e-44",
+    "rel_room": 4.897221419218561e-06
+   },
+   "Abar1": {
+    "certified_upper": 2.2597214457346088e-42,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "AshK 1",
+    "literal": "2.25973e-42",
+    "rel_room": 3.785539765247084e-06
+   },
+   "Abar2": {
+    "certified_upper": 3.0229871578335256e-40,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "AshK 2",
+    "literal": "3.02299e-40",
+    "rel_room": 9.401847662495384e-07
+   },
+   "Abar3": {
+    "certified_upper": 4.0756862749800153e-38,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "AshK 3",
+    "literal": "4.07569e-38",
+    "rel_room": 9.139614124740324e-07
+   },
+   "Abar4": {
+    "certified_upper": 5.545524119225127e-36,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "AshK 4",
+    "literal": "5.54553e-36",
+    "rel_room": 1.0604542955268644e-06
+   },
+   "B422": {
+    "certified_upper": 1.3968402262540758e-36,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "Bsh422",
+    "literal": "1.39685e-36",
+    "rel_room": 6.997039275111261e-06
+   },
+   "Bbar22": {
+    "certified_upper": 3.540388602950622e-40,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "Bsh22",
+    "literal": "3.54039e-40",
+    "rel_room": 3.9460339946383365e-07
+   },
+   "Bbar32": {
+    "certified_upper": 9.614823705885754e-38,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "Bsh32",
+    "literal": "9.61483e-38",
+    "rel_room": 6.546260689311421e-07
+   },
+   "Bbar33": {
+    "certified_upper": 2.586006216799253e-38,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "Bsh33",
+    "literal": "2.58601e-38",
+    "rel_room": 1.4629511415470595e-06
+   },
+   "Bbar42": {
+    "certified_upper": 2.1823187125247575e-35,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "Bsh42",
+    "literal": "2.18232e-35",
+    "rel_room": 5.899574773726807e-07
+   },
+   "Bbar43": {
+    "certified_upper": 8.832213968481104e-36,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "Bsh43",
+    "literal": "8.83222e-36",
+    "rel_room": 6.828999973421216e-07
+   },
+   "Bbar44": {
+    "certified_upper": 1.7712175377261657e-36,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "Bsh44",
+    "literal": "1.77122e-36",
+    "rel_room": 1.390158905874182e-06
+   },
+   "e": {
+    "certified_upper": 1.6036743440259826e-44,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "eSh",
+    "literal": "1.60368e-44",
+    "rel_room": 3.526884394256861e-06
+   },
+   "eps_c": {
+    "certified_upper": 3.919780809153877e-44,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "epsSh",
+    "literal": "3.91979e-44",
+    "rel_room": 2.34473471105389e-06
+   },
+   "rho_meas": {
+    "certified_upper": 2.220446049250314e-16,
+    "holds": true,
+    "is_minimal_6digit_up": true,
+    "lean": "rhoSh",
+    "literal": "2.22045e-16",
+    "rel_room": 1.77925948134023e-06
+   }
+  }
+ },
+ "c_feed": {
+  "KR16_upper": 30208.00613945124,
+  "context": {
+   "note": "verifier values at sqrt(Lambda_max) of the alpha1 row; homogeneous of degree 1 in s: the room above comes from the finer joint sup, not from these",
+   "pinned_S_ramp": 0.0007475057733935293,
+   "pinned_far_max": {
+    "far_w": 0.0005907035903341892,
+    "sI1": 0.001160564936278624,
+    "sI2": 0.015459208322197328
+   }
+  },
+  "nbox": 100000,
+  "peak": "5.3085e-8",
+  "rows": {
+   "far.sI1": {
+    "abs_room": 2.2190564576670295e-07,
+    "bound_upper": 0.0011603430306328575,
+    "box": "wR1",
+    "box_literal": "0.001160564936278624",
+    "holds": true,
+    "rel_room": 0.00019120485104284478,
+    "what": "RampSupNum.far (1): sI1 <= wR1: |w'| on [16.25, 34.25]"
+   },
+   "far.sI2": {
+    "abs_room": 2.4467339177355574e-06,
+    "bound_upper": 0.015456761588279595,
+    "box": "wR2",
+    "box_literal": "0.015459208322197328",
+    "holds": true,
+    "rel_room": 0.00015827032450441717,
+    "what": "sI2 <= wR2: |w''| on [16.25, 34.25] (implied by far (2))"
+   },
+   "far.sliver": {
+    "abs_room": 2.4467338222449817e-06,
+    "bound_upper": 0.015456761588375084,
+    "box": "wR2",
+    "box_literal": "0.015459208322197328",
+    "holds": true,
+    "rel_room": 0.00015827031832747887,
+    "what": "RampSupNum.far (2): (1 + 2.7e-14) sI2 + 1.08e-10 sI1 <= wR2: |w''| on x in [16.249, 16.25)"
+   },
+   "ir.sset0_K12": {
+    "abs_room": 0.0007398206425648439,
+    "bound_upper": 7.685130828685445e-06,
+    "box": "wR0",
+    "box_literal": "7.475057733935293e-4",
+    "holds": true,
+    "rel_room": 0.9897189679301118,
+    "what": "RampSupNum.ir: sset0(K12) <= wR0"
+   },
+   "ir.sset0_KR16": {
+    "abs_room": 0.0007051054745278944,
+    "bound_upper": 4.240029886563488e-05,
+    "box": "wR0",
+    "box_literal": "7.475057733935293e-4",
+    "holds": true,
+    "rel_room": 0.9432776302540837,
+    "what": "RampSupNum.ir: sset0(KR16) <= wR0"
+   },
+   "ir.sset1_K12": {
+    "abs_room": 0.0006120402863623982,
+    "bound_upper": 0.00013546548703113117,
+    "box": "wR0",
+    "box_literal": "7.475057733935293e-4",
+    "holds": true,
+    "rel_room": 0.8187766678829189,
+    "what": "RampSupNum.ir: sset1(K12) <= wR0"
+   },
+   "ir.sset1_KR16": {
+    "abs_room": 1.1743816056511209e-07,
+    "bound_upper": 0.0007473883352329643,
+    "box": "wR0",
+    "box_literal": "7.475057733935293e-4",
+    "holds": true,
+    "rel_room": 0.00015710669368072694,
+    "what": "RampSupNum.ir: sset1(KR16) <= wR0  (|w|, |w'| on [10.25, 16.25], covers the x-sliver for w, w')"
+   },
+   "s0s": {
+    "abs_room": 0.00011592601569957557,
+    "bound_upper": 0.0006315797576939539,
+    "box": "wR0",
+    "box_literal": "7.475057733935293e-4",
+    "holds": true,
+    "rel_room": 0.15508377302999846,
+    "what": "RampSupNum.s0s: sset0(KR16) + sqrt(min PHI34 PHI34_c4) V0 <= wR0 (independent maxima): |w| on [16.25, 34.25]"
+   }
+  }
+ },
+ "checks": {
+  "(a) RampBox decimals wR0..2 parse to the raw doubles and are <= the certificate boxes (exact)": true,
+  "(a) [main_alpha1_w2_0.6over32] chiC0, chiC1, eC >= two-zone enclosures (exact vs Lean literal); far eta < 1": true,
+  "(a) [variant_alpha2.5e-4_w2_0.6over31] chiC0, chiC1, eC >= two-zone enclosures (exact vs Lean literal); far eta < 1": true,
+  "(a) chi_0, chi_1 free of b2, b3 (B_02 = B_03 = B_12 = B_13 = 0) [sym]": true,
+  "(a) main: near-zone sups equal the pinned one-zone values (core sups attained in [28, 32])": true,
+  "(a) n1_chart recorded verifier boxes == UPd(raw doubles of the pinned rate table)": true,
+  "(a) near zone sigma <= 32 lies in x = sigma - sigma_tip <= 34.25 (verifier sup range [16.25, 34.25])": true,
+  "(a) one-zone replay == pinned n1_chart core sup_add[0], sup_add[1], e, bit for bit (evaluator identity)": true,
+  "(b) all 15 shell literals >= pinned chart4_shell certified uppers (exact)": true,
+  "(b) chart4_shell boxes: alpha 2.5e-4, |w| <= 1/2; ShellBox |w'| <= 0.0153 <= cert w1, 0.6/54.75 <= cert w2 (exact)": true,
+  "(b) shell sigma-range [54.75, 57.76] contains [57, 60] - sigma_tip for sigma_tip in [-2.25, -2.249]": true,
+  "(b) the 14 gate-A0 shell literals appear in GATES_REPORT sec. A.4 (eps_c is DESIGN_A5 only)": true,
+  "(b) the 15 shell literals == those of DESIGN_A5 sec. 2.3 (ChartNum draft)": true,
+  "(c) all RampSupNum rows hold at peak = 5.3085e-8, NBOX = 100000 (certified, monotone corners)": true,
+  "(c) sliver literals 2.7e-14 >= f12 sup|1/zeta - 1| and 1.08e-10 >= f12 sup|(1/zeta)'| (pinned f12_sliver F2, exact)": true,
+  "lean: KR16 = Real.exp (phi 16.25), phi x = (1 + x ^ 2) ^ (2 / 3 : \u211d) / 4 (text)": true,
+  "lean: SA.peak = 5.3085e-8; chiC0, chiC1, eC present (SA/Consts.lean)": true,
+  "lean: alpha1 = 3/20000 (HandOff.lean); muL = 2/25, epsI = 3/100000, epsE = 1/100000 (DefsEnergy.lean)": true,
+  "lean: derived-sup formulas sI1V, sI2V, sset0, sset1, S0sV as used in (c) (EIS/DerivedSups.lean text)": true,
+  "lean: eiC fields ('KW', 'PSI1W', 'C1W', 'c1', 'PHX', 'K12', 'PHI34', 'PHI34_c4') present and > 0 (EIS/Const.lean)": true,
+  "lean: member boxes w60 |w| <= 1/2, d1 |w'| <= 0.02, s1 yOf x * |w''| <= 0.6 (BSMembers.lean text)": true,
+  "sigma_tip enclosure inside [-2.25, -2.249] (s1chart.SIG_TIP)": true
+ },
+ "label": "certified (python-flint arb 128 bit, outward via math.nextafter; exact Fraction comparisons); not yet pinned",
+ "spec": "writeup/lean_wp/TAKEOVER/R_A5/DESIGN_A5.md sec. 2.3, 3.4, 4.3, 5 (F-2), 6",
+ "stage": "step3nl_v4c_chart_addendum"
+}

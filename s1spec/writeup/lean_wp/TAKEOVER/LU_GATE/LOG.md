@@ -1,0 +1,13 @@
+# LU_GATE log (Lemma U replay gate; Python only)
+
+Real timestamps from `date` on this machine (PST).
+
+- 2026-12-08 15:42:40 Read AUDIT.md §3/§4, SCOPE_LEMMA_U.md, cert5 README/JSON, ghat_arb.py, u1_ghat.py, ghat_design_arb.py, u2_K.py, ulib.py, ramp_U.py, zone3.py, z3lib.py, assemble_U.py, lemmaU_v44.tex Steps 0-10.
+- 15:25 g_weight.py (own Gamma_m/kappa B&B): Gamma_1(Theta) <= 4 + 8e-29 (tails at |sigma| >= 16), polynomials checked against mpmath numeric derivatives.
+- g_ghat.py: own Faa di Bruno/At; own A-coefficient sups are TIGHTER than the chain's (chain uses naive interval eval on 600 cells: up to +0.24% on high derivatives). With the chain's sups injected the port reproduces u1_ghat.json (Ghat, Y_next), u2_K footw/W33 and ramp_U foot_out BIT FOR BIT (contract and primary conventions).
+- Found O-1: ramp_U.py computes the outer-foot Y adds / footw_out / W33 from the contract-convention items (Gamma(Theta), kappa(Theta), z_1 sup 0.52 in the class weights) instead of the primary items (Gamma(Theta phi), kappa_phi, M1z = 0.534) that Ghat uses. Effect (chain sups): Y_add level-2 Y_3 0.3738215 -> 0.3744284, footw_out_2 +0.13%, Ghat_22 +0.30 (exceeds the paper literal 348341.1 by 0.2).
+- g_K.py (own B&B, smart split), g_zone3.py (port of zone3 arithmetic), g_closure.py (paper Prop. U), g_prim.py (primitives; acb.integral for integrals).
+- 2026-12-08 15:45:45 run1 done (126 s, 85 MB): 31 FAIL, all at the 1e-5 level against cert5's 6-digit NumU literals (own B&B tolerance, literal c_dU in Delta_in, inexact DL) plus U23/L21/L22 (H6 numbers from the Lean BhFine literal exceed the ray_to_cyl literals). Fixed tolerances (stop at literal), exact c_dU, exact DL; added Bhat re-tune study. Starting run2/run3 (double run).
+- 2026-12-08 15:49:56 run2 (192 s, 85 MB): 8 FAIL. Found in MY literal-table closure code: level-1 sum omitted K_13 X_3 (columns built for k <= j+1 only) - fixed (binding cell is level 0, so min slack unchanged). c2 1D B&B cells raised; L18 compared as exact rationals. run3 aborted; restarting the double run (run4/run5).
+- 2026-12-08 15:56:56 run4/run5 done (202 s, 102 MB each). U08e.c200_220: cert5 literal 0.0576826 has room 1.4e-8 over the true value; own B&B cannot get there -> c_2 now by a monotonicity proof in arb (sup at y = 60, exact). Rerunning the double run (run6/run7).
+- 2026-12-08 16:04:34 run6/run7 (191 s, 82 MB each): identical apart from argv. 273 rows: PASS 264 (219 own, 54 cert5-basis), FAIL 6 (F-2: H6 literals vs Lean BhFine), FAIL-KNOWN 1 (L23), CANNOT-RECOMPUTE 2 (abar, betabar). K2 slack 1.0000640 (certified Bhat) / 1.0000783 (Lean hBh). GATE_REPORT.md written.

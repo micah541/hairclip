@@ -1,0 +1,108 @@
+CWFlow/Hairclip/Flux3/K2.lean:38:60: error: Application type mismatch: The argument
+  hm
+has type
+  AEStronglyMeasurable h (volume.restrict IOR)
+but is expected to have type
+  AEStronglyMeasurable h volume
+in the application
+  @Measure.integrableOn_of_bounded ℝ ℝ Real.measurableSpace Real.normedAddCommGroup (Icc xOR0 xOR1) volume h ?m.47 hm
+CWFlow/Hairclip/Flux3/K2.lean:88:10: warning: Variable name `S` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _S
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/Flux3/K2.lean:200:57: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/Flux3/K2.lean:272:4: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/Flux3/K2.lean:214:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/Flux3/K2.lean:332:8: error: (kernel) unknown constant 'CWFlow.Hairclip.Flux3.K2.NlowD_bound'
+CWFlow/Hairclip/Flux3/K2.lean:598:18: error(lean.invalidField): Invalid field `abs`: The environment does not contain `Function.abs`, so it is not possible to project the field `abs` from an expression
+  meas_gj w 4
+of type
+  ∀ ⦃t : Set ℝ⦄, MeasurableSet t → MeasurableSet (gj w 4 ⁻¹' t)
+CWFlow/Hairclip/Flux3/K2.lean:634:2: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+FC : Flux2Consts
+α a b : ℝ
+w : ℝ → ℝ
+hS : FluxShellNum S D B
+hP : FluxPtHyp S D B FC α a b w
+hr : EIReg D B w
+M : ℝ
+hM : ∀ x ∈ IOR, x ∉ B → |D2v w x| ≤ M
+M4 : ℝ
+hM4 : ∀ x ∈ IOR, x ∉ B → |gj w 4 x| ≤ M4
+MD : ℝ
+hMD : ∀ x ∈ IOR, |Drow w x| ≤ MD
+m4 : AEStronglyMeasurable (fun x => |gj w 4 x|) (volume.restrict IOR)
+mDr : AEStronglyMeasurable (Drow w) (volume.restrict IOR)
+b4 : ∀ x ∈ IOR, x ∉ B → |(fun x => |gj w 4 x|) x| ≤ M4
+bD : ∀ x ∈ IOR, x ∉ B → |Drow w x| ≤ MD
+hle : wl2 wW xOR0 xOR1 (D2v w) ≤ wl2 wW xOR0 xOR1 fun x => |gj w 4 x| + Drow w x
+hadd :
+  (wl2 wW xOR0 xOR1 fun x =>
+      |gj w 4 x| +
+        (fun x => FSL.fa3 * |gj w 3 x| + FSL.fa2 * |gj w 2 x| + FSL.fa1 * |gj w 1 x| + FSL.fa0 * |gj w 0 x|) x) ≤
+    U1P.NOR w 4 +
+      wl2 wW xOR0 xOR1 fun x =>
+        FSL.fa3 * |gj w 3 x| + FSL.fa2 * |gj w 2 x| + FSL.fa1 * |gj w 1 x| + FSL.fa0 * |gj w 0 x|
+g0 : ContinuousOn (gj w 0) IOR
+g1 : ContinuousOn (gj w 1) IOR
+g2 : ContinuousOn (gj w 2) IOR
+g3 : ContinuousOn (gj w 3) IOR
+hf0 : 0 ≤ FSL.fa0
+hf1 : 0 ≤ FSL.fa1
+hf2 : 0 ≤ FSL.fa2
+hf3 : 0 ≤ FSL.fa3
+q3 : ContinuousOn (fun x => FSL.fa3 * |gj w 3 x|) IOR
+q2 : ContinuousOn (fun x => FSL.fa2 * |gj w 2 x|) IOR
+q1 : ContinuousOn (fun x => FSL.fa1 * |gj w 1 x|) IOR
+q0 : ContinuousOn (fun x => FSL.fa0 * |gj w 0 x|) IOR
+n1 :
+  (wl2 wW xOR0 xOR1 fun x =>
+      FSL.fa3 * |gj w 3 x| + FSL.fa2 * |gj w 2 x| + FSL.fa1 * |gj w 1 x| + FSL.fa0 * |gj w 0 x|) ≤
+    (wl2 wW xOR0 xOR1 fun x => FSL.fa3 * |gj w 3 x| + FSL.fa2 * |gj w 2 x| + FSL.fa1 * |gj w 1 x|) +
+      FSL.fa0 * wl2 wW xOR0 xOR1 (gj w 0)
+n2 :
+  (wl2 wW xOR0 xOR1 fun x => FSL.fa3 * |gj w 3 x| + FSL.fa2 * |gj w 2 x| + FSL.fa1 * |gj w 1 x|) ≤
+    (wl2 wW xOR0 xOR1 fun x => FSL.fa3 * |gj w 3 x| + FSL.fa2 * |gj w 2 x|) + FSL.fa1 * wl2 wW xOR0 xOR1 (gj w 1)
+n3 :
+  (wl2 wW xOR0 xOR1 fun x => FSL.fa3 * |gj w 3 x| + FSL.fa2 * |gj w 2 x|) ≤
+    FSL.fa3 * wl2 wW xOR0 xOR1 (gj w 3) + FSL.fa2 * wl2 wW xOR0 xOR1 (gj w 2)
+eD : Drow w = fun x => FSL.fa3 * |gj w 3 x| + FSL.fa2 * |gj w 2 x| + FSL.fa1 * |gj w 1 x| + FSL.fa0 * |gj w 0 x|
+e4 : (wl2 wW xOR0 xOR1 fun x => |gj w 4 x|) = U1P.NOR w 4
+hN0 : wl2 wW xOR0 xOR1 (gj w 0) ≤ FC.N0bar
+hN1 : wl2 wW xOR0 xOR1 (gj w 1) ≤ FC.N1bar
+hN2 : wl2 wW xOR0 xOR1 (gj w 2) ≤ FC.N2bar
+hDa : FSL.fa2 * FC.N2bar + FSL.fa1 * FC.N1bar + FSL.fa0 * FC.N0bar ≤ FC.Dpt
+ha3 : FSL.fa3 ≤ FC.a3
+N3n : 0 ≤ wl2 wW xOR0 xOR1 (gj w 3)
+this✝² : FSL.fa2 * wl2 wW xOR0 xOR1 (gj w 2) ≤ FSL.fa2 * FC.N2bar
+this✝¹ : FSL.fa1 * wl2 wW xOR0 xOR1 (gj w 1) ≤ FSL.fa1 * FC.N1bar
+this✝ : FSL.fa0 * wl2 wW xOR0 xOR1 (gj w 0) ≤ FSL.fa0 * FC.N0bar
+this : FSL.fa3 * wl2 wW xOR0 xOR1 (gj w 3) ≤ FC.a3 * wl2 wW xOR0 xOR1 (gj w 3)
+a✝ : FC.Dpt + (U1P.NOR w 4 + FC.a3 * wl2 wW xOR0 xOR1 (gj w 3)) < wl2 wW xOR0 xOR1 (D2v w)
+⊢ False
+failed
+'CWFlow.Hairclip.Flux3.k2_of_pt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound, K2.X2_bound]
+CWFlow/Hairclip/Flux3/K2.lean:659:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Flux3.k2_of_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Flux3.k2_of_pt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound, K2.X2_bound]
+
+== CWFlow/Hairclip/Flux3/K2.lean: rc=1 killed=False time=45s lowest_commit=11588MB

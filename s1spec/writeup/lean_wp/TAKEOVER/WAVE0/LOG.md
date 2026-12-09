@@ -1,0 +1,15 @@
+# WAVE0 LOG
+- 2026-12-08 18:59:07 PST start; build b03 running (lake/lean present).
+- 2026-12-08 19:06:16 PST gen_leafR.py: LeafBoxR witnesses generated, all checks pass (out/leaf_litsR.json)
+- 2026-12-08 19:06:36 PST gen_leafR.py: LeafBoxR witnesses generated (22-digit outward, exact chain), all checks pass (out/leaf_litsR.json)
+- 2026-12-08 19:06:55 PST copied cert records into repo (new files): s1spec/step3nl_v4c_lemmaU_bhat101/ (whole stage) and s1spec/writeup/lean_wp/TAKEOVER/GATES/{tools,GATES_REPORT.md,out/flux_gate*.json,flux_cross.json}, so @cert tags resolve under the repo root; hashes out/repo_copied_records.sha256
+- 2026-12-08 19:12:11 PST prepared work copies + patches/ for B3bcStrict, Spec, Closure, BootstrapInst (tools/edit_wave0.py) and LateClosedInst (heartbeat split); pre-copies + SHA256SUMS in pre/
+- 2026-12-08 19:13:00 PST prepared work copies + patches/ for B3bcStrict, Spec, Closure, BootstrapInst (tools/edit_wave0.py) and LateClosedInst (tools/edit_lateclosed.py, heartbeat split); pre-copies + SHA256SUMS in pre/
+- 2026-12-08 19:14:13 PST build b04_heavy started 19:13:17 (none of my 5 edit targets is in its import closure, checked); waiting for its END before any in-place edit or compile.
+- 2026-12-08 19:14:35 PST recompile order: 46 tracked modules (out/recompile_order.txt, tools/rdeps_order.py)
+- 2026-12-08 21:05:21 PST b04 END 21:04:21, no build.sh; pre hashes verified; applied the 5 in-place edits (work/ copies).
+- 2026-12-08 21:10:52 PST NOTE: after b04 END the build agent started a verification 'lake build --no-build <all sinks>' (pid 97352); my 5 source edits (applied ~21:05) make the 46 dependants out of date, so that check will report them stale (expected; it builds nothing). My compiles wait (rawlean_hc waits while lake.exe runs).
+- 2026-12-08 21:20:08 PST SA/ConstsR compiled rc=0 (25 s): lq_hc tool works. Starting compile_seq over out/list_all.txt (4 new + 46).
+- 2026-12-08 21:20:39 PST numerics_table.py --strict (repo): 1139 rows, 1139 OK, 0 FAIL, 0 UNREADABLE, 0 legacy, 18 files not pinned (incl. the copied bhat101 cert + GATES flux_gate.json); all 20 new tag rows (SA/ConstsR, Flux2/ConstsR, Spec BhFine, Closure Bfine) OK. out/numerics_table_strict.txt
+- 2026-12-08 21:21:05 PST compile_seq bug (cmd.exe consumed the list on stdin) fixed with </dev/null; restarting at item 2
+- 2026-12-08 21:53:47 PST compile_seq ALL 50 rc=0 (4 new + 46 dependants incl. the 5 edited; LateClosedInst under default heartbeats). No maxHeartbeats left in Hairclip. post/ copies + out/post_SHA256SUMS.

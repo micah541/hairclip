@@ -1,0 +1,22 @@
+graph_struct flat (k=m=p=0): G000 = G010 = G100 = G200 = 0                                       True
+graph_struct: G110 = 10 Ji^6 u1, G300 = -3 Ji^6 (6 Ji^2 u1^2 - 1), G001 = -Ji^4                  True
+graph_struct flat F == -J kappa_ss of a graph (exact, rational parametrisation)                  True
+K0OR (flat): net g'^4 coefficient of the N_low part = W Z^2 (1/3 + O(g^2))  [sym]                True
+quartic coefficient (exact in g): (1 - 5*gs**2)*W(x)*Z(x)**2/(3*(gs**8 + 4*gs**6 + 6*gs**4 + 4*gs**2 + 1))
+delta 0.1: K0OR(eps .01) 2.6603e-21 (x0.78 K0bar) | K2OR(eps .02) 4.8136e-16 rhs 2.5088e-15 ratio 0.1919 | N d^8 -2.8218e-21 (analytic 2.0312e-21) L 1.2035e-12
+delta 0.05: K0OR(eps .01) 1.0056e-20 (x2.95 K0bar) | K2OR(eps .02) 1.5319e-14 rhs 1.1652e-13 ratio 0.1315 | N d^8 1.1088e-21 (analytic 2.0312e-21) L 3.8286e-11
+delta 0.025: K0OR(eps .01) 3.9676e-20 (x11.6 K0bar) | K2OR(eps .02) 7.8144e-13 rhs 1.0105e-11 ratio 0.07734 | N d^8 1.8620e-21 (analytic 2.0312e-21) L 1.9487e-09
+diagnostic: K0OR > K0bar at delta = 0.05 and 0.025 (|w'| <= 0.01): generic k0_le violated        True
+diagnostic: K0OR increases as delta decreases (unbounded family)                                 True
+diagnostic: K2 quartic coefficient N delta^8 within x2 of the analytic leading (1/8) int W zeta^2 phi^4 at delta = 0.025 True
+K2 crossing estimate: {'N_exponent': -8.74781893191104, 'L_exponent': -5.669569852756153, 'rhs_exponent': -6.438301363950467, 'delta_star_eps002': 0.0006151805615771316, 'note': 'extrapolated power laws; |K2OR| > k2_le rhs for delta < delta_star (eps = 0.02)'}
+diagnostic: K2 nonlinear part grows faster than the k2_le right side (exponents N -8.75 vs rhs -6.44) True
+low-frequency g = 0.02 (T0): K2OR 7.0907e-21 rhs 6.9409e-20 ratio 0.1022
+low-frequency g = 0.02 (T1): K2OR 6.6090e-21 rhs 6.9409e-20 ratio 0.09522
+low-frequency g = 0.02 (T2): K2OR 2.7225e-20 rhs 6.9415e-20 ratio 0.3922
+low-frequency g = 0.02 (T1+T2): K2OR 6.9410e-21 rhs 6.9412e-20 ratio 0.1
+low-frequency g = 0.02 (T1-T2): K2OR 9.9527e-21 rhs 6.9412e-20 ratio 0.1434
+low-frequency g = 0.02 (T0+T2): K2OR 4.9537e-21 rhs 6.9412e-20 ratio 0.07137
+low-frequency g = 0.02 (T0-T2): K2OR 1.2179e-20 rhs 6.9412e-20 ratio 0.1755
+low-frequency g = 0.02 (T0+T1): K2OR 1.1299e-21 rhs 6.9409e-20 ratio 0.01628
+k_decide.json sha 094fe32f955c044c1af0bddc565fb43d5ea2830d4d9ec9a23778a51d79588b62

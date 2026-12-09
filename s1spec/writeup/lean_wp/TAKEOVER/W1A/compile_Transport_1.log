@@ -1,0 +1,87 @@
+'\\wsl.localhost\Ubuntu\home\claude\s1spec\writeup\lean_wp\TAKEOVER\W1A'
+CMD.EXE was started with the above path as the current directory.
+UNC paths are not supported.  Defaulting to Windows directory.
+CWFlow/Hairclip/TipRay/Transport.lean:141:26: error: Type mismatch
+  Real.exp_log (hY0N (↑e.symm s) hs.right)
+has type
+  Real.exp (Real.log (Y (↑e.symm s))) = Y (↑e.symm s)
+but is expected to have type
+  Real.exp (Λ (↑e.symm s)) = Y (↑e.symm (Λ (↑e.symm s)))
+CWFlow/Hairclip/TipRay/Transport.lean:243:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv
+    (r * r * r * deriv (deriv (deriv g)) + (fun y => 3 * (r * r * deriv r) y) * deriv (deriv g) +
+      (r * r * deriv (deriv r) + r * deriv r * deriv r) * deriv g)
+    σ
+in the target expression
+  r σ *
+      deriv
+        (fun x =>
+          r x * r x * r x * deriv (deriv (deriv g)) x + 3 * (r x * r x * deriv r x) * deriv (deriv g) x +
+            (r x * r x * deriv (deriv r) x + r x * deriv r x * deriv r x) * deriv g x)
+        σ =
+    r σ ^ 4 * deriv (deriv (deriv (deriv g))) σ + 6 * r σ ^ 3 * deriv r σ * deriv (deriv (deriv g)) σ +
+        (4 * r σ ^ 3 * deriv (deriv r) σ + 7 * r σ ^ 2 * deriv r σ ^ 2) * deriv (deriv g) σ +
+      (r σ ^ 3 * deriv (deriv (deriv r)) σ + 4 * r σ ^ 2 * deriv r σ * deriv (deriv r) σ + r σ * deriv r σ ^ 3) *
+        deriv g σ
+
+r g : ℝ → ℝ
+N : Set ℝ
+hN : IsOpen N
+hr : ∀ x ∈ N, DifferentiableAt ℝ r x
+hr1 : ∀ x ∈ N, DifferentiableAt ℝ (deriv r) x
+hr2 : ∀ x ∈ N, DifferentiableAt ℝ (deriv (deriv r)) x
+hg1 : ∀ x ∈ N, DifferentiableAt ℝ (deriv g) x
+hg2 : ∀ x ∈ N, DifferentiableAt ℝ (deriv (deriv g)) x
+hg3 : ∀ x ∈ N, DifferentiableAt ℝ (deriv (deriv (deriv g))) x
+σ : ℝ
+hσ : σ ∈ N
+hev :
+  (Ttop r)^[3] g =ᶠ[𝓝 σ] fun x =>
+    r x * r x * r x * deriv (deriv (deriv g)) x + 3 * (r x * r x * deriv r x) * deriv (deriv g) x +
+      (r x * r x * deriv (deriv r) x + r x * deriv r x * deriv r x) * deriv g x
+a : HasDerivAt r (deriv r σ) σ
+b : HasDerivAt (deriv r) (deriv (deriv r) σ) σ
+b2 : HasDerivAt (deriv (deriv r)) (deriv (deriv (deriv r)) σ) σ
+c : HasDerivAt (deriv g) (deriv (deriv g) σ) σ
+d : HasDerivAt (deriv (deriv g)) (deriv (deriv (deriv g)) σ) σ
+d3 : HasDerivAt (deriv (deriv (deriv g))) (deriv (deriv (deriv (deriv g))) σ) σ
+hd :
+  HasDerivAt
+    (r * r * r * deriv (deriv (deriv g)) + (fun y => 3 * (r * r * deriv r) y) * deriv (deriv g) +
+      (r * r * deriv (deriv r) + r * deriv r * deriv r) * deriv g)
+    (((deriv r σ * r σ + r σ * deriv r σ) * r σ + (r * r) σ * deriv r σ) * deriv (deriv (deriv g)) σ +
+          (r * r * r) σ * deriv (deriv (deriv (deriv g))) σ +
+        (3 * ((deriv r σ * r σ + r σ * deriv r σ) * deriv r σ + (r * r) σ * deriv (deriv r) σ) * deriv (deriv g) σ +
+          3 * (r * r * deriv r) σ * deriv (deriv (deriv g)) σ) +
+      (((deriv r σ * r σ + r σ * deriv r σ) * deriv (deriv r) σ + (r * r) σ * deriv (deriv (deriv r)) σ +
+            ((deriv r σ * deriv r σ + r σ * deriv (deriv r) σ) * deriv r σ + (r * deriv r) σ * deriv (deriv r) σ)) *
+          deriv g σ +
+        (r * r * deriv (deriv r) + r * deriv r * deriv r) σ * deriv (deriv g) σ))
+    σ
+⊢ r σ *
+      deriv
+        (fun x =>
+          r x * r x * r x * deriv (deriv (deriv g)) x + 3 * (r x * r x * deriv r x) * deriv (deriv g) x +
+            (r x * r x * deriv (deriv r) x + r x * deriv r x * deriv r x) * deriv g x)
+        σ =
+    r σ ^ 4 * deriv (deriv (deriv (deriv g))) σ + 6 * r σ ^ 3 * deriv r σ * deriv (deriv (deriv g)) σ +
+        (4 * r σ ^ 3 * deriv (deriv r) σ + 7 * r σ ^ 2 * deriv r σ ^ 2) * deriv (deriv g) σ +
+      (r σ ^ 3 * deriv (deriv (deriv r)) σ + 4 * r σ ^ 2 * deriv r σ * deriv (deriv r) σ + r σ * deriv r σ ^ 3) *
+        deriv g σ
+'CWFlow.Hairclip.TipRay.sDer_comp_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/TipRay/Transport.lean:301:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.TipRay.sDer_comp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.TipRay.sDer_comp_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.TipRay.Ttop_iter_four' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/TipRay/Transport.lean:304:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.TipRay.Ttop_iter_four' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.TipRay.Ttop_iter_four' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.TipRay.Top_iter_four' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/TipRay/Transport.lean:307:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.TipRay.Top_iter_four' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.TipRay.Top_iter_four' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/TipRay/Transport.lean: rc=1 killed=False time=25s lowest_commit=12137MB

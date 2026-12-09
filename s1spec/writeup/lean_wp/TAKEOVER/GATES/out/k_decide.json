@@ -1,0 +1,161 @@
+{
+ "analytic_K2_leading": {
+  "avg_coefficient": "1/8",
+  "note": "g = eps phi sin(x/delta): N_low' cubic part 19 g'^2 g'' + 10 g g''^2 + 10 g g' g''' times zeta g'''' averages to (-19 + 30 - 10)/8 = 1/8 per eps^4 delta^-8 W zeta^2 phi^4"
+ },
+ "args": {
+  "argv": [
+   "tools/k_decide.py"
+  ],
+  "env": {
+   "CHART_BOX": null,
+   "GATE_K0": null,
+   "PYTHONHASHSEED": "0"
+  },
+  "flint": "0.9.0",
+  "inputs": {
+   "/home/claude/s1spec/step3nl_v4c/graph_struct.pkl": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "646b444445b82eb435b094ba7e283a5e619c6cb3bbfa67f495070f9a18f4195d"
+   },
+   "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/GATES/tools/gcommon.py": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "daff26965bb3f07f0483a3f6632c28846244e91527e65eade85fe3a78349ff8f"
+   },
+   "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/GATES/tools/k_decide.py": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "6e74ded461b0fa6a233abd570a6c06522a9bcd3cc13b38d3f1bedee462d34d09"
+   }
+  },
+  "manifest": {
+   "path": "/home/claude/s1spec/step4/p2/out_v39/FINAL_manifest_v39.json",
+   "sha256": "72bf1de50b1c9a8aeae6ed2015a48bec5ecff085625cc44f2b34091bf23b9415"
+  },
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "sympy": "1.14.0"
+ },
+ "checks": {
+  "K0OR (flat): net g'^4 coefficient of the N_low part = W Z^2 (1/3 + O(g^2))  [sym]": true,
+  "diagnostic: K0OR > K0bar at delta = 0.05 and 0.025 (|w'| <= 0.01): generic k0_le violated": true,
+  "diagnostic: K0OR increases as delta decreases (unbounded family)": true,
+  "diagnostic: K2 nonlinear part grows faster than the k2_le right side (exponents N -8.75 vs rhs -6.44)": true,
+  "diagnostic: K2 quartic coefficient N delta^8 within x2 of the analytic leading (1/8) int W zeta^2 phi^4 at delta = 0.025": true,
+  "graph_struct flat (k=m=p=0): G000 = G010 = G100 = G200 = 0": true,
+  "graph_struct flat F == -J kappa_ss of a graph (exact, rational parametrisation)": true,
+  "graph_struct: G110 = 10 Ji^6 u1, G300 = -3 Ji^6 (6 Ji^2 u1^2 - 1), G001 = -Ji^4": true
+ },
+ "diagnostic": [
+  {
+   "K0OR_eps001": 2.660258867360254e-21,
+   "K0OR_over_K0bar": 0.7801848997179449,
+   "K2OR_eps001": 1.2034833219854822e-16,
+   "K2OR_eps002": 4.813594668181125e-16,
+   "K2_quadratic_coef_L": 1.2035115402988824e-12,
+   "K2_quartic_coef_N": -2.8218313400299895e-13,
+   "N3": 6.744933741168672e-09,
+   "N4": 9.49939066445423e-08,
+   "N_times_delta8": -2.8218313400299896e-21,
+   "absK2_over_rhs": 0.19187061473084727,
+   "analytic_leading_N_times_delta8": 2.0311934265512175e-21,
+   "delta": "0.1",
+   "k2_rhs_eps002": 2.508771171100666e-15,
+   "s2_bound": 4.32
+  },
+  {
+   "K0OR_eps001": 1.005604072838808e-20,
+   "K0OR_over_K0bar": 2.9491758202547027,
+   "K2OR_eps001": 3.828863378615443e-15,
+   "K2OR_eps002": 1.5318859887945907e-14,
+   "K2_quadratic_coef_L": 3.828579514158432e-11,
+   "K2_quartic_coef_N": 2.838644570113598e-11,
+   "N3": 3.832087156120152e-08,
+   "N4": 8.646187831227054e-07,
+   "N_times_delta8": 1.1088455352006241e-21,
+   "absK2_over_rhs": 0.13147094318013908,
+   "analytic_leading_N_times_delta8": 2.0311934265512175e-21,
+   "delta": "0.05",
+   "k2_rhs_eps002": 1.1651897763413996e-13,
+   "s2_bound": 12.0
+  },
+  {
+   "K0OR_eps001": 3.967589910401353e-20,
+   "K0OR_over_K0bar": 11.63591173155263,
+   "K2OR_eps001": 1.9499349925719503e-13,
+   "K2OR_eps002": 7.814383580447053e-13,
+   "K2_quadratic_coef_L": 1.948714691725346e-09,
+   "K2_quartic_coef_N": 1.2203008466043196e-08,
+   "N3": 2.7421263456473613e-07,
+   "N4": 1.1351057656977232e-05,
+   "N_times_delta8": 1.862031321112548e-21,
+   "absK2_over_rhs": 0.07733502466031111,
+   "analytic_leading_N_times_delta8": 2.0311934265512175e-21,
+   "delta": "0.025",
+   "k2_rhs_eps002": 1.010458536060628e-11,
+   "s2_bound": 39.36
+  }
+ ],
+ "k2_crossing": {
+  "L_exponent": -5.669569852756153,
+  "N_exponent": -8.74781893191104,
+  "delta_star_eps002": 0.0006151805615771316,
+  "note": "extrapolated power laws; |K2OR| > k2_le rhs for delta < delta_star (eps = 0.02)",
+  "rhs_exponent": -6.438301363950467
+ },
+ "low_frequency": [
+  {
+   "K2OR": 7.090737741954226e-21,
+   "g": "T0",
+   "ratio": 0.10215807356787446,
+   "rhs": 6.9409469994e-20
+  },
+  {
+   "K2OR": 6.608997164984918e-21,
+   "g": "T1",
+   "ratio": 0.0952175137709051,
+   "rhs": 6.9409469994e-20
+  },
+  {
+   "K2OR": 2.722536696595597e-20,
+   "g": "T2",
+   "ratio": 0.3922121108025351,
+   "rhs": 6.941490641440946e-20
+  },
+  {
+   "K2OR": 6.940973958103366e-21,
+   "g": "T1+T2",
+   "ratio": 0.09999647234407325,
+   "rhs": 6.941218820420473e-20
+  },
+  {
+   "K2OR": 9.952744473972113e-21,
+   "g": "T1-T2",
+   "ratio": 0.14338612182477214,
+   "rhs": 6.941218820420473e-20
+  },
+  {
+   "K2OR": 4.953709972255941e-21,
+   "g": "T0+T2",
+   "ratio": 0.0713665726497852,
+   "rhs": 6.941218820420473e-20
+  },
+  {
+   "K2OR": 1.2178806531521555e-20,
+   "g": "T0-T2",
+   "ratio": 0.1754563117314865,
+   "rhs": 6.941218820420473e-20
+  },
+  {
+   "K2OR": 1.129873717310095e-21,
+   "g": "T0+T1",
+   "ratio": 0.016278379843669248,
+   "rhs": 6.9409469994e-20
+  }
+ ],
+ "quartic_coefficient": "(1 - 5*gs**2)*W(x)*Z(x)**2/(3*(gs**8 + 4*gs**6 + 6*gs**4 + 4*gs**2 + 1))",
+ "stage": "GATES k0_le/k2_le decision",
+ "verdict": {
+  "k0_le_generic": "FALSE",
+  "k2_le_generic": "FALSE"
+ }
+}

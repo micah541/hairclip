@@ -1,0 +1,11 @@
+/-- `∫_S (Dᵏd)² ds`, k = 0..4.
+  @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/flux/out/chart4_shell.json key=res.Dd_int_ds.{0,1,2,3,4} raw=(8.31164748075727e-10,2.8476146582333994e-09,1.0724950179496799e-08,4.2680710607747685e-08,1.7587912661832774e-07) lit=(8.31165e-10,2.84762e-9,1.0725e-8,4.26808e-8,1.7588e-7) dir=up kind=c -/
+def dShI : Fin 5 → ℝ := ![8.31165e-10, 2.84762e-9, 1.0725e-8, 4.26808e-8, 1.7588e-7]
+
+/-- `∫_S (P⁽ⁱ⁾)² ds`, i = 2, 3, 4.
+  @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/flux/out/chart4_shell.json key=res.P_int_ds.{2,3,4} raw=(2.825713982828264e-15,4.404963516603203e-19,5.33759294743449e-22) lit=(2.82572e-15,4.40497e-19,5.3376e-22) dir=up kind=c -/
+def PShI : Fin 3 → ℝ := ![2.82572e-15, 4.40497e-19, 5.3376e-22]
+
+/-- `∫_S (P″)⁴ ds`.
+  @cert file=s1spec/writeup/lemmaU/bulk/fix13_v37chain/flux/out/chart4_shell.json key=res.P2sq_int_ds raw=1.4925701878374877e-28 lit=1.49258e-28 dir=up kind=c -/
+def P2sqSh : ℝ := 1.49258e-28

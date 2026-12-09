@@ -1,0 +1,401 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+@pathChart_bsCanon : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.U1P.SlowData6} {I : Set ℝ} {γ : ℝ × ℝ → ℂ}
+  {θtip τ₁ : ℝ} {τm : EReal} {P : ℝ → CWFlow.Hairclip.U1.P4} {u θ h ϑ : ℝ → ℝ} {θend : ℝ},
+  CWFlow.Curve.IsCDF I γ →
+    CWFlow.Hairclip.U1.SymAbout I γ θtip →
+      CWFlow.Hairclip.U1.SigmaTipBox S →
+        ↑τ₁ < τm →
+          (∀ (τ : ℝ),
+              τ₁ ≤ τ →
+                ↑τ < τm →
+                  P τ ∈ CWFlow.Hairclip.U1.OMod S D.toSlowData I γ θtip ∧
+                    HasDerivWithinAt P (CWFlow.Hairclip.U1.modField S D.toSlowData γ θtip (P τ)) (Set.Ici τ₁) τ) →
+            ∀ {σ : ℝ},
+              τ₁ < σ →
+                ↑σ < CWFlow.Hairclip.Glue.toWithTop τm →
+                  (∀ τ ∈ Set.Icc τ₁ σ,
+                      CWFlow.Hairclip.Step3.MemGS S γ θtip
+                        (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) τ) →
+                    ∃ W uC,
+                      CWFlow.Hairclip.U1P.U1ConclX S D.toSlowData5 γ θtip
+                          (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 0)
+                          (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 1)
+                          (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 2) (fun τ => (P τ).1)
+                          (fun τ => (P τ).2.1) (fun τ => (P τ).2.2.1) (fun τ => (P τ).2.2.2) τ₁ σ W uC ∧
+                        (∀ p ∈ CWFlow.Hairclip.U1.rect τ₁ σ,
+                            (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).u p = uC p) ∧
+                          (∀ τ ∈ Set.Icc τ₁ σ,
+                              (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).alpha τ =
+                                (P τ).2.2.2) ∧
+                            ∀ τ ∈ Set.Icc τ₁ σ,
+                              (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).a τ =
+                                  CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 0 ∧
+                                (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).b τ =
+                                  CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 1
+@wSl_eqOn : ∀ {D : CWFlow.Hairclip.Step3.SlowData} {B : CWFlow.Hairclip.Step3.BSData} {α : ℝ → ℝ} {uC : ℝ × ℝ → ℝ}
+  {τ₁ σ : ℝ},
+  (∀ p ∈ CWFlow.Hairclip.U1.rect τ₁ σ, B.u p = uC p) →
+    (∀ τ ∈ Set.Icc τ₁ σ, B.alpha τ = α τ) →
+      ∀ {τ : ℝ},
+        τ ∈ Set.Icc τ₁ σ →
+          Set.EqOn (CWFlow.Hairclip.U1P.wSl D α uC τ) (B.w D τ)
+            (Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS)
+@e02Tip_wSl : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.U1.SlowData5} {γ : ℝ × ℝ → ℂ} {θtip : ℝ}
+  {Aa Ab Aβ : CWFlow.Hairclip.U1.P4 → ℝ} {t lam xi α : ℝ → ℝ} {τ₁ σ : ℝ} {W : Set (ℝ × ℝ)} {uC : ℝ × ℝ → ℝ},
+  CWFlow.Hairclip.U1P.U1ConclX S D γ θtip Aa Ab Aβ t lam xi α τ₁ σ W uC →
+    ∀ {τ : ℝ}, τ ∈ Set.Icc τ₁ σ → CWFlow.Hairclip.E02S.E02Tip (CWFlow.Hairclip.U1P.wSl D.toSlowData α uC τ)
+@normsOf_congr_XS : ∀ {S : CWFlow.Hairclip.Shrinker},
+  -2.25 ≤ S.sigmaTip →
+    S.sigmaTip ≤ -2.249 →
+      ∀ {w₁ w₂ : ℝ → ℝ},
+        Set.EqOn w₁ w₂ (Set.Icc (-CWFlow.Hairclip.Step3.XS) CWFlow.Hairclip.Step3.XS) →
+          CWFlow.Hairclip.EIS.normsOf S w₁ = CWFlow.Hairclip.EIS.normsOf S w₂
+@lamOf_eq_Lam_wSl : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.Step3.SlowData}
+  {B : CWFlow.Hairclip.Step3.BSData} {α : ℝ → ℝ} {uC : ℝ × ℝ → ℝ} {τ₁ σ : ℝ},
+  CWFlow.Hairclip.U1.SigmaTipBox S →
+    (∀ p ∈ CWFlow.Hairclip.U1.rect τ₁ σ, B.u p = uC p) →
+      (∀ τ ∈ Set.Icc τ₁ σ, B.alpha τ = α τ) →
+        ∀ {τ : ℝ},
+          τ ∈ Set.Icc τ₁ σ →
+            CWFlow.Hairclip.Step3.LamOf S D (B.alpha τ) (B.uAt τ) =
+              CWFlow.Hairclip.Step3.Lam S (CWFlow.Hairclip.U1P.wSl D α uC τ)
+@cMod_zero_path : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.U1P.SlowData6} {I : Set ℝ} {γ : ℝ × ℝ → ℂ}
+  {θtip τ₁ : ℝ} {τm : EReal} {P : ℝ → CWFlow.Hairclip.U1.P4} {u θ h ϑ : ℝ → ℝ} {θend : ℝ},
+  CWFlow.Curve.IsCDF I γ →
+    CWFlow.Hairclip.U1.SymAbout I γ θtip →
+      CWFlow.Hairclip.U1.SigmaTipBox S →
+        (∀ (τ : ℝ),
+            τ₁ ≤ τ →
+              ↑τ < τm →
+                P τ ∈ CWFlow.Hairclip.U1.OMod S D.toSlowData I γ θtip ∧
+                  HasDerivWithinAt P (CWFlow.Hairclip.U1.modField S D.toSlowData γ θtip (P τ)) (Set.Ici τ₁) τ) →
+          ∀ {P₁ : CWFlow.Hairclip.Step3.FramePt},
+            CWFlow.Hairclip.U1.toFP (P τ₁) = P₁ →
+              CWFlow.Hairclip.Step3.HandOffWith S D.toSlowData γ θtip P₁ u θ h ϑ θend →
+                ∀ {τ : ℝ}, τ₁ ≤ τ → ↑τ < τm → ∀ (j : Fin 3), CWFlow.Hairclip.U1.cMod S D.toSlowData γ θtip j (P τ) = 0
+@constraints_wSl : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.U1P.SlowData6} {I : Set ℝ} {γ : ℝ × ℝ → ℂ}
+  {θtip τ₁ : ℝ} {τm : EReal} {P : ℝ → CWFlow.Hairclip.U1.P4} {u θ h ϑ : ℝ → ℝ} {θend : ℝ},
+  CWFlow.Curve.IsCDF I γ →
+    CWFlow.Hairclip.U1.SymAbout I γ θtip →
+      CWFlow.Hairclip.U1.SigmaTipBox S →
+        ↑τ₁ < τm →
+          (∀ (τ : ℝ),
+              τ₁ ≤ τ →
+                ↑τ < τm →
+                  P τ ∈ CWFlow.Hairclip.U1.OMod S D.toSlowData I γ θtip ∧
+                    HasDerivWithinAt P (CWFlow.Hairclip.U1.modField S D.toSlowData γ θtip (P τ)) (Set.Ici τ₁) τ) →
+            ∀ {P₁ : CWFlow.Hairclip.Step3.FramePt},
+              CWFlow.Hairclip.U1.toFP (P τ₁) = P₁ →
+                CWFlow.Hairclip.Step3.HandOffWith S D.toSlowData γ θtip P₁ u θ h ϑ θend →
+                  ∀ {σ : ℝ},
+                    ↑σ < CWFlow.Hairclip.Glue.toWithTop τm →
+                      ∀ {W : Set (ℝ × ℝ)} {uC : ℝ × ℝ → ℝ},
+                        CWFlow.Hairclip.U1P.U1ConclX S D.toSlowData5 γ θtip
+                            (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 0)
+                            (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 1)
+                            (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 2) (fun τ => (P τ).1)
+                            (fun τ => (P τ).2.1) (fun τ => (P τ).2.2.1) (fun τ => (P τ).2.2.2) τ₁ σ W uC →
+                          ∀ {τ : ℝ},
+                            τ ∈ Set.Icc τ₁ σ →
+                              CWFlow.Hairclip.Step3.Constraints S D.toSlowData
+                                (CWFlow.Hairclip.U1P.wSl D.toSlowData (fun τ => (P τ).2.2.2) uC τ)
+@modEq_wSl : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.U1P.SlowData6} {I : Set ℝ} {γ : ℝ × ℝ → ℂ}
+  {θtip τ₁ : ℝ} {τm : EReal} {P : ℝ → CWFlow.Hairclip.U1.P4},
+  CWFlow.Curve.IsCDF I γ →
+    CWFlow.Hairclip.U1.SymAbout I γ θtip →
+      CWFlow.Hairclip.U1.SigmaTipBox S →
+        ↑τ₁ < τm →
+          (∀ (τ : ℝ),
+              τ₁ ≤ τ →
+                ↑τ < τm →
+                  P τ ∈ CWFlow.Hairclip.U1.OMod S D.toSlowData I γ θtip ∧
+                    HasDerivWithinAt P (CWFlow.Hairclip.U1.modField S D.toSlowData γ θtip (P τ)) (Set.Ici τ₁) τ) →
+            ∀ {σ : ℝ},
+              ↑σ < CWFlow.Hairclip.Glue.toWithTop τm →
+                ∀ {W : Set (ℝ × ℝ)} {uC : ℝ × ℝ → ℝ},
+                  CWFlow.Hairclip.U1P.U1ConclX S D.toSlowData5 γ θtip
+                      (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 0)
+                      (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 1)
+                      (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 2) (fun τ => (P τ).1)
+                      (fun τ => (P τ).2.1) (fun τ => (P τ).2.2.1) (fun τ => (P τ).2.2.2) τ₁ σ W uC →
+                    ∀ {τ : ℝ},
+                      τ ∈ Set.Icc τ₁ σ →
+                        CWFlow.Hairclip.E02S.ModEq S D.toSlowData (P τ).2.2.2
+                          (CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 0)
+                          (-CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 1)
+                          (CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 2)
+                          (CWFlow.Hairclip.U1P.wSl D.toSlowData (fun τ => (P τ).2.2.2) uC τ)
+@modHyp2_wSl : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.U1P.SlowData6} {I : Set ℝ} {γ : ℝ × ℝ → ℂ}
+  {θtip τ₁ : ℝ} {τm : EReal} {P : ℝ → CWFlow.Hairclip.U1.P4} {u θ h ϑ : ℝ → ℝ} {θend : ℝ},
+  CWFlow.Curve.IsCDF I γ →
+    CWFlow.Hairclip.U1.SymAbout I γ θtip →
+      CWFlow.Hairclip.U1.SigmaTipBox S →
+        ↑τ₁ < τm →
+          (∀ (τ : ℝ),
+              τ₁ ≤ τ →
+                ↑τ < τm →
+                  P τ ∈ CWFlow.Hairclip.U1.OMod S D.toSlowData I γ θtip ∧
+                    HasDerivWithinAt P (CWFlow.Hairclip.U1.modField S D.toSlowData γ θtip (P τ)) (Set.Ici τ₁) τ) →
+            CWFlow.Hairclip.E02S.E02Num S D.toSlowData CWFlow.Hairclip.E02S.e02C →
+              CWFlow.Hairclip.E02S.NumSpectral S D.toSlowData CWFlow.Hairclip.E02S.e02C →
+                ∀ {Bf : Finset ℝ},
+                  CWFlow.Hairclip.ModM.ModHairNum2 S D.toSlowData (CWFlow.Hairclip.U1.BU1 S) Bf →
+                    ∀ {P₁ : CWFlow.Hairclip.Step3.FramePt},
+                      CWFlow.Hairclip.U1.toFP (P τ₁) = P₁ →
+                        CWFlow.Hairclip.Step3.HandOffWith S D.toSlowData γ θtip P₁ u θ h ϑ θend →
+                          ∀ {σ : ℝ},
+                            ↑σ < CWFlow.Hairclip.Glue.toWithTop τm →
+                              ∀ {W : Set (ℝ × ℝ)} {uC : ℝ × ℝ → ℝ},
+                                CWFlow.Hairclip.U1P.U1ConclX S D.toSlowData5 γ θtip
+                                    (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 0)
+                                    (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 1)
+                                    (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 2) (fun τ => (P τ).1)
+                                    (fun τ => (P τ).2.1) (fun τ => (P τ).2.2.1) (fun τ => (P τ).2.2.2) τ₁ σ W uC →
+                                  (∀ p ∈ CWFlow.Hairclip.U1.rect τ₁ σ,
+                                      (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).u p =
+                                        uC p) →
+                                    (∀ τ ∈ Set.Icc τ₁ σ,
+                                        (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).alpha τ =
+                                          (P τ).2.2.2) →
+                                      ∀ {K : CWFlow.Hairclip.Step3.BSConsts} {τ : ℝ},
+                                        τ ∈ Set.Icc τ₁ σ →
+                                          CWFlow.Hairclip.Cells.MemOthers S D.toSlowData γ θtip
+                                              (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) K
+                                              τ →
+                                            Jet810
+                                                ((CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ
+                                                      θend).w
+                                                  D.toSlowData τ) →
+                                              CWFlow.Hairclip.ModM.ModHyp2 S D.toSlowData CWFlow.Hairclip.ModM.modC
+                                                CWFlow.Hairclip.EIS.eiC CWFlow.Hairclip.E02S.e02C
+                                                (CWFlow.Hairclip.U1.BU1 S) Bf (P τ).2.2.2
+                                                (CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 0)
+                                                (-CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 1)
+                                                (CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 2)
+                                                (CWFlow.Hairclip.U1P.wSl D.toSlowData (fun τ => (P τ).2.2.2) uC τ)
+@modBounds_wSl : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.U1P.SlowData6} {I : Set ℝ} {γ : ℝ × ℝ → ℂ}
+  {θtip τ₁ : ℝ} {τm : EReal} {P : ℝ → CWFlow.Hairclip.U1.P4} {u θ h ϑ : ℝ → ℝ} {θend : ℝ},
+  CWFlow.Curve.IsCDF I γ →
+    CWFlow.Hairclip.U1.SymAbout I γ θtip →
+      CWFlow.Hairclip.U1.SigmaTipBox S →
+        ↑τ₁ < τm →
+          (∀ (τ : ℝ),
+              τ₁ ≤ τ →
+                ↑τ < τm →
+                  P τ ∈ CWFlow.Hairclip.U1.OMod S D.toSlowData I γ θtip ∧
+                    HasDerivWithinAt P (CWFlow.Hairclip.U1.modField S D.toSlowData γ θtip (P τ)) (Set.Ici τ₁) τ) →
+            CWFlow.Hairclip.EIS.NumEIW S CWFlow.Hairclip.EIS.eiC →
+              CWFlow.Hairclip.E02S.E02Num S D.toSlowData CWFlow.Hairclip.E02S.e02C →
+                CWFlow.Hairclip.E02S.NumSpectral S D.toSlowData CWFlow.Hairclip.E02S.e02C →
+                  ∀ {Bf : Finset ℝ},
+                    CWFlow.Hairclip.ModM.ModHairNum2 S D.toSlowData (CWFlow.Hairclip.U1.BU1 S) Bf →
+                      ∀ {P₁ : CWFlow.Hairclip.Step3.FramePt},
+                        CWFlow.Hairclip.U1.toFP (P τ₁) = P₁ →
+                          CWFlow.Hairclip.Step3.HandOffWith S D.toSlowData γ θtip P₁ u θ h ϑ θend →
+                            ∀ {σ : ℝ},
+                              ↑σ < CWFlow.Hairclip.Glue.toWithTop τm →
+                                ∀ {W : Set (ℝ × ℝ)} {uC : ℝ × ℝ → ℝ},
+                                  CWFlow.Hairclip.U1P.U1ConclX S D.toSlowData5 γ θtip
+                                      (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 0)
+                                      (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 1)
+                                      (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 2) (fun τ => (P τ).1)
+                                      (fun τ => (P τ).2.1) (fun τ => (P τ).2.2.1) (fun τ => (P τ).2.2.2) τ₁ σ W uC →
+                                    (∀ p ∈ CWFlow.Hairclip.U1.rect τ₁ σ,
+                                        (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).u p =
+                                          uC p) →
+                                      (∀ τ ∈ Set.Icc τ₁ σ,
+                                          (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).alpha
+                                              τ =
+                                            (P τ).2.2.2) →
+                                        ∀ {K : CWFlow.Hairclip.Step3.BSConsts} {τ : ℝ},
+                                          τ ∈ Set.Icc τ₁ σ →
+                                            CWFlow.Hairclip.Cells.MemOthers S D.toSlowData γ θtip
+                                                (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) K
+                                                τ →
+                                              Jet810
+                                                  ((CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ
+                                                        θend).w
+                                                    D.toSlowData τ) →
+                                                CWFlow.Hairclip.EIS.ModBounds CWFlow.Hairclip.EIS.eiC (P τ).2.2.2
+                                                  (CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 0)
+                                                  (-CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 1)
+                                                  (CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 2)
+                                                  (CWFlow.Hairclip.EIS.normsOf S
+                                                    (CWFlow.Hairclip.U1P.wSl D.toSlowData (fun τ => (P τ).2.2.2) uC τ))
+                                                  (CWFlow.Hairclip.EIS.supsV CWFlow.Hairclip.EIS.eiC
+                                                    (CWFlow.Hairclip.EIS.normsOf S
+                                                      (CWFlow.Hairclip.U1P.wSl D.toSlowData (fun τ => (P τ).2.2.2) uC
+                                                        τ)))
+@modBoundsR2_wSl : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.U1P.SlowData6} {I : Set ℝ} {γ : ℝ × ℝ → ℂ}
+  {θtip τ₁ : ℝ} {τm : EReal} {P : ℝ → CWFlow.Hairclip.U1.P4} {u θ h ϑ : ℝ → ℝ} {θend : ℝ},
+  CWFlow.Curve.IsCDF I γ →
+    CWFlow.Hairclip.U1.SymAbout I γ θtip →
+      CWFlow.Hairclip.U1.SigmaTipBox S →
+        ↑τ₁ < τm →
+          (∀ (τ : ℝ),
+              τ₁ ≤ τ →
+                ↑τ < τm →
+                  P τ ∈ CWFlow.Hairclip.U1.OMod S D.toSlowData I γ θtip ∧
+                    HasDerivWithinAt P (CWFlow.Hairclip.U1.modField S D.toSlowData γ θtip (P τ)) (Set.Ici τ₁) τ) →
+            CWFlow.Hairclip.E02S.E02Num S D.toSlowData CWFlow.Hairclip.E02S.e02C →
+              CWFlow.Hairclip.E02S.NumSpectral S D.toSlowData CWFlow.Hairclip.E02S.e02C →
+                ∀ {Bf : Finset ℝ},
+                  CWFlow.Hairclip.ModM.ModHairNum2 S D.toSlowData (CWFlow.Hairclip.U1.BU1 S) Bf →
+                    ∀ {P₁ : CWFlow.Hairclip.Step3.FramePt},
+                      CWFlow.Hairclip.U1.toFP (P τ₁) = P₁ →
+                        CWFlow.Hairclip.Step3.HandOffWith S D.toSlowData γ θtip P₁ u θ h ϑ θend →
+                          ∀ {σ : ℝ},
+                            ↑σ < CWFlow.Hairclip.Glue.toWithTop τm →
+                              ∀ {W : Set (ℝ × ℝ)} {uC : ℝ × ℝ → ℝ},
+                                CWFlow.Hairclip.U1P.U1ConclX S D.toSlowData5 γ θtip
+                                    (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 0)
+                                    (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 1)
+                                    (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 2) (fun τ => (P τ).1)
+                                    (fun τ => (P τ).2.1) (fun τ => (P τ).2.2.1) (fun τ => (P τ).2.2.2) τ₁ σ W uC →
+                                  (∀ p ∈ CWFlow.Hairclip.U1.rect τ₁ σ,
+                                      (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).u p =
+                                        uC p) →
+                                    (∀ τ ∈ Set.Icc τ₁ σ,
+                                        (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).alpha τ =
+                                          (P τ).2.2.2) →
+                                      ∀ {K : CWFlow.Hairclip.Step3.BSConsts} {τ : ℝ},
+                                        τ ∈ Set.Icc τ₁ σ →
+                                          CWFlow.Hairclip.Cells.MemOthers S D.toSlowData γ θtip
+                                              (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) K
+                                              τ →
+                                            Jet810
+                                                ((CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ
+                                                      θend).w
+                                                  D.toSlowData τ) →
+                                              |CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 2| ≤
+                                                  (CWFlow.Hairclip.EIS.eiC.BETA0 + CWFlow.Hairclip.EIS.eiC.BETA0_dlead +
+                                                            CWFlow.Hairclip.EIS.eiC.BETA1 * |(P τ).2.2.2|) *
+                                                          (CWFlow.Hairclip.EIS.normsOf S
+                                                              (CWFlow.Hairclip.U1P.wSl D.toSlowData
+                                                                (fun τ => (P τ).2.2.2) uC τ)).A +
+                                                        CWFlow.Hairclip.EIS.eiC.QB *
+                                                          CWFlow.Hairclip.EIS.Qs
+                                                            (CWFlow.Hairclip.EIS.normsOf S
+                                                              (CWFlow.Hairclip.U1P.wSl D.toSlowData
+                                                                (fun τ => (P τ).2.2.2) uC τ)) +
+                                                      CWFlow.Hairclip.EIS.eiC.BETAF *
+                                                        CWFlow.Hairclip.EIS.Fn CWFlow.Hairclip.EIS.eiC |(P τ).2.2.2| +
+                                                    CWFlow.Hairclip.ModM.modC.stripBR2 ∧
+                                                √(CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 0 ^ 2 +
+                                                      (-CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip (P τ) 1) ^ 2) ≤
+                                                  (CWFlow.Hairclip.EIS.eiC.CAB0 + CWFlow.Hairclip.EIS.eiC.CAB0_dlead +
+                                                            CWFlow.Hairclip.EIS.eiC.MAB * |(P τ).2.2.2|) *
+                                                          (CWFlow.Hairclip.EIS.normsOf S
+                                                              (CWFlow.Hairclip.U1P.wSl D.toSlowData
+                                                                (fun τ => (P τ).2.2.2) uC τ)).A +
+                                                        CWFlow.Hairclip.EIS.eiC.QAB *
+                                                          CWFlow.Hairclip.EIS.Qs
+                                                            (CWFlow.Hairclip.EIS.normsOf S
+                                                              (CWFlow.Hairclip.U1P.wSl D.toSlowData
+                                                                (fun τ => (P τ).2.2.2) uC τ)) +
+                                                      CWFlow.Hairclip.EIS.eiC.PHIAB *
+                                                        CWFlow.Hairclip.EIS.Fn CWFlow.Hairclip.EIS.eiC |(P τ).2.2.2| +
+                                                    CWFlow.Hairclip.ModM.modC.stripABR2
+@lamRate_le : ∀ {S : CWFlow.Hairclip.Shrinker} {D : CWFlow.Hairclip.U1P.SlowData6} {I : Set ℝ} {γ : ℝ × ℝ → ℂ}
+  {θtip τ₁ : ℝ} {τm : EReal} {P : ℝ → CWFlow.Hairclip.U1.P4} {u θ h ϑ : ℝ → ℝ} {θend : ℝ},
+  CWFlow.Curve.IsCDF I γ →
+    CWFlow.Hairclip.U1.SymAbout I γ θtip →
+      CWFlow.Hairclip.U1.SigmaTipBox S →
+        ↑τ₁ < τm →
+          (∀ (τ : ℝ),
+              τ₁ ≤ τ →
+                ↑τ < τm →
+                  P τ ∈ CWFlow.Hairclip.U1.OMod S D.toSlowData I γ θtip ∧
+                    HasDerivWithinAt P (CWFlow.Hairclip.U1.modField S D.toSlowData γ θtip (P τ)) (Set.Ici τ₁) τ) →
+            CWFlow.Hairclip.EIS.NumEIW S CWFlow.Hairclip.EIS.eiC →
+              CWFlow.Hairclip.EIS.NumEIT S D.toSlowData (CWFlow.Hairclip.U1.BU1 S) CWFlow.Hairclip.EIS.eiC →
+                CWFlow.Hairclip.E02S.E02Num S D.toSlowData CWFlow.Hairclip.E02S.e02C →
+                  CWFlow.Hairclip.E02S.NumSpectral S D.toSlowData CWFlow.Hairclip.E02S.e02C →
+                    ∀ {Bf : Finset ℝ},
+                      CWFlow.Hairclip.ModM.ModHairNum2 S D.toSlowData (CWFlow.Hairclip.U1.BU1 S) Bf →
+                        ∀ {P₁ : CWFlow.Hairclip.Step3.FramePt},
+                          CWFlow.Hairclip.U1.toFP (P τ₁) = P₁ →
+                            CWFlow.Hairclip.Step3.HandOffWith S D.toSlowData γ θtip P₁ u θ h ϑ θend →
+                              ∀ {σ : ℝ},
+                                τ₁ < σ →
+                                  ↑σ < CWFlow.Hairclip.Glue.toWithTop τm →
+                                    ∀ {W : Set (ℝ × ℝ)} {uC : ℝ × ℝ → ℝ},
+                                      CWFlow.Hairclip.U1P.U1ConclX S D.toSlowData5 γ θtip
+                                          (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 0)
+                                          (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 1)
+                                          (fun Q => CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip Q 2)
+                                          (fun τ => (P τ).1) (fun τ => (P τ).2.1) (fun τ => (P τ).2.2.1)
+                                          (fun τ => (P τ).2.2.2) τ₁ σ W uC →
+                                        (∀ p ∈ CWFlow.Hairclip.U1.rect τ₁ σ,
+                                            (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).u p =
+                                              uC p) →
+                                          (∀ τ ∈ Set.Icc τ₁ σ,
+                                              (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ
+                                                      θend).alpha
+                                                  τ =
+                                                (P τ).2.2.2) →
+                                            ∀ {K : CWFlow.Hairclip.Step3.BSConsts} {τ : ℝ},
+                                              τ ∈ Set.Icc τ₁ σ →
+                                                CWFlow.Hairclip.Cells.MemOthers S D.toSlowData γ θtip
+                                                    (CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ
+                                                      θend)
+                                                    K τ →
+                                                  Jet810
+                                                      ((CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ
+                                                            θend).w
+                                                        D.toSlowData τ) →
+                                                    (∀ x ∈ Set.Icc 34.25 60,
+                                                        |CWFlow.Hairclip.Step3.wD1
+                                                              ((CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁ P
+                                                                    u θ h ϑ θend).w
+                                                                D.toSlowData τ)
+                                                              x| ≤
+                                                          153e-4) →
+                                                      ∃ L',
+                                                        HasDerivWithinAt
+                                                            (fun s =>
+                                                              CWFlow.Hairclip.Step3.LamOf S D.toSlowData
+                                                                ((CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁
+                                                                      P u θ h ϑ θend).alpha
+                                                                  s)
+                                                                ((CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip τ₁
+                                                                      P u θ h ϑ θend).uAt
+                                                                  s))
+                                                            L' (Set.Icc τ₁ σ) τ ∧
+                                                          L' ≤
+                                                            2 *
+                                                              (CWFlow.Hairclip.Cells.totS
+                                                                  |(CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ θtip
+                                                                          τ₁ P u θ h ϑ θend).alpha
+                                                                      τ|
+                                                                  (CWFlow.Hairclip.Cells.stateOf
+                                                                    (CWFlow.Hairclip.EIS.normsOf S
+                                                                      ((CWFlow.Hairclip.Glue.bsCanon S D.toSlowData γ
+                                                                            θtip τ₁ P u θ h ϑ θend).w
+                                                                        D.toSlowData τ))) +
+                                                                CWFlow.Hairclip.Step3.muL *
+                                                                  (CWFlow.Hairclip.EIS.K0OR S D.toSlowData (P τ).2.2.2
+                                                                      (CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip
+                                                                        (P τ) 0)
+                                                                      (-CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip
+                                                                          (P τ) 1)
+                                                                      (CWFlow.Hairclip.U1P.wSl D.toSlowData
+                                                                        (fun τ => (P τ).2.2.2) uC τ) +
+                                                                    CWFlow.Hairclip.Step3.epsI *
+                                                                      CWFlow.Hairclip.EIS.K2OR S D.toSlowData
+                                                                        (P τ).2.2.2
+                                                                        (CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip
+                                                                          (P τ) 0)
+                                                                        (-CWFlow.Hairclip.U1.AMod S D.toSlowData γ θtip
+                                                                            (P τ) 1)
+                                                                        (CWFlow.Hairclip.U1P.wSl D.toSlowData
+                                                                          (fun τ => (P τ).2.2.2) uC τ)))
+
+== CWFlow/Hairclip/ScratchW1B/Print.lean: rc=0 killed=False time=25s lowest_commit=10424MB

@@ -1,0 +1,64 @@
+/-- Helper of `energyU_contOn_of_U1dV` (split out so that every declaration elaborates under the default
+heartbeat limit): on an open chart interval where `f(τ, eˢ) = G(τ, s)` with `G` smooth on an open set, the
+`s`-derivatives of `v ∘ exp` are `pxk j G − cU α₁ (λ/λ₁)^p p^j e^{ps}`. -/
+theorem sDer_v_eq_pxk_of_chart {B : BSData} {G : ℝ × ℝ → ℝ} {W' : Set (ℝ × ℝ)} (hW'o : IsOpen W')
+    (hG : ContDiffOn ℝ ∞ G W') (h1 : 0 < B.lam1) {τ a b : ℝ} (hl : 0 < B.lam τ) (j : ℕ)
+    (hfeq : ∀ s ∈ Ioo a b, B.f τ (Real.exp s) = G (τ, s))
+    (hmem : ∀ s ∈ Ioo a b, (τ, s) ∈ W') :
+    ∀ s ∈ Ioo a b, sDer j (B.v τ) s = pxk j G (τ, s) -
+        cU * B.alpha B.τ₁ * (B.lam τ / B.lam1) ^ pExp * (pExp ^ j * Real.exp (pExp * s)) := by
+  intro s hs
+  have hev : (fun s' => B.v τ (Real.exp s')) =ᶠ[𝓝 s]
+      fun s' => G (τ, s') - cU * B.alpha B.τ₁ * (B.lam τ / B.lam1) ^ pExp * Real.exp (pExp * s') := by
+    refine Filter.eventuallyEq_of_mem (Ioo_mem_nhds hs.1 hs.2) fun s' hs' => ?_
+    show B.f τ (Real.exp s') - U1At (B.alpha B.τ₁) B.lam1 (B.lam τ) (Real.exp s') =
+      G (τ, s') - cU * B.alpha B.τ₁ * (B.lam τ / B.lam1) ^ pExp * Real.exp (pExp * s')
+    rw [hfeq s' hs']
+    unfold U1At U1
+    rw [mul_div_right_comm, Real.mul_rpow (div_nonneg hl.le h1.le) (Real.exp_pos s').le,
+      ← Real.exp_mul, mul_comm s' pExp]
+    ring
+  have hq : (τ, s) ∈ W' := hmem s hs
+  have hc1 : ContDiffAt ℝ j (fun s' => G (τ, s')) s :=
+    (contDiffAt_slice hW'o hG hq).of_le (by exact_mod_cast le_top)
+  have hc2 : ContDiffAt ℝ j
+      (fun s' => cU * B.alpha B.τ₁ * (B.lam τ / B.lam1) ^ pExp * Real.exp (pExp * s')) s :=
+    (contDiff_const.mul (Real.contDiff_exp.comp (contDiff_const.mul contDiff_id))).contDiffAt
+  unfold sDer
+  rw [hev.iteratedDeriv_eq j, iteratedDeriv_fun_sub hc1 hc2, iteratedDeriv_slice hW'o hG j τ s hq,
+    iteratedDeriv_const_mul_field, iteratedDeriv_exp_const_mul]
+
+/-- Helper of `energyU_contOn_of_U1dV`: joint continuity of the energy integrand on the moving region
+`{(τ, ρ, s) : τ ∈ [τ₁, τ′], ρ ≥ c, s ∈ [ln 28, ln(379.5 λ₁/λ(τ))]}`. -/
+theorem integrandU_continuousOn_of_chart {B : BSData} {G : ℝ × ℝ → ℝ} {W' : Set (ℝ × ℝ)} (hW'o : IsOpen W')
+    (hG : ContDiffOn ℝ ∞ G W') (h1 : 0 < B.lam1) {τ₁ τ' c : ℝ} (hc : 0 < c)
+    (hlc : ContinuousOn B.lam (Icc τ₁ τ')) (hlp : ∀ τ ∈ Icc τ₁ τ', 0 < B.lam τ) (j : ℕ)
+    (hmemW : ∀ τ ∈ Icc τ₁ τ', ∀ s, Real.log 14 ≤ s → s ≤ Real.log (379.5 * B.lam1 / B.lam τ) → (τ, s) ∈ W') :
+    ContinuousOn (fun q : ℝ × ℝ × ℝ => PsiU B.lam1 (B.lam q.1) q.2.1 q.2.2 *
+      (pxk j G (q.1, q.2.2) -
+        cU * B.alpha B.τ₁ * (B.lam q.1 / B.lam1) ^ pExp * (pExp ^ j * Real.exp (pExp * q.2.2))) ^ 2)
+      {q : ℝ × ℝ × ℝ | q.1 ∈ Icc τ₁ τ' ∧ c ≤ q.2.1 ∧
+        q.2.2 ∈ Icc (Real.log 28) (Real.log (379.5 * B.lam1 / B.lam q.1))} := by
+  set R3 : Set (ℝ × ℝ × ℝ) := {q | q.1 ∈ Icc τ₁ τ' ∧ c ≤ q.2.1 ∧
+    q.2.2 ∈ Icc (Real.log 28) (Real.log (379.5 * B.lam1 / B.lam q.1))} with hR3
+  have hlam : ContinuousOn (fun q : ℝ × ℝ × ℝ => B.lam q.1) R3 := hlc.comp continuousOn_fst fun q hq => hq.1
+  have hPsi : ContinuousOn (fun q : ℝ × ℝ × ℝ => PsiU B.lam1 (B.lam q.1) q.2.1 q.2.2) R3 := by
+    intro q hq
+    have hA : ContinuousAt (fun q : ℝ × ℝ × ℝ => PsiU B.lam1 q.1 q.2.1 q.2.2) (B.lam q.1, q.2.1, q.2.2) :=
+      continuousAt_PsiU h1 (q := (B.lam q.1, q.2.1, q.2.2)) (hlp q.1 hq.1) (hc.trans_le hq.2.1)
+    have hg : ContinuousWithinAt (fun q : ℝ × ℝ × ℝ => (B.lam q.1, q.2.1, q.2.2)) R3 q :=
+      (hlam q hq).prodMk continuous_snd.continuousWithinAt
+    have hcomp : ContinuousWithinAt ((fun q : ℝ × ℝ × ℝ => PsiU B.lam1 q.1 q.2.1 q.2.2) ∘
+        (fun q : ℝ × ℝ × ℝ => (B.lam q.1, q.2.1, q.2.2))) R3 q :=
+      ContinuousAt.comp_continuousWithinAt (f := fun q : ℝ × ℝ × ℝ => (B.lam q.1, q.2.1, q.2.2)) hA hg
+    exact hcomp
+  have hpx : ContinuousOn (fun q : ℝ × ℝ × ℝ => pxk j G (q.1, q.2.2)) R3 :=
+    (continuousOn_pxk hW'o hG j).comp (continuous_fst.prodMk (continuous_snd.comp continuous_snd)).continuousOn
+      fun q hq => hmemW q.1 hq.1 q.2.2
+        ((Real.log_le_log (by norm_num) (by norm_num)).trans hq.2.2.1) hq.2.2.2
+  have hpow : ContinuousOn (fun q : ℝ × ℝ × ℝ => (B.lam q.1 / B.lam1) ^ pExp) R3 :=
+    (Real.continuous_rpow_const pExp_nonneg).comp_continuousOn (hlam.div_const _)
+  have hex : Continuous fun q : ℝ × ℝ × ℝ => pExp ^ j * Real.exp (pExp * q.2.2) :=
+    continuous_const.mul (Real.continuous_exp.comp (continuous_const.mul (continuous_snd.comp continuous_snd)))
+  exact hPsi.mul ((hpx.sub ((continuousOn_const.mul hpow).mul hex.continuousOn)).pow 2)
+

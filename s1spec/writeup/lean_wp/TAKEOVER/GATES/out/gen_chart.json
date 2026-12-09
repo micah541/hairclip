@@ -1,0 +1,187 @@
+{
+ "A4_estimate": {
+  "chars": 7595,
+  "gen_lines_defs": 128,
+  "gen_lines_derivlemmas": 214,
+  "note": "defs: expression text / 90 chars per line + header; HasDerivAt lemmas: statement + `by unfold; fun_prop`/`ring` proof per object; plus 5 assembly lemmas E_k = sum c_kj Fx^(j) (ring) and 4 Top-stage lemmas; hand part (cjet, Yc, Fx, Top, atom HasDerivAt from TipRayCompare, chiAdd/beta defs, chartIdC_of_charts, chart4_of_charts) per DESIGN1 600-900 lines",
+  "objects": 22,
+  "raw_expanded_chars_E4": 65500,
+  "raw_expanded_chars_chiL": 20756
+ },
+ "args": {
+  "KSYM": 2,
+  "NPTS": 6,
+  "argv": [
+   "tools/gen_chart.py"
+  ],
+  "env": {
+   "CHART_BOX": null,
+   "GATE_K0": null,
+   "PYTHONHASHSEED": "0"
+  },
+  "flint": "0.9.0",
+  "inputs": {
+   "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/GATES/tools/gcommon.py": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "daff26965bb3f07f0483a3f6632c28846244e91527e65eade85fe3a78349ff8f"
+   },
+   "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/GATES/tools/gen_chart.py": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "3ba604a46b3872f8e8ef4d6a7ed00eff7d66c363625b8a76e1dc04a745ca8ba7"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/flux/code/chart4_shell.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "97e66ce9534e34ae907a77685d91ecf7ddc7853b089894705020de336ecd60f6"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/n1/n1_chart.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "c29f4d77d82c38d90f7c3d8c5b4e97b7340c006faecd313dd2888c8fee662298"
+   }
+  },
+  "manifest": {
+   "path": "/home/claude/s1spec/step4/p2/out_v39/FINAL_manifest_v39.json",
+   "sha256": "72bf1de50b1c9a8aeae6ed2015a48bec5ecff085625cc44f2b34091bf23b9415"
+  },
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "seed": 20261208,
+  "sympy": "1.14.0"
+ },
+ "chart_exprs_sha256": "2ae2f88f8178cef443c3418f70cc01df58034d20c034ed7de70292c7a88c4769",
+ "checks": {
+  "E_k == sum_j c_kj(r-jets) Fx^(j)  (k <= 4; the atomised stage form)": true,
+  "Faa di Bruno iq-jets (atoms iq, P_j = Yp^(j)) == direct d/dsigma iq-jets": true,
+  "Fx-jets == sum binom N^(i) iq^(j-i)  (j <= 4)": true,
+  "Lean chi_k (k <= 3) affine in (b2, b3); B_02 = B_03 = B_12 = B_13 = B_23 = 0": true,
+  "Lean form: EA, EB, EB422 free of b2, b3, b4, b5": true,
+  "Lean form: E_k == EA_k + sum EB_ki b_i (+ EB422 b2^2 at k = 4), exactly": true,
+  "Lean form: no k5 and no b5 for k <= 4; no k4 for k <= 3": true,
+  "Lean-form Top^0 Fx: monomials in (b2,b3,b4,b5) = [(0, 0, 0, 0)], allowed [(0, 0, 0, 0)]": true,
+  "Lean-form Top^1 Fx: monomials in (b2,b3,b4,b5) = [(0, 0, 0, 0)], allowed [(0, 0, 0, 0)]": true,
+  "Lean-form Top^2 Fx: monomials in (b2,b3,b4,b5) = [(0, 0, 0, 0), (1, 0, 0, 0)], allowed [(0, 0, 0, 0), (1, 0, 0, 0)]": true,
+  "Lean-form Top^3 Fx: monomials in (b2,b3,b4,b5) = [(0, 0, 0, 0), (0, 1, 0, 0), (1, 0, 0, 0)], allowed [(0, 0, 0, 0), (0, 1, 0, 0), (1, 0, 0, 0)]": true,
+  "Lean-form Top^4 Fx: monomials in (b2,b3,b4,b5) = [(0, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (2, 0, 0, 0)], allowed [(0, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (2, 0, 0, 0)]": true,
+  "Top^2 Fx: d/db_2 = (Y iq)^2 * dFx/db0 = (Y iq)^2 (rY iq + N rH iq^2)  [= al iq^2 (Y iq)^2 on rY^2 + rH^2 = 1]": true,
+  "Top^3 Fx: d/db_3 = (Y iq)^3 * dFx/db0 = (Y iq)^3 (rY iq + N rH iq^2)  [= al iq^2 (Y iq)^3 on rY^2 + rH^2 = 1]": true,
+  "Top^4 Fx: d/db_4 = (Y iq)^4 * dFx/db0 = (Y iq)^4 (rY iq + N rH iq^2)  [= al iq^2 (Y iq)^4 on rY^2 + rH^2 = 1]": true,
+  "certified chi_k: no unresolved functions/derivatives": true,
+  "identification k=0: Lean Top^k Fx - D^k b == certified chi_k at 6/6 exact rational points, symbolic cancel True": true,
+  "identification k=1: Lean Top^k Fx - D^k b == certified chi_k at 6/6 exact rational points, symbolic cancel True": true,
+  "identification k=2: Lean Top^k Fx - D^k b == certified chi_k at 6/6 exact rational points, symbolic cancel True": true,
+  "identification k=3: Lean Top^k Fx - D^k b == certified chi_k at 6/6 exact rational points": true,
+  "identification k=4: Lean Top^k Fx - D^k b == certified chi_k at 6/6 exact rational points": true,
+  "kill criterion: largest stage object in the finest atomisation = 169 <= 400 monomials": true
+ },
+ "counts": {
+  "EA": [
+   3,
+   17,
+   109,
+   461,
+   1518
+  ],
+  "EB": {
+   "22": 4,
+   "32": 31,
+   "33": 4,
+   "42": 158,
+   "43": 31,
+   "44": 4
+  },
+  "EB422": 4,
+  "Fx_jets_in_atoms": [
+   3,
+   17,
+   70,
+   228,
+   642
+  ],
+  "N_jets": [
+   3,
+   5,
+   9,
+   15,
+   24
+  ],
+  "Yp_jets": [
+   3,
+   5,
+   9,
+   15,
+   24
+  ],
+  "chiL_A": [
+   4,
+   18,
+   110,
+   462
+  ],
+  "chiL_B2": [
+   1,
+   1,
+   5,
+   32
+  ],
+  "chiL_B3": [
+   1,
+   1,
+   1,
+   5
+  ],
+  "iq_jets_in_iq_P": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "operator_c_kj_in_r_jets": [
+   1,
+   2,
+   4,
+   7
+  ],
+  "r_jets_in_atoms": [
+   1,
+   8,
+   43,
+   169
+  ],
+  "raw_TopkFx": [
+   3,
+   17,
+   113,
+   496,
+   1715
+  ]
+ },
+ "finest_max": 169,
+ "identification": {
+  "0": {
+   "points": 6,
+   "points_equal": 6,
+   "symbolic_cancel": true
+  },
+  "1": {
+   "points": 6,
+   "points_equal": 6,
+   "symbolic_cancel": true
+  },
+  "2": {
+   "points": 6,
+   "points_equal": 6,
+   "symbolic_cancel": true
+  },
+  "3": {
+   "points": 6,
+   "points_equal": 6,
+   "symbolic_cancel": null
+  },
+  "4": {
+   "points": 6,
+   "points_equal": 6,
+   "symbolic_cancel": null
+  }
+ },
+ "medium_max": 642,
+ "stage": "GATES A0 gen_chart"
+}

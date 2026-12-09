@@ -1,0 +1,1428 @@
+'\\wsl.localhost\Ubuntu\home\claude\s1spec\writeup\lean_wp\TAKEOVER\W3B'
+CMD.EXE was started with the above path as the current directory.
+UNC paths are not supported.  Defaulting to Windows directory.
+CWFlow/Hairclip/FluxM/Producer.lean:97:37: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/FluxM/Producer.lean:181:104: error: unsolved goals
+case «2»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤
+    ∑ i, ![√s3sq * √(1 + rhoSh), √s3sq, √s3sq * 3, √s3sq * 2] i ^ 2 * (L3a K i + L3b K r i * (τ - σ)) / th3 i
+e3 : √s3sq ^ 2 = s3sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+⊢ ![√s3sq * √(1 + rhoSh), √s3sq, √s3sq * 3, √s3sq * 2] ⟨2, ⋯⟩ ^ 2 =
+    ![rhoSh * s3sq + s3sq, s3sq, s3sq * 9, s3sq * 4] ⟨2, ⋯⟩
+
+case «3»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤
+    ∑ i, ![√s3sq * √(1 + rhoSh), √s3sq, √s3sq * 3, √s3sq * 2] i ^ 2 * (L3a K i + L3b K r i * (τ - σ)) / th3 i
+e3 : √s3sq ^ 2 = s3sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+⊢ ![√s3sq * √(1 + rhoSh), √s3sq, √s3sq * 3, √s3sq * 2] ⟨3, ⋯⟩ ^ 2 =
+    ![rhoSh * s3sq + s3sq, s3sq, s3sq * 9, s3sq * 4] ⟨3, ⋯⟩
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/FluxM/Producer.lean:254:257: error: unsolved goals
+case «2»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨2, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨2, ⋯⟩
+
+case «3»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨3, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨3, ⋯⟩
+
+case «4»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨4, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨4, ⋯⟩
+
+case «5»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨5, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨5, ⋯⟩
+
+case «6»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨6, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨6, ⋯⟩
+
+case «7»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨7, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨7, ⋯⟩
+
+case «8»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨8, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨8, ⋯⟩
+
+case «9»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨9, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨9, ⋯⟩
+
+case «10»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨10, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨10, ⋯⟩
+
+case «11»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨11, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨11, ⋯⟩
+
+case «12»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨12, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨12, ⋯⟩
+
+case «13»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨13, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨13, ⋯⟩
+
+case «14»
+S : Shrinker
+D : SlowData5
+B : BSData
+K : BSConsts
+FC : Flux2.Flux2Consts
+τ₁ τ' : ℝ
+α : ℝ → ℝ
+uC : ℝ × ℝ → ℝ
+r : MDataWit
+hTE : SA.D1.TR.TipEncl S
+hSP : ShellProfNum S D
+hr : MDataWit.ok K r
+hA : MDataArith K FC r
+hD : DataArith FC
+hB1 : B.τ₁ = τ₁
+hSR : SA.D1.SAReg B τ'
+hsl : ∀ τ ∈ Icc τ₁ τ', ContDiff ℝ ∞ fun x => uC (τ, x)
+hα : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ ∧ |α τ| ≤ 25e-5
+hw : ∀ τ ∈ Icc τ₁ τ', EqOn (U1P.wSl D.toSlowData α uC τ) (B.w D.toSlowData τ) (Icc (-XS) XS)
+hSh : ∀ τ ∈ Icc τ₁ τ', ShellData S D.toSlowData B τ fun x => uC (τ, x)
+hE : ∀ τ ∈ Icc τ₁ τ', ∀ j < 3, energyA (B.vA τ) j ≤ 2 * K.Eh j
+hF1 : MemF1 B K τ'
+hR : FluxWinReg τ₁ τ' (U1P.wSl D.toSlowData α uC)
+hs : 0 < smin
+hαe : ∀ τ ∈ Icc τ₁ τ', B.alpha τ = α τ
+hOne :
+  ∀ τ ∈ Icc τ₁ τ',
+    OneHyp S.sigmaTip (U1P.wSl D.toSlowData α uC τ) (zS S D.toSlowData B τ fun x => uC (τ, x)) (dS S D.toSlowData B τ)
+      (PS D.toSlowData B τ) r (ZS B 1 τ) (ZS B 2 τ)
+hM0 : 0 ≤ FWL.M0
+hM1 : 0 ≤ FWL.M1
+hM2 : 0 ≤ FWL.M2
+mpt2 : ∀ τ ∈ Icc τ₁ τ', U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+mpt :
+  ∀ τ ∈ Icc τ₁ τ',
+    U1P.MOR (U1P.wSl D.toSlowData α uC τ) 0 ≤ FWL.M0 ∧
+      U1P.MOR (U1P.wSl D.toSlowData α uC τ) 1 ≤ FWL.M1 ∧ U1P.MOR (U1P.wSl D.toSlowData α uC τ) 2 ≤ FWL.M2
+hρ : 0 ≤ 1 + rhoSh
+hZS : ∀ (j : Fin 3) (u : ℝ), ZS B j u = √(1 + rhoSh) * √(ymax ^ 5 / 28 * SA.XA B j u)
+m3win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 3 ^ 2 ≤ FWL.m3c + FWL.m3s * (τ - σ)
+s2win :
+  ∀ (σ τ : ℝ),
+    τ₁ ≤ σ →
+      σ ≤ τ → τ ≤ τ' → ∫ (u : ℝ) in σ..τ, U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2 ≤ FC.sig2c + FC.sig2s * (τ - σ)
+σ τ : ℝ
+h1 : τ₁ ≤ σ
+h2 : σ ≤ τ
+h3 : τ ≤ τ'
+hsub : Icc σ τ ⊆ Icc τ₁ τ'
+hX1 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 1 u) ^ 2 ≤ Fw * K.C0 ↑1 + Fw * K.C1 ↑1 * (τ - σ)
+hX2 :
+  IntervalIntegrable (fun u => √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2) volume σ τ ∧
+    ∫ (u : ℝ) in σ..τ, √(ymax ^ 5 / 28 * SA.XA B 2 u) ^ 2 ≤ Fw * K.C0 ↑2 + Fw * K.C1 ↑2 * (τ - σ)
+hS2i : IntervalIntegrable (fun u => U1P.s2OR (U1P.wSl D.toSlowData α uC u) ^ 2) volume σ τ
+key :
+  ∫ (u : ℝ) in σ..τ, U1P.MOR (U1P.wSl D.toSlowData α uC u) 4 ^ 2 ≤
+    ∑ i,
+      ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq, √s4sq * Bsh43 * √(1 / smin) * √s3sq * 3,
+                √s4sq * Bsh43 * √(1 / smin) * √s3sq * 2, √s4sq * (2 * Bsh422 * √(1 / smin) * FWL.M2),
+                √s4sq * 6 * √(1 + rhoSh), √s4sq * 6, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * √(1 + rhoSh),
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq, √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 3,
+                √s4sq * 6 * Bsh33 * √(1 / smin) * √s3sq * 2, √s4sq * 11, √s4sq * 6]
+              i ^
+            2 *
+          (L4a K FC i + L4b K FC r i * (τ - σ)) /
+        th4 i
+e3 : √s3sq ^ 2 = s3sq
+e4 : √s4sq ^ 2 = s4sq
+ep : √(1 + rhoSh) ^ 2 = 1 + rhoSh
+eq' : √(1 / smin) ^ 2 = 1 / smin
+⊢ ![√s4sq * √(1 + rhoSh), √s4sq, √s4sq * √(1 + rhoSh) * Bsh43 * √smin⁻¹ * √s3sq, √s4sq * Bsh43 * √smin⁻¹ * √s3sq,
+          √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 3, √s4sq * Bsh43 * √smin⁻¹ * √s3sq * 2,
+          √s4sq * √smin⁻¹ * Bsh422 * FWL.M2 * 2, √s4sq * √(1 + rhoSh) * 6, √s4sq * 6,
+          √s4sq * √(1 + rhoSh) * √smin⁻¹ * √s3sq * Bsh33 * 6, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 6,
+          √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 18, √s4sq * √smin⁻¹ * √s3sq * Bsh33 * 12, √s4sq * 11, √s4sq * 6]
+        ⟨14, ⋯⟩ ^
+      2 =
+    ![rhoSh * s4sq + s4sq, s4sq, rhoSh * Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq + Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq,
+        Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 9, Bsh43 ^ 2 * smin⁻¹ * s4sq * s3sq * 4,
+        smin⁻¹ * Bsh422 ^ 2 * FWL.M2 ^ 2 * s4sq * 4, rhoSh * s4sq * 36 + s4sq * 36, s4sq * 36,
+        rhoSh * smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36 + smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 36, smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 324,
+        smin⁻¹ * Bsh33 ^ 2 * s4sq * s3sq * 144, s4sq * 121, s4sq * 36]
+      ⟨14, ⋯⟩
+CWFlow/Hairclip/FluxM/Producer.lean:260:47: warning: This simp argument is unused:
+  e3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [L4w, mul_pow, e4, ep, eq', Fin.zero_eta, Fin.mk_one, Matrix.cons_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/FluxM/Producer.lean:260:59: warning: This simp argument is unused:
+  eq'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [L4w, mul_pow, e3, e4, ep, Fin.zero_eta, Fin.mk_one, Matrix.cons_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.FluxM.fluxMData_of_shell' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/FluxM/Producer.lean:267:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.FluxM.fluxMData_of_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.FluxM.fluxMData_of_shell' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/FluxM/Producer.lean: rc=1 killed=False time=40s lowest_commit=11180MB

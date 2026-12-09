@@ -1,0 +1,82 @@
+
+== CWFlow/Hairclip/HJW/Window.lean: rc=0 killed=False time=35s lowest_commit=11638MB
+hz0 : Continuous zeta
+hz1 : Continuous (iteratedDeriv 1 zeta)
+F : ℝ × ℝ → ℝ :=
+  fun q =>
+    wW q.2 *
+      (zeta q.2 * dxk 2 (wFun D.toSlowData α uC) q + iteratedDeriv 1 zeta q.2 * dxk 1 (wFun D.toSlowData α uC) q) ^ 2
+hFdef :
+  F = fun q =>
+    wW q.2 *
+      (zeta q.2 * dxk 2 (wFun D.toSlowData α uC) q + iteratedDeriv 1 zeta q.2 * dxk 1 (wFun D.toSlowData α uC) q) ^ 2
+hF : ContinuousOn F (Icc τ₁ σ ×ˢ Icc xIR0 xOR1)
+τ : ℝ
+hτ : τ ∈ Icc τ₁ σ
+x : ℝ
+hx : x ∈ Ioo xIR0 xOR1
+hx61 : x ∈ Ioo (-1) 61
+⊢ wW x *
+      (zeta x * dxk 2 (wFun D.toSlowData α uC) (τ, x) +
+          iteratedDeriv 1 zeta x * dxk 1 (wFun D.toSlowData α uC) (τ, x)) ^
+        2 =
+    wW x * iteratedDeriv 1 (vOf (wSl D.toSlowData α uC τ)) x ^ 2
+CWFlow/Hairclip/HJW/Bridge.lean:208:17: error(lean.unknownIdentifier): Unknown identifier `normsOf_congr_XS`
+CWFlow/Hairclip/HJW/Bridge.lean:216:2: error: unsolved goals
+case inr.inl
+S : Shrinker
+D : SlowData5
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+Aa Ab Aβ : P4 → ℝ
+t lam xi α : ℝ → ℝ
+τ₁ σ : ℝ
+W : Set (ℝ × ℝ)
+uC : ℝ × ℝ → ℝ
+hU : U1ConclX S D γ θtip Aa Ab Aβ t lam xi α τ₁ σ W uC
+htip : SigmaTipBox S
+B : BSData
+hu : ∀ p ∈ rect τ₁ σ, B.u p = uC p
+hα : ∀ τ ∈ Icc τ₁ σ, B.alpha τ = α τ
+he : ∀ τ ∈ Icc τ₁ σ, normsOf S (B.w D.toSlowData τ) = normsOf S (wSl D.toSlowData α uC τ)
+hsq : ∀ (w : ℝ → ℝ) (j : ℕ), VSq w j = √(VSq w j) ^ 2
+h0 : ContinuousOn (fun τ => (stateOf (normsOf S (B.w D.toSlowData τ))).V0) (Icc τ₁ σ)
+h2 : ContinuousOn (fun τ => (stateOf (normsOf S (B.w D.toSlowData τ))).V2) (Icc τ₁ σ)
+h4 : ContinuousOn (fun τ => (stateOf (normsOf S (B.w D.toSlowData τ))).V4) (Icc τ₁ σ)
+τ : ℝ
+hτ : τ ∈ Icc τ₁ σ
+this : √(VSq (B.w D.toSlowData τ) 1) = √(VSq (wSl D.toSlowData α uC τ) 1)
+⊢ √(VSq (wSl D.toSlowData α uC τ) 1) ^ 2 = ((fun x => √(VSq (wSl D.toSlowData α uC x) 1)) ^ 2) τ
+CWFlow/Hairclip/HJW/Bridge.lean:248:11: error(lean.unknownIdentifier): Unknown identifier `TrajObligationJB`
+
+Note: It is not possible to treat `TrajObligationJB` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/HJW/Bridge.lean:254:8: error(lean.unknownIdentifier): Unknown identifier `Jet810`
+
+Note: It is not possible to treat `Jet810` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/HJW/Bridge.lean:255:8: error(lean.unknownIdentifier): Unknown identifier `Be0`
+
+Note: It is not possible to treat `Be0` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/HJW/Bridge.lean:275:35: error(lean.unknownIdentifier): Unknown identifier `pathChart_bsCanon`
+CWFlow/Hairclip/HJW/Bridge.lean:275:9: error: Tactic `rcases` failed: `x✝ : ?m.250` is not an inductive datatype
+'CWFlow.Hairclip.HJW.hjw_of_trajHyp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/HJW/Bridge.lean:285:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.HJW.hjw_of_trajHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.HJW.hjw_of_trajHyp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.HJW.VSq1_wSl_continuousOn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/HJW/Bridge.lean:289:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.HJW.VSq1_wSl_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.HJW.VSq1_wSl_continuousOn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.HJW.hjw_int_of_chart' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/HJW/Bridge.lean:291:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.HJW.hjw_int_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.HJW.hjw_int_of_chart' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.HJW.hjw_bsCanon' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/HJW/Bridge.lean:293:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.HJW.hjw_bsCanon' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.HJW.hjw_bsCanon' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/HJW/Bridge.lean: rc=1 killed=False time=35s lowest_commit=11637MB

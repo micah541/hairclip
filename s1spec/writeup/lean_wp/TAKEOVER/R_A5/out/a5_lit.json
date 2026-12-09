@@ -1,0 +1,406 @@
+{
+ "all_pass": true,
+ "args": {
+  "argv": [
+   "tools/a5_lit.py"
+  ],
+  "env": {
+   "CHART_BOX": null,
+   "GATE_K0": null,
+   "PYTHONHASHSEED": "0"
+  },
+  "flint": "0.9.0",
+  "inputs": {
+   "/home/claude/s1spec/lin/lintail2.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "a7231c8d678097b3d88f9e17daa97b69945c48fa6534679de15c388c2f755b1d"
+   },
+   "/home/claude/s1spec/step3/hstail.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "ab86d9fac5b17ccc2f4e4dcdf902624d4f6d7e1e01ccea6dda2778c1eda16c49"
+   },
+   "/home/claude/s1spec/step3nl/agent_int/v3/c4fun.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "2b9ded5d015ea1e48705788d4a0c5b8524c30548cde7c01cb7c39a73ae71a886"
+   },
+   "/home/claude/s1spec/step3nl/h2fun.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "87f88e8fcc0ed3fbeb97d1b2e05b30d92885cdfaa9d1468e8a75967ceb4727ad"
+   },
+   "/home/claude/s1spec/step3nl/psi3fun.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "0e1c49c2f906f8fa06229f058ff5a84cc721c0b84231b2d223473758a257529f"
+   },
+   "/home/claude/s1spec/step3nl_v4c/runs/P/rate_table_fin13v4c_a0.00015.json": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "0f2abffba2a98a406ff81b070dfdf8274b501d73722db9d9361494a5449649bd"
+   },
+   "/home/claude/s1spec/step4/p2/t9h/s1chart.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "9e5081a456aaba969117af606215a97623b371dfe81ae2d8c8e4713f78d7a973"
+   },
+   "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/GATES/tools/gcommon.py": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "daff26965bb3f07f0483a3f6632c28846244e91527e65eade85fe3a78349ff8f"
+   },
+   "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/R_A5/tools/a5_lit.py": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "80a290189ceb6f862dc3dd10f35c002cb4f0f4868d44759f59d7c7c87fa34bc8"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/flux/code/chart4_shell.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "97e66ce9534e34ae907a77685d91ecf7ddc7853b089894705020de336ecd60f6"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/flux/out/chart4_shell.json": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "88307694104cc8eb23925a1af5f0e7ea0f2150c1eb0228c489d401b6f4b8456f"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/n1/n1_chart.py": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "c29f4d77d82c38d90f7c3d8c5b4e97b7340c006faecd313dd2888c8fee662298"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/n1/out/n1_chart_fin13v4c.json": {
+    "manifest_v39": "pinned_v39_ok",
+    "sha256": "459fa058df41fd3190c75fc91116fe46a8272a8a45ad25b1aac5938cb73f193c"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/SA/Consts.lean": {
+    "manifest_v39": "not_pinned_v39",
+    "sha256": "9767f67c589d1e71190dc723aef27b97ab63048e7ac1a9c4c2ca3b95464a0e09"
+   }
+  },
+  "manifest": {
+   "path": "/home/claude/s1spec/step4/p2/out_v39/FINAL_manifest_v39.json",
+   "sha256": "72bf1de50b1c9a8aeae6ed2015a48bec5ecff085625cc44f2b34091bf23b9415"
+  },
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "sympy": "1.14.0"
+ },
+ "checks": {
+  "L1: RampBox decimals <= certificate boxes (exact)": true,
+  "L1: RampBox decimals == exact value of the raw verifier doubles up to < 1 ulp (decimal repr)": true,
+  "L1: n1_chart recorded boxes == UPd(raw doubles)": true,
+  "L2: all 18 SA/Consts chart literals >= pinned n1_chart certified values (exact)": true,
+  "L2: ramp shift e < 2^-19 and eta < 1 (Y' > 0)": true,
+  "L3 (alpha1 on the far zone): chiC0, chiC1, eC hold with the two-zone CoreBox": true,
+  "L3 (alpha2.5e-4 on the far zone): chiC0, chiC1, eC hold with the two-zone CoreBox": true,
+  "L3: one-zone replay == pinned n1_chart core (sup_add_0, sup_add_1, e), bit for bit": true,
+  "L4: ShellBox literals <= chart4_shell boxes (alpha 2.5e-4, w 1/2, w1 = S0V up, w2 = up(S1V/54.75) >= 0.6/54.75)": true,
+  "L4: shell [54.75, 57.76] contains [57, 60) + sigma_tip for sigma_tip in [-2.25, -2.249]": true,
+  "L4: the 6-digit shell literals >= pinned chart4_shell certified values (exact)": true,
+  "chi_0, chi_1 free of b2, b3 (B_02 = B_03 = B_12 = B_13 = 0)": true
+ },
+ "core_one_zone_replay": {
+  "e": 3.3381890826597627e-20,
+  "sup_add": [
+   3.948644210952588e-19,
+   2.140015886974352e-17
+  ]
+ },
+ "core_two_zone": {
+  "alpha1": {
+   "far": {
+    "e": 8.760411514228532e-23,
+    "eta": 1.7907201930021616e-22,
+    "sup_add": [
+     1.485163370940902e-22,
+     9.80792699971262e-21
+    ]
+   },
+   "near": {
+    "e": 3.3381890826597627e-20,
+    "sup_add": [
+     3.948644210952588e-19,
+     2.140015886974352e-17
+    ]
+   },
+   "two_zone": {
+    "chiC0": {
+     "far_over_literal": 0.0003761198253368628,
+     "holds": true,
+     "literal": "3.9486442109525878e-19",
+     "room": 4.285436108962086e-17,
+     "value": 3.948644210952588e-19
+    },
+    "chiC1": {
+     "far_over_literal": 0.000458310943363112,
+     "holds": true,
+     "literal": "2.1400158869743520e-17",
+     "room": 2.1422130312635453e-17,
+     "value": 2.140015886974352e-17
+    },
+    "eC": {
+     "far_over_literal": 0.0026243005705502203,
+     "holds": true,
+     "literal": "3.3381890826597633e-20",
+     "room": 9.857514061152357e-17,
+     "value": 3.3381890826597627e-20
+    }
+   }
+  },
+  "alpha2.5e-4": {
+   "far": {
+    "e": 9.813241499652669e-23,
+    "eta": 2.0079056145610926e-22,
+    "sup_add": [
+     1.5004201914014628e-22,
+     9.936892145054435e-21
+    ]
+   },
+   "near": {
+    "e": 3.3381890826597627e-20,
+    "sup_add": [
+     3.948644210952588e-19,
+     2.140015886974352e-17
+    ]
+   },
+   "two_zone": {
+    "chiC0": {
+     "far_over_literal": 0.00037998363773562036,
+     "holds": true,
+     "literal": "3.9486442109525878e-19",
+     "room": 4.285436108962086e-17,
+     "value": 3.948644210952588e-19
+    },
+    "chiC1": {
+     "far_over_literal": 0.0004643373072853047,
+     "holds": true,
+     "literal": "2.1400158869743520e-17",
+     "room": 2.1422130312635453e-17,
+     "value": 2.140015886974352e-17
+    },
+    "eC": {
+     "far_over_literal": 0.0029396901303846428,
+     "holds": true,
+     "literal": "3.3381890826597633e-20",
+     "room": 9.857514061152357e-17,
+     "value": 3.3381890826597627e-20
+    }
+   }
+  }
+ },
+ "corebox": {
+  "far": "sigma > 32: |w| <= 1/2, |w'| <= 0.02, |w''| <= 0.6/32",
+  "near": "sigma <= 32: RampBox"
+ },
+ "ramp_core_literals": {
+  "XR0": {
+   "certified": 1.8759034075858e-21,
+   "holds": true,
+   "literal": "1.8759034075857999e-21",
+   "room": 3.413648317722299e-17
+  },
+  "XR1": {
+   "certified": 8.988274946937614e-19,
+   "holds": true,
+   "literal": "8.9882749469376144e-19",
+   "room": 6.130227452954175e-17
+  },
+  "XR2": {
+   "certified": 4.724807033927676e-16,
+   "holds": true,
+   "literal": "4.7248070339276770e-16",
+   "room": 2.0656426408898418e-16
+  },
+  "XR3": {
+   "certified": 2.7073546668563575e-13,
+   "holds": true,
+   "literal": "2.7073546668563580e-13",
+   "room": 1.712628781440435e-16
+  },
+  "b22R": {
+   "certified": 2.408140983675078e-09,
+   "holds": true,
+   "literal": "2.4081409836750780e-09",
+   "room": 2.202209918395055e-18
+  },
+  "b32R": {
+   "certified": 1.818312891974767e-07,
+   "holds": true,
+   "literal": "1.8183128919747681e-07",
+   "room": 5.294714689039461e-16
+  },
+  "b33R": {
+   "certified": 3.1963731305429186e-09,
+   "holds": true,
+   "literal": "3.1963731305429190e-09",
+   "room": 1.1542021374337583e-16
+  },
+  "chiC0": {
+   "certified": 3.948644210952588e-19,
+   "holds": true,
+   "literal": "3.9486442109525878e-19",
+   "room": 4.285436108962086e-17
+  },
+  "chiC1": {
+   "certified": 2.140015886974352e-17,
+   "holds": true,
+   "literal": "2.1400158869743520e-17",
+   "room": 2.1422130312635453e-17
+  },
+  "chiR0": {
+   "certified": 2.0863590211106523e-08,
+   "holds": true,
+   "literal": "2.0863590211106530e-08",
+   "room": 3.1358303154694475e-16
+  },
+  "chiR1": {
+   "certified": 4.4433423331072807e-07,
+   "holds": true,
+   "literal": "4.4433423331072812e-07",
+   "room": 7.612582025085766e-17
+  },
+  "chiR2": {
+   "certified": 9.909102654575005e-06,
+   "holds": true,
+   "literal": "9.9091026545750052e-06",
+   "room": 8.515807789721311e-17
+  },
+  "chiR3": {
+   "certified": 0.00023061525458077368,
+   "holds": true,
+   "literal": "2.3061525458077371e-04",
+   "room": 6.506459220409364e-17
+  },
+  "db22R": {
+   "certified": 8.494758885202462e-08,
+   "holds": true,
+   "literal": "8.4947588852024633e-08",
+   "room": 1.1743787197248753e-16
+  },
+  "eC": {
+   "certified": 3.3381890826597627e-20,
+   "holds": true,
+   "literal": "3.3381890826597633e-20",
+   "room": 9.857514061152357e-17
+  },
+  "eR": {
+   "certified": 4.3881233015929833e-10,
+   "holds": true,
+   "literal": "4.3881233015929839e-10",
+   "room": 1.489601339021869e-16
+  },
+  "epsR": {
+   "certified": 7.829201670653266e-10,
+   "holds": true,
+   "literal": "7.8292016706532671e-10",
+   "room": 1.1457487661958976e-16
+  },
+  "rhoR": {
+   "certified": 1.0473613087924607e-09,
+   "holds": true,
+   "literal": "1.0473613087924611e-09",
+   "room": 3.019256400851698e-16
+  }
+ },
+ "rampbox": {
+  "cert_boxes": {
+   "w0": 0.0007475057733935294,
+   "w1": 0.0011605649362786243,
+   "w2": 0.01545920832219733
+  },
+  "lean_decimals": {
+   "w0": "7.475057733935293e-4",
+   "w1": "0.001160564936278624",
+   "w2": "0.015459208322197328"
+  }
+ },
+ "shell_literals": {
+  "Abar0": {
+   "certified": 1.6849117486140952e-44,
+   "holds": true,
+   "literal": "1.68492e-44",
+   "room": 4.897221419218561e-06
+  },
+  "Abar1": {
+   "certified": 2.2597214457346088e-42,
+   "holds": true,
+   "literal": "2.25973e-42",
+   "room": 3.785539765247084e-06
+  },
+  "Abar2": {
+   "certified": 3.0229871578335256e-40,
+   "holds": true,
+   "literal": "3.02299e-40",
+   "room": 9.401847662495384e-07
+  },
+  "Abar3": {
+   "certified": 4.0756862749800153e-38,
+   "holds": true,
+   "literal": "4.07569e-38",
+   "room": 9.139614124740324e-07
+  },
+  "Abar4": {
+   "certified": 5.545524119225127e-36,
+   "holds": true,
+   "literal": "5.54553e-36",
+   "room": 1.0604542955268644e-06
+  },
+  "B422": {
+   "certified": 1.3968402262540758e-36,
+   "holds": true,
+   "literal": "1.39685e-36",
+   "room": 6.997039275111261e-06
+  },
+  "Bbar22": {
+   "certified": 3.540388602950622e-40,
+   "holds": true,
+   "literal": "3.54039e-40",
+   "room": 3.9460339946383365e-07
+  },
+  "Bbar32": {
+   "certified": 9.614823705885754e-38,
+   "holds": true,
+   "literal": "9.61483e-38",
+   "room": 6.546260689311421e-07
+  },
+  "Bbar33": {
+   "certified": 2.586006216799253e-38,
+   "holds": true,
+   "literal": "2.58601e-38",
+   "room": 1.4629511415470595e-06
+  },
+  "Bbar42": {
+   "certified": 2.1823187125247575e-35,
+   "holds": true,
+   "literal": "2.18232e-35",
+   "room": 5.899574773726807e-07
+  },
+  "Bbar43": {
+   "certified": 8.832213968481104e-36,
+   "holds": true,
+   "literal": "8.83222e-36",
+   "room": 6.828999973421216e-07
+  },
+  "Bbar44": {
+   "certified": 1.7712175377261657e-36,
+   "holds": true,
+   "literal": "1.77122e-36",
+   "room": 1.390158905874182e-06
+  },
+  "e": {
+   "certified": 1.6036743440259826e-44,
+   "holds": true,
+   "literal": "1.60368e-44",
+   "room": 3.526884394256861e-06
+  },
+  "eps_c": {
+   "certified": 3.919780809153877e-44,
+   "holds": true,
+   "literal": "3.91979e-44",
+   "room": 2.34473471105389e-06
+  },
+  "rho_meas": {
+   "certified": 2.220446049250314e-16,
+   "holds": true,
+   "literal": "2.22045e-16",
+   "room": 1.77925948134023e-06
+  }
+ },
+ "shellbox": {
+  "alpha": "2.5e-4",
+  "w0": "0.5",
+  "w1": "0.0153"
+ },
+ "stage": "R_A5 a5_lit"
+}

@@ -1,0 +1,177 @@
+CWFlow/Hairclip/Traj/TrajCont.lean:80:70: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData5
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+Aa Ab Aβ : P4 → ℝ
+t lam xi α : ℝ → ℝ
+τ₁ σ : ℝ
+W : Set (ℝ × ℝ)
+uC : ℝ × ℝ → ℝ
+hU : U1ConclX S D γ θtip Aa Ab Aβ t lam xi α τ₁ σ W uC
+htip : SigmaTipBox S
+hle : τ₁ ≤ σ
+hc10 : 0 ≤ S.xChi1
+hc1X : S.xChi1 < XS
+this : -2.25 ≤ S.sigmaTip
+a✝ : 29 - S.sigmaTip < 0
+⊢ False
+failed
+CWFlow/Hairclip/Traj/TrajCont.lean:97:11: warning: `continuousOn_finset_sum` has been deprecated: Use `continuousOn_finsetSum` instead
+CWFlow/Hairclip/Traj/TrajCont.lean:123:77: error: mod_cast has type
+  ?m.912 ≤ ⊤
+but is expected to have type
+  4 ≤ ∞
+CWFlow/Hairclip/Traj/TrajCont.lean:132:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in 0..S.xChi0, F1 (τ, x) ∂?m.1060
+in the target expression
+  (∫ (x : ℝ) in 0..S.xChi0, rho x * iteratedDeriv 4 (wTilde S w) x ^ 2) +
+      ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * iteratedDeriv 4 (wTilde S w) x ^ 2 =
+    ((fun τ => ∫ (x : ℝ) in 0..S.xChi0, F1 (τ, x)) + fun τ => ∫ (x : ℝ) in S.xChi0..S.xChi1, F2 (τ, x)) τ
+
+case pos
+S : Shrinker
+D : SlowData5
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+Aa Ab Aβ : P4 → ℝ
+t lam xi α : ℝ → ℝ
+τ₁ σ : ℝ
+W : Set (ℝ × ℝ)
+uC : ℝ × ℝ → ℝ
+hU : U1ConclX S D γ θtip Aa Ab Aβ t lam xi α τ₁ σ W uC
+htip : SigmaTipBox S
+hle : τ₁ ≤ σ
+hc10 : 0 ≤ S.xChi1
+hc1X : S.xChi1 < XS
+hc0 : 0 ≤ S.xChi0
+hc01 : S.xChi0 ≤ S.xChi1
+hsx : Icc 0 S.xChi1 ⊆ Icc (-XS) XS
+hsub1 : Icc τ₁ σ ×ˢ Icc 0 S.xChi0 ⊆ rect τ₁ σ
+hsub2 : Icc τ₁ σ ×ˢ Icc S.xChi0 S.xChi1 ⊆ rect τ₁ σ
+cr : Continuous rho
+hP : ContDiff ℝ ∞ (chiPoly S)
+F1 : ℝ × ℝ → ℝ := fun q => rho q.2 * dxk 4 (wFun D.toSlowData α uC) q ^ 2
+hF1def : F1 = fun q => rho q.2 * dxk 4 (wFun D.toSlowData α uC) q ^ 2
+F2 : ℝ × ℝ → ℝ :=
+  fun q =>
+    rho q.2 *
+      (∑ i ∈ Finset.range (4 + 1),
+          ↑(Nat.choose 4 i) * iteratedDeriv i (chiPoly S) q.2 * dxk (4 - i) (wFun D.toSlowData α uC) q) ^
+        2
+hF2def :
+  F2 = fun q =>
+    rho q.2 *
+      (∑ i ∈ Finset.range (4 + 1),
+          ↑(Nat.choose 4 i) * iteratedDeriv i (chiPoly S) q.2 * dxk (4 - i) (wFun D.toSlowData α uC) q) ^
+        2
+hF1 : ContinuousOn F1 (Icc τ₁ σ ×ˢ Icc 0 S.xChi0)
+hF2 : ContinuousOn F2 (Icc τ₁ σ ×ˢ Icc S.xChi0 S.xChi1)
+τ : ℝ
+hτ : τ ∈ Icc τ₁ σ
+w : ℝ → ℝ := wSl D.toSlowData α uC τ
+hw : w = wSl D.toSlowData α uC τ
+hslice : ∀ {F : ℝ × ℝ → ℝ} {c d : ℝ}, ContinuousOn F (Icc τ₁ σ ×ˢ Icc c d) → ContinuousOn (fun x => F (τ, x)) (Icc c d)
+hEq1 : EqOn (fun x => F1 (τ, x)) (fun x => rho x * iteratedDeriv 4 (wTilde S w) x ^ 2) (uIoo 0 S.xChi0)
+hEq2 : EqOn (fun x => F2 (τ, x)) (fun x => rho x * iteratedDeriv 4 (wTilde S w) x ^ 2) (uIoo S.xChi0 S.xChi1)
+hI1 : IntervalIntegrable (fun x => rho x * iteratedDeriv 4 (wTilde S w) x ^ 2) volume 0 S.xChi0
+hI2 : IntervalIntegrable (fun x => rho x * iteratedDeriv 4 (wTilde S w) x ^ 2) volume S.xChi0 S.xChi1
+⊢ (∫ (x : ℝ) in 0..S.xChi0, rho x * iteratedDeriv 4 (wTilde S w) x ^ 2) +
+      ∫ (x : ℝ) in S.xChi0..S.xChi1, rho x * iteratedDeriv 4 (wTilde S w) x ^ 2 =
+    ((fun τ => ∫ (x : ℝ) in 0..S.xChi0, F1 (τ, x)) + fun τ => ∫ (x : ℝ) in S.xChi0..S.xChi1, F2 (τ, x)) τ
+CWFlow/Hairclip/Traj/TrajCont.lean:144:4: error: Application type mismatch: The argument
+  Continuous.intervalIntegrable (Continuous.mul hW continuous_const)
+has type
+  ∀ (a b : ℝ), IntervalIntegrable (wW * fun x => ?m.95) ?m.98 a b
+but is expected to have type
+  IntervalIntegrable (fun x => wW x * M ^ 2) volume xIR0 xOR1
+in the application
+  intervalIntegral.continuousWithinAt_of_dominated_interval ?m.81 ?m.82
+    (Continuous.intervalIntegrable (Continuous.mul hW continuous_const))
+CWFlow/Hairclip/Traj/TrajCont.lean:193:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedDeriv 4 (vOf fun y => wFun D.toSlowData α uC (τ, y)) x
+in the target expression
+  wW x * iteratedDeriv 4 (vOf (wSl D.toSlowData α uC τ)) x ^ 2 =
+    wW x *
+      (zeta x * dxk 5 (wFun D.toSlowData α uC) (τ, x) +
+                4 * (iteratedDeriv 1 zeta x * dxk 4 (wFun D.toSlowData α uC) (τ, x)) +
+              6 * (iteratedDeriv 2 zeta x * dxk 3 (wFun D.toSlowData α uC) (τ, x)) +
+            4 * (iteratedDeriv 3 zeta x * dxk 2 (wFun D.toSlowData α uC) (τ, x)) +
+          iteratedDeriv 4 zeta x * dxk 1 (wFun D.toSlowData α uC) (τ, x)) ^
+        2
+
+S : Shrinker
+D : SlowData5
+γ : ℝ × ℝ → ℂ
+θtip : ℝ
+Aa Ab Aβ : P4 → ℝ
+t lam xi α : ℝ → ℝ
+τ₁ σ : ℝ
+W : Set (ℝ × ℝ)
+uC : ℝ × ℝ → ℝ
+hU : U1ConclX S D γ θtip Aa Ab Aβ t lam xi α τ₁ σ W uC
+M : ℝ
+hM : ∀ τ ∈ Icc τ₁ σ, ∀ x ∈ Icc xIR0 xOR1, x ∉ BU1 S → |dxk 4 (vFun (wFun D.toSlowData α uC)) (τ, x)| ≤ M
+hab : xIR0 ≤ xOR1
+hcB : (↑(BU1 S)).Countable
+hW : Continuous wW
+τ₀ : ℝ
+hτ₀ : τ₀ ∈ Icc τ₁ σ
+x : ℝ
+hxB : x ∉ ↑(BU1 S)
+hx : x ∈ Ioc xIR0 xOR1
+hx61 : x ∈ Ioo (-1) 61
+hxs : x ∈ Icc (-XS) XS
+hmap : MapsTo (fun τ => (τ, x)) (Icc τ₁ σ) (rect τ₁ σ)
+hmap5 : MapsTo (fun τ => (τ, x)) (Icc τ₁ σ) (rect τ₁ σ ∩ {p | p.2 ∉ BU1 S})
+hl : ContinuousOn (fun τ => (τ, x)) (Icc τ₁ σ)
+hk : ∀ k ≤ 4, ContinuousOn (fun τ => dxk k (wFun D.toSlowData α uC) (τ, x)) (Icc τ₁ σ)
+h5 : ContinuousOn (fun τ => dxk 5 (wFun D.toSlowData α uC) (τ, x)) (Icc τ₁ σ)
+hg :
+  ContinuousOn
+    (fun τ =>
+      wW x *
+        (zeta x * dxk 5 (wFun D.toSlowData α uC) (τ, x) +
+                  4 * (iteratedDeriv 1 zeta x * dxk 4 (wFun D.toSlowData α uC) (τ, x)) +
+                6 * (iteratedDeriv 2 zeta x * dxk 3 (wFun D.toSlowData α uC) (τ, x)) +
+              4 * (iteratedDeriv 3 zeta x * dxk 2 (wFun D.toSlowData α uC) (τ, x)) +
+            iteratedDeriv 4 zeta x * dxk 1 (wFun D.toSlowData α uC) (τ, x)) ^
+          2)
+    (Icc τ₁ σ)
+τ : ℝ
+hτ : τ ∈ Icc τ₁ σ
+⊢ wW x * iteratedDeriv 4 (vOf (wSl D.toSlowData α uC τ)) x ^ 2 =
+    wW x *
+      (zeta x * dxk 5 (wFun D.toSlowData α uC) (τ, x) +
+                4 * (iteratedDeriv 1 zeta x * dxk 4 (wFun D.toSlowData α uC) (τ, x)) +
+              6 * (iteratedDeriv 2 zeta x * dxk 3 (wFun D.toSlowData α uC) (τ, x)) +
+            4 * (iteratedDeriv 3 zeta x * dxk 2 (wFun D.toSlowData α uC) (τ, x)) +
+          iteratedDeriv 4 zeta x * dxk 1 (wFun D.toSlowData α uC) (τ, x)) ^
+        2
+'CWFlow.Hairclip.Traj.shapeRhoSq4_wSl_continuousOn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Traj/TrajCont.lean:272:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Traj.shapeRhoSq4_wSl_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Traj.shapeRhoSq4_wSl_continuousOn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Traj.VSq4_wSl_continuousOn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Traj/TrajCont.lean:275:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Traj.VSq4_wSl_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Traj.VSq4_wSl_continuousOn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Traj.normsOf_wSl_continuousOn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Traj/TrajCont.lean:278:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Traj.normsOf_wSl_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Traj.normsOf_wSl_continuousOn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Traj.normsOf_B_continuousOn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Traj/TrajCont.lean:281:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Traj.normsOf_B_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Traj.normsOf_B_continuousOn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Traj.G_int_wSl' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Traj/TrajCont.lean:284:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Traj.G_int_wSl' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Traj.G_int_wSl' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/Traj/TrajCont.lean: rc=1 killed=False time=30s lowest_commit=11264MB

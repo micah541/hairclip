@@ -1,0 +1,331 @@
+{
+ "N5": {
+  "cone_K2": {
+   "factor": "2.54",
+   "lit": "0.07074",
+   "thr": "0.18"
+  },
+  "cone_K3": {
+   "factor": "2.38",
+   "lit": "0.07549",
+   "thr": "0.18"
+  },
+  "cone_slope": {
+   "factor": "1.53",
+   "lit": "0.163",
+   "thr": "0.25"
+  },
+  "far_K2": {
+   "factor": "2.28",
+   "lit": "0.1315",
+   "thr": "0.3"
+  },
+  "far_K3": {
+   "factor": "1.8",
+   "lit": "0.1662",
+   "thr": "0.3"
+  },
+  "far_slope": {
+   "factor": "2.85",
+   "lit": "0.08756",
+   "thr": "0.25"
+  }
+ },
+ "decisions": {
+  "R_lo": 145,
+  "low_end_slope_on_253_300": "member route (cone-300 conclusion region; no Z1 needed)",
+  "pieces": {
+   "C300": "100",
+   "C380": "85",
+   "C490": "115",
+   "F300": "100",
+   "F380": "85",
+   "FOWN": "232",
+   "FSIDE": "120"
+  },
+  "regime_split": "640",
+  "route": "B (ray angle + t1 axis angle)",
+  "side_offset": "145",
+  "strip": "hand-off ray [R_lo+1, 252) inside present radius [R_lo, 253] (drift 1e-5)"
+ },
+ "literals": {
+  "AX_300": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/AX_300/raw raw=0.07356774028513537 lit=0.07357 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "low-end lemma (A3)",
+   "lit": "0.07357",
+   "meaning": "axis angle, cone centre 300 ((H3) window [200,300])",
+   "raw": 0.07356774028513537,
+   "ri_bound": 0.07356781142245562,
+   "room": 1.000030716110837,
+   "threshold": null
+  },
+  "AX_490": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/AX_490/raw raw=0.12277660016968465 lit=0.1228 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "far 490 region, far-base low end",
+   "lit": "0.1228",
+   "meaning": "axis angle, far centre 490 ((H2f))",
+   "raw": 0.12277660016968465,
+   "ri_bound": 0.12277691469078787,
+   "room": 1.0001905886812552,
+   "threshold": null
+  },
+  "AX_640": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/AX_640/raw raw=0.15952435632155662 lit=0.1596 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "regime R1 targets",
+   "lit": "0.1596",
+   "meaning": "axis angle, far centres [490,640]",
+   "raw": 0.15952435632155662,
+   "ri_bound": 0.15952471577424784,
+   "room": 1.000474182627579,
+   "threshold": null
+  },
+  "AX_700": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/AX_700/raw raw=0.1742308880837279 lit=0.1743 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "regime R2 lower-side existence",
+   "lit": "0.1743",
+   "meaning": "axis angle, far centres [640,700]",
+   "raw": 0.1742308880837279,
+   "ri_bound": 0.17423126400835134,
+   "room": 1.0003966685645251,
+   "threshold": null
+  },
+  "AX_cone": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/AX_cone/raw raw=0.09307633948160518 lit=0.09308 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "Z4a: |f(t1,y)| <= AX_cone on [300,380] (replaces est 0.0928)",
+   "lit": "0.09308",
+   "meaning": "tan(axis angle) at t1, every cone centre y in [300,380] (U(alpha1,380) + sup|v|; (H3) to 379.6875, then (H2f) increment)",
+   "raw": 0.09307633948160518,
+   "ri_bound": 0.09307641951442319,
+   "room": 1.0000393281301694,
+   "threshold": null
+  },
+  "D1_1": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/D1_1/raw raw=0.14202396166644046 lit=0.142025 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "N3",
+   "lit": "0.142025",
+   "meaning": "|r f_r| window rho=150",
+   "raw": 0.14202396166644046,
+   "ri_bound": 0.14202483045440076,
+   "room": 1.0000073109744818,
+   "threshold": null
+  },
+  "D1_2": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/D1_2/raw raw=0.14861070525947107 lit=0.148612 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "N3",
+   "lit": "0.148612",
+   "meaning": "|r f_r| window rho=253/1.5",
+   "raw": 0.14861070525947107,
+   "ri_bound": 0.14861157404743208,
+   "room": 1.0000087122965111,
+   "threshold": null
+  },
+  "F0s": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/F0s/raw raw=0.06757591151576356 lit=0.0675761 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "N3",
+   "lit": "0.0675761",
+   "meaning": "sup|f| on the strip windows = U1(253) + S0",
+   "raw": 0.06757591151576356,
+   "ri_bound": 0.06757604408986558,
+   "room": 1.0000027892222572,
+   "threshold": null
+  },
+  "S0": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/S0/raw raw=0.010803324260034082 lit=0.0108035 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "N3",
+   "lit": "0.0108035",
+   "meaning": "S0 = (B0/(wminExt l1) + 2 sqrt(B0 B1)/wminExt)^1/2",
+   "raw": 0.010803324260034082,
+   "ri_bound": 0.010803456834130415,
+   "room": 1.0000162672119883,
+   "threshold": null
+  },
+  "S1": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/S1/raw raw=0.09044151235725063 lit=0.0904424 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "N3",
+   "lit": "0.0904424",
+   "meaning": "S1",
+   "raw": 0.09044151235725063,
+   "ri_bound": 0.09044238114520582,
+   "room": 1.0000098145500471,
+   "threshold": null
+  },
+  "U1_225": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/U1_225/raw raw=0.050343987223491905 lit=0.050344 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "N3",
+   "lit": "0.050344",
+   "meaning": "U(alpha1, 225)",
+   "raw": 0.050343987223491905,
+   "ri_bound": 0.050343987223496915,
+   "room": 1.0000002537841914,
+   "threshold": null
+  },
+  "U1_253": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/U1_253/raw raw=0.05677258725572947 lit=0.0567726 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "N3",
+   "lit": "0.0567726",
+   "meaning": "U(alpha1, 253)",
+   "raw": 0.05677258725572947,
+   "ri_bound": 0.05677258725573516,
+   "room": 1.0000002244792978,
+   "threshold": null
+  },
+  "cone_K2": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/cone_K2/raw raw=0.07073399530362691 lit=0.07074 dir=up kind=a",
+   "dir": "up",
+   "lean_target": "h6_numbers_v2",
+   "lit": "0.07074",
+   "meaning": "H6 closure output (restated, cone_K2)",
+   "raw": 0.07073399530362691,
+   "ri_bound": 0.07073403808475785,
+   "room": 1.0000848912371954,
+   "threshold": "0.18"
+  },
+  "cone_K3": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/cone_K3/raw raw=0.07548207549225201 lit=0.07549 dir=up kind=a",
+   "dir": "up",
+   "lean_target": "h6_numbers_v2",
+   "lit": "0.07549",
+   "meaning": "H6 closure output (restated, cone_K3)",
+   "raw": 0.07548207549225201,
+   "ri_bound": 0.0754821938297783,
+   "room": 1.0001049852921546,
+   "threshold": "0.18"
+  },
+  "cone_slope": {
+   "cert_tag": null,
+   "dir": "up",
+   "lean_target": "h6_numbers_v2",
+   "lit": "0.163",
+   "meaning": "H6 closure output (restated, cone_slope)",
+   "note": "max(s_cov, sS) = sS literal 0.163 by definition (closed arithmetic, no tag)",
+   "raw": 0.16300000000000003,
+   "ri_bound": 0.163,
+   "room": 0.9999999999999998,
+   "threshold": "0.25"
+  },
+  "far_K2": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/far_K2/raw raw=0.13146820386466385 lit=0.1315 dir=up kind=a",
+   "dir": "up",
+   "lean_target": "h6_numbers_v2",
+   "lit": "0.1315",
+   "meaning": "H6 closure output (restated, far_K2)",
+   "raw": 0.13146820386466385,
+   "ri_bound": 0.13146828337888358,
+   "room": 1.0002418541852818,
+   "threshold": "0.3"
+  },
+  "far_K3": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/far_K3/raw raw=0.16618249659830375 lit=0.1662 dir=up kind=a",
+   "dir": "up",
+   "lean_target": "h6_numbers_v2",
+   "lit": "0.1662",
+   "meaning": "H6 closure output (restated, far_K3)",
+   "raw": 0.16618249659830375,
+   "ri_bound": 0.16618306219352724,
+   "room": 1.0001053263854771,
+   "threshold": "0.3"
+  },
+  "far_slope": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/far_slope/raw raw=0.08754965022146638 lit=0.08756 dir=up kind=a",
+   "dir": "up",
+   "lean_target": "h6_numbers_v2",
+   "lit": "0.08756",
+   "meaning": "H6 closure output (restated, far_slope)",
+   "raw": 0.08754965022146638,
+   "ri_bound": 0.08755197059953454,
+   "room": 1.0001182161037474,
+   "threshold": "0.25"
+  },
+  "kS": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/kS/raw raw=0.050906305821517506 lit=0.051 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "ufineStrip2_of_ufine",
+   "lit": "0.051",
+   "meaning": "strip L_c|k| (1+sS^2)^{3/2} 50 D1/y0",
+   "raw": 0.050906305821517506,
+   "ri_bound": 0.050923691367232994,
+   "room": 1.0018405220526312,
+   "threshold": "0.18"
+  },
+  "k_cov": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/k_cov/raw raw=0.0699284603096559 lit=0.0699285 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "h6_numbers_v2",
+   "lit": "0.0699285",
+   "meaning": "closure ingredient",
+   "raw": 0.0699284603096559,
+   "ri_bound": 0.06992846030965588,
+   "room": 1.000000567584985,
+   "threshold": null
+  },
+  "kf_cov": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/kf_cov/raw raw=0.12997101374620787 lit=0.129972 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "h6_numbers_v2",
+   "lit": "0.129972",
+   "meaning": "closure ingredient",
+   "raw": 0.12997101374620787,
+   "ri_bound": 0.12997101374620784,
+   "room": 1.000007588259595,
+   "threshold": null
+  },
+  "nS": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/nS/raw raw=0.05878257728322017 lit=0.0589 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "ufineStrip2_of_ufine",
+   "lit": "0.0589",
+   "meaning": "strip ||h_xxx||_L2 (zone3.py strip_part)",
+   "raw": 0.05878257728322017,
+   "ri_bound": 0.05881383940169755,
+   "room": 1.0019975768706784,
+   "threshold": "0.18"
+  },
+  "sS": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/sS/raw raw=0.16166910414954813 lit=0.163 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "ufineStrip2_of_ufine",
+   "lit": "0.163",
+   "meaning": "strip slope, route B: tan(atan F0 + atan AX_cone)",
+   "raw": 0.16166910414954813,
+   "ri_bound": 0.16237712728221154,
+   "room": 1.0082322213477521,
+   "threshold": "0.25"
+  },
+  "s_cov": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/s_cov/raw raw=0.08754965022146638 lit=0.087552 dir=up kind=c",
+   "dir": "up",
+   "lean_target": "h6_numbers_v2",
+   "lit": "0.087552",
+   "meaning": "closure ingredient",
+   "raw": 0.08754965022146638,
+   "ri_bound": 0.08755197059953454,
+   "room": 1.0000268393823124,
+   "threshold": null
+  },
+  "wminExt": {
+   "cert_tag": "@cert file=s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json key=literals/wminExt/raw raw=0.7158773888763296 lit=0.715876 dir=down kind=c",
+   "dir": "down",
+   "lean_target": "N2 wminExt",
+   "lit": "0.715876",
+   "meaning": "min W on [-ln(150/145), ln 1.5] (convexity of 1/W; e^{6/5} >= 3.3201)",
+   "raw": 0.7158773888763296,
+   "ri_bound": 0.715876352152115,
+   "room": 1.0000019401074063,
+   "threshold": null
+  }
+ },
+ "sha256": "74add6ec5a024ea72aaf7d51c4924254b4f0bc5a9ec964ace9dc2cf0c487f77b",
+ "source": "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/GZ_H6/out/gz_h6.json"
+}

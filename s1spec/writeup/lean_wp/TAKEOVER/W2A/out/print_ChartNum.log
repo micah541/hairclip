@@ -1,0 +1,138 @@
+structure CWFlow.Hairclip.TipRay.ChartNum (S : Shrinker) (D : SlowData) : Prop
+number of parameters: 2
+fields:
+  CWFlow.Hairclip.TipRay.ChartNum.ramp_chi : ∀ (k : Fin 4),
+      ∃ M,
+        IntervalIntegrable (fun σ => wW (σ + -S.sigmaTip) * M σ ^ 2) MeasureTheory.volume (14 - ws19) (28 + ws19) ∧
+          ∫ (σ : ℝ) in 14 - ws19..28 + ws19, wW (σ + -S.sigmaTip) * M σ ^ 2 ≤ XRamp k ∧
+            ∀ σ ∈ Icc (14 - ws19) (28 + ws19),
+              M σ ≤ chiRamp k ∧
+                ∀ (α w0 w1 w2 : ℝ),
+                  |α| ≤ alpha1 →
+                    RampBox w0 w1 w2 →
+                      |chiAddV D (↑k) α (-S.sigmaTip) σ w2 (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ M σ
+  CWFlow.Hairclip.TipRay.ChartNum.ramp_jet : ∀ σ ∈ Icc (14 - ws19) (28 + ws19),
+      ∀ (α w0 w1 w2 : ℝ),
+        |α| ≤ alpha1 →
+          RampBox w0 w1 w2 →
+            |beta22V σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ b22R ∧
+              |beta32V σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ b32R ∧
+                |beta33V σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ b33R ∧
+                  |dbeta22V σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ db22R ∧
+                    |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y - σ| ≤ eR ∧
+                      |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y /
+                                (σ * eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) (PJ 0)) -
+                              1| ≤
+                          epsR ∧
+                        ∀ m ≤ 3,
+                          eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) (PJ 0) *
+                                  (σ / chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y) ^ (2 * m) *
+                                wW (chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y + -S.sigmaTip) /
+                              wW (σ + -S.sigmaTip) ≤
+                            1 + rhoR
+  CWFlow.Hairclip.TipRay.ChartNum.core : ∀ σ ∈ Icc 28 60,
+      ∀ (α w0 w1 w2 : ℝ),
+        |α| ≤ alpha1 →
+          CoreBox σ w0 w1 w2 →
+            |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y - σ| ≤ eC ∧
+              |chiAddV D 0 α (-S.sigmaTip) σ w2 (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ chiC0 ∧
+                |chiAddV D 1 α (-S.sigmaTip) σ w2 (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ chiC1
+  CWFlow.Hairclip.TipRay.ChartNum.shell : ∀ σ ∈ Icc 54.75 57.76,
+      ∀ (α w0 w1 w2 : ℝ),
+        |α| ≤ 25e-5 →
+          ShellBox w0 w1 w2 →
+            (∀ (k : Fin 5),
+                |Ak (↑k) σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) +
+                      pExp ^ ↑k * (Uprof α σ - Uprof α (chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y))| ≤
+                  AshK k) ∧
+              |Bk2 2 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh22 ∧
+                |Bk2 3 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh32 ∧
+                  |Bk3 3 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh33 ∧
+                    |Bk2 4 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh42 ∧
+                      |Bk3 4 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh43 ∧
+                        |Bk4 4 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh44 ∧
+                          |EQ 4 (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh422 ∧
+                            |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y - σ| ≤ eSh ∧
+                              |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y /
+                                        (σ * eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) (PJ 0)) -
+                                      1| ≤
+                                  epsSh ∧
+                                ∀ m ≤ 8,
+                                  eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) (PJ 0) *
+                                        (σ / chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y) ^ m ≤
+                                      1 + rhoSh ∧
+                                    (chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y / σ) ^ m /
+                                        eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) (PJ 0) ≤
+                                      1 + rhoSh
+constructor:
+  CWFlow.Hairclip.TipRay.ChartNum.mk {S : Shrinker} {D : SlowData}
+    (ramp_chi :
+      ∀ (k : Fin 4),
+        ∃ M,
+          IntervalIntegrable (fun σ => wW (σ + -S.sigmaTip) * M σ ^ 2) MeasureTheory.volume (14 - ws19) (28 + ws19) ∧
+            ∫ (σ : ℝ) in 14 - ws19..28 + ws19, wW (σ + -S.sigmaTip) * M σ ^ 2 ≤ XRamp k ∧
+              ∀ σ ∈ Icc (14 - ws19) (28 + ws19),
+                M σ ≤ chiRamp k ∧
+                  ∀ (α w0 w1 w2 : ℝ),
+                    |α| ≤ alpha1 →
+                      RampBox w0 w1 w2 →
+                        |chiAddV D (↑k) α (-S.sigmaTip) σ w2 (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ M σ)
+    (ramp_jet :
+      ∀ σ ∈ Icc (14 - ws19) (28 + ws19),
+        ∀ (α w0 w1 w2 : ℝ),
+          |α| ≤ alpha1 →
+            RampBox w0 w1 w2 →
+              |beta22V σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ b22R ∧
+                |beta32V σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ b32R ∧
+                  |beta33V σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ b33R ∧
+                    |dbeta22V σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ db22R ∧
+                      |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y - σ| ≤ eR ∧
+                        |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y /
+                                  (σ * eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) (PJ 0)) -
+                                1| ≤
+                            epsR ∧
+                          ∀ m ≤ 3,
+                            eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) (PJ 0) *
+                                    (σ / chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y) ^ (2 * m) *
+                                  wW (chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y + -S.sigmaTip) /
+                                wW (σ + -S.sigmaTip) ≤
+                              1 + rhoR)
+    (core :
+      ∀ σ ∈ Icc 28 60,
+        ∀ (α w0 w1 w2 : ℝ),
+          |α| ≤ alpha1 →
+            CoreBox σ w0 w1 w2 →
+              |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y - σ| ≤ eC ∧
+                |chiAddV D 0 α (-S.sigmaTip) σ w2 (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ chiC0 ∧
+                  |chiAddV D 1 α (-S.sigmaTip) σ w2 (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ chiC1)
+    (shell :
+      ∀ σ ∈ Icc 54.75 57.76,
+        ∀ (α w0 w1 w2 : ℝ),
+          |α| ≤ 25e-5 →
+            ShellBox w0 w1 w2 →
+              (∀ (k : Fin 5),
+                  |Ak (↑k) σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) +
+                        pExp ^ ↑k * (Uprof α σ - Uprof α (chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y))| ≤
+                    AshK k) ∧
+                |Bk2 2 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh22 ∧
+                  |Bk2 3 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh32 ∧
+                    |Bk3 3 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh33 ∧
+                      |Bk2 4 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh42 ∧
+                        |Bk3 4 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh43 ∧
+                          |Bk4 4 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh44 ∧
+                            |EQ 4 (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh422 ∧
+                              |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y - σ| ≤ eSh ∧
+                                |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y /
+                                          (σ * eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) (PJ 0)) -
+                                        1| ≤
+                                    epsSh ∧
+                                  ∀ m ≤ 8,
+                                    eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) (PJ 0) *
+                                          (σ / chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y) ^ m ≤
+                                        1 + rhoSh ∧
+                                      (chartVal S D (-S.sigmaTip) α σ w0 w1 w2 BA.Y / σ) ^ m /
+                                          eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) (PJ 0) ≤
+                                        1 + rhoSh) :
+    ChartNum S D
+
+== CWFlow/Hairclip/TipRay/ChartNum.lean: rc=0 killed=False time=25s lowest_commit=12149MB

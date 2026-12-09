@@ -1,0 +1,51 @@
+{
+ "all_hold": true,
+ "args": {
+  "argv": [],
+  "env": {
+   "NBOX": null
+  },
+  "python": "3.14.4",
+  "script_sha256": "fc7db263e049ece59d75acc384a7169bbc58c5110cd2aca4a305510d1fab26e1"
+ },
+ "nbox": 100000,
+ "peak": "5.3085e-8",
+ "rows": {
+  "w0_far": {
+   "bound_upper": 0.0006315797576939538,
+   "box": 0.0007475057733935293,
+   "holds": true,
+   "rel_room": 0.15508377302999846,
+   "what": "|w| <= S0s on [16.25, 34.25]"
+  },
+  "w0_w1_IR": {
+   "bound_upper": 0.0007473883352329642,
+   "box": 0.0007475057733935293,
+   "holds": true,
+   "rel_room": 0.00015710669368072694,
+   "what": "max(|w|, |w'|) <= S_ramp on [10.25, 16.25] (covers the x-sliver for w, w')"
+  },
+  "w1_far": {
+   "bound_upper": 0.0011603430306328572,
+   "box": 0.001160564936278624,
+   "holds": true,
+   "rel_room": 0.00019120485104284478,
+   "what": "|w'| <= sI1 on [16.25, 34.25]"
+  },
+  "w2_far": {
+   "bound_upper": 0.015456761588279593,
+   "box": 0.015459208322197328,
+   "holds": true,
+   "rel_room": 0.00015827032450441717,
+   "what": "|w''| <= sI2 on [16.25, 34.25]"
+  },
+  "w2_sliver": {
+   "bound_upper": 0.015456761588405294,
+   "box": 0.015459208322197328,
+   "holds": true,
+   "rel_room": 0.00015827031637322088,
+   "what": "|w''| on x in [16.249, 16.25) via f12_sliver F2"
+  }
+ },
+ "stage": "R_A5 feed_arb (feasibility, not pinned)"
+}

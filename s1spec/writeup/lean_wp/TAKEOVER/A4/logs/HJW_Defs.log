@@ -1,0 +1,43 @@
+'\\wsl.localhost\Ubuntu\home\claude\s1spec\writeup\lean_wp\TAKEOVER\A4'
+CMD.EXE was started with the above path as the current directory.
+UNC paths are not supported.  Defaulting to Windows directory.
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+def CWFlow.Hairclip.HJW.HJWCellBound : HJWCell → Prop :=
+fun c =>
+  (∀ (a : ℝ) (x : VState),
+    ((0 ≤ a) → ((a ≤ ↑c.aup) → (x.Nonneg → (((lyap x) ≤ ↑c.hi) → ((hPart a x) ≤ ((max (↑c.r1) 0) * ↑c.hi)))))))
+structure CWFlow.Hairclip.HJW.HJWCert : Prop
+number of parameters: 0
+fields:
+  CWFlow.Hairclip.HJW.HJWCert.march : HJWCellBound cellU
+  CWFlow.Hairclip.HJW.HJWCert.anchor : HJWCellBound cellT
+constructor:
+  CWFlow.Hairclip.HJW.HJWCert.mk (march : (HJWCellBound cellU)) (anchor : (HJWCellBound cellT)) : HJWCert
+
+== CWFlow/Hairclip/HJW/Defs.lean: rc=0 killed=False time=25s lowest_commit=12288MB

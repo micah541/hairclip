@@ -1,0 +1,141 @@
+./Glue/A3Improve.lean:13:  `hjw_int`, `hjw`; explicit premise, for every `σ` with `BS(σ)`), with `N2 = N2supR`, the leaf
+./Glue/A3Improve.lean:14:  `SA_leaf_holdsR`, and the B2′ rows at `0.6` (`HairConstsW2.core_*_06`; row `s1` with the true-reading factor
+./Glue/A3Improve.lean:90:theorem N2supR_nonneg : ∀ k, 0 ≤ SA.N2supR k := by
+./Glue/A3Improve.lean:91:  intro k; fin_cases k <;> norm_num [SA.N2supR, SA.N2_0R, SA.N2_1R, SA.N2_2R]
+./Glue/A3Improve.lean:103:    (hN0 : ∀ k, 0 ≤ N2 k) (hNle : ∀ k, N2 k ≤ SA.N2supR k)
+./Glue/A3Improve.lean:113:    (SA.SA_leaf_holdsR.1 N2 hN0 hNle).1 j
+./Glue/A3Improve.lean:186:certified display values `C0_{0,1}`, `C1_{0,1}` (`SA_leaf_holdsR`) below `K.C0`, `K.C1`. -/
+./Glue/A3Improve.lean:188:    (hN0 : ∀ k, 0 ≤ N2 k) (hNle : ∀ k, N2 k ≤ SA.N2supR k)
+./Glue/A3Improve.lean:195:  obtain ⟨hEh, c00, c01, c10, c11⟩ := SA.SA_leaf_holdsR.1 N2 hN0 hNle
+./Glue/A3Improve.lean:243:/-- **`SAHypT` for `bsCanon`** at `N2 = N2supR`, from `BS(σ)` and the gap bundle. -/
+./Glue/A3Improve.lean:254:    (hG : SAGaps D.toSlowData (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) σ SA.N2supR) :
+./Glue/A3Improve.lean:255:    SA.D1.SAHypT S D.toSlowData (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) σ SA.N2supR :=
+./Glue/A3Improve.lean:291:bundle `SAGaps` at `N2supR` (premise `hgap`, for every `σ ≥ τ₁` with `BS(σ)`). Fixed-number premises: `NumD1`,
+./Glue/A3Improve.lean:305:      SAGaps D.toSlowData (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) σ SA.N2supR) :
+./Glue/A3Improve.lean:378:    (hH : SA.D1.SAHypT S D.toSlowData (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) σ SA.N2supR)
+./Glue/A3Seg.lean:143:      SAGapsZ3 D.toSlowData (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) σ SA.N2supR) :
+./Glue/A4Wire.lean:37:  - `hO : OuterAt … N2supR` at every `σ ≥ τ₁` with `BS(σ)`: `SAHypT.outer` (Lemma N);
+./Glue/A4Wire.lean:136:    (hH : SA.D1.SAHypT S D.toSlowData (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) t SA.N2supR) :
+./Glue/A4Wire.lean:159:    (hH : SA.D1.SAHypT S D.toSlowData (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) t SA.N2supR) :
+./Glue/A4Wire.lean:202:      OuterAt (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) σ SA.N2supR) :
+./Glue/A4Wire.lean:206:      SA.D1.SAHypT S D.toSlowData (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) σ SA.N2supR := by
+./Glue/A4Wire.lean:223:      SA.D1.SAHypT S D.toSlowData B t SA.N2supR := by
+./Glue/A4Wire.lean:225:    have hG : SAGapsZ3 D.toSlowData B t SA.N2supR :=
+./Glue/A4Wire.lean:231:  have hbe : ∀ t ∈ Icc τ₁ σ, SA.D1.SAHypT S D.toSlowData B t SA.N2supR →
+./Glue/A4Wire.lean:237:      SA.D1.SAHypT S D.toSlowData B t SA.N2supR := by
+./Glue/A4Wire.lean:247:  have hH1 : SA.D1.SAHypT S D.toSlowData B τ₁ SA.N2supR :=
+./Glue/A4Wire.lean:279:      OuterAt (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) σ SA.N2supR) :
+./Glue/A4Wire.lean:318:      OuterAt (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) σ SA.N2supR)
+./Glue/A4Wire.lean:375:      OuterAt (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) σ SA.N2supR)
+./Glue/HairConsts.lean:17:| `Eh` | `(1.2004e-6, 1.0442e-4, 0.0567904)` | `= SA.EhdispR` (`hairK_Eh_eq`); `SA.SA_leaf_holdsR` item 1 |
+./Glue/HairConsts.lean:19:| `C0` | `(1.1328e-6, 1.6626e-4, 116.3593)` | `SA.C0_0_supR`, `SA.C0_1_supR`, `SA.C0_2_ref4` (via `SA_leaf_holdsR`) |
+./Glue/HairConsts.lean:20:| `C1` | `(1.5226e-9, 5.52694e-8, 0.2605999)` | `SA.C1_0_supR`, `SA.C1_1_supR`, `SA.C1_2_ref4` (via `SA_leaf_holdsR`) |
+./Glue/HairConsts.lean:24:* `hairK_leaf`: for every `0 ≤ N̄² ≤ N2supR`, `Ê(N̄²) ≤ hairK.Eh`, `C0_k ≤ hairK.C0 k`, `C1_k ≤ hairK.C1 k` (`k = 0, 1`),
+./Glue/HairConsts.lean:25:  and `C0₂, C1₂ ≤ hairK.C0 2, hairK.C1 2` (via `N2supR ≤ 4N₂^ref`); `hairK_leaf2` the same for `N̄² ≤ 4N₂^ref` at
+./Glue/HairConsts.lean:45:`Cells.bsConsts`. `Eh`, `C0`, `C1` are tied to Lean theorems below (`hairK_leaf`); `Bh` is the re-tuned `B̂`
+./Glue/HairConsts.lean:90:/-! ### Lemma S(A) leaf values against `hairK` (consumes `SA_leaf_holdsR`) -/
+./Glue/HairConsts.lean:92:/-- **The re-tuned leaf values are `≤ hairK`** for every outer datum `0 ≤ N̄² ≤ N2supR`. -/
+./Glue/HairConsts.lean:93:theorem hairK_leaf {N2 : Fin 3 → ℝ} (h0 : ∀ k, 0 ≤ N2 k) (hN : ∀ k, N2 k ≤ N2supR k) :
+./Glue/HairConsts.lean:99:  obtain ⟨h1, h2, h3, -⟩ := SA_leaf_holdsR
+./Glue/HairConsts.lean:112:theorem hairK_leaf2 {N2 : Fin 3 → ℝ} (h0 : ∀ k, 0 ≤ N2 k) (hN : ∀ k, N2 k ≤ 4 * N2ref k) :
+./Glue/HairConsts.lean:114:  obtain ⟨c02, c12⟩ := SA_leaf_holdsR.2.1 N2 h0 hN
+./Glue/HairConsts.lean:117:/-- (F1) window form: `C0_k + C1_k T ≤ hairK.C0 k + hairK.C1 k T` for `k = 1, 2`, `T ≥ 0`, `0 ≤ N̄² ≤ N2supR`. -/
+./Glue/HairConsts.lean:118:theorem hairK_F1 {N2 : Fin 3 → ℝ} (h0 : ∀ k, 0 ≤ N2 k) (hN : ∀ k, N2 k ≤ N2supR k) {T : ℝ} (hT : 0 ≤ T)
+./Glue/HairConsts.lean:121:  obtain ⟨-, -, c01, c02, -, c11, c12⟩ := hairK_leaf h0 hN
+./Glue/HairConsts.lean:215:/-- info: 'CWFlow.Hairclip.Glue.hairK_leaf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+./Glue/HairConsts.lean:216:#guard_msgs in #print axioms hairK_leaf
+./Glue/HairConsts.lean:218:/-- info: 'CWFlow.Hairclip.Glue.hairK_leaf2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+./Glue/HairConsts.lean:219:#guard_msgs in #print axioms hairK_leaf2
+./Glue/HairConsts.lean:221:/-- info: 'CWFlow.Hairclip.Glue.hairK_F1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+./Glue/HairConsts.lean:222:#guard_msgs in #print axioms hairK_F1
+./Glue/HairConstsW2.lean:13:  (`SA_leaf_statementR` proves only the `< 1×` forms): `S0core + dCore₀ ≤ 0.6·0.0153`,
+./Glue/HairConstsW2.lean:15:  Same witnesses (`S0_EhdispR_le`, `S1_EhdispR_le`, `U60_le`) as `SA_leaf_holdsR`; new right-hand sides.
+./Glue/LemmaNCanon.lean:5:# Lemma N for `bsCanon`: `SAHypT.outer` at `N2supR`, modulo the zone-III part (D5a)
+./Glue/LemmaNCanon.lean:7:`SAHypT.outer` (`SAD1/HypT.lean:48`) at the outer data `SA.N2supR` (the value A3 uses, `saHypT_bsCanon`,
+./Glue/LemmaNCanon.lean:8:`hairK_leaf`): `∀ τ ∈ [τ₁, σ], ∀ k, ∫_O (z^A_k)² ≤ N2supR k`, for every `σ < τ_mod` under `BS(σ)` (incl. `σ = τ₁`:
+./Glue/LemmaNCanon.lean:12:**explicit premise** `hZ3` with the exact budget `nIIIneed k := N2supR k − innerN BhLit k` (D5a, Z2/Z3 of `LU:396`:
+./Glue/LemmaNCanon.lean:14:`9.4e-19 / 2.4e-19 / 4.5e-18` (abs), because `N2supR` is a 17-digit outward rounding of Lemma N itself; see
+./Glue/LemmaNCanon.lean:35:/-- **The zone-III budget of Lemma N at `N2supR`**: `N2supR k − 2(√(2B̂_k/W(0)) + p^k c_δU 700^p √ℓ₁)²`
+./Glue/LemmaNCanon.lean:37:def nIIIneed (k : Fin 3) : ℝ := SA.N2supR k - innerN BhLit k
+./Glue/LemmaNCanon.lean:84:  · have := key (BhLit 0) 0.004 SA.N2_0R (by norm_num [BhLit]) (by norm_num)
+./Glue/LemmaNCanon.lean:85:      (by norm_num [BhLit, CWFlow.Hairclip.Step3.LemmaU.wminU]) 0 (by norm_num) (by norm_num [SA.N2_0R])
+./Glue/LemmaNCanon.lean:86:    simp only [SA.N2supR, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]; linarith
+./Glue/LemmaNCanon.lean:87:  · have := key (BhLit 1) 0.04 SA.N2_1R (by norm_num [BhLit]) (by norm_num)
+./Glue/LemmaNCanon.lean:88:      (by norm_num [BhLit, CWFlow.Hairclip.Step3.LemmaU.wminU]) 1 (by norm_num) (by norm_num [SA.N2_1R])
+./Glue/LemmaNCanon.lean:89:    simp only [SA.N2supR, Fin.mk_one, Fin.isValue, Matrix.cons_val_one]; push_cast; linarith
+./Glue/LemmaNCanon.lean:90:  · have := key (BhLit 2) 1.005 SA.N2_2R (by norm_num [BhLit]) (by norm_num)
+./Glue/LemmaNCanon.lean:91:      (by norm_num [BhLit, CWFlow.Hairclip.Step3.LemmaU.wminU]) 2 (by norm_num) (by norm_num [SA.N2_2R])
+./Glue/LemmaNCanon.lean:92:    simp only [SA.N2supR, Fin.reduceFinMk, Matrix.cons_val_two, Matrix.tail_cons,
+./Glue/LemmaNCanon.lean:109:/-- **`SAHypT.outer` for `bsCanon` at `N2supR`** (Lemma N, `LU:392–399`), every `σ < τ_mod` incl. `σ = τ₁`, under
+./Glue/LemmaNCanon.lean:125:      SA.outerL2 ((bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).vA τ) k ≤ SA.N2supR k := by
+./Glue/LemmaNCanon.lean:153:      have : innerN BhLit k + nIIIneed k = SA.N2supR k := by unfold nIIIneed; ring
+./Glue/LemmaNCanon.lean:155:      fin_cases k <;> norm_num [SA.N2supR, SA.N2_0R, SA.N2_1R, SA.N2_2R])
+./Glue/LemmaNCanon.lean:156:  have e : innerN BhLit k + nIIIneed k = SA.N2supR k := by unfold nIIIneed; ring
+./Glue/LemmaNCore.lean:18:(`LemmaU.wminU`) Lemma N fails at the certified literal `N2supR` (gate `TAKEOVER/LN/gate/ln_gate.py`).
+./SA/ConstsR.lean:7:the larger supersolution data `N2supR` (below), hence the display energies `EhdispR` with `Ê₂ = 0.0567904`
+./SA/ConstsR.lean:20:def N2_0R : ℝ := 0.071470642948610723
+./SA/ConstsR.lean:24:def N2_1R : ℝ := 0.3301399719288424
+./SA/ConstsR.lean:28:def N2_2R : ℝ := 5.0625469789651517
+./SA/ConstsR.lean:31:def N2supR : Fin 3 → ℝ := ![N2_0R, N2_1R, N2_2R]
+./SA/LeafR.lean:5:# Re-tune bhat101: the closed arithmetic of Lemma S(A) at the re-tuned supersolution (`SA_leaf_statementR`)
+./SA/LeafR.lean:7:`SA_leaf_statement` (`SA/Statement.lean`) with `N2sup ↦ N2supR`, `Ehdisp ↦ EhdispR` and `C1₁ ≤ 5.52694e-8`
+./SA/LeafR.lean:10:Proof: `SAProof/LeafR.lean` (`SA_leaf_holdsR`).
+./SA/LeafR.lean:19:1. at `0 ≤ N̄² ≤ N2supR`: `Ê ≤ (1.2004e-6, 1.0442e-4, 0.0567904)`, `C0_{0,1} ≤ (1.1328e-6, 1.6626e-4)`,
+./SA/LeafR.lean:22:3. `N2supR ≤ 4N₂^ref`;
+./SA/LeafR.lean:25:def SA_leaf_statementR : Prop :=
+./SA/LeafR.lean:26:  (∀ N2 : Fin 3 → ℝ, (∀ k, 0 ≤ N2 k) → (∀ k, N2 k ≤ N2supR k) →
+./SA/LeafR.lean:32:  (∀ k, N2supR k ≤ 4 * N2ref k) ∧
+./SA/LeafR.lean:44:#print SA_leaf_statementR
+./SAProof/LeafBoxR.lean:5:# Re-tune bhat101: the closed arithmetic of Lemma S(A), part 2, on the new supersolution box `N̄² ≤ N2supR`
+./SAProof/LeafBoxR.lean:10:`SA_leaf_statementR` (`SA/LeafR.lean`): on `N̄² ≤ N2supR`, `Ê ≤ (1.2004e-6, 1.0442e-4, 0.0567904)`,
+./SAProof/LeafBoxR.lean:23:/-- The energies `Ê_j = EhVec` on the box `N̄² ≤ N2supR` (witnesses `WAVE0/out/leaf_litsR.json`). -/
+./SAProof/LeafBoxR.lean:24:theorem eh_box_supR {N2 : Fin 3 → ℝ} (hN : ∀ k, N2 k ≤ N2supR k) :
+./SAProof/LeafBoxR.lean:30:      ((Aof_le SAlit (Nb := N2supR) (Eb := (fun _ => 0)) (hgp 0) hG (hk 0) hN (fun _ _ => le_rfl)).trans ?_)
+./SAProof/LeafBoxR.lean:32:    · norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:33:    · norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:34:    · norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:35:    · norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:39:      ((Aof_le SAlit (Nb := N2supR) (Eb := ![1.200304741791982613665e-6, 0, 0]) (hgp 1) hG (hk 1) hN (fun i hi => by fin_cases i; exacts [e0, absurd hi (by decide), absurd hi (by decide)])).trans ?_)
+./SAProof/LeafBoxR.lean:41:    · norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:42:    · norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:43:    · norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:44:    · norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:48:      ((Aof_le SAlit (Nb := N2supR) (Eb := ![1.200304741791982613665e-6, 1.044131233530296298466e-4, 0]) (hgp 2) hG (hk 2) hN (fun i hi => by fin_cases i; exacts [e0, e1, absurd hi (by decide)])).trans ?_)
+./SAProof/LeafBoxR.lean:50:    · norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:51:    · norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:52:    · norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:53:    · norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:56:theorem C0_0_supR {N2 : Fin 3 → ℝ} (hN : ∀ k, N2 k ≤ N2supR k) : SAlit.C0of N2 HOdat 0 ≤ 1.1328e-6 := by
+./SAProof/LeafBoxR.lean:57:  have e := (eh_box_supR hN).1
+./SAProof/LeafBoxR.lean:62:    _ ≤ 1.1328e-6 := by norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:64:theorem C1_0_supR {N2 : Fin 3 → ℝ} (hN : ∀ k, N2 k ≤ N2supR k) : SAlit.C1of N2 HOdat 0 ≤ 1.5226e-9 := by
+./SAProof/LeafBoxR.lean:65:  have hb := eh_box_supR hN
+./SAProof/LeafBoxR.lean:69:  have ho : ohOf SAlit.kap N2 0 ≤ ohOf SAlit.kap N2supR 0 := ohOf_le_of (SAlit_kap_nonneg 0) hN
+./SAProof/LeafBoxR.lean:73:      ≤ (2 * SAlit.F2 0 / SAlit.gp 0 + coupOf SAlit.Gh ![1.200304741791982613665e-6, 1.044131233530296298466e-4, 5.679037841708414094633e-2] 0 + ohOf SAlit.kap N2supR 0
+./SAProof/LeafBoxR.lean:75:    _ ≤ 1.5226e-9 := by norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:77:theorem C0_1_supR {N2 : Fin 3 → ℝ} (hN : ∀ k, N2 k ≤ N2supR k) : SAlit.C0of N2 HOdat 1 ≤ 1.6626e-4 := by
+./SAProof/LeafBoxR.lean:78:  have e := (eh_box_supR hN).2.1
+./SAProof/LeafBoxR.lean:83:    _ ≤ 1.6626e-4 := by norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:85:theorem C1_1_supR {N2 : Fin 3 → ℝ} (hN : ∀ k, N2 k ≤ N2supR k) : SAlit.C1of N2 HOdat 1 ≤ 5.52694e-8 := by
+./SAProof/LeafBoxR.lean:86:  have hb := eh_box_supR hN
+./SAProof/LeafBoxR.lean:90:  have ho : ohOf SAlit.kap N2 1 ≤ ohOf SAlit.kap N2supR 1 := ohOf_le_of (SAlit_kap_nonneg 1) hN
+./SAProof/LeafBoxR.lean:94:      ≤ (2 * SAlit.F2 1 / SAlit.gp 1 + coupOf SAlit.Gh ![1.200304741791982613665e-6, 1.044131233530296298466e-4, 5.679037841708414094633e-2] 1 + ohOf SAlit.kap N2supR 1
+./SAProof/LeafBoxR.lean:96:    _ ≤ 5.52694e-8 := by norm_num [SAConsts.Aof, coupOf, ohOf, Fin.sum_univ_three, SAlit, HOdat, H2thr, H2fthr, N2supR, N2_0R, N2_1R, N2_2R, Dsrc0, Dsrc1, Dsrc2, gp0, gp1, gp2, F2_0, F2_1, F2_2, G10, G20, G21, kap00, kap01, kap02, kap10, kap11, kap12, kap20, kap21, kap22, e28, Ds0, Ds1, Ds2, rExp, ac, fin3_0_lt_1, fin3_0_lt_2, fin3_1_lt_2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+./SAProof/LeafBoxR.lean:98:/-- info: 'CWFlow.Hairclip.Step3.SA.eh_box_supR' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+./SAProof/LeafBoxR.lean:99:#guard_msgs in #print axioms eh_box_supR
+./SAProof/LeafBoxR.lean:100:/-- info: 'CWFlow.Hairclip.Step3.SA.C0_0_supR' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+./SAProof/LeafBoxR.lean:101:#guard_msgs in #print axioms C0_0_supR
+./SAProof/LeafBoxR.lean:102:/-- info: 'CWFlow.Hairclip.Step3.SA.C1_0_supR' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+./SAProof/LeafBoxR.lean:103:#guard_msgs in #print axioms C1_0_supR
+./SAProof/LeafBoxR.lean:104:/-- info: 'CWFlow.Hairclip.Step3.SA.C0_1_supR' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+./SAProof/LeafBoxR.lean:105:#guard_msgs in #print axioms C0_1_supR
+./SAProof/LeafBoxR.lean:106:/-- info: 'CWFlow.Hairclip.Step3.SA.C1_1_supR' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+./SAProof/LeafBoxR.lean:107:#guard_msgs in #print axioms C1_1_supR
+./SAProof/LeafR.lean:6:# Re-tune bhat101: `SA_leaf_statementR`, proved
+./SAProof/LeafR.lean:46:/-- **The closed arithmetic of Lemma S(A) at the re-tuned supersolution** holds (`SA_leaf_statementR`). -/
+./SAProof/LeafR.lean:47:theorem SA_leaf_holdsR : SA_leaf_statementR := by
+./SAProof/LeafR.lean:53:  refine ⟨fun N2 _ hN => ⟨fun j => ?_, C0_0_supR hN, C0_1_supR hN, C1_0_supR hN, C1_1_supR hN⟩,
+./SAProof/LeafR.lean:55:  · have hb := eh_box_supR hN
+./SAProof/LeafR.lean:63:  · fin_cases k <;> norm_num [N2supR, N2ref, N2_0R, N2_1R, N2_2R]
+./SAProof/LeafR.lean:82:/-- info: 'CWFlow.Hairclip.Step3.SA.SA_leaf_holdsR' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+./SAProof/LeafR.lean:83:#guard_msgs in #print axioms SA_leaf_holdsR

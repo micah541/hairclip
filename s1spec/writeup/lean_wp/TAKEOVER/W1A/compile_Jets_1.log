@@ -1,0 +1,156 @@
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+lake.exe running, waiting
+CWFlow/Hairclip/TipRay/Jets.lean:270:59: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/TipRay/Jets.lean:271:11: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/TipRay/Jets.lean:276:11: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/TipRay/Jets.lean:279:64: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/TipRay/Jets.lean:280:11: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/TipRay/Jets.lean:284:11: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/TipRay/Jets.lean:432:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv ((Top Y)^[k] f - (Top Y)^[k] g) σ
+in the target expression
+  Y σ / deriv Y σ * deriv (fun s => (Top Y)^[k] f s - (Top Y)^[k] g s) σ =
+    Y σ / deriv Y σ * deriv ((Top Y)^[k] f) σ - Y σ / deriv Y σ * deriv ((Top Y)^[k] g) σ
+
+case succ
+Y : ℝ → ℝ
+O : Set ℝ
+hO : IsOpen O
+f g : ℝ → ℝ
+k : ℕ
+ih :
+  (∀ j < k, ∀ σ ∈ O, DifferentiableAt ℝ ((Top Y)^[j] f) σ) →
+    (∀ j < k, ∀ σ ∈ O, DifferentiableAt ℝ ((Top Y)^[j] g) σ) →
+      ∀ σ ∈ O, (Top Y)^[k] (fun s => f s - g s) σ = (Top Y)^[k] f σ - (Top Y)^[k] g σ
+hf : ∀ j < k + 1, ∀ σ ∈ O, DifferentiableAt ℝ ((Top Y)^[j] f) σ
+hg : ∀ j < k + 1, ∀ σ ∈ O, DifferentiableAt ℝ ((Top Y)^[j] g) σ
+σ : ℝ
+hσ : σ ∈ O
+ih' : ∀ σ ∈ O, (Top Y)^[k] (fun s => f s - g s) σ = (Top Y)^[k] f σ - (Top Y)^[k] g σ
+hev : ((Top Y)^[k] fun s => f s - g s) =ᶠ[𝓝 σ] fun s => (Top Y)^[k] f s - (Top Y)^[k] g s
+⊢ Y σ / deriv Y σ * deriv (fun s => (Top Y)^[k] f s - (Top Y)^[k] g s) σ =
+    Y σ / deriv Y σ * deriv ((Top Y)^[k] f) σ - Y σ / deriv Y σ * deriv ((Top Y)^[k] g) σ
+'CWFlow.Hairclip.TipRay.ChartSys.top_iter_eq_E' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/TipRay/Jets.lean:461:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.TipRay.ChartSys.top_iter_eq_E' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.TipRay.ChartSys.top_iter_eq_E' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/TipRay/Jets.lean: rc=1 killed=False time=25s lowest_commit=12381MB

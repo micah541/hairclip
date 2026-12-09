@@ -1,0 +1,27 @@
+{
+ "check_times_s": {
+  "(a) RampBox decimals wR0..2 parse to the raw doubles and are <= the certificate boxes (exact)": 0.1,
+  "(a) [main_alpha1_w2_0.6over32] chiC0, chiC1, eC >= two-zone enclosures (exact vs Lean literal); far eta < 1": 0.7,
+  "(a) [variant_alpha2.5e-4_w2_0.6over31] chiC0, chiC1, eC >= two-zone enclosures (exact vs Lean literal); far eta < 1": 0.7,
+  "(a) chi_0, chi_1 free of b2, b3 (B_02 = B_03 = B_12 = B_13 = 0) [sym]": 0.6,
+  "(a) main: near-zone sups equal the pinned one-zone values (core sups attained in [28, 32])": 0.7,
+  "(a) n1_chart recorded verifier boxes == UPd(raw doubles of the pinned rate table)": 0.1,
+  "(a) near zone sigma <= 32 lies in x = sigma - sigma_tip <= 34.25 (verifier sup range [16.25, 34.25])": 0.7,
+  "(a) one-zone replay == pinned n1_chart core sup_add[0], sup_add[1], e, bit for bit (evaluator identity)": 0.6,
+  "(b) all 15 shell literals >= pinned chart4_shell certified uppers (exact)": 0.7,
+  "(b) chart4_shell boxes: alpha 2.5e-4, |w| <= 1/2; ShellBox |w'| <= 0.0153 <= cert w1, 0.6/54.75 <= cert w2 (exact)": 0.7,
+  "(b) shell sigma-range [54.75, 57.76] contains [57, 60] - sigma_tip for sigma_tip in [-2.25, -2.249]": 0.7,
+  "(b) the 14 gate-A0 shell literals appear in GATES_REPORT sec. A.4 (eps_c is DESIGN_A5 only)": 0.7,
+  "(b) the 15 shell literals == those of DESIGN_A5 sec. 2.3 (ChartNum draft)": 0.7,
+  "(c) all RampSupNum rows hold at peak = 5.3085e-8, NBOX = 100000 (certified, monotone corners)": 2.1,
+  "(c) sliver literals 2.7e-14 >= f12 sup|1/zeta - 1| and 1.08e-10 >= f12 sup|(1/zeta)'| (pinned f12_sliver F2, exact)": 0.7,
+  "lean: KR16 = Real.exp (phi 16.25), phi x = (1 + x ^ 2) ^ (2 / 3 : \u211d) / 4 (text)": 0.1,
+  "lean: SA.peak = 5.3085e-8; chiC0, chiC1, eC present (SA/Consts.lean)": 0.1,
+  "lean: alpha1 = 3/20000 (HandOff.lean); muL = 2/25, epsI = 3/100000, epsE = 1/100000 (DefsEnergy.lean)": 0.1,
+  "lean: derived-sup formulas sI1V, sI2V, sset0, sset1, S0sV as used in (c) (EIS/DerivedSups.lean text)": 0.1,
+  "lean: eiC fields ('KW', 'PSI1W', 'C1W', 'c1', 'PHX', 'K12', 'PHI34', 'PHI34_c4') present and > 0 (EIS/Const.lean)": 0.1,
+  "lean: member boxes w60 |w| <= 1/2, d1 |w'| <= 0.02, s1 yOf x * |w''| <= 0.6 (BSMembers.lean text)": 0.1,
+  "sigma_tip enclosure inside [-2.25, -2.249] (s1chart.SIG_TIP)": 0.1
+ },
+ "total_s": 2.1
+}

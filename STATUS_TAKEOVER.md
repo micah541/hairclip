@@ -1,0 +1,352 @@
+# Status for an outside reviewer: takeover work of Dec 8–9, 2026
+
+Repo `main` at `2e66bc2`, plus about 36 untracked Lean files and directories (listed by `git status`) that are due to be
+committed next. This file covers only the Dec 8–9 work. Older entry documents (`STATUS.md` of Nov 30, `GAPS.md`,
+`ROADMAP.md`, `CHECK_TRAJ_DEFECTS.md`) predate it. `HANDOFF_OPUS_FABLE.md` §4 "Step 3 / Cert3" is marked do-not-follow:
+it would assume the false `Flux2.NumFlux2` bounds, which would make the main theorem vacuous.
+
+Paths: Lean paths are relative to `lean/CWFlow/Hairclip/`. Record paths `s1spec/...` refer to the project record tree.
+Only `s1spec/writeup/lean_wp/TAKEOVER/GATES/` and `s1spec/step3nl_v4c_lemmaU_bhat101/` are in the repo so far. The other
+TAKEOVER reports and the stages `step3nl_v4c_chart_addendum/` and `step3nl_v4c_hjw/` still have to be copied in.
+
+## 1. Summary, and what is NOT proved
+
+**Goal.** A Lean 4 theorem saying that an explicit embedded "hair-clip" curve under curve diffusion flow
+(V = −κ_ss) blows up in finite time at one point, at the rate of the one-loop shrinker S1. The fixed numbers come from
+certified interval arithmetic (python-flint `arb`, outward rounding), and Lean consumes them as named premises.
+
+**Where things stand.**
+- **Endgame.** `Glue.endgame_handOff'''` (`Glue/EndgameCanon4.lean`) is compiled and has clean axioms. It says that if
+  three bootstrap antecedents hold for the produced trajectory, the flow blows up with the endgame conclusion
+  (`T' − t₁ ≤ 2.1e-17`).
+  - The antecedents are `launch_statement`, `improve_statement` and `late_open_statement`.
+  - The premises are certified fixed-number structures, the step-4 hand-off and flow hypotheses.
+- **Improve.** Dec 8–9 proved `improve_statement` for this trajectory as `Glue.A4.improve_bsCanon_hair`
+  (`Glue/A4Wire.lean`), modulo the named premises of §2. It also removed the flux and trajectory obligations from the
+  endgame.
+- **Zone III.** The zone-III (H6/B4) statements were reviewed and restated (`Zone3V2/`), and several of their pieces
+  are proved.
+
+**Not proved (do not read this repo as a closed proof of step 3):**
+1. **Lemma U** (Prop. U = `uCrude_statement` + `NumU`, U-fine `uFine_statement`). `NumU` is a free `Prop`, not yet
+   instantiated. No Lemma U theorem is proved in Lean.
+2. **`LemmaU.launch_statement`.** Not proved.
+3. **`late_open_statement`.** Not proved. It needs (F1) open, B3U(a) open and B4 open; B4 needs Z5 cone/far and Z6
+   (§2a).
+4. **Zone III data (D5a).** `SAGapsD5a` (zone-III `box_seg` and `box_out`), `zoneIIIBox_input`, `rampNorms_input`,
+   and the Lemma N zone-III integral `hZ3`. There is no Lean statement tying them to B4 yet, and no producer.
+5. **The composition.** `endgame_handOff'''` with `improve_bsCanon_hair` plugged in (a file like
+   `Glue/EndgameCanon5.lean`) is sketched in `TAKEOVER/R_A4/REVIEW_A4.md` §3 but not written. Until it compiles,
+   "improve is discharged in the endgame" is a claim about Lean terms that do not exist yet.
+6. **`hfar`.** The far-order premise (`B.ϑ₁ 700 ∈ farCentres …`) is not derivable from `HandOffWith`. The author has
+   not yet decided whether it becomes a hand-off hypothesis (§2c).
+7. **Final theorem.** No `HairclipMain`. Step-4 integration, the S1 profile numbers and the identification C-1 of the
+   Lean flow with the step-4 numerical solution stay outside the kernel. C-1 is a hand link.
+8. **Builds and pins.** All new modules are in the aggregator `CWFlow.Hairclip.All8` and lake-built (1 thread).
+   Several certificate stages are **unpinned** (§2b).
+
+## 2. The theorem chain as it stands
+
+```
+endgame_handOff'''  (Glue/EndgameCanon4)   compiled; antecedents: launch, improve, late_open
+ ├─ FluxObligation   discharged by FluxM.fluxObligation_bsCanon (FluxM/Canon)
+ ├─ improve          Glue.A4.improve_bsCanon_hair (Glue/A4Wire)   compiled, premises below
+ │    ├─ .b1c  B1cPeak.improve_b1c_bsCanon_A15      (A2)
+ │    ├─ .f2   B1cPeak.improve_f2_bsCanon_A15       (A2, ModHypRep)
+ │    ├─ .b2E/.b2core  improve_b2_bsCanon_A15 ← saHypT_bsCanon_wired (nested first touch, HJW)
+ │    └─ .b3bc improve_b3bc_bsCanon_A15 ← uCrude_statement (Prop. U)
+ ├─ launch           OPEN (Lemma U)
+ └─ late_open        OPEN; B4 part via Zone3V2.memB4_closure_v2c_Z4 (conditional on Z5 cone/far)
+```
+
+`TrajObligationJB ⇐ trajObligationJB_bsCanon ∘ fluxObligation_bsCanon`. Neither uses `improve`.
+`TrajObligationJ` and `TrajObligation` sit downstream of `improve`. Review R_A4 found no circle (§3 of that review).
+
+### (a) Open analysis premises
+Each is quantified over every σ with τ₁ ≤ σ < τ_mod and `BS(σ)`. In the composition they must also be quantified over
+the existentially produced `(τm, P)`.
+
+| premise | where it is consumed | status |
+|---|---|---|
+| `hUc : uCrude_statement NumU …` + `hNum : NumU` (Prop. U) | `.b3bc` via `A3.improve_b3bc_bsCanon_of_uCrude` | open. This is an **analysis** fact: `NumU` is a free Prop, not a certificate |
+| `LemmaU.launch_statement NumU …` | endgame antecedent | open (est. 400–700 lines once `NumU` exists, `LU_SCOPE` §0) |
+| `late_open_statement` | endgame antecedent | open: (F1) open, B3U(a) open (glue largely exists, needs U-crude), B4 open |
+| `hD5 : SAGapsD5a` (zone-III `box_seg`, `box_out` on [350,700]) | `SAHypT` | open (D5a; no producer) |
+| `hZ3 : zoneIIIBox_input`, `hRN : rampNorms_input` | `UInputs` (11 of 13 conjuncts produced by `A3.uInputs_bsCanon`) | open (D5a) |
+| `hO : OuterAt … N2supR2` (Lemma N) | `SAHypT.outer` | **proved** by `LN.outer_bsCanon` (`Glue/LemmaNCanon.lean`), modulo its own premise `∫_{cIII}^{ln700} (z^A_k)² ≤ nIIIneed k` (D5a). Room against the certified n^III: 2.9e-8 / 1.4e-7 / 2.1e-6 absolute, after the N2 re-pad (§3) |
+| `hJB : TrajObligationJB …` | `hjw` wiring | has a producer (`Traj.trajObligationJB_bsCanon ∘ FluxM.fluxObligation_bsCanon`); used only in the unwritten composition |
+| Zone III B4: `h6GeomCone_v2_statement` (Z5a) | `Zone3V2.memB4_closure_v2c_Z4` | **proved**: `Zone3V2.h6GeomCone_v2_holds` (`Zone3V2/ConeThm.lean`); far part (Z5c) open, needs `hfar` |
+| Zone III B4: `h6GeomFar_v2_statement` (far part of Z5) | same | not started; it takes `hfar`, which awaits the author's decision |
+| `b4Open_v2_statement` (Z6) | `late_open` | not started (est. 600–1000 lines) |
+| `UFine B Bf σ` (U-fine) and `StripReg` | B4 closure | U-fine is Lemma U (open). `StripReg` needs 80–150 lines of glue from `U1P.f_smoothV_of_modulation` |
+
+Proved Zone III pieces (Dec 9; compiled per file and not reviewed, except where noted):
+- `axisAngle_holds` (Z4a);
+- `frameChange_holds` (Z0/A1, v2b form);
+- `mirror_holds` (Z5b, with `mirror_symAbout` and `mirror_end`);
+- `Z4.ufineStrip2c_holds` (Z4, v2c form, with the extra premise `hϑc`, discharged for `bsCanon` by `hϑc_bsCanon`);
+- the pure-number pieces N1–N5 (`Numbers`, `Strip`, `Cover`; statements reviewed in R_ZS).
+
+The v2b `ufineStrip2_statement` is **not derivable** from its premises (`TAKEOVER/Z4P/Z4P_REPORT.md`, round 1): nothing
+ties the ray charts at different τ together. The v2c statement adds continuity of `B.ϑ` on the region.
+
+### (b) Certified fixed-number premises
+These are statements about `S`, `D` or tables only. "Pinned" means pinned in `s1spec/step4/p2/out_v39/FINAL_manifest_v39.json`
+or in the repo `certificates/MANIFEST_addendum.json`.
+
+| structure | certificate source | pin status |
+|---|---|---|
+| `Num.TipS`, `ArmEndS`, `ArmRampS`, `ArmCoreS`; `k` rows of `GS2Sups` | S1 arm/tip numbers | values tagged; **no independent verifier** (AUDIT §3) |
+| `GS2Cells` | `GS_boot_v4c.json` | not in `certificates/`, no tag |
+| `SA.DProfFacts D`, `DProfFactsC (−σ_tip) D` | `b0_dprof`, `n1_chart dB0_slivers` | pinned. Owed: one line asserting −yShift ∈ STIP ball (R_A4 §4) |
+| `Cells.CellsCert Cells.totS A15.table` | verifier B&B (`bb.bound_cell`) | pinned. The verifier only replays the same Python; **the Lean `totS` (~600 lines) is never evaluated independently** |
+| `NumEIW`, `ModNum`, `E02Num`, `ModHairNum2`, `NumSpectral` | fin13v4c chain | pinned (all tags OK) |
+| `SA.D1.NumD1`, `NumD1L2` | `step3nl_v4c_d1export`, `…_L2c` (+ `outer2_addendum`) | pinned (v39) |
+| `SA.D1.TR.TipEncl` | `s1chart.py` | pinned |
+| `TipRay.ChartNum` | `n1_chart` (pinned) + `chart4_shell` (pinned) + **`step3nl_v4c_chart_addendum` (UNPINNED)** | identification certificate χ_k = Lean form for k = 3, 4 rests on W3P N-1: staged exact sympy plus **one hand lemma** |
+| `FluxM.ShellProfNum` | `chart4_shell.json` (pinned); W3P `spn_literals.json` (**UNPINNED**) | literals ≥ pinned arb uppers, rooms 3e-7 to 7e-6 |
+| `Flux3.FluxShellNumW` | `flux2_coef.json` | pinned |
+| `HJW.HJWCert` | **`step3nl_v4c_hjw` (UNPINNED)**: `hjw_export.json`, `hjw_stage.py`, `tail_cert_log.txt` | contains two structural facts besides the B&B numbers (below-shell scaling "mode s", radial lemma for unbounded D4/V4). An independent `totS` evaluator is owed (R_A F-2) |
+| `flux2Consts_hairR`, `MDataArith` witnesses | `TAKEOVER/GATES/out/flux_gate*.json`, W3P `pf1_exact.json` | **UNPINNED** (GATES copied into the repo) |
+| B̂, `EhdispR`, `N2supR`, `BhFine` | **`step3nl_v4c_lemmaU_bhat101` (UNPINNED, in repo)** | |
+| `N2supR2` | `TAKEOVER/N2PAD/gate/` | **UNPINNED** |
+| `Zone3V2/Lit.lean` (25 literals) | `TAKEOVER/GZ_H6/out/gz_h6.json` | **UNPINNED** |
+| `ModSharpNum` (ā, β̄ joint sups), B1c rows | closed by `norm_num` from `eiC`/`modC` literals; witnesses from `G_ELL/out/g_ell.json` | witnesses need no pin |
+
+Earlier fixed-number premises of the endgame are unchanged. The four added by Dec 8–9 to the endgame are `TipEncl`,
+`ChartNum`, `ShellProfNum` and `FluxShellNumW`. Four more enter through improve: `HJWCert`, `NumD1`, `NumD1L2` and
+`DProfFactsC`.
+
+### (c) Hand-off and step-4 hypotheses
+- `MaxCDF Tmax γ`, symmetry `hsymT`, the times `0 ≤ t₀ < P₁.t` and `ofReal P₁.t < Tmax`,
+  `HandOffWith S D γ θtip P₁ u θ h ϑ θend`, and `P₁.lam ≤ 6.75e-5`.
+  - These are facts about the step-4 numerical solution at the hand-off time t₁.
+  - The C-1 identification (the Lean flow equals the validated step-4 solution) is a hand argument.
+- **`hfar` (pending author decision).** It is needed by the far part of Z5 and by Z6.
+  - Option (a): add it as a hand-off premise. Step 4 certifies it in substance: the far rows run from base arclength
+    471 to the far end.
+  - Option (b): derive it. That needs S1 numerics that do not exist.
+  - The review recommends (a) (`TAKEOVER/R_ZS/REVIEW_ZS.md` §2.1).
+
+## 3. What was done Dec 8–9, by area
+
+The reports below are under `s1spec/writeup/lean_wp/TAKEOVER/<unit>/`.
+
+**Audit and plan.**
+- `AUDIT` found that all statement repairs since 504ac27 go in the safe direction and that the main theorem is not
+  vacuous.
+- `DESIGN1` (Fable) fixed the work packages and decided `bsC'` = (0.9, 0.5, 0.6, Ê, 0.52).
+- `BUILD` built fa9efc4 fully with one thread (`lake build` of All6 and the heavy sinks; 0 errors, 0 sorryAx).
+
+**B̂ re-tune** (stage `s1spec/step3nl_v4c_lemmaU_bhat101`, `WAVE0`).
+- B̂ was raised ×1.01, to (4.92217e-6, 5.64998e-4, 0.370787). The (K2) slack went from 1.0000640 to 1.0100653.
+- `BhFine` was lowered to the certified per-cell max (4.87165e-6, 2.62614e-4, 0.02582).
+- The SA side was redone in new files: `SA/ConstsR`, `SA/LeafR`, `SAProof/LeafBoxR`, `SAProof/LeafR`.
+- `maxHeartbeats` was removed from `Glue/LateClosedInst`.
+
+**Flux** (`GATES`, `W1C`, `W3P`, `W3B`).
+- The generic `NumFlux2.k0_le` is **false** (oscillating counterexample) and `k2_le` is false asymptotically.
+- They were replaced by per-time pointwise lemmas `Flux3.k0_of_pt` and `k2_of_pt`, which are proved, and by
+  `Flux2/ConstsR` (re-chosen literals).
+- `FluxM/*` proves `fluxMData_of_shell` and `fluxObligation_bsCanon`.
+
+**Chart block A1–A6** (`TipRay/`; `W1A`, `W2A`, `W3A`, gates `GATES`/`GATES2`).
+- Transport and the tip→ray identity: `sDer_comp_eq`, `tip_ray_first_ramp`.
+- Atomised chart identity for k ≤ 4 (`Jets`, `JetsSimp`, `Split`), `chart_master`, `chartIdC_of_charts`.
+- `rampBox_of_Lam`: the ramp box from Λ ≤ peak², via a Lagrange multiplier with exact witnesses.
+- `rampChartC_bsCanon`, `coreChartT_bsCanon`, `shellChart_bsCanon`.
+
+**Trajectory obligation** (`Traj/`; `W1B`, `W1D`, `W2B`).
+- Built: `RepSlice`, `ModState`, `EnergyRate`, `AlphaODE`, `TrajCont`, `TrajInit`, `EnergyInt`.
+- `BeBoxInduction` provides a nested first touch for `Be0`, and `TrajCanon` provides `trajObligationJB_bsCanon`.
+- `LbarPeak A15` is proved by `decide +kernel`.
+- `Glue/EndgameCanon3`, `3B`, `4`: the endgame no longer has `TrajObligation` or `FluxObligation` as premises.
+
+**Improve** (`A1`–`A4`; gates `G_ELL`, `A2/gate`, `A3/gate`).
+- `ModSharp*`: sharp ā, β̄ from the joint (ellipse) sup. The box form fails (2.19e-7 > 2.14039e-7).
+- `B1cPeak*`, `ModHypRep`: `.b1c` and `.f2`, for every σ including τ₁.
+- `A3Base`, `A3Slope`, `A3SAHyp`, `A3Improve`, `A3Seg`: SAHypT producers, `.b2*` and `.b3bc`.
+- `A4Wire`:
+  - `hjw` is wired by a second nested first touch on `beQ`;
+  - the base case at τ₁ uses the degenerate fields;
+  - `improve_bsCanon_hair` is assembled.
+
+**H-J-W** (`G_HJW`, stage `s1spec/step3nl_v4c_hjw`, `HJW_L`).
+- The per-cell numbers had never been stored. They are now exported; option U (one cell for the whole march) is the
+  primary route.
+- `HJW/*` proves `hjw_bsCanon` from `TrajObligationJB` + `HJWCert`.
+
+**Lemma N and the N2 re-pad** (`LN`, `N2PAD`).
+- `LN.lemmaN_at` is generic; `LN.outer_bsCanon` covers bsCanon.
+- At `N2supR` the D5a premise had only about 1e-18 absolute room.
+- `N2supR2 = N2supR·(1+4e-7)` was introduced in new files `SA/ConstsR2`, `SA/LeafR2`, `SAProof/LeafBoxR2`,
+  `SAProof/LeafR2`, `Glue/HairConstsR2`.
+- `A3Improve`, `A3Seg`, `A4Wire` and `LemmaNCanon` were re-pointed to it. These files are untracked; the change only
+  weakens premises.
+
+**Zone III restatement** (`Z0`, `GZ_H6`, `ZS`, `R_ZS`, `ZV2B`, `Z0P`, `Z5BP`, `Z4P`, `Z5AP`).
+- `Zone3GeomHyp` was found equivalent to `H6GeomDrift` but **not provable by the paper's argument**. It freezes the
+  idealisations of `zone3.py`, one of them geometrically impossible.
+- It was restated in `Zone3V2/Statements.lean` (v2b), with the Z5 cone/far split, no `Horizon/abar` premise, and the
+  explicit `hfar`.
+- Every literal was re-certified in GZ-H6: 78 checks, outward rational intervals.
+
+## 4. Errata and findings for the paper texts and chain records
+
+None of these changes a pinned certified number that step 3 consumes, unless stated.
+
+1. **F-2, `n1_chart` far sups** (`n1_chart.py:54-56`, `chart_lemma_body_v44.tex:45`). The verifier sups are applied
+   on all of x ≥ 10.25 but certified only on [10.25, 34.25]. A two-zone replay reproduces `chiC0`, `chiC1` and `eC`
+   bit for bit (`step3nl_v4c_chart_addendum/ERRATUM_F2.md`).
+2. **H6 margins.** Done honestly:
+   - the minimum H6 margin is **×1.80** (far K₃ = 0.1662), not ×1.86 (0.1613);
+   - the cone slope margin is **×1.53** (route B strip slope 0.163);
+   - the `h6_strict` factors are reported margins, not requirements;
+   - the `zone3.py` H6 block is an idealised covering (`Z0` D1, `GZ_H6`).
+3. **Z0 literal corrections.**
+   - Strip slope/K literals rise by about 1.3 % (D4, D5).
+   - Z0's far-base covering (±170, split at 603) has a hole. GZ-H6 uses side offset ±145 and split at 640.
+   - `LU_SCOPE`'s claim that "Z4's literals have almost no room" is wrong: the rooms are ×2.4, ×3.6 and ×3.1.
+   - The N2 room is 4.9e-7, not 1.6e-6 (R_ZS §4).
+4. **Chain omissions (Lemma U / S(A)).**
+   - LU_GATE O-1: `ramp_U.py`'s outer foot uses contract-convention weights (Ĝ₂₂ 348341.315 vs 348341.1 in the paper).
+   - Port omissions in `ghat_arb.py`: 4^p, S33 radius, outer-foot AM-GM halves. Only S33 has been checked.
+   - H6/ray_to_cyl literals U23a-d, L21 and L22 held only with the chain's sharper B̂^fine (fixed by lowering `BhFine`).
+   - `b3bc_strict_crude` at ratio 0.51 fails, so 0.52 is used; it has no consumer.
+5. **Lemma N.**
+   - The route with Lean's `wminU = 0.73492` fails at `N2supR`; the exact W(0) is needed.
+   - The D5a budget had essentially zero room, hence the re-pad.
+   - `NumK6.oh_le` is stale at the pre-retune N2. It has no consumer outside K6.
+6. **Flux.**
+   - Six committed `Flux2/Consts.lean` node literals lie below the Lean-shaped replay (GATES §B.2).
+   - The certificate's integration by parts gives the (2,1) pair, not (1,1) (W1C note for the F5 text).
+7. **Chart literals.**
+   - `chiR3`, `XR3` and `b32R` have about 1 ulp of room against one pinned evaluator (GATES2). They must not be
+     tightened by any re-derivation.
+   - The 4-digit SA box literals (`SA.sI1 = 0.001161`) fail. `RampBox` uses the raw verifier doubles.
+   - Member boxes alone cannot feed the ramp/core `RampBox`.
+8. **CoreBox far zone uses 0.6/31.** `MemB2.s1` measures y = x − 2.2490776515, which can lie about 2e-11 below σ.
+9. **`DProfFactsC`.** It is a new certificate premise and is not derivable from `DProfFacts`: the k = 3 row would need
+   fifth derivatives of ψ̂₃ and ĥ₂.
+10. **lambdify contamination** (AUDIT §3).
+    - Several pinned scripts let sympy print rationals as float division before `arb`, so those outputs are not
+      strictly outward-rounded, at the 1e-16 relative level.
+    - Every affected margin seen is ≥ 7e-7.
+    - Fix: erratum line, and rerun with `lambdify_arb` at the next re-pin.
+11. **`unc.Phi`, decimal vs double** (`step3nl_v4c_hjw` finding 6).
+    - The float Φ was evaluated at the decimal `str(alpha_up)`, while the B&B cell uses the double.
+    - In 3 cases it lies up to 1.1e-16 relative below the exact value.
+    - The exported literals are outward from the max, so Lean is unaffected.
+12. **HJW wording.** The `floors=True` / floors-off difference is not a D-6 issue. In drop-L mode, H and NEG are
+    identical either way (HJW_L erratum).
+13. **ā, β̄ in the text.** The paper's box-form bound gives 2.19e-7 > ā. The text must state the joint (ellipse) sup
+    argument (G_ELL, A1).
+14. **Records.**
+    - The A4 report says 425 lines; the file has 436.
+    - The `improve_bsCanon_A15` name in the LOG is `improve_bsCanon_hair` in the file.
+
+## 5. Trust model
+
+**Kernel rules.**
+- No use of `sorry`, `admit`, `axiom` declarations, `native_decide`, `implemented_by` or `maxHeartbeats` in
+  `Hairclip/` (the words occur only in doc comments). The token scan is run per unit.
+- `decide +kernel` is allowed: A15 table checks, rpow certificates such as `T^123·10^35000 ≤ n^5000`.
+- Every main theorem carries `#guard_msgs in #print axioms` expecting `[propext, Classical.choice, Quot.sound]`.
+  A failing guard is a build error. At fa9efc4 there were 1562 guards and all passed.
+- Per-file compiles use `-DautoImplicit=false`, matching the lakefile.
+
+**Numerics.**
+- Every literal that comes from a computation carries an `@cert` tag (file:key, direction).
+- `numerics_table.py` re-reads the certificate value and compares it **exactly** (as a rational) with the Lean literal.
+- Certificates are python-flint `arb` with outward rounding (`nextafter` on read-out). Each stage asserts its inputs'
+  sha256 against manifest v39, and double runs are byte-identical.
+- Before any Lean, an exact-`Fraction` "gate" checks every `norm_num` target. Examples: `A2/gate`, `A3/gate`,
+  `N2PAD/gate`, `ZV2B` `z4a_pre.py`, `Z5AP/z5a_pre.py`.
+
+**Statement review.**
+- Every unit's statements were checked by an independent model before or after the proof: R_W1BC, R_W1D, R_W2A,
+  R_W3, R_A, R_A4, R_ZS, plus the Z0 truth review.
+- Not yet reviewed: LN, N2PAD, the Zone3V2 proofs (Z4a, Z0P, Z5b, Z4, Z5a).
+
+**Hand arguments that remain.**
+- W3P N-1 uses one hand lemma: two derivations that agree on generators agree on the generated ring. On it rests the
+  identification of the certified χ_k (k = 3, 4) and Dβ₂₂ with the Lean forms.
+- The geometric reading of the GZ-H6 / `Zone3V2/Cover.lean` numbers is proved for the cone regime (Z5a); for the far
+  regime (Z5c, open) the far cover cells are still closed arithmetic without a proved geometric reading.
+- The R_ZS derivations of G-1 (the counter-model for `hfar`) and the side-member argument are by hand.
+- C-1 (the Lean flow equals the step-4 solution) is by hand.
+- `HJWCert` builds in the structural facts "mode s" and the radial lemma.
+- The `CellsCert` link Lean `totS` ↔ verifier `rhs_pn` is only a float comparison on random states.
+- The `FluxShellNum` identifications (ζ factor, ψ′ = φ′ on OR) are recorded in its header.
+
+**Junk values.**
+- A non-integrable integrand integrates to 0, and derivatives at a closed endpoint are `Within` derivatives.
+- Several statements depend on this. For example, the L² conjunct of Z4 with a non-integrable indicator is still a
+  valid bound.
+- Reviews checked that this never helps a false claim. It is still a good place to look.
+
+## 6. How to build and verify
+
+The Lean project is `lean/` (Lean v4.33.1). The package revisions are those of `lean/lake-manifest.json`; ShortTime is
+pinned at 7b15b01 (github `micah541/parabolic-short-time-lean`).
+
+```
+cd lean
+# one thread, one lake process at a time (memory)
+LEAN_NUM_THREADS=1 lake build CWFlow.Hairclip.All7          # 3457 jobs at 2e66bc2 (~1-3 h)
+LEAN_NUM_THREADS=1 lake build CWFlow.Curve.All CWFlow.Curve.EndgameAll CWFlow.HairclipGlue.FlowIend   # heavy (~2 h, ~10 GB)
+```
+
+- The untracked Dec 9 files are not in `All7`. Until an aggregator exists, build them by module, for example:
+  - `lake build CWFlow.Hairclip.Glue.A4Wire CWFlow.Hairclip.Glue.LemmaNCanon CWFlow.Hairclip.Zone3V2.Z4Closure`;
+  - or `lake env lean -DautoImplicit=false <file>`.
+- They have only been compiled per file, in dependency order. Some earlier per-file oleans may be stale relative to
+  later in-place edits, so a clean lake build of the new modules is itself a useful check.
+
+Numerics (run from the repo root):
+```
+python3 -B s1spec/writeup/lean_plan/tools/numerics_table.py --strict
+```
+
+Today on this checkout the command reports **1224 rows: 1206 OK, 0 FAIL, 18 UNREADABLE, 61 files not pinned**.
+- The 18 UNREADABLE rows are tag-format issues, not failed numbers: keys the reader cannot parse
+  (`c.far_sI1`, `c.far_sI2_sliver`, `c.ir_sset1_KR16` in `TipRay/RampBoxDefs`; `b_shell.literals.Abar0..Abar4`;
+  10 tags whose target is not a plain number; the legacy prose tag on `hairK`). They are to be fixed in the pin stage.
+- `--require-pin` will fail until the pin stage is done.
+
+Certificate stages rerun with `./run.sh` or the command in each report; they need python-flint 0.9.0 and sympy 1.14.
+
+## 7. Suggested review focus
+
+1. **Premise honesty of the composed endgame.** Take the premise list of R_A4 §3 (endgame list + `HJWCert`, `NumD1`,
+   `NumD1L2`, `DProfFactsC` + the analysis premises). For each item check:
+   - whether it is satisfiable for the real flow;
+   - whether it is really a fixed-number fact or hides analysis. `NumU` and `HJWCert`'s structural facts are the known
+     cases.
+2. **`Glue/A4Wire.lean` `saHypT_bsCanon_wired`.**
+   - The nested first touch on `beQ` (levels 0.601/1; room 4.3e-6 at line 178).
+   - The degenerate base at τ₁.
+   - That no producer of an open premise can need `improve`.
+3. **Zone III v2/v2c statements against the paper.**
+   - `Zone3V2/Statements.lean`, `StatementsC.lean`.
+   - The new `hϑc` premise and `Z4Discharge.hϑc_bsCanon`.
+   - Whether `hfar` is a reasonable hand-off hypothesis.
+   - The cone/far split of `h6Geom`.
+4. **Thin rooms.**
+   - Lemma N D5a budget (2.9e-8 abs).
+   - `HJW`: κ²N ≤ a*² holds exactly with ratio 1.0 by construction.
+   - `chiR3`/`XR3`/`b32R` (1 ulp).
+   - `LeafR2` C1₁ ×1.00000046.
+   - `MDataArith` s2c 1.24e-6.
+   - A2 peak box 0.99964.
+   - `ModSharp.lamt_DL` (about 1e-18).
+   - Cone K₃ 8.6e-5.
+5. **Certificate fidelity where Lean and Python differ in shape.**
+   - `FluxShellNum` header identifications.
+   - `DProfFacts` vs `DProfFactsC` readings (x − yShift vs x + σ_tip).
+   - `RampBox` raw doubles.
+   - W3P N-1 hand lemma.
+6. **Junk-value and `Within`-derivative semantics** in `frameChange_statement`, `UFine`, the L² conjuncts, and
+   `iteratedDerivWithin` at base endpoints.
+7. **Records.** Literals in `Zone3V2/Lit.lean`, `HJW/Defs.lean`, `TipRay/ChartNum.lean` against their (unpinned)
+   JSONs; the `@cert` directions.

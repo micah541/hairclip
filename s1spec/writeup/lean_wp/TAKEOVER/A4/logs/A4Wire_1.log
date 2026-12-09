@@ -1,0 +1,100 @@
+'\\wsl.localhost\Ubuntu\home\claude\s1spec\writeup\lean_wp\TAKEOVER\A4'
+CMD.EXE was started with the above path as the current directory.
+UNC paths are not supported.  Defaulting to Windows directory.
+CWFlow/Hairclip/Glue/A4Wire.lean:177:62: error: linarith failed to find a contradiction
+S : Shrinker
+D : SlowData6
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+θtip τ₁ : ℝ
+τm : EReal
+P : ℝ → P4
+u θ h ϑ : ℝ → ℝ
+θend : ℝ
+hτm : ↑τ₁ < τm
+hsol :
+  ∀ (τ : ℝ),
+    τ₁ ≤ τ →
+      ↑τ < τm →
+        P τ ∈ OMod S D.toSlowData I γ θtip ∧ HasDerivWithinAt P (modField S D.toSlowData γ θtip (P τ)) (Ici τ₁) τ
+hγ : IsCDF I γ
+hsym : SymAbout I γ θtip
+hN : Hairclip.Num.TipS S
+hR : ArmRampS S
+hCo : ArmCoreS S
+hTE : SA.D1.TR.TipEncl S
+hW : NumEIW S eiC
+hCN : TipRay.ChartNum S D.toSlowData
+hDP : SA.DProfFacts D.toSlowData
+hND1 : SA.D1.NumD1.NumD1
+hND2 : SA.D1.NumD1L2.NumD1L2
+P₁ : FramePt
+hP : toFP (P τ₁) = P₁
+H : HandOffWith S D.toSlowData γ θtip P₁ u θ h ϑ θend
+K : BSConsts
+hLP : LbarPeakK K τ₁
+hAB : ∀ (τ : ℝ), τ₁ ≤ τ → K.alphaBar τ ≤ alpha1
+hKE : ∀ (j : Fin 3), K.Eh ↑j = SA.EhdispR j
+t : ℝ
+ht : ↑t < toWithTop τm
+B : BSData := bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend
+hBS : BS S D.toSlowData γ θtip B K t
+hH : SA.D1.SAHypT S D.toSlowData B t SA.N2supR
+hBdef : B = bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend
+hrows :
+  ∀ τ ∈ Icc (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend).τ₁ t,
+    (∀ (j : Fin 3),
+        bsQ S D.toSlowData (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) (BSIdx.b2E j) τ ≤ bsC' K (BSIdx.b2E j)) ∧
+      bsQ S D.toSlowData (bsCanon S D.toSlowData γ θtip τ₁ P u θ h ϑ θend) BSIdx.b2core τ ≤ bsC' K BSIdx.b2core
+τ : ℝ
+hτ : τ ∈ Icc τ₁ t
+hq :
+  max (supR (Icc 28 60 ×ˢ Icc 28 60) fun p => (|B.vA τ p.1| + |dProf D.toSlowData (B.alpha τ) p.2|) / 153e-4)
+      (max (supR (Icc 34.25 60) fun x => yOf x * |wD2 (B.w D.toSlowData τ) x| / 0.6)
+        (max (supR (Icc 28 60) fun y => |B.f τ y| / 0.11) (supR (Icc 28 60) fun y => |B.fD τ y| / 0.52))) ≤
+    0.6
+h1 : ∀ x ∈ Icc 28 60 ×ˢ Icc 28 60, (|B.vA τ x.1| + |dProf D.toSlowData (B.alpha τ) x.2|) / 153e-4 ≤ 0.6
+hs0 : ∀ y ∈ Icc 28 60, ∀ y' ∈ Icc 28 60, |B.vA τ y| + |dProf D.toSlowData (B.alpha τ) y'| ≤ 0.6 * 153e-4
+hτt : ↑τ < toWithTop τm
+hb :
+  ∀ x ∈ Icc 34.25 60,
+    |wD1
+          ((bsOfMod S D.toSlowData γ θtip τ₁ P (spliceAt τ₁ u fun p => (canonWit S D.toSlowData γ θtip τ₁ P p.1).1 p.2)
+                (spliceAt τ₁ θ fun p => (canonWit S D.toSlowData γ θtip τ₁ P p.1).2.1 p.2)
+                (spliceAt τ₁ h fun p => (canonWit S D.toSlowData γ θtip τ₁ P p.1).2.2.1 p.2)
+                (spliceAt τ₁ ϑ fun p => (canonWit S D.toSlowData γ θtip τ₁ P p.1).2.2.2 p.2) ϑ θend).w
+            D.toSlowData τ)
+          x| ≤
+      0.6 * 153e-4 + 11e-6
+x : ℝ
+hx : x ∈ Icc 34.25 60
+a✝ : 0.601 * 153e-4 < |wD1 (B.w D.toSlowData τ) x|
+⊢ False
+failed
+'CWFlow.Hairclip.Glue.A4.beQ_le_of_SAHypT_bsCanon' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Glue/A4Wire.lean:421:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Glue.A4.beQ_le_of_SAHypT_bsCanon' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Glue.A4.beQ_le_of_SAHypT_bsCanon' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Glue.A4.saHypT_bsCanon_wired' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Glue/A4Wire.lean:424:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Glue.A4.saHypT_bsCanon_wired' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Glue.A4.saHypT_bsCanon_wired' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Glue.A4.improve_b2_bsCanon_A15' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Glue/A4Wire.lean:427:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Glue.A4.improve_b2_bsCanon_A15' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Glue.A4.improve_b2_bsCanon_A15' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Glue.A4.improve_b3bc_bsCanon_A15' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Glue/A4Wire.lean:430:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Glue.A4.improve_b3bc_bsCanon_A15' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Glue.A4.improve_b3bc_bsCanon_A15' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Glue.A4.improve_bsCanon_hair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Glue/A4Wire.lean:433:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Glue.A4.improve_bsCanon_hair' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Glue.A4.improve_bsCanon_hair' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/Glue/A4Wire.lean: rc=1 killed=False time=55s lowest_commit=10890MB

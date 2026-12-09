@@ -1,0 +1,126 @@
+
+== CWFlow/Hairclip/Flux3/Defs.lean: rc=0 killed=False time=25s lowest_commit=12448MB
+
+== CWFlow/Hairclip/Flux3/ShellNum.lean: rc=0 killed=False time=25s lowest_commit=12431MB
+
+== CWFlow/Hairclip/Flux3/PtHyp.lean: rc=0 killed=False time=25s lowest_commit=12394MB
+
+== CWFlow/Hairclip/Flux3/Traj.lean: rc=0 killed=False time=30s lowest_commit=12098MB
+CWFlow/Hairclip/Flux3/K0Base.lean:79:16: error(lean.unknownIdentifier): Unknown identifier `u0j`
+
+Note: It is not possible to treat `u0j` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/Flux3/K0Base.lean:79:36: error(lean.unknownIdentifier): Unknown identifier `u0j`
+
+Note: It is not possible to treat `u0j` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/Flux3/K0Base.lean:80:26: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:84:17: error(lean.unknownIdentifier): Unknown identifier `u0j`
+
+Note: It is not possible to treat `u0j` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/Flux3/K0Base.lean:84:37: error(lean.unknownIdentifier): Unknown identifier `u0j`
+
+Note: It is not possible to treat `u0j` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/Flux3/K0Base.lean:85:25: error(lean.unknownIdentifier): Unknown identifier `u0j`
+
+Note: It is not possible to treat `u0j` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/Flux3/K0Base.lean:85:45: error(lean.unknownIdentifier): Unknown identifier `u0j`
+
+Note: It is not possible to treat `u0j` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/Flux3/K0Base.lean:85:71: error(lean.unknownIdentifier): Unknown identifier `u0j`
+
+Note: It is not possible to treat `u0j` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/Flux3/K0Base.lean:86:18: error(lean.unknownIdentifier): Unknown identifier `u0j`
+
+Note: It is not possible to treat `u0j` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/Flux3/K0Base.lean:86:38: error(lean.unknownIdentifier): Unknown identifier `u0j`
+
+Note: It is not possible to treat `u0j` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/Flux3/K0Base.lean:86:79: error: unsolved goals
+S : Shrinker
+D : SlowData
+B : Finset ℝ
+FC : Flux2Consts
+α a b : ℝ
+w : ℝ → ℝ
+hS : FluxShellNum S D B
+hP : FluxPtHyp S D B FC α a b w
+x : ℝ
+hx : x ∈ IOR
+hQ : Qc (S.k x) (sorry + w x) (sorry + deriv w x) ≠ 0
+c1 : |cQ (S.k x) (NumK6.u0j D α x 0 + w x) (NumK6.u0j D α x 1 + deriv w x)| ≤ FSL.t_c
+c2 :
+  |Dtot cC (S.k x) (S.m x) (S.p x) (S.q x) (NumK6.u0j D α x 0 + w x) (NumK6.u0j D α x 1 + deriv w x) (NumK6.u0j D α x 2)
+        (NumK6.u0j D α x 3) (NumK6.u0j D α x 4) (NumK6.u0j D α x 5)| ≤
+    FSL.t_c_a
+c3 :
+  |dU1 cC (S.k x) (S.m x) (S.p x) (S.q x) (NumK6.u0j D α x 0 + w x) (NumK6.u0j D α x 1 + deriv w x) (NumK6.u0j D α x 2)
+        (NumK6.u0j D α x 3) (NumK6.u0j D α x 4)| ≤
+    FSL.t_c_b
+⊢ |cQ (S.k x) (sorry + w x) (sorry + deriv w x)| ≤ FSL.t_c ∧
+    |cA (S.k x) (S.m x) (sorry + w x) (sorry + deriv w x) sorry| ≤ FSL.t_c_a ∧
+      |cU1 (S.k x) (sorry + w x) (sorry + deriv w x)| ≤ FSL.t_c_b
+CWFlow/Hairclip/Flux3/K0Base.lean:95:8: warning: declaration uses `sorry`
+CWFlow/Hairclip/Flux3/K0Base.lean:95:19: warning: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/Flux3/K0Base.lean:95:45: warning: Variable name `hP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/Flux3/K0Base.lean:95:87: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/Flux3/K0Base.lean:97:18: warning: Unused tactic linter: `exact (coefC_OR hS hP hx).1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/Flux3/K0Base.lean:99:8: warning: declaration uses `sorry`
+CWFlow/Hairclip/Flux3/K0Base.lean:111:32: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:111:52: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:111:78: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:112:24: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:112:44: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:120:35: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:120:55: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:122:47: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:122:67: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:134:48: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:134:68: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:136:49: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:136:69: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:138:49: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:138:69: error(lean.unknownIdentifier): Unknown identifier `u0j`
+CWFlow/Hairclip/Flux3/K0Base.lean:142:37: error: `fun_prop` was unable to prove `ContinuousOn
+  (fun x =>
+    2 * (Qc (S.k x) (NumK6.u0j D α x 0 + w x) (NumK6.u0j D α x 1 + deriv w x) ^ 3)⁻¹ *
+              -(2 * (NumK6.u0j D α x 0 + w x) * (1 - S.k x * (NumK6.u0j D α x 0 + w x))) *
+            S.m x +
+          2 * (Qc (S.k x) (NumK6.u0j D α x 0 + w x) (NumK6.u0j D α x 1 + deriv w x) ^ 3)⁻¹ *
+              -(2 * S.k x * (1 - S.k x * (NumK6.u0j D α x 0 + w x))) *
+            (NumK6.u0j D α x 1 + deriv w x) +
+        2 * (Qc (S.k x) (NumK6.u0j D α x 0 + w x) (NumK6.u0j D α x 1 + deriv w x) ^ 3)⁻¹ *
+            (2 * (NumK6.u0j D α x 1 + deriv w x)) *
+          NumK6.u0j D α x 2 +
+      2 * (Qc (S.k x) (NumK6.u0j D α x 0 + w x) (NumK6.u0j D α x 1 + deriv w x) ^ 3)⁻¹ *
+          (2 * (NumK6.u0j D α x 1 + deriv w x)) *
+        iteratedDeriv 2 w x)
+  IOR`
+
+Issues:
+  Failed to infer `(?t : Set (ℝ × ℝ))` when applying theorem `continuousOn_id'`.
+  No theorems found for `OfNat.ofNat` in order to prove `ContinuousOn (fun i => 2) ?t`
+  Failed to infer `(?t : Set ℝ)` when applying theorem `continuousOn_const`.
+  Failed to infer `(?t : Set ℝ)` when applying theorem `continuousOn_id'`.
+'CWFlow.Hairclip.Flux3.cont_cAt_OR' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/Flux3/K0Base.lean:277:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Flux3.cont_cAt_OR' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Flux3.cont_cAt_OR' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/Flux3/K0Base.lean: rc=1 killed=False time=30s lowest_commit=12142MB

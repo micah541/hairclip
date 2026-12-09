@@ -1,0 +1,31 @@
+lean: alpha1 = 3/20000 (HandOff.lean); muL = 2/25, epsI = 3/100000, epsE = 1/100000 (DefsEnergy.lean)                  True (0s)
+lean: SA.peak = 5.3085e-8; chiC0, chiC1, eC present (SA/Consts.lean)                                                   True (0s)
+lean: KR16 = Real.exp (phi 16.25), phi x = (1 + x ^ 2) ^ (2 / 3 : ℝ) / 4 (text)                                        True (0s)
+lean: member boxes w60 |w| <= 1/2, d1 |w'| <= 0.02, s1 yOf x * |w''| <= 0.6 (BSMembers.lean text)                      True (0s)
+lean: derived-sup formulas sI1V, sI2V, sset0, sset1, S0sV as used in (c) (EIS/DerivedSups.lean text)                   True (0s)
+lean: eiC fields ('KW', 'PSI1W', 'C1W', 'c1', 'PHX', 'K12', 'PHI34', 'PHI34_c4') present and > 0 (EIS/Const.lean)      True (0s)
+sigma_tip enclosure inside [-2.25, -2.249] (s1chart.SIG_TIP)                                                           True (0s)
+(a) n1_chart recorded verifier boxes == UPd(raw doubles of the pinned rate table)                                      True (0s)
+(a) RampBox decimals wR0..2 parse to the raw doubles and are <= the certificate boxes (exact)                          True (0s)
+(a) chi_0, chi_1 free of b2, b3 (B_02 = B_03 = B_12 = B_13 = 0) [sym]                                                  True (1s)
+(a) one-zone replay == pinned n1_chart core sup_add[0], sup_add[1], e, bit for bit (evaluator identity)                True (1s)
+(a) [main_alpha1_w2_0.6over32] chiC0, chiC1, eC >= two-zone enclosures (exact vs Lean literal); far eta < 1            True (1s)
+(a) [variant_alpha2.5e-4_w2_0.6over31] chiC0, chiC1, eC >= two-zone enclosures (exact vs Lean literal); far eta < 1    True (1s)
+(a) main: near-zone sups equal the pinned one-zone values (core sups attained in [28, 32])                             True (1s)
+(a) near zone sigma <= 32 lies in x = sigma - sigma_tip <= 34.25 (verifier sup range [16.25, 34.25])                   True (1s)
+(b) the 15 shell literals == those of DESIGN_A5 sec. 2.3 (ChartNum draft)                                              True (1s)
+(b) the 14 gate-A0 shell literals appear in GATES_REPORT sec. A.4 (eps_c is DESIGN_A5 only)                            True (1s)
+(b) all 15 shell literals >= pinned chart4_shell certified uppers (exact)                                              True (1s)
+(b) chart4_shell boxes: alpha 2.5e-4, |w| <= 1/2; ShellBox |w'| <= 0.0153 <= cert w1, 0.6/54.75 <= cert w2 (exact)     True (1s)
+(b) shell sigma-range [54.75, 57.76] contains [57, 60] - sigma_tip for sigma_tip in [-2.25, -2.249]                    True (1s)
+(c) sliver literals 2.7e-14 >= f12 sup|1/zeta - 1| and 1.08e-10 >= f12 sup|(1/zeta)'| (pinned f12_sliver F2, exact)    True (1s)
+   far.sI1        bound 1.160343030633e-03  box 0.001160564936278624  rel room 1.9120e-04  True
+   far.sI2        bound 1.545676158828e-02  box 0.015459208322197328  rel room 1.5827e-04  True
+   far.sliver     bound 1.545676158838e-02  box 0.015459208322197328  rel room 1.5827e-04  True
+   ir.sset0_K12   bound 7.685130828685e-06  box 7.475057733935293e-4  rel room 9.8972e-01  True
+   ir.sset1_K12   bound 1.354654870311e-04  box 7.475057733935293e-4  rel room 8.1878e-01  True
+   ir.sset0_KR16  bound 4.240029886563e-05  box 7.475057733935293e-4  rel room 9.4328e-01  True
+   ir.sset1_KR16  bound 7.473883352330e-04  box 7.475057733935293e-4  rel room 1.5711e-04  True
+   s0s            bound 6.315797576940e-04  box 7.475057733935293e-4  rel room 1.5508e-01  True
+(c) all RampSupNum rows hold at peak = 5.3085e-8, NBOX = 100000 (certified, monotone corners)                          True (2s)
+chart_addendum done, all_pass True sha256 8d25b31fd20526a7a4edccb20d16644468d77c555477f636290412ea9e77d8d5 (2s)

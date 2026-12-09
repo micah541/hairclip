@@ -1,0 +1,13 @@
+inputs: rate table 0f2abffba2a98a40 = manifest v39; 12 args.inputs hashes asserted
+  [verifier] V1 march part: delta=0.2 max r1=+0.0139  sum Phi*D=1.307e-16  total/theta = 2.8974e-14
+  [verifier] V1 tail: delta_t=0.2 r1*=-0.00268 Phi(a*)=2.399e-18
+  [verifier] X parts (J=X/(theta*n_k)): {"Ly1_half": 1.25e-15, "march_r1plus": 6.801304420125981e-17, "march_Phi": 1.3069208502354883e-16, "tail_Lstar_half": 1.4037765647003298e-15, "tail_Phi_over_rho": 8.952526419609376e-16} slope {"Phi_LF_over_Lstar": 8.368449682808207e-22, "F0": 1.3121920000000003e-21}
+  [verifier] UNCONDITIONAL: int V0^2 <= 6.0244e-12 + 3.455e-18(T-tau_t);  int V1^2 <= 8.4667e-12 + 4.855e-18(T-tau_t);  int V2^2 <= 1.8738e-12 + 1.074e-18(T-tau_t);  int V4^2 <= 6.2462e-08 + 3.582e-14(T-tau_t)
+replay: closure.unconditional() reproduces the stored `unc` block exactly (json equality)
+option U: bb.bound_cell(alpha<= 0.00016, Ly_hi=2.8180157518940014e-15) r1=0.01387143030298739 (lb 0.013371558794559308, 3194 leaves); Phi=8.399862487652332e-17 kappa=[32.0, 1.0, 8.0]; equal to gate prototype: r1 True, Phi True
+tail_cert mode s: pinned-run log H=(2.0, 5.0) L=(0.0, 1.0) NEG=(2.0, 2.0) (lo(H)>=2 OK); in-memory rerun {'base': {'H': [2, 5.0], 'L': [0, 1], 'NEG': [2, 2], 'lo_H_ge_2': True}, 'theta0.05_delta0.2_dropL': {'H': [2, 5.0], 'L': [0, 1], 'NEG': [2, 2], 'lo_H_ge_2': True}}
+exports: 10 cells (r1 1.386950909e-2 .. -9.645759737e-4), tail r1*=-2.67665966e-3, Phi*=2.398583036e-18; option U r1=1.387143031e-2 Phi=8.399862488e-17
+U_L1 (option U, Lambda(t0) <= max(LU, N) + 2C'): X'=2.978948e-15  m0 const x1.31147 slope x1.0000173  m1 const x1.31146 slope x1.0000160  m2 const x1.31146 slope x1.0000221  m4 const x1.31147 slope x1.0000200
+U_L2 (option U, Lambda(t0) <= N + 2C'): X'=2.973716e-15  m0 const x1.31378 slope x1.0000173  m1 const x1.31377 slope x1.0000160  m2 const x1.31376 slope x1.0000221  m4 const x1.31378 slope x1.0000200
+cells_L1 (per-cell fallback, Lambda(t0) <= max(hi_max, N) + 2C'): X'=2.502966e-15  m0 const x1.56087 slope x1.0000173  m1 const x1.56086 slope x1.0000160  m2 const x1.56085 slope x1.0000221  m4 const x1.56087 slope x1.0000200
+slope X_s = Phi* LF/N + F0 = 2.149036968417416e-21 (stored unc X_slope 2.149036968280821e-21)

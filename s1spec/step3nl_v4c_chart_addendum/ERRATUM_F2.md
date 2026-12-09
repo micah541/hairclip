@@ -1,0 +1,3 @@
+# Erratum F-2 (chart lemma, core zone)
+
+`n1_chart.py:54-56` (fix13_v37chain, pinned v39) and `chart_lemma_body_v44.tex:45` apply the verifier sups `|w| <= max(far_w, S_ramp)`, `|w'| <= max(sI1, S_ramp)`, `|w''| <= sI2` on all of `x >= 10.25`, but the verifier certifies them only on `10.25 <= x <= 34.25`; on the core cells with `sigma > 32` (`x` up to 62.25) only the standing boxes `|w| <= 1/2`, `|w'| <= 0.02`, `y|w''| <= 0.6` hold. The two-zone replay (stage `step3nl_v4c_chart_addendum`, out/chart_addendum.json) gives the pinned core values `sup_add[0]`, `sup_add[1]`, `e` bit for bit (they are attained for `sigma <= 32`), so `chiC0`, `chiC1`, `eC` and every downstream number are unchanged [certified].
