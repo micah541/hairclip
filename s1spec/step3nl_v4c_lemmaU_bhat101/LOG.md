@@ -1,0 +1,9 @@
+- 2026-12-08 16:31:00 Stage dir created; gate tools copied (sha256 in out/gate_tools_source.sha256); run_gate.py -> gate_core.py (argparse fixed to defaults, output section removed).
+- 2026-12-08 16:35:38 retune.py written (Lean-form EhVec/C0of/C1of port, closure via gate literal_inputs, F-2, O-1, literal table). First run.
+- 2026-12-08 16:43:31 try2 (dev harness): delta=1e-2 failed only on K6 intermediate Lean bounds oh0 9.797e-10 / k1 1.8565e-9 (internal literals, not closures); now re-chosen at 8 digits. Lean b3bc_strict_crude (0.51, unused) fails via ell>=1/3 route: informational.
+- 2026-12-08 16:44:25 try3 result: delta=1e-2 closes (K2 1.010065); F-2 option (b) valid (lowered BhFine also fixes L23). Literal formatting fixed (e-notation below 1e-2, witnesses 22-digit e-notation). Dev harness stopped; starting official double run.
+- 2026-12-08 16:44:32 run1 start
+- 2026-12-08 16:48:06 run1 done: chosen 1e-2 K2 1.010065311503031 ['c16867o100_185', 0] F2 b gate counts {'PASS': 264, 'CANNOT-RECOMPUTE': 2, 'FAIL': 6, 'FAIL-KNOWN': 1} wall 213.83 s, maxrss 95220 KB rc=0 
+- 2026-12-08 16:48:06 run2 start
+- 2026-12-08 16:51:35 run2 done: chosen 1e-2 K2 1.010065311503031 ['c16867o100_185', 0] F2 b gate counts {'PASS': 264, 'CANNOT-RECOMPUTE': 2, 'FAIL': 6, 'FAIL-KNOWN': 1} wall 209.94 s, maxrss 95184 KB rc=0 
+- 2026-12-08 16:53:03 run1/run2 byte-identical (out/SHA256SUMS). RETUNE_REPORT.md written. delta=1e-2, K2 1.0100653, 23 literal quantities / 81 code occurrences, F-2 option (b). Nothing committed; no pinned file touched.

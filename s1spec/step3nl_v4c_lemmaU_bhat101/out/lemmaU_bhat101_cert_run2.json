@@ -1,0 +1,1631 @@
+{
+ "args": {
+  "argv": [
+   "retune.py"
+  ],
+  "env": {
+   "PYTHONDONTWRITEBYTECODE": null,
+   "PYTHONHASHSEED": "0"
+  },
+  "flint": "0.9.0",
+  "inputs": {
+   "/home/claude/s1spec/step3nl_v4c/runs/P/modsups_fin13v4c/final_alpha_points_5e-8.json": {
+    "pin": "manifest_v39",
+    "sha256": "88d568f336dc6f251ea3a664d710d425307cee9ba514067febeece5cf92b60d9"
+   },
+   "/home/claude/s1spec/writeup/lemmaO_v32/lemmaO_v32_consts.json": {
+    "pin": "manifest_v39",
+    "sha256": "c64ae6b534f69aac8fd028d5494a39579a9b7b506b714bc52742fe45dc327f9c"
+   },
+   "/home/claude/s1spec/writeup/lemmaO_v32/lemmaR_consts.json": {
+    "pin": "manifest_v39",
+    "sha256": "56b67482b972e8ff9d83565d2d4586c5cef230a6c22d4f4f237713e3329a4820"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/base_ibp/rigor/tables_exact.pkl": {
+    "pin": "manifest_v39",
+    "sha256": "861e3ac8b0bab6edec62221b299e3f80d543a8263fc83baa7fe6804c30e0ce17"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json": {
+    "pin": "manifest_v39",
+    "sha256": "c48791b2eb78ff7bd7d87944651d726f41029f91cb629a945e97e6fafa967b42"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/U_cert_v36_pass2.json": {
+    "pin": "manifest_v39",
+    "sha256": "645b3a80ac2fc0427dbd78faa9ee963366d12d7d5752ea45f0ea488495171517"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u1_ghat.json": {
+    "pin": "manifest_v39",
+    "sha256": "6f9790f82927e7cd5160443c863e6cfbe834e7b857b949988c1d1ac18545cd4f"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u2_K.json": {
+    "pin": "manifest_v39",
+    "sha256": "d559a3e48bb1e2360053ae2243213e48f09b46ee719116a8f67b7fe5d5e27d8e"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u34_primary.json": {
+    "pin": "manifest_v39",
+    "sha256": "a97046dc9eba82140aeb4cd4e33ceffcd10057671e241eeb006f9282158bc98f"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t5_zone3/out/ramp_U.json": {
+    "pin": "manifest_v39",
+    "sha256": "55317ce5a31e8e3c3b3c4b86e85ef9569bb6d5e99190b68b0f21e4cba1a0c0de"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t5_zone3/out/zone3_interface.json": {
+    "pin": "manifest_v39",
+    "sha256": "9fcafb6bcbe8da9770218ba319e70f89ee92b66f3ac1b58011abc45b3d1ea600"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix27_texts_v44/lemmaU_v44.tex": {
+    "pin": "UNPINNED",
+    "sha256": "5535e826f3bd31f60c62300879056af9f04d34bacd46b3aae54adbcf647216fe"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/t4_cert/out/u1_ghat.json": {
+    "pin": "UNPINNED",
+    "sha256": "5a06d24cae8591f508f9f7499c7d2b4355e06cd5b9d8d2419a9a0108c5638466"
+   },
+   "/mnt/c/Users/micahw/hairclip/MANIFEST.tsv": {
+    "pin": "UNPINNED",
+    "sha256": "569452613adaacdb99aa1ef01266f0294a39a4c86b163f72add47dbad5204346"
+   },
+   "/mnt/c/Users/micahw/hairclip/certificates/cert5_lemmaU/lemmaU_cert.json": {
+    "pin": "git HEAD fa9efc4c2742 blob 4727f90d263c (clean); not in MANIFEST.tsv",
+    "sha256": "4e946d6dea34352ed3e6ac6e7bd725abfbec6844e5fd9214e0d31ff42342c6d5"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/BSMembers.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob edebc0334f74 (clean); MANIFEST.tsv match",
+    "sha256": "b8a11f5f871de5fb077c43bcafa7f4a3d0bace201c5a2ecd2cd4c76bc3ab094e"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/Defs2Far.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob 678d4592e20e (clean); MANIFEST.tsv match",
+    "sha256": "089619c554baefb7418097b015ebd2285a69719032433bb38fc8d24ade6b1103"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/Glue/InitGapInst.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob d42dd7b239d2 (clean); not in MANIFEST.tsv",
+    "sha256": "31f1f1db2fde2891454fb34186c0154b0a1953748e5c6e3a55c02c48ac8281d9"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/H6/Closure.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob e304679ce1a8 (clean); MANIFEST.tsv match",
+    "sha256": "89c06bdc58936846c42e7114301ff6217dc14c216ee07592564d772b7b9d039a"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/H6/Defs.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob c2d6eb2019d5 (clean); MANIFEST.tsv match",
+    "sha256": "96cc144ed332cf59b41f81e385d07ddc2fd4c5c21bddd3a0928c19c422a6c231"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/H6/EndFace.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob 253e2b9ff38e (clean); not in MANIFEST.tsv",
+    "sha256": "a15a46e8797c2c45ea124f6c3d94111f678765e8fcc05df85f65f2f66ce5b2fa"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/H6/Numbers.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob 9c1cd833e81a (clean); MANIFEST.tsv match",
+    "sha256": "5a694c7794999995a0305adb381e31767e484301ba2524df353af51b5ea0c1da"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/HandOff.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob e0137f5712de (clean); MANIFEST.tsv match",
+    "sha256": "0d6baefaf529edbae8ccd4344a50a116df827215e16bd928670d90d70a7abe51"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/K6/LemmaD.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob fc54b5051d39 (clean); MANIFEST.tsv match",
+    "sha256": "03b49ec4042eb2f7239e05ff43c8ee2fdd5ea6a499f7fa2d431e46bbd3a438fa"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/K6/NumericsK6.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob bfd2c2ab3779 (clean); MANIFEST.tsv differs (file newer than manifest)",
+    "sha256": "6907796ed907b876aba7a8b7e547b24f027ab5bb8aa251ed791a55489a6adbeb"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/LemmaU/B3bcStrict.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob 705220983e8f (clean); not in MANIFEST.tsv",
+    "sha256": "1d3baf3bf1e1a2dd30131236223c35d40d95712921d35879aaf2eab10f96d131"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/LemmaU/Closure.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob 90b259d7af91 (clean); not in MANIFEST.tsv",
+    "sha256": "425c84b1ceeaabbb32d713cca341cd7d1b8c9b063a9aeca980f839da8e6ff4f8"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/LemmaU/Spec.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob 4445b88d0c7a (clean); not in MANIFEST.tsv",
+    "sha256": "f78cde80feae52e72da128f8d8ef5c191b32374845f4c51a9f405d44b11be1c2"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/LemmaU/Weight.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob 2a561e94e7ac (clean); not in MANIFEST.tsv",
+    "sha256": "4fcbad1286684adab47bef85806945a673ec0e55c01bb4e3ace737ef56cea298"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/LemmaU/WindowSob.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob 737406273380 (clean); not in MANIFEST.tsv",
+    "sha256": "dce0db5e30d4803b11a67a05719193a696fa42eb8fecc2d6d641880e67145e43"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/SA/Consts.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob a85cf5e9cf6d (clean); MANIFEST.tsv match",
+    "sha256": "9767f67c589d1e71190dc723aef27b97ab63048e7ac1a9c4c2ca3b95464a0e09"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/SA/Defs.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob b29e9aa19bad (clean); MANIFEST.tsv match",
+    "sha256": "5af3325155955b4d19f899f9ebd3e2965b754d6a72a35b350a07c6b661e8cadd"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/SA/Statement.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob bb1833a0bd6c (clean); MANIFEST.tsv match",
+    "sha256": "3f171d410007926e0d52d0e3da73f9a92bf64f28a94d299b0e7c9d160c05a410"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/SAProof/Leaf.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob d39728b8ee43 (clean); MANIFEST.tsv match",
+    "sha256": "dd1ef0ffaf8ff5c0fcdbd7b6e54fb6653f58714eb37fe42ccdd0cece22b7690c"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/SAProof/LeafBox.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob 420322ca1cb1 (clean); MANIFEST.tsv match",
+    "sha256": "16b1df0196a460283bd978e793e5be2bfd2fcbfb2907ba9b3f9f5bd3db1075e4"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/SAProof/LeafCore.lean": {
+    "pin": "git HEAD fa9efc4c2742 blob c416c645866b (clean); MANIFEST.tsv match",
+    "sha256": "ca4a562b91f6017d2ea9bd313bdebbab90e6f0462bdac58f2c152ee20385818c"
+   }
+  },
+  "prec": 128,
+  "python": "3.14.4",
+  "repo_head": "fa9efc4c274247c27f0d05efbe509acb0cfd5a3d",
+  "stage": "/home/claude/s1spec/step3nl_v4c_lemmaU_bhat101"
+ },
+ "basis": "LU_GATE port (exact copy) + bhat101/tools/retune.py; inputs pinned (see args)",
+ "delta": "1e-2",
+ "facts": {
+  "Bhat": {
+   "0": {
+    "arb": "[4.9221700000000000000e-6 +/- 3e-30]",
+    "bound": "up",
+    "dir": "up",
+    "label": "definition (literal = value)",
+    "literal": "4.92217e-6",
+    "lower": 4.92217e-06,
+    "room": 0.9999999999999999,
+    "upper": 4.9221700000000005e-06
+   },
+   "1": {
+    "arb": "[0.00056499800000000000000 +/- 3e-28]",
+    "bound": "up",
+    "dir": "up",
+    "label": "definition (literal = value)",
+    "literal": "5.64998e-4",
+    "lower": 0.0005649979999999999,
+    "room": 0.9999999999999999,
+    "upper": 0.000564998
+   },
+   "2": {
+    "arb": "[0.37078700000000000000 +/- 3e-25]",
+    "bound": "up",
+    "dir": "up",
+    "label": "definition (literal = value)",
+    "literal": "0.370787",
+    "lower": 0.370787,
+    "room": 0.9999999999999999,
+    "upper": 0.37078700000000003
+   }
+  },
+  "Bhat_cert": {
+   "0": {
+    "arb": "[4.8734303194799180000e-6 +/- 3e-30]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "4.92217e-6",
+    "lower": 4.873430319479917e-06,
+    "room": 1.0100011033963614,
+    "upper": 4.873430319479918e-06
+   },
+   "1": {
+    "arb": "[0.00055940347319932340000 +/- 3e-28]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "5.64998e-4",
+    "lower": 0.0005594034731993234,
+    "room": 1.0100008796310835,
+    "upper": 0.0005594034731993235
+   },
+   "2": {
+    "arb": "[0.36711511632296523000 +/- 3e-25]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "0.370787",
+    "lower": 0.36711511632296523,
+    "room": 1.0100019953245523,
+    "upper": 0.3671151163229653
+   }
+  },
+  "C0": {
+   "0": {
+    "arb": "[1.1327431394571050e-6 +/- 3.45e-23]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "1.1328e-6",
+    "lower": 1.1327431394571048e-06,
+    "room": 1.0000501972079232,
+    "upper": 1.1327431394571052e-06
+   },
+   "1": {
+    "arb": "[0.00016625127219524607 +/- 1.86e-21]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "1.6626e-4",
+    "lower": 0.00016625127219524604,
+    "room": 1.0000524976719796,
+    "upper": 0.0001662512721952461
+   }
+  },
+  "C1": {
+   "0": {
+    "arb": "[1.5225966719694754e-9 +/- 2.31e-26]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "1.5226e-9",
+    "lower": 1.5225966719694752e-09,
+    "room": 1.000002185759752,
+    "upper": 1.5225966719694756e-09
+   },
+   "1": {
+    "arb": "[5.5269369445398709e-8 +/- 3.43e-25]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "5.52694e-8",
+    "lower": 5.526936944539871e-08,
+    "room": 1.0000005528306473,
+    "upper": 5.5269369445398715e-08
+   }
+  },
+  "Ehat": {
+   "0": {
+    "arb": "[1.2003047417919826e-6 +/- 1.38e-23]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "1.2004e-6",
+    "lower": 1.2003047417919825e-06,
+    "room": 1.0000793616859958,
+    "upper": 1.2003047417919827e-06
+   },
+   "1": {
+    "arb": "[0.000104413123353029630 +/- 1.55e-22]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "1.0442e-4",
+    "lower": 0.00010441312335302962,
+    "room": 1.000065859987227,
+    "upper": 0.00010441312335302963
+   },
+   "2": {
+    "arb": "[0.0567903784170841410 +/- 5.39e-20]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "0.0567904",
+    "lower": 0.05679037841708414,
+    "room": 1.0000003800452903,
+    "upper": 0.05679037841708415
+   }
+  },
+  "Ehat_numU": {
+   "0": {
+    "arb": "[1.2003047417919826e-6 +/- 1.38e-23]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "0.00000120031",
+    "lower": 1.2003047417919825e-06,
+    "room": 1.000004380727522,
+    "upper": 1.2003047417919827e-06
+   },
+   "1": {
+    "arb": "[0.000104413123353029630 +/- 1.55e-22]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "0.000104414",
+    "lower": 0.00010441312335302962,
+    "room": 1.0000083959462394,
+    "upper": 0.00010441312335302963
+   },
+   "2": {
+    "arb": "[0.0567903784170841410 +/- 5.39e-20]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "0.0567904",
+    "lower": 0.05679037841708414,
+    "room": 1.0000003800452903,
+    "upper": 0.05679037841708415
+   }
+  },
+  "H6_at_BhFine": {
+   "K2u": {
+    "arb": "[0.0469481511705843 +/- 2.47e-17]",
+    "upper": 0.046948151170584325
+   },
+   "K3": {
+    "arb": "[0.0541190741007989 +/- 2.93e-17]",
+    "upper": 0.05411907410079887
+   },
+   "coneK2": {
+    "arb": "[0.0476755423593558 +/- 4.50e-17]",
+    "upper": 0.04767554235935576
+   },
+   "slope": {
+    "arb": "[0.101501281185113 +/- 4.40e-16]",
+    "upper": 0.10150128118511345
+   }
+  },
+  "K2_min_slack": {
+   "arb": "[1.0100653115030311265 +/- 4.24e-20]",
+   "bound": "down",
+   "dir": "down",
+   "label": "cert",
+   "literal": "1",
+   "lower": 1.010065311503031,
+   "room": 1.010065311503031,
+   "upper": 1.0100653115030311
+  },
+  "N2sup": {
+   "0": {
+    "arb": "[0.071470642948610722061 +/- 4.59e-22]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "0.071470642948610723",
+    "lower": 0.07147064294861072,
+    "room": 1.0,
+    "upper": 0.07147064294861073
+   },
+   "1": {
+    "arb": "[0.33013997192884239976 +/- 1.20e-23]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "0.3301399719288424",
+    "lower": 0.33013997192884237,
+    "room": 1.0,
+    "upper": 0.3301399719288424
+   },
+   "2": {
+    "arb": "[5.0625469789651516955 +/- 2.07e-20]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "5.0625469789651517",
+    "lower": 5.062546978965151,
+    "room": 1.0,
+    "upper": 5.062546978965152
+   }
+  },
+  "S1_2Bhat": {
+   "arb": "[0.28735040340377723447 +/- 4.07e-21]",
+   "bound": "up",
+   "dir": "up",
+   "label": "cert",
+   "literal": "0.287351",
+   "lower": 0.2873504034037772,
+   "room": 1.0000020761976167,
+   "upper": 0.28735040340377727
+  },
+  "leaf_witness": {
+   "0": {
+    "arb": "[1.2003047417919826e-6 +/- 1.38e-23]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "1.200304741791982613664e-6",
+    "lower": 1.2003047417919825e-06,
+    "room": 0.9999999999999999,
+    "upper": 1.2003047417919827e-06
+   },
+   "1": {
+    "arb": "[0.000104413123353029630 +/- 1.55e-22]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "1.044131233530296298465e-4",
+    "lower": 0.00010441312335302962,
+    "room": 0.9999999999999999,
+    "upper": 0.00010441312335302963
+   },
+   "2": {
+    "arb": "[0.0567903784170841410 +/- 5.39e-20]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "5.679037841708414094632e-2",
+    "lower": 0.05679037841708414,
+    "room": 0.9999999999999999,
+    "upper": 0.05679037841708415
+   }
+  },
+  "ufine": {
+   "0": {
+    "arb": "[4.8716452883806515617e-6 +/- 3.35e-26]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "4.87165e-6",
+    "lower": 4.8716452883806516e-06,
+    "room": 1.0000009671515615,
+    "upper": 4.8716452883806516e-06
+   },
+   "1": {
+    "arb": "[0.00026261304598309062738 +/- 2.09e-25]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "2.62614e-4",
+    "lower": 0.00026261304598309063,
+    "room": 1.0000036327856667,
+    "upper": 0.00026261304598309063
+   },
+   "2": {
+    "arb": "[0.025819965621368158593 +/- 4.37e-22]",
+    "bound": "up",
+    "dir": "up",
+    "label": "cert",
+    "literal": "0.02582",
+    "lower": 0.02581996562136816,
+    "room": 1.0000013314747334,
+    "upper": 0.02581996562136816
+   }
+  }
+ },
+ "numU_literals": {
+  "changed": {
+   "BhFine_0": [
+    null,
+    "4.87165e-6"
+   ],
+   "BhFine_1": [
+    null,
+    "2.62614e-4"
+   ],
+   "BhFine_2": [
+    null,
+    "0.02582"
+   ],
+   "Bhat_0": [
+    null,
+    "4.92217e-6"
+   ],
+   "Bhat_1": [
+    null,
+    "5.64998e-4"
+   ],
+   "Bhat_2": [
+    null,
+    "0.370787"
+   ],
+   "C1_0": [
+    "1.52256E-9",
+    "1.5226e-9"
+   ],
+   "C1_1": [
+    "5.52574e-8",
+    "5.52694e-8"
+   ],
+   "EA_2": [
+    "0.0567884",
+    "0.0567904"
+   ],
+   "S1_2Bhat": [
+    null,
+    "0.287351"
+   ],
+   "lemmaN_N2_0": [
+    null,
+    "0.071471"
+   ],
+   "lemmaN_N2_1": [
+    null,
+    "0.33014"
+   ],
+   "lemmaN_N2_2": [
+    null,
+    "5.06255"
+   ]
+  },
+  "note": "cert5 numU_literals.values with the re-tuned entries replaced (changed: see changed); others are cert5's, gate-checked",
+  "values": {
+   "BhFine_0": "4.87165e-6",
+   "BhFine_1": "2.62614e-4",
+   "BhFine_2": "0.02582",
+   "Bhat_0": "4.92217e-6",
+   "Bhat_1": "5.64998e-4",
+   "Bhat_2": "0.370787",
+   "C0_0": "0.00000113275",
+   "C0_1": "0.000166252",
+   "C1_0": "1.5226e-9",
+   "C1_1": "5.52694e-8",
+   "CA_D": "2.24125",
+   "D28phi28": "1.58762",
+   "Delta_in_0": "2.26704e-12",
+   "Delta_in_1": "2.37995e-12",
+   "Delta_in_2": "2.49849E-12",
+   "EA_0": "0.00000120031",
+   "EA_1": "0.000104414",
+   "EA_2": "0.0567904",
+   "Ghat_00": "51322.6",
+   "Ghat_10": "4.93794",
+   "Ghat_11": "33962.9",
+   "Ghat_20": "27.9831",
+   "Ghat_21": "458.526",
+   "Ghat_22": "348342",
+   "K_00": "8034.21",
+   "K_01": "724.882",
+   "K_10": "0.0815181",
+   "K_11": "6336.94",
+   "K_12": "545.582",
+   "K_13": "0.586998",
+   "K_20": "0.871852",
+   "K_21": "528.619",
+   "K_22": "23426.0",
+   "K_23": "555.618",
+   "L_max": "3.43119",
+   "Phi_0_yc100": "2.49201e-9",
+   "Phi_0_yc110": "2.15220e-9",
+   "Phi_0_yc120": "1.88633E-9",
+   "Phi_0_yc130": "1.67365E-9",
+   "Phi_0_yc140": "1.50031e-9",
+   "Phi_0_yc150": "1.35679E-9",
+   "Phi_0_yc159": "1.24746e-9",
+   "Phi_0_yc16867o100": "1.14664e-9",
+   "Phi_0_yc185": "1.00666e-9",
+   "Phi_0_yc200": "9.03378E-10",
+   "Phi_0_yc220": "7.92936e-10",
+   "Phi_0_yc56": "6.37292E-9",
+   "Phi_0_yc60": "5.67613E-9",
+   "Phi_0_yc64": "5.09831E-9",
+   "Phi_0_yc70": "4.3991E-9",
+   "Phi_0_yc76": "3.84842e-9",
+   "Phi_0_yc84": "3.27745e-9",
+   "Phi_0_yc92": "2.83824e-9",
+   "Phi_1_yc100": "4.93256e-9",
+   "Phi_1_yc110": "4.16918e-9",
+   "Phi_1_yc120": "3.58116E-9",
+   "Phi_1_yc130": "3.11776e-9",
+   "Phi_1_yc140": "2.74549e-9",
+   "Phi_1_yc150": "2.44147e-9",
+   "Phi_1_yc159": "2.21283E-9",
+   "Phi_1_yc16867o100": "2.0045E-9",
+   "Phi_1_yc185": "1.71975e-9",
+   "Phi_1_yc200": "1.51352E-9",
+   "Phi_1_yc220": "1.29719E-9",
+   "Phi_1_yc56": "1.41553e-8",
+   "Phi_1_yc60": "1.24555E-8",
+   "Phi_1_yc64": "1.10567e-8",
+   "Phi_1_yc70": "9.37981e-9",
+   "Phi_1_yc76": "8.07375e-9",
+   "Phi_1_yc84": "6.73628e-9",
+   "Phi_1_yc92": "5.72169e-9",
+   "Phi_2_yc100": "1.25178e-8",
+   "Phi_2_yc110": "1.0438E-8",
+   "Phi_2_yc120": "8.84866e-9",
+   "Phi_2_yc130": "7.60605e-9",
+   "Phi_2_yc140": "6.6155E-9",
+   "Phi_2_yc150": "5.81268E-9",
+   "Phi_2_yc159": "5.21319E-9",
+   "Phi_2_yc16867o100": "4.67069e-9",
+   "Phi_2_yc185": "3.93603E-9",
+   "Phi_2_yc200": "3.40982e-9",
+   "Phi_2_yc220": "2.86438E-9",
+   "Phi_2_yc56": "3.83429E-8",
+   "Phi_2_yc60": "3.35255e-8",
+   "Phi_2_yc64": "2.95753e-8",
+   "Phi_2_yc70": "2.48599E-8",
+   "Phi_2_yc76": "2.12061E-8",
+   "Phi_2_yc84": "1.74863e-8",
+   "Phi_2_yc92": "1.46835E-8",
+   "R_ratio": "10.7868",
+   "S1_2Bhat": "0.287351",
+   "c223": "7.32832",
+   "c2_c100_110": "0.661099",
+   "c2_c110_120": "0.499698",
+   "c2_c120_130": "0.378272",
+   "c2_c130_140": "0.288286",
+   "c2_c140_150": "0.221814",
+   "c2_c150_159": "0.172525",
+   "c2_c159_16867o100": "0.138925",
+   "c2_c16867o100_185": "0.111181",
+   "c2_c185_200": "0.0780425",
+   "c2_c200_220": "0.0576826",
+   "c2_c220_253": "0.0397281",
+   "c2_c56_60": "1.6853",
+   "c2_c60_64": "1.61875",
+   "c2_c64_70": "1.534",
+   "c2_c70_76": "1.38519",
+   "c2_c76_84": "1.22472",
+   "c2_c84_92": "1.01384",
+   "c2_c92_100": "0.823195",
+   "c33": "108.020",
+   "c3_c100_110": "20.9667",
+   "c3_c110_120": "22.0634",
+   "c3_c120_130": "22.8669",
+   "c3_c130_140": "23.3974",
+   "c3_c140_150": "23.7551",
+   "c3_c150_159": "23.8797",
+   "c3_c159_16867o100": "23.9315",
+   "c3_c16867o100_185": "23.981",
+   "c3_c185_200": "23.4029",
+   "c3_c200_220": "22.7371",
+   "c3_c220_253": "21.8525",
+   "c3_c56_60": "11.4674",
+   "c3_c60_64": "12.4184",
+   "c3_c64_70": "13.8321",
+   "c3_c70_76": "15.1614",
+   "c3_c76_84": "16.8138",
+   "c3_c84_92": "18.2366",
+   "c3_c92_100": "19.5119",
+   "deltaU_0": "5.67488E-13",
+   "deltaU_1": "5.95752E-13",
+   "deltaU_2": "6.25423e-13",
+   "footw_0": "0",
+   "footw_1": "2.63605",
+   "footw_2": "2663.3",
+   "int_W_em2s": "1.27103",
+   "lemmaN_N2_0": "0.071471",
+   "lemmaN_N2_1": "0.33014",
+   "lemmaN_N2_2": "5.06255",
+   "outer_0": "4.4992E-8",
+   "outer_1": "0.00000680096",
+   "outer_2": "0.0114811",
+   "qD": "0.0185085",
+   "sweep_S_X_yc100": "0.509646",
+   "sweep_S_X_yc110": "0.377822",
+   "sweep_S_X_yc120": "0.281973",
+   "sweep_S_X_yc130": "0.212682",
+   "sweep_S_X_yc140": "0.162411",
+   "sweep_S_X_yc150": "0.125623",
+   "sweep_S_X_yc159": "0.100777",
+   "sweep_S_X_yc16867o100": "0.0804019",
+   "sweep_S_X_yc185": "0.0562306",
+   "sweep_S_X_yc200": "0.0414677",
+   "sweep_S_X_yc220": "0.0285038",
+   "sweep_S_X_yc56": "1.52385",
+   "sweep_S_X_yc60": "1.43786",
+   "sweep_S_X_yc64": "1.33886",
+   "sweep_S_X_yc70": "1.17832",
+   "sweep_S_X_yc76": "1.01677",
+   "sweep_S_X_yc84": "0.817443",
+   "sweep_S_X_yc92": "0.647516",
+   "sweep_Sigma_E_yc100": "0.0367419",
+   "sweep_Sigma_E_yc110": "0.0261782",
+   "sweep_Sigma_E_yc120": "0.0190171",
+   "sweep_Sigma_E_yc130": "0.0140781",
+   "sweep_Sigma_E_yc140": "0.0106097",
+   "sweep_Sigma_E_yc150": "0.00812915",
+   "sweep_Sigma_E_yc159": "0.00648043",
+   "sweep_Sigma_E_yc16867o100": "0.00514389",
+   "sweep_Sigma_E_yc185": "0.00357594",
+   "sweep_Sigma_E_yc200": "0.00262753",
+   "sweep_Sigma_E_yc220": "0.00180038",
+   "sweep_Sigma_E_yc56": "0.306218",
+   "sweep_Sigma_E_yc60": "0.238447",
+   "sweep_Sigma_E_yc64": "0.188099",
+   "sweep_Sigma_E_yc70": "0.134922",
+   "sweep_Sigma_E_yc76": "0.0993825",
+   "sweep_Sigma_E_yc84": "0.068667",
+   "sweep_Sigma_E_yc92": "0.0493469",
+   "sweep_Sigma_X_yc100": "0.585695",
+   "sweep_Sigma_X_yc110": "0.417402",
+   "sweep_Sigma_X_yc120": "0.303220",
+   "sweep_Sigma_X_yc130": "0.22447",
+   "sweep_Sigma_X_yc140": "0.169167",
+   "sweep_Sigma_X_yc150": "0.129617",
+   "sweep_Sigma_X_yc159": "0.103329",
+   "sweep_Sigma_X_yc16867o100": "0.0820174",
+   "sweep_Sigma_X_yc185": "0.0570171",
+   "sweep_Sigma_X_yc200": "0.0418951",
+   "sweep_Sigma_X_yc220": "0.0287063",
+   "sweep_Sigma_X_yc56": "2.99256",
+   "sweep_Sigma_X_yc60": "2.58330",
+   "sweep_Sigma_X_yc64": "2.22448",
+   "sweep_Sigma_X_yc70": "1.7726",
+   "sweep_Sigma_X_yc76": "1.41127",
+   "sweep_Sigma_X_yc84": "1.04424",
+   "sweep_Sigma_X_yc92": "0.778151",
+   "sweep_Sigma_in_yc100": "0.761728",
+   "sweep_Sigma_in_yc110": "0.531684",
+   "sweep_Sigma_in_yc120": "0.380771",
+   "sweep_Sigma_in_yc130": "0.279100",
+   "sweep_Sigma_in_yc140": "0.208872",
+   "sweep_Sigma_in_yc150": "0.159238",
+   "sweep_Sigma_in_yc159": "0.126519",
+   "sweep_Sigma_in_yc16867o100": "0.100153",
+   "sweep_Sigma_in_yc185": "0.0694022",
+   "sweep_Sigma_in_yc200": "0.0508969",
+   "sweep_Sigma_in_yc220": "0.0348155",
+   "sweep_Sigma_in_yc56": "5.06601",
+   "sweep_Sigma_in_yc60": "4.20060",
+   "sweep_Sigma_in_yc64": "3.48637",
+   "sweep_Sigma_in_yc70": "2.64677",
+   "sweep_Sigma_in_yc76": "2.02382",
+   "sweep_Sigma_in_yc84": "1.43512",
+   "sweep_Sigma_in_yc92": "1.03602",
+   "sweep_Sigma_rs2_yc100": "0.000609985",
+   "sweep_Sigma_rs2_yc110": "0.000424259",
+   "sweep_Sigma_rs2_yc120": "0.000303118",
+   "sweep_Sigma_rs2_yc130": "0.000221823",
+   "sweep_Sigma_rs2_yc140": "0.000165821",
+   "sweep_Sigma_rs2_yc150": "0.000126316",
+   "sweep_Sigma_rs2_yc159": "0.000100308",
+   "sweep_Sigma_rs2_yc16867o100": "0.0000793703",
+   "sweep_Sigma_rs2_yc185": "0.0000549736",
+   "sweep_Sigma_rs2_yc200": "4.03033e-5",
+   "sweep_Sigma_rs2_yc220": "0.0000275619",
+   "sweep_Sigma_rs2_yc56": "0.00428761",
+   "sweep_Sigma_rs2_yc60": "0.00352091",
+   "sweep_Sigma_rs2_yc64": "0.00289757",
+   "sweep_Sigma_rs2_yc70": "0.00217661",
+   "sweep_Sigma_rs2_yc76": "0.00165052",
+   "sweep_Sigma_rs2_yc84": "0.00116076",
+   "sweep_Sigma_rs2_yc92": "0.000833070"
+  }
+ },
+ "rows": [
+  {
+   "dir": "up",
+   "enclosure": "[4.87343031947992e-6 +/- 2.01e-21]",
+   "id": "B.0",
+   "literal": "4.92217e-6",
+   "lower": 4.873430319479917e-06,
+   "note": "",
+   "room": 1.0100011033963614,
+   "status": "PASS",
+   "upper": 4.873430319479918e-06,
+   "what": "producer: certified Bhat_0 (U_cert) <= Bhat_new_0"
+  },
+  {
+   "dir": "lo",
+   "enclosure": "[0.0100011033963616 +/- 4.22e-17]",
+   "id": "B.ratio.0",
+   "literal": "1e-2",
+   "lower": 0.010001103396361557,
+   "note": "",
+   "room": 1.0001103396361557,
+   "status": "PASS",
+   "upper": 0.010001103396361559,
+   "what": "Bhat_new/Bhat_cert - 1 >= delta (actual relative raise)"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.000559403473199323 +/- 4.01e-19]",
+   "id": "B.1",
+   "literal": "5.64998e-4",
+   "lower": 0.0005594034731993234,
+   "note": "",
+   "room": 1.0100008796310835,
+   "status": "PASS",
+   "upper": 0.0005594034731993235,
+   "what": "producer: certified Bhat_1 (U_cert) <= Bhat_new_1"
+  },
+  {
+   "dir": "lo",
+   "enclosure": "[0.0100008796310837 +/- 1.82e-17]",
+   "id": "B.ratio.1",
+   "literal": "1e-2",
+   "lower": 0.010000879631083717,
+   "note": "",
+   "room": 1.0000879631083717,
+   "status": "PASS",
+   "upper": 0.010000879631083719,
+   "what": "Bhat_new/Bhat_cert - 1 >= delta (actual relative raise)"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.367115116322965 +/- 2.31e-16]",
+   "id": "B.2",
+   "literal": "0.370787",
+   "lower": 0.36711511632296523,
+   "note": "",
+   "room": 1.0100019953245523,
+   "status": "PASS",
+   "upper": 0.3671151163229653,
+   "what": "producer: certified Bhat_2 (U_cert) <= Bhat_new_2"
+  },
+  {
+   "dir": "lo",
+   "enclosure": "[0.0100019953245523 +/- 5.41e-18]",
+   "id": "B.ratio.2",
+   "literal": "1e-2",
+   "lower": 0.010001995324552294,
+   "note": "",
+   "room": 1.0001995324552293,
+   "status": "PASS",
+   "upper": 0.010001995324552296,
+   "what": "Bhat_new/Bhat_cert - 1 >= delta (actual relative raise)"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0714706429486107 +/- 2.21e-17]",
+   "id": "N.0",
+   "literal": "0.071470642948610723",
+   "lower": 0.07147064294861072,
+   "note": "",
+   "room": 1.0,
+   "status": "PASS",
+   "upper": 0.07147064294861073,
+   "what": "Lemma N: Nbar^2_0 (beta = 2, Bhat_new, n_III = max(own, chain)) <= N2sup_new"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0714706429486107 +/- 2.31e-17]",
+   "id": "N.4ref.0",
+   "literal": "0.4",
+   "lower": 0.07147064294861072,
+   "note": "",
+   "room": 5.596703534451349,
+   "status": "PASS",
+   "upper": 0.07147064294861073,
+   "what": "Lemma N margin: N2sup_new_0 <= 4 N2ref_0 (SA leaf item 3)"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.330139971928842 +/- 4.00e-16]",
+   "id": "N.1",
+   "literal": "0.3301399719288424",
+   "lower": 0.33013997192884237,
+   "note": "",
+   "room": 1.0,
+   "status": "PASS",
+   "upper": 0.3301399719288424,
+   "what": "Lemma N: Nbar^2_1 (beta = 2, Bhat_new, n_III = max(own, chain)) <= N2sup_new"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.330139971928842 +/- 4.01e-16]",
+   "id": "N.4ref.1",
+   "literal": "0.8",
+   "lower": 0.33013997192884237,
+   "note": "",
+   "room": 2.423214599934691,
+   "status": "PASS",
+   "upper": 0.3301399719288424,
+   "what": "Lemma N margin: N2sup_new_1 <= 4 N2ref_1 (SA leaf item 3)"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[5.06254697896515 +/- 1.70e-15]",
+   "id": "N.2",
+   "literal": "5.0625469789651517",
+   "lower": 5.062546978965151,
+   "note": "",
+   "room": 1.0,
+   "status": "PASS",
+   "upper": 5.062546978965152,
+   "what": "Lemma N: Nbar^2_2 (beta = 2, Bhat_new, n_III = max(own, chain)) <= N2sup_new"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[5.06254697896515 +/- 1.71e-15]",
+   "id": "N.4ref.2",
+   "literal": "20",
+   "lower": 5.062546978965151,
+   "note": "",
+   "room": 3.950580623369988,
+   "status": "PASS",
+   "upper": 5.062546978965152,
+   "what": "Lemma N margin: N2sup_new_2 <= 4 N2ref_2 (SA leaf item 3)"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.20030474179198e-6 +/- 2.62e-21]",
+   "id": "K1.0",
+   "literal": "1.2004e-6",
+   "lower": 1.2003047417919825e-06,
+   "note": "",
+   "room": 1.0000793616859958,
+   "status": "PASS",
+   "upper": 1.2003047417919827e-06,
+   "what": "(K1) Ehat_0 >= A_0(2) at N2sup_new (max of Lean EhVec form and gate (R-sup) form) vs Lean Ehdisp"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.20030474179198e-6 +/- 2.62e-21]",
+   "id": "K1n.0",
+   "literal": "0.00000120031",
+   "lower": 1.2003047417919825e-06,
+   "note": "",
+   "room": 1.000004380727522,
+   "status": "PASS",
+   "upper": 1.2003047417919827e-06,
+   "what": "(K1) same vs NumU EA_0"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.000104413123353030 +/- 3.71e-19]",
+   "id": "K1.1",
+   "literal": "1.0442e-4",
+   "lower": 0.00010441312335302962,
+   "note": "",
+   "room": 1.000065859987227,
+   "status": "PASS",
+   "upper": 0.00010441312335302963,
+   "what": "(K1) Ehat_1 >= A_1(2) at N2sup_new (max of Lean EhVec form and gate (R-sup) form) vs Lean Ehdisp"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.000104413123353030 +/- 3.71e-19]",
+   "id": "K1n.1",
+   "literal": "0.000104414",
+   "lower": 0.00010441312335302962,
+   "note": "",
+   "room": 1.0000083959462394,
+   "status": "PASS",
+   "upper": 0.00010441312335302963,
+   "what": "(K1) same vs NumU EA_1"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0567903784170841 +/- 4.10e-17]",
+   "id": "K1.2",
+   "literal": "0.0567904",
+   "lower": 0.05679037841708414,
+   "note": "",
+   "room": 1.0000003800452903,
+   "status": "PASS",
+   "upper": 0.05679037841708415,
+   "what": "(K1) Ehat_2 >= A_2(2) at N2sup_new (max of Lean EhVec form and gate (R-sup) form) vs Lean Ehdisp"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0567903784170841 +/- 4.10e-17]",
+   "id": "K1n.2",
+   "literal": "0.0567904",
+   "lower": 0.05679037841708414,
+   "note": "",
+   "room": 1.0000003800452903,
+   "status": "PASS",
+   "upper": 0.05679037841708415,
+   "what": "(K1) same vs NumU EA_2"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.20030474179198e-6 +/- 2.62e-21]",
+   "id": "LW.0",
+   "literal": "1.200304741791982613664e-6",
+   "lower": 1.2003047417919825e-06,
+   "note": "",
+   "room": 1.0,
+   "status": "PASS",
+   "upper": 1.2003047417919827e-06,
+   "what": "LeafBox witness w_0 >= EhVec_0 (chain with previous witnesses)"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.000104413123353030 +/- 3.71e-19]",
+   "id": "LW.1",
+   "literal": "1.044131233530296298465e-4",
+   "lower": 0.00010441312335302962,
+   "note": "",
+   "room": 1.0,
+   "status": "PASS",
+   "upper": 0.00010441312335302963,
+   "what": "LeafBox witness w_1 >= EhVec_1 (chain with previous witnesses)"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0567903784170841 +/- 4.10e-17]",
+   "id": "LW.2",
+   "literal": "0.05679037841708414094632",
+   "lower": 0.05679037841708414,
+   "note": "",
+   "room": 1.0,
+   "status": "PASS",
+   "upper": 0.05679037841708415,
+   "what": "LeafBox witness w_2 >= EhVec_2 (chain with previous witnesses)"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.19489798174546e-6 +/- 4.27e-21]",
+   "id": "LC",
+   "literal": "1.194897981745464265709e-6",
+   "lower": 1.1948979817454641e-06,
+   "note": "",
+   "room": 1.0,
+   "status": "PASS",
+   "upper": 1.1948979817454643e-06,
+   "what": "LeafCore example: Aof N2sup 0 <= literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.13274313945711e-6 +/- 4.97e-21]",
+   "id": "C0.0",
+   "literal": "1.1328e-6",
+   "lower": 1.132743139457105e-06,
+   "note": "",
+   "room": 1.0000501972079232,
+   "status": "PASS",
+   "upper": 1.1327431394571052e-06,
+   "what": "C0_0 = (Ehat_0 + Dsrc_0)/(r a_c) (Lean leaf + gate forms) <= SA literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.52259667196948e-9 +/- 4.58e-24]",
+   "id": "C1.0",
+   "literal": "1.5226e-9",
+   "lower": 1.5225966719694754e-09,
+   "note": "",
+   "room": 1.000002185759752,
+   "status": "PASS",
+   "upper": 1.5225966719694756e-09,
+   "what": "C1_0 (Lean leaf + gate forms) <= SA literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.000166251272195246 +/- 7.19e-20]",
+   "id": "C0.1",
+   "literal": "1.6626e-4",
+   "lower": 0.00016625127219524607,
+   "note": "",
+   "room": 1.0000524976719796,
+   "status": "PASS",
+   "upper": 0.0001662512721952461,
+   "what": "C0_1 = (Ehat_1 + Dsrc_1)/(r a_c) (Lean leaf + gate forms) <= SA literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[5.52693694453987e-8 +/- 9.35e-24]",
+   "id": "C1.1",
+   "literal": "5.52694e-8",
+   "lower": 5.526936944539871e-08,
+   "note": "",
+   "room": 1.0000005528306473,
+   "status": "PASS",
+   "upper": 5.5269369445398715e-08,
+   "what": "C1_1 (Lean leaf + gate forms) <= SA literal"
+  },
+  {
+   "dir": "lo",
+   "enclosure": "[1.01006531150303 +/- 1.13e-15]",
+   "id": "K2",
+   "literal": "1",
+   "lower": 1.010065311503031,
+   "note": "at c16867o100_185 level 0",
+   "room": 1.010065311503031,
+   "status": "PASS",
+   "upper": 1.0100653115030311,
+   "what": "(K2) min Bhat_new/B_j over the late centre and 18 present cells"
+  },
+  {
+   "dir": "lo",
+   "enclosure": "[1.01006531150303 +/- 1.13e-15]",
+   "id": "K2.design",
+   "literal": "1.009",
+   "lower": 1.010065311503031,
+   "note": "",
+   "room": 1.0010558092200506,
+   "status": "PASS",
+   "upper": 1.0100653115030311,
+   "what": "(K2) min slack >= 1 + 0.9 delta (real slack gained)"
+  },
+  {
+   "dir": "lo",
+   "enclosure": "[73.0003264286851 +/- 3.31e-14]",
+   "id": "K2.babs",
+   "literal": "71",
+   "lower": 73.00032642868513,
+   "note": "",
+   "room": 1.0281736116716216,
+   "status": "PASS",
+   "upper": 73.00032642868514,
+   "what": "b-absorber factor >= 71"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.20030474159360e-6 +/- 1.05e-21]",
+   "id": "K1c.0",
+   "literal": "1.2004e-6",
+   "lower": 1.200304741593601e-06,
+   "note": "",
+   "room": 1.0000793618512849,
+   "status": "PASS",
+   "upper": 1.2003047415936012e-06,
+   "what": "(K1) closure A_side A_0(2) <= closure Ehat input"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.000104413123254472 +/- 4.72e-19]",
+   "id": "K1c.1",
+   "literal": "1.0442e-4",
+   "lower": 0.00010441312325447247,
+   "note": "",
+   "room": 1.0000658609312045,
+   "status": "PASS",
+   "upper": 0.00010441312325447248,
+   "what": "(K1) closure A_side A_1(2) <= closure Ehat input"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0567903783607096 +/- 3.76e-17]",
+   "id": "K1c.2",
+   "literal": "0.0567904",
+   "lower": 0.05679037836070963,
+   "note": "",
+   "room": 1.0000003810379676,
+   "status": "PASS",
+   "upper": 0.05679037836070964,
+   "what": "(K1) closure A_side A_2(2) <= closure Ehat input"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[4.87164528838065e-6 +/- 1.57e-21]",
+   "id": "UF.0",
+   "literal": "4.8722e-6",
+   "lower": 4.8716452883806516e-06,
+   "note": "",
+   "room": 1.000113865354826,
+   "status": "PASS",
+   "upper": 4.8716452883806516e-06,
+   "what": "U-fine max B_j over [150,159],[159,168.67] <= old Lean BhFine_0"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.000262613045983091 +/- 3.73e-19]",
+   "id": "UF.1",
+   "literal": "2.6267e-4",
+   "lower": 0.00026261304598309063,
+   "note": "",
+   "room": 1.000216874286257,
+   "status": "PASS",
+   "upper": 0.00026261304598309063,
+   "what": "U-fine max B_j over [150,159],[159,168.67] <= old Lean BhFine_1"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0258199656213682 +/- 4.15e-17]",
+   "id": "UF.2",
+   "literal": "0.025848",
+   "lower": 0.02581996562136816,
+   "note": "",
+   "room": 1.0010857635925214,
+   "status": "PASS",
+   "upper": 0.02581996562136816,
+   "what": "U-fine max B_j over [150,159],[159,168.67] <= old Lean BhFine_2"
+  },
+  {
+   "dir": "lo",
+   "enclosure": "[2.22515582406709 +/- 7.70e-16]",
+   "id": "K3.M0",
+   "literal": "1",
+   "lower": 2.2251558240670906,
+   "note": "",
+   "room": 2.2251558240670906,
+   "status": "PASS",
+   "upper": 2.225155824067091,
+   "what": "(K3) min window margin M0 over late + zone I/II cells"
+  },
+  {
+   "dir": "lo",
+   "enclosure": "[2.35435890021938 +/- 5.42e-17]",
+   "id": "K3.M1",
+   "literal": "1",
+   "lower": 2.35435890021938,
+   "note": "",
+   "room": 2.35435890021938,
+   "status": "PASS",
+   "upper": 2.3543589002193803,
+   "what": "(K3) min window margin M1 over late + zone I/II cells"
+  },
+  {
+   "dir": "lo",
+   "enclosure": "[13.0065901126832 +/- 3.36e-15]",
+   "id": "K3.M0z",
+   "literal": "1",
+   "lower": 13.006590112683202,
+   "note": "",
+   "room": 13.006590112683202,
+   "status": "PASS",
+   "upper": 13.006590112683204,
+   "what": "(K3) min window margin M0z over late + zone I/II cells"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.287350403403777 +/- 2.35e-16]",
+   "id": "M1z",
+   "literal": "0.287351",
+   "lower": 0.2873504034037772,
+   "note": "",
+   "room": 1.0000020761976167,
+   "status": "PASS",
+   "upper": 0.28735040340377727,
+   "what": "S_1(2 Bhat_new) <= cert5 literal (U21a)"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.287350403403777 +/- 2.35e-16]",
+   "id": "M1z.534",
+   "literal": "0.534",
+   "lower": 0.2873504034037772,
+   "note": "",
+   "room": 1.8583582750348089,
+   "status": "PASS",
+   "upper": 0.28735040340377727,
+   "what": "S_1(2 Bhat_new) <= M1z = 0.534 (primary item used in Ghat)"
+  },
+  {
+   "dir": "up(strict)",
+   "enclosure": "[0.00720860795492780 +/- 2.63e-19]",
+   "id": "SA4a",
+   "literal": "0.0153",
+   "lower": 0.0072086079549278,
+   "note": "",
+   "room": 2.1224624914635464,
+   "status": "PASS",
+   "upper": 0.007208607954927801,
+   "what": "S(A) leaf: S0core(Ehdisp) + dCore0 < 0.0153"
+  },
+  {
+   "dir": "up(strict)",
+   "enclosure": "[0.103717731716349 +/- 1.13e-16]",
+   "id": "SA4b",
+   "literal": "0.6",
+   "lower": 0.10371773171634888,
+   "note": "",
+   "room": 5.784931757290087,
+   "status": "PASS",
+   "upper": 0.10371773171634889,
+   "what": "S(A) leaf: S1core(Ehdisp) + dCore1 + chiC1 < 0.6"
+  },
+  {
+   "dir": "up(strict)",
+   "enclosure": "[0.0201619485186959 +/- 1.89e-17]",
+   "id": "SA4c",
+   "literal": "0.11",
+   "lower": 0.02016194851869588,
+   "note": "",
+   "room": 5.455821886361757,
+   "status": "PASS",
+   "upper": 0.020161948518695884,
+   "what": "S(A) leaf: U(60) + S0core(Ehdisp) < 0.11"
+  },
+  {
+   "dir": "up(strict)",
+   "enclosure": "[0.116947414669739 +/- 1.33e-16]",
+   "id": "SA4d",
+   "literal": "0.52",
+   "lower": 0.11694741466973886,
+   "note": "",
+   "room": 4.446442886048291,
+   "status": "PASS",
+   "upper": 0.11694741466973888,
+   "what": "S(A) leaf: p U(60) + S1core(Ehdisp) < 0.52"
+  },
+  {
+   "dir": "up(strict)",
+   "enclosure": "[0.146558004179525 +/- 1.47e-16]",
+   "id": "SA4e",
+   "literal": "0.148",
+   "lower": 0.14655800417952514,
+   "note": "",
+   "room": 1.0098390792679497,
+   "status": "PASS",
+   "upper": 0.14655800417952516,
+   "what": "S(A) leaf / Lemma A:lem:z1: S1core(2 Ehdisp) < 0.148"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.20030474179198e-6 +/- 2.62e-21]",
+   "id": "K6.Eh",
+   "literal": "1.2003047417919827e-6",
+   "lower": 1.2003047417919825e-06,
+   "note": "",
+   "room": 1.0,
+   "status": "PASS",
+   "upper": 1.2003047417919827e-06,
+   "what": "NumK6.LemmaD0.Eh_le: Ehat_0 at N2sup_new <= literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[9.79738093399661e-10 +/- 2.34e-25]",
+   "id": "K6.oh0",
+   "literal": "9.797381e-10",
+   "lower": 9.797380933996608e-10,
+   "note": "",
+   "room": 1.0000000067368404,
+   "status": "PASS",
+   "upper": 9.79738093399661e-10,
+   "what": "oh0_const: kappa_o00 N2_0 + kappa_o01 N2_1 + 1e-20 <= oh0 literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.85652366492903e-9 +/- 3.51e-24]",
+   "id": "K6.k1",
+   "literal": "1.8565237e-9",
+   "lower": 1.8565236649290335e-09,
+   "note": "",
+   "room": 1.0000000188906648,
+   "status": "PASS",
+   "upper": 1.8565236649290337e-09,
+   "what": "lemmaD0_constants: 2.9583e-12 + 1e-20 + oh0 literal + Ds0 <= k1 literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.52259678716967e-9 +/- 6.65e-25]",
+   "id": "K6.k1b",
+   "literal": "1.5226e-9",
+   "lower": 1.5225967871696693e-09,
+   "note": "",
+   "room": 1.0000021100992447,
+   "status": "PASS",
+   "upper": 1.5225967871696695e-09,
+   "what": "lemmaD0_constants k1: k1 literal/(r0 a_c) <= C1_0 SA literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.38116965821746e-6 +/- 1.21e-21]",
+   "id": "K6.k0",
+   "literal": "1.3812e-6",
+   "lower": 1.3811696582174612e-06,
+   "note": "",
+   "room": 1.0000219681791864,
+   "status": "PASS",
+   "upper": 1.3811696582174614e-06,
+   "what": "lemmaD0_constants: Eh_le literal + Dsrc_le literal <= 1.3812e-6"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.13276802361249e-6 +/- 8.3e-24]",
+   "id": "K6.k0b",
+   "literal": "1.1328e-6",
+   "lower": 1.1327680236124899e-06,
+   "note": "",
+   "room": 1.0000282285400395,
+   "status": "PASS",
+   "upper": 1.13276802361249e-06,
+   "what": "lemmaD0_constants k0: 1.3812e-6/(r0 a_c) <= C0_0 SA literal"
+  },
+  {
+   "dir": "up(strict)",
+   "enclosure": "[0.502608868703310 +/- 1.58e-16]",
+   "id": "b3bc.crude",
+   "literal": "0.51",
+   "lower": 0.5026088687033101,
+   "note": "",
+   "room": 1.0147055329838455,
+   "status": "PASS",
+   "upper": 0.5026088687033102,
+   "what": "b3bc true ratio, uniform Bhat alone at r -> 253 lambda1 (gate 0.5007): < 0.51"
+  },
+  {
+   "dir": "up(strict)",
+   "enclosure": "[0.456220036998405 +/- 1.55e-16]",
+   "id": "b3bc.r150",
+   "literal": "0.48",
+   "lower": 0.4562200369984048,
+   "note": "",
+   "room": 1.0521238899502308,
+   "status": "PASS",
+   "upper": 0.45622003699840485,
+   "what": "b3bc true ratio on r < 150 lambda1 (uniform Bhat) < 0.48"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[5.27353411448148e-5 +/- 3.10e-20]",
+   "id": "Lc.m0",
+   "literal": "5.27354e-5",
+   "lower": 5.2735341144814826e-05,
+   "note": "",
+   "room": 1.0000011160482494,
+   "status": "PASS",
+   "upper": 5.273534114481483e-05,
+   "what": "S_le_crude: sqrt(Bh0 Bh1) <= m0"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0144739045673930 +/- 1.85e-18]",
+   "id": "Lc.m1",
+   "literal": "0.014474",
+   "lower": 0.014473904567393002,
+   "note": "",
+   "room": 1.0000065934251916,
+   "status": "PASS",
+   "upper": 0.014473904567393003,
+   "what": "S_le_crude: sqrt(Bh1 Bh2) <= m1"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0127908554962060 +/- 4.82e-17]",
+   "id": "Lc.S0",
+   "literal": "0.0128",
+   "lower": 0.012790855496206047,
+   "note": "",
+   "room": 1.0007149251116676,
+   "status": "PASS",
+   "upper": 0.012790855496206049,
+   "what": "S_le_crude: sqrt(3a/w + 2m/w) <= S0 literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.204195216901241 +/- 1.44e-16]",
+   "id": "Lc.S1",
+   "literal": "0.204196",
+   "lower": 0.20419521690124084,
+   "note": "",
+   "room": 1.0000038350494738,
+   "status": "PASS",
+   "upper": 0.20419521690124087,
+   "what": "S_le_crude: sqrt(3a/w + 2m/w) <= S1 literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0481000000000000 +/- 3e-21]",
+   "id": "Lb048.hc0",
+   "literal": "0.072",
+   "lower": 0.0481,
+   "note": "",
+   "room": 1.4968814968814967,
+   "status": "PASS",
+   "upper": 0.048100000000000004,
+   "what": "Lean b3bc r=0.48 hc0: 0.0353 + S0 <= r 0.15"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.240364380000000 +/- 3e-20]",
+   "id": "Lb048.hc1",
+   "literal": "0.2496",
+   "lower": 0.24036438,
+   "note": "",
+   "room": 1.0384234136522223,
+   "status": "PASS",
+   "upper": 0.24036438000000002,
+   "what": "Lean b3bc r=0.48 hc1: p 0.0353 + S1 <= r 0.52"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0128000000000000 +/- 3e-21]",
+   "id": "Lb048.hc2",
+   "literal": "0.0768",
+   "lower": 0.012799999999999999,
+   "note": "",
+   "room": 5.999999999999999,
+   "status": "PASS",
+   "upper": 0.0128,
+   "what": "Lean b3bc r=0.48 hc2: S0 <= r 0.16"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0709000000000000 +/- 3e-20]",
+   "id": "Lb048.hf0",
+   "literal": "0.072",
+   "lower": 0.07089999999999999,
+   "note": "",
+   "room": 1.0155148095909732,
+   "status": "PASS",
+   "upper": 0.0709,
+   "what": "Lean b3bc r=0.48 hf0: 0.06 + S0(fine) <= r 0.15"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.151976000000000 +/- 3e-20]",
+   "id": "Lb048.hf1",
+   "literal": "0.2496",
+   "lower": 0.151976,
+   "note": "",
+   "room": 1.6423645838816654,
+   "status": "PASS",
+   "upper": 0.15197600000000003,
+   "what": "Lean b3bc r=0.48 hf1: p 0.06 + S1(fine) <= r 0.52"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0481000000000000 +/- 3e-21]",
+   "id": "Lb051.hc0",
+   "literal": "0.0765",
+   "lower": 0.0481,
+   "note": "",
+   "room": 1.5904365904365902,
+   "status": "PASS",
+   "upper": 0.048100000000000004,
+   "what": "Lean b3bc r=0.51 hc0: 0.0353 + S0 <= r 0.15"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.240364380000000 +/- 3e-20]",
+   "id": "Lb051.hc1",
+   "literal": "0.2652",
+   "lower": 0.24036438,
+   "note": "",
+   "room": 1.1033248770054862,
+   "status": "PASS",
+   "upper": 0.24036438000000002,
+   "what": "Lean b3bc r=0.51 hc1: p 0.0353 + S1 <= r 0.52"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0128000000000000 +/- 3e-21]",
+   "id": "Lb051.hc2",
+   "literal": "0.0816",
+   "lower": 0.012799999999999999,
+   "note": "",
+   "room": 6.374999999999999,
+   "status": "PASS",
+   "upper": 0.0128,
+   "what": "Lean b3bc r=0.51 hc2: S0 <= r 0.16"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0728000000000000 +/- 3e-20]",
+   "id": "Lb051.hf0",
+   "literal": "0.0765",
+   "lower": 0.07279999999999999,
+   "note": "",
+   "room": 1.0508241758241756,
+   "status": "PASS",
+   "upper": 0.0728,
+   "what": "Lean b3bc r=0.51 hf0: 0.06 + S0(crude) <= r 0.15"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.265672000000000 +/- 3e-20]",
+   "id": "Lb051.hf1",
+   "literal": "0.2652",
+   "lower": 0.26567199999999996,
+   "note": "",
+   "room": 0.9982233731819687,
+   "status": "FAIL",
+   "upper": 0.265672,
+   "what": "Lean b3bc r=0.51 hf1: p 0.06 + S1(crude) <= r 0.52"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0481000000000000 +/- 3e-21]",
+   "id": "Lb052.hc0",
+   "literal": "0.078",
+   "lower": 0.0481,
+   "note": "",
+   "room": 1.6216216216216215,
+   "status": "PASS",
+   "upper": 0.048100000000000004,
+   "what": "Lean b3bc r=0.52 hc0: 0.0353 + S0 <= r 0.15"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.240364380000000 +/- 3e-20]",
+   "id": "Lb052.hc1",
+   "literal": "0.2704",
+   "lower": 0.24036438,
+   "note": "",
+   "room": 1.124958698123241,
+   "status": "PASS",
+   "upper": 0.24036438000000002,
+   "what": "Lean b3bc r=0.52 hc1: p 0.0353 + S1 <= r 0.52"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0128000000000000 +/- 3e-21]",
+   "id": "Lb052.hc2",
+   "literal": "0.0832",
+   "lower": 0.012799999999999999,
+   "note": "",
+   "room": 6.499999999999999,
+   "status": "PASS",
+   "upper": 0.0128,
+   "what": "Lean b3bc r=0.52 hc2: S0 <= r 0.16"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0728000000000000 +/- 3e-20]",
+   "id": "Lb052.hf0",
+   "literal": "0.078",
+   "lower": 0.07279999999999999,
+   "note": "",
+   "room": 1.0714285714285714,
+   "status": "PASS",
+   "upper": 0.0728,
+   "what": "Lean b3bc r=0.52 hf0: 0.06 + S0(crude) <= r 0.15"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.265672000000000 +/- 3e-20]",
+   "id": "Lb052.hf1",
+   "literal": "0.2704",
+   "lower": 0.26567199999999996,
+   "note": "",
+   "room": 1.0177963804992622,
+   "status": "PASS",
+   "upper": 0.265672,
+   "what": "Lean b3bc r=0.52 hf1: p 0.06 + S1(crude) <= r 0.52"
+  }
+ ],
+ "what": "Lemma U Bhat re-tune (1 + delta) - certified enclosures and literals (bhat101). Format follows cert5_lemmaU/lemmaU_cert.json: each fact {arb, upper, lower, literal, dir, room}; @cert tags may cite key paths such as facts.Bhat.0 or numU_literals.values.EA_2."
+}

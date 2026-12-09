@@ -10,8 +10,9 @@ import CWFlow.Hairclip.Chart.IFT1D
 # M2 (LemmaU): Zone I/II & U-fine closure and ray-to-cylinder conversion
 
 Formalises the Lemma U closure and the Lemma W + Lemma O step-2 conversion to `H6.UFineStrip`:
-* `Bfine`: certified `B̂^fine = (4.8722·10⁻⁶, 2.6267·10⁻⁴, 0.025848)` (`BSMembers.lean:265`,
-  `numbers_A_v44.tex:109`).
+* `Bfine`: certified `B̂^fine = (4.87165·10⁻⁶, 2.62614·10⁻⁴, 0.02582)` (per-cell maxima, re-tune bhat101,
+  `s1spec/step3nl_v4c_lemmaU_bhat101/out/lemmaU_bhat101_cert.json` `facts.ufine`; was `(4.8722·10⁻⁶,
+  2.6267·10⁻⁴, 0.025848)`, `BSMembers.lean:265`, `numbers_A_v44.tex:109`).
 * `abs_U1At_le_zoneI_II` & `deriv_U1At_eq`: genuine analytic bounds on the frozen slow-manifold profile
   `U₁(r) = 1.3056 α(τ₁) (r / λ₁)^p` on `{56 ≤ y, λ(τ) y < 253 λ₁}` (`|U₁| ≤ 0.06`, `|y ∂_y U₁| ≤ 0.062`).
 * `lemmaU_closure`: combines `P3_corA_holds`, `U1dV_holds` / `f_smoothV_of_U1dV`, `SA_theorem_holdsT`, and the
@@ -30,11 +31,13 @@ namespace CWFlow.Hairclip.LemmaU
 
 open CWFlow.Curve CWFlow.Hairclip Step3
 
-/-- Certified `B̂^fine` (`BSMembers.lean:265`, `numbers_A_v44.tex:109`). -/
+/-- Certified `B̂^fine` (per-cell maxima, re-tune bhat101; was `(4.8722e-6, 2.6267e-4, 0.025848)`,
+`BSMembers.lean:265`, `numbers_A_v44.tex:109`).
+@cert file=s1spec/step3nl_v4c_lemmaU_bhat101/out/lemmaU_bhat101_cert.json key=facts.ufine.{0,1,2} raw=(4.8716452883806515617e-6,0.00026261304598309062738,0.025819965621368158593) lit=(4.87165e-6,2.62614e-4,0.02582) dir=up kind=c -/
 def Bfine : ℕ → ℝ
-  | 0 => 4.8722e-6
-  | 1 => 2.6267e-4
-  | _ => 0.025848
+  | 0 => 4.87165e-6
+  | 1 => 2.62614e-4
+  | _ => 0.02582
 
 theorem Bfine_nonneg (j : ℕ) : 0 ≤ Bfine j := by
   rcases j with _ | _ | _ <;> norm_num [Bfine]

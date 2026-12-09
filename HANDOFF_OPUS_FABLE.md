@@ -108,6 +108,8 @@ Run one by one with `$env:LEAN_NUM_THREADS = '1'`:
 5. `lake.exe build CWFlow.HairclipGlue.C1Main`
 
 ### Step 3 — Write & Compile `lean/CWFlow/HairclipMain.lean` (`hairclip_blowup`)
+
+> **DO NOT FOLLOW THE `Cert3` LIST BELOW AS WRITTEN (2026-12-08 audit, `lean_wp/TAKEOVER/AUDIT/AUDIT.md`).** It names `Flux2.NumFlux2` (confirmed FALSE: oscillating counterexample, see `CHECK_TRAJ_DEFECTS.md`) and the LemmaW step-2 bounds (`LemmaWStep2Hyp`, wrong K₃ literal; `LemmaU/Closure.lean` is do-not-use) as certificates. Assuming either would make `hairclip_blowup` vacuous. Trajectory/solution facts are never certificates; see `GAPS.md`.
 Create `C:\agy\hairclip-main\lean\CWFlow\HairclipMain.lean` (note: **Step 2 Evans spectrum is omitted** from the dependency graph!):
 1. Group external computer-assisted assumptions cleanly into 4 auditable certificate structures matching `paper/hairclip.tex`:
    - `Cert1_ShrinkerS1 S D`: `Shrinker` existence/profile enclosures (`TipEncl S`, `SigmaTipBox S`, `Num.TipS S`, slow-manifold profile `SlowData6` / `DProfFactsC (-S.sigmaTip)`).

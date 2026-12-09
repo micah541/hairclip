@@ -13,11 +13,13 @@ three B3U(b,c) quantities.
 
 ## Arithmetic (real constants: `S0U`, `S1U` of `WindowSob.lean`, `w_min = 0.73492`, `ℓ₁ ≥ 1/3` used)
 
-* Uniform `B̂ = (4.8735e-6, 5.5941e-4, 0.36712)` alone: `S₀(B̂) ≈ 0.01259`, `S₁(B̂) ≈ 0.20218`. At
-  `r → 253 λ₁`, `p U₁ + S₁ ≈ 1.0246·0.056774 + 0.20218 = 0.26035`, i.e. ratio **0.5007** for `|y f_y|/0.52`
-  (the `|f|/0.15` ratio is `0.4624`). So **0.48 is not reachable with the uniform crude bound alone**; with the
-  Lean bounds used here we prove ratio `0.51` (`b3bc_strict_crude`).
-* With U-fine (`B̂^fine = (4.8722e-6, 2.6267e-4, 0.025848)` on the centres `[150, 168.67] λ₁`, whose windows
+* Uniform `B̂ = (4.92217e-6, 5.64998e-4, 0.370787)` alone (re-tune bhat101: `B̂ = 1.01 · B̂_cert`,
+  `s1spec/step3nl_v4c_lemmaU_bhat101/RETUNE_REPORT.md`; before: `(4.8735e-6, 5.5941e-4, 0.36712)`, true ratio
+  `≈ 0.5007`): with the Lean bounds `S₀ ≤ 0.0128`, `S₁ ≤ 0.204196` we prove ratio `0.52` (`b3bc_strict_crude`;
+  `0.51` fails: `p·0.06 + 0.204196 = 0.265672 > 0.51·0.52`). So **0.48 is not reachable with the uniform crude
+  bound alone**.
+* With U-fine (certified `B̂^fine = (4.87165e-6, 2.62614e-4, 0.02582)`; the hypotheses below allow any
+  `Bf ≤ (4.8722e-6, 2.6267e-4, 0.025848)`) on the centres `[150, 168.67] λ₁`, whose windows
   cover `r ∈ [150, 253) λ₁`): worst true ratio **0.4543** (`|y f_y|`, `r ↑ 150 λ₁`: `p U₁(150λ₁) + S₁(B̂) ≈ 0.2362`);
   near `r_χ λ₁` the `|f|` ratio is `(0.056774 + 0.010663)/0.15 = 0.4496`. Ratio `0.48` is proved
   (`b3bc_strict_048`, `qB3bc_le_048`).
@@ -255,17 +257,19 @@ theorem energyU_nonneg {lam1 lam ρ : ℝ} {v : ℝ → ℝ} {j : ℕ} (h : 28 *
     mul_nonneg (PsiU_nonneg _ _ _ _) (sq_nonneg _)
   rw [le_div_iff₀ hl]; linarith
 
-/-- Numeric: `S₀(B) ≤ 0.0128`, `S₁(B) ≤ 0.2035` for `0 ≤ B ≤ B̂ = (4.8735e-6, 5.5941e-4, 0.36712)`. -/
+/-- Numeric: `S₀(B) ≤ 0.0128`, `S₁(B) ≤ 0.204196` for `0 ≤ B ≤ B̂ = (4.92217e-6, 5.64998e-4, 0.370787)`
+(re-tune bhat101). -/
 theorem S_le_crude {Bc : ℕ → ℝ} (h0 : 0 ≤ Bc 0) (h1 : 0 ≤ Bc 1) (h2 : 0 ≤ Bc 2)
-    (hB0 : Bc 0 ≤ 4.8735e-6) (hB1 : Bc 1 ≤ 5.5941e-4) (hB2 : Bc 2 ≤ 0.36712) :
-    S0U Bc ≤ 0.0128 ∧ S1U Bc ≤ 0.2035 := by
+    (hB0 : Bc 0 ≤ 4.92217e-6) (hB1 : Bc 1 ≤ 5.64998e-4) (hB2 : Bc 2 ≤ 0.370787) :
+    S0U Bc ≤ 0.0128 ∧ S1U Bc ≤ 0.204196 := by
   constructor
-  · exact sobConst_le h0 h1 hB0 hB1 (m := 5.222e-5) (by norm_num) (by norm_num) (by norm_num)
+  · exact sobConst_le h0 h1 hB0 hB1 (m := 5.27354e-5) (by norm_num) (by norm_num) (by norm_num)
       (by unfold wminU; norm_num)
-  · exact sobConst_le h1 h2 hB1 hB2 (m := 0.014331) (by norm_num) (by norm_num) (by norm_num)
+  · exact sobConst_le h1 h2 hB1 hB2 (m := 0.014474) (by norm_num) (by norm_num) (by norm_num)
       (by unfold wminU; norm_num)
 
-/-- Numeric: `S₀(B) ≤ 0.0109`, `S₁(B) ≤ 0.0905` for `0 ≤ B ≤ B̂^fine = (4.8722e-6, 2.6267e-4, 0.025848)`. -/
+/-- Numeric: `S₀(B) ≤ 0.0109`, `S₁(B) ≤ 0.0905` for `0 ≤ B ≤ (4.8722e-6, 2.6267e-4, 0.025848)`; this covers the
+certified `B̂^fine = (4.87165e-6, 2.62614e-4, 0.02582)` (`BhFine`, `Bfine`). -/
 theorem S_le_fine {Bf : ℕ → ℝ} (h0 : 0 ≤ Bf 0) (h1 : 0 ≤ Bf 1) (h2 : 0 ≤ Bf 2)
     (hB0 : Bf 0 ≤ 4.8722e-6) (hB1 : Bf 1 ≤ 2.6267e-4) (hB2 : Bf 2 ≤ 0.025848) :
     S0U Bf ≤ 0.0109 ∧ S1U Bf ≤ 0.0905 := by
@@ -288,12 +292,13 @@ theorem bound_nonneg_of {B : BSData} {τ : ℝ} {Bc : ℕ → ℝ} {y : ℝ} (h1
 
 /-- **Strict B3U(b,c) at ratio `0.48`** from U-crude (`≤ B̂`, uniform, all launched centres) and U-fine
 (`≤ B̂^fine` on `[150, 168.67] λ₁`). The numeric premises on `K.Bh` and `Bf` are the certified values
-(`BSMembers.lean:65`, `Bfine` in `LemmaU/Closure.lean:34`; `numbers_A_v44.tex`). -/
+(`K.Bh ≤ B̂ = 1.01 · B̂_cert`, re-tune bhat101; `Bf ≤ (4.8722e-6, 2.6267e-4, 0.025848)`, which covers the certified
+`BhFine`/`Bfine = (4.87165e-6, 2.62614e-4, 0.02582)`). -/
 theorem b3bc_strict_048 {B : BSData} {K : BSConsts} {τ : ℝ} {Bf : ℕ → ℝ}
     (h1 : 0 < B.lam1) (hl : 0 < B.lam τ) (hle : B.lam τ ≤ B.lam1) (hτ : B.τ₁ ≤ τ)
     (hlamc : ContinuousOn B.lam (Icc B.τ₁ τ))
     (hα : |B.alpha B.τ₁| ≤ 1.5e-4)
-    (hBh : K.Bh 0 ≤ 4.8735e-6 ∧ K.Bh 1 ≤ 5.5941e-4 ∧ K.Bh 2 ≤ 0.36712)
+    (hBh : K.Bh 0 ≤ 4.92217e-6 ∧ K.Bh 1 ≤ 5.64998e-4 ∧ K.Bh 2 ≤ 0.370787)
     (hBf : Bf 0 ≤ 4.8722e-6 ∧ Bf 1 ≤ 2.6267e-4 ∧ Bf 2 ≤ 0.025848)
     (hE : ∀ ρ, Launched B.lam1 B.lam B.τ₁ τ ρ → ∀ j < 3,
       energyU B.lam1 (B.lam τ) ρ (B.v τ) j ≤ K.Bh j)
@@ -322,13 +327,13 @@ theorem b3bc_strict_048 {B : BSData} {K : BSConsts} {τ : ℝ} {Bf : ℕ → ℝ
     (by linarith) (by rw [hpE]; linarith) (by linarith)
     (by linarith) (by rw [hpE]; linarith) (by linarith) y hy hr
 
-/-- **Uniform U-crude alone** (no U-fine): ratio `0.51`. (The true worst ratio of this route is `≈ 0.5007`,
-`|y f_y|` at `r → r_χ λ₁`; `0.48` is not reachable from the uniform `B̂` alone.) -/
+/-- **Uniform U-crude alone** (no U-fine): ratio `0.52` at the re-tuned `B̂` (`0.51` fails after the re-tune:
+`p·0.06 + 0.204196 = 0.265672 > 0.2652`; `0.48` is not reachable from the uniform `B̂` alone). -/
 theorem b3bc_strict_crude {B : BSData} {K : BSConsts} {τ : ℝ}
     (h1 : 0 < B.lam1) (hl : 0 < B.lam τ) (hle : B.lam τ ≤ B.lam1) (hτ : B.τ₁ ≤ τ)
     (hlamc : ContinuousOn B.lam (Icc B.τ₁ τ))
     (hα : |B.alpha B.τ₁| ≤ 1.5e-4)
-    (hBh : K.Bh 0 ≤ 4.8735e-6 ∧ K.Bh 1 ≤ 5.5941e-4 ∧ K.Bh 2 ≤ 0.36712)
+    (hBh : K.Bh 0 ≤ 4.92217e-6 ∧ K.Bh 1 ≤ 5.64998e-4 ∧ K.Bh 2 ≤ 0.370787)
     (hE : ∀ ρ, Launched B.lam1 B.lam B.τ₁ τ ρ → ∀ j < 3,
       energyU B.lam1 (B.lam τ) ρ (B.v τ) j ≤ K.Bh j)
     (hv : ∀ s ∈ Icc (Real.log 56) (Real.log (rChi * B.lam1 / B.lam τ)),
@@ -337,7 +342,7 @@ theorem b3bc_strict_crude {B : BSData} {K : BSConsts} {τ : ℝ}
       IntervalIntegrable (fun s => PsiU B.lam1 (B.lam τ) ρ s * sDer j (B.v τ) s ^ 2) volume
         (Real.log 28) (Real.log (379.5 * B.lam1 / B.lam τ))) :
     ∀ y : ℝ, 56 ≤ y → B.lam τ * y < rChi * B.lam1 →
-      |B.f τ y| ≤ 0.51 * 0.15 ∧ |B.fD τ y| ≤ 0.51 * 0.52 ∧ |B.v τ y| ≤ 0.51 * 0.16 := by
+      |B.f τ y| ≤ 0.52 * 0.15 ∧ |B.fD τ y| ≤ 0.52 * 0.52 ∧ |B.v τ y| ≤ 0.52 * 0.16 := by
   intro y hy hr
   have hEc : ∀ ρ ∈ Icc (150 * B.lam1) (168.67 * B.lam1), ∀ j < 3,
       energyU B.lam1 (B.lam τ) ρ (B.v τ) j ≤ K.Bh j := fun ρ hρ =>
@@ -347,16 +352,17 @@ theorem b3bc_strict_crude {B : BSData} {K : BSConsts} {τ : ℝ}
   obtain ⟨c0, c1⟩ := S_le_crude (nc 0 (by norm_num)) (nc 1 (by norm_num)) (nc 2 (by norm_num))
     hBh.1 hBh.2.1 hBh.2.2
   have hpE : pExp = 5123 / 5000 := rfl
-  exact b3bc_strict_of_energy (r := 0.51) h1 hl hle hτ hlamc hα hE hEc hv hint
+  exact b3bc_strict_of_energy (r := 0.52) h1 hl hle hτ hlamc hα hE hEc hv hint
     (by linarith) (by rw [hpE]; linarith) (by linarith)
     (by linarith) (by rw [hpE]; linarith) (by linarith) y hy hr
 
-/-- **The `.b3bc` component of `improve_statement`**: `Q .b3bc τ = qB3bc B τ ≤ 0.48 = c' .b3bc`. -/
+/-- **The `.b3bc` component of `improve_statement`, sharp form**: `Q .b3bc τ = qB3bc B τ ≤ 0.48` (below
+`c' .b3bc = 0.52`, see `b3bc_improve_of_uCrude`). -/
 theorem qB3bc_le_048 {S : Shrinker} {Ds : SlowData} {B : BSData} {K : BSConsts} {τ : ℝ} {Bf : ℕ → ℝ}
     (h1 : 0 < B.lam1) (hl : 0 < B.lam τ) (hle : B.lam τ ≤ B.lam1) (hτ : B.τ₁ ≤ τ)
     (hlamc : ContinuousOn B.lam (Icc B.τ₁ τ))
     (hα : |B.alpha B.τ₁| ≤ 1.5e-4)
-    (hBh : K.Bh 0 ≤ 4.8735e-6 ∧ K.Bh 1 ≤ 5.5941e-4 ∧ K.Bh 2 ≤ 0.36712)
+    (hBh : K.Bh 0 ≤ 4.92217e-6 ∧ K.Bh 1 ≤ 5.64998e-4 ∧ K.Bh 2 ≤ 0.370787)
     (hBf : Bf 0 ≤ 4.8722e-6 ∧ Bf 1 ≤ 2.6267e-4 ∧ Bf 2 ≤ 0.025848)
     (hE : ∀ ρ, Launched B.lam1 B.lam B.τ₁ τ ρ → ∀ j < 3,
       energyU B.lam1 (B.lam τ) ρ (B.v τ) j ≤ K.Bh j)
@@ -367,9 +373,36 @@ theorem qB3bc_le_048 {S : Shrinker} {Ds : SlowData} {B : BSData} {K : BSConsts} 
     (hint : ∀ ρ, Launched B.lam1 B.lam B.τ₁ τ ρ → ∀ j < 3,
       IntervalIntegrable (fun s => PsiU B.lam1 (B.lam τ) ρ s * sDer j (B.v τ) s ^ 2) volume
         (Real.log 28) (Real.log (379.5 * B.lam1 / B.lam τ))) :
-    Glue.bsQ S Ds B .b3bc τ ≤ Glue.bsC' K .b3bc := by
+    Glue.bsQ S Ds B .b3bc τ ≤ 0.48 := by
   have H := b3bc_strict_048 h1 hl hle hτ hlamc hα hBh hBf hE hEf hv hint
   show Glue.qB3bc B τ ≤ 0.48
+  unfold Glue.qB3bc
+  rw [Glue.supR_le_iff (by norm_num) (by norm_num)]
+  rintro y ⟨hy, hr⟩
+  obtain ⟨a, b, c⟩ := H y hy hr
+  simp only [max_le_iff]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [div_le_iff₀ (by norm_num)]; linarith
+  · rw [div_le_iff₀ (by norm_num)]; linarith
+  · rw [div_le_iff₀ (by norm_num)]; linarith
+
+/-- **The `.b3bc` component of `improve_statement` from U-crude alone**: `Q .b3bc τ = qB3bc B τ ≤ 0.52 = c' .b3bc`
+(`b3bc_strict_crude`; no U-fine premise). -/
+theorem qB3bc_le_052 {S : Shrinker} {Ds : SlowData} {B : BSData} {K : BSConsts} {τ : ℝ}
+    (h1 : 0 < B.lam1) (hl : 0 < B.lam τ) (hle : B.lam τ ≤ B.lam1) (hτ : B.τ₁ ≤ τ)
+    (hlamc : ContinuousOn B.lam (Icc B.τ₁ τ))
+    (hα : |B.alpha B.τ₁| ≤ 1.5e-4)
+    (hBh : K.Bh 0 ≤ 4.92217e-6 ∧ K.Bh 1 ≤ 5.64998e-4 ∧ K.Bh 2 ≤ 0.370787)
+    (hE : ∀ ρ, Launched B.lam1 B.lam B.τ₁ τ ρ → ∀ j < 3,
+      energyU B.lam1 (B.lam τ) ρ (B.v τ) j ≤ K.Bh j)
+    (hv : ∀ s ∈ Icc (Real.log 56) (Real.log (rChi * B.lam1 / B.lam τ)),
+      ContDiffAt ℝ 3 (fun s => B.v τ (Real.exp s)) s)
+    (hint : ∀ ρ, Launched B.lam1 B.lam B.τ₁ τ ρ → ∀ j < 3,
+      IntervalIntegrable (fun s => PsiU B.lam1 (B.lam τ) ρ s * sDer j (B.v τ) s ^ 2) volume
+        (Real.log 28) (Real.log (379.5 * B.lam1 / B.lam τ))) :
+    Glue.bsQ S Ds B .b3bc τ ≤ Glue.bsC' K .b3bc := by
+  have H := b3bc_strict_crude h1 hl hle hτ hlamc hα hBh hE hv hint
+  show Glue.qB3bc B τ ≤ 0.52
   unfold Glue.qB3bc
   rw [Glue.supR_le_iff (by norm_num) (by norm_num)]
   rintro y ⟨hy, hr⟩
@@ -391,6 +424,9 @@ theorem qB3bc_le_048 {S : Shrinker} {Ds : SlowData} {B : BSData} {K : BSConsts} 
 
 /-- info: 'CWFlow.Hairclip.Step3.LemmaU.qB3bc_le_048' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms qB3bc_le_048
+
+/-- info: 'CWFlow.Hairclip.Step3.LemmaU.qB3bc_le_052' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms qB3bc_le_052
 
 end LemmaU
 

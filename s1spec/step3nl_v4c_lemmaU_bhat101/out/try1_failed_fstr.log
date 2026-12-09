@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/home/claude/s1spec/step3nl_v4c_lemmaU_bhat101/tools/retune.py", line 158, in <module>
+    PORT['lemmaN_at_cert_vs_Lean_N2sup'] = [dict(own=astr(n2c[k], 20), lean=fstr(LCON['N2_%d' % k]), own_le_lean=bool(arb(n2c[k].upper()) <= A(LCON['N2_%d' % k])),
+                                                                            ~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/s1spec/step3nl_v4c_lemmaU_bhat101/tools/retune.py", line 84, in fstr
+    assert d == 1, q
+           ^^^^^^
+AssertionError: 285881508181543/4000000000000000
+Command exited with non-zero status 1
+	Command being timed: "python3 -B retune.py --out ../out/retune_try1.json --cert ../out/cert_try1.json --table ../out/table_try1.md"
+	User time (seconds): 189.96
+	System time (seconds): 0.48
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:13.65
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 95064
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 249
+	Minor (reclaiming a frame) page faults: 73253
+	Voluntary context switches: 25715
+	Involuntary context switches: 479
+	Swaps: 0
+	File system inputs: 128242
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+rc=1
