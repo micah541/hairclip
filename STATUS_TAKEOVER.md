@@ -350,3 +350,72 @@ Certificate stages rerun with `./run.sh` or the command in each report; they nee
    `iteratedDerivWithin` at base endpoints.
 7. **Records.** Literals in `Zone3V2/Lit.lean`, `HJW/Defs.lean`, `TipRay/ChartNum.lean` against their (unpinned)
    JSONs; the `@cert` directions.
+
+---
+
+## 8. Dec 10–11 update
+
+Same standing rules as above. **Step 3 is NOT closed.** Everything below is a Lean statement or proof modulo the named
+premises, or a certificate layer. All new Lean files compile under `lake build CWFlow.Hairclip.All9` (see
+`s1spec/writeup/lean_wp/TAKEOVER/HK9/`); axiom guards read `[propext, Classical.choice, Quot.sound]` throughout.
+Almost all items below are not yet reviewed by an independent reader.
+
+### Composed endgame (EC5)
+- `Glue/EndgameCanon5.lean`, `endgame_handOff''''`. It composes `improve` (A4Wire), the Lemma N outer step
+  (`LN.outer_bsCanon`) and the trajectory obligation (flux) at `hairK`/A15, so `improve_statement` is no longer an antecedent.
+- What it still assumes:
+  - the analysis premises `hZ : ZoneIIIData` (one structure: seg3, box_out, boxIII, ramp, intIII) and Prop. U (`hUc`, `hNum`);
+  - the antecedents `launch_statement` and `late_open_statement`;
+  - the flow, hand-off and ~20 certificate structures listed in section 2.
+- `ZoneIIIData` has no Lean producer yet (design in `TAKEOVER/D5A/D5A_SCOPE.md`; it needs Lemma R).
+
+### Zone III geometry (complete as Lean theorems)
+- Cone: `h6GeomCone_v2_holds` (`Zone3V2/Cone*`, 3.2k lines).
+- Far: `h6GeomFar_v2_holds` (`Zone3V2/Far*`, 1.8k lines; records `Z5CP`).
+  - It uses `HandOffFar`: the hand-off arm reaches ray 700 λ₁ before θ_end, so `B.ϑ₁ 700 ∈ farCentres`.
+  - This is an **explicit, plainly named step-4 hand-off hypothesis**, at the trust level of (H1)–(H6). It is not derivable from the
+    typed premises. It is still to be checked against the step-4 far-family data in a pin-stage assert.
+- Z4: `ufineStrip2c_holds`, `memB4_closure_v2c_Z4`. The statement was changed to v2c, which adds the premise `hϑc`;
+  `hϑc` is produced by `contOn_theta_bsOfMod` (no new assumption).
+- Z6: `b4Open_v2c_of_far` (`Z6*`, 957 lines; records `Z6P`).
+- Glue `ZGlue*` (records `ZG`): `pathData_bsCanon`, `stripReg_bsCanon`, `b4Open_bsCanon`.
+
+### late_open and launch
+- `late_open_bsCanon` (`Zone3V2/LO*`, records `LO`) is proved modulo its named premises: `UFineObl`, `HandOffFar`, and the
+  F1/B3U(a) obligations.
+- `launch_bsCanon_hair` (`LemmaU/Launch*`, records `U12`) is proved given `LaunchLink`, the certificate link of 36
+  true-quantity ≤ field conjuncts.
+
+### Lemma U certificate layer
+- `NumUHair` (164 fields, from the certified `step3nl_v4c_uexport` stage, minimal zone-III pad +0.1%, merged Young ε = 1/10).
+  - K2 ×1.01007; U-fine ×1.0000022.
+  - The exported fields are certified; the stage is not yet pinned in a manifest.
+- `QH*` (records `QH`, `R_QH`): true-quantity definitions for 97 fields plus the launch quantities, with pointwise links
+  (junk `sSup` values cannot satisfy them). `NumUCanon` replaces Spec's free `NumU`.
+- `QHO` / `QLinkOuter` / `QOuterDelta` (records `QHO`, `R_QHO`, stage `step3nl_v4c_uexport_outer`): the outer-ramp Δ_j is linked.
+  `DeltaOTrue_j ≤ outer_j` is proved from `QLink`, `QLinkOuter` and the zone-III pad. Review: OK with fixes, none blocking
+  (F-2: the consumer's obligation list is longer than the report says).
+- `Spec.lean` was patched in place (records `SPECP`): new zone-III pad (`rampN2`, `zoneIIIBox_input`) and `Z1R`, `GhatU`.
+  The pad weakens the premises `zoneIIIBox_input`/`rampNorms_input`. 138 dependants were recompiled.
+
+### Prop. U statement layer and first proof units
+- `PUForm`, `PUSpec`, `PUAssembly` (records `LU_PUS`, `LU_PLAN`): the statement layer of Prop. U (U-crude and U-fine),
+  and `propU_of_specs`, proved from fork specs.
+  - **Under review.** `uCrude`/`uFine` themselves are unproved.
+- Units done:
+  - M1 weight jets (`LemmaU/WJ/`, record `LU_M1`);
+  - M2/M3/M10 (`VEq*`, `Forcing*`, `UBox`, record `LU_M2`): the v-equation, forcing and box.
+- The arithmetic layer `PUArith*` is in progress and is not part of this snapshot.
+
+### Known record issues
+- `numerics_table.py --strict` reports 3 FAIL and 3 UNREADABLE, all in `TipRay/RampBoxDefs.lean` `wR0..wR2`: decimals below the
+  certified doubles by < 1 ulp (records only; `rampBox_of_Lam` proves the bounds independently).
+- Many `@cert` JSONs are not pinned in a manifest (the count is printed by the tool).
+- The text of Lemma U (`lemmaU_v44`) still has the unmerged Young step, and the stale `Ytilde` and `Ĝ₂₂` values.
+
+### What remains
+- Lemma U proofs M4–M11 (energy identity, transport, base terms at three levels, inner/outer pieces, time integrals), then `uCrude`/`uFine`.
+- The `ZoneIIIData` producer (the D5a units, `intIII` window route) and Lemma R.
+- The verifiers that have none: ArmEnd/ArmRamp/ArmCore, GS2Cells, GS2Sups k rows, the independent CellsCert evaluator.
+- `HairclipMain` (the final theorem statement; hand-off hypotheses: `HandOffFar`, the Step4HandOff list).
+- A pin stage for all unpinned certified stages (u_export, outer addendum, chart addendum, HJW, ...), then the paper text round.

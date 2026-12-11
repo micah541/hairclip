@@ -1,0 +1,29 @@
+CWFlow/Hairclip/LemmaU/PUAssembly.lean:221:21: warning: Variable name `hU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+@propU_of_specs : ∀ {U : UData} {B : BSData} {ρ τρ σ : ℝ} {Sd : USide},
+  ((UPos U) →
+    ((UReg B ρ τρ σ Sd) →
+      ((∀ j < 3, (PointSpec U B ρ τρ σ Sd j)) →
+        ((ConvSpec U B ρ τρ σ) →
+          ((CubicSpec U B ρ τρ σ) →
+            ((CoupSpec B ρ τρ σ) →
+              ((OuterSpec U τρ σ Sd) →
+                ((ForcSpec U τρ σ Sd) →
+                  ((LaunchSpec U B ρ τρ) → (∀ τ ∈ (Icc τρ σ), (∀ j < 3, (PropULevel U B ρ τρ τ j))))))))))))
+def CWFlow.Hairclip.Step3.LemmaU.PU.uCrudeHolds : Prop :=
+∀ (S : Shrinker) (Ds : SlowData) (γ : ((ℝ × ℝ) → ℂ)) (θ₀ : ℝ) (B : BSData) (K : BSConsts),
+  ((HairKEq K) → (uCrude_statement NumUHair.NumUCanonO S Ds γ θ₀ B K))
+def CWFlow.Hairclip.Step3.LemmaU.PU.uFineHolds : Prop :=
+∀ (S : Shrinker) (Ds : SlowData) (γ : ((ℝ × ℝ) → ℂ)) (θ₀ : ℝ) (B : BSData) (K : BSConsts),
+  ((HairKEq K) → (uFine_statement NumUHair.NumUCanonO S Ds γ θ₀ B K))
+def CWFlow.Hairclip.Step3.LemmaU.PU.HairKEq : BSConsts → Prop :=
+fun K =>
+  ((∀ (j : ℕ), ((K.Eh j) = (Glue.hairK.Eh j))) ∧
+    ((∀ (j : ℕ), ((K.Bh j) = (Glue.hairK.Bh j))) ∧
+      ((∀ (k : ℕ), ((K.C0 k) = (Glue.hairK.C0 k))) ∧ (∀ (k : ℕ), ((K.C1 k) = (Glue.hairK.C1 k))))))
+
+== CWFlow/Hairclip/LemmaU/PUAssembly.lean: rc=0 killed=False time=25s lowest_commit=11356MB

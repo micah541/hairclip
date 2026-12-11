@@ -1,0 +1,17 @@
+def CWFlow.Hairclip.Step3.LemmaU.PU.UData.tot : UData → ((ℕ → ℝ) → (ℕ → ℝ)) :=
+fun U Bp j =>
+  (((((((((((U.c.launch j) + (U.inflowT j)) + (U.rampET j)) + (U.rampXT j)) + (U.rsT j)) + (U.footT j)) + (U.S33T j)) +
+          (U.T223T j)) +
+        (U.coupT Bp j)) +
+      (U.bT Bp j)) +
+    (U.P.outer j))
+def CWFlow.Hairclip.Step3.LemmaU.PU.UData.Bj : UData → ((ℕ → ℝ) → (ℕ → ℝ)) :=
+fun U Bp j => ((√(U.tot Bp j) + (U.c.Phi j)) ^ 2)
+def CWFlow.Hairclip.Step3.LemmaU.PU.centreB : UData → (ℕ → ℝ) :=
+fun U x =>
+  (match x with
+  | 0 => U.B0
+  | 1 => U.B1
+  | x => U.B2)
+
+== CWFlow/Hairclip/LemmaU/PUForm.lean: rc=0 killed=False time=25s lowest_commit=11761MB

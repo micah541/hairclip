@@ -1,0 +1,584 @@
+{
+ "Gamma1_Theta": {
+  "statement": "PwLe kGam1Theta WtDom Q.Gamma1_Theta",
+  "paper": "LU:118, 139, 295–298",
+  "script": "GW:22–83 (B&B over σ, a; tails |σ| ≥ 16); EXP:178–180",
+  "route": "[C] certificate premise (W^{(k)}/W = P_k(p, q) polynomial in p, q ∈ [0,1]; a Lean proof is possible via the P_k identities, est. large)"
+ },
+ "G1_Theta_phi": {
+  "statement": "PwLe (kGamThetaPhi 1) WtDom Q.G1_Theta_phi",
+  "paper": "LU:118, 139, 295–298",
+  "script": "GW:85–91 (Leibniz from Θ); EXP:178–180",
+  "route": "[C] certificate premise (W^{(k)}/W = P_k(p, q) polynomial in p, q ∈ [0,1]; a Lean proof is possible via the P_k identities, est. large)"
+ },
+ "G2_Theta_phi": {
+  "statement": "PwLe (kGamThetaPhi 2) WtDom Q.G2_Theta_phi",
+  "paper": "LU:118, 139, 295–298",
+  "script": "GW:85–91; EXP:178–180",
+  "route": "[C] certificate premise (W^{(k)}/W = P_k(p, q) polynomial in p, q ∈ [0,1]; a Lean proof is possible via the P_k identities, est. large)"
+ },
+ "G3_Theta_phi": {
+  "statement": "PwLe (kGamThetaPhi 3) WtDom Q.G3_Theta_phi",
+  "paper": "LU:118, 139, 295–298",
+  "script": "GW:85–91; EXP:178–180",
+  "route": "[C] certificate premise (W^{(k)}/W = P_k(p, q) polynomial in p, q ∈ [0,1]; a Lean proof is possible via the P_k identities, est. large)"
+ },
+ "kap_Theta_phi": {
+  "statement": "PwLe kKapXi WtDom Q.kap_Theta_phi",
+  "paper": "LU:118, 139, 295–298",
+  "script": "GW:85–91 (κ̃ + K_b/28); EXP:178–180",
+  "route": "[C] certificate premise (W^{(k)}/W = P_k(p, q) polynomial in p, q ∈ [0,1]; a Lean proof is possible via the P_k identities, est. large)"
+ },
+ "kap2_Theta_phi": {
+  "statement": "PwLe kKap2Xi WtDom Q.kap2_Theta_phi",
+  "paper": "LU:118, 139, 295–298",
+  "script": "GW:85–91 (κ̃₂ + 2κ̃K_b/28 + (K_b/28)² + K_b/28); EXP:178–180",
+  "route": "[C] certificate premise (W^{(k)}/W = P_k(p, q) polynomial in p, q ∈ [0,1]; a Lean proof is possible via the P_k identities, est. large)"
+ },
+ "D28phi28": {
+  "statement": "T_D28phi28 ≤ Q.D28phi28",
+  "paper": "LU:261, 268, 272",
+  "script": "EXP:181",
+  "route": "[L] Lean proof: exp bounds (Real.exp_bound) on e^{−4 ln 28} = 28^{−4}, e^{K_b/28}"
+ },
+ "phi28": {
+  "statement": "T_phi28 ≤ Q.phi28",
+  "paper": "LU:94",
+  "script": "EXP:182",
+  "route": "[L] Lean proof: exp(1/28000) ≤ 1.0000358 (Real.exp_bound)"
+ },
+ "ell1_lo": {
+  "statement": "Q.ell1_lo ≤ T_ell1_lo",
+  "paper": "LU:93",
+  "script": "EXP:183",
+  "route": "[L] Lean proof: 0.4054651 ≤ ln 1.5 (log series lower bound)"
+ },
+ "Fa_0_base": {
+  "statement": "PwLe (kFa 0) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_0_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[L] proved for QHair here (`qlink_Fa_0_*_QHair`: |a| ≤ 1)"
+ },
+ "Fb_0_base": {
+  "statement": "PwLe (kFb 0) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_0_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_0_ramp": {
+  "statement": "PwLe (kFa 0) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_0_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[L] proved for QHair here (`qlink_Fa_0_*_QHair`: |a| ≤ 1)"
+ },
+ "Fb_0_ramp": {
+  "statement": "PwLe (kFb 0) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_0_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_1_base": {
+  "statement": "PwLe (kFa 1) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_1_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_1_base": {
+  "statement": "PwLe (kFb 1) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_1_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_1_ramp": {
+  "statement": "PwLe (kFa 1) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_1_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_1_ramp": {
+  "statement": "PwLe (kFb 1) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_1_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_2_base": {
+  "statement": "PwLe (kFa 2) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_2_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_2_base": {
+  "statement": "PwLe (kFb 2) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_2_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_2_ramp": {
+  "statement": "PwLe (kFa 2) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_2_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_2_ramp": {
+  "statement": "PwLe (kFb 2) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_2_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_3_base": {
+  "statement": "PwLe (kFa 3) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_3_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_3_base": {
+  "statement": "PwLe (kFb 3) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_3_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_3_ramp": {
+  "statement": "PwLe (kFa 3) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_3_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_3_ramp": {
+  "statement": "PwLe (kFb 3) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_3_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_4_base": {
+  "statement": "PwLe (kFa 4) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_4_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_4_base": {
+  "statement": "PwLe (kFb 4) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_4_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_4_ramp": {
+  "statement": "PwLe (kFa 4) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_4_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_4_ramp": {
+  "statement": "PwLe (kFb 4) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_4_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_5_base": {
+  "statement": "PwLe (kFa 5) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_5_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_5_base": {
+  "statement": "PwLe (kFb 5) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_5_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_5_ramp": {
+  "statement": "PwLe (kFa 5) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_5_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_5_ramp": {
+  "statement": "PwLe (kFb 5) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_5_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_6_base": {
+  "statement": "PwLe (kFa 6) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_6_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_6_base": {
+  "statement": "PwLe (kFb 6) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_6_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_6_ramp": {
+  "statement": "PwLe (kFa 6) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_6_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_6_ramp": {
+  "statement": "PwLe (kFb 6) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_6_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_7_base": {
+  "statement": "PwLe (kFa 7) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_7_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_7_base": {
+  "statement": "PwLe (kFb 7) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_7_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_7_ramp": {
+  "statement": "PwLe (kFa 7) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_7_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_7_ramp": {
+  "statement": "PwLe (kFb 7) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_7_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_8_base": {
+  "statement": "PwLe (kFa 8) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_8_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_8_base": {
+  "statement": "PwLe (kFb 8) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_8_base",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fa_8_ramp": {
+  "statement": "PwLe (kFa 8) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_8_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "Fb_8_ramp": {
+  "statement": "PwLe (kFb 8) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_8_ramp",
+  "paper": "LU:295, 320 (box M₀ = 0.15; ramp core box 0.11)",
+  "script": "GG:43–56 sup_ab; EXP:283",
+  "route": "[C] certificate premise (1000-cell centred form of the exact rational function N_k/(1+f²)^{m+k})"
+ },
+ "L_max": {
+  "statement": "PwLe kLmax InnerDomU Q.L_max",
+  "paper": "LU:329",
+  "script": "gate_core.py:177–178 (B&B at g = 361147); EXP:192",
+  "route": "[C] certificate premise (2D B&B over (t, w))"
+ },
+ "R_ratio": {
+  "statement": "PwLe kRatio RatioDom Q.R_ratio",
+  "paper": "LU:235, 329",
+  "script": "gate_core.py:190 (exp(ln2 · L_max)); EXP:193",
+  "route": "[L] Lean proof from the L_max conjunct: Ξ(s₁)/Ξ(s₂) ≤ exp(L_max |s₁ − s₂|) (mean value on ln Ξ), and exp(3.43119·ln 2) ≤ 10.7868"
+ },
+ "C_eta": {
+  "statement": "PwLe kCeta InnerDom Q.C_eta",
+  "paper": "LU:331",
+  "script": "gate_core.py:175; EXP:194",
+  "route": "[C] certificate premise (3D B&B over (t, w, g))"
+ },
+ "Kraw_00": {
+  "statement": "PwLe (kK comps_Kraw_00 lit_Ynext_0) InnerDom Q.Kraw_00",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kraw_01": {
+  "statement": "PwLe (kK comps_Kraw_01 0) InnerDom Q.Kraw_01",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kraw_10": {
+  "statement": "PwLe (kK comps_Kraw_10 0) InnerDom Q.Kraw_10",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kraw_11": {
+  "statement": "PwLe (kK comps_Kraw_11 lit_Ynext_1) InnerDom Q.Kraw_11",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kraw_12": {
+  "statement": "PwLe (kK comps_Kraw_12 0) InnerDom Q.Kraw_12",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kz_1_012": {
+  "statement": "PwLe (kK comps_Kz_1_012 0) InnerDom Q.Kz_1_012",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kz_1_112": {
+  "statement": "PwLe (kK comps_Kz_1_112 0) InnerDom Q.Kz_1_112",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kz_1_113": {
+  "statement": "PwLe (kK comps_Kz_1_113 0) InnerDom Q.Kz_1_113",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kz_1_122": {
+  "statement": "PwLe (kK comps_Kz_1_122 0) InnerDom Q.Kz_1_122",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kraw_20": {
+  "statement": "PwLe (kK comps_Kraw_20 0) InnerDom Q.Kraw_20",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kraw_21": {
+  "statement": "PwLe (kK comps_Kraw_21 0) InnerDom Q.Kraw_21",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kraw_22": {
+  "statement": "PwLe (kK comps_Kraw_22 lit_Ynext_2) InnerDom Q.Kraw_22",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kraw_23": {
+  "statement": "PwLe (kK comps_Kraw_23 0) InnerDom Q.Kraw_23",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kz_2_022": {
+  "statement": "PwLe (kK comps_Kz_2_022 0) InnerDom Q.Kz_2_022",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kz_2_023": {
+  "statement": "PwLe (kK comps_Kz_2_023 0) InnerDom Q.Kz_2_023",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kz_2_122": {
+  "statement": "PwLe (kK comps_Kz_2_122 0) InnerDom Q.Kz_2_122",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kz_2_123": {
+  "statement": "PwLe (kK comps_Kz_2_123 0) InnerDom Q.Kz_2_123",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kz_2_133": {
+  "statement": "PwLe (kK comps_Kz_2_133 0) InnerDom Q.Kz_2_133",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kz_2_222": {
+  "statement": "PwLe (kK comps_Kz_2_222 0) InnerDom Q.Kz_2_222",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "Kz_2_223": {
+  "statement": "PwLe (kK comps_Kz_2_223 0) InnerDom Q.Kz_2_223",
+  "paper": "LU:320–326 (Step 3 column sums; Step 4 folded classes)",
+  "script": "GK:132–139, EXP:287–306 (comps literals, tol 1e-5)",
+  "route": "[C] certificate premise (3D B&B with the literal comps); separate Lean obligation (unit U8): true coefficient (tables × ramp A-sup fields, GK:205–218 coef_arrays / coef_Z) ≤ each comps literal, and the kernel is monotone in the comps"
+ },
+ "CA_D": {
+  "statement": "PwLe (c2Fun 56) (Icc 28 350) Q.CA_D",
+  "paper": "LU:153",
+  "script": "GP:94; EXP:334",
+  "route": "[C] certificate premise (1D B&B)"
+ },
+ "qD": {
+  "statement": "T_qD ≤ Q.qD",
+  "paper": "LU:153",
+  "script": "GP:97–101; EXP:335",
+  "route": "[C] certificate premise (finite sum of 60 terms + geometric tail); Lean possible (W evaluations by exp bounds)"
+ },
+ "Delta_in_0": {
+  "statement": "T_Delta_in 0 ≤ Q.Delta_in_0",
+  "paper": "LU:153",
+  "script": "GP:104–107; EXP:337",
+  "route": "[C] certificate premise (acb.integral)"
+ },
+ "deltaU_0": {
+  "statement": "T_deltaU 0 ≤ Q.deltaU_0",
+  "paper": "LU:261",
+  "script": "EXP:339–340",
+  "route": "[L] Lean proof: Profile.cdU_le, 56^p = exp(p ln 56) bound, Real.log_two_lt_d9"
+ },
+ "cprime_0": {
+  "statement": "PwLe (kCprime 0) (Ioc 0 (1 / 10)) Q.cprime_0",
+  "paper": "LU:275, 359 (v3.2 Prop. B′)",
+  "script": "GP:170–200; EXP:351",
+  "route": "[C] certificate premise (4000-cell centred form of the exact rational function); Lean obligation: cpF j = N_j(U)/(1+U²)^{m_j} (derivative calculus)"
+ },
+ "Delta_in_1": {
+  "statement": "T_Delta_in 1 ≤ Q.Delta_in_1",
+  "paper": "LU:153",
+  "script": "GP:104–107; EXP:337",
+  "route": "[C] certificate premise (acb.integral)"
+ },
+ "deltaU_1": {
+  "statement": "T_deltaU 1 ≤ Q.deltaU_1",
+  "paper": "LU:261",
+  "script": "EXP:339–340",
+  "route": "[L] Lean proof: Profile.cdU_le, 56^p = exp(p ln 56) bound, Real.log_two_lt_d9"
+ },
+ "cprime_1": {
+  "statement": "PwLe (kCprime 1) (Ioc 0 (1 / 10)) Q.cprime_1",
+  "paper": "LU:275, 359 (v3.2 Prop. B′)",
+  "script": "GP:170–200; EXP:351",
+  "route": "[C] certificate premise (4000-cell centred form of the exact rational function); Lean obligation: cpF j = N_j(U)/(1+U²)^{m_j} (derivative calculus)"
+ },
+ "Delta_in_2": {
+  "statement": "T_Delta_in 2 ≤ Q.Delta_in_2",
+  "paper": "LU:153",
+  "script": "GP:104–107; EXP:337",
+  "route": "[C] certificate premise (acb.integral)"
+ },
+ "deltaU_2": {
+  "statement": "T_deltaU 2 ≤ Q.deltaU_2",
+  "paper": "LU:261",
+  "script": "EXP:339–340",
+  "route": "[L] Lean proof: Profile.cdU_le, 56^p = exp(p ln 56) bound, Real.log_two_lt_d9"
+ },
+ "cprime_2": {
+  "statement": "PwLe (kCprime 2) (Ioc 0 (1 / 10)) Q.cprime_2",
+  "paper": "LU:275, 359 (v3.2 Prop. B′)",
+  "script": "GP:170–200; EXP:351",
+  "route": "[C] certificate premise (4000-cell centred form of the exact rational function); Lean obligation: cpF j = N_j(U)/(1+U²)^{m_j} (derivative calculus)"
+ },
+ "int_W_em2s": {
+  "statement": "T_int_W_em2s ≤ Q.int_W_em2s",
+  "paper": "LU:275, 359",
+  "script": "GP:61–66; EXP:349",
+  "route": "[C] certificate premise (acb.integral on [−24, 24] + analytic tails)"
+ },
+ "exp_0p6": {
+  "statement": "T_exp_0p6 ≤ Q.exp_0p6",
+  "paper": "LU:275",
+  "script": "EXP:350",
+  "route": "[L] Lean proof: exp(3/5) ≤ 1.82211881 (Real.exp_bound)"
+ },
+ "U1_84": {
+  "statement": "T_U1at 84 ≤ Q.U1_84",
+  "paper": "LU:379 (Ū = U₁(1.5ρ)); late windows",
+  "script": "EXP:363",
+  "route": "[L] Lean proof: rpow bound 84^p = exp(p ln 84) (log/exp bounds)"
+ },
+ "U1_c56_60": {
+  "statement": "T_U1at (3 / 2 * (60)) ≤ Q.U1_c56_60",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c60_64": {
+  "statement": "T_U1at (3 / 2 * (64)) ≤ Q.U1_c60_64",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c64_70": {
+  "statement": "T_U1at (3 / 2 * (70)) ≤ Q.U1_c64_70",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c70_76": {
+  "statement": "T_U1at (3 / 2 * (76)) ≤ Q.U1_c70_76",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c76_84": {
+  "statement": "T_U1at (3 / 2 * (84)) ≤ Q.U1_c76_84",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c84_92": {
+  "statement": "T_U1at (3 / 2 * (92)) ≤ Q.U1_c84_92",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c92_100": {
+  "statement": "T_U1at (3 / 2 * (100)) ≤ Q.U1_c92_100",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c100_110": {
+  "statement": "T_U1at (3 / 2 * (110)) ≤ Q.U1_c100_110",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c110_120": {
+  "statement": "T_U1at (3 / 2 * (120)) ≤ Q.U1_c110_120",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c120_130": {
+  "statement": "T_U1at (3 / 2 * (130)) ≤ Q.U1_c120_130",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c130_140": {
+  "statement": "T_U1at (3 / 2 * (140)) ≤ Q.U1_c130_140",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c140_150": {
+  "statement": "T_U1at (3 / 2 * (150)) ≤ Q.U1_c140_150",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c150_159": {
+  "statement": "T_U1at (3 / 2 * (159)) ≤ Q.U1_c150_159",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "U1_c159_16867o100": {
+  "statement": "T_U1at (3 / 2 * (16867 / 100)) ≤ Q.U1_c159_16867o100",
+  "paper": "LU:379 (Ū = U₁(1.5ρ) at the right cell end)",
+  "script": "EXP:364–365",
+  "route": "[L] Lean proof: rpow bound (1.5b)^p (log/exp bounds)"
+ },
+ "pU1_3795": {
+  "statement": "T_pU1_3795 ≤ Q.pU1_3795",
+  "paper": "LU:250, 303 (|z₁| ≤ b₁ + pU₁(379.5λ₁))",
+  "script": "EXP:369",
+  "route": "[L] Lean proof: rpow bound 379.5^p"
+ }
+}

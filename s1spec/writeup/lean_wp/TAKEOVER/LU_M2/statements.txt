@@ -1,0 +1,262 @@
+@VJ.hasDerivAt_iteratedDeriv_slice : ∀ {O : Set (ℝ × ℝ)} (j : ℕ) {F : ℝ × ℝ → ℝ},
+  ContDiffOn ℝ (↑⊤) F O →
+    IsOpen O →
+      ∀ {τ x : ℝ},
+        (τ, x) ∈ O →
+          HasDerivAt (fun t => iteratedDeriv j (fun y => F (t, y)) x) (iteratedDeriv j (fun y => VJ.pT F (τ, y)) x) τ
+@U1s_eq : ∀ {B : CWFlow.Hairclip.Step3.BSData} {τ : ℝ},
+  0 < B.lam1 → 0 < B.lam τ → U1s B τ = fun s => U1amp B τ * Real.exp (CWFlow.Hairclip.Step3.pExp * s)
+@iteratedDeriv_U1s : ∀ {B : CWFlow.Hairclip.Step3.BSData} {τ : ℝ},
+  0 < B.lam1 → 0 < B.lam τ → ∀ (k : ℕ) (s : ℝ), iteratedDeriv k (U1s B τ) s = CWFlow.Hairclip.Step3.pExp ^ k * U1s B τ s
+def CWFlow.Hairclip.Step3.LemmaU.Rhat : CWFlow.Hairclip.Step3.BSData → ℝ → ℝ → ℝ → ℝ :=
+fun B cθ τ s =>
+  B.b τ * cθ * Real.exp (-s) * (CWFlow.Hairclip.Step3.pExp * U1s B τ s) -
+    Real.exp (-(4 * s)) * CWFlow.Hairclip.Step3.SA.D1.Lop (CWFlow.Hairclip.Step3.SA.slopeG (U1s B τ)) s
+def CWFlow.Hairclip.Step3.LemmaU.vRHS : CWFlow.Hairclip.Step3.BSData → ℝ → ℝ → ℝ → ℝ :=
+fun B cθ τ s =>
+  -(CWFlow.Hairclip.Step3.SA.D1.cOf (B.a τ) (B.b τ) cθ s * CWFlow.Hairclip.Step3.sDer 1 (B.v τ) s) -
+      Real.exp (-(4 * s)) *
+        CWFlow.Hairclip.Step3.SA.D1.Lop
+          (fun s' =>
+            CWFlow.Hairclip.Step3.SA.slopeG (CWFlow.Hairclip.Step3.SA.D1.Vsl B τ) s' -
+              CWFlow.Hairclip.Step3.SA.slopeG (U1s B τ) s')
+          s +
+    Rhat B cθ τ s
+@v_equation : ∀ {B : CWFlow.Hairclip.Step3.BSData} {cθ τ s : ℝ} {I : Set ℝ},
+  0 < B.lam1 →
+    0 < B.lam τ →
+      CWFlow.Hairclip.Step3.FrameLaw B τ →
+        IsOpen I →
+          s ∈ I →
+            ContDiffOn ℝ (↑⊤) (CWFlow.Hairclip.Step3.SA.D1.Vsl B τ) I →
+              CWFlow.Hairclip.Step3.SA.SlopeEqAt (B.a τ) (B.b τ) cθ (fun q => B.f q.1 (Real.exp q.2)) τ s →
+                HasDerivAt (fun t => B.v t (Real.exp s)) (vRHS B cθ τ s) τ
+def CWFlow.Hairclip.Step3.LemmaU.A2U : CWFlow.Hairclip.Step3.BSData → ℝ → ℝ → ℝ :=
+fun B τ s => CWFlow.Hairclip.LemmaO.coefA (CWFlow.Hairclip.Step3.SA.D1.Vsl B τ s)
+def CWFlow.Hairclip.Step3.LemmaU.A1U : CWFlow.Hairclip.Step3.BSData → ℝ → ℝ → ℝ :=
+fun B τ s =>
+  -CWFlow.Hairclip.LemmaO.coefA (CWFlow.Hairclip.Step3.SA.D1.Vsl B τ s) +
+    CWFlow.Hairclip.LemmaO.coefB (CWFlow.Hairclip.Step3.SA.D1.Vsl B τ s) *
+      (deriv (CWFlow.Hairclip.Step3.SA.D1.Vsl B τ) s + CWFlow.Hairclip.Step3.pExp * U1s B τ s)
+def CWFlow.Hairclip.Step3.LemmaU.A0U : CWFlow.Hairclip.Step3.BSData → ℝ → ℝ → ℝ :=
+fun B τ s =>
+  CWFlow.Hairclip.Step3.SA.D1.Coef.A0pt (U1s B τ s) (CWFlow.Hairclip.Step3.pExp * U1s B τ s)
+    (CWFlow.Hairclip.Step3.pExp ^ 2 * U1s B τ s) (CWFlow.Hairclip.Step3.SA.D1.Vsl B τ s)
+@calG_decompU : ∀ {B : CWFlow.Hairclip.Step3.BSData} {τ s : ℝ} {I : Set ℝ},
+  0 < B.lam1 →
+    0 < B.lam τ →
+      IsOpen I →
+        s ∈ I →
+          ContDiffOn ℝ (↑⊤) (CWFlow.Hairclip.Step3.SA.D1.Vsl B τ) I →
+            CWFlow.Hairclip.Step3.SA.slopeG (CWFlow.Hairclip.Step3.SA.D1.Vsl B τ) s -
+                CWFlow.Hairclip.Step3.SA.slopeG (U1s B τ) s =
+              A2U B τ s * CWFlow.Hairclip.Step3.sDer 2 (B.v τ) s + A1U B τ s * CWFlow.Hairclip.Step3.sDer 1 (B.v τ) s +
+                A0U B τ s * CWFlow.Hairclip.Step3.sDer 0 (B.v τ) s
+@AU_contDiffOn : ∀ {B : CWFlow.Hairclip.Step3.BSData} {τ : ℝ} {I : Set ℝ},
+  0 < B.lam1 →
+    0 < B.lam τ →
+      IsOpen I →
+        ContDiffOn ℝ (↑⊤) (CWFlow.Hairclip.Step3.SA.D1.Vsl B τ) I →
+          ContDiffOn ℝ (↑⊤) (A2U B τ) I ∧ ContDiffOn ℝ (↑⊤) (A1U B τ) I ∧ ContDiffOn ℝ (↑⊤) (A0U B τ) I
+@vRHS_eq_coef : ∀ {B : CWFlow.Hairclip.Step3.BSData} {cθ τ s : ℝ} {I : Set ℝ},
+  0 < B.lam1 →
+    0 < B.lam τ →
+      IsOpen I →
+        s ∈ I →
+          ContDiffOn ℝ (↑⊤) (CWFlow.Hairclip.Step3.SA.D1.Vsl B τ) I →
+            vRHS B cθ τ s =
+              -(CWFlow.Hairclip.Step3.SA.D1.cOf (B.a τ) (B.b τ) cθ s * CWFlow.Hairclip.Step3.sDer 1 (B.v τ) s) -
+                  Real.exp (-(4 * s)) *
+                    CWFlow.Hairclip.Step3.SA.D1.Lop
+                      (fun s' =>
+                        A2U B τ s' * CWFlow.Hairclip.Step3.sDer 2 (B.v τ) s' +
+                            A1U B τ s' * CWFlow.Hairclip.Step3.sDer 1 (B.v τ) s' +
+                          A0U B τ s' * CWFlow.Hairclip.Step3.sDer 0 (B.v τ) s')
+                      s +
+                Rhat B cθ τ s
+def CWFlow.Hairclip.Step3.LemmaU.SlopeOn : CWFlow.Hairclip.Step3.BSData → ℝ → ℝ → Prop :=
+fun B σ cθ =>
+  ∀ τ ∈ Set.Ioo B.τ₁ σ,
+    ∀ s ∈ Set.Ioo (Real.log 28) (Real.log (379.5 * B.lam1 / B.lam τ)),
+      CWFlow.Hairclip.Step3.SA.SlopeEqAt (B.a τ) (B.b τ) cθ (fun q => B.f q.1 (Real.exp q.2)) τ s
+@vRHS_contDiffAt : ∀ {B : CWFlow.Hairclip.Step3.BSData} {σ cθ : ℝ},
+  lamPos_input B σ →
+    frame_input B σ →
+      smooth_input B σ →
+        SlopeOn B σ cθ →
+          ∀ {τ s : ℝ},
+            τ ∈ Set.Ioo B.τ₁ σ →
+              s ∈ Set.Ioo (Real.log 28) (Real.log (379.5 * B.lam1 / B.lam τ)) → ContDiffAt ℝ (↑⊤) (vRHS B cθ τ) s
+@zT_hasDerivAt : ∀ {B : CWFlow.Hairclip.Step3.BSData} {σ cθ : ℝ},
+  lamPos_input B σ →
+    frame_input B σ →
+      smooth_input B σ →
+        SlopeOn B σ cθ →
+          ∀ (j : ℕ) {τ s : ℝ},
+            τ ∈ Set.Ioo B.τ₁ σ →
+              s ∈ Set.Ioo (Real.log 28) (Real.log (379.5 * B.lam1 / B.lam τ)) →
+                HasDerivAt (fun t => CWFlow.Hairclip.Step3.sDer j (B.v t) s) (iteratedDeriv j (vRHS B cθ τ) s) τ
+@zT_of_inputs : ∀ {B : CWFlow.Hairclip.Step3.BSData} {σ : ℝ} {K : CWFlow.Hairclip.Step3.BSConsts},
+  UInputs B K σ →
+    ∃ cθ,
+      |cθ| ≤ 1 ∧
+        ∀ (j : ℕ),
+          ∀ τ ∈ Set.Ioo B.τ₁ σ,
+            ∀ s ∈ Set.Ioo (Real.log 28) (Real.log (379.5 * B.lam1 / B.lam τ)),
+              HasDerivAt (fun t => CWFlow.Hairclip.Step3.sDer j (B.v t) s) (iteratedDeriv j (vRHS B cθ τ) s) τ
+@Rhat_jet : ∀ {B : CWFlow.Hairclip.Step3.BSData} {τ : ℝ},
+  0 < B.lam1 →
+    0 < B.lam τ →
+      ∀ (cθ : ℝ) (j : ℕ) (s : ℝ),
+        iteratedDeriv j (Rhat B cθ τ) s =
+          B.b τ * cθ * CWFlow.Hairclip.Step3.pExp * (CWFlow.Hairclip.Step3.pExp - 1) ^ j * Real.exp (-s) * U1s B τ s -
+            Real.exp (-(4 * s)) * NumUHair.cpF j (U1s B τ s)
+cpF_odd : ∀ (j : ℕ) (U : ℝ), NumUHair.cpF j (-U) = -NumUHair.cpF j U
+@cpF_abs_le : ∀ {j : ℕ} {cp : ℝ},
+  NumUHair.PwLe (NumUHair.kCprime j) (Set.Ioc 0 (1 / 10)) cp → ∀ {U : ℝ}, |U| ≤ 1 / 10 → |NumUHair.cpF j U| ≤ cp * |U|
+@Rhat_jet_abs_le : ∀ {B : CWFlow.Hairclip.Step3.BSData} {τ cθ cp bb Um : ℝ} {j : ℕ},
+  0 < B.lam1 →
+    0 < B.lam τ →
+      |B.b τ| ≤ bb →
+        |cθ| ≤ 1 →
+          NumUHair.PwLe (NumUHair.kCprime j) (Set.Ioc 0 (1 / 10)) cp →
+            0 ≤ cp →
+              ∀ {s : ℝ},
+                |U1s B τ s| ≤ Um →
+                  Um ≤ 1 / 10 →
+                    |iteratedDeriv j (Rhat B cθ τ) s| ≤
+                      bb * CWFlow.Hairclip.Step3.pExp * Um * Real.exp (-s) + cp * Um * Real.exp (-(4 * s))
+def CWFlow.Hairclip.Step3.LemmaU.phiForc : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun bb cp Um DP IW E6 x =>
+  bb * CWFlow.Hairclip.Step3.pExp * Um * √(DP * IW) * x + cp * Um * √DP * E6 / (2 * 28 ^ 2) * x ^ 2
+def CWFlow.Hairclip.Step3.LemmaU.PhiForc : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun cp Um DP IW E6 yc =>
+  (CWFlow.Hairclip.Step3.SA.abar * CWFlow.Hairclip.Step3.pExp * Um / yc * √(DP * IW) +
+      cp * Um * E6 * √DP / (4 * 28 ^ 4) * (28 / yc) ^ 2) /
+    (1 / 4 - CWFlow.Hairclip.Step3.SA.abar)
+@forc_wl2_le : ∀ {B : CWFlow.Hairclip.Step3.BSData} {τ ρ cθ cp bb Um DP IW E6 b : ℝ} {j : ℕ},
+  0 < B.lam1 →
+    0 < B.lam τ →
+      0 < ρ →
+        Real.log 28 ≤ b →
+          |B.b τ| ≤ bb →
+            |cθ| ≤ 1 →
+              NumUHair.PwLe (NumUHair.kCprime j) (Set.Ioc 0 (1 / 10)) cp →
+                0 ≤ cp →
+                  (∀ s ∈ Set.Icc (Real.log 28) b, |U1s B τ s| ≤ Um) →
+                    Um ≤ 1 / 10 →
+                      NumUHair.T_D28phi28 ≤ DP →
+                        MeasureTheory.Integrable (fun σ => CWFlow.Hairclip.Step3.WU σ * Real.exp (-(2 * σ)))
+                            MeasureTheory.volume →
+                          NumUHair.T_int_W_em2s ≤ IW →
+                            Real.exp (3 / 5) ≤ E6 →
+                              CWFlow.Hairclip.K6.wl2 (CWFlow.Hairclip.Step3.PsiU B.lam1 (B.lam τ) ρ) (Real.log 28) b
+                                  (iteratedDeriv j (Rhat B cθ τ)) ≤
+                                phiForc bb cp Um DP IW E6 (B.lam τ / ρ)
+@int_lam_pow_le : ∀ {B : CWFlow.Hairclip.Step3.BSData} {σ : ℝ},
+  frame_input B σ →
+    lamPos_input B σ →
+      modAB_input B σ →
+        ∀ {t0 τ ρ : ℝ},
+          B.τ₁ ≤ t0 →
+            t0 ≤ τ →
+              τ ≤ σ → 0 < ρ → ∀ {k : ℕ}, 0 < k → ∫ (t : ℝ) in t0..τ, (B.lam t / ρ) ^ k ≤ (B.lam t0 / ρ) ^ k / (↑k * cm)
+@forc_time_le : ∀ {B : CWFlow.Hairclip.Step3.BSData} {σ : ℝ},
+  frame_input B σ →
+    lamPos_input B σ →
+      modAB_input B σ →
+        ∀ {t0 τ ρ cp Um DP IW E6 : ℝ},
+          B.τ₁ ≤ t0 →
+            t0 ≤ τ →
+              τ ≤ σ →
+                0 < ρ →
+                  0 ≤ cp →
+                    0 ≤ Um →
+                      0 ≤ DP →
+                        0 ≤ IW →
+                          0 ≤ E6 →
+                            ∫ (t : ℝ) in t0..τ, phiForc CWFlow.Hairclip.Step3.SA.abar cp Um DP IW E6 (B.lam t / ρ) ≤
+                              PhiForc cp Um DP IW E6 (ρ / B.lam t0)
+@forc_pair_le : ∀ {B : CWFlow.Hairclip.Step3.BSData} {σ τ ρ cθ : ℝ} {j : ℕ},
+  smooth_input B σ →
+    τ ∈ Set.Icc B.τ₁ σ →
+      0 < B.lam1 →
+        0 < B.lam τ →
+          B.lam τ ≤ B.lam1 →
+            |∫ (s : ℝ) in Real.log 28..Real.log (379.5 * B.lam1 / B.lam τ),
+                  CWFlow.Hairclip.Step3.PsiU B.lam1 (B.lam τ) ρ s * CWFlow.Hairclip.Step3.sDer j (B.v τ) s *
+                    iteratedDeriv j (Rhat B cθ τ) s| ≤
+              √(CWFlow.Hairclip.Step3.energyU B.lam1 (B.lam τ) ρ (B.v τ) j) *
+                CWFlow.Hairclip.K6.wl2 (CWFlow.Hairclip.Step3.PsiU B.lam1 (B.lam τ) ρ) (Real.log 28)
+                  (Real.log (379.5 * B.lam1 / B.lam τ)) (iteratedDeriv j (Rhat B cθ τ))
+@U1s_abs_le : ∀ {B : CWFlow.Hairclip.Step3.BSData} {τ s : ℝ},
+  0 < B.lam1 →
+    0 < B.lam τ →
+      |B.alpha B.τ₁| ≤ CWFlow.Hairclip.Step3.alpha1 → s ≤ Real.log (379.5 * B.lam1 / B.lam τ) → |U1s B τ s| ≤ 9 / 100
+@U1s_abs_le_ramp : ∀ {B : CWFlow.Hairclip.Step3.BSData} {τ s : ℝ},
+  0 < B.lam1 →
+    0 < B.lam τ →
+      B.lam τ ≤ B.lam1 → |B.alpha B.τ₁| ≤ CWFlow.Hairclip.Step3.alpha1 → s ≤ Real.log 56 → |U1s B τ s| ≤ 1 / 80
+structure CWFlow.Hairclip.Step3.LemmaU.UBox (f fD z0 z1 U : ℝ) : Prop
+number of parameters: 5
+fields:
+  CWFlow.Hairclip.Step3.LemmaU.UBox.f_le : |f| ≤ 0.15
+  CWFlow.Hairclip.Step3.LemmaU.UBox.fD_le : |fD| ≤ 0.52
+  CWFlow.Hairclip.Step3.LemmaU.UBox.z0_le : |z0| ≤ 0.16
+  CWFlow.Hairclip.Step3.LemmaU.UBox.z1_le : |z1| ≤ 0.534
+  CWFlow.Hairclip.Step3.LemmaU.UBox.U_le : |U| ≤ 9 / 100
+constructor:
+  CWFlow.Hairclip.Step3.LemmaU.UBox.mk {f fD z0 z1 U : ℝ} (f_le : |f| ≤ 0.15) (fD_le : |fD| ≤ 0.52)
+    (z0_le : |z0| ≤ 0.16) (z1_le : |z1| ≤ 0.534) (U_le : |U| ≤ 9 / 100) : UBox f fD z0 z1 U
+@uBox : ∀ {S : CWFlow.Hairclip.Shrinker} {Ds : CWFlow.Hairclip.Step3.SlowData} {γ : ℝ × ℝ → ℂ} {θ₀ : ℝ}
+  {B : CWFlow.Hairclip.Step3.BSData} {K : CWFlow.Hairclip.Step3.BSConsts} {σ : ℝ},
+  CWFlow.Hairclip.Step3.BS S Ds γ θ₀ B K σ →
+    UInputs B K σ →
+      K.Bh 1 ≤ 564998e-9 ∧ K.Bh 2 ≤ 0.370787 →
+        ∀ {τ y : ℝ},
+          τ ∈ Set.Icc B.τ₁ σ →
+            28 ≤ y →
+              B.lam τ * y ≤ 379.5 * B.lam1 →
+                UBox (B.f τ y) (B.fD τ y) (B.v τ y) (CWFlow.Hairclip.Step3.sDer 1 (B.v τ) (Real.log y))
+                  (CWFlow.Hairclip.Step3.U1At (B.alpha B.τ₁) B.lam1 (B.lam τ) y)
+@uBox_core : ∀ {S : CWFlow.Hairclip.Shrinker} {Ds : CWFlow.Hairclip.Step3.SlowData} {γ : ℝ × ℝ → ℂ} {θ₀ : ℝ}
+  {B : CWFlow.Hairclip.Step3.BSData} {K : CWFlow.Hairclip.Step3.BSConsts} {σ : ℝ},
+  CWFlow.Hairclip.Step3.BS S Ds γ θ₀ B K σ →
+    UInputs B K σ →
+      ∀ {τ y : ℝ},
+        τ ∈ Set.Icc B.τ₁ σ →
+          28 ≤ y →
+            y ≤ 60 →
+              |B.f τ y| ≤ 0.11 ∧
+                |B.fD τ y| ≤ 0.52 ∧
+                  |B.v τ y| ≤ 154e-4 ∧
+                    |CWFlow.Hairclip.Step3.sDer 1 (B.v τ) (Real.log y)| ≤ 0.534 ∧
+                      (y ≤ 56 → |CWFlow.Hairclip.Step3.U1At (B.alpha B.τ₁) B.lam1 (B.lam τ) y| ≤ 1 / 80)
+@uBox_zone12 : ∀ {S : CWFlow.Hairclip.Shrinker} {Ds : CWFlow.Hairclip.Step3.SlowData} {γ : ℝ × ℝ → ℂ} {θ₀ : ℝ}
+  {B : CWFlow.Hairclip.Step3.BSData} {K : CWFlow.Hairclip.Step3.BSConsts} {σ : ℝ},
+  CWFlow.Hairclip.Step3.BS S Ds γ θ₀ B K σ →
+    UInputs B K σ →
+      K.Bh 1 ≤ 564998e-9 ∧ K.Bh 2 ≤ 0.370787 →
+        ∀ {τ y : ℝ},
+          τ ∈ Set.Icc B.τ₁ σ →
+            56 ≤ y →
+              B.lam τ * y < CWFlow.Hairclip.Step3.rChi * B.lam1 →
+                |B.f τ y| ≤ 0.15 ∧
+                  |B.fD τ y| ≤ 0.52 ∧ |B.v τ y| ≤ 0.16 ∧ |CWFlow.Hairclip.Step3.sDer 1 (B.v τ) (Real.log y)| ≤ 0.29
+@uBox_zone3 : ∀ {B : CWFlow.Hairclip.Step3.BSData} {K : CWFlow.Hairclip.Step3.BSConsts} {σ : ℝ},
+  UInputs B K σ →
+    ∀ {τ y : ℝ},
+      τ ∈ Set.Icc B.τ₁ σ →
+        CWFlow.Hairclip.Step3.rChi * B.lam1 ≤ B.lam τ * y →
+          B.lam τ * y ≤ 379.5 * B.lam1 →
+            |B.f τ y| ≤ 0.10032 ∧
+              |B.fD τ y| ≤ 0.42016 ∧ |B.v τ y| ≤ 14306e-6 ∧ |CWFlow.Hairclip.Step3.sDer 1 (B.v τ) (Real.log y)| ≤ 0.534
+@uBox_zone3_Z1R : ∀ {B : CWFlow.Hairclip.Step3.BSData} {K : CWFlow.Hairclip.Step3.BSConsts} {σ : ℝ},
+  NumUHair.QLink NumUHair.QHair →
+    UInputs B K σ →
+      ∀ {τ y : ℝ},
+        τ ∈ Set.Icc B.τ₁ σ →
+          CWFlow.Hairclip.Step3.rChi * B.lam1 ≤ B.lam τ * y →
+            B.lam τ * y ≤ 379.5 * B.lam1 → |CWFlow.Hairclip.Step3.sDer 1 (B.v τ) (Real.log y)| ≤ 0.508289
+
+== CWFlow/Hairclip/LemmaU/M2Print.lean: rc=0 killed=False time=30s lowest_commit=11308MB

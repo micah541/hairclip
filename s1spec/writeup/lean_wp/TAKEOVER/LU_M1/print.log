@@ -1,0 +1,151 @@
+IsJ3 : (ℕ → ℝ → ℝ) → Finset ℝ → Prop
+@IsJ3.mul : ∀ {f g : ℕ → ℝ → ℝ} {B : Finset ℝ}, IsJ3 f B → IsJ3 g B → IsJ3 (mulJ f g) B
+@IsJ3.affine : ∀ {J : ℕ → ℝ → ℝ} {B B' : Finset ℝ},
+  IsJ3 J B → ∀ {a L : ℝ}, 0 < L → (∀ t ∈ B, a + L * t ∈ B') → IsJ3 (affineJ J a L) B'
+@IsJ3.smooth : ∀ {T : ℝ → ℝ}, ContDiff ℝ 3 T → ∀ (B : Finset ℝ), IsJ3 (smoothJ T) B
+@iteratedDeriv_eq_jet : ∀ {f : ℝ → ℝ} {J : ℕ → ℝ → ℝ} {U : Set ℝ},
+  IsOpen U →
+    ∀ (n : ℕ),
+      (∀ x ∈ U, f x = J 0 x) →
+        (∀ l < n, ∀ x ∈ U, HasDerivAt (J l) (J (l + 1) x) x) → ∀ l ≤ n, ∀ x ∈ U, iteratedDeriv l f x = J l x
+@isJ3_psiJ : ∀ {lam1 lam : ℝ} (ρ : ℝ), 0 < lam1 → 0 < lam → IsJ3 (psiJ lam1 lam ρ) (BkU lam1 lam)
+@psiJ_zero_eq : ∀ {lam1 lam : ℝ} (ρ : ℝ),
+  0 < lam1 → 0 < lam → ∀ (s : ℝ), psiJ lam1 lam ρ 0 s = CWFlow.Hairclip.Step3.PsiU lam1 lam ρ s
+@psiJ_divForm : ∀ {lam1 lam : ℝ} (ρ : ℝ),
+  0 < lam1 →
+    0 < lam →
+      lam ≤ lam1 →
+        have X := psiJ lam1 lam ρ;
+        have lo := Real.log 28;
+        have hi := Real.log (379.5 * lam1 / lam);
+        lo ≤ hi ∧
+          (∀ s ∈ Set.Ioo lo hi, s ∉ BkU lam1 lam → ∀ m < 3, HasDerivAt (X m) (X (m + 1) s) s) ∧
+            (∀ m < 3, ContinuousOn (X m) (Set.Icc lo hi)) ∧
+              (∀ m < 3, X m lo = 0) ∧
+                (∀ m < 3, X m hi = 0) ∧
+                  MeasureTheory.IntegrableOn (X 3) (Set.Icc lo hi) MeasureTheory.volume ∧
+                    ∀ (s : ℝ), X 0 s = CWFlow.Hairclip.Step3.PsiU lam1 lam ρ s
+@psiJ_eq_zero_of_le : ∀ {lam1 lam ρ s : ℝ}, s ≤ Real.log 28 → ∀ (m : ℕ), psiJ lam1 lam ρ m s = 0
+@psiJ_eq_zero_of_ge : ∀ {lam1 lam ρ s : ℝ},
+  0 < lam1 → 0 < lam → Real.log (379.5 * lam1 / lam) ≤ s → ∀ (m : ℕ), psiJ lam1 lam ρ m s = 0
+@psiJ_split : ∀ {lam1 lam : ℝ} (ρ : ℝ),
+  0 < lam1 →
+    0 < lam →
+      lam ≤ lam1 →
+        ∀ {m : ℕ},
+          m ≤ 3 →
+            ∀ (s : ℝ),
+              psiJ lam1 lam ρ m s =
+                etaSqJ 0 s * chiSqJ (Real.log (lam1 / lam)) 0 s * thJ (Real.log (ρ / lam)) m s +
+                    chiSqJ (Real.log (lam1 / lam)) 0 s * remEtaJ (Real.log (ρ / lam)) m s +
+                  etaSqJ 0 s * remChiJ (Real.log (lam1 / lam)) (Real.log (ρ / lam)) m s
+@etaSqJ_off : ∀ {s : ℝ}, s ∉ Set.Ioo (Real.log 28) (Real.log 56) → ∀ (k : ℕ), 1 ≤ k → k ≤ 3 → etaSqJ k s = 0
+@chiSqJ_off : ∀ {v s : ℝ},
+  s ∉ Set.Ioo (Real.log 253 + v) (Real.log 253 + v + CWFlow.Hairclip.Step3.ell1) →
+    ∀ (k : ℕ), 1 ≤ k → k ≤ 3 → chiSqJ v k s = 0
+@etaSqJ_of_ge56 : ∀ {s : ℝ}, Real.log 56 ≤ s → etaSqJ 0 s = 1 ∧ ∀ (k : ℕ), 1 ≤ k → k ≤ 3 → etaSqJ k s = 0
+@chiSqJ_of_le : ∀ {v s : ℝ}, s ≤ Real.log 253 + v → chiSqJ v 0 s = 1 ∧ ∀ (k : ℕ), 1 ≤ k → k ≤ 3 → chiSqJ v k s = 0
+WU_monotoneOn : MonotoneOn CWFlow.Hairclip.Step3.WU (Set.Iic (CWFlow.Hairclip.Step3.ell1 / 2))
+WU_antitoneOn : AntitoneOn CWFlow.Hairclip.Step3.WU (Set.Ici (CWFlow.Hairclip.Step3.ell1 / 2))
+hasDerivAt_DUphiU : ∀ (s : ℝ),
+  HasDerivAt (fun s => CWFlow.Hairclip.Step3.DU s * CWFlow.Hairclip.Step3.phiU s)
+    (CWFlow.Hairclip.Step3.DU s * CWFlow.Hairclip.Step3.phiU s *
+      (-4 * thetaU s - CWFlow.Hairclip.Step3.Kb * Real.exp (-s)))
+    s
+logDeriv_DUphiU : ∀ (s : ℝ),
+  deriv (fun s => CWFlow.Hairclip.Step3.DU s * CWFlow.Hairclip.Step3.phiU s) s /
+      (CWFlow.Hairclip.Step3.DU s * CWFlow.Hairclip.Step3.phiU s) =
+    -4 * thetaU s - CWFlow.Hairclip.Step3.Kb * Real.exp (-s)
+@hasDerivAt_PsiU_tau : ∀ {lam1 ρ c s τ : ℝ} {lam : ℝ → ℝ},
+  0 < lam1 →
+    0 < ρ →
+      0 < lam τ →
+        HasDerivAt lam (-c * lam τ) τ →
+          HasDerivAt (fun τ' => CWFlow.Hairclip.Step3.PsiU lam1 (lam τ') ρ s)
+            (-c *
+              (CWFlow.Hairclip.Step3.etaU (Real.exp s) ^ 2 *
+                    deriv
+                      (fun x =>
+                        CWFlow.Hairclip.Step3.chiU lam1 (lam τ * Real.exp x) ^ 2 *
+                          CWFlow.Hairclip.Step3.WU (x - Real.log (ρ / lam τ)))
+                      s *
+                  CWFlow.Hairclip.Step3.DU s *
+                CWFlow.Hairclip.Step3.phiU s))
+            τ
+ThPhi_eq_ThetaPhiW : ∀ (sρ : ℝ), ThPhi sρ = CWFlow.Hairclip.Step3.LemmaU.NumUHair.ThetaPhiW sρ
+ThPhi_eq_ThPhiIn : ∀ (sρ : ℝ),
+  ThPhi sρ = CWFlow.Hairclip.Step3.LemmaU.NumUHair.ThPhiIn (sρ - Real.log 56) CWFlow.Hairclip.Step3.gU
+@ThPhi_eq_ThPhiOut : ∀ {lam1 lam ρ : ℝ},
+  0 < lam1 →
+    0 < lam →
+      0 < ρ →
+        ThPhi (Real.log (ρ / lam)) =
+          CWFlow.Hairclip.Step3.LemmaU.NumUHair.ThPhiOut (Real.log (253 * lam1 / ρ)) CWFlow.Hairclip.Step3.gU
+            (Real.log (lam1 / lam))
+@etaU_exp_eq_etaP : ∀ {s : ℝ},
+  s ∈ Set.Icc (Real.log 28) (Real.log 56) →
+    CWFlow.Hairclip.Step3.etaU (Real.exp s) = CWFlow.Hairclip.Step3.LemmaU.NumUHair.etaP s
+@iteratedDeriv_etaSq_eq : ∀ {s : ℝ},
+  s ∈ Set.Ioo (Real.log 28) (Real.log 56) →
+    ∀ (k : ℕ),
+      iteratedDeriv k (fun x => CWFlow.Hairclip.Step3.etaU (Real.exp x) ^ 2) s =
+        iteratedDeriv k CWFlow.Hairclip.Step3.LemmaU.NumUHair.etaSqP s
+@etaSqJ_eq_iteratedDeriv : ∀ {s : ℝ},
+  s ∈ Set.Ioo (Real.log 28) (Real.log 56) →
+    ∀ {l : ℕ}, l ≤ 3 → etaSqJ l s = iteratedDeriv l CWFlow.Hairclip.Step3.LemmaU.NumUHair.etaSqP s
+@chiU_exp_eq_chiC : ∀ {lam1 lam : ℝ},
+  0 < lam1 →
+    0 < lam →
+      ∀ (s : ℝ),
+        CWFlow.Hairclip.Step3.chiU lam1 (lam * Real.exp s) =
+          CWFlow.Hairclip.Step3.LemmaU.NumUHair.chiC (Real.log (lam1 / lam)) s
+@chiSqJ_eq_iteratedDeriv : ∀ {v s : ℝ},
+  0 < (s - Real.log 253 - v) / CWFlow.Hairclip.Step3.ell1 →
+    (s - Real.log 253 - v) / CWFlow.Hairclip.Step3.ell1 < 1 →
+      ∀ {l : ℕ}, l ≤ 3 → chiSqJ v l s = iteratedDeriv l (CWFlow.Hairclip.Step3.LemmaU.NumUHair.chiSqO v) s
+remEtaJ_eq_remIn : ∀ (sρ : ℝ) {m : ℕ},
+  m ≤ 3 →
+    ∀ {s : ℝ},
+      s ∈ Set.Ioo (Real.log 28) (Real.log 56) →
+        remEtaJ sρ m s =
+          CWFlow.Hairclip.Step3.LemmaU.NumUHair.remIn m (sρ - Real.log 56) CWFlow.Hairclip.Step3.gU s *
+            CWFlow.Hairclip.Step3.LemmaU.NumUHair.ThPhiIn (sρ - Real.log 56) CWFlow.Hairclip.Step3.gU s
+@remChiJ_eq_remOut : ∀ {lam1 lam ρ : ℝ},
+  0 < lam1 →
+    0 < lam →
+      0 < ρ →
+        ∀ {m : ℕ},
+          m ≤ 3 →
+            ∀ {s : ℝ},
+              0 < (s - Real.log 253 - Real.log (lam1 / lam)) / CWFlow.Hairclip.Step3.ell1 →
+                (s - Real.log 253 - Real.log (lam1 / lam)) / CWFlow.Hairclip.Step3.ell1 < 1 →
+                  remChiJ (Real.log (lam1 / lam)) (Real.log (ρ / lam)) m s =
+                    CWFlow.Hairclip.Step3.LemmaU.NumUHair.remOut m (Real.log (253 * lam1 / ρ)) CWFlow.Hairclip.Step3.gU
+                        (Real.log (lam1 / lam)) s *
+                      CWFlow.Hairclip.Step3.LemmaU.NumUHair.ThPhiOut (Real.log (253 * lam1 / ρ))
+                        CWFlow.Hairclip.Step3.gU (Real.log (lam1 / lam)) s
+@rho_ge56_of_launched : ∀ {lam1 τ₁ τ ρ : ℝ} {lam : ℝ → ℝ},
+  CWFlow.Hairclip.Step3.Launched lam1 lam τ₁ τ ρ → AntitoneOn lam (Set.Icc τ₁ τ) → lam τ ≤ lam1 → 56 * lam τ ≤ ρ
+@wtDom_of_launched : ∀ {lam1 τ₁ τ ρ s : ℝ} {lam : ℝ → ℝ},
+  CWFlow.Hairclip.Step3.Launched lam1 lam τ₁ τ ρ →
+    AntitoneOn lam (Set.Icc τ₁ τ) →
+      lam τ ≤ lam1 →
+        0 < lam τ → Real.log 28 ≤ s → (s, Real.log (ρ / lam τ)) ∈ CWFlow.Hairclip.Step3.LemmaU.NumUHair.WtDom
+def CWFlow.Hairclip.Step3.LemmaU.WJ.psiJ : ℝ → ℝ → ℝ → ℕ → ℝ → ℝ :=
+fun lam1 lam ρ => mulJ (mulJ etaSqJ (chiSqJ (Real.log (lam1 / lam)))) (thJ (Real.log (ρ / lam)))
+def CWFlow.Hairclip.Step3.LemmaU.WJ.BkU : ℝ → ℝ → Finset ℝ :=
+fun lam1 lam => {Real.log 28, Real.log 56, Real.log (253 * lam1 / lam), Real.log (379.5 * lam1 / lam)}
+def CWFlow.Hairclip.Step3.LemmaU.WJ.remEtaJ : ℝ → ℕ → ℝ → ℝ :=
+fun sρ m s => ∑ l ∈ Finset.Icc 1 m, ↑(m.choose l) * etaSqJ l s * thJ sρ (m - l) s
+def CWFlow.Hairclip.Step3.LemmaU.WJ.remChiJ : ℝ → ℝ → ℕ → ℝ → ℝ :=
+fun v sρ m s => ∑ l ∈ Finset.Icc 1 m, ↑(m.choose l) * chiSqJ v l s * thJ sρ (m - l) s
+def CWFlow.Hairclip.Step3.LemmaU.WJ.mulJ : (ℕ → ℝ → ℝ) → (ℕ → ℝ → ℝ) → ℕ → ℝ → ℝ :=
+fun f g x =>
+  match (motive := ℕ → ℝ → ℝ) x with
+  | 0 => fun s => f 0 s * g 0 s
+  | 1 => fun s => f 1 s * g 0 s + f 0 s * g 1 s
+  | 2 => fun s => f 2 s * g 0 s + 2 * (f 1 s * g 1 s) + f 0 s * g 2 s
+  | 3 => fun s => f 3 s * g 0 s + 3 * (f 2 s * g 1 s) + 3 * (f 1 s * g 2 s) + f 0 s * g 3 s
+  | n.succ.succ.succ.succ => fun x => 0
+
+== CWFlow/Hairclip/LemmaU/WJ/Print.lean: rc=0 killed=False time=25s lowest_commit=11484MB

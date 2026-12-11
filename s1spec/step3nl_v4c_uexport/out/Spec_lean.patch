@@ -1,0 +1,52 @@
+# u_export (tag v4c_uexport): proposed LemmaU/Spec.lean literal edits, NOT applied. Base: HEAD 8043db9eab7c blob 11f7fdb007716089addd601662a717f438a07b24; export sha256 0859f48fbda84bfd021f583b81e6c87384b51f66eeb9e2be6e89c12ac660743d
+# Consumers of zoneIIIBox_input / rampNorms_input (Glue/A3Improve.lean, Glue/A4Wire.lean, untracked Glue/EndgameCanon5.lean) use the names only.
+--- a/lean/CWFlow/Hairclip/LemmaU/Spec.lean
++++ b/lean/CWFlow/Hairclip/LemmaU/Spec.lean
+@@ -53,12 +53,29 @@
+   | 1 => 2.62614e-4
+   | _ => 0.02582
+ 
+-/-- Outer-ramp norms `N² ≤ (8.280e-5, 0.10149, 1.3567, 25350)` (`LU:341`; CERT-Z `DeltaR_detail.N_sq`). -/
++/-- Outer-ramp norms `N² ≤ (8.289e-5, 0.1016, 1.35806, 25350)` (u_export minimal pad of CERT-Z `DeltaR_detail.N_sq` = (8.280e-5, 0.10149,
++1.3567, 25350), `LU:341`). -/
+ def rampN2 : ℕ → ℝ
+-  | 0 => 8.280e-5
+-  | 1 => 0.10149
+-  | 2 => 1.3567
++  | 0 => 8.289e-5
++  | 1 => 0.1016
++  | 2 => 1.35806
+   | _ => 25350
++
++/-- Zone III `|z₁| ≤ b₁ + p U₁(379.5) ≤ Z1R` at `b₁ = 0.42016` (u_export; replaces the 0.50786 of the gate, which is below
++`b₁ + pU₁` already at `b₁ = 0.41974`).
++@cert file=s1spec/step3nl_v4c_uexport/out/u_export.json key=zone3_pad/Z1R lit=0.508289 dir=up kind=c (closed arithmetic: b1 + fields/pU1_3795) -/
++def Z1R : ℝ := 0.508289
++
++/-- Field-route `Ĝ_jk` (closed arithmetic from the A-sup / Γ / κ fields and the exact tables; level 2 with the merged Young
++steps, ε = 1/10). Replaces NumU `Ĝ₂₂ = 348342`, which violates (R2) (threshold 348341.82).
++@cert file=s1spec/step3nl_v4c_uexport/out/u_export.json key=fields/Ghat_22/raw raw=342768.3499253145 lit=3.4276835e5 dir=up kind=c -/
++def GhatU : ℕ → ℕ → ℝ
++  | 0, _ => 51321.6889
++  | 1, 0 => 4.93710231
++  | 1, _ => 33960.0394
++  | _, 0 => 27.9779538
++  | _, 1 => 458.488411
++  | _, _ => 342768.35
+ 
+ /-- `q = (1 − 4ā)⁻¹` (`LU:59`). -/
+ def qU : ℝ := (1 - 4 * SA.abar)⁻¹
+@@ -117,10 +134,11 @@
+         ≤ K.C0 k + K.C1 k * T
+ 
+ /-- (U1) on zone III, the box Z1 (`LU:341`; CERT-Z `box_III_380`): on `r ∈ [r_χλ₁, 379.5λ₁]`, `|f| ≤ 0.10032`,
+-`|y f_y| ≤ 0.41974`, `|z₀| ≤ 0.014291`. Producer: none (OPEN: P-f, D5a from B4 + (H5), module M15). -/
++`|y f_y| ≤ 0.42016`, `|z₀| ≤ 0.014306` (u_export minimal pad +0.1 %, was 0.41974 / 0.014291; b0 unchanged). Producer: none
++(OPEN: P-f, D5a from B4 + (H5), module M15). -/
+ def zoneIIIBox_input (B : BSData) (σ : ℝ) : Prop :=
+   ∀ τ ∈ Icc B.τ₁ σ, ∀ y : ℝ, rChi * B.lam1 ≤ B.lam τ * y → B.lam τ * y ≤ 379.5 * B.lam1 →
+-    |B.f τ y| ≤ 0.10032 ∧ |B.fD τ y| ≤ 0.41974 ∧ |B.v τ y| ≤ 0.014291
++    |B.f τ y| ≤ 0.10032 ∧ |B.fD τ y| ≤ 0.42016 ∧ |B.v τ y| ≤ 0.014306
+ 
+ /-- (U5) outer-ramp norms (`LU:254, 341`): `sup_τ ∫_ramp z_k² ≤ N_k²` (`k ≤ 2`) and
+ `∫ λ⁴ ∫_ramp z₃² dτ ≤ λ₁⁴ q N₃²` (`dt = λ⁴ dτ`). Producer: none (OPEN: P-f, module M15). -/

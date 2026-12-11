@@ -1,0 +1,142 @@
+'\\wsl.localhost\Ubuntu\home\claude\s1spec\writeup\lean_wp\TAKEOVER\LU_PU'
+CMD.EXE was started with the above path as the current directory.
+UNC paths are not supported.  Defaulting to Windows directory.
+lock busy, waiting
+CWFlow/Hairclip/LemmaU/PUArithCore.lean:340:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/LemmaU/PUArithCore.lean:169:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/LemmaU/PUArithCore.lean:338:29: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [UData.inflowT, UData.rampET, UData.rampXT, UData.rsT, UData.footT, UData.S33T, UData.T223T,
+    UData.coupT, UData.bT]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CWFlow.Hairclip.Step3.LemmaU.PU.centreB_le_cert' does not depend on any axioms
+CWFlow/Hairclip/LemmaU/PUArithCore.lean:346:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.LemmaU.PU.centreB_le_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.LemmaU.PU.centreB_le_cert' does not depend on any axioms
+structure CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid (L : UData) (C : PUCert) : Prop
+number of parameters: 2
+fields:
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.we0 : ∀ j < 3, (0 ≤ (C.we j))
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.we : ∀ j < 3, (((L.Eh j) * (L.P.dU j)) ≤ ((C.we j) ^ 2))
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.ek : ∀ j < 3, ((((L.Eh j) + (L.P.dU j)) + (2 * (C.we j))) ≤ (C.ek j))
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.J : (eps28 * L.c.SigE) ≤ C.J
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.d0 : ((L.c.SX * (L.C0 0)) + ((L.C1 0) * L.c.SigX)) ≤ C.d0
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.d1 : ((L.c.SX * (L.C0 1)) + ((L.C1 1) * L.c.SigX)) ≤ C.d1
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.x1 : (C.J * (C.ek 1)) ≤ C.x1
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.x2 : (C.J * (C.ek 2)) ≤ C.x2
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wx30 : 0 ≤ C.wx3
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wx3 : (C.d1 * ((C.J * (pExp ^ 6)) * (L.P.dU 0))) ≤ (C.wx3 ^ 2)
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.x3 : ((C.d1 + ((C.J * (pExp ^ 6)) * (L.P.dU 0))) + (2 * C.wx3)) ≤ C.x3
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.jf : (C.J * (C.ek 2)) ≤ C.jf
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.jg : (2 * (C.x3 + (((L.P.Lmax ^ 2) * C.jf) / 4))) ≤ C.jg
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.p2 : (((2 * L.P.R) * D28pL) * (C.ek 2)) ≤ C.p2
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wp20 : 0 ≤ C.wp2
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wp2 : C.p2 ≤ (C.wp2 ^ 2)
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wqa0 : 0 ≤ C.wqa
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wqa : ((C.jf ^ 3) * C.jg) ≤ (C.wqa ^ 2)
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wqb0 : 0 ≤ C.wqb
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wqb : C.wqa ≤ (C.wqb ^ 2)
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.rl0 : 0 < C.rl
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.rl : (C.rl ^ 2) ≤ 0.6931471803
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.rt20 : 0 ≤ C.rt2
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.rt2 : 2 ≤ (C.rt2 ^ 2)
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.s33 : ((L.P.c33 * C.wp2) * ((C.jf / C.rl) + (C.rt2 * C.wqb))) ≤ C.s33
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wjg0 : 0 ≤ C.wjg
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wjg : (C.jf * C.jg) ≤ (C.wjg ^ 2)
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wt10 : 0 ≤ C.wt1
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wt1 : (C.p2 * ((C.jf / 0.6931471803) + (2 * C.wjg))) ≤ (C.wt1 ^ 2)
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wsx0 : 0 ≤ C.wsx
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wsx : C.x3 ≤ (C.wsx ^ 2)
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.t223 : ((L.P.c223 * C.wt1) * C.wsx) ≤ C.t223
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.tot0 : (((((L.c.launch 0) + ((cplusB * L.c.SigIn) * (C.ek 0))) +
+            (((L.P.K 0 0) * C.J) * (C.ek 0))) +
+          ((L.P.K 0 1) * C.x1)) +
+        (L.P.outer 0)) ≤
+      (C.tot 0)
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.tot1 : (((((((L.c.launch 1) + ((cplusB * L.c.SigIn) * (C.ek 1))) +
+                ((((L.P.K 1 0) * C.J) * (C.ek 0)) + (((L.P.K 1 1) * C.J) * (C.ek 1)))) +
+              (((L.P.K 1 2) * C.x2) + ((L.P.K 1 3) * C.x3))) +
+            ((L.P.footw 1) * C.jf)) +
+          ((GhL 1 0) * ((C.J * (C.ek 0)) + ((D28pL * (C.B 0)) / (surp 0))))) +
+        (L.P.outer 1)) ≤
+      (C.tot 1)
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.tot2 : (((((((((((L.c.launch 2) + ((cplusB * L.c.SigIn) * (C.ek 2))) +
+                        (((((L.P.K 2 0) * C.J) * (C.ek 0)) + (((L.P.K 2 1) * C.J) * (C.ek 1))) +
+                          (((L.P.K 2 2) * C.J) * (C.ek 2)))) +
+                      ((L.P.K 2 3) * C.x3)) +
+                    (L.c.SigRs * (C.ek 2))) +
+                  ((L.P.footw 2) * C.jf)) +
+                C.s33) +
+              C.t223) +
+            (((GhL 2 0) * ((C.J * (C.ek 0)) + ((D28pL * (C.B 0)) / (surp 0)))) +
+              ((GhL 2 1) * ((C.J * (C.ek 1)) + ((D28pL * (C.B 1)) / (surp 1)))))) +
+          ((SA.abar * (C.B 1)) / bden)) +
+        (L.P.outer 2)) ≤
+      (C.tot 2)
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wt0 : ∀ j < 3, (0 ≤ (C.wt j))
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.wt : ∀ j < 3, ((C.tot j) ≤ ((C.wt j) ^ 2))
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.B : ∀ j < 3, ((((C.wt j) + (L.c.Phi j)) ^ 2) ≤ (C.B j))
+constructor:
+  CWFlow.Hairclip.Step3.LemmaU.PU.PUCert.Valid.mk {L : UData} {C : PUCert} (we0 : (∀ j < 3, (0 ≤ (C.we j))))
+    (we : (∀ j < 3, (((L.Eh j) * (L.P.dU j)) ≤ ((C.we j) ^ 2))))
+    (ek : (∀ j < 3, ((((L.Eh j) + (L.P.dU j)) + (2 * (C.we j))) ≤ (C.ek j)))) (J : ((eps28 * L.c.SigE) ≤ C.J))
+    (d0 : (((L.c.SX * (L.C0 0)) + ((L.C1 0) * L.c.SigX)) ≤ C.d0))
+    (d1 : (((L.c.SX * (L.C0 1)) + ((L.C1 1) * L.c.SigX)) ≤ C.d1)) (x1 : ((C.J * (C.ek 1)) ≤ C.x1))
+    (x2 : ((C.J * (C.ek 2)) ≤ C.x2)) (wx30 : (0 ≤ C.wx3))
+    (wx3 : ((C.d1 * ((C.J * (pExp ^ 6)) * (L.P.dU 0))) ≤ (C.wx3 ^ 2)))
+    (x3 : (((C.d1 + ((C.J * (pExp ^ 6)) * (L.P.dU 0))) + (2 * C.wx3)) ≤ C.x3)) (jf : ((C.J * (C.ek 2)) ≤ C.jf))
+    (jg : ((2 * (C.x3 + (((L.P.Lmax ^ 2) * C.jf) / 4))) ≤ C.jg)) (p2 : ((((2 * L.P.R) * D28pL) * (C.ek 2)) ≤ C.p2))
+    (wp20 : (0 ≤ C.wp2)) (wp2 : (C.p2 ≤ (C.wp2 ^ 2))) (wqa0 : (0 ≤ C.wqa)) (wqa : (((C.jf ^ 3) * C.jg) ≤ (C.wqa ^ 2)))
+    (wqb0 : (0 ≤ C.wqb)) (wqb : (C.wqa ≤ (C.wqb ^ 2))) (rl0 : (0 < C.rl)) (rl : ((C.rl ^ 2) ≤ 0.6931471803))
+    (rt20 : (0 ≤ C.rt2)) (rt2 : (2 ≤ (C.rt2 ^ 2)))
+    (s33 : (((L.P.c33 * C.wp2) * ((C.jf / C.rl) + (C.rt2 * C.wqb))) ≤ C.s33)) (wjg0 : (0 ≤ C.wjg))
+    (wjg : ((C.jf * C.jg) ≤ (C.wjg ^ 2))) (wt10 : (0 ≤ C.wt1))
+    (wt1 : ((C.p2 * ((C.jf / 0.6931471803) + (2 * C.wjg))) ≤ (C.wt1 ^ 2))) (wsx0 : (0 ≤ C.wsx))
+    (wsx : (C.x3 ≤ (C.wsx ^ 2))) (t223 : (((L.P.c223 * C.wt1) * C.wsx) ≤ C.t223))
+    (tot0 :
+      ((((((L.c.launch 0) + ((cplusB * L.c.SigIn) * (C.ek 0))) + (((L.P.K 0 0) * C.J) * (C.ek 0))) +
+            ((L.P.K 0 1) * C.x1)) +
+          (L.P.outer 0)) ≤
+        (C.tot 0)))
+    (tot1 :
+      ((((((((L.c.launch 1) + ((cplusB * L.c.SigIn) * (C.ek 1))) +
+                  ((((L.P.K 1 0) * C.J) * (C.ek 0)) + (((L.P.K 1 1) * C.J) * (C.ek 1)))) +
+                (((L.P.K 1 2) * C.x2) + ((L.P.K 1 3) * C.x3))) +
+              ((L.P.footw 1) * C.jf)) +
+            ((GhL 1 0) * ((C.J * (C.ek 0)) + ((D28pL * (C.B 0)) / (surp 0))))) +
+          (L.P.outer 1)) ≤
+        (C.tot 1)))
+    (tot2 :
+      ((((((((((((L.c.launch 2) + ((cplusB * L.c.SigIn) * (C.ek 2))) +
+                          (((((L.P.K 2 0) * C.J) * (C.ek 0)) + (((L.P.K 2 1) * C.J) * (C.ek 1))) +
+                            (((L.P.K 2 2) * C.J) * (C.ek 2)))) +
+                        ((L.P.K 2 3) * C.x3)) +
+                      (L.c.SigRs * (C.ek 2))) +
+                    ((L.P.footw 2) * C.jf)) +
+                  C.s33) +
+                C.t223) +
+              (((GhL 2 0) * ((C.J * (C.ek 0)) + ((D28pL * (C.B 0)) / (surp 0)))) +
+                ((GhL 2 1) * ((C.J * (C.ek 1)) + ((D28pL * (C.B 1)) / (surp 1)))))) +
+            ((SA.abar * (C.B 1)) / bden)) +
+          (L.P.outer 2)) ≤
+        (C.tot 2)))
+    (wt0 : (∀ j < 3, (0 ≤ (C.wt j)))) (wt : (∀ j < 3, ((C.tot j) ≤ ((C.wt j) ^ 2))))
+    (B : (∀ j < 3, ((((C.wt j) + (L.c.Phi j)) ^ 2) ≤ (C.B j)))) : (PUCert.Valid L C)
+@centreB_le_cert : ∀ {U L : UData} {C : PUCert},
+  ((ULe U L) →
+    ((UNn U) →
+      ((PUCert.Valid L C) → (((centreB U 0) ≤ (C.B 0)) ∧ (((centreB U 1) ≤ (C.B 1)) ∧ ((centreB U 2) ≤ (C.B 2)))))))
+
+== CWFlow/Hairclip/LemmaU/PUArithCore.lean: rc=1 killed=False time=45s lowest_commit=11290MB

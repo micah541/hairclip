@@ -1,0 +1,5607 @@
+{
+ "args": {
+  "argv": [
+   "u_replay.py",
+   "--out",
+   "../out/u_replay_run2.json"
+  ],
+  "env": {
+   "PYTHONDONTWRITEBYTECODE": null,
+   "PYTHONHASHSEED": "0"
+  },
+  "flint": "0.9.0",
+  "head": "8043db9eab7cb35cd1cdb55468c2f43729aa165b",
+  "inputs": {
+   "/home/claude/s1spec/step3nl_v4c/runs/P/modsups_fin13v4c/final_alpha_points_5e-8.json": {
+    "pin": "manifest_v39",
+    "sha256": "88d568f336dc6f251ea3a664d710d425307cee9ba514067febeece5cf92b60d9"
+   },
+   "/home/claude/s1spec/step3nl_v4c_lemmaU_bhat101/out/lemmaU_bhat101_cert.json": {
+    "pin": "UNPINNED",
+    "sha256": "348425e45d9d517d6d31a77e5d83c81c0926c4c325896026a7d8c168532a4058"
+   },
+   "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/U_GATE/tools/base_SHA256.txt": {
+    "pin": "UNPINNED",
+    "sha256": "eeaca32d87f73d241badcf75593f7341e3560aebe9813aa2a2a45816833ca762"
+   },
+   "/home/claude/s1spec/writeup/lean_wp/WP23a_U0/out/divform_L012.json": {
+    "pin": "UNPINNED",
+    "sha256": "79a4a660880cbdd8b3124c04aeafe38130c0e440181bfa761c20fdc96d3cf398"
+   },
+   "/home/claude/s1spec/writeup/lemmaO_v32/lemmaO_v32_consts.json": {
+    "pin": "manifest_v39",
+    "sha256": "c64ae6b534f69aac8fd028d5494a39579a9b7b506b714bc52742fe45dc327f9c"
+   },
+   "/home/claude/s1spec/writeup/lemmaO_v32/lemmaR_consts.json": {
+    "pin": "manifest_v39",
+    "sha256": "56b67482b972e8ff9d83565d2d4586c5cef230a6c22d4f4f237713e3329a4820"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/base_ibp/rigor/tables_exact.pkl": {
+    "pin": "manifest_v39",
+    "sha256": "861e3ac8b0bab6edec62221b299e3f80d543a8263fc83baa7fe6804c30e0ce17"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t2_A/out/A_interface.json": {
+    "pin": "manifest_v39",
+    "sha256": "c48791b2eb78ff7bd7d87944651d726f41029f91cb629a945e97e6fafa967b42"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/U_cert_v36_pass2.json": {
+    "pin": "manifest_v39",
+    "sha256": "645b3a80ac2fc0427dbd78faa9ee963366d12d7d5752ea45f0ea488495171517"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u1_ghat.json": {
+    "pin": "manifest_v39",
+    "sha256": "6f9790f82927e7cd5160443c863e6cfbe834e7b857b949988c1d1ac18545cd4f"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u2_K.json": {
+    "pin": "manifest_v39",
+    "sha256": "d559a3e48bb1e2360053ae2243213e48f09b46ee719116a8f67b7fe5d5e27d8e"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t4_cert/out/u34_primary.json": {
+    "pin": "manifest_v39",
+    "sha256": "a97046dc9eba82140aeb4cd4e33ceffcd10057671e241eeb006f9282158bc98f"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t5_zone3/out/ramp_U.json": {
+    "pin": "manifest_v39",
+    "sha256": "55317ce5a31e8e3c3b3c4b86e85ef9569bb6d5e99190b68b0f21e4cba1a0c0de"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix13_v37chain/t5_zone3/out/zone3_interface.json": {
+    "pin": "manifest_v39",
+    "sha256": "9fcafb6bcbe8da9770218ba319e70f89ee92b66f3ac1b58011abc45b3d1ea600"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/fix27_texts_v44/lemmaU_v44.tex": {
+    "pin": "UNPINNED",
+    "sha256": "5535e826f3bd31f60c62300879056af9f04d34bacd46b3aae54adbcf647216fe"
+   },
+   "/home/claude/s1spec/writeup/lemmaU/bulk/t4_cert/out/u1_ghat.json": {
+    "pin": "UNPINNED",
+    "sha256": "5a06d24cae8591f508f9f7499c7d2b4355e06cd5b9d8d2419a9a0108c5638466"
+   },
+   "/mnt/c/Users/micahw/hairclip/certificates/cert5_lemmaU/lemmaU_cert.json": {
+    "pin": "expected 4e946d6dea34352e",
+    "sha256": "4e946d6dea34352ed3e6ac6e7bd725abfbec6844e5fd9214e0d31ff42342c6d5"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/Defs2Far.lean": {
+    "pin": "git HEAD 8043db9eab7c blob 678d4592e20e (clean)",
+    "sha256": "089619c554baefb7418097b015ebd2285a69719032433bb38fc8d24ade6b1103"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/Glue/HairConsts.lean": {
+    "pin": "git HEAD 8043db9eab7c blob ed23a3fed5a7 (clean)",
+    "sha256": "21fad7f39bc70b351ea2839072f407cc11c2d3c793a6e525107982462c2e03a2"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/HandOff.lean": {
+    "pin": "git HEAD 8043db9eab7c blob e0137f5712de (clean)",
+    "sha256": "0d6baefaf529edbae8ccd4344a50a116df827215e16bd928670d90d70a7abe51"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/LemmaU/B3bcStrict.lean": {
+    "pin": "git HEAD 8043db9eab7c blob 594c094d15f9 (clean)",
+    "sha256": "c9dad7bfc2ef9dcf463d16b0eb77f73cd2a2518fd1af2cb01a557f6ebea2d133"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/LemmaU/Profile.lean": {
+    "pin": "git HEAD 8043db9eab7c blob a80272d5b70a (clean)",
+    "sha256": "32107355b5151f05cec7830afb4728d447c98a75a8ebad35e01cf8ecb7925ee4"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/LemmaU/Spec.lean": {
+    "pin": "git HEAD 8043db9eab7c blob 11f7fdb00771 (clean)",
+    "sha256": "92b1d7c393a0d7f2936c82460df3b7ff94b15efb37136ebe142baa36dfa5231c"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/LemmaU/Weight.lean": {
+    "pin": "git HEAD 8043db9eab7c blob 2a561e94e7ac (clean)",
+    "sha256": "4fcbad1286684adab47bef85806945a673ec0e55c01bb4e3ace737ef56cea298"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/SA/Consts.lean": {
+    "pin": "git HEAD 8043db9eab7c blob a85cf5e9cf6d (clean)",
+    "sha256": "9767f67c589d1e71190dc723aef27b97ab63048e7ac1a9c4c2ca3b95464a0e09"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/SA/ConstsR.lean": {
+    "pin": "git HEAD 8043db9eab7c blob 723cd330ece3 (clean)",
+    "sha256": "aec5e543f625ad4def8af5b16bb0c19760890d363cb3b9315c5e0e60fc44e222"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/SA/ConstsR2.lean": {
+    "pin": "git HEAD 8043db9eab7c blob bf02c270d575 (clean)",
+    "sha256": "686b85a065cdfda08f32ae980c95fcef15661384be07b53fb903fcc6fdeddc56"
+   }
+  },
+  "prec": 128,
+  "python": "3.14.4"
+ },
+ "closure": {
+  "at": [
+   "late",
+   1
+  ],
+  "babs": 73.0003264286851,
+  "binding": {
+   "B": [
+    4.504146763919594e-06,
+    0.000560387960743188,
+    0.3675748191285063
+   ],
+   "aux": {
+    "D": [
+     1.7312410473226234e-06,
+     0.00025358433777357257
+    ],
+    "Ek": [
+     1.202051279570951e-06,
+     0.00010443577505914573,
+     0.056790776925139556
+    ],
+    "J": 5.059728809398663e-07,
+    "JF": 2.873459301162614e-08,
+    "JG": 0.0005073378593736774,
+    "P2": 1.9451226610827115,
+    "S33": 7.576970722347443e-05,
+    "T223": 0.0004509780197206956,
+    "X": {
+     "1": 5.284166997986379e-11,
+     "2": 2.873459301162614e-08,
+     "3": 0.00025358435613034115
+    }
+   },
+   "terms": [
+    {
+     "Phi": 6.372915831676977e-09,
+     "S33": 0.0,
+     "T223": 0.0,
+     "b": 0.0,
+     "coupling": 0.0,
+     "foot": 0.0,
+     "inflow": 1.538506348203493e-06,
+     "launch": 2.877542060394756e-06,
+     "outer": 4.488088e-08,
+     "rampE": 4.886449496683721e-09,
+     "rampX": 3.830397541834363e-08,
+     "rs": 0.0,
+     "total_inside": 4.504119713513276e-06
+    },
+    {
+     "Phi": 1.4155283117679678e-08,
+     "S33": 0.0,
+     "T223": 0.0,
+     "b": 0.0,
+     "coupling": 1.2924058230267208e-10,
+     "foot": 7.57458239082971e-08,
+     "inflow": 0.00013366742803634602,
+     "launch": 0.00025499305931424234,
+     "outer": 6.785487e-06,
+     "rampE": 3.3485454174194254e-07,
+     "rampX": 0.00016453058660426703,
+     "rs": 0.0,
+     "total_inside": 0.000560387290561088
+    },
+    {
+     "Phi": 3.834281340830146e-08,
+     "S33": 7.576970722347443e-05,
+     "T223": 0.0004509780197206956,
+     "b": 4.818426043677084e-07,
+     "coupling": 1.3526555741544562e-06,
+     "foot": 7.652884156786391e-05,
+     "inflow": 0.07268655863826522,
+     "launch": 0.14100803423169236,
+     "outer": 0.01145884,
+     "rampE": 0.0006731645095313622,
+     "rampX": 0.1408960327844279,
+     "rs": 0.0002470314049777332,
+     "total_inside": 0.36757477263558513
+    }
+   ]
+  },
+  "choose": "0.01:400",
+  "late": {
+   "B": [
+    4.504146763919594e-06,
+    0.000560387960743188,
+    0.3675748191285063
+   ],
+   "aux": {
+    "D": [
+     1.7312410473226234e-06,
+     0.00025358433777357257
+    ],
+    "Ek": [
+     1.202051279570951e-06,
+     0.00010443577505914573,
+     0.056790776925139556
+    ],
+    "J": 5.059728809398663e-07,
+    "JF": 2.873459301162614e-08,
+    "JG": 0.0005073378593736774,
+    "P2": 1.9451226610827115,
+    "S33": 7.576970722347443e-05,
+    "T223": 0.0004509780197206956,
+    "X": {
+     "1": 5.284166997986379e-11,
+     "2": 2.873459301162614e-08,
+     "3": 0.00025358435613034115
+    }
+   },
+   "terms": [
+    {
+     "Phi": 6.372915831676977e-09,
+     "S33": 0.0,
+     "T223": 0.0,
+     "b": 0.0,
+     "coupling": 0.0,
+     "foot": 0.0,
+     "inflow": 1.538506348203493e-06,
+     "launch": 2.877542060394756e-06,
+     "outer": 4.488088e-08,
+     "rampE": 4.886449496683721e-09,
+     "rampX": 3.830397541834363e-08,
+     "rs": 0.0,
+     "total_inside": 4.504119713513276e-06
+    },
+    {
+     "Phi": 1.4155283117679678e-08,
+     "S33": 0.0,
+     "T223": 0.0,
+     "b": 0.0,
+     "coupling": 1.2924058230267208e-10,
+     "foot": 7.57458239082971e-08,
+     "inflow": 0.00013366742803634602,
+     "launch": 0.00025499305931424234,
+     "outer": 6.785487e-06,
+     "rampE": 3.3485454174194254e-07,
+     "rampX": 0.00016453058660426703,
+     "rs": 0.0,
+     "total_inside": 0.000560387290561088
+    },
+    {
+     "Phi": 3.834281340830146e-08,
+     "S33": 7.576970722347443e-05,
+     "T223": 0.0004509780197206956,
+     "b": 4.818426043677084e-07,
+     "coupling": 1.3526555741544562e-06,
+     "foot": 7.652884156786391e-05,
+     "inflow": 0.07268655863826522,
+     "launch": 0.14100803423169236,
+     "outer": 0.01145884,
+     "rampE": 0.0006731645095313622,
+     "rampX": 0.1408960327844279,
+     "rs": 0.0002470314049777332,
+     "total_inside": 0.36757477263558513
+    }
+   ]
+  },
+  "min_slack": 1.0082265137364803,
+  "slacks": {
+   "c100_110|0": 1.0979522763257623,
+   "c100_110|1": 1.9545790465162205,
+   "c100_110|2": 5.244354909201403,
+   "c110_120|0": 1.0633378515152376,
+   "c110_120|1": 2.0154606610427312,
+   "c110_120|2": 6.74479578660289,
+   "c120_130|0": 1.0381446040881959,
+   "c120_130|1": 2.058284369123978,
+   "c120_130|2": 8.47094855006919,
+   "c130_140|0": 1.0223195888766563,
+   "c130_140|1": 2.0927021830251626,
+   "c130_140|2": 10.363517334151467,
+   "c140_150|0": 1.0120427324181596,
+   "c140_150|1": 2.119780687673353,
+   "c140_150|2": 12.347731388323622,
+   "c150_159|0": 1.010197179432239,
+   "c150_159|1": 2.150818788152737,
+   "c150_159|2": 14.346506009788202,
+   "c159_16867o100|0": 1.0102434142448593,
+   "c159_16867o100|1": 2.174817691210349,
+   "c159_16867o100|2": 16.09966391701048,
+   "c16867o100_185|0": 1.009961269019397,
+   "c16867o100_185|1": 2.1941942290337666,
+   "c16867o100_185|2": 17.887039630162967,
+   "c185_200|0": 1.036676653599169,
+   "c185_200|1": 2.2743561829921446,
+   "c185_200|2": 20.599288744328856,
+   "c200_220|0": 1.0679796314410812,
+   "c200_220|1": 2.3565293262400377,
+   "c200_220|2": 22.700601844976756,
+   "c220_253|0": 1.1119237377923417,
+   "c220_253|1": 2.465552656787189,
+   "c220_253|2": 24.935374541650884,
+   "c56_60|0": 1.2502540227411845,
+   "c56_60|1": 1.3396384394340157,
+   "c56_60|2": 1.623650240377938,
+   "c60_64|0": 1.2766825255057193,
+   "c60_64|1": 1.4248985480199239,
+   "c60_64|2": 1.7849636827453927,
+   "c64_70|0": 1.2575269034307053,
+   "c64_70|1": 1.488871830327416,
+   "c64_70|2": 1.9714655221058464,
+   "c70_76|0": 1.2567438625371428,
+   "c70_76|1": 1.6049237306873683,
+   "c70_76|2": 2.3054752750512133,
+   "c76_84|0": 1.2149482758732228,
+   "c76_84|1": 1.6899763981472826,
+   "c76_84|2": 2.7137332413930806,
+   "c84_92|0": 1.1859556242340235,
+   "c84_92|1": 1.8126517954559844,
+   "c84_92|2": 3.389911543536304,
+   "c92_100|0": 1.1502539441770447,
+   "c92_100|1": 1.9082595854606825,
+   "c92_100|2": 4.231227354132149,
+   "late|0": 1.0928085291156528,
+   "late|1": 1.0082265137364803,
+   "late|2": 1.008738849084139
+  },
+  "ufine": [
+   4.872484402269274e-06,
+   0.0002626897268668817,
+   0.025845108191989246
+  ],
+  "ufine_room": [
+   0.9998287521928474,
+   0.9997117250537928,
+   0.9990285127923345
+  ]
+ },
+ "closure_padded_D2": {
+  "at": [
+   "late",
+   1
+  ],
+  "babs": 73.0003264286851,
+  "min_slack": 1.0081264274411292,
+  "slacks": {
+   "c100_110|0": 1.0978862127236833,
+   "c100_110|1": 1.9542029283886608,
+   "c100_110|2": 5.239949615980913,
+   "c110_120|0": 1.0632758876333783,
+   "c110_120|1": 2.0150607496113775,
+   "c110_120|2": 6.7375108811703,
+   "c120_130|0": 1.0380855415219103,
+   "c120_130|1": 2.0578672846017882,
+   "c120_130|2": 8.459460922018277,
+   "c130_140|0": 1.0222623131895485,
+   "c130_140|1": 2.0922710347099,
+   "c130_140|2": 10.346328395203537,
+   "c140_150|0": 1.0119866024426463,
+   "c140_150|1": 2.1193383106786152,
+   "c140_150|2": 12.323338054080626,
+   "c150_159|0": 1.0101412539844248,
+   "c150_159|1": 2.150363363034261,
+   "c150_159|2": 14.313586735779047,
+   "c159_16867o100|0": 1.010187483680635,
+   "c159_16867o100|1": 2.1743520472017352,
+   "c159_16867o100|2": 16.05821913880407,
+   "c16867o100_185|0": 1.0099053696935711,
+   "c16867o100_185|1": 2.193720251662306,
+   "c16867o100_185|2": 17.835896296117525,
+   "c185_200|0": 1.036617757964397,
+   "c185_200|1": 2.273846944766129,
+   "c185_200|2": 20.53148896217575,
+   "c200_220|0": 1.0679171254497322,
+   "c200_220|1": 2.355982629837218,
+   "c200_220|2": 22.61829180732191,
+   "c220_253|0": 1.1118559822779992,
+   "c220_253|1": 2.4649542115476457,
+   "c220_253|2": 24.836096122600953,
+   "c56_60|0": 1.250168360565064,
+   "c56_60|1": 1.3394617463886507,
+   "c56_60|2": 1.6232277395285923,
+   "c60_64|0": 1.2765932036697312,
+   "c60_64|1": 1.424698650010591,
+   "c60_64|2": 1.7844530717507248,
+   "c64_70|0": 1.2574402418307016,
+   "c64_70|1": 1.4886535812346784,
+   "c64_70|2": 1.9708426530104886,
+   "c70_76|0": 1.256657308855917,
+   "c70_76|1": 1.6046701351384354,
+   "c70_76|2": 2.3046235172896052,
+   "c76_84|0": 1.2148673833400754,
+   "c76_84|1": 1.689695214249994,
+   "c76_84|2": 2.7125531896334323,
+   "c84_92|0": 1.185878546259465,
+   "c84_92|1": 1.8123283115585003,
+   "c84_92|2": 3.3880703627911544,
+   "c92_100|0": 1.1501814368951437,
+   "c92_100|1": 1.9079010808941606,
+   "c92_100|2": 4.228359256855118,
+   "late|0": 1.0927430829224758,
+   "late|1": 1.0081264274411292,
+   "late|2": 1.0085757532335047
+  },
+  "ufine": [
+   4.872754162435083e-06,
+   0.0002627453618828225,
+   0.025904548373830015
+  ],
+  "ufine_room_current": [
+   0.9997734007507304,
+   0.9995000410972771,
+   0.996736157194872
+  ]
+ },
+ "fields": [
+  {
+   "dir": "up",
+   "enclosure": "[4.00000000000000 +/- 1e-19]",
+   "group": "weight",
+   "lean": "",
+   "literal": "4.00000000000000000000054",
+   "meaning": "Gamma_1(Theta) = sup|Theta'/Theta| (C_j of Lemma T(iii))",
+   "method": "g_weight B&B + tails",
+   "name": "Gamma1_Theta",
+   "room": 1.0
+  },
+  {
+   "dir": "up",
+   "enclosure": "[4.00003571428571 +/- 4.29e-15]",
+   "group": "weight",
+   "lean": "",
+   "literal": "4.0000358",
+   "meaning": "Gamma_m(Theta phi) / kappa~ / kappa~_2 (Leibniz from Theta)",
+   "method": "g_weight + Leibniz",
+   "name": "G1_Theta_phi",
+   "room": 1.00000002142838
+  },
+  {
+   "dir": "up",
+   "enclosure": "[16.0003214298469 +/- 3.88e-14]",
+   "group": "weight",
+   "lean": "",
+   "literal": "16.000322",
+   "meaning": "Gamma_m(Theta phi) / kappa~ / kappa~_2 (Leibniz from Theta)",
+   "method": "g_weight + Leibniz",
+   "name": "G2_Theta_phi",
+   "room": 1.0000000356338503
+  },
+  {
+   "dir": "up",
+   "enclosure": "[64.0021785905613 +/- 3.00e-14]",
+   "group": "weight",
+   "lean": "",
+   "literal": "64.00218",
+   "meaning": "Gamma_m(Theta phi) / kappa~ / kappa~_2 (Leibniz from Theta)",
+   "method": "g_weight + Leibniz",
+   "name": "G3_Theta_phi",
+   "room": 1.0000000220217304
+  },
+  {
+   "dir": "up",
+   "enclosure": "[8.00003571428571 +/- 4.29e-15]",
+   "group": "weight",
+   "lean": "",
+   "literal": "8.0000358",
+   "meaning": "Gamma_m(Theta phi) / kappa~ / kappa~_2 (Leibniz from Theta)",
+   "method": "g_weight + Leibniz",
+   "name": "kap_Theta_phi",
+   "room": 1.0000000107142377
+  },
+  {
+   "dir": "up",
+   "enclosure": "[64.0006071441327 +/- 4.70e-14]",
+   "group": "weight",
+   "lean": "",
+   "literal": "64.00061",
+   "meaning": "Gamma_m(Theta phi) / kappa~ / kappa~_2 (Leibniz from Theta)",
+   "method": "g_weight + Leibniz",
+   "name": "kap2_Theta_phi",
+   "room": 1.000000044622504
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.58761624506956 +/- 3.04e-15]",
+   "group": "weight",
+   "lean": "",
+   "literal": "1.58762",
+   "meaning": "D(28) phi(28) = (1 + g/28^4) e^{1/28000}",
+   "method": "closed form (exp bound)",
+   "name": "D28phi28",
+   "room": 1.0000023651373275
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.00003571492348 +/- 3.03e-15]",
+   "group": "weight",
+   "lean": "",
+   "literal": "1.0000358",
+   "meaning": "phi(28) = e^{K_b/28}",
+   "method": "exp bound",
+   "name": "phi28",
+   "room": 1.0000000850734845
+  },
+  {
+   "dir": "lo",
+   "enclosure": "[0.405465108108164 +/- 3.82e-16]",
+   "group": "weight",
+   "lean": "",
+   "literal": "0.4054651",
+   "meaning": "ln 1.5 >= literal",
+   "method": "log bound",
+   "name": "ell1_lo",
+   "room": 1.0000000199971941
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.00000009000206 +/- 3.07e-16]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "1000000091/1000000000",
+   "meaning": "sup_{|f|<=3/20} |d^0 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_0_base",
+   "room": 1.0000000009979402
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.00000004840111 +/- 1.72e-15]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "1000000049/1000000000",
+   "meaning": "sup_{|f|<=11/100} |d^0 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_0_ramp",
+   "room": 1.0000000005988916
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.561404557898641 +/- 3.68e-16]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "5614045579/10000000000",
+   "meaning": "sup_{|f|<=3/20} |d^1 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_1_base",
+   "room": 1.0000000000024212
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.424467731732875 +/- 1.09e-16]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "2122338659/5000000000",
+   "meaning": "sup_{|f|<=11/100} |d^1 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_1_ramp",
+   "room": 1.0000000001581388
+  },
+  {
+   "dir": "up",
+   "enclosure": "[4.00000163912773 +/- 1.33e-15]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "100000041/25000000",
+   "meaning": "sup_{|f|<=3/20} |d^2 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_2_base",
+   "room": 1.000000000218067
+  },
+  {
+   "dir": "up",
+   "enclosure": "[4.00000087121991 +/- 1.34e-15]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "500000109/125000000",
+   "meaning": "sup_{|f|<=11/100} |d^2 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_2_ramp",
+   "room": 1.0000000001950227
+  },
+  {
+   "dir": "up",
+   "enclosure": "[9.30462929606438 +/- 3.17e-15]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "9304629297/1000000000",
+   "meaning": "sup_{|f|<=3/20} |d^3 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_3_base",
+   "room": 1.0000000001005545
+  },
+  {
+   "dir": "up",
+   "enclosure": "[7.30910365283489 +/- 2.28e-15]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "7309103653/1000000000",
+   "meaning": "sup_{|f|<=11/100} |d^3 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_3_ramp",
+   "room": 1.0000000000225893
+  },
+  {
+   "dir": "up",
+   "enclosure": "[72.0000650882721 +/- 5.29e-15]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "7200006509/100000000",
+   "meaning": "sup_{|f|<=3/20} |d^4 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_4_base",
+   "room": 1.0000000000239986
+  },
+  {
+   "dir": "up",
+   "enclosure": "[72.0000350475311 +/- 2.80e-14]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "1440000701/20000000",
+   "meaning": "sup_{|f|<=11/100} |d^4 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_4_ramp",
+   "room": 1.0000000000342897
+  },
+  {
+   "dir": "up",
+   "enclosure": "[331.515758514404 +/- 2.97e-13]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "1657578793/5000000",
+   "meaning": "sup_{|f|<=3/20} |d^5 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_5_base",
+   "room": 1.0000000002581948
+  },
+  {
+   "dir": "up",
+   "enclosure": "[274.967356204987 +/- 4.28e-13]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "2749673563/10000000",
+   "meaning": "sup_{|f|<=11/100} |d^5 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_5_ramp",
+   "room": 1.0000000003455443
+  },
+  {
+   "dir": "up",
+   "enclosure": "[2880.00454330444 +/- 3.36e-12]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "45000071/15625",
+   "meaning": "sup_{|f|<=3/20} |d^6 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_6_base",
+   "room": 1.0000000002415121
+  },
+  {
+   "dir": "up",
+   "enclosure": "[2880.00244903564 +/- 4.54e-12]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "57600049/20000",
+   "meaning": "sup_{|f|<=11/100} |d^6 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_6_ramp",
+   "room": 1.0000000003348453
+  },
+  {
+   "dir": "up",
+   "enclosure": "[19912.6268310547 +/- 1.25e-11]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "497815671/25000",
+   "meaning": "sup_{|f|<=3/20} |d^7 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_7_base",
+   "room": 1.000000000449228
+  },
+  {
+   "dir": "up",
+   "enclosure": "[17777.9445495605 +/- 4.69e-11]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "355558891/20000",
+   "meaning": "sup_{|f|<=11/100} |d^7 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_7_ramp",
+   "room": 1.000000000024719
+  },
+  {
+   "dir": "up",
+   "enclosure": "[201600.490722656 +/- 2.50e-10]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "504001227/2500",
+   "meaning": "sup_{|f|<=3/20} |d^8 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_8_base",
+   "room": 1.0000000003836484
+  },
+  {
+   "dir": "up",
+   "enclosure": "[201600.264160156 +/- 2.50e-10]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "1008001321/5000",
+   "meaning": "sup_{|f|<=11/100} |d^8 a(f)|, a(f) = (1+f^2)^-2",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fa_8_ramp",
+   "room": 1.0000000001976372
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.421053417492658 +/- 1.01e-16]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "168421367/400000000",
+   "meaning": "sup_{|f|<=3/20} |d^0 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_0_base",
+   "room": 1.0000000000174374
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.318350798916072 +/- 3.47e-16]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "318350799/1000000000",
+   "meaning": "sup_{|f|<=11/100} |d^0 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_0_ramp",
+   "room": 1.0000000002636347
+  },
+  {
+   "dir": "up",
+   "enclosure": "[3.00000122189522 +/- 2.11e-15]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "1500000611/500000000",
+   "meaning": "sup_{|f|<=3/20} |d^1 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_1_base",
+   "room": 1.0000000000349272
+  },
+  {
+   "dir": "up",
+   "enclosure": "[3.00000065341493 +/- 7.26e-16]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "1500000327/500000000",
+   "meaning": "sup_{|f|<=11/100} |d^1 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_1_ramp",
+   "room": 1.0000000001950233
+  },
+  {
+   "dir": "up",
+   "enclosure": "[6.97847196459770 +/- 2.03e-15]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "1395694393/200000000",
+   "meaning": "sup_{|f|<=3/20} |d^2 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_2_base",
+   "room": 1.0000000000576483
+  },
+  {
+   "dir": "up",
+   "enclosure": "[5.48182774335146 +/- 4.97e-16]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "171307117/31250000",
+   "meaning": "sup_{|f|<=11/100} |d^2 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_2_ramp",
+   "room": 1.0000000001183071
+  },
+  {
+   "dir": "up",
+   "enclosure": "[54.0000488162041 +/- 2.90e-14]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "2700002441/50000000",
+   "meaning": "sup_{|f|<=3/20} |d^3 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_3_base",
+   "room": 1.0000000000702949
+  },
+  {
+   "dir": "up",
+   "enclosure": "[54.0000263452530 +/- 9.28e-15]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "1080000527/20000000",
+   "meaning": "sup_{|f|<=11/100} |d^3 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_3_ramp",
+   "room": 1.0000000000879075
+  },
+  {
+   "dir": "up",
+   "enclosure": "[248.636818647385 +/- 3.57e-13]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "2486368187/10000000",
+   "meaning": "sup_{|f|<=3/20} |d^4 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_4_base",
+   "room": 1.0000000002116152
+  },
+  {
+   "dir": "up",
+   "enclosure": "[206.225517034531 +/- 3.61e-13]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "2062255171/10000000",
+   "meaning": "sup_{|f|<=11/100} |d^4 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_4_ramp",
+   "room": 1.0000000003174647
+  },
+  {
+   "dir": "up",
+   "enclosure": "[2160.00341033936 +/- 4.54e-12]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "2160003411/1000000",
+   "meaning": "sup_{|f|<=3/20} |d^5 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_5_base",
+   "room": 1.0000000003058533
+  },
+  {
+   "dir": "up",
+   "enclosure": "[2160.00183868408 +/- 2.04e-12]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "2160001839/1000000",
+   "meaning": "sup_{|f|<=11/100} |d^5 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_5_ramp",
+   "room": 1.0000000001462581
+  },
+  {
+   "dir": "up",
+   "enclosure": "[14934.4700927734 +/- 3.75e-11]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "149344701/10000",
+   "meaning": "sup_{|f|<=3/20} |d^6 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_6_base",
+   "room": 1.0000000004838847
+  },
+  {
+   "dir": "up",
+   "enclosure": "[13333.4584045410 +/- 1.57e-11]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "1333345841/100000",
+   "meaning": "sup_{|f|<=11/100} |d^6 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_6_ramp",
+   "room": 1.0000000004094198
+  },
+  {
+   "dir": "up",
+   "enclosure": "[151200.368164063 +/- 5.00e-10]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "756001841/5000",
+   "meaning": "sup_{|f|<=3/20} |d^7 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_7_base",
+   "room": 1.0000000002376812
+  },
+  {
+   "dir": "up",
+   "enclosure": "[151200.198486328 +/- 1.25e-10]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "302400397/2000",
+   "meaning": "sup_{|f|<=11/100} |d^7 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_7_ramp",
+   "room": 1.0000000000904221
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1349347.02148438 +/- 5.00e-9]",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "674673511/500",
+   "meaning": "sup_{|f|<=3/20} |d^8 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_8_base",
+   "room": 1.0000000003821292
+  },
+  {
+   "dir": "up",
+   "enclosure": "1304124.20312500",
+   "group": "A-coef",
+   "lean": "",
+   "literal": "326031051/250",
+   "meaning": "sup_{|f|<=11/100} |d^8 b(f)|, b(f) = -3f(1+f^2)^-3",
+   "method": "exact rational function, 1000-cell centred form",
+   "name": "Fb_8_ramp",
+   "room": 1.0000000006709482
+  },
+  {
+   "dir": "up",
+   "enclosure": "[8026.49217977578 +/- 2.09e-12]",
+   "group": "inner-ramp",
+   "lean": "field with comps (coefficient list) as d1_export",
+   "literal": "8034.21",
+   "meaning": "inner cutoff column sum K_00 incl. folded jet classes: sup over (t, w, a_W, g) of an explicit function with the coefficient vector of the tables x A-sups (box (0.11, 0.52), U_ramp = 1/80)",
+   "method": "g_K B&B",
+   "name": "K_00",
+   "room": 1.0009615433555978
+  },
+  {
+   "dir": "up",
+   "enclosure": "[723.866874691301 +/- 1.64e-13]",
+   "group": "inner-ramp",
+   "lean": "field with comps (coefficient list) as d1_export",
+   "literal": "724.882",
+   "meaning": "inner cutoff column sum K_01 incl. folded jet classes: sup over (t, w, a_W, g) of an explicit function with the coefficient vector of the tables x A-sups (box (0.11, 0.52), U_ramp = 1/80)",
+   "method": "g_K B&B",
+   "name": "K_01",
+   "room": 1.0014023646393986
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0813988737717471 +/- 3.51e-17]",
+   "group": "inner-ramp",
+   "lean": "field with comps (coefficient list) as d1_export",
+   "literal": "0.0815181",
+   "meaning": "inner cutoff column sum K_10 incl. folded jet classes: sup over (t, w, a_W, g) of an explicit function with the coefficient vector of the tables x A-sups (box (0.11, 0.52), U_ramp = 1/80)",
+   "method": "g_K B&B",
+   "name": "K_10",
+   "room": 1.0014647159441934
+  },
+  {
+   "dir": "up",
+   "enclosure": "[6330.77619907158 +/- 3.67e-12]",
+   "group": "inner-ramp",
+   "lean": "field with comps (coefficient list) as d1_export",
+   "literal": "6336.94",
+   "meaning": "inner cutoff column sum K_11 incl. folded jet classes: sup over (t, w, a_W, g) of an explicit function with the coefficient vector of the tables x A-sups (box (0.11, 0.52), U_ramp = 1/80)",
+   "method": "g_K B&B",
+   "name": "K_11",
+   "room": 1.0009736248343954
+  },
+  {
+   "dir": "up",
+   "enclosure": "[544.838972830443 +/- 2.31e-13]",
+   "group": "inner-ramp",
+   "lean": "field with comps (coefficient list) as d1_export",
+   "literal": "545.582",
+   "meaning": "inner cutoff column sum K_12 incl. folded jet classes: sup over (t, w, a_W, g) of an explicit function with the coefficient vector of the tables x A-sups (box (0.11, 0.52), U_ramp = 1/80)",
+   "method": "g_K B&B",
+   "name": "K_12",
+   "room": 1.0013637555435821
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.586123766263695 +/- 1.46e-17]",
+   "group": "inner-ramp",
+   "lean": "field with comps (coefficient list) as d1_export",
+   "literal": "0.586998",
+   "meaning": "inner cutoff column sum K_13 incl. folded jet classes: sup over (t, w, a_W, g) of an explicit function with the coefficient vector of the tables x A-sups (box (0.11, 0.52), U_ramp = 1/80)",
+   "method": "g_K B&B",
+   "name": "K_13",
+   "room": 1.0014915514207483
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.870890647695217 +/- 2.91e-16]",
+   "group": "inner-ramp",
+   "lean": "field with comps (coefficient list) as d1_export",
+   "literal": "0.871852",
+   "meaning": "inner cutoff column sum K_20 incl. folded jet classes: sup over (t, w, a_W, g) of an explicit function with the coefficient vector of the tables x A-sups (box (0.11, 0.52), U_ramp = 1/80)",
+   "method": "g_K B&B",
+   "name": "K_20",
+   "room": 1.0011038725784078
+  },
+  {
+   "dir": "up",
+   "enclosure": "[528.055936247889 +/- 4.47e-13]",
+   "group": "inner-ramp",
+   "lean": "field with comps (coefficient list) as d1_export",
+   "literal": "528.619",
+   "meaning": "inner cutoff column sum K_21 incl. folded jet classes: sup over (t, w, a_W, g) of an explicit function with the coefficient vector of the tables x A-sups (box (0.11, 0.52), U_ramp = 1/80)",
+   "method": "g_K B&B",
+   "name": "K_21",
+   "room": 1.0010662956582066
+  },
+  {
+   "dir": "up",
+   "enclosure": "[23404.3976194583 +/- 2.58e-11]",
+   "group": "inner-ramp",
+   "lean": "field with comps (coefficient list) as d1_export",
+   "literal": "23426.0",
+   "meaning": "inner cutoff column sum K_22 incl. folded jet classes: sup over (t, w, a_W, g) of an explicit function with the coefficient vector of the tables x A-sups (box (0.11, 0.52), U_ramp = 1/80)",
+   "method": "g_K B&B",
+   "name": "K_22",
+   "room": 1.0009230051929947
+  },
+  {
+   "dir": "up",
+   "enclosure": "[554.797953037680 +/- 8.9e-15]",
+   "group": "inner-ramp",
+   "lean": "field with comps (coefficient list) as d1_export",
+   "literal": "555.618",
+   "meaning": "inner cutoff column sum K_23 incl. folded jet classes: sup over (t, w, a_W, g) of an explicit function with the coefficient vector of the tables x A-sups (box (0.11, 0.52), U_ramp = 1/80)",
+   "method": "g_K B&B",
+   "name": "K_23",
+   "room": 1.0014781001945483
+  },
+  {
+   "dir": "up",
+   "enclosure": "[107.836959370974 +/- 3.73e-13]",
+   "group": "inner-ramp",
+   "lean": "",
+   "literal": "108.020",
+   "meaning": "W33 C_eta/3 + (2,2,2) class sup",
+   "method": "g_K / g_ghat",
+   "name": "c33",
+   "room": 1.0016973830687925
+  },
+  {
+   "dir": "up",
+   "enclosure": "[7.31740032686043 +/- 2.19e-15]",
+   "group": "inner-ramp",
+   "lean": "",
+   "literal": "7.32832",
+   "meaning": "(2,2,3) class sup",
+   "method": "g_K / g_ghat",
+   "name": "c223",
+   "room": 1.0014922886068545
+  },
+  {
+   "dir": "up",
+   "enclosure": "[3.43118811241534 +/- 3.73e-15]",
+   "group": "inner-ramp",
+   "lean": "",
+   "literal": "3.43119",
+   "meaning": "sup |Xi'/Xi| on the inner ramp at g = 361147",
+   "method": "g_K / g_ghat",
+   "name": "L_max",
+   "room": 1.0000005501256712
+  },
+  {
+   "dir": "up",
+   "enclosure": "[10.7867482418894 +/- 1.35e-14]",
+   "group": "inner-ramp",
+   "lean": "",
+   "literal": "10.7868",
+   "meaning": "exp(L_max ln 2) >= sup Xi / inf Xi",
+   "method": "g_K / g_ghat",
+   "name": "R_ratio",
+   "room": 1.0000047983052376
+  },
+  {
+   "dir": "up",
+   "enclosure": "[13.3598435829151 +/- 3.13e-14]",
+   "group": "inner-ramp",
+   "lean": "",
+   "literal": "13.376",
+   "meaning": "sup |(Xi eta eta')'|/Xi",
+   "method": "g_K / g_ghat",
+   "name": "C_eta",
+   "room": 1.0012093268146935
+  },
+  {
+   "dir": "up",
+   "enclosure": "[2.63558096696549 +/- 1.95e-15]",
+   "group": "inner-ramp",
+   "lean": "",
+   "literal": "2.63605",
+   "meaning": "inner L4/S33 foot data weight, level 1",
+   "method": "g_K / g_ghat",
+   "name": "footw_1",
+   "room": 1.0001779619144266
+  },
+  {
+   "dir": "up",
+   "enclosure": "[2662.89284855052 +/- 4.28e-12]",
+   "group": "inner-ramp",
+   "lean": "",
+   "literal": "2663.3",
+   "meaning": "inner L4/S33 foot data weight, level 2",
+   "method": "g_K / g_ghat",
+   "name": "footw_2",
+   "room": 1.000152898172266
+  },
+  {
+   "dir": "up",
+   "enclosure": "[4.48780055685564e-8 +/- 4.37e-24]",
+   "group": "outer-ramp",
+   "lean": "",
+   "literal": "4.4992E-8",
+   "meaning": "Delta_0 = DeltaR_0 D(253) phi(253) + DeltaR^b_0 at the B4 data rampN2",
+   "method": "g_zone3 + own K^o",
+   "name": "outer_0",
+   "room": 1.0025400957551347
+  },
+  {
+   "dir": "up",
+   "enclosure": "[6.78525723522619e-6 +/- 3.99e-22]",
+   "group": "outer-ramp",
+   "lean": "",
+   "literal": "0.00000680096",
+   "meaning": "Delta_1 = DeltaR_1 D(253) phi(253) + DeltaR^b_1 at the B4 data rampN2",
+   "method": "g_zone3 + own K^o",
+   "name": "outer_1",
+   "room": 1.0023142475265767
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0114583960845094 +/- 1.35e-17]",
+   "group": "outer-ramp",
+   "lean": "",
+   "literal": "0.0114811",
+   "meaning": "Delta_2 = DeltaR_2 D(253) phi(253) + DeltaR^b_2 at the B4 data rampN2",
+   "method": "g_zone3 + own K^o",
+   "name": "outer_2",
+   "room": 1.0019814217734433
+  },
+  {
+   "dir": "up",
+   "enclosure": "[2.24124999977390 +/- 4.38e-15]",
+   "group": "launch",
+   "lean": "",
+   "literal": "2.24125",
+   "meaning": "sup_[28,350] W(ln(y/56)) D phi y/28",
+   "method": "1D B&B",
+   "name": "CA_D",
+   "room": 1.000000000100879
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0185084533417464 +/- 4.78e-17]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.0185085",
+   "meaning": "D(350) phi(350) sum_i W(sigma_0 + i l1)/w_min",
+   "method": "finite sum + geometric tail",
+   "name": "qD",
+   "room": 1.0000025209158638
+  },
+  {
+   "dir": "up",
+   "enclosure": "[2.26703784608618e-12 +/- 1.37e-27]",
+   "group": "launch",
+   "lean": "",
+   "literal": "2.26704e-12",
+   "meaning": "p^{2j} c_dU^2 int_{ln28}^{ln350} W(s - ln56) D phi e^{2ps} ds",
+   "method": "acb.integral",
+   "name": "Delta_in_0",
+   "room": 1.000000950100512
+  },
+  {
+   "dir": "up",
+   "enclosure": "[2.37994802873656e-12 +/- 1.02e-27]",
+   "group": "launch",
+   "lean": "",
+   "literal": "2.37995e-12",
+   "meaning": "p^{2j} c_dU^2 int_{ln28}^{ln350} W(s - ln56) D phi e^{2ps} ds",
+   "method": "acb.integral",
+   "name": "Delta_in_1",
+   "room": 1.000000828280036
+  },
+  {
+   "dir": "up",
+   "enclosure": "[2.49848172109947e-12 +/- 2.10e-27]",
+   "group": "launch",
+   "lean": "",
+   "literal": "2.49849E-12",
+   "meaning": "p^{2j} c_dU^2 int_{ln28}^{ln350} W(s - ln56) D phi e^{2ps} ds",
+   "method": "acb.integral",
+   "name": "Delta_in_2",
+   "room": 1.000003313572582
+  },
+  {
+   "dir": "up",
+   "enclosure": "[5.67487465566471e-13 +/- 2.45e-28]",
+   "group": "mismatch",
+   "lean": "",
+   "literal": "5.67488E-13",
+   "meaning": "(p^j c_dU 56^p)^2 ln 2 with c_dU <= 1.46343e-8 (Lean cdU_le)",
+   "method": "closed form (rpow, log)",
+   "name": "deltaU_0",
+   "room": 1.0000009417538909
+  },
+  {
+   "dir": "up",
+   "enclosure": "[5.95751269587004e-13 +/- 1.65e-28]",
+   "group": "mismatch",
+   "lean": "",
+   "literal": "5.95752E-13",
+   "meaning": "(p^j c_dU 56^p)^2 ln 2 with c_dU <= 1.46343e-8 (Lean cdU_le)",
+   "method": "closed form (rpow, log)",
+   "name": "deltaU_1",
+   "room": 1.0000012260368267
+  },
+  {
+   "dir": "up",
+   "enclosure": "[6.25422756888988e-13 +/- 3.05e-28]",
+   "group": "mismatch",
+   "lean": "",
+   "literal": "6.25423e-13",
+   "meaning": "(p^j c_dU 56^p)^2 ln 2 with c_dU <= 1.46343e-8 (Lean cdU_le)",
+   "method": "closed form (rpow, log)",
+   "name": "deltaU_2",
+   "room": 1.0000003887146887
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.68529065386591 +/- 2.40e-15]",
+   "group": "launch",
+   "lean": "",
+   "literal": "1.6853",
+   "meaning": "c_2 on y_c-cell [56, 60] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c56_60",
+   "room": 1.0000055457105075
+  },
+  {
+   "dir": "up",
+   "enclosure": "[11.4673985848254 +/- 2.21e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "11.4674",
+   "meaning": "c_3 on y_c-cell [56, 60] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c56_60",
+   "room": 1.0000001234085103
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.61874368133830 +/- 2.63e-15]",
+   "group": "launch",
+   "lean": "",
+   "literal": "1.61875",
+   "meaning": "c_2 on y_c-cell [60, 64] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c60_64",
+   "room": 1.0000039034355903
+  },
+  {
+   "dir": "up",
+   "enclosure": "[12.4183112068322 +/- 8.45e-15]",
+   "group": "launch",
+   "lean": "",
+   "literal": "12.4184",
+   "meaning": "c_3 on y_c-cell [60, 64] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c60_64",
+   "room": 1.0000071501805932
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.53399222134755 +/- 4.04e-15]",
+   "group": "launch",
+   "lean": "",
+   "literal": "1.534",
+   "meaning": "c_2 on y_c-cell [64, 70] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c64_70",
+   "room": 1.0000050708552088
+  },
+  {
+   "dir": "up",
+   "enclosure": "[13.8320689414469 +/- 2.20e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "13.8321",
+   "meaning": "c_3 on y_c-cell [64, 70] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c64_70",
+   "room": 1.0000022454018418
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.38518876910406 +/- 2.18e-15]",
+   "group": "launch",
+   "lean": "",
+   "literal": "1.38519",
+   "meaning": "c_2 on y_c-cell [70, 76] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c70_76",
+   "room": 1.0000008886124152
+  },
+  {
+   "dir": "up",
+   "enclosure": "[15.1613303723430 +/- 5.41e-15]",
+   "group": "launch",
+   "lean": "",
+   "literal": "15.1614",
+   "meaning": "c_3 on y_c-cell [70, 76] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c70_76",
+   "room": 1.0000045924503511
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.22471956466449 +/- 2.49e-15]",
+   "group": "launch",
+   "lean": "",
+   "literal": "1.22472",
+   "meaning": "c_2 on y_c-cell [76, 84] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c76_84",
+   "room": 1.000000355457298
+  },
+  {
+   "dir": "up",
+   "enclosure": "[16.8137248060034 +/- 1.91e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "16.8138",
+   "meaning": "c_3 on y_c-cell [76, 84] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c76_84",
+   "room": 1.0000044721795704
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.01383281621029 +/- 4.26e-15]",
+   "group": "launch",
+   "lean": "",
+   "literal": "1.01384",
+   "meaning": "c_2 on y_c-cell [84, 92] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c84_92",
+   "room": 1.000007085773503
+  },
+  {
+   "dir": "up",
+   "enclosure": "[18.2365200863858 +/- 4.37e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "18.2366",
+   "meaning": "c_3 on y_c-cell [84, 92] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c84_92",
+   "room": 1.0000043820648772
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.823194923744008 +/- 4.04e-16]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.823195",
+   "meaning": "c_2 on y_c-cell [92, 100] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c92_100",
+   "room": 1.0000000926341859
+  },
+  {
+   "dir": "up",
+   "enclosure": "[19.5118759163819 +/- 5.15e-15]",
+   "group": "launch",
+   "lean": "",
+   "literal": "19.5119",
+   "meaning": "c_3 on y_c-cell [92, 100] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c92_100",
+   "room": 1.0000012343056197
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.661098201469579 +/- 3.90e-16]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.661099",
+   "meaning": "c_2 on y_c-cell [100, 110] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c100_110",
+   "room": 1.000001207884727
+  },
+  {
+   "dir": "up",
+   "enclosure": "[20.9666394790134 +/- 3.95e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "20.9667",
+   "meaning": "c_3 on y_c-cell [100, 110] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c100_110",
+   "room": 1.0000028865372832
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.499697897211740 +/- 1.57e-16]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.499698",
+   "meaning": "c_2 on y_c-cell [110, 120] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c110_120",
+   "room": 1.000000205700805
+  },
+  {
+   "dir": "up",
+   "enclosure": "[22.0633575272552 +/- 3.25e-15]",
+   "group": "launch",
+   "lean": "",
+   "literal": "22.0634",
+   "meaning": "c_3 on y_c-cell [110, 120] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c110_120",
+   "room": 1.0000019250354233
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.378271199084071 +/- 3.65e-16]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.378272",
+   "meaning": "c_2 on y_c-cell [120, 130] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c120_130",
+   "room": 1.00000211730613
+  },
+  {
+   "dir": "up",
+   "enclosure": "[22.8668285404932 +/- 3.98e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "22.8669",
+   "meaning": "c_3 on y_c-cell [120, 130] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c120_130",
+   "room": 1.0000031250291939
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.288285798735594 +/- 4.51e-16]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.288286",
+   "meaning": "c_2 on y_c-cell [130, 140] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c130_140",
+   "room": 1.0000006981419356
+  },
+  {
+   "dir": "up",
+   "enclosure": "[23.3973711763306 +/- 1.76e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "23.3974",
+   "meaning": "c_3 on y_c-cell [130, 140] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c130_140",
+   "room": 1.00000123191914
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.221813458253564 +/- 4.86e-16]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.221814",
+   "meaning": "c_2 on y_c-cell [140, 150] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c140_150",
+   "room": 1.0000024423515135
+  },
+  {
+   "dir": "up",
+   "enclosure": "[23.7550761965437 +/- 4.83e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "23.7551",
+   "meaning": "c_3 on y_c-cell [140, 150] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c140_150",
+   "room": 1.0000010020366195
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.172524537655692 +/- 9.47e-17]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.172525",
+   "meaning": "c_2 on y_c-cell [150, 159] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c150_159",
+   "room": 1.0000026798756523
+  },
+  {
+   "dir": "up",
+   "enclosure": "[23.8796396541504 +/- 3.16e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "23.8797",
+   "meaning": "c_3 on y_c-cell [150, 159] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c150_159",
+   "room": 1.00000252708376
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.138924114792416 +/- 1.73e-16]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.138925",
+   "meaning": "c_2 on y_c-cell [159, 16867/100] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c159_16867o100",
+   "room": 1.0000063718785261
+  },
+  {
+   "dir": "up",
+   "enclosure": "[23.9314950582421 +/- 1.66e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "23.9315",
+   "meaning": "c_3 on y_c-cell [159, 16867/100] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c159_16867o100",
+   "room": 1.000000206495995
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.111180270045860 +/- 1.80e-16]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.111181",
+   "meaning": "c_2 on y_c-cell [16867/100, 185] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c16867o100_185",
+   "room": 1.000006565500691
+  },
+  {
+   "dir": "up",
+   "enclosure": "[23.9809116285026 +/- 1.14e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "23.981",
+   "meaning": "c_3 on y_c-cell [16867/100, 185] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c16867o100_185",
+   "room": 1.0000036850766458
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0780424611434654 +/- 3.34e-18]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.0780425",
+   "meaning": "c_2 on y_c-cell [185, 200] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c185_200",
+   "room": 1.000000497889662
+  },
+  {
+   "dir": "up",
+   "enclosure": "[23.4028312369903 +/- 2.68e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "23.4029",
+   "meaning": "c_3 on y_c-cell [185, 200] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c185_200",
+   "room": 1.000002938234651
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0576825992038773 +/- 9.96e-18]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.0576826",
+   "meaning": "c_2 on y_c-cell [200, 220] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c200_220",
+   "room": 1.0000000138017824
+  },
+  {
+   "dir": "up",
+   "enclosure": "[22.7370308311899 +/- 4.06e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "22.7371",
+   "meaning": "c_3 on y_c-cell [200, 220] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c200_220",
+   "room": 1.0000030421214876
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0397280552581626 +/- 1.14e-17]",
+   "group": "launch",
+   "lean": "",
+   "literal": "0.0397281",
+   "meaning": "c_2 on y_c-cell [220, 253] (sup_[28,60] W D phi y/28 at the left end)",
+   "method": "monotone in y -> value at y = 60",
+   "name": "c2_c220_253",
+   "room": 1.000001126202556
+  },
+  {
+   "dir": "up",
+   "enclosure": "[21.8524982355919 +/- 1.60e-14]",
+   "group": "launch",
+   "lean": "",
+   "literal": "21.8525",
+   "meaning": "c_3 on y_c-cell [220, 253] (5 windows)",
+   "method": "closed form (W unimodal)",
+   "name": "c3_c220_253",
+   "room": 1.0000000807417102
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.27102325601455 +/- 3.09e-15]",
+   "group": "forcing",
+   "lean": "",
+   "literal": "1.27103",
+   "meaning": "int_R W(s) e^{-2s} ds",
+   "method": "acb.integral + tails",
+   "name": "int_W_em2s",
+   "room": 1.0000053059496914
+  },
+  {
+   "dir": "up",
+   "enclosure": "[1.82211880039051 +/- 1.03e-15]",
+   "group": "forcing",
+   "lean": "",
+   "literal": "182211881/100000000",
+   "meaning": "e^{2 a_W} = e^{0.6}",
+   "method": "exp bound",
+   "name": "exp_0p6",
+   "room": 1.0000000052738003
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0519493122119457 +/- 4.71e-17]",
+   "group": "forcing",
+   "lean": "Lean unit U4 can prove it instead (power profile)",
+   "literal": "0.0520",
+   "meaning": "c'_0 = sup_{0<U<=0.1} |(D-4)^0 (D-2)(D-3) Phi(U)|/U (v3.2 Prop. B')",
+   "method": "exact rational functions + 1D B&B (gate U04)",
+   "name": "cprime_0",
+   "room": 1.0009757162490918
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.144501589119694 +/- 2.29e-16]",
+   "group": "forcing",
+   "lean": "Lean unit U4 can prove it instead (power profile)",
+   "literal": "0.1446",
+   "meaning": "c'_1 = sup_{0<U<=0.1} |(D-4)^1 (D-2)(D-3) Phi(U)|/U (v3.2 Prop. B')",
+   "method": "exact rational functions + 1D B&B (gate U04)",
+   "name": "cprime_1",
+   "room": 1.0006810366647574
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.431996502447873 +/- 3.54e-16]",
+   "group": "forcing",
+   "lean": "Lean unit U4 can prove it instead (power profile)",
+   "literal": "0.4324",
+   "meaning": "c'_2 = sup_{0<U<=0.1} |(D-4)^2 (D-2)(D-3) Phi(U)|/U (v3.2 Prop. B')",
+   "method": "exact rational functions + 1D B&B (gate U04)",
+   "name": "cprime_2",
+   "room": 1.0009340296734817
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0183450101746799 +/- 3.89e-17]",
+   "group": "K3",
+   "lean": "",
+   "literal": "91725051/5000000000",
+   "meaning": "U_1(84 lambda_1) (late windows)",
+   "method": "rpow bound",
+   "name": "U1_84",
+   "room": 1.0000000013802193
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0196887559445938 +/- 5.69e-18]",
+   "group": "K3",
+   "lean": "",
+   "literal": "4922189/250000000",
+   "meaning": "U_1(1.5 b) at the right end of c56_60",
+   "method": "rpow bound",
+   "name": "U1_c56_60",
+   "room": 1.0000000028141038
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0210347088834472 +/- 1.90e-17]",
+   "group": "K3",
+   "lean": "",
+   "literal": "210347089/10000000000",
+   "meaning": "U_1(1.5 b) at the right end of c60_64",
+   "method": "rpow bound",
+   "name": "U1_c60_64",
+   "room": 1.0000000007869287
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0230574861421120 +/- 2.43e-18]",
+   "group": "K3",
+   "lean": "",
+   "literal": "115287431/5000000000",
+   "meaning": "U_1(1.5 b) at the right end of c64_70",
+   "method": "rpow bound",
+   "name": "U1_c64_70",
+   "room": 1.0000000025105944
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0250845382553886 +/- 3.45e-17]",
+   "group": "K3",
+   "lean": "",
+   "literal": "250845383/10000000000",
+   "meaning": "U_1(1.5 b) at the right end of c70_76",
+   "method": "rpow bound",
+   "name": "U1_c70_76",
+   "room": 1.0000000017784434
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0277933605268934 +/- 2.75e-17]",
+   "group": "K3",
+   "lean": "",
+   "literal": "138966803/5000000000",
+   "meaning": "U_1(1.5 b) at the right end of c76_84",
+   "method": "rpow bound",
+   "name": "U1_c76_84",
+   "room": 1.0000000026303628
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0305085461545865 +/- 3.84e-17]",
+   "group": "K3",
+   "lean": "",
+   "literal": "152542731/5000000000",
+   "meaning": "U_1(1.5 b) at the right end of c84_92",
+   "method": "rpow bound",
+   "name": "U1_c84_92",
+   "room": 1.0000000014885513
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0332295534019809 +/- 1.94e-17]",
+   "group": "K3",
+   "lean": "",
+   "literal": "66459107/2000000000",
+   "meaning": "U_1(1.5 b) at the right end of c92_100",
+   "method": "rpow bound",
+   "name": "U1_c92_100",
+   "room": 1.000000002949756
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0366383114146910 +/- 3.47e-17]",
+   "group": "K3",
+   "lean": "",
+   "literal": "73276623/2000000000",
+   "meaning": "U_1(1.5 b) at the right end of c100_110",
+   "method": "rpow bound",
+   "name": "U1_c100_110",
+   "room": 1.0000000023284086
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0400547116089177 +/- 3.26e-17]",
+   "group": "K3",
+   "lean": "",
+   "literal": "400547117/10000000000",
+   "meaning": "U_1(1.5 b) at the right end of c110_120",
+   "method": "rpow bound",
+   "name": "U1_c110_120",
+   "room": 1.000000002273948
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0434781306520755 +/- 1.52e-17]",
+   "group": "K3",
+   "lean": "",
+   "literal": "434781307/10000000000",
+   "meaning": "U_1(1.5 b) at the right end of c120_130",
+   "method": "rpow bound",
+   "name": "U1_c120_130",
+   "room": 1.0000000011022663
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0469080403275813 +/- 5.60e-18]",
+   "group": "K3",
+   "lean": "",
+   "literal": "117270101/2500000000",
+   "meaning": "U_1(1.5 b) at the right end of c130_140",
+   "method": "rpow bound",
+   "name": "U1_c130_140",
+   "room": 1.000000001543844
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0503439872234919 +/- 1.50e-18]",
+   "group": "K3",
+   "lean": "",
+   "literal": "503439873/10000000000",
+   "meaning": "U_1(1.5 b) at the right end of c140_150",
+   "method": "rpow bound",
+   "name": "U1_c140_150",
+   "room": 1.0000000015197066
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0534411749701892 +/- 2.29e-17]",
+   "group": "K3",
+   "lean": "",
+   "literal": "2137647/40000000",
+   "meaning": "U_1(1.5 b) at the right end of c150_159",
+   "method": "rpow bound",
+   "name": "U1_c150_159",
+   "room": 1.000000000557824
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0567737368448014 +/- 4.46e-17]",
+   "group": "K3",
+   "lean": "",
+   "literal": "567737369/10000000000",
+   "meaning": "U_1(1.5 b) at the right end of c159_16867o100",
+   "method": "rpow bound",
+   "name": "U1_c159_16867o100",
+   "room": 1.000000000972255
+  },
+  {
+   "dir": "up",
+   "enclosure": "[51321.6888056777 +/- 1.99e-11]",
+   "group": "Ghat(arith)",
+   "literal": "513216889/10000",
+   "meaning": "closed arithmetic (Lean norm_num) from the A-sup, Gamma, kappa fields and the exact tables; used as an intermediate literal",
+   "method": "derived",
+   "name": "Ghat_00"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[4.93710230014654 +/- 2.07e-15]",
+   "group": "Ghat(arith)",
+   "literal": "493710231/100000000",
+   "meaning": "closed arithmetic (Lean norm_num) from the A-sup, Gamma, kappa fields and the exact tables; used as an intermediate literal",
+   "method": "derived",
+   "name": "Ghat_10"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[33960.0393484874 +/- 1.95e-12]",
+   "group": "Ghat(arith)",
+   "literal": "169800197/5000",
+   "meaning": "closed arithmetic (Lean norm_num) from the A-sup, Gamma, kappa fields and the exact tables; used as an intermediate literal",
+   "method": "derived",
+   "name": "Ghat_11"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[27.9779537637867 +/- 3.24e-14]",
+   "group": "Ghat(arith)",
+   "literal": "139889769/5000000",
+   "meaning": "closed arithmetic (Lean norm_num) from the A-sup, Gamma, kappa fields and the exact tables; used as an intermediate literal",
+   "method": "derived",
+   "name": "Ghat_20"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[458.488410858859 +/- 4.09e-13]",
+   "group": "Ghat(arith)",
+   "literal": "458488411/1000000",
+   "meaning": "closed arithmetic (Lean norm_num) from the A-sup, Gamma, kappa fields and the exact tables; used as an intermediate literal",
+   "method": "derived",
+   "name": "Ghat_21"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[348281.119207532 +/- 6.31e-11]",
+   "group": "Ghat(arith)",
+   "literal": "8707028/25",
+   "meaning": "closed arithmetic (Lean norm_num) from the A-sup, Gamma, kappa fields and the exact tables; used as an intermediate literal",
+   "method": "derived",
+   "name": "Ghat_22"
+  },
+  {
+   "dir": "up",
+   "group": "sweeps",
+   "lean": "list-valued field + closed sum",
+   "literal": "list[717] (7 digits, out/sweep_fields.json)",
+   "meaning": "step majorant list G_{inn,i}: for Y in [Y_i, Y_{i+1}], y in [28,56]: f_inn(y) W(ln(y/Y)) <= G_{inn,i}; 717 values on the shared rational Y-grid (log-step 0.01, 56..56e^7)",
+   "method": "arb, 400 y-cells, W monotone",
+   "name": "SW_inn"
+  },
+  {
+   "dir": "up",
+   "group": "sweeps",
+   "literal": "5756769/1000000000000000000",
+   "meaning": "tail: for Y >= Y_N, f_inn(y) W(ln(y/Y)) <= T (Y_N/Y)^4 (W <= e^{4(sigma+a_W)})",
+   "method": "arb",
+   "name": "ST_inn"
+  },
+  {
+   "dir": "up",
+   "group": "sweeps",
+   "lean": "list-valued field + closed sum",
+   "literal": "list[717] (7 digits, out/sweep_fields.json)",
+   "meaning": "step majorant list G_{E,i}: for Y in [Y_i, Y_{i+1}], y in [28,56]: f_E(y) W(ln(y/Y)) <= G_{E,i}; 717 values on the shared rational Y-grid (log-step 0.01, 56..56e^7)",
+   "method": "arb, 400 y-cells, W monotone",
+   "name": "SW_E"
+  },
+  {
+   "dir": "up",
+   "group": "sweeps",
+   "literal": "747811/2500000000000000000",
+   "meaning": "tail: for Y >= Y_N, f_E(y) W(ln(y/Y)) <= T (Y_N/Y)^4 (W <= e^{4(sigma+a_W)})",
+   "method": "arb",
+   "name": "ST_E"
+  },
+  {
+   "dir": "up",
+   "group": "sweeps",
+   "lean": "list-valued field + closed sum",
+   "literal": "list[717] (7 digits, out/sweep_fields.json)",
+   "meaning": "step majorant list G_{X,i}: for Y in [Y_i, Y_{i+1}], y in [28,56]: f_X(y) W(ln(y/Y)) <= G_{X,i}; 717 values on the shared rational Y-grid (log-step 0.01, 56..56e^7)",
+   "method": "arb, 400 y-cells, W monotone",
+   "name": "SW_X"
+  },
+  {
+   "dir": "up",
+   "group": "sweeps",
+   "literal": "190447/40000000000000000",
+   "meaning": "tail: for Y >= Y_N, f_X(y) W(ln(y/Y)) <= T (Y_N/Y)^4 (W <= e^{4(sigma+a_W)})",
+   "method": "arb",
+   "name": "ST_X"
+  },
+  {
+   "dir": "up",
+   "group": "sweeps",
+   "lean": "list-valued field + closed sum",
+   "literal": "list[717] (7 digits, out/sweep_fields.json)",
+   "meaning": "step majorant list G_{rs,i}: for Y in [Y_i, Y_{i+1}], y in [28,56]: f_rs(y) W(ln(y/Y)) <= G_{rs,i}; 717 values on the shared rational Y-grid (log-step 0.01, 56..56e^7)",
+   "method": "arb, 400 y-cells, W monotone",
+   "name": "SW_rs"
+  },
+  {
+   "dir": "up",
+   "group": "sweeps",
+   "literal": "36517/8000000000000000000",
+   "meaning": "tail: for Y >= Y_N, f_rs(y) W(ln(y/Y)) <= T (Y_N/Y)^4 (W <= e^{4(sigma+a_W)})",
+   "method": "arb",
+   "name": "ST_rs"
+  }
+ ],
+ "gate_counts": {
+  "CANNOT-RECOMPUTE": 2,
+  "FAIL": 6,
+  "FAIL-KNOWN": 1,
+  "PASS": 264
+ },
+ "lean_constants": {
+  "Bh": [
+   "492217/100000000000",
+   "282499/500000000",
+   "370787/1000000"
+  ],
+  "BhFine": [
+   "97433/20000000000",
+   "131307/500000000",
+   "1291/50000"
+  ],
+  "C0": [
+   "177/156250000",
+   "8313/50000000",
+   "1163593/10000"
+  ],
+  "C1": [
+   "7613/5000000000000",
+   "276347/5000000000000",
+   "2605999/10000000"
+  ],
+  "Eh": [
+   "3001/2500000000",
+   "5221/50000000",
+   "17747/312500"
+  ],
+  "H2": [
+   "1/100000000",
+   "1/1000000",
+   "1/1000"
+  ],
+  "H3": [
+   "1/5000000",
+   "1/100000",
+   "1/100000"
+  ],
+  "abar": "2140390000000001/10000000000000000000000",
+  "betabar": "2354880000000001/1000000000000000000000000",
+  "g": "361147",
+  "rampN2": [
+   "207/2500000",
+   "10149/100000",
+   "13567/10000",
+   "25350"
+  ]
+ },
+ "nodes": [
+  {
+   "bound": 0.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(R<2) s_0 > 0",
+   "note": "",
+   "ok": true,
+   "room": null,
+   "room_exact": null,
+   "value": 279667.3510704111
+  },
+  {
+   "bound": 0.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(R<2) s_1 > 0",
+   "note": "",
+   "ok": true,
+   "room": null,
+   "room_exact": null,
+   "value": 307231.0530496011
+  },
+  {
+   "bound": 71.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|b-absorber factor >= 71",
+   "note": "",
+   "ok": true,
+   "room": 1.0281736116716211,
+   "room_exact": "102817361167/100000000000",
+   "value": 73.0003264286851
+  },
+  {
+   "bound": 361083.7898727948,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(R2) (1-4abar) g >= G22 (1 + g/56^4) phi(28)",
+   "note": "",
+   "ok": true,
+   "room": 1.000174200367888,
+   "room_exact": "25004355009/25000000000",
+   "value": 361146.69080182904
+  },
+  {
+   "bound": 0.6,
+   "dir": "up",
+   "name": "LeanPaddedZ3|theta(28) = g/(28^4+g) <= 3/5",
+   "note": "",
+   "ok": true,
+   "room": 1.6211730957200254,
+   "room_exact": "40529327393/25000000000",
+   "value": 0.37010236697366167
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(late) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0927430829224758,
+   "room_exact": "27318577073/25000000000",
+   "value": 4.504416524729629e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(late) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.0081264274411292,
+   "room_exact": "12601580343/12500000000",
+   "value": 0.0005604435957840155
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(late) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 1.0085757532335047,
+   "room_exact": "100857575323/100000000000",
+   "value": 0.36763425931195837
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c56_60) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.250168360565064,
+   "room_exact": "15627104507/12500000000",
+   "value": 3.93720570385834e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c56_60) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.3394617463886507,
+   "room_exact": "66973087319/50000000000",
+   "value": 0.0004218097317995847
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c56_60) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 1.6232277395285923,
+   "room_exact": "2536293343/1562500000",
+   "value": 0.22842574148448305
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c60_64) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.2765932036697312,
+   "room_exact": "63829660183/50000000000",
+   "value": 3.8557075079599285e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c60_64) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.424698650010591,
+   "room_exact": "142469865001/100000000000",
+   "value": 0.0003965736894576267
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c60_64) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 1.7844530717507248,
+   "room_exact": "7137812287/4000000000",
+   "value": 0.20778747610113463
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c64_70) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.2574402418307016,
+   "room_exact": "125744024183/100000000000",
+   "value": 3.914436516548759e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c64_70) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.4886535812346784,
+   "room_exact": "148865358123/100000000000",
+   "value": 0.00037953625149740665
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c64_70) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 1.9708426530104886,
+   "room_exact": "197084265301/100000000000",
+   "value": 0.18813627736015245
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c70_76) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.256657308855917,
+   "room_exact": "25133146177/20000000000",
+   "value": 3.916875320990438e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c70_76) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.6046701351384354,
+   "room_exact": "160467013513/100000000000",
+   "value": 0.00035209603994484353
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c70_76) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 2.3046235172896052,
+   "room_exact": "14403896983/6250000000",
+   "value": 0.16088831742725201
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c76_84) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.2148673833400754,
+   "room_exact": "60743369167/50000000000",
+   "value": 4.051610955647944e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c76_84) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.689695214249994,
+   "room_exact": "10560595089/6250000000",
+   "value": 0.00033437864724661956
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c76_84) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 2.7125531896334323,
+   "room_exact": "271255318963/100000000000",
+   "value": 0.136692987778834
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c84_92) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.185878546259465,
+   "room_exact": "948702837/800000000",
+   "value": 4.150652708513584e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c84_92) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.8123283115585003,
+   "room_exact": "36246566231/20000000000",
+   "value": 0.00031175256513767835
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c84_92) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 3.3880703627911544,
+   "room_exact": "338807036279/100000000000",
+   "value": 0.10943899042714653
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c92_100) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.1501814368951437,
+   "room_exact": "115018143689/100000000000",
+   "value": 4.279472648495482e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c92_100) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.9079010808941606,
+   "room_exact": "190790108089/100000000000",
+   "value": 0.0002961358980598758
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c92_100) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 4.228359256855118,
+   "room_exact": "84567185137/20000000000",
+   "value": 0.08769051480166243
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c100_110) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0978862127236833,
+   "room_exact": "13723577659/12500000000",
+   "value": 4.4833152497551354e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c100_110) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.9542029283886608,
+   "room_exact": "97710146419/50000000000",
+   "value": 0.00028911941118923073
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c100_110) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 5.239949615980913,
+   "room_exact": "261997480799/50000000000",
+   "value": 0.07076155825414156
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c110_120) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0632758876333783,
+   "room_exact": "106327588763/100000000000",
+   "value": 4.6292500913903765e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c110_120) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.0150607496113775,
+   "room_exact": "201506074961/100000000000",
+   "value": 0.0002803875764584095
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c110_120) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 6.7375108811703,
+   "room_exact": "673751088117/100000000000",
+   "value": 0.05503323208519919
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c120_130) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0380855415219103,
+   "room_exact": "12976069269/12500000000",
+   "value": 4.741584198142028e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c120_130) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.0578672846017882,
+   "room_exact": "10289336423/5000000000",
+   "value": 0.00027455512035574783
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c120_130) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 8.459460922018277,
+   "room_exact": "845946092201/100000000000",
+   "value": 0.04383104354024686
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c130_140) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0222623131895485,
+   "room_exact": "51113115659/50000000000",
+   "value": 4.814977463702438e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c130_140) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.0922710347099,
+   "room_exact": "20922710347/10000000000",
+   "value": 0.0002700405399811591
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c130_140) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 10.346328395203537,
+   "room_exact": "6466455247/625000000",
+   "value": 0.035837544086836974
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c140_150) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0119866024426463,
+   "room_exact": "25299665061/25000000000",
+   "value": 4.863868739091297e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c140_150) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.1193383106786152,
+   "room_exact": "211933831067/100000000000",
+   "value": 0.0002665916985283424
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c140_150) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 12.323338054080626,
+   "room_exact": "6161669027/500000000",
+   "value": 0.030088195128041735
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c150_159) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0101412539844248,
+   "room_exact": "50507062699/50000000000",
+   "value": 4.872754162435083e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c150_159) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.150363363034261,
+   "room_exact": "215036336303/100000000000",
+   "value": 0.0002627453618828225
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c150_159) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 14.313586735779047,
+   "room_exact": "143135867357/10000000000",
+   "value": 0.025904548373830015
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c159_16867o100) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.010187483680635,
+   "room_exact": "6313671773/6250000000",
+   "value": 4.8725311682401685e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c159_16867o100) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.1743520472017352,
+   "room_exact": "2717940059/1250000000",
+   "value": 0.00025984660613129304
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c159_16867o100) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 16.05821913880407,
+   "room_exact": "40145547847/2500000000",
+   "value": 0.02309016938895842
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c16867o100_185) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0099053696935711,
+   "room_exact": "100990536969/100000000000",
+   "value": 4.873892294971658e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c16867o100_185) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.193720251662306,
+   "room_exact": "109686012583/50000000000",
+   "value": 0.000257552438407709
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c16867o100_185) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 17.835896296117525,
+   "room_exact": "178358962961/10000000000",
+   "value": 0.020788806676382842
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c185_200) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.036617757964397,
+   "room_exact": "25915443949/25000000000",
+   "value": 4.7482979740436345e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c185_200) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.273846944766129,
+   "room_exact": "56846173619/25000000000",
+   "value": 0.0002484767065349297
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c185_200) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 20.53148896217575,
+   "room_exact": "205314889621/10000000000",
+   "value": 0.0180594305986811
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c200_220) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0679171254497322,
+   "room_exact": "3337241017/3125000000",
+   "value": 4.609131067101415e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c200_220) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.355982629837218,
+   "room_exact": "235598262983/100000000000",
+   "value": 0.00023981416197412176
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c200_220) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 22.61829180732191,
+   "room_exact": "226182918073/10000000000",
+   "value": 0.016393236198322024
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_0(c220_253) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.1118559822779992,
+   "room_exact": "111185598227/100000000000",
+   "value": 4.426985219718233e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_1(c220_253) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.4649542115476457,
+   "room_exact": "123247710577/50000000000",
+   "value": 0.00022921237131024046
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "LeanPaddedZ3|(K2) B_2(c220_253) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 24.836096122600953,
+   "room_exact": "124180480613/5000000000",
+   "value": 0.01492935919436156
+  },
+  {
+   "bound": 4.87165e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|U-fine max B_0 over [150,168.67] <= BhFine_0",
+   "note": "",
+   "ok": false,
+   "room": 0.9997734007507304,
+   "room_exact": "3999093603/4000000000",
+   "value": 4.872754162435083e-06
+  },
+  {
+   "bound": 0.000262614,
+   "dir": "up",
+   "name": "LeanPaddedZ3|U-fine max B_1 over [150,168.67] <= BhFine_1",
+   "note": "",
+   "ok": false,
+   "room": 0.9995000410972771,
+   "room_exact": "999500041097/1000000000000",
+   "value": 0.0002627453618828225
+  },
+  {
+   "bound": 0.02582,
+   "dir": "up",
+   "name": "LeanPaddedZ3|U-fine max B_2 over [150,168.67] <= BhFine_2",
+   "note": "",
+   "ok": false,
+   "room": 0.996736157194872,
+   "room_exact": "498368078597/500000000000",
+   "value": 0.025904548373830015
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at late",
+   "note": "",
+   "ok": true,
+   "room": 4.891131969184167,
+   "room_exact": "244556598459/50000000000",
+   "value": 4.891131969184167
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at late",
+   "note": "",
+   "ok": true,
+   "room": 2.3514344157630576,
+   "room_exact": "29392930197/12500000000",
+   "value": 2.3514344157630576
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at late",
+   "note": "",
+   "ok": true,
+   "room": 12.984128176158602,
+   "room_exact": "129841281761/10000000000",
+   "value": 12.984128176158602
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c56_60",
+   "note": "",
+   "ok": true,
+   "room": 4.865474330199235,
+   "room_exact": "486547433019/100000000000",
+   "value": 4.865474330199235
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c56_60",
+   "note": "",
+   "ok": true,
+   "room": 2.767600206616864,
+   "room_exact": "276760020661/100000000000",
+   "value": 2.767600206616864
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c56_60",
+   "note": "",
+   "ok": true,
+   "room": 14.361735248028772,
+   "room_exact": "897608453/62500000",
+   "value": 14.361735248028772
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c60_64",
+   "note": "",
+   "ok": true,
+   "room": 4.693416650775408,
+   "room_exact": "469341665077/100000000000",
+   "value": 4.693416650775408
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c60_64",
+   "note": "",
+   "ok": true,
+   "room": 2.843016020710604,
+   "room_exact": "284301602071/100000000000",
+   "value": 2.843016020710604
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c60_64",
+   "note": "",
+   "ok": true,
+   "room": 14.645374590205611,
+   "room_exact": "73226872951/5000000000",
+   "value": 14.645374590205611
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c64_70",
+   "note": "",
+   "ok": true,
+   "room": 4.421951975388918,
+   "room_exact": "221097598769/50000000000",
+   "value": 4.421951975388918
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c64_70",
+   "note": "",
+   "ok": true,
+   "room": 2.8983556214760706,
+   "room_exact": "289835562147/100000000000",
+   "value": 2.8983556214760706
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c64_70",
+   "note": "",
+   "ok": true,
+   "room": 14.727290011631903,
+   "room_exact": "36818225029/2500000000",
+   "value": 14.727290011631903
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c70_76",
+   "note": "",
+   "ok": true,
+   "room": 4.193304341606575,
+   "room_exact": "5241630427/1250000000",
+   "value": 4.193304341606575
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c70_76",
+   "note": "",
+   "ok": true,
+   "room": 3.0077126993298378,
+   "room_exact": "75192817483/25000000000",
+   "value": 3.0077126993298378
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c70_76",
+   "note": "",
+   "ok": true,
+   "room": 14.971776987675483,
+   "room_exact": "37429442469/2500000000",
+   "value": 14.971776987675483
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c76_84",
+   "note": "",
+   "ok": true,
+   "room": 3.900221817768464,
+   "room_exact": "24376386361/6250000000",
+   "value": 3.900221817768464
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c76_84",
+   "note": "",
+   "ok": true,
+   "room": 3.0916803282911327,
+   "room_exact": "309168032829/100000000000",
+   "value": 3.0916803282911327
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c76_84",
+   "note": "",
+   "ok": true,
+   "room": 15.000951012486935,
+   "room_exact": "37502377531/2500000000",
+   "value": 15.000951012486935
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c84_92",
+   "note": "",
+   "ok": true,
+   "room": 3.651131122915251,
+   "room_exact": "365113112291/100000000000",
+   "value": 3.651131122915251
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c84_92",
+   "note": "",
+   "ok": true,
+   "room": 3.221403725678354,
+   "room_exact": "322140372567/100000000000",
+   "value": 3.221403725678354
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c84_92",
+   "note": "",
+   "ok": true,
+   "room": 15.130577818935377,
+   "room_exact": "151305778189/10000000000",
+   "value": 15.130577818935377
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c92_100",
+   "note": "",
+   "ok": true,
+   "room": 3.426486576324709,
+   "room_exact": "10707770551/3125000000",
+   "value": 3.426486576324709
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c92_100",
+   "note": "",
+   "ok": true,
+   "room": 3.3342802148656148,
+   "room_exact": "166714010743/50000000000",
+   "value": 3.3342802148656148
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c92_100",
+   "note": "",
+   "ok": true,
+   "room": 15.17009525669553,
+   "room_exact": "75850476283/5000000000",
+   "value": 15.17009525669553
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c100_110",
+   "note": "",
+   "ok": true,
+   "room": 3.173289724510675,
+   "room_exact": "317328972451/100000000000",
+   "value": 3.173289724510675
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c100_110",
+   "note": "",
+   "ok": true,
+   "room": 3.4036805767196703,
+   "room_exact": "340368057671/100000000000",
+   "value": 3.4036805767196703
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c100_110",
+   "note": "",
+   "ok": true,
+   "room": 15.049976757414077,
+   "room_exact": "75249883787/5000000000",
+   "value": 15.049976757414077
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c110_120",
+   "note": "",
+   "ok": true,
+   "room": 2.95787368736418,
+   "room_exact": "9243355273/3125000000",
+   "value": 2.95787368736418
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c110_120",
+   "note": "",
+   "ok": true,
+   "room": 3.492572324642526,
+   "room_exact": "21828577029/6250000000",
+   "value": 3.492572324642526
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c110_120",
+   "note": "",
+   "ok": true,
+   "room": 15.013052500197517,
+   "room_exact": "150130525001/10000000000",
+   "value": 15.013052500197517
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c120_130",
+   "note": "",
+   "ok": true,
+   "room": 2.7695724275070694,
+   "room_exact": "1107828971/400000000",
+   "value": 2.7695724275070694
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c120_130",
+   "note": "",
+   "ok": true,
+   "room": 3.55334339337613,
+   "room_exact": "355334339337/100000000000",
+   "value": 3.55334339337613
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c120_130",
+   "note": "",
+   "ok": true,
+   "room": 14.978673329446131,
+   "room_exact": "74893366647/5000000000",
+   "value": 14.978673329446131
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c130_140",
+   "note": "",
+   "ok": true,
+   "room": 2.6042291914573537,
+   "room_exact": "52084583829/20000000000",
+   "value": 2.6042291914573537
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c130_140",
+   "note": "",
+   "ok": true,
+   "room": 3.5893816970180272,
+   "room_exact": "358938169701/100000000000",
+   "value": 3.5893816970180272
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c130_140",
+   "note": "",
+   "ok": true,
+   "room": 14.966451737482098,
+   "room_exact": "74832258687/5000000000",
+   "value": 14.966451737482098
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c140_150",
+   "note": "",
+   "ok": true,
+   "room": 2.457568886850958,
+   "room_exact": "49151377737/20000000000",
+   "value": 2.457568886850958
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c140_150",
+   "note": "",
+   "ok": true,
+   "room": 3.602854275106429,
+   "room_exact": "36028542751/10000000000",
+   "value": 3.602854275106429
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c140_150",
+   "note": "",
+   "ok": true,
+   "room": 14.964541057189747,
+   "room_exact": "149645410571/10000000000",
+   "value": 14.964541057189747
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c150_159",
+   "note": "",
+   "ok": true,
+   "room": 2.339894659691956,
+   "room_exact": "233989465969/100000000000",
+   "value": 2.339894659691956
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c150_159",
+   "note": "",
+   "ok": true,
+   "room": 3.6087242160656876,
+   "room_exact": "180436210803/50000000000",
+   "value": 3.6087242160656876
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c150_159",
+   "note": "",
+   "ok": true,
+   "room": 15.003364102960765,
+   "room_exact": "150033641029/10000000000",
+   "value": 15.003364102960765
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0 margin at c159_16867o100",
+   "note": "",
+   "ok": true,
+   "room": 2.22510370115505,
+   "room_exact": "44502074023/20000000000",
+   "value": 2.22510370115505
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M1 margin at c159_16867o100",
+   "note": "",
+   "ok": true,
+   "room": 3.5864092958303426,
+   "room_exact": "358640929583/100000000000",
+   "value": 3.5864092958303426
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "LeanPaddedZ3|(K3) M0z margin at c159_16867o100",
+   "note": "",
+   "ok": true,
+   "room": 15.039217314410145,
+   "room_exact": "18799021643/1250000000",
+   "value": 15.039217314410145
+  },
+  {
+   "bound": 0.534,
+   "dir": "up",
+   "name": "LeanPaddedZ3|M1z: S_1(2 Bhat) <= 0.534",
+   "note": "",
+   "ok": true,
+   "room": 1.8583582741814568,
+   "room_exact": "92917913709/50000000000",
+   "value": 0.28735040353572766
+  },
+  {
+   "bound": 0.287351,
+   "dir": "up",
+   "name": "LeanPaddedZ3|M1z: S_1(2 Bhat) <= NumU S1_2Bhat literal 0.287351",
+   "note": "",
+   "ok": true,
+   "room": 1.0000020757384191,
+   "room_exact": "100000207573/100000000000",
+   "value": 0.28735040353572766
+  },
+  {
+   "bound": 0.0,
+   "dir": "lo",
+   "name": "Lean|(R<2) s_0 > 0",
+   "note": "",
+   "ok": true,
+   "room": null,
+   "room_exact": null,
+   "value": 279667.3510704111
+  },
+  {
+   "bound": 0.0,
+   "dir": "lo",
+   "name": "Lean|(R<2) s_1 > 0",
+   "note": "",
+   "ok": true,
+   "room": null,
+   "room_exact": null,
+   "value": 307231.0530496011
+  },
+  {
+   "bound": 71.0,
+   "dir": "lo",
+   "name": "Lean|b-absorber factor >= 71",
+   "note": "",
+   "ok": true,
+   "room": 1.0281736116716211,
+   "room_exact": "102817361167/100000000000",
+   "value": 73.0003264286851
+  },
+  {
+   "bound": 361083.7898727948,
+   "dir": "lo",
+   "name": "Lean|(R2) (1-4abar) g >= G22 (1 + g/56^4) phi(28)",
+   "note": "",
+   "ok": true,
+   "room": 1.000174200367888,
+   "room_exact": "25004355009/25000000000",
+   "value": 361146.69080182904
+  },
+  {
+   "bound": 0.6,
+   "dir": "up",
+   "name": "Lean|theta(28) = g/(28^4+g) <= 3/5",
+   "note": "",
+   "ok": true,
+   "room": 1.6211730957200254,
+   "room_exact": "40529327393/25000000000",
+   "value": 0.37010236697366167
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(late) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0928085291156528,
+   "room_exact": "109280852911/100000000000",
+   "value": 4.504146763919594e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(late) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.0082265137364803,
+   "room_exact": "100822651373/100000000000",
+   "value": 0.000560387960743188
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(late) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 1.008738849084139,
+   "room_exact": "25218471227/25000000000",
+   "value": 0.3675748191285063
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c56_60) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.2502540227411845,
+   "room_exact": "62512701137/50000000000",
+   "value": 3.936935942991915e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c56_60) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.3396384394340157,
+   "room_exact": "133963843943/100000000000",
+   "value": 0.0004217540967536779
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c56_60) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 1.623650240377938,
+   "room_exact": "162365024037/100000000000",
+   "value": 0.22836630130002117
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c60_64) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.2766825255057193,
+   "room_exact": "2553365051/2000000000",
+   "value": 3.855437747180123e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c60_64) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.4248985480199239,
+   "room_exact": "142489854801/100000000000",
+   "value": 0.0003965180544152676
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c60_64) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 1.7849636827453927,
+   "room_exact": "89248184137/50000000000",
+   "value": 0.20772803591706973
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c64_70) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.2575269034307053,
+   "room_exact": "125752690343/100000000000",
+   "value": 3.91416675585361e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c64_70) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.488871830327416,
+   "room_exact": "18610897879/12500000000",
+   "value": 0.0003794806164582696
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c64_70) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 1.9714655221058464,
+   "room_exact": "19714655221/10000000000",
+   "value": 0.18807683717640625
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c70_76) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.2567438625371428,
+   "room_exact": "125674386253/100000000000",
+   "value": 3.916605560390812e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c70_76) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.6049237306873683,
+   "room_exact": "40123093267/25000000000",
+   "value": 0.00035204040490947105
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c70_76) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 2.3054752750512133,
+   "room_exact": "46109505501/20000000000",
+   "value": 0.16082887724387476
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c76_84) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.2149482758732228,
+   "room_exact": "121494827587/100000000000",
+   "value": 4.051341195132176e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c76_84) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.6899763981472826,
+   "room_exact": "84498819907/50000000000",
+   "value": 0.0003343230122144937
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c76_84) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 2.7137332413930806,
+   "room_exact": "271373324139/100000000000",
+   "value": 0.13663354759573143
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c84_92) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.1859556242340235,
+   "room_exact": "118595562423/100000000000",
+   "value": 4.15038294807961e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c84_92) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.8126517954559844,
+   "room_exact": "36253035909/20000000000",
+   "value": 0.00031169693010889114
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c84_92) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 3.389911543536304,
+   "room_exact": "338991154353/100000000000",
+   "value": 0.10937955024431129
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c92_100) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.1502539441770447,
+   "room_exact": "115025394417/100000000000",
+   "value": 4.279202888125363e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c92_100) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.9082595854606825,
+   "room_exact": "95412979273/50000000000",
+   "value": 0.00029608026303381624
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c92_100) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 4.231227354132149,
+   "room_exact": "423122735413/100000000000",
+   "value": 0.08763107461902168
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c100_110) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0979522763257623,
+   "room_exact": "6862201727/6250000000",
+   "value": 4.483045489437642e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c100_110) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 1.9545790465162205,
+   "room_exact": "195457904651/100000000000",
+   "value": 0.00028906377616553006
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c100_110) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 5.244354909201403,
+   "room_exact": "13110887273/2500000000",
+   "value": 0.07070211807165099
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c110_120) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0633378515152376,
+   "room_exact": "106333785151/100000000000",
+   "value": 4.628980331120532e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c110_120) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.0154606610427312,
+   "room_exact": "25193258263/12500000000",
+   "value": 0.00028033194143699594
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c110_120) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 6.74479578660289,
+   "room_exact": "33723978933/5000000000",
+   "value": 0.054973791902860863
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c120_130) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0381446040881959,
+   "room_exact": "12976807551/12500000000",
+   "value": 4.741314437908339e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c120_130) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.058284369123978,
+   "room_exact": "12864277307/6250000000",
+   "value": 0.0002744994853361625
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c120_130) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 8.47094855006919,
+   "room_exact": "423547427503/50000000000",
+   "value": 0.043771603358040874
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c130_140) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0223195888766563,
+   "room_exact": "102231958887/100000000000",
+   "value": 4.814707703496684e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c130_140) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.0927021830251626,
+   "room_exact": "104635109151/50000000000",
+   "value": 0.00026998490496304246
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c130_140) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 10.363517334151467,
+   "room_exact": "103635173341/10000000000",
+   "value": 0.03577810390475493
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c140_150) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0120427324181596,
+   "room_exact": "101204273241/100000000000",
+   "value": 4.86359897890778e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c140_150) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.119780687673353,
+   "room_exact": "211978068767/100000000000",
+   "value": 0.0002665360635114264
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c140_150) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 12.347731388323622,
+   "room_exact": "123477313883/10000000000",
+   "value": 0.030028754946080795
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c150_159) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.010197179432239,
+   "room_exact": "101019717943/100000000000",
+   "value": 4.872484402269274e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c150_159) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.150818788152737,
+   "room_exact": "43016375763/20000000000",
+   "value": 0.0002626897268668817
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c150_159) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 14.346506009788202,
+   "room_exact": "143465060097/10000000000",
+   "value": 0.025845108191989246
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c159_16867o100) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0102434142448593,
+   "room_exact": "6314021339/6250000000",
+   "value": 4.872261408087717e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c159_16867o100) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.174817691210349,
+   "room_exact": "217481769121/100000000000",
+   "value": 0.0002597909711160949
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c159_16867o100) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 16.09966391701048,
+   "room_exact": "16099663917/1000000000",
+   "value": 0.023030729207225015
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c16867o100_185) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.009961269019397,
+   "room_exact": "100996126901/100000000000",
+   "value": 4.873622534831547e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c16867o100_185) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.1941942290337666,
+   "room_exact": "219419422903/100000000000",
+   "value": 0.00025749680339319915
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c16867o100_185) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 17.887039630162967,
+   "room_exact": "178870396301/10000000000",
+   "value": 0.020729366494763105
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c185_200) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.036676653599169,
+   "room_exact": "103667665359/100000000000",
+   "value": 4.748028213919012e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c185_200) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.2743561829921446,
+   "room_exact": "227435618299/100000000000",
+   "value": 0.00024842107152129895
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c185_200) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 20.599288744328856,
+   "room_exact": "205992887443/10000000000",
+   "value": 0.017999990417245863
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c200_220) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0679796314410812,
+   "room_exact": "13349745393/12500000000",
+   "value": 4.608861306987903e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c200_220) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.3565293262400377,
+   "room_exact": "14728308289/6250000000",
+   "value": 0.00023975852696112335
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c200_220) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 22.700601844976756,
+   "room_exact": "227006018449/10000000000",
+   "value": 0.01633379601704475
+  },
+  {
+   "bound": 4.92217e-06,
+   "dir": "up",
+   "name": "Lean|(K2) B_0(c220_253) <= Bhat_0",
+   "note": "",
+   "ok": true,
+   "room": 1.1119237377923417,
+   "room_exact": "111192373779/100000000000",
+   "value": 4.42671545961657e-06
+  },
+  {
+   "bound": 0.000564998,
+   "dir": "up",
+   "name": "Lean|(K2) B_1(c220_253) <= Bhat_1",
+   "note": "",
+   "ok": true,
+   "room": 2.465552656787189,
+   "room_exact": "123277632839/50000000000",
+   "value": 0.00022915673629791272
+  },
+  {
+   "bound": 0.370787,
+   "dir": "up",
+   "name": "Lean|(K2) B_2(c220_253) <= Bhat_2",
+   "note": "",
+   "ok": true,
+   "room": 24.935374541650884,
+   "room_exact": "31169218177/1250000000",
+   "value": 0.014869919013273883
+  },
+  {
+   "bound": 4.87165e-06,
+   "dir": "up",
+   "name": "Lean|U-fine max B_0 over [150,168.67] <= BhFine_0",
+   "note": "",
+   "ok": false,
+   "room": 0.9998287521928474,
+   "room_exact": "15622324253/15625000000",
+   "value": 4.872484402269274e-06
+  },
+  {
+   "bound": 0.000262614,
+   "dir": "up",
+   "name": "Lean|U-fine max B_1 over [150,168.67] <= BhFine_1",
+   "note": "",
+   "ok": false,
+   "room": 0.9997117250537928,
+   "room_exact": "999711725053/1000000000000",
+   "value": 0.0002626897268668817
+  },
+  {
+   "bound": 0.02582,
+   "dir": "up",
+   "name": "Lean|U-fine max B_2 over [150,168.67] <= BhFine_2",
+   "note": "",
+   "ok": false,
+   "room": 0.9990285127923345,
+   "room_exact": "124878564099/125000000000",
+   "value": 0.025845108191989246
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at late",
+   "note": "",
+   "ok": true,
+   "room": 4.891208245056779,
+   "room_exact": "97824164901/20000000000",
+   "value": 4.891208245056779
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at late",
+   "note": "",
+   "ok": true,
+   "room": 2.351573251254562,
+   "room_exact": "1881258601/800000000",
+   "value": 2.351573251254562
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at late",
+   "note": "",
+   "ok": true,
+   "room": 12.984632112142348,
+   "room_exact": "129846321121/10000000000",
+   "value": 12.984632112142348
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c56_60",
+   "note": "",
+   "ok": true,
+   "room": 4.865559460230382,
+   "room_exact": "486555946023/100000000000",
+   "value": 4.865559460230382
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c56_60",
+   "note": "",
+   "ok": true,
+   "room": 2.7678384264264015,
+   "room_exact": "138391921321/50000000000",
+   "value": 2.7678384264264015
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c56_60",
+   "note": "",
+   "ok": true,
+   "room": 14.362430642061618,
+   "room_exact": "7181215321/500000000",
+   "value": 14.362430642061618
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c60_64",
+   "note": "",
+   "ok": true,
+   "room": 4.693497928139269,
+   "room_exact": "469349792813/100000000000",
+   "value": 4.693497928139269
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c60_64",
+   "note": "",
+   "ok": true,
+   "room": 2.843278713734689,
+   "room_exact": "284327871373/100000000000",
+   "value": 2.843278713734689
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c60_64",
+   "note": "",
+   "ok": true,
+   "room": 14.646116546144551,
+   "room_exact": "146461165461/10000000000",
+   "value": 14.646116546144551
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c64_70",
+   "note": "",
+   "ok": true,
+   "room": 4.422025218095188,
+   "room_exact": "442202521809/100000000000",
+   "value": 4.422025218095188
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c64_70",
+   "note": "",
+   "ok": true,
+   "room": 2.8986410903314472,
+   "room_exact": "289864109033/100000000000",
+   "value": 2.8986410903314472
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c64_70",
+   "note": "",
+   "ok": true,
+   "room": 14.728051684632629,
+   "room_exact": "73640258423/5000000000",
+   "value": 14.728051684632629
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c70_76",
+   "note": "",
+   "ok": true,
+   "room": 4.193372189261208,
+   "room_exact": "209668609463/50000000000",
+   "value": 4.193372189261208
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c70_76",
+   "note": "",
+   "ok": true,
+   "room": 3.0080430337477364,
+   "room_exact": "150402151687/50000000000",
+   "value": 3.0080430337477364
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c70_76",
+   "note": "",
+   "ok": true,
+   "room": 14.97258786758692,
+   "room_exact": "5989035147/400000000",
+   "value": 14.97258786758692
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c76_84",
+   "note": "",
+   "ok": true,
+   "room": 3.900281592140999,
+   "room_exact": "195014079607/50000000000",
+   "value": 3.900281592140999
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c76_84",
+   "note": "",
+   "ok": true,
+   "room": 3.0920565258171995,
+   "room_exact": "309205652581/100000000000",
+   "value": 3.0920565258171995
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c76_84",
+   "note": "",
+   "ok": true,
+   "room": 15.001780027923804,
+   "room_exact": "150017800279/10000000000",
+   "value": 15.001780027923804
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c84_92",
+   "note": "",
+   "ok": true,
+   "room": 3.6511850031065207,
+   "room_exact": "36511850031/10000000000",
+   "value": 3.6511850031065207
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c84_92",
+   "note": "",
+   "ok": true,
+   "room": 3.2218578249798493,
+   "room_exact": "322185782497/100000000000",
+   "value": 3.2218578249798493
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c84_92",
+   "note": "",
+   "ok": true,
+   "room": 15.13144533008018,
+   "room_exact": "1513144533/100000000",
+   "value": 15.13144533008018
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c92_100",
+   "note": "",
+   "ok": true,
+   "room": 3.4265350361979072,
+   "room_exact": "342653503619/100000000000",
+   "value": 3.4265350361979072
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c92_100",
+   "note": "",
+   "ok": true,
+   "room": 3.33482313721109,
+   "room_exact": "333482313721/100000000000",
+   "value": 3.33482313721109
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c92_100",
+   "note": "",
+   "ok": true,
+   "room": 15.170985792628203,
+   "room_exact": "75854928963/5000000000",
+   "value": 15.170985792628203
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c100_110",
+   "note": "",
+   "ok": true,
+   "room": 3.1733316552613875,
+   "room_exact": "158666582763/50000000000",
+   "value": 3.1733316552613875
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c100_110",
+   "note": "",
+   "ok": true,
+   "room": 3.404313119290769,
+   "room_exact": "340431311929/100000000000",
+   "value": 3.404313119290769
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c100_110",
+   "note": "",
+   "ok": true,
+   "room": 15.050861009105601,
+   "room_exact": "150508610091/10000000000",
+   "value": 15.050861009105601
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c110_120",
+   "note": "",
+   "ok": true,
+   "room": 2.957910601736856,
+   "room_exact": "295791060173/100000000000",
+   "value": 2.957910601736856
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c110_120",
+   "note": "",
+   "ok": true,
+   "room": 3.4933362161661323,
+   "room_exact": "21833351351/6250000000",
+   "value": 3.4933362161661323
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c110_120",
+   "note": "",
+   "ok": true,
+   "room": 15.013944091654373,
+   "room_exact": "37534860229/2500000000",
+   "value": 15.013944091654373
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c120_130",
+   "note": "",
+   "ok": true,
+   "room": 2.7696050950559012,
+   "room_exact": "55392101901/20000000000",
+   "value": 2.7696050950559012
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c120_130",
+   "note": "",
+   "ok": true,
+   "room": 3.554243778236294,
+   "room_exact": "355424377823/100000000000",
+   "value": 3.554243778236294
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c120_130",
+   "note": "",
+   "ok": true,
+   "room": 14.97956916835454,
+   "room_exact": "149795691683/10000000000",
+   "value": 14.97956916835454
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c130_140",
+   "note": "",
+   "ok": true,
+   "room": 2.6042582964851655,
+   "room_exact": "16276614353/6250000000",
+   "value": 2.6042582964851655
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c130_140",
+   "note": "",
+   "ok": true,
+   "room": 3.5904163969339824,
+   "room_exact": "359041639693/100000000000",
+   "value": 3.5904163969339824
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c130_140",
+   "note": "",
+   "ok": true,
+   "room": 14.967352976293737,
+   "room_exact": "74836764881/5000000000",
+   "value": 14.967352976293737
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c140_150",
+   "note": "",
+   "ok": true,
+   "room": 2.4575949633875416,
+   "room_exact": "122879748169/50000000000",
+   "value": 2.4575949633875416
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c140_150",
+   "note": "",
+   "ok": true,
+   "room": 3.604013222116476,
+   "room_exact": "360401322211/100000000000",
+   "value": 3.604013222116476
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c140_150",
+   "note": "",
+   "ok": true,
+   "room": 14.965447537317893,
+   "room_exact": "149654475373/10000000000",
+   "value": 14.965447537317893
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c150_159",
+   "note": "",
+   "ok": true,
+   "room": 2.339918465977452,
+   "room_exact": "233991846597/100000000000",
+   "value": 2.339918465977452
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c150_159",
+   "note": "",
+   "ok": true,
+   "room": 3.6099987902386874,
+   "room_exact": "360999879023/100000000000",
+   "value": 3.6099987902386874
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c150_159",
+   "note": "",
+   "ok": true,
+   "room": 15.004281737479745,
+   "room_exact": "75021408687/5000000000",
+   "value": 15.004281737479745
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0 margin at c159_16867o100",
+   "note": "",
+   "ok": true,
+   "room": 2.2251253459565903,
+   "room_exact": "44502506919/20000000000",
+   "value": 2.2251253459565903
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M1 margin at c159_16867o100",
+   "note": "",
+   "ok": true,
+   "room": 3.5877613480402593,
+   "room_exact": "89694033701/25000000000",
+   "value": 3.5877613480402593
+  },
+  {
+   "bound": 1.0,
+   "dir": "lo",
+   "name": "Lean|(K3) M0z margin at c159_16867o100",
+   "note": "",
+   "ok": true,
+   "room": 15.040144352091117,
+   "room_exact": "470004511/31250000",
+   "value": 15.040144352091117
+  },
+  {
+   "bound": 0.534,
+   "dir": "up",
+   "name": "Lean|M1z: S_1(2 Bhat) <= 0.534",
+   "note": "",
+   "ok": true,
+   "room": 1.8583582741814568,
+   "room_exact": "92917913709/50000000000",
+   "value": 0.28735040353572766
+  },
+  {
+   "bound": 0.287351,
+   "dir": "up",
+   "name": "Lean|M1z: S_1(2 Bhat) <= NumU S1_2Bhat literal 0.287351",
+   "note": "",
+   "ok": true,
+   "room": 1.0000020757384191,
+   "room_exact": "100000207573/100000000000",
+   "value": 0.28735040353572766
+  },
+  {
+   "bound": 4.87276e-06,
+   "dir": "up",
+   "name": "Lean|U-fine max B_0 <= candidate BhFine_new_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0000565620549955,
+   "room_exact": "20001131241/20000000000",
+   "value": 4.872484402269274e-06
+  },
+  {
+   "bound": 4.87276e-06,
+   "dir": "up",
+   "name": "LeanPaddedZ3|U-fine max B_0 <= candidate BhFine_new_0",
+   "note": "",
+   "ok": true,
+   "room": 1.0000011980011145,
+   "room_exact": "500000599/500000000",
+   "value": 4.872754162435083e-06
+  },
+  {
+   "bound": 0.000262746,
+   "dir": "up",
+   "name": "Lean|U-fine max B_1 <= candidate BhFine_new_1",
+   "note": "",
+   "ok": true,
+   "room": 1.0002142190095877,
+   "room_exact": "1000214219/1000000000",
+   "value": 0.0002626897268668817
+  },
+  {
+   "bound": 0.000262746,
+   "dir": "up",
+   "name": "LeanPaddedZ3|U-fine max B_1 <= candidate BhFine_new_1",
+   "note": "",
+   "ok": true,
+   "room": 1.0000024286524904,
+   "room_exact": "20000048573/20000000000",
+   "value": 0.0002627453618828225
+  },
+  {
+   "bound": 0.0259046,
+   "dir": "up",
+   "name": "Lean|U-fine max B_2 <= candidate BhFine_new_2",
+   "note": "",
+   "ok": true,
+   "room": 1.0023018595073707,
+   "room_exact": "2004603719/2000000000",
+   "value": 0.025845108191989246
+  },
+  {
+   "bound": 0.0259046,
+   "dir": "up",
+   "name": "LeanPaddedZ3|U-fine max B_2 <= candidate BhFine_new_2",
+   "note": "",
+   "ok": true,
+   "room": 1.0000019929384307,
+   "room_exact": "100000199293/100000000000",
+   "value": 0.025904548373830015
+  }
+ ],
+ "notes": {
+  "H6_at_BhFine": {
+   "BhFine_current": {
+    "BhFine": [
+     "97433/20000000000",
+     "131307/500000000",
+     "1291/50000"
+    ],
+    "rows": [
+     {
+      "id": "U23a",
+      "literal": "0.046957",
+      "room": 1.0001884808921127,
+      "status": "PASS",
+      "upper": 0.046948151170584325,
+      "what": "U-fine K2 (no frame factor) = max_w (50/y0)(p U1(yb) + S1) <= 0.046957"
+     },
+     {
+      "id": "U23b",
+      "literal": "0.1015028",
+      "room": 1.0000149635045865,
+      "status": "PASS",
+      "upper": 0.10150128118511345,
+      "what": "cone slope.ufine = tan(atan s0 + 2 S0(Bhat^fine)) (Lean ray_to_cyl 0.1015028)"
+     },
+     {
+      "id": "U23c",
+      "literal": "0.0476842",
+      "room": 1.0001815950111062,
+      "status": "PASS",
+      "upper": 0.04767554235935576,
+      "what": "cone K2.ufine = (1+s^2)^{3/2} K2 (Lean 0.0476842)"
+     },
+     {
+      "id": "U23d",
+      "literal": "0.054146",
+      "room": 1.0004975306700734,
+      "status": "PASS",
+      "upper": 0.05411907410079887,
+      "what": "cone K3.parts.ufine strip part <= 0.054146 (paper)"
+     },
+     {
+      "id": "L21",
+      "literal": "0.1015028",
+      "room": 1.0000149635045865,
+      "status": "PASS",
+      "upper": 0.10150128118511345,
+      "what": "Lean Closure.lean:316 ray_to_cyl slope 0.1015028 (up)"
+     },
+     {
+      "id": "L22",
+      "literal": "0.0476842",
+      "room": 1.0001815950111062,
+      "status": "PASS",
+      "upper": 0.04767554235935576,
+      "what": "Lean Closure.lean:316 ray_to_cyl K2 0.0476842 (up)"
+     },
+     {
+      "id": "L23",
+      "literal": "0.0541452",
+      "room": 1.0004827484511738,
+      "status": "PASS",
+      "upper": 0.05411907410079887,
+      "what": "Lean Closure.lean:316 ray_to_cyl K3 0.0541452 (Closure.lean deprecated; SCOPE says use 0.0541453)"
+     }
+    ]
+   },
+   "BhFine_new": {
+    "BhFine": [
+     "121819/25000000000",
+     "131373/500000000",
+     "129523/5000000"
+    ],
+    "rows": [
+     {
+      "id": "U23a",
+      "literal": "0.046957",
+      "room": 0.9996390262122637,
+      "status": "FAIL",
+      "upper": 0.04697395636695474,
+      "what": "U-fine K2 (no frame factor) = max_w (50/y0)(p U1(yb) + S1) <= 0.046957"
+     },
+     {
+      "id": "U23b",
+      "literal": "0.1015028",
+      "room": 0.9999783020516335,
+      "status": "FAIL",
+      "upper": 0.10150500245030211,
+      "what": "cone slope.ufine = tan(atan s0 + 2 S0(Bhat^fine)) (Lean ray_to_cyl 0.1015028)"
+     },
+     {
+      "id": "U23c",
+      "literal": "0.0476842",
+      "room": 0.9996310229226828,
+      "status": "FAIL",
+      "upper": 0.04770180087106817,
+      "what": "cone K2.ufine = (1+s^2)^{3/2} K2 (Lean 0.0476842)"
+     },
+     {
+      "id": "U23d",
+      "literal": "0.054146",
+      "room": 0.9989988789145697,
+      "status": "FAIL",
+      "upper": 0.0542002610241471,
+      "what": "cone K3.parts.ufine strip part <= 0.054146 (paper)"
+     },
+     {
+      "id": "L21",
+      "literal": "0.1015028",
+      "room": 0.9999783020516335,
+      "status": "FAIL",
+      "upper": 0.10150500245030211,
+      "what": "Lean Closure.lean:316 ray_to_cyl slope 0.1015028 (up)"
+     },
+     {
+      "id": "L22",
+      "literal": "0.0476842",
+      "room": 0.9996310229226828,
+      "status": "FAIL",
+      "upper": 0.04770180087106817,
+      "what": "Lean Closure.lean:316 ray_to_cyl K2 0.0476842 (up)"
+     },
+     {
+      "id": "L23",
+      "literal": "0.0541452",
+      "room": 0.9989841188380519,
+      "status": "FAIL-KNOWN",
+      "upper": 0.0542002610241471,
+      "what": "Lean Closure.lean:316 ray_to_cyl K3 0.0541452 (Closure.lean deprecated; SCOPE says use 0.0541453)"
+     }
+    ]
+   }
+  },
+  "budget": {
+   "0": {
+    "available": "2",
+    "by_column": {
+     "0": 1,
+     "1": 1
+    },
+    "interpolation": "3/2",
+    "n_young_top": 2,
+    "reserve": "0",
+    "slack": "17/50",
+    "used": "83/50",
+    "weights": [
+     [
+      0,
+      0.021892720617676022
+     ],
+     [
+      1,
+      0.224842524945
+     ]
+    ],
+    "young": "2 x 2/25"
+   },
+   "1": {
+    "available": "2",
+    "by_column": {
+     "0": 0,
+     "1": 1,
+     "2": 2
+    },
+    "interpolation": "3/2",
+    "n_young_top": 3,
+    "reserve": "0",
+    "slack": "13/50",
+    "used": "87/50",
+    "weights": [
+     [
+      1,
+      1.7987562982847862
+     ],
+     [
+      2,
+      0.44968504989
+     ],
+     [
+      2,
+      2.9229528262608
+     ]
+    ],
+    "young": "3 x 2/25"
+   },
+   "2": {
+    "available": "2",
+    "by_column": {
+     "0": 0,
+     "1": 0,
+     "2": 2,
+     "3": 3
+    },
+    "interpolation": "3/2",
+    "n_young_top": 5,
+    "reserve": "1/10",
+    "slack": "0",
+    "used": "2",
+    "weights": [
+     [
+      3,
+      0.44968504989
+     ],
+     [
+      3,
+      2.9229528262608
+     ],
+     [
+      2,
+      7.7945757505991935
+     ],
+     [
+      3,
+      3.4850591405991
+     ],
+     [
+      2,
+      9.293532629970011
+     ]
+    ],
+    "young": "5 x 2/25"
+   }
+  },
+  "budget_alternative_level2": {
+   "0": {
+    "Ghat20": 27.97795376378667,
+    "Ghat21": 458.4884108588594,
+    "Ghat21_le": true,
+    "Ghat22": 339943.3250419047,
+    "Ghat22_le_literal": true,
+    "freed_dissipation_a_min": "0"
+   },
+   "1e-1": {
+    "Ghat20": 27.97795376378667,
+    "Ghat21": 458.4884108588594,
+    "Ghat21_le": true,
+    "Ghat22": 342768.3499253145,
+    "Ghat22_le_literal": true,
+    "freed_dissipation_a_min": "1/25"
+   },
+   "1e-2": {
+    "Ghat20": 27.97795376378667,
+    "Ghat21": 458.4884108588594,
+    "Ghat21_le": true,
+    "Ghat22": 340199.6791176098,
+    "Ghat22_le_literal": true,
+    "freed_dissipation_a_min": "1/250"
+   },
+   "1e-3": {
+    "Ghat20": 27.97795376378667,
+    "Ghat21": 458.4884108588594,
+    "Ghat21_le": true,
+    "Ghat22": 339968.7253361932,
+    "Ghat22_le_literal": true,
+    "freed_dissipation_a_min": "1/2500"
+   },
+   "5e-2": {
+    "Ghat20": 27.97795376378667,
+    "Ghat21": 458.4884108588594,
+    "Ghat21_le": true,
+    "Ghat22": 341280.08786752354,
+    "Ghat22_le_literal": true,
+    "freed_dissipation_a_min": "1/50"
+   }
+  },
+  "crosscheck_g_closure_arb": {
+   "agree_rel": 2.7610506257658152e-05,
+   "at": [
+    "late",
+    1
+   ],
+   "min_slack": 1.0081986760920136
+  },
+  "sweep_study": {
+   "0.0025:800": {
+    "at": [
+     "c16867o100_185",
+     0
+    ],
+    "grid_points": 2818,
+    "list_numbers": 11272,
+    "max_ratio_vs_numU_sweep_literals": {
+     "S_X": 1.0001228826681956,
+     "Sigma_E": 1.0040480936473641,
+     "Sigma_X": 1.0049225176306071,
+     "Sigma_in": 1.0012772554636422,
+     "Sigma_rs2": 0.9986332355395606
+    },
+    "min_slack": 1.010080406325776,
+    "ufine": [
+     4.8715908382128425e-06,
+     0.00026260519182725787,
+     0.025801635963424392
+    ],
+    "ufine_le_BhFine": [
+     true,
+     true,
+     true
+    ],
+    "ufine_room": [
+     1.0000121442438665,
+     1.0000335415026673,
+     1.000711739232413
+    ]
+   },
+   "0.005:400": {
+    "at": [
+     "late",
+     1
+    ],
+    "grid_points": 1418,
+    "list_numbers": 5672,
+    "max_ratio_vs_numU_sweep_literals": {
+     "S_X": 1.0002465115874128,
+     "Sigma_E": 1.0117540456286545,
+     "Sigma_X": 1.0100064361553054,
+     "Sigma_in": 1.0106266441924916,
+     "Sigma_rs2": 1.012824905711162
+    },
+    "min_slack": 1.0099258354957834,
+    "ufine": [
+     4.872035979835495e-06,
+     0.00026264781819932304,
+     0.025824044949936904
+    ],
+    "ufine_le_BhFine": [
+     false,
+     false,
+     false
+    ],
+    "ufine_room": [
+     0.9999207764809019,
+     0.9998712412707066,
+     0.9998433649745907
+    ]
+   },
+   "0.01:400": {
+    "at": [
+     "late",
+     1
+    ],
+    "grid_points": 718,
+    "list_numbers": 2872,
+    "max_ratio_vs_numU_sweep_literals": {
+     "S_X": 1.0002465115874128,
+     "Sigma_E": 1.0217457296042558,
+     "Sigma_X": 1.0199809005992668,
+     "Sigma_in": 1.0206433603068323,
+     "Sigma_rs2": 1.022869157483249
+    },
+    "min_slack": 1.0082265137364803,
+    "ufine": [
+     4.872484402269274e-06,
+     0.0002626897268668817,
+     0.025845108191989246
+    ],
+    "ufine_le_BhFine": [
+     false,
+     false,
+     false
+    ],
+    "ufine_room": [
+     0.9998287521928474,
+     0.9997117250537928,
+     0.9990285127923345
+    ]
+   },
+   "0.02:400": {
+    "at": [
+     "late",
+     1
+    ],
+    "grid_points": 368,
+    "list_numbers": 1472,
+    "max_ratio_vs_numU_sweep_literals": {
+     "S_X": 1.0002465115874128,
+     "Sigma_E": 1.0414399375471826,
+     "Sigma_X": 1.0396410863903172,
+     "Sigma_in": 1.0403844790689847,
+     "Sigma_rs2": 1.0426642303150802
+    },
+    "min_slack": 1.0049858035822938,
+    "ufine": [
+     4.873367352533883e-06,
+     0.00026277224226329144,
+     0.02588658095020098
+    ],
+    "ufine_le_BhFine": [
+     false,
+     false,
+     false
+    ],
+    "ufine_room": [
+     0.999647604539192,
+     0.9993977968832305,
+     0.997427974349758
+    ]
+   },
+   "0.05:200": {
+    "at": [
+     "late",
+     1
+    ],
+    "grid_points": 158,
+    "list_numbers": 632,
+    "max_ratio_vs_numU_sweep_literals": {
+     "S_X": 1.0004956350534004,
+     "Sigma_E": 1.1065023116332302,
+     "Sigma_X": 1.098863661710992,
+     "Sigma_in": 1.1091763947059345,
+     "Sigma_rs2": 1.1224144354866763
+    },
+    "min_slack": 0.9953606342455695,
+    "ufine": [
+     4.876233093559149e-06,
+     0.000263042037555082,
+     0.026024195430238223
+    ],
+    "ufine_le_BhFine": [
+     false,
+     false,
+     false
+    ],
+    "ufine_room": [
+     0.9990601159806731,
+     0.9983727408779961,
+     0.9921536313856234
+    ]
+   },
+   "numU_cert5_sweep_literals": {
+    "at": [
+     "c16867o100_185",
+     0
+    ],
+    "min_slack": 1.0100883441875084,
+    "ufine": [
+     4.871534168311817e-06,
+     0.0002625975729542065,
+     0.02579770551017644
+    ],
+    "ufine_le_BhFine": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "sweep_study_padded_D2": {
+   "0.0025:800": {
+    "at": [
+     "c16867o100_185",
+     0
+    ],
+    "min_slack": 1.0100244938115146,
+    "ufine": [
+     4.8718605983786656e-06,
+     0.00026266082684319993,
+     0.025861076145266962
+    ]
+   },
+   "0.005:400": {
+    "at": [
+     "late",
+     2
+    ],
+    "min_slack": 1.0098100037825277,
+    "ufine": [
+     4.872305740001311e-06,
+     0.00026270345321526445,
+     0.025883485131778544
+    ]
+   },
+   "0.01:400": {
+    "at": [
+     "late",
+     1
+    ],
+    "min_slack": 1.0081264274411292,
+    "ufine": [
+     4.872754162435083e-06,
+     0.0002627453618828225,
+     0.025904548373830015
+    ]
+   },
+   "0.02:400": {
+    "at": [
+     "late",
+     1
+    ],
+    "min_slack": 1.0048863596296047,
+    "ufine": [
+     4.873637112699675e-06,
+     0.00026282787727923085,
+     0.025946021132040035
+    ]
+   },
+   "0.05:200": {
+    "at": [
+     "late",
+     1
+    ],
+    "min_slack": 0.9952630859116715,
+    "ufine": [
+     4.876502853724893e-06,
+     0.0002630976725710171,
+     0.026083635612071606
+    ]
+   },
+   "numU_cert5_sweep_literals": {
+    "at": [
+     "c16867o100_185",
+     0
+    ],
+    "min_slack": 1.0100324307944746,
+    "ufine": [
+     4.871803928477641e-06,
+     0.00026265320797014876,
+     0.02585714569201918
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "group": "forcing",
+   "id": "PHI.56.0",
+   "literal": "159323/25000000000000",
+   "room": 1.0000006540684252,
+   "status": "PASS",
+   "value": 6.372915831676977e-09,
+   "what": "Phi_0(y_c=56) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.56.1",
+   "literal": "141553/10000000000000",
+   "room": 1.000001192651548,
+   "status": "PASS",
+   "value": 1.4155283117679678e-08,
+   "what": "Phi_1(y_c=56) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.56.2",
+   "literal": "383429/10000000000000",
+   "room": 1.0000022583553694,
+   "status": "PASS",
+   "value": 3.834281340830146e-08,
+   "what": "Phi_2(y_c=56) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.60.0",
+   "literal": "567613/100000000000000",
+   "room": 1.0000000902352846,
+   "status": "PASS",
+   "value": 5.676129487812841e-09,
+   "what": "Phi_0(y_c=60) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.60.1",
+   "literal": "24911/2000000000000",
+   "room": 1.000005130177865,
+   "status": "PASS",
+   "value": 1.2455436101397416e-08,
+   "what": "Phi_1(y_c=60) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.60.2",
+   "literal": "67051/2000000000000",
+   "room": 1.0000011189138822,
+   "status": "PASS",
+   "value": 3.352546248789461e-08,
+   "what": "Phi_2(y_c=60) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.64.0",
+   "literal": "509831/100000000000000",
+   "room": 1.0000004547257288,
+   "status": "PASS",
+   "value": 5.0983076816683236e-09,
+   "what": "Phi_0(y_c=64) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.64.1",
+   "literal": "110567/10000000000000",
+   "room": 1.0000015705421266,
+   "status": "PASS",
+   "value": 1.1056682635014141e-08,
+   "what": "Phi_1(y_c=64) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.64.2",
+   "literal": "295753/10000000000000",
+   "room": 1.0000013351100843,
+   "status": "PASS",
+   "value": 2.9575260513771443e-08,
+   "what": "Phi_2(y_c=64) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.70.0",
+   "literal": "43991/10000000000000",
+   "room": 1.0000008616754037,
+   "status": "PASS",
+   "value": 4.3990962094069985e-09,
+   "what": "Phi_0(y_c=70) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.70.1",
+   "literal": "937981/100000000000000",
+   "room": 0.999999864341756,
+   "status": "FAIL",
+   "value": 9.379811272448726e-09,
+   "what": "Phi_1(y_c=70) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.70.2",
+   "literal": "248599/10000000000000",
+   "room": 1.0000027893011134,
+   "status": "PASS",
+   "value": 2.4859830658446668e-08,
+   "what": "Phi_2(y_c=70) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.76.0",
+   "literal": "192421/50000000000000",
+   "room": 0.9999999699450753,
+   "status": "FAIL",
+   "value": 3.848420115663977e-09,
+   "what": "Phi_0(y_c=76) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.76.1",
+   "literal": "6459/800000000000",
+   "room": 1.0000000343745152,
+   "status": "PASS",
+   "value": 8.073749722468766e-09,
+   "what": "Phi_1(y_c=76) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.76.2",
+   "literal": "212061/10000000000000",
+   "room": 1.00000294083744,
+   "status": "PASS",
+   "value": 2.1206037636490567e-08,
+   "what": "Phi_2(y_c=76) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.84.0",
+   "literal": "65549/20000000000000",
+   "room": 1.0000003630574692,
+   "status": "PASS",
+   "value": 3.2774488100977297e-09,
+   "what": "Phi_0(y_c=84) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.84.1",
+   "literal": "168407/25000000000000",
+   "room": 1.0000001907599485,
+   "status": "PASS",
+   "value": 6.736278714987818e-09,
+   "what": "Phi_1(y_c=84) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.84.2",
+   "literal": "174863/10000000000000",
+   "room": 1.0000004473511899,
+   "status": "PASS",
+   "value": 1.748629217748639e-08,
+   "what": "Phi_2(y_c=84) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.92.0",
+   "literal": "17739/6250000000000",
+   "room": 0.999999181612631,
+   "status": "FAIL",
+   "value": 2.8382423227816673e-09,
+   "what": "Phi_0(y_c=92) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.92.1",
+   "literal": "572169/100000000000000",
+   "room": 0.999999944889172,
+   "status": "FAIL",
+   "value": 5.721690315327091e-09,
+   "what": "Phi_1(y_c=92) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.92.2",
+   "literal": "29367/2000000000000",
+   "room": 1.0000053281068104,
+   "status": "PASS",
+   "value": 1.4683421765160493e-08,
+   "what": "Phi_2(y_c=92) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.100.0",
+   "literal": "249201/100000000000000",
+   "room": 1.0000005121973048,
+   "status": "PASS",
+   "value": 2.4920087235998483e-09,
+   "what": "Phi_0(y_c=100) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.100.1",
+   "literal": "61657/12500000000000",
+   "room": 1.0000001815507298,
+   "status": "PASS",
+   "value": 4.932559104490295e-09,
+   "what": "Phi_1(y_c=100) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.100.2",
+   "literal": "62589/5000000000000",
+   "room": 1.0000025081443593,
+   "status": "PASS",
+   "value": 1.2517768603629285e-08,
+   "what": "Phi_2(y_c=100) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.110.0",
+   "literal": "10761/5000000000000",
+   "room": 1.0000010557738912,
+   "status": "PASS",
+   "value": 2.1521977277658303e-09,
+   "what": "Phi_0(y_c=110) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.110.1",
+   "literal": "208459/50000000000000",
+   "room": 0.9999996369489554,
+   "status": "FAIL",
+   "value": 4.169181513625704e-09,
+   "what": "Phi_1(y_c=110) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.110.2",
+   "literal": "5219/500000000000",
+   "room": 1.0000048194587217,
+   "status": "PASS",
+   "value": 1.0437949694732308e-08,
+   "what": "Phi_2(y_c=110) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.120.0",
+   "literal": "188633/100000000000000",
+   "room": 1.0000019962401137,
+   "status": "PASS",
+   "value": 1.8863262344399035e-09,
+   "what": "Phi_0(y_c=120) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.120.1",
+   "literal": "89529/25000000000000",
+   "room": 1.0000019859984133,
+   "status": "PASS",
+   "value": 3.581152887836047e-09,
+   "what": "Phi_1(y_c=120) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.120.2",
+   "literal": "442433/50000000000000",
+   "room": 1.000000058261893,
+   "status": "PASS",
+   "value": 8.848659484460346e-09,
+   "what": "Phi_2(y_c=120) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.130.0",
+   "literal": "33473/20000000000000",
+   "room": 1.0000028974809083,
+   "status": "PASS",
+   "value": 1.6736451506451287e-09,
+   "what": "Phi_0(y_c=130) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.130.1",
+   "literal": "9743/3125000000000",
+   "room": 1.000000704974711,
+   "status": "PASS",
+   "value": 3.117757802059594e-09,
+   "what": "Phi_1(y_c=130) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.130.2",
+   "literal": "152121/20000000000000",
+   "room": 1.0000003357170044,
+   "status": "PASS",
+   "value": 7.606047446520536e-09,
+   "what": "Phi_2(y_c=130) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.140.0",
+   "literal": "150031/100000000000000",
+   "room": 0.9999989010490477,
+   "status": "FAIL",
+   "value": 1.5003116487689152e-09,
+   "what": "Phi_0(y_c=140) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.140.1",
+   "literal": "274549/100000000000000",
+   "room": 0.999999849014462,
+   "status": "FAIL",
+   "value": 2.745490414529347e-09,
+   "what": "Phi_1(y_c=140) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.140.2",
+   "literal": "13231/2000000000000",
+   "room": 1.0000007163441256,
+   "status": "PASS",
+   "value": 6.615495261028832e-09,
+   "what": "Phi_2(y_c=140) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.150.0",
+   "literal": "135679/100000000000000",
+   "room": 1.0000052874804886,
+   "status": "PASS",
+   "value": 1.3567828260372802e-09,
+   "what": "Phi_0(y_c=150) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.150.1",
+   "literal": "244147/100000000000000",
+   "room": 0.999999228247999,
+   "status": "FAIL",
+   "value": 2.441471884210812e-09,
+   "what": "Phi_1(y_c=150) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.150.2",
+   "literal": "145317/25000000000000",
+   "room": 1.0000006699065225,
+   "status": "PASS",
+   "value": 5.812676106050364e-09,
+   "what": "Phi_2(y_c=150) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.159.0",
+   "literal": "62373/50000000000000",
+   "room": 1.000002154017762,
+   "status": "PASS",
+   "value": 1.2474573129547904e-09,
+   "what": "Phi_0(y_c=159) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.159.1",
+   "literal": "221283/100000000000000",
+   "room": 1.000001485316653,
+   "status": "PASS",
+   "value": 2.2128267132516326e-09,
+   "what": "Phi_1(y_c=159) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.159.2",
+   "literal": "521319/100000000000000",
+   "room": 1.0000006772729522,
+   "status": "PASS",
+   "value": 5.21318646924981e-09,
+   "what": "Phi_2(y_c=159) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.16867o100.0",
+   "literal": "14333/12500000000000",
+   "room": 0.9999984598676107,
+   "status": "FAIL",
+   "value": 1.1466417659801228e-09,
+   "what": "Phi_0(y_c=16867o100) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.16867o100.1",
+   "literal": "4009/2000000000000",
+   "room": 1.0000033865780356,
+   "status": "PASS",
+   "value": 2.0044932116273174e-09,
+   "what": "Phi_1(y_c=16867o100) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.16867o100.2",
+   "literal": "467069/100000000000000",
+   "room": 1.0000004081935583,
+   "status": "PASS",
+   "value": 4.670688093455207e-09,
+   "what": "Phi_2(y_c=16867o100) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.185.0",
+   "literal": "50333/50000000000000",
+   "room": 1.0000016390290056,
+   "status": "PASS",
+   "value": 1.0066583500577655e-09,
+   "what": "Phi_0(y_c=185) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.185.1",
+   "literal": "6879/4000000000000",
+   "room": 1.0000009838932495,
+   "status": "PASS",
+   "value": 1.7197483079512489e-09,
+   "what": "Phi_1(y_c=185) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.185.2",
+   "literal": "393603/100000000000000",
+   "room": 1.0000010832043482,
+   "status": "PASS",
+   "value": 3.936025736479807e-09,
+   "what": "Phi_2(y_c=185) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.200.0",
+   "literal": "451689/500000000000000",
+   "room": 0.999999448302147,
+   "status": "FAIL",
+   "value": 9.03378498391978e-10,
+   "what": "Phi_0(y_c=200) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.200.1",
+   "literal": "18919/12500000000000",
+   "room": 1.0000025810002462,
+   "status": "PASS",
+   "value": 1.5135160936145898e-09,
+   "what": "Phi_1(y_c=200) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.200.2",
+   "literal": "170491/50000000000000",
+   "room": 1.0000004491736663,
+   "status": "PASS",
+   "value": 3.4098184683993374e-09,
+   "what": "Phi_2(y_c=200) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.220.0",
+   "literal": "99117/125000000000000",
+   "room": 0.9999987473180794,
+   "status": "FAIL",
+   "value": 7.929369932978357e-10,
+   "what": "Phi_0(y_c=220) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.220.1",
+   "literal": "129719/100000000000000",
+   "room": 1.0000054427459533,
+   "status": "PASS",
+   "value": 1.297182939762804e-09,
+   "what": "Phi_1(y_c=220) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "group": "forcing",
+   "id": "PHI.220.2",
+   "literal": "143219/50000000000000",
+   "room": 1.000001750804476,
+   "status": "PASS",
+   "value": 2.864374985039455e-09,
+   "what": "Phi_2(y_c=220) closed arithmetic from fields (Lean witness sqrt) <= NumU literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.507868452069285 +/- 4.67e-17]",
+   "group": "outer",
+   "id": "Z1R.current",
+   "literal": "25393/50000",
+   "note": "",
+   "room": 0.9999833577587847,
+   "status": "FAIL",
+   "what": "zone III |z_1| <= b1 + p U1(379.5) (b1 = 20987/50000) <= Z1R literal 25393/50000"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.507860000000000 +/- 3e-20]",
+   "group": "outer",
+   "id": "Z1R.M1.current",
+   "literal": "0.52",
+   "note": "",
+   "room": 1.023904225573977,
+   "status": "PASS",
+   "what": "Z1R <= M_1 = 0.52 (outer foot b_out uses M_1; and <= M1z 0.534)"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.100320000000000 +/- 3e-20]",
+   "group": "outer",
+   "id": "Z1box.current",
+   "literal": "0.15",
+   "note": "",
+   "room": 1.4952153110047846,
+   "status": "PASS",
+   "what": "Z1 |f| <= b0 <= M_0 = 0.15"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0142910000000000 +/- 3e-21]",
+   "group": "outer",
+   "id": "Z1bz.current",
+   "literal": "0.16",
+   "note": "",
+   "room": 11.195857532712896,
+   "status": "PASS",
+   "what": "Z1 |z_0| <= bz <= M_0^z = 0.16"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[4.48808780874975e-8 +/- 5.91e-24]",
+   "group": "outer",
+   "id": "OUT.current.0",
+   "literal": "703/15625000000",
+   "note": "",
+   "room": 1.0024759300004302,
+   "status": "PASS",
+   "what": "Delta_0 from the zone-III literals current (closed arithmetic over K^o, Kz^o, CXI, footw_out, W33 fields) <= NumU outer_0"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[6.78548686820376e-6 +/- 2.09e-22]",
+   "group": "outer",
+   "id": "OUT.current.1",
+   "literal": "21253/3125000000",
+   "note": "",
+   "room": 1.002280327424808,
+   "status": "PASS",
+   "what": "Delta_1 from the zone-III literals current (closed arithmetic over K^o, Kz^o, CXI, footw_out, W33 fields) <= NumU outer_1"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0114588393208054 +/- 1.12e-17]",
+   "group": "outer",
+   "id": "OUT.current.2",
+   "literal": "114811/10000000",
+   "note": "",
+   "room": 1.0019426643983211,
+   "status": "PASS",
+   "what": "Delta_2 from the zone-III literals current (closed arithmetic over K^o, Kz^o, CXI, footw_out, W33 fields) <= NumU outer_2"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.510128452069285 +/- 4.67e-17]",
+   "group": "outer",
+   "id": "Z1R.padded_D2",
+   "literal": "510129/1000000",
+   "note": "",
+   "room": 1.00000107410342,
+   "status": "PASS",
+   "what": "zone III |z_1| <= b1 + p U1(379.5) (b1 = 211/500) <= Z1R literal 510129/1000000"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.510129000000000 +/- 3e-20]",
+   "group": "outer",
+   "id": "Z1R.M1.padded_D2",
+   "literal": "0.52",
+   "note": "",
+   "room": 1.0193500075471105,
+   "status": "PASS",
+   "what": "Z1R <= M_1 = 0.52 (outer foot b_out uses M_1; and <= M1z 0.534)"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.100900000000000 +/- 3e-20]",
+   "group": "outer",
+   "id": "Z1box.padded_D2",
+   "literal": "0.15",
+   "note": "",
+   "room": 1.4866204162537164,
+   "status": "PASS",
+   "what": "Z1 |f| <= b0 <= M_0 = 0.15"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0143700000000000 +/- 3e-21]",
+   "group": "outer",
+   "id": "Z1bz.padded_D2",
+   "literal": "0.16",
+   "note": "",
+   "room": 11.134307585247042,
+   "status": "PASS",
+   "what": "Z1 |z_0| <= bz <= M_0^z = 0.16"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[4.51506398198399e-8 +/- 2.48e-23]",
+   "group": "outer",
+   "id": "OUT.padded_D2.0",
+   "literal": "703/15625000000",
+   "note": "",
+   "room": 0.9964864325184996,
+   "status": "FAIL",
+   "what": "Delta_0 from the zone-III literals padded_D2 (closed arithmetic over K^o, Kz^o, CXI, footw_out, W33 fields) <= NumU outer_0"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[6.84112132315360e-6 +/- 3.21e-21]",
+   "group": "outer",
+   "id": "OUT.padded_D2.1",
+   "literal": "21253/3125000000",
+   "note": "",
+   "room": 0.9941294239267942,
+   "status": "FAIL",
+   "what": "Delta_1 from the zone-III literals padded_D2 (closed arithmetic over K^o, Kz^o, CXI, footw_out, W33 fields) <= NumU outer_1"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[0.0115182764930005 +/- 3.15e-17]",
+   "group": "outer",
+   "id": "OUT.padded_D2.2",
+   "literal": "114811/10000000",
+   "note": "",
+   "room": 0.9967723909889536,
+   "status": "FAIL",
+   "what": "Delta_2 from the zone-III literals padded_D2 (closed arithmetic over K^o, Kz^o, CXI, footw_out, W33 fields) <= NumU outer_2"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[51321.6888056777 +/- 1.99e-11]",
+   "group": "Ghat",
+   "id": "GH.00",
+   "literal": "51322.6",
+   "note": "",
+   "room": 1.0000177545662172,
+   "status": "PASS",
+   "what": "Ghat_00 from the field literals (A-sups, Gamma(Theta phi), kappa~, kappa~_2; tables_exact; outer-foot adds with primary items) <= NumU literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[4.93710230014654 +/- 2.07e-15]",
+   "group": "Ghat",
+   "id": "GH.10",
+   "literal": "4.93794",
+   "note": "",
+   "room": 1.0001696743965456,
+   "status": "PASS",
+   "what": "Ghat_10 from the field literals (A-sups, Gamma(Theta phi), kappa~, kappa~_2; tables_exact; outer-foot adds with primary items) <= NumU literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[33960.0393484874 +/- 1.95e-12]",
+   "group": "Ghat",
+   "id": "GH.11",
+   "literal": "33962.9",
+   "note": "",
+   "room": 1.0000842358126631,
+   "status": "PASS",
+   "what": "Ghat_11 from the field literals (A-sups, Gamma(Theta phi), kappa~, kappa~_2; tables_exact; outer-foot adds with primary items) <= NumU literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[27.9779537637867 +/- 3.24e-14]",
+   "group": "Ghat",
+   "id": "GH.20",
+   "literal": "27.9831",
+   "note": "",
+   "room": 1.0001839389776956,
+   "status": "PASS",
+   "what": "Ghat_20 from the field literals (A-sups, Gamma(Theta phi), kappa~, kappa~_2; tables_exact; outer-foot adds with primary items) <= NumU literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[458.488410858859 +/- 4.09e-13]",
+   "group": "Ghat",
+   "id": "GH.21",
+   "literal": "458.526",
+   "note": "",
+   "room": 1.0000819849318985,
+   "status": "PASS",
+   "what": "Ghat_21 from the field literals (A-sups, Gamma(Theta phi), kappa~, kappa~_2; tables_exact; outer-foot adds with primary items) <= NumU literal"
+  },
+  {
+   "dir": "up",
+   "enclosure": "[348281.119207532 +/- 6.31e-11]",
+   "group": "Ghat",
+   "id": "GH.22",
+   "literal": "348342",
+   "note": "",
+   "room": 1.0001748035971816,
+   "status": "PASS",
+   "what": "Ghat_22 from the field literals (A-sups, Gamma(Theta phi), kappa~, kappa~_2; tables_exact; outer-foot adds with primary items) <= NumU literal"
+  },
+  {
+   "group": "budget",
+   "id": "BUD.0",
+   "literal": "2",
+   "room": "17/50",
+   "status": "PASS",
+   "value": "83/50",
+   "what": "level-0 dissipation budget (units a_min = (1+0.15^2)^-2 = 160000/167281): 3/2 interpolation + 2 Young steps x 2/25 + reserve 0 <= 2"
+  },
+  {
+   "group": "budget",
+   "id": "BUD.1",
+   "literal": "2",
+   "room": "13/50",
+   "status": "PASS",
+   "value": "87/50",
+   "what": "level-1 dissipation budget (units a_min = (1+0.15^2)^-2 = 160000/167281): 3/2 interpolation + 3 Young steps x 2/25 + reserve 0 <= 2"
+  },
+  {
+   "group": "budget",
+   "id": "BUD.2",
+   "literal": "2",
+   "room": "0",
+   "status": "PASS",
+   "value": "2",
+   "what": "level-2 dissipation budget (units a_min = (1+0.15^2)^-2 = 160000/167281): 3/2 interpolation + 5 Young steps x 2/25 + reserve 1/10 <= 2"
+  },
+  {
+   "dir": "up",
+   "enclosure": "348342.000000000",
+   "group": "rates",
+   "id": "R2.numU",
+   "literal": "348341820333/1000000",
+   "note": "threshold [348341.820334 +/- 1.18e-7]; the NumU literal is on the wrong side (paper 348341.1 and chain-corrected 348341.315 are fine)",
+   "room": 0.999999484222402,
+   "status": "FAIL",
+   "what": "(R2) with the NumU literal Ghat_22 = 348342: needs Ghat_22 <= (1-4abar) g / ((1+g/56^4) e^{K_b/28})"
+  },
+  {
+   "group": "identities",
+   "id": "TAB",
+   "status": "PASS",
+   "value": 123,
+   "what": "SAD1 DivAlg/DivAlg2 signed tables (divform_L012.json, general Xi) == tables_exact.pkl |coef|, levels 0-2, both directions"
+  }
+ ],
+ "what": "U_GATE Lean-shaped replay of Prop. U (lemmaU_v44.tex) at the Lean constants of repo HEAD"
+}
