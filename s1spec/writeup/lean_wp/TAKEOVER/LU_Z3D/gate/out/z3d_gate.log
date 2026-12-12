@@ -1,0 +1,34 @@
+G1 PASS seg.rpow 350 <= 1.202^32 0.0300894
+G1 PASS seg.M0 0.10032 <= 3/20 0.495215
+G1 PASS seg.M1 0.42016 <= 13/25 0.237624
+G1 PASS seg.Z0 0.014306 + 1.46343e-8*350*1.202 <= 161/1000 10.2492
+G1 PASS seg.pU p*cU*a1*350*1.202 <= 0.09 0.06614
+G1 PASS seg.Z1 0.42016 + 0.09 <= 61/100 0.195703
+G1 PASS seg.domain 350 <= 379.5 0.0842857
+G1 PASS out.B3Ubc M0 <= 1/2 2.33333
+G1 PASS out.B3Ubc M1 <= 1 0.923077
+G1 PASS out.B3Ubc Z0 f0 + U700 <= 331/500 1.1282
+G1 PASS out.B3Ubc Z1 f1 + p*U700 <= 1166/1000 0.702134
+G1 PASS out.III M0 <= 1/2 0.25
+G1 PASS out.III M1 <= 1 0.111111
+G1 PASS out.III Z0 f0 + U700 <= 331/500 0.179909
+G1 PASS out.III Z1 f1 + p*U700 <= 1166/1000 0.0948125
+G1 PASS out.hnum U700 <= 0.1611 0.000245613
+G1 PASS out.h2 p*0.1611 <= 0.1651 0.000223793
+G1 PASS out.lean.B3Ubc Z0 f0 + 0.1611 <= 331/500 1.12793
+G1 PASS out.lean.B3Ubc Z1 f1 + 0.1651 <= 1166/1000 0.701941
+G1 PASS out.lean.III Z0 f0 + 0.1611 <= 331/500 0.179825
+G1 PASS out.lean.III Z1 f1 + 0.1651 <= 1166/1000 0.0947329
+G2 PASS boxIII.b0 1.74e-05 R1 arb (chain 1/4-cell scan)
+G2 PASS boxIII.b1 0.000766 R1 arb (chain 1/4-cell scan)
+G2 PASS boxIII.bz 0.000834 R1 arb (chain 1/4-cell scan)
+G2 PASS ramp.N2_0 0.000545 R1 arb whole pieces
+G2 PASS ramp.N2_1 0.00072 R1 arb whole pieces
+G2 PASS ramp.N2_2 0.000712 R1 arb whole pieces
+G2 PASS ramp.N2_3 2.31e-05 R1 arb whole pieces (needs Lemma R; horizon costs 3.1e-6 rel)
+G2 PASS boxOutIII.b0 0.758 R0 arb 700-box (chained far scan)
+G2 PASS boxOutIII.b1 0.659 R0 arb 700-box (chained far scan)
+G2 PASS intIII.k0 0.335 R6 R1 arb, 4 far sub-cells
+G2 PASS intIII.k1 0.309 R6 R1 arb, 4 far sub-cells
+G2 PASS intIII.k2 0.0839 R6 R1 arb, 4 far sub-cells
+G1_ok True G2_ok True

@@ -1,0 +1,308 @@
+'\\wsl.localhost\Ubuntu\tmp'
+CMD.EXE was started with the above path as the current directory.
+UNC paths are not supported.  Defaulting to Windows directory.
+CWFlow/Hairclip/LemmaU/PUReg.lean:85:4: error: Type mismatch: After simplification, term
+  this
+ has type
+  ∫ (x : ℝ) in 0..b - a, f (x + a) = ∫ (x : ℝ) in a..b - a + a, f x
+but is expected to have type
+  ∫ (x : ℝ) in 0..b - a, f (x + a) = ∫ (s : ℝ) in a..b, f s
+CWFlow/Hairclip/LemmaU/PUReg.lean:169:48: error: Function expected at
+  hsub ?m.169
+but this term has type
+  ?m.168 ∈ {q | q.1 = B.τ₁ ∧ q.2 ∈ Ioo (log 14) (log (B.Ymax B.τ₁))}
+
+Note: Expected a function because this term is being applied to the argument
+  hq
+CWFlow/Hairclip/LemmaU/PUReg.lean:169:53: error: Application type mismatch: The argument
+  q
+has type
+  ℝ × ℝ
+of sort `Type` but is expected to have type
+  ?m.168 ∈ SuppRgn B σ
+of sort `Prop` in the application
+  hsub q
+CWFlow/Hairclip/LemmaU/PUReg.lean:191:26: error: Invalid `⟨...⟩` notation: The expected type `Real.lt✝ tLo (t₀ + δ₂)` is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+CWFlow/Hairclip/LemmaU/PUReg.lean:202:24: error: linarith failed to find a contradiction
+case left
+B : BSData
+σ : ℝ
+hσ : B.τ₁ ≤ σ
+hpos : lamPos_input B σ
+hF : frame_input B σ
+hsm : smooth_input B σ
+k : ℕ
+h1 : 0 < B.lam1
+hτlt : B.τ₁ < σ
+q₀ : ℝ × ℝ
+hq₀ : q₀ ∈ SuppRgn B σ
+t₀ : ℝ := q₀.1
+s₀ : ℝ := q₀.2
+ht₀ : t₀ ∈ Icc B.τ₁ σ
+hs₀ : s₀ ∈ Icc (log 28) (supTop B t₀)
+a : ℝ := log 14
+b : ℝ := supTop B t₀ + PUE.dTop
+ha28 : a < log 28
+hab : a < b
+δ : ℝ
+hδ : δ > 0
+hTδ : ∀ ⦃x : ℝ⦄, x ∈ Icc B.τ₁ σ → dist x t₀ < δ → dist (supTop B x) (supTop B t₀) < PUE.dTop
+δ₂ : ℝ := δ / 2
+hδ₂ : 0 < δ₂
+tLo : ℝ := max B.τ₁ (t₀ - δ₂)
+tHi : ℝ := min σ (t₀ + δ₂)
+htLo_t₀ : tLo ≤ t₀
+ht₀_tHi : t₀ ≤ tHi
+htLo_tHi : tLo < tHi
+t₁ : ℝ := tHi - tLo
+ht₁ : 0 < t₁
+hsubT : Icc tLo tHi ⊆ Icc B.τ₁ σ
+t : ℝ
+ht : t ∈ Icc tLo tHi
+h1' : t₀ - δ₂ ≤ t
+h2' : t ≤ t₀ + δ₂
+a✝ : t - t₀ ≤ -δ
+⊢ False
+failed
+CWFlow/Hairclip/LemmaU/PUReg.lean:202:24: error: linarith failed to find a contradiction
+case right
+B : BSData
+σ : ℝ
+hσ : B.τ₁ ≤ σ
+hpos : lamPos_input B σ
+hF : frame_input B σ
+hsm : smooth_input B σ
+k : ℕ
+h1 : 0 < B.lam1
+hτlt : B.τ₁ < σ
+q₀ : ℝ × ℝ
+hq₀ : q₀ ∈ SuppRgn B σ
+t₀ : ℝ := q₀.1
+s₀ : ℝ := q₀.2
+ht₀ : t₀ ∈ Icc B.τ₁ σ
+hs₀ : s₀ ∈ Icc (log 28) (supTop B t₀)
+a : ℝ := log 14
+b : ℝ := supTop B t₀ + PUE.dTop
+ha28 : a < log 28
+hab : a < b
+δ : ℝ
+hδ : δ > 0
+hTδ : ∀ ⦃x : ℝ⦄, x ∈ Icc B.τ₁ σ → dist x t₀ < δ → dist (supTop B x) (supTop B t₀) < PUE.dTop
+δ₂ : ℝ := δ / 2
+hδ₂ : 0 < δ₂
+tLo : ℝ := max B.τ₁ (t₀ - δ₂)
+tHi : ℝ := min σ (t₀ + δ₂)
+htLo_t₀ : tLo ≤ t₀
+ht₀_tHi : t₀ ≤ tHi
+htLo_tHi : tLo < tHi
+t₁ : ℝ := tHi - tLo
+ht₁ : 0 < t₁
+hsubT : Icc tLo tHi ⊆ Icc B.τ₁ σ
+t : ℝ
+ht : t ∈ Icc tLo tHi
+h1' : t₀ - δ₂ ≤ t
+h2' : t ≤ t₀ + δ₂
+a✝ : δ ≤ t - t₀
+⊢ False
+failed
+CWFlow/Hairclip/LemmaU/PUReg.lean:203:49: error: Application type mismatch: The argument
+  t
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  ?m.533 ∈ Icc tLo tHi
+of sort `Prop` in the application
+  hsubT t
+CWFlow/Hairclip/LemmaU/PUReg.lean:207:14: error: Function expected at
+  hsubT ?m.617
+but this term has type
+  ?m.616 ∈ Icc B.τ₁ σ
+
+Note: Expected a function because this term is being applied to the argument
+  ht
+CWFlow/Hairclip/LemmaU/PUReg.lean:209:37: error: Function expected at
+  hsubT ?m.650
+but this term has type
+  ?m.649 ∈ Icc B.τ₁ σ
+
+Note: Expected a function because this term is being applied to the argument
+  ht
+CWFlow/Hairclip/LemmaU/PUReg.lean:225:86: error: Application type mismatch: The argument
+  q.1
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  ?m.1026 ∈ Icc tLo tHi
+of sort `Prop` in the application
+  hsubT q.1
+CWFlow/Hairclip/LemmaU/PUReg.lean:230:9: error(lean.unknownIdentifier): Unknown identifier `isOpen_ball.prod`
+CWFlow/Hairclip/LemmaU/PUReg.lean:232:39: error: Type mismatch: After simplification, term
+  hqO.left
+ has type
+  q.1 ∈ Metric.ball t₀ δ₂
+but is expected to have type
+  |q.1 - t₀| < δ₂
+CWFlow/Hairclip/LemmaU/PUReg.lean:244:24: error: Application type mismatch: The argument
+  q.1
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  ?m.1409 ∈ Icc tLo tHi
+of sort `Prop` in the application
+  hsubT q.1
+CWFlow/Hairclip/LemmaU/PUReg.lean:321:45: error: Application type mismatch: The argument
+  ContinuousOn.mul continuousOn_const (ContinuousOn.sub continuousOn_snd hlog)
+has type
+  ContinuousOn ((fun x => ?m.217) * (Prod.snd - fun q => log (ρ / B.lam q.1))) (Icc B.τ₁ σ ×ˢ univ)
+but is expected to have type
+  ContinuousOn (fun q => -(4 * (q.2 - log (ρ / B.lam q.1)))) (Icc B.τ₁ σ ×ˢ univ)
+in the application
+  Continuous.comp_continuousOn continuous_exp
+    (ContinuousOn.mul continuousOn_const (ContinuousOn.sub continuousOn_snd hlog))
+CWFlow/Hairclip/LemmaU/PUReg.lean:322:2: error: Type mismatch
+  ContinuousOn.inv₀ hden fun x x_1 =>
+    id
+      (ne_of_gt
+        (add_pos'
+          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+            (Eq.refl (Nat.ble 1 1)))
+          (mul_pos
+            (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 361147))
+              (Eq.refl (Nat.ble 1 361147)))
+            (exp_pos (-(4 * (x.2 - log (ρ / B.lam x.1))))))))
+has type
+  ContinuousOn (fun q => 1 + gU * rexp (-(4 * (q.2 - log (ρ / B.lam q.1)))))⁻¹ (Icc B.τ₁ σ ×ˢ univ)
+but is expected to have type
+  ContinuousOn
+    (fun q =>
+      (rexp (-(4 * (q.2 - log (ρ / B.lam q.1) + 3 / 10))) + 1 +
+          rexp (4 * (q.2 - log (ρ / B.lam q.1) - ell1 - 3 / 10)))⁻¹)
+    (Icc B.τ₁ σ ×ˢ univ)
+CWFlow/Hairclip/LemmaU/PUReg.lean:345:51: warning: Variable name `τ₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _τ₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/LemmaU/PUReg.lean:363:46: error(lean.unknownIdentifier): Unknown identifier `B.lam1`
+CWFlow/Hairclip/LemmaU/PUReg.lean:363:72: error(lean.unknownIdentifier): Unknown identifier `B.lam`
+CWFlow/Hairclip/LemmaU/PUReg.lean:364:11: error(lean.unknownIdentifier): Unknown identifier `B`
+
+Note: It is not possible to treat `B` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/LemmaU/PUReg.lean:364:23: error(lean.unknownIdentifier): Unknown identifier `B`
+
+Note: It is not possible to treat `B` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/LemmaU/PUReg.lean:366:17: error(lean.unknownIdentifier): Unknown identifier `B.lam1`
+CWFlow/Hairclip/LemmaU/PUReg.lean:366:26: error(lean.unknownIdentifier): Unknown identifier `B.lam`
+CWFlow/Hairclip/LemmaU/PUReg.lean:366:43: error(lean.unknownIdentifier): Unknown identifier `B.lam1`
+CWFlow/Hairclip/LemmaU/PUReg.lean:366:52: error(lean.unknownIdentifier): Unknown identifier `B.lam`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/LemmaU/PUReg.lean:366:74: error: unsolved goals
+h1 : 0 < sorry
+t : ℝ
+hl : 0 < sorry
+⊢ 379.5 * sorry / sorry = 253 * sorry / sorry * (3 / 2)
+CWFlow/Hairclip/LemmaU/PUReg.lean:372:52: error: unsolved goals
+B : BSData
+σ : ℝ
+hσ : B.τ₁ ≤ σ
+hpos : lamPos_input B σ
+hF : frame_input B σ
+hab : modAB_input B σ
+hsm : smooth_input B σ
+k : ℕ
+h1 : 0 < B.lam1
+hout : ContinuousOn (outLo B) (Icc B.τ₁ σ)
+hz : ContinuousOn (fun q => zU B k q.1 q.2) (SuppRgn B σ)
+hmap : ContinuousOn (fun q => (q.1, q.2 + outLo B q.1)) (Icc B.τ₁ σ ×ˢ Icc 0 ell1)
+hF' : ContinuousOn (fun q => zU B k q.1 (q.2 + outLo B q.1) ^ 2) (Icc B.τ₁ σ ×ˢ Icc 0 ell1)
+hI : ContinuousOn (fun t => ∫ (s : ℝ) in 0..ell1, zU B k (t, s).1 ((t, s).2 + outLo B (t, s).1) ^ 2) (Icc B.τ₁ σ)
+t : ℝ
+ht : t ∈ Icc B.τ₁ σ
+⊢ ∫ (s : ℝ) in outLo B t..supTop B t, zU B k t s ^ 2 =
+    (fun t => ∫ (s : ℝ) in 0..ell1, zU B k (t, s).1 ((t, s).2 + outLo B (t, s).1) ^ 2) t
+CWFlow/Hairclip/LemmaU/PUReg.lean:428:31: warning: Variable name `hF` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hF
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/LemmaU/PUReg.lean:428:54: warning: Variable name `hab` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hab
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/LemmaU/PUReg.lean:474:4: error: don't know how to synthesize implicit argument `τ₁`
+  @inner_subset_SuppRgn B ?m.167 σ τρ hσ hτρ hpos hF hab
+context:
+B : BSData
+σ ρ τρ cθ : ℝ
+hpos : lamPos_input B σ
+hF : frame_input B σ
+hab : modAB_input B σ
+hsm : smooth_input B σ
+hsl : SlopeOn B σ cθ
+hQ : QLink QHair
+hO : QLinkOuter QoHair
+hτρ : B.τ₁ ≤ τρ
+hσ : τρ ≤ σ
+hρ : 0 < ρ
+P : PUConsts
+hτ1σ : B.τ₁ ≤ σ
+h1 : 0 < B.lam1
+hSubT : Icc τρ σ ⊆ Icc B.τ₁ σ
+hz : ∀ (k : ℕ), ContinuousOn (fun q => zU B k q.1 q.2) (SuppRgn B σ)
+hPsi : ContinuousOn (fun q => PsiU B.lam1 (B.lam q.1) ρ q.2) (Icc B.τ₁ σ ×ˢ univ)
+hth : ContinuousOn (fun q => thPhi B ρ q.1 q.2) (Icc B.τ₁ σ ×ˢ univ)
+hchi : ContinuousOn (fun q => chiU B.lam1 (B.lam q.1 * rexp q.2)) (Icc B.τ₁ σ ×ˢ univ)
+hW : ContinuousOn (fun q => WU (q.2 - log (ρ / B.lam q.1))) (Icc B.τ₁ σ ×ˢ univ)
+⊢ ℝ
+CWFlow/Hairclip/LemmaU/PUReg.lean:459:63: error: unsolved goals
+B : BSData
+σ ρ τρ cθ : ℝ
+hpos : lamPos_input B σ
+hF : frame_input B σ
+hab : modAB_input B σ
+hsm : smooth_input B σ
+hsl : SlopeOn B σ cθ
+hQ : QLink QHair
+hO : QLinkOuter QoHair
+hτρ : B.τ₁ ≤ τρ
+hσ : τρ ≤ σ
+hρ : 0 < ρ
+P : PUConsts
+hτ1σ : B.τ₁ ≤ σ
+h1 : 0 < B.lam1
+hSubT : Icc τρ σ ⊆ Icc B.τ₁ σ
+hz : ∀ (k : ℕ), ContinuousOn (fun q => zU B k q.1 q.2) (SuppRgn B σ)
+hPsi : ContinuousOn (fun q => PsiU B.lam1 (B.lam q.1) ρ q.2) (Icc B.τ₁ σ ×ˢ univ)
+hth : ContinuousOn (fun q => thPhi B ρ q.1 q.2) (Icc B.τ₁ σ ×ˢ univ)
+hchi : ContinuousOn (fun q => chiU B.lam1 (B.lam q.1 * rexp q.2)) (Icc B.τ₁ σ ×ˢ univ)
+hW : ContinuousOn (fun q => WU (q.2 - log (ρ / B.lam q.1))) (Icc B.τ₁ σ ×ˢ univ)
+⊢ UReg B ρ τρ σ (PUE.edSide P B ρ cθ (oPU B) (phiPU B ρ))
+'CWFlow.Hairclip.Step3.LemmaU.PU.Reg.uReg_of_inputs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/LemmaU/PUReg.lean:616:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.LemmaU.PU.Reg.uReg_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.LemmaU.PU.Reg.uReg_of_inputs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Step3.LemmaU.PU.Reg.outerTimeHyp_of_inputs' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+CWFlow/Hairclip/LemmaU/PUReg.lean:618:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.Step3.LemmaU.PU.Reg.outerTimeHyp_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.Step3.LemmaU.PU.Reg.outerTimeHyp_of_inputs' depends on axioms: [propext,
++  sorryAx,
++  Classical.choice,
++  Quot.sound]
+
+== CWFlow/Hairclip/LemmaU/PUReg.lean: rc=1 killed=False time=170s lowest_commit=7035MB
