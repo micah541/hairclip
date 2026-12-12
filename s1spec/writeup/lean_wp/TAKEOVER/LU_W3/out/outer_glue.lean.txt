@@ -1,0 +1,109 @@
+theorem fa0 (hN : NumUHair QHair) : QHair.Fa_0_base ≤ (1000000091 / 1000000000 : ℝ) :=
+  hN.Fa_0_base.trans_eq (by norm_num)
+
+theorem fb0 (hN : NumUHair QHair) : QHair.Fb_0_base ≤ (168421367 / 400000000 : ℝ) :=
+  hN.Fb_0_base.trans_eq (by norm_num)
+
+theorem fa1 (hN : NumUHair QHair) : QHair.Fa_1_base ≤ (5614045579 / 10000000000 : ℝ) :=
+  hN.Fa_1_base.trans_eq (by norm_num)
+
+theorem fb1 (hN : NumUHair QHair) : QHair.Fb_1_base ≤ (1500000611 / 500000000 : ℝ) :=
+  hN.Fb_1_base.trans_eq (by norm_num)
+
+theorem fa2 (hN : NumUHair QHair) : QHair.Fa_2_base ≤ (100000041 / 25000000 : ℝ) :=
+  hN.Fa_2_base.trans_eq (by norm_num)
+
+theorem fb2 (hN : NumUHair QHair) : QHair.Fb_2_base ≤ (1395694393 / 200000000 : ℝ) :=
+  hN.Fb_2_base.trans_eq (by norm_num)
+
+theorem fa3 (hN : NumUHair QHair) : QHair.Fa_3_base ≤ (9304629297 / 1000000000 : ℝ) :=
+  hN.Fa_3_base.trans_eq (by norm_num)
+
+theorem fb3 (hN : NumUHair QHair) : QHair.Fb_3_base ≤ (2700002441 / 50000000 : ℝ) :=
+  hN.Fb_3_base.trans_eq (by norm_num)
+
+theorem fa4 (hN : NumUHair QHair) : QHair.Fa_4_base ≤ (7200006509 / 100000000 : ℝ) :=
+  hN.Fa_4_base.trans_eq (by norm_num)
+
+theorem fb4 (hN : NumUHair QHair) : QHair.Fb_4_base ≤ (2486368187 / 10000000 : ℝ) :=
+  hN.Fb_4_base.trans_eq (by norm_num)
+
+theorem aLit_0_0 {B : BSData} {t s : ℝ} {I : Set ℝ} (hN : NumUHair QHair)
+    (H : AJetBox B t s I (3 / 20) (52 / 100) (9 / 100) FaBaseLit FbBaseLit) :
+    |aJ B t 0 0 s| ≤ (1673987627048457717 / 62500000000000000000 : ℝ) := by
+  have h := aJ_0_0_le H
+  simp only [FaBaseLit, FbBaseLit, pExp] at h
+  linarith [fa0 hN, fa1 hN, fa2 hN, fa3 hN, fa4 hN, fb0 hN, fb1 hN, fb2 hN, fb3 hN, fb4 hN,
+    mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 3 t s))]
+
+
+theorem aLit_0_1 {B : BSData} {t s : ℝ} {I : Set ℝ} (hN : NumUHair QHair)
+    (H : AJetBox B t s I (3 / 20) (52 / 100) (9 / 100) FaBaseLit FbBaseLit) :
+    |aJ B t 0 1 s| ≤ (55722614456159017692579 / 625000000000000000000000 : ℝ) := by
+  have h := aJ_0_1_le H
+  simp only [FaBaseLit, FbBaseLit, pExp] at h
+  linarith [fa0 hN, fa1 hN, fa2 hN, fa3 hN, fa4 hN, fb0 hN, fb1 hN, fb2 hN, fb3 hN, fb4 hN,
+    mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 3 t s))]
+
+
+theorem aLit_0_2 {B : BSData} {t s : ℝ} {I : Set ℝ} (hN : NumUHair QHair)
+    (H : AJetBox B t s I (3 / 20) (52 / 100) (9 / 100) FaBaseLit FbBaseLit) :
+    |aJ B t 0 2 s| ≤ (47616207787938754392248388537 / 125000000000000000000000000000 : ℝ) + (3420737596511878257 / 50000000000000000000 : ℝ) * |zU B 2 t s| := by
+  have h := aJ_0_2_le H
+  simp only [FaBaseLit, FbBaseLit, pExp] at h
+  linarith [fa0 hN, fa1 hN, fa2 hN, fa3 hN, fa4 hN, fb0 hN, fb1 hN, fb2 hN, fb3 hN, fb4 hN,
+    mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 3 t s))]
+
+
+theorem aLit_1_0 {B : BSData} {t s : ℝ} {I : Set ℝ} (hN : NumUHair QHair)
+    (H : AJetBox B t s I (3 / 20) (52 / 100) (9 / 100) FaBaseLit FbBaseLit) :
+    |aJ B t 1 0 s| ≤ (251554977588269 / 200000000000000 : ℝ) := by
+  have h := aJ_1_0_le H
+  simp only [FaBaseLit, FbBaseLit, pExp] at h
+  linarith [fa0 hN, fa1 hN, fa2 hN, fa3 hN, fa4 hN, fb0 hN, fb1 hN, fb2 hN, fb3 hN, fb4 hN,
+    mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 3 t s))]
+
+
+theorem aLit_1_1 {B : BSData} {t s : ℝ} {I : Set ℝ} (hN : NumUHair QHair)
+    (H : AJetBox B t s I (3 / 20) (52 / 100) (9 / 100) FaBaseLit FbBaseLit) :
+    |aJ B t 1 1 s| ≤ (663274464096074167 / 500000000000000000 : ℝ) + (168421367 / 400000000 : ℝ) * |zU B 2 t s| := by
+  have h := aJ_1_1_le H
+  simp only [FaBaseLit, FbBaseLit, pExp] at h
+  linarith [fa0 hN, fa1 hN, fa2 hN, fa3 hN, fa4 hN, fb0 hN, fb1 hN, fb2 hN, fb3 hN, fb4 hN,
+    mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 3 t s))]
+
+
+theorem aLit_1_2 {B : BSData} {t s : ℝ} {I : Set ℝ} (hN : NumUHair QHair)
+    (H : AJetBox B t s I (3 / 20) (52 / 100) (9 / 100) FaBaseLit FbBaseLit) :
+    |aJ B t 1 2 s| ≤ (1959063214462201441953947 / 625000000000000000000000 : ℝ) + (1379512144226377 / 250000000000000 : ℝ) * |zU B 2 t s| + (168421367 / 400000000 : ℝ) * |zU B 3 t s| := by
+  have h := aJ_1_2_le H
+  simp only [FaBaseLit, FbBaseLit, pExp] at h
+  linarith [fa0 hN, fa1 hN, fa2 hN, fa3 hN, fa4 hN, fb0 hN, fb1 hN, fb2 hN, fb3 hN, fb4 hN,
+    mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 3 t s))]
+
+
+theorem aLit_2_0 {B : BSData} {t s : ℝ} {I : Set ℝ} (hN : NumUHair QHair)
+    (H : AJetBox B t s I (3 / 20) (52 / 100) (9 / 100) FaBaseLit FbBaseLit) :
+    |aJ B t 2 0 s| ≤ (1000000091 / 1000000000 : ℝ) := by
+  have h := aJ_2_0_le H
+  simp only [FaBaseLit] at h
+  linarith [fa0 hN, fa1 hN, fa2 hN, fa3 hN, fa4 hN, fb0 hN, fb1 hN, fb2 hN, fb3 hN, fb4 hN,
+    mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 3 t s))]
+
+
+theorem aLit_2_1 {B : BSData} {t s : ℝ} {I : Set ℝ} (hN : NumUHair QHair)
+    (H : AJetBox B t s I (3 / 20) (52 / 100) (9 / 100) FaBaseLit FbBaseLit) :
+    |aJ B t 2 1 s| ≤ (72982592527 / 250000000000 : ℝ) := by
+  have h := aJ_2_1_le H
+  simp only [FaBaseLit] at h
+  linarith [fa0 hN, fa1 hN, fa2 hN, fa3 hN, fa4 hN, fb0 hN, fb1 hN, fb2 hN, fb3 hN, fb4 hN,
+    mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 3 t s))]
+
+
+theorem aLit_2_2 {B : BSData} {t s : ℝ} {I : Set ℝ} (hN : NumUHair QHair)
+    (H : AJetBox B t s I (3 / 20) (52 / 100) (9 / 100) FaBaseLit FbBaseLit) :
+    |aJ B t 2 2 s| ≤ (28366083240294612219 / 25000000000000000000 : ℝ) + (5614045579 / 10000000000 : ℝ) * |zU B 2 t s| := by
+  have h := aJ_2_2_le H
+  simp only [FaBaseLit, pExp] at h
+  linarith [fa0 hN, fa1 hN, fa2 hN, fa3 hN, fa4 hN, fb0 hN, fb1 hN, fb2 hN, fb3 hN, fb4 hN,
+    mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb0 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb1 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb2 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb3 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 2 t s)), mul_le_mul_of_nonneg_right (fa4 hN) (abs_nonneg (zU B 3 t s)), mul_le_mul_of_nonneg_right (fb4 hN) (abs_nonneg (zU B 3 t s))]

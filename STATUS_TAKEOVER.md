@@ -422,10 +422,22 @@ Almost all items below are not yet reviewed by an independent reader.
   - `LU_M4B` (`PUEnergy*`): moving-weight `EnergyIdSpec` at `puTerms`;
   - `LU_M6B` (`Conv*`): `ConvSpec` instantiated at all 19 `uLit_*` cells (`convSpec_late`, `convSpec_c56_60` .. `convSpec_c220_253`);
   - `LU_M7` (`PUOuter*`): `OuterSpec` (`Sd.o = oPU`) and `OuterPtSpec` modulo the open pointwise outer G-K + A-jet premise `OuterCoefPt`;
-  - `LU_GK` exact rational G-K Python gate (`TAKEOVER/LU_GK/`): verified all 20 inner + 20 outer `comps_*` lists (`70` entries) plus `lit_footw_out_1`, `lit_footw_out_2`, `lit_W33_out_2` in exact `fractions.Fraction` (`0` discrepancies, deterministic JSON).
+  - `LU_GK` exact rational G-K Python gate (`TAKEOVER/LU_GK/`): verified all 20 inner + 20 outer `comps_*` lists (`70` entries) plus `lit_footw_out_1`, `lit_footw_out_2`, `lit_W33_out_2` in exact `fractions.Fraction` (`0` discrepancies, deterministic JSON) — G-K items (i), (ii), and outer structure PASS (`R_W2LU` F-3); item (iii) closed under `All11` via `LU_GK3`.
+
+### `All11` / `HK11` update (Dec 12 UTC)
+- **Step 3 is NOT closed.**
+- **`All11.lean` built & pushed (`HK11`):** `CWFlow.Hairclip.All11` (`All10` + 10 compiled & adversarially reviewed Wave 3/4 `LemmaU` modules; excludes unreviewed `PUBase*`, partial `PULaunch2`, and `*Print.lean`) passed `LEAN_NUM_THREADS=1` `lake.exe build CWFlow.Hairclip.All11` (`4292 jobs`, `EXIT_CODE=0`, log `all11_build.log`), Gate B (`SCANNED_FILES=11`, `FORBIDDEN_HITS=0`, `AXIOM_GUARDS=18`, `NON_STANDARD=0` — all `[propext, Classical.choice, Quot.sound]`), and Gate C (`numerics_table.py --strict --manifest FINAL_manifest_v40.json`: `SUMMARY: 1549 cert rows (1441 tags), 1543 OK, 3 FAIL, 3 UNREADABLE, 15 legacy (need migration), 152 file(s) not pinned`; all 3 FAIL + 3 UNREADABLE pre-existing in `TipRay/RampBoxDefs.lean` `wR0..wR2`, zero new failures).
+- **Units & gates completed under `All11`:**
+  - `PUAJets` (`LU_W3`): parametric `AJetBox` A-coefficient jet bounds up to `r = 3` (`baseAJetBox`, `rampAJetBox`).
+  - `PUOuterCoefAlg` + `PUOuterCoef` (`LU_W3`): discharges M7's open premise `OuterCoefPt` (`OC.outerCoefPt_of_box`).
+  - `PUInnerAlg` + `PUInnerPt` + `PUInner` (`LU_W3`): closes M6a `InnerSpec` (`OC.innerSpec_puTerms`).
+  - `PUGlue1` (`LU_GLUE1`): `outerBox_of_inputs` & `innerHyps_of_inputs` producers.
+  - `PUCubicCore` + `PUCubicTime` + `PUCubic` (`LU_CUBIC`): closes M6a `CubicSpec` (`cubicSpec_of`, `cubicHyp_of_inputs`).
+  - `LU_GK3`: G-K item (iii) — `25/25` `QHGhat` `xLit` inputs certified (`0` FAIL, deterministic JSON).
+  - Adversarial reviews synced: `R_W2LU`, `R_W3LU`, `R_W4LU` (`R_W4LU` F-1 flags open Lean proof of `QLink.R_ratio` from `L_max`).
 
 ### What remains
-- Prop. U remaining obligations: **`OuterCoefPt`** (`PUOuterCoef`), **`BaseSpec`** (`M5`), **`InnerSpec` + `CubicSpec`** (`M6a`), assembly `uCrude`/`uFine`, and **`LaunchSpec` late** (`M8b`).
+- Prop. U remaining obligations: **`BaseSpec`** (`M5`), **`R_ratio` Lean proof** (`R_W4LU` F-1), **`UReg` producer** & **`LaunchSpec` late** (`M8b`), and **`uCrude`/`uFine` assembly**.
 - The `ZoneIIIData` producer (the D5a units, `intIII` window route) and Lemma R.
 - The verifiers that have none: ArmEnd/ArmRamp/ArmCore, GS2Cells, GS2Sups k rows, the independent CellsCert evaluator.
 - `HairclipMain` (the final theorem statement; hand-off hypotheses: `HandOffFar`, the Step4HandOff list).
