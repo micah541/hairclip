@@ -99,3 +99,50 @@ C0 := hairK.C0, C1 := hairK.C1, c := ⟨Σ_in, Σ_E, Σ_X, Σ_rs², S_X, launch,
 - R-7 `centreB` vs gate: exact √ and exact `ln 2` make Lean ≤ gate; PUArith must bound `1/√(log 2)` and `1/log 2` from
   `log_two_gt_d9` (as UX does).
 - Lint: 10 unused-variable warnings in PUSpec (uniform spec signatures); harmless.
+
+## Fix round (Dec 11; review R_PUS/REVIEW_PUS.md: GO WITH FIXES)
+Three new files: PUTerms.lean (0a95878d…), PUFacts.lean (6e845b18…), PUBridge.lean (e2c6fb32…). All compile rc=0 via lq_hc.sh, and the guards are std. The grep for forbidden tokens is clean. PUForm, PUSpec and PUAssembly were **not edited**: their hashes are unchanged (they are in the All9 build). The new statements are printed in `PRINTS_fix.md`, and the logs are `logs/compile_{PUTerms,PUFacts,PUBridge}.log`.
+
+- **F-1 `PUTerms.lean`: the concrete `puTerms P B ρ cθ : UTerms`.**
+  - `trans`: ∫∂_tΨ z_j² + 2∫Ψ z_j·(−∂_s^j(c z₁)). Here c = `SA.D1.cOf a b cθ s` = ¼ − a − b cθ e^{−s}, M2's `vRHS` first term.
+  - `qB/qI/qO`: `qGen` = ∫_supp `czSum j` (ε, X, A_i-jets, z). `czSum` is Σ_i `SA.D1.Div.CZ_j_i` (DivAlg, DivAlg2). The A_i are M2's `A0U/A1U/A2U`, with jets `aJ` = `iteratedDeriv`. X is split as in M1's `psiJ_split`:
+    - `XBase` = η²χ²·thJ;
+    - `XIn` = χ²·remEtaJ;
+    - `XOut` = η²·remChiJ.
+  - Proved: `czSum_add3` (CZ is linear in X) and `psiJ_eq_parts` (psiJ = XBase + XIn + XOut).
+  - `rIn j`:
+    - `lit_Ynext_j` ∫_in εΘφ|rhoIn| z_j²;
+    - + `P.footw j` · dRamp₂;
+    - + [j = 2] (`lit_W33`/3) ∫_in εΘφ|cetaIn||z₂|³.
+    - The kernels are QHDefs `rhoIn`/`cetaIn` at (s_ρ − ln 56, gU), the same kernels as the certified K_jj and C_η.
+  - `rOut j`:
+    - `lit_Ynext_j` ∫_out εΘφ|rhoOut| z_j²;
+    - + `footwOut_j` ∫_out εΘφ z₂²;
+    - + [j = 2] (`W33Out`/3) ∫_out εΘφ|cxiOut||z₂|³.
+    - The kernels are at (ln(253λ₁/ρ), gU, ln(λ₁/λ)), as for K^o and C_ξ.
+    - The outer ramp is [ln(253λ₁/λ), supTop].
+  - `oT j` = ā ∫_supp e^{−s}|(χ²)′|η²Θφ z_j².
+  - `forc j` = 2∫Ψ z_j ∂_s^j R̂, using M2's `Rhat`. This is the integrand form of `forc_pair_le`.
+  - The level-2 L⁴ foot follows the merged reserve route. In every case its data coefficient is footw_j / footw^out_j, on F_in = ∫_in εΘφ z₂² and F_out = ∫_out εΘφ z₂².
+  - **A short review of these definitions is still owed**, as F-1 asks.
+- **F-3 `PUBridge.lean`.**
+  - `phiPU B ρ j t` = `phiForc ā c′_j (9/100) D28pL intW exp06 (λ(t)/ρ)`.
+  - `phiPU_cont` and `phiPU_nonneg` discharge UReg.phi_cont / phi_nonneg.
+  - `forcPairSpec_of` gives `ForcPairSpec … (puTerms P B ρ cθ) j`. Its premises are `QLink QHair`, the UInputs pieces (lam1Pos, |α(τ₁)| ≤ α₁, lamPos, frame, modAB, smooth), τ₁ ≤ τρ, 0 < ρ, |cθ| ≤ 1, and Sd.phi = phiPU. The proof is `forc_pair_le` + `forc_wl2_le` with b = supTop and U_m = 9/100 (`U1s_abs_le`).
+  - `forcSpec_of` uses `forc_time_le` at t₀ = τρ and `PhiForc_eq_PhiOf` (rfl). It takes the premise `PhiOf puLit (ρ/λ(τρ)) j ≤ U.c.Phi j`.
+  - `PhiOf_anti` lets that premise be met from the cell's left end, using y_c = ρ/λ(τρ) ≥ a.
+  - Box: `uBoxBh_of_hairKEq` gives HairKEq K → `K.Bh 1 ≤ 5.64998e-4 ∧ K.Bh 2 ≤ 0.370787`. The forks use `uBox`/`uBox_*` directly; LU_PLAN M10's "BoxSpec" is dropped.
+- **F-4 `PUFacts.lean`.** These are proved by norm_num:
+  - `R2_PU`: GhL 2 2·(1 + g/56⁴)·phi28L ≤ (1 − 4ā)g;
+  - `theta28_PU`: g/(28⁴ + g) ≤ 3/5;
+  - `babs_ge71`: 71 ≤ babs.
+- **N-3.** `launch_of_canonO B (hK : HairKEq K) : launch_statement NumUCanonO B K`. It is U12's `launch_holds QHair` through h.1.2.launch and h.1.1.
+- **N-4.** `hasDerivAt_etaSqExp`: s ↦ η(eˢ)² has the classical derivative 2η·S′((s − ln 28)/ln 2)/ln 2 everywhere.
+- **Not done here (by instruction):**
+  - **F-2 (unit M8b, late LaunchSpec)** needs:
+    1. Lemma launch (b): 𝔈_j(τρ) ≤ `launchLate puLit Eh (2·Bh)`, i.e. (√(C_A^D Ê_j) + √Δ^in_j)² + q^D·2B̂_j. The inputs are E^A ≤ Ê (saData) at τρ, Lemma dU (`lemma_dU_num`, Minkowski on [28, 350]), and the window cover beyond 350.
+    2. IVT on λ (continuous, antitone): every window centre ρ_i ∈ [350λ(τρ), 253λ₁] is launched by τρ.
+    3. MemB3Ua at τρ (from BS σ) for the neighbours, with W ≥ w_min on the windows (`PsiU_window_ge`).
+    4. `T_qD` summability (QLink.qD) for Σ_i W(σ₀ + iℓ₁), and the last-window shift.
+    5. For present centres: `launch_cell` plus the cell link, i.e. the present LaunchSpec glue, with c.launch = launchPresent c2 c3.
+  - Also owed: the producer of `UReg` (M4b, plus continuity lemmas for every density), and N-1 `CellPos` for `centreB_mono` (M9).

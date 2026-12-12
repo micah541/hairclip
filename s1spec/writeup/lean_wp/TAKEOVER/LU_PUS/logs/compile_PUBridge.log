@@ -1,0 +1,46 @@
+CWFlow/Hairclip/LemmaU/PUBridge.lean:48:65: warning: Variable name `hI` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hI
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/LemmaU/PUBridge.lean:155:56: warning: Unused tactic linter: `(norm_num; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/LemmaU/PUBridge.lean:155:75: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CWFlow/Hairclip/LemmaU/PUBridge.lean:155:56: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CWFlow/Hairclip/LemmaU/PUBridge.lean:155:75: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+@forcPairSpec_of : ∀ {B : BSData} {σ : ℝ},
+  ((QLink QHair) →
+    ((0 < B.lam1) →
+      ((|(B.alpha B.τ₁)| ≤ alpha1) →
+        ((lamPos_input B σ) →
+          ((frame_input B σ) →
+            ((modAB_input B σ) →
+              ((smooth_input B σ) →
+                (∀ {P : PUConsts} {ρ τρ cθ : ℝ} {Sd : USide},
+                  ((B.τ₁ ≤ τρ) →
+                    ((0 < ρ) →
+                      ((|cθ| ≤ 1) →
+                        ((∀ (j : ℕ) (t : ℝ), ((Sd.phi j t) = (phiPU B ρ j t))) →
+                          (∀ {j : ℕ}, ((j < 3) → (ForcPairSpec B ρ τρ σ Sd (puTerms P B ρ cθ) j)))))))))))))))
+@forcSpec_of : ∀ {B : BSData} {σ : ℝ},
+  ((frame_input B σ) →
+    ((lamPos_input B σ) →
+      ((modAB_input B σ) →
+        (∀ {U : UData} {ρ τρ : ℝ} {Sd : USide},
+          ((B.τ₁ ≤ τρ) →
+            ((0 < ρ) →
+              ((∀ (j : ℕ) (t : ℝ), ((Sd.phi j t) = (phiPU B ρ j t))) →
+                ((∀ j < 3, ((PhiOf puLit (ρ / (B.lam τρ)) j) ≤ (U.c.Phi j))) → (ForcSpec U τρ σ Sd)))))))))
+launch_of_canonO : ∀ (B : BSData) {K : BSConsts}, ((HairKEq K) → (launch_statement NumUCanonO B K))
+def CWFlow.Hairclip.Step3.LemmaU.PU.phiPU : BSData → (ℝ → (ℕ → (ℝ → ℝ))) :=
+fun B ρ j t => (phiForc SA.abar (puLit.cprime j) UmaxU D28pL puLit.intW puLit.exp06 ((B.lam t) / ρ))
+
+== CWFlow/Hairclip/LemmaU/PUBridge.lean: rc=0 killed=False time=30s lowest_commit=10848MB

@@ -80,3 +80,67 @@ Per-cell table: `out/gpu_gate_run1.json` `rooms_exact`. The X₂ `min` always ta
 - The Φ_j formula is replay_v2.py:98 (UMAX = 9/100, ā·1.0246, √(D28φ28·∫W e^{−2s}), c′_j e^{0.6}…). PU-S must transcribe that exact formula, or the gate must be rerun on PU-S's form.
 - The budget column counts come from u_export `notes.budget` (merged Young at level 2, ε = 1/10).
 - Records: `out/` is unpinned (pin stage P).
+
+## 6. Lean (PUArith), Dec 10–11
+**Status: all 7 new files compile, rc=0, under `lq_hc.sh` (1 thread, one at a time, autoImplicit=false).**
+- No sorry, admit, axiom, native_decide, implemented_by, maxHeartbeats or set_option other than pp.parens.
+- Every axiom guard gives `[propext, Classical.choice, Quot.sound]`.
+- No existing file was edited and nothing was committed.
+- Generated files: 0 warnings. PUArithCore: 10 unused-variable linter warnings.
+- Snapshot: `snap/` with `SHA256SUMS`. Logs: `lean_logs/seq_*.log` and `core_try4.log`.
+
+| file | lines | sha256 | content |
+|---|---|---|---|
+| `PUArithCore.lean` (hand) | 377 | 5b16c024… | `PUCert`, `PUCert.Valid L C`, `ULe`, `UNn`, **`centreB_le_cert`** |
+| `PUArithLit.lean` (gen) | ~1050 | c47d459f… | literal lemmas, `unn_lit`, side conditions, Φ and launch bounds, `cellLit_*`, `uLit_*` |
+| `PUArithCells1..4.lean` (gen) | 181–233 | e2c297b1… / 7e17dcfb… / f40b3e4d… / beb6cb9f… | `cert_*`, `valid_*`, `centreB_le_Bh_*`, `centreB_le_BhFine_*` |
+| `PUArith.lean` (gen) | 86 | 8ca23869… | `centreB_le_Bh_all` (19 × 3), `centreB_le_BhFine_all` (2 × 3), guards |
+
+### The certificate theorem
+```lean
+theorem centreB_le_cert (hUL : ULe U L) (hU : UNn U) (hC : C.Valid L) :
+    centreB U 0 ≤ C.B 0 ∧ centreB U 1 ≤ C.B 1 ∧ centreB U 2 ≤ C.B 2
+```
+- **What the parts are.**
+  - `ULe U L` says that every input centreB reads is ≤ the literal input L. That covers the 10 K_jk, footw₁,₂, c33, c223, L_max, R, Δ_j, δU_j, Ê_j, C0_k, C1_k, and the cell data (Σ_in, Σ_E, Σ_X, Σ_rs, S_X, launch_j, Φ_j).
+  - `UNn U` says these inputs are ≥ 0.
+  - `PUCert.Valid L C` is the list of local closed-arithmetic conditions: one upper value per UX intermediate, and one √-witness per square root (x ≤ r², r ≥ 0).
+  - √(log 2) is bounded below via rl² ≤ 0.6931471803 < log 2 (`Real.log_two_gt_d9`). 1/log 2 ≤ 1/0.6931471803 the same way.
+  - 𝒳₂ uses `min_le_left`; branch a is active everywhere.
+- **It contains `centreB_mono`.** True data ≤ literal data implies 𝔅 ≤. M9 applies it with U = the true data and L = `uLit_c`. That needs `ULe` (true ≤ literal: QLink, sweeps, launch, Φ) and `UNn` (true ≥ 0).
+- Fixed literals (`GhL`, `D28pL`, `Gam1L`) are not varied. `surp 0`, `surp 1` and `bden` are fixed positive literals, as PU-S fixed them.
+
+### The per-cell theorems (generated)
+- For each of the 19 centres there is `centreB_le_Bh_<c> : centreB uLit_<c> j ≤ hairK.Bh j` for j = 0, 1, 2, so 57 in all.
+- For c150_159 and c159_16867o100 there is also `centreB_le_BhFine_<c> : … ≤ LemmaU.BhFine j`, so 6 more.
+- **How they are proved.** `centreB_le_cert (ULe.refl _) unn_<c> valid_<c>` gives centreB ≤ cert.B, and `norm_num` closes cert.B ≤ B̂. Each `valid_<c>` is proved field by field by `norm_num` on decimals.
+- **Certificate values.** Every UX intermediate is rounded up to 20 significant digits, and the √ witnesses have 18 digits. All were checked exactly in Python before emission, and again by Lean.
+- **Rooms of the certificate route (exact).**
+  - (K2) minimum ×1.0100703 at c168.67–185, level 0.
+  - U-fine at c150_159: ×1.000002158 / ×1.000010221 / ×1.000774776.
+  - U-fine at c159_168.67: ×1.0000120 / ×1.0111 / ×1.1229.
+  - These are identical to the gate to ≥ 1e-12 relative.
+- **`uLit_<c>`** is `⟨puLit, hairK.Eh, hairK.C0, hairK.C1, cellLit_<c>⟩`.
+  - `cellLit_<c>` holds Σ_in, Σ_E, Σ_X, Σ_rs and S_X: the closed sweep sums of the Lean lists, rounded up to 15 digits. Each carries an `@cert` tag pointing to `out/gpu_gate_run1_cells.json inputs/sweep_exact_up25`, which holds the exact sum rounded up to 25 digits.
+  - It also holds launch_j (present cells: c₂H₂ + c₃H₃ exactly; late: the UX:118 witness form) and Φ_j (15 digits).
+
+### Side lemmas (PUArithLit)
+- `babs_ge : 71 ≤ babs`.
+- `R2_holds` (room ×1.01626).
+- `theta28_le`.
+- `budget_levels`: levels 0, 1, 2 and the level-2 reserve ≥ 1/25.
+- `phi_le_<c>_<j> : PhiOf puLit y_c j ≤ Φ-literal`, for all 19 × 3, via `PhiOf_le_wit` and the witnesses √(D28φ28·∫We^{−2σ}) and √D28φ28.
+- `launch_le_late_j : launchLate puLit hairK.Eh hairK.Bh j ≤ lit`.
+- `launch_le_<c>_j : launchPresent QHair.c2_c QHair.c3_c j ≤ lit`.
+- (R<2) is `surp_zero_pos` / `surp_one_pos`, already in PUForm.
+
+### numerics_table
+- On the 7 new files: 152 rows (76 tags), all OK, 0 FAIL, 0 UNREADABLE.
+- The certificate file `out/gpu_gate_run1_cells.json` is not pinned; it belongs in stage P.
+
+### What M9 still owes (not part of G-PU)
+1. Each true sweep integral ≤ the closed sum of the lists, which ≤ the cellLit Σ literal (M6b; Abel lemma plus a closed-sum evaluation in Lean).
+   - The 15-digit literals are certified here by Python only, through the @cert tags. In Lean the inequality closed sum ≤ literal still has to be proved (one sum over 2817 terms per y_c).
+2. A centre → cell assignment: which cell covers ρ, plus monotonicity in y_c.
+3. The true `PUConsts` ≤ `puLit` (from QLink / QLinkOuter), and the true launch/Φ ≤ cellLit (`launch_le_*`, `phi_le_*`, plus Launch.lean).
+4. `UNn` of the true data.

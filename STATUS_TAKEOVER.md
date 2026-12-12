@@ -413,8 +413,19 @@ Almost all items below are not yet reviewed by an independent reader.
 - Many `@cert` JSONs are not pinned in a manifest (the count is printed by the tool).
 - The text of Lemma U (`lemmaU_v44`) still has the unmerged Young step, and the stale `Ytilde` and `Ĝ₂₂` values.
 
+### `All10` / `HK10` update (Dec 12 UTC)
+- **Step 3 is NOT closed.** The open Prop. U obligations below remain unproved in Lean.
+- **`All10.lean` built & pushed (`HK10`):** `CWFlow.Hairclip.All10` (`All9` + 28 new `LemmaU` modules, excluding `*Print.lean`) passed `LEAN_NUM_THREADS=1` `lake.exe build CWFlow.Hairclip.All10` (`4281 jobs`, `rc=0`), Gate B (`29` scanned files, `0` forbidden tokens, `76` standard `[propext, Classical.choice, Quot.sound]` axiom guards), and Gate C (`numerics_table.py --strict --manifest FINAL_manifest_v40.json`: `1549 cert rows`, `1543 OK`, `3 FAIL` + `3 UNREADABLE` all in `TipRay/RampBoxDefs.lean` `wR0..wR2`, `152` unpinned).
+- **Units completed under `All10`:**
+  - `PUArith*` + `PUFacts`, `PUTerms`, `PUBridge` (`uLit_*` cells and arithmetic layer);
+  - `LU_M4A` (`PUFix`, `PUTransport*`, `PUCoup`): `TransportSpec` and `CoupSpec`;
+  - `LU_M4B` (`PUEnergy*`): moving-weight `EnergyIdSpec` at `puTerms`;
+  - `LU_M6B` (`Conv*`): `ConvSpec` instantiated at all 19 `uLit_*` cells (`convSpec_late`, `convSpec_c56_60` .. `convSpec_c220_253`);
+  - `LU_M7` (`PUOuter*`): `OuterSpec` (`Sd.o = oPU`) and `OuterPtSpec` modulo the open pointwise outer G-K + A-jet premise `OuterCoefPt`;
+  - `LU_GK` exact rational G-K Python gate (`TAKEOVER/LU_GK/`): verified all 20 inner + 20 outer `comps_*` lists (`70` entries) plus `lit_footw_out_1`, `lit_footw_out_2`, `lit_W33_out_2` in exact `fractions.Fraction` (`0` discrepancies, deterministic JSON).
+
 ### What remains
-- Lemma U proofs M4–M11 (energy identity, transport, base terms at three levels, inner/outer pieces, time integrals), then `uCrude`/`uFine`.
+- Prop. U remaining obligations: **`OuterCoefPt`** (`PUOuterCoef`), **`BaseSpec`** (`M5`), **`InnerSpec` + `CubicSpec`** (`M6a`), assembly `uCrude`/`uFine`, and **`LaunchSpec` late** (`M8b`).
 - The `ZoneIIIData` producer (the D5a units, `intIII` window route) and Lemma R.
 - The verifiers that have none: ArmEnd/ArmRamp/ArmCore, GS2Cells, GS2Sups k rows, the independent CellsCert evaluator.
 - `HairclipMain` (the final theorem statement; hand-off hypotheses: `HandOffFar`, the Step4HandOff list).
