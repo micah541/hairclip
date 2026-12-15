@@ -47,3 +47,12 @@ Order this session: Z3D-0 → Z3D-1 → Z3D-2 → Z3D-3 → Z3D-4.
   b0 (room 1.7e-5) and N²₃ (2.3e-5) need a pad + Lemma U consumer recheck), then U2–U4, U9, U5–U8.
 - Neither new file is in an aggregator. (REPORT.md not written: the agent harness forbids report files; the report was
   returned to the caller.)
+
+## 4. D5A Wave 1 (`U0b`, `Z3D/Arith`, `Z3D/Member`, `Z3D/T1Slope`)
+- **`U0b` (`TAKEOVER/LU_U0B/tools/u0b_replay.py`):** exact `Fraction`/`isqrt` replay (`EXIT_CODE=0`, `8.83 s`). Confirmed Route `R1` (`H6.devC`, `H6.devF`, `H6.cone_C0_dev`, `H6.far_C0_dev`) passes all 13 `boxIII`/`boxOutIII`/`ramp`/`intIII` checks with zero Lemma O edits and zero `LemmaU/Spec` padding when using `tanAdd_sharp` + `ell1_ge_sharp` (`0.4054651`) + continuous `(H3)` windows (`N=8`, `+1.95e-4` rel room on `boxIII.b0`, `+3.84e-5` on `ramp.N2_3`, `+8.36%` on `intIII`).
+- **`CWFlow/Hairclip/Z3D/Arith.lean`** (`30s`, `EXIT_CODE=0`, 0 warnings, 7 std axiom guards): `tanAdd_sharp`, `arctan_add_lt_pi_div_two`, `tanAdd_mono`, `ell1_ge_sharp`, `log_le_of_taylor`, `rpow_pExp_cert_rat`, `Uprof_cert_rat`, `sob_H3_le`, `p52`, `p52_nonneg`, `p52_le`, `rpow14_le`.
+- **`CWFlow/Hairclip/Z3D/Member.lean`** (`85s`, `EXIT_CODE=0`, 0 warnings, 6 std axiom guards): `theta1_300_cone`, `theta1_380_cone`, `theta1_490_far`, `theta1_65025_far`, `axis_*_le`, `Yh_sub_phys`, `MemberCovProps`, `MemberCovAt`, `covered_at_t1`, `member_cov_of_piece`, `cov_cone300`, `cov_cone380`, `cov_far490`, `cov_far65025`.
+- **`CWFlow/Hairclip/Z3D/T1Slope.lean`** (`225s`, `EXIT_CODE=0`, 0 warnings, 6 std axiom guards): `S0H3`, `S1H3`, `B_v_τ₁_eq`, `t1_H3_bounds`, `F0_3796875_le`, `curv_graph_inv_eq`, `abs_curv_rayChart_eq`, `rayChart_f_contDiffOn`, `t1_ray_curv_far`, `t1_far_angle_le`, `t1_far_fD_le`.
+
+## 5. D5A Wave 2 Part 1 (`U5`: `Z3D/Point.lean`)
+- **`CWFlow/Hairclip/Z3D/Point.lean`** (`55s`, `EXIT_CODE=0`, lowest_commit=`9315MB`, 0 warnings, 3 std axiom guards, 0 forbidden tokens): `tan_sub_le`, `Uprof_sub_le`, `curv_ratio_sub_le`, `ray_tq_eq`, `t_eq_t1_iff`, `abs_curv_on_arc`, `z3_point_cone`, `zoneIIIBox_of_bs` (`LemmaU.zoneIIIBox_input B σ`), `boxOutIII_of_bs` (`Z3D.boxOutIII_input B σ`).
