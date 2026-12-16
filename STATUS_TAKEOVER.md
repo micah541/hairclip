@@ -436,9 +436,18 @@ Almost all items below are not yet reviewed by an independent reader.
   - `LU_GK3`: G-K item (iii) — `25/25` `QHGhat` `xLit` inputs certified (`0` FAIL, deterministic JSON).
   - Adversarial reviews synced: `R_W2LU`, `R_W3LU`, `R_W4LU` (`R_W4LU` F-1 flags open Lean proof of `QLink.R_ratio` from `L_max`).
 
+### `All12` / `All13` (`HK12`–`HK13`) update
+- **`All12.lean` (`HK12`):** `CWFlow.Hairclip.All12` (M5 `PUBase*`, `PURRatio`, `PULaunch*`, `PUReg`, `PUQLink*`, `PUM9*`, **`PropU.uCrude_holds`/`uFine_holds`**, `Glue/PropUCanon`, `Glue/EndgameCanon6` `endgame_handOff₆`, and `Z3D/{Box,Reduce}` `endgame_handOff₇`) passed `lake build CWFlow.Hairclip.All12` (`4318 jobs`, `EXIT_CODE=0`), 0 forbidden tokens, 50 standard axiom guards (`R_W5LU`–`R_W7LU`, `R_M11` synced).
+- **`All13.lean` built (`HK13`):** `CWFlow.Hairclip.All13` (`All12` + `D5A` Waves 1–3 `Z3D/{Arith,Member,T1Slope,Point,L2Piece,IntIII,LemmaR,Ramp,Core}`) passed Gate A (`LEAN_NUM_THREADS=1` `lake.exe build CWFlow.Hairclip.All13`, `4328 jobs`, `EXIT_CODE=0`, 0 warnings/errors on `All13` and `Z3D/*`, log `TAKEOVER/HK13/all13_build.log`), Gate B (`SCANNED_FILES=10`, `FORBIDDEN_HITS=0`, `AXIOM_GUARDS=43`, `NON_STANDARD=0` — all `[propext, Classical.choice, Quot.sound]`), and Gate C (`numerics_table.py --strict --manifest FINAL_manifest_v40.json`: `1549 cert rows`, `1543 OK`, pre-existing `3 FAIL + 3 UNREADABLE` in `TipRay/RampBoxDefs.lean` `wR0..wR2`, zero new failures).
+- **Units & theorems completed under `All13` (`D5A`, `TAKEOVER/LU_U0B/`, `TAKEOVER/LU_Z3D/`):**
+  - `LU_U0B`: exact rational `Fraction`/`isqrt` replay (`u0b_replay.py`) confirming Route `R1` passes all `boxIII`/`boxOutIII`/`ramp`/`intIII` budgets with zero `LemmaO` edits and zero `LemmaU/Spec` padding.
+  - `Z3D/{Arith,Member,T1Slope,Point}` (`U1`–`U5`): `zoneIIIBox_of_bs` (`LemmaU.zoneIIIBox_input B σ`) and `boxOutIII_of_bs` (`Z3D.boxOutIII_input B σ`).
+  - `Z3D/{L2Piece,IntIII}` (`U6`–`U7`): `intIII_of_bs` (Lemma N zone-III integrals `≤ LN.nIIIneed k` via `LemmaU.lemma_dU` + chained far bounds).
+  - `Z3D/{LemmaR,Ramp}` (`U8`–`U9`): generalized `LemmaR.member_h4_cone` + 4th-order frame-change jets + moving-strip time-domain Minkowski giving `rampNorms_of_bs` (`LemmaU.rampNorms_input B σ`).
+  - `Z3D/Core` (`U10`): `Z3D.zoneIIICore_of_bs`, `Z3D.zoneIIICore_bsCanon`, and **`Glue.endgame_handOff₈`** (`endgame_handOff₇` with `hZc` discharged — **zero open analysis premises remain**).
+
 ### What remains
-- Prop. U remaining obligations: **`BaseSpec`** (`M5`), **`R_ratio` Lean proof** (`R_W4LU` F-1), **`UReg` producer** & **`LaunchSpec` late** (`M8b`), and **`uCrude`/`uFine` assembly**.
-- The `ZoneIIIData` producer (the D5a units, `intIII` window route) and Lemma R.
-- The verifiers that have none: ArmEnd/ArmRamp/ArmCore, GS2Cells, GS2Sups k rows, the independent CellsCert evaluator.
-- `HairclipMain` (the final theorem statement; hand-off hypotheses: `HandOffFar`, the Step4HandOff list).
-- A pin stage for all unpinned certified stages (u_export, outer addendum, chart addendum, HJW, ...), then the paper text round.
+- Independent adversarial review of `Z3D/{Arith,Member,T1Slope,Point,L2Piece,IntIII,LemmaR,Ramp,Core}` (compiled and Gate-A/B/C checked; not yet reviewed by a second reader).
+- The verifiers that have none: `ArmEnd`/`ArmRamp`/`ArmCore`, `GS2Cells`, `GS2Sups` `k` rows, independent `CellsCert` evaluator.
+- `HairclipMain` packaging (final top-level theorem statement; hand-off hypotheses `HandOffFar`, Step-4 hand-off list; C-1 hand link stays outside the kernel).
+- Pin stage (`FINAL_manifest` for all unpinned certified stages + `TipRay/RampBoxDefs.lean` `wR0..wR2` and `TipRay/ChartNum.lean` / `LemmaU/Spec.lean` `@cert` tag fixes in `LEAN_TAG_FIXES_v40.md`), then the paper text round.
