@@ -446,8 +446,14 @@ Almost all items below are not yet reviewed by an independent reader.
   - `Z3D/{LemmaR,Ramp}` (`U8`–`U9`): generalized `LemmaR.member_h4_cone` + 4th-order frame-change jets + moving-strip time-domain Minkowski giving `rampNorms_of_bs` (`LemmaU.rampNorms_input B σ`).
   - `Z3D/Core` (`U10`): `Z3D.zoneIIICore_of_bs`, `Z3D.zoneIIICore_bsCanon`, and **`Glue.endgame_handOff₈`** (`endgame_handOff₇` with `hZc` discharged — **zero open analysis premises remain**).
 
+### `HairclipMain` (`M-H`) update
+- **`CWFlow/Hairclip/Main/Statement.lean`** (light) + **`CWFlow/HairclipMain.lean`** (heavy):
+  - `Main.Certs S D Bf` (21 fixed-number certificate fields, zero trajectory/flow/analysis facts), `Main.ClosureSigns` (IVT signs on `C1.closureInt`), `Main.Step4HandOff` (`H6` discharged via `HairclipGlue.H6_at_time_of_maximal`), and `Main.endgame_of_certs`.
+  - **`CWFlow.Hairclip.hairclip_blowup`** and **`hairclip_blowup_exists`**: compose `C1.exists_b2_closure_zero` → `HairclipGlue.exists_maximal_from_gamma0` → `H6_at_time_of_maximal` → `Main.endgame_of_certs` (`Glue.endgame_handOff₈`) → `HairclipGlue.endgameConclusion_of_L`, yielding a closed initial curve `F0 b2 hcl`, maximal symmetric CDF flow `Φ`, and full `CWFlow.Curve.EndgameConclusion` with `T − t₁ ≤ 2.1e-17`.
+  - Built cleanly with `LEAN_NUM_THREADS=1`: `lake.exe build CWFlow.Hairclip.Main.Statement` (`4274` jobs, `EXIT_CODE=0`) and `lake.exe build CWFlow.HairclipMain` (`11139` jobs, `EXIT_CODE=0`, `161s`, 0 warnings on new modules, all 3 new axiom guards `[propext, Classical.choice, Quot.sound]`).
+  - Scripted audit (`TAKEOVER/R_Z3D/REVIEW_Z3D.md`, log `TAKEOVER/R_Z3D/hairclip_main_build.log`): `CONCL_EQ=True`, `PARAMS_EQ_MINUS_HZC=True` (`endgame_handOff₇` → `endgame_handOff₈`), `CERTS_COUNT=21`, across 12 files (`Z3D/{Arith..Core}`, `All13`, `Main/Statement`, `HairclipMain`) `forb=0`, `guards=46`, `non_std=0`, `stale=0`.
+
 ### What remains
-- Independent adversarial review of `Z3D/{Arith,Member,T1Slope,Point,L2Piece,IntIII,LemmaR,Ramp,Core}` (compiled and Gate-A/B/C checked; not yet reviewed by a second reader).
+- Independent adversarial second-model review of `Z3D/{Arith..Core}`, `Main/Statement.lean`, and `HairclipMain.lean` (`TAKEOVER/R_Z3D/REVIEW_Z3D.md` records the scripted audit so far).
 - The verifiers that have none: `ArmEnd`/`ArmRamp`/`ArmCore`, `GS2Cells`, `GS2Sups` `k` rows, independent `CellsCert` evaluator.
-- `HairclipMain` packaging (final top-level theorem statement; hand-off hypotheses `HandOffFar`, Step-4 hand-off list; C-1 hand link stays outside the kernel).
-- Pin stage (`FINAL_manifest` for all unpinned certified stages + `TipRay/RampBoxDefs.lean` `wR0..wR2` and `TipRay/ChartNum.lean` / `LemmaU/Spec.lean` `@cert` tag fixes in `LEAN_TAG_FIXES_v40.md`), then the paper text round.
+- Pin stage (`FINAL_manifest` for all unpinned certified stages + `TipRay/RampBoxDefs.lean` `wR0..wR2` and `TipRay/ChartNum.lean` / `LemmaU/Spec.lean` `@cert` tag fixes in `LEAN_TAG_FIXES_v40.md`), hand link C-1 (outside the kernel), and the paper text round.
