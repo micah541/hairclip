@@ -56,3 +56,9 @@ Order this session: Z3D-0 → Z3D-1 → Z3D-2 → Z3D-3 → Z3D-4.
 
 ## 5. D5A Wave 2 Part 1 (`U5`: `Z3D/Point.lean`)
 - **`CWFlow/Hairclip/Z3D/Point.lean`** (`55s`, `EXIT_CODE=0`, lowest_commit=`9315MB`, 0 warnings, 3 std axiom guards, 0 forbidden tokens): `tan_sub_le`, `Uprof_sub_le`, `curv_ratio_sub_le`, `ray_tq_eq`, `t_eq_t1_iff`, `abs_curv_on_arc`, `z3_point_cone`, `zoneIIIBox_of_bs` (`LemmaU.zoneIIIBox_input B σ`), `boxOutIII_of_bs` (`Z3D.boxOutIII_input B σ`).
+
+## 6. D5A Wave 2 Part 2a (`U6`: `Z3D/L2Piece.lean`)
+- **`CWFlow/Hairclip/Z3D/L2Piece.lean`** (`EXIT_CODE=0`, `rc=0`, lowest_commit=`12081MB`, 0 warnings, 6 std axiom guards, 0 forbidden tokens): `piece_uniform_cov`, `slice_smooth_le` (both `ta < tb` and `ta = tb` via `Gauge.arcExtend`), `f_contDiffOn_of_smooth`, `h_contDiffOn_of_smooth`, `sDer_U1At_eq`, `sDer_U1At_abs_le`, `sDer_f_identities`, `sDer_v_eq_sub`, `piece_l2_k0`, `piece_l2_k1`, `piece_g3_l2` (via `Zone3V2.FC.frame_change_core` + `Cone.member_n` + private modular helpers), `piece_l2_k2`, `piece_l2_k2_const` (via `Zone3V2.Z4.l2_mink`).
+
+## 7. D5A Wave 2 Part 2b (`U7`: `Z3D/IntIII.lean`)
+- **`CWFlow/Hairclip/Z3D/IntIII.lean`** (`EXIT_CODE=0`, `rc=0`, `60s`, lowest_commit=`11469MB`, 0 warnings, 6 std axiom guards, 0 forbidden tokens): `nIIIneed_ge_0`/`1`/`2` (`0.07144`, `0.3270`, `3.0443`), `vA_l2_of_v_l2` (`+2.5e-5` via `LemmaU.lemma_dU`), `far_t1_match`, `far_t1_angle_over_700` (split with `far_over_700_x_diff_le`, `far_over_700_df_lip`), `far_t1_angle_at_u'`, `far_point_sharp` + sub-caps (`490`, `600.5`, `700`), certified rational `Uprof`/`log_le_of_taylor`/`p32`/`k012_A_numeric`/`k012_B_numeric`, `clip_cone_k012`, `clip_far_k012`, `intIII_of_bs` (`∫_{cIII}^{ln 700} (v^A_k)² ≤ LN.nIIIneed k` via 2-case clip `r_lo ≤ 331.5` vs `331.5 < r_lo`).
