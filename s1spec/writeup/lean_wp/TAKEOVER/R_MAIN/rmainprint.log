@@ -1,0 +1,64 @@
+'CWFlow.Hairclip.hairclip_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.hairclip_blowup_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Glue.endgame_handOff₈' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Glue.Z3D.zoneIIICore_bsCanon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.Glue.Z3D.member_h4_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+hairclip_blowup_exists : (∃ S D Bf,
+    Cert1_ShrinkerS1 S D Bf ∧ Cert2_LinearCoercivity S D ∧ Cert3_PointwiseTables S D ∧ Cert4_Step4Handoff S D) →
+  ∃ b2 ∈ Set.Icc ↑C1.b2_lo_q ↑C1.b2_hi_q,
+    ∃ (hcl : C1.closureInt b2 = 0),
+      ∃ Tstar Φ,
+        Φ 0 = CWFlow.HairclipGlue.F0 b2 hcl ∧
+          CWFlow.Curve.IsMaximalCDF Tstar Φ ∧
+            (∀ (t : ℝ), 0 ≤ t → ENNReal.ofReal t < Tstar → ∀ (p : Circle), (starRingEnd ℂ) (Φ t p⁻¹) = Φ t p) ∧
+              ∃ t₁ lam₁ lam p T pstar,
+                0 < t₁ ∧
+                  0 < lam₁ ∧
+                    lam₁ ≤ 675e-7 ∧
+                      t₁ < T ∧
+                        T - t₁ ≤ 21e-18 ∧
+                          CWFlow.Curve.EndgameConclusion Tstar Tstar Φ t₁ lam p
+                            (CWFlow.HairclipGlue.constsOfL (M1.hairclipConsts 0.52 (36e-4 / lam₁))) T pstar
+structure CWFlow.Hairclip.Glue.Z3D.ZoneIIICore (B : Step3.BSData) (σ : ℝ) : Prop
+number of parameters: 2
+fields:
+  CWFlow.Hairclip.Glue.Z3D.ZoneIIICore.boxIII : Step3.LemmaU.zoneIIIBox_input B σ
+  CWFlow.Hairclip.Glue.Z3D.ZoneIIICore.boxOutIII : Glue.Z3D.boxOutIII_input B σ
+  CWFlow.Hairclip.Glue.Z3D.ZoneIIICore.ramp : Step3.LemmaU.rampNorms_input B σ
+  CWFlow.Hairclip.Glue.Z3D.ZoneIIICore.intIII : ∀ τ ∈ Set.Icc B.τ₁ σ,
+      ∀ (k : Fin 3), ∫ (s : ℝ) in Glue.LN.cIII B τ..Real.log 700, Step3.sDer (↑k) (B.vA τ) s ^ 2 ≤ Glue.LN.nIIIneed k
+constructor:
+  CWFlow.Hairclip.Glue.Z3D.ZoneIIICore.mk {B : Step3.BSData} {σ : ℝ} (boxIII : Step3.LemmaU.zoneIIIBox_input B σ)
+    (boxOutIII : Glue.Z3D.boxOutIII_input B σ) (ramp : Step3.LemmaU.rampNorms_input B σ)
+    (intIII :
+      ∀ τ ∈ Set.Icc B.τ₁ σ,
+        ∀ (k : Fin 3),
+          ∫ (s : ℝ) in Glue.LN.cIII B τ..Real.log 700, Step3.sDer (↑k) (B.vA τ) s ^ 2 ≤ Glue.LN.nIIIneed k) :
+    Glue.Z3D.ZoneIIICore B σ
+def CWFlow.Hairclip.Main.Step4HandOff : Shrinker → U1P.SlowData6 → ENNReal → (ℝ × ℝ → ℂ) → Prop :=
+fun S D Tstar γ =>
+  ∃ P₁ u θ h ϑ θend,
+    0 < P₁.t ∧
+      ENNReal.ofReal P₁.t < Tstar ∧
+        P₁.lam ≤ 675e-7 ∧
+          Zone3V2.HandOffFar ϑ θend ∧
+            (Step3.H6 (fun θ' => γ (P₁.t, θ')) 0 → Step3.HandOffWith S D.toSlowData γ 0 P₁ u θ h ϑ θend)
+structure CWFlow.Hairclip.Cert4_Step4Handoff (S : Shrinker) (D : U1P.SlowData6) : Prop
+number of parameters: 2
+fields:
+  CWFlow.Hairclip.Cert4_Step4Handoff.signs : Main.ClosureSigns
+  CWFlow.Hairclip.Cert4_Step4Handoff.handoff : ∀ b2 ∈ Set.Icc ↑C1.b2_lo_q ↑C1.b2_hi_q,
+      ∀ (hcl : C1.closureInt b2 = 0) (Tstar : ENNReal) (Φ : ℝ → Circle → ℂ),
+        Φ 0 = CWFlow.HairclipGlue.F0 b2 hcl →
+          CWFlow.Curve.IsMaximalCDF Tstar Φ → Main.Step4HandOff S D Tstar fun q => Φ q.1 (Circle.exp q.2)
+constructor:
+  CWFlow.Hairclip.Cert4_Step4Handoff.mk {S : Shrinker} {D : U1P.SlowData6} (signs : Main.ClosureSigns)
+    (handoff :
+      ∀ b2 ∈ Set.Icc ↑C1.b2_lo_q ↑C1.b2_hi_q,
+        ∀ (hcl : C1.closureInt b2 = 0) (Tstar : ENNReal) (Φ : ℝ → Circle → ℂ),
+          Φ 0 = CWFlow.HairclipGlue.F0 b2 hcl →
+            CWFlow.Curve.IsMaximalCDF Tstar Φ → Main.Step4HandOff S D Tstar fun q => Φ q.1 (Circle.exp q.2)) :
+    Cert4_Step4Handoff S D
+
+== CWFlow/Hairclip/Main/RMainPrint.lean: rc=0 killed=False time=465s lowest_commit=3343MB
+EXIT=0

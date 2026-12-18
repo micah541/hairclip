@@ -1,12 +1,22 @@
 # Hair-Clip Blow-Up Proof — Closeout Punchlist (`HEAD = dd3477f`)
 
+> **Note, 2026-12-17 (after R_MAIN):**
+> - The review `TAKEOVER/R_MAIN/REVIEW_MAIN.md` (HEAD `1089a00`; verdict SOUND WITH FIXES, no blocking Lean finding)
+>   found overclaims in this file and in the paper:
+>   - F-1: the paper's Theorem 1.1 stated more than the Lean conclusion;
+>   - F-2: the "1-to-1" claim, the "0 overrides" claim and the strict ClosureSigns wording;
+>   - F-3: C-1 lives inside `Cert4`;
+>   - F-4: some certificate fields are analysis.
+> - Text fix round 1 is in `TAKEOVER/FIX_MAIN1/`. The corrections are marked inline below. The paper's LaTeX compile is
+>   still pending.
+
 Pinned: 2026-12-17 after ground-truth audit of `CWFlow/HairclipMain.lean`, `CWFlow/Hairclip/Main/Statement.lean`, all 21 `Main.Certs` structures, `numerics_table.py` + WSL `out_v40`, `certificates/*`, `TAKEOVER/R_*` review logs, and `paper/hairclip.tex`.
 
 ---
 
 ## 0. Ground-Truth Baseline at `dd3477f`
 
-- **Lean spine:** `lake.exe build CWFlow.HairclipMain` succeeds (`11,139` jobs, `0` warnings/errors). `CWFlow.Hairclip.hairclip_blowup` and `hairclip_blowup_exists` depend only on `[propext, Classical.choice, Quot.sound]`, with `0` `sorry`, `0` custom `axiom`, `0` `native_decide`, and `0` `maxHeartbeats` overrides.
+- **Lean spine:** `lake.exe build CWFlow.HairclipMain` succeeds (`11,139` jobs, `0` warnings/errors). `CWFlow.Hairclip.hairclip_blowup` and `hairclip_blowup_exists` depend only on `[propext, Classical.choice, Quot.sound]`, with `0` `sorry`, `0` custom `axiom`, `0` `native_decide`, and `0` `maxHeartbeats` overrides. **Correction (R_MAIN §4):** there are two pre-existing `set_option maxRecDepth 100000` options, in `LemmaU/ConvSweepData.lean` (15 occurrences) and `LemmaU/ConvSweepLink.lean` (5 occurrences). They are harmless for soundness, but this list omitted them.
 - **Transitive module closure of `CWFlow.HairclipMain`:** `1,007` `CWFlow.*` modules (`18` `CWFlow.Curve.*`, `821` `CWFlow.Hairclip*`, `168` `CWFlow.Aux*`).
 - **Certificate tag baseline (`numerics_table.py`):**
   - `76` distinct `@cert` JSON/text files referenced across `CWFlow/Hairclip/`; **all `76` exist inside the git working tree** (`0` missing files).
@@ -17,7 +27,7 @@ Pinned: 2026-12-17 after ground-truth audit of `CWFlow/HairclipMain.lean`, `CWFl
   1. **`Main.Certs` currently includes `ModM.ModNum` raw, hiding an already-proved universal `∀ w` PDE pairing (`NlPair`):** `ModM.nlPair_of_modC3` (`ModM/NlPairGam.lean:331`) *already proves* `NlPair S D modC (BU1 S)` in Lean from `(tipLo, tipHi, NumNl0, F3Reg, NumE0T)`! And `ModM.modArith_hair` (`ModM/Arith.lean:6714`) *already proves* `ModArith`. Nine of `ModNum`'s ten fields are already proved or duplicated; only `E02S.NumSpectral` is distinct.
   2. **`NumUCanonOC` (`LemmaU/PUQLinkC.lean:325`) still assumes 24 closed-form route-`[L]` scalar inequalities** (`D28phi28`, `phi28`, `ell1_lo`, `Fa_0_base`, `Fa_0_ramp`, `deltaU_0..2`, `exp_0p6`, `U1_84`, 14 `U1_c*`, `pU1_3795`) alongside its 74 `[C]` B&B certificate leaves. All 24 are provable in Lean using the rational Taylor `log`/`exp`/`rpow` machinery already built in `Z3D/Arith.lean`.
   3. **`FluxShellNumW.W57` (`Flux3/Window.lean:71`) and `HJW.HJWCert` (`HJW/Statement.lean:94`)** bundle elementary/analytic facts (`W(x) ≤ W(57)` on `[57, 60]`, 1-D Sturm comparison, radial change of variables, `ψ'` monotonicity) inside certificate structures.
-  4. **`paper/hairclip.tex` has 7 stale pre-takeover citations:** it names 4 top-level structures (`Cert1_ShrinkerS1`, `Cert2_LinearCoercivity`, `Cert3_PointwiseTables`, `Cert4_Step4Handoff`) not yet defined in `Main/Statement.lean`, and still cites superseded/false hypothesis modules (`Flux2.NumFlux2`, `LemmaU/Closure.lean`, `Zone3/Assemble.lean`, `SA_level_statement`, `SA_leaf_statement`, `ModM.NumNl`, `out_v38/v39`).
+  4. **[Addressed in the paper text, FIX_MAIN1, 2026-12-17; compile pending]** **`paper/hairclip.tex` has 7 stale pre-takeover citations:** it names 4 top-level structures (`Cert1_ShrinkerS1`, `Cert2_LinearCoercivity`, `Cert3_PointwiseTables`, `Cert4_Step4Handoff`) not yet defined in `Main/Statement.lean`, and still cites superseded/false hypothesis modules (`Flux2.NumFlux2`, `LemmaU/Closure.lean`, `Zone3/Assemble.lean`, `SA_level_statement`, `SA_leaf_statement`, `ModM.NumNl`, `out_v38/v39`).
   5. **Only 13 Lean files lack an independent second-model (Claude Code) adversarial review:** `Z3D/{Box,Reduce,Arith,Member,T1Slope,Point,L2Piece,IntIII,LemmaR,Ramp,Core}.lean`, `Main/Statement.lean`, and `CWFlow/HairclipMain.lean`.
 
 ---
@@ -27,7 +37,18 @@ Pinned: 2026-12-17 after ground-truth audit of `CWFlow/HairclipMain.lean`, `CWFl
 ### `P1.1` — [DONE] Strip `ModNum` (`NlPair`, `ModArith`, duplicates) & `Bf` from the external certificate boundary
 - **Completed in Wave 1:** `Main.certs_of_123` (`lean/CWFlow/Hairclip/Main/Statement.lean`) constructs `ModM.ModNum` and `ModM.ModHairNum2` inside Lean using `ModM.modArith_hair`, `ModM.nlPair_of_modC3`, `SA.D1.TR.tipEncl_bounds`, `D.f3_cont`, and `by norm_num [e02C]`. Zero `NlPair`/`ModArith` fields and zero duplicate fields remain in `Cert1`–`Cert3`; `Bf` lives solely with `F3Reg` in `Cert1_ShrinkerS1`.
 
-### `P1.2` — [DONE] Align top-level theorem signature 1-to-1 with `paper/hairclip.tex` (`Cert1`–`Cert4`)
+### `P1.2` — [DONE for the Lean side; paper side corrected in FIX_MAIN1] Align top-level theorem signature with `paper/hairclip.tex` (`Cert1`–`Cert4`)
+- **Correction (R_MAIN F-1/F-2):** the original claim of a "1-to-1" match with Theorem 1.1 was wrong. The paper's
+  theorem stated clauses that are not in the Lean conclusion:
+  - embeddedness of `Γ0`;
+  - `t₁ ∈ [4.5978574775, 4.5978586144]`;
+  - `λ₁ ≥ 6.49e-5`;
+  - `ā ≤ 2.14039e-7`, where Lean uses `ā = 1e-6`;
+  - the rate on `[0, T)`, where Lean has it on `[t₁, T)` only;
+  - the trapping numbers, smooth far convergence and the self-intersection.
+
+  FIX_MAIN1 restates Theorem 1.1 as exactly the Lean conclusion and moves the rest to a labelled proposition. The Lean
+  docstring of `HairclipMain.lean` still says "1-to-1". That is a Lean file and was not edited in this text round.
 - **Completed in Wave 1:** Defined `Cert1_ShrinkerS1` (11 fields), `Cert2_LinearCoercivity` (5 fields), `Cert3_PointwiseTables` (10 fields), and `Cert4_Step4Handoff` (`ClosureSigns` + `Step4HandOff`), and proved `CWFlow.Hairclip.hairclip_blowup` and `hairclip_blowup_exists` directly over `(Cert1_ShrinkerS1, Cert2_LinearCoercivity, Cert3_PointwiseTables, Cert4_Step4Handoff)`. Verified by `lake.exe build CWFlow.HairclipMain` (`11,139` jobs, `EXIT_CODE=0`, standard axioms `[propext, Classical.choice, Quot.sound]`).
 
 ### `P1.3` — [DONE] Turn `numerics_table.py --strict --require-pin` 100% green (`0 FAIL, 0 UNREADABLE, 0 legacy, 0 unpinned`)
@@ -90,14 +111,14 @@ Pinned: 2026-12-17 after ground-truth audit of `CWFlow/HairclipMain.lean`, `CWFl
 - **Action:**
   - Add a fast 256-bit `arb` check of `Γ₀` embeddedness (701 sub-arcs on `[0, π]`: per-arc turning `< π/2`, adjacent-pair turning `< π`, non-adjacent `L^∞` box separation `≥ 8.8e-3`, slot half-gap `≥ 0.0248` off endpoints) directly in `cert4_step4/`.
   - Add an `out_v40` hand-off audit check in `cert4_step4/` verifying every inequality of `Step4HandOff` (`HandOffH1`, `HandOffH2`, `HandOffH2f`, `H3`, `H4_true`, `H5`, `GS`, `λ₁ ≤ 6.75e-5`, `C1_ke`, `hfar_assert`, and slab-180 crossing) against the SHA-256-pinned `out_v40` artifacts.
-  - *(Bonus)* Notice `ClosureSigns` (`0 < closureC b2_lo_q ∧ closureC b2_hi_q < 0`) is a statement about a single explicit 1-D integral of `3,762` dyadic modes in Lean — already verified in 256-bit `arb` by `cert4_step4`. Keep in `Cert4_Step4Handoff` with exact `@cert` metadata.
+  - *(Bonus)* Notice `ClosureSigns` is a statement. Correction (R_MAIN F-2): Lean's `Main.ClosureSigns` (`Main/Statement.lean`:168) is the weaker non-strict disjunction `(C(lo) ≤ 0 ∧ 0 ≤ C(hi)) ∨ (C(hi) ≤ 0 ∧ 0 ≤ C(lo))`; the arb check proves the strict form `C(lo) > 0 > C(hi)`, which implies it. The statement about a single explicit 1-D integral of `3,762` dyadic modes in Lean — already verified in 256-bit `arb` by `cert4_step4`. Keep in `Cert4_Step4Handoff` with exact `@cert` metadata.
 - **Acceptance Gate:** `cert4_step4` verifies `Γ₀` closure + embeddedness + all `out_v40` hand-off thresholds and passes inside `verify_all.py`.
 
 ---
 
 ## Priority Tier 4 — Independent Second-Model Adversarial Lean Review
 
-### `P4.1` — Claude Code adversarial review of `Z3D/*`, `Main/Statement.lean`, and `CWFlow/HairclipMain.lean`
+### `P4.1` — [DONE 2026-12-17: `TAKEOVER/R_MAIN/REVIEW_MAIN.md`, SOUND WITH FIXES, 0 blocking Lean findings; text fixes F-1..F-4 in `TAKEOVER/FIX_MAIN1/`] Claude Code adversarial review of `Z3D/*`, `Main/Statement.lean`, and `CWFlow/HairclipMain.lean`
 - **Why:** All prior waves (`W1`–`W7`, `LN`, `N2PAD`, `Zone3V2`, `LU_M11`) underwent independent second-model adversarial review (`TAKEOVER/R_*`). The final 13 files (`Z3D/{Box,Reduce,Arith,Member,T1Slope,Point,L2Piece,IntIII,LemmaR,Ramp,Core}.lean`, `Main/Statement.lean`, `CWFlow/HairclipMain.lean`) were authored by Antigravity and need an independent Claude Code (Opus) review.
 - **Checklist for Reviewer:**
   1. Verify `CWFlow.Hairclip.hairclip_blowup` and `CWFlow.Curve.EndgameConclusion` match Theorem 1.1 of `paper/hairclip.tex` with no vacuous hypotheses, weakened quantifiers, or real-division/rpow junk-value artifacts.
@@ -118,7 +139,9 @@ Pinned: 2026-12-17 after ground-truth audit of `CWFlow/HairclipMain.lean`, `CWFl
   4. **Trust boundary (§6.1 lines 367–371 & Table 4 lines 386–410):** Sync `Cert1_ShrinkerS1`–`Cert4_Step4Handoff` field-for-field with `Main/Statement.lean` (removing `SA_level_statement`, `SA_leaf_statement`, `Flux2.NumFlux2`, `ModM.NumNl`, and adding `ClosureSigns`, `HandOffFar`, `QLinkCC`, `NumD1`, `NumD1L2`, `ChartNum`, `ShellProfNum`, `FluxShellNumW`, `NumNl0`, `GS2Cells`, `GS2Sups`, `Arm*`).
   5. **Manifest version (§2, §6.1, Table 4):** Update `out_v38` and `FINAL_manifest_v38/v39.json` citations to `out_v40` / `FINAL_manifest_v40.json`.
   6. **Checker & LaTeX build:** Fix the `lean/.style` TeX false-positive regex in `certificates/sonnet_checks/check_paper_refs.py`, run `check_paper_refs.py`, and compile `paper/hairclip.tex` to PDF with `0` undefined references/citations.
+  7. **(R_MAIN F-1, added 2026-12-17)** Theorem 1.1 must state exactly the Lean conclusion of `hairclip_blowup`. Clauses outside Lean go in a separately labelled part. **Text done in FIX_MAIN1; compile pending.**
 - **Acceptance Gate:** `check_paper_refs.py` exits `0` with `0` missing/pending paths; `paper/hairclip.pdf` builds cleanly and matches `Main/Statement.lean` declaration-for-declaration.
+- **Status 2026-12-17 (FIX_MAIN1):** items 1–5 and 7 are edited in the text. Item 6 (checker run and LaTeX build) is still open, because there is no LaTeX in WSL. Only a brace/environment/ref balance check was run.
 
 ### `P5.2` — Explicit C-1 & Step-4 trust-boundary prose check
 - **Why:** Ensure §5.2 and §6.1 of `paper/hairclip.tex` state with 100% precision what is kernel-proved in Lean (`Γ₀` smoothness/symmetry/periodicity/IVT closure, `(P1)` gauge PDE, unconditional `L²` uniqueness `p1_uniqueness`, maximal symmetric CDF existence, `T_* > t₁` from bounded bending energy, automatic `H6`, and `shifted_maximalCDF`) versus what `Cert4_Step4Handoff` imports from the validated CAPD/`arb` P1+P2 trajectory integration on `[0, t₁]`.

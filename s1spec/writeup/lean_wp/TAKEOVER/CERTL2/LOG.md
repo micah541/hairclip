@@ -1,0 +1,1 @@
+CERTL2: pre copies in pre/. Added Cert2_LinearCoercivityL (hHJW : HJWN.HJWCertN) + toCert2 (hjwCert_of_N) in StatementL.lean; HairclipMainL.lean takes it. Compiles: StatementL rc=0 (420s), HairclipMainL rc=0 (80s), via lq_hc.sh. Hashes StatementL 864da2c8, MainL 1c6703e7.

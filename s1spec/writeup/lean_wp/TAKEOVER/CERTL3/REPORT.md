@@ -1,0 +1,1 @@
+CERTL3: Cert1_ShrinkerS1L (hF3R replaced by hF3def : F3Def.IsF3Def S D.f3, Bf := F3Def.BfOf S) + toCert1 (via f3Reg_of_tipEncl). hairclip_blowupL takes Cert1L, no Bf param, conclusion unchanged. Bf appears only in Cert1 (Cert2-4/conclusion unaffected). Both files rc=0, axiom guards pass. Remaining premise: IsF3Def. Hashes in hashes.txt.

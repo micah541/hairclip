@@ -1,0 +1,492 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareRobustCommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Sset}{\mathcal{S}}
+\newcommand{\OR}{\mathrm{OR}}
+\newcommand{\IR}{\mathrm{IR}}
+\newcommand{\B}{\mathfrak{B}}
+\newcommand{\E}{\mathfrak{E}}
+
+\setlength{\emergencystretch}{2.5em}
+\renewcommand{\arraystretch}{1.12}
+
+\title{\textbf{Finite-Time Singularity Formation from an Embedded Hair-Clip Curve under Curve Diffusion Flow}}
+\author{Micah Warren \and Jacob Ogden}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that an explicit smooth, embedded, reflection-symmetric planar curve $\Gamma_0$---a ``hair clip'' given by $3{,}762$ sine modes of its tangent angle---develops a finite-time curvature singularity under curve diffusion flow $\partial_t\gamma = -\kappa_{ss}\nu$. The singularity forms at a single point $p_\star$ on the symmetry axis at time $T < \infty$, with self-similar blow-up rate $\sup_\theta |\kappa(t,\theta)| \ge 0.33\,(T-t)^{-1/4}$ and local bending energy $\int \kappa^2 ds \ge 2.24/\lambda(t)$ on a collapsing tip arc of diameter $O(\lambda(t))$, while the curve converges smoothly away from $p_\star$. The singularity is modelled on the non-embedded one-loop self-similar shrinker $S_1$, which possesses a single transverse double point; consequently, embeddedness is necessarily lost before the singular time (and is certified lost by the hand-off time $t_1 \approx 4.59786$).
+
+The proof combines a machine-checked Lean~4 formalization (\fn{CWFlow/HairclipMain.lean}, theorem \fn{hairclip_blowup}, using only the three standard Lean axioms \fn{[propext, Classical.choice, Quot.sound]} with zero \fn{sorry}, zero custom axioms, and zero \fn{native_decide}) with four explicit, auditable computer-assisted certificates (\fn{Cert1}--\fn{Cert4}) verified in outward-rounded ball and interval arithmetic (\fn{arb} and CAPD). Notably, the final architecture omits the Evans-function spectral analysis of earlier drafts: linear coercivity modulo modulation constraints is proved directly on $S_1$ via a $\theta$-form $3\times 3$ Gram certificate, G\aa rding inequalities, and an $8\times 8$ projection Gram matrix. We present the complete mathematical argument, incorporate all errata uncovered during formalization, and provide a full Proof-to-Code Audit Table linking every mathematical step to its Lean modules and certificate artifacts.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{s:intro}
+%======================================================================
+
+\subsection{Curve diffusion flow and the fourth-order singularity problem}
+Let $\gamma(\cdot,t) : \mathbb{S}^1 \to \C \cong \R^2$ be a smooth family of closed immersed planar curves with arclength parameter $s$, unit tangent $T = \gamma_s = e^{i\theta}$, inward normal $\nu = iT$, and signed curvature $\kappa = \theta_s$. Curve diffusion flow (CDF) moves $\gamma$ by normal velocity $-\kappa_{ss}$:
+\begin{equation}\label{eq:cdf}
+\partial_t \gamma = -\kappa_{ss}\,\nu \qquad (\text{modulo tangential reparametrization}).
+\end{equation}
+Introduced by Mullins~\cite{Mullins1957} to model thermal grooving, \eqref{eq:cdf} is the $H^{-1}$-gradient flow of curve length $L(t)$~\cite{Wheeler2013}: it preserves the signed enclosed area $A$ and the turning number $\omega = \frac{1}{2\pi}\int \kappa\,ds$, while dissipating length via $\frac{d}{dt}L = -\int \kappa_s^2\,ds \le 0$. Local well-posedness for closed curves and global existence near circles were established by Elliott and Garcke~\cite{ElliottGarcke1997}, general hypersurface well-posedness by Escher, Mayer, and Simonett~\cite{EscherMayerSimonett1998}, and exponential convergence to circles for small initial $L^2$-oscillation of curvature by Wheeler~\cite{Wheeler2013}.
+
+Unlike second-order curve shortening flow ($\partial_t\gamma = \kappa\nu$), which preserves embeddedness and shrinks every embedded loop to a round point~\cite{Grayson1987}, CDF is a fourth-order parabolic PDE with no maximum or comparison principle. Giga and Ito~\cite{GigaIto1998,GigaIto1999} proved that embedded curves can self-intersect and convex curves can lose convexity under CDF (see also~\cite{MayerSimonett2000,Blatt2010}). This changes the singularity mechanism fundamentally:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{No soft invariant criterion forces blow-up for embedded data.} Any embedded closed curve has $\omega = \pm 1$ and $\omega A > 0$, both conserved, so a round circle of area $A$ is always an admissible global limit. Existing finite-time blow-up results for CDF rely on non-embedded topology such as turning number zero or multiple winding~\cite{Chou2003,EscherIto2005,EGMWW2015}. For an embedded curve, singularity formation must be driven dynamically.
+\item \emph{The singularity model need not be embedded.} Even starting from an embedded curve, CDF can form a self-intersection prior to blow-up and subsequently collapse onto a non-embedded self-similar shrinker.
+\end{enumerate}
+
+The geometry of our construction realizes the hair-clip scenario: $\Gamma_0$ is a symmetric, embedded long hairpin with two nearly parallel arms enclosing a narrow slot that terminates in a rounded chamber. Under CDF, the chamber rounds into a loop, the neck pinches through a transverse self-intersection, and the loop collapses self-similarly onto the one-loop shrinker $S_1$, while the long arms remain nearly stationary.
+
+\subsection{Related work}\label{ss:related}
+Near spheres and multiply covered circles, global existence and asymptotic convergence for surface diffusion and curve diffusion have been studied in~\cite{Wheeler2012,Wheeler2013,MiuraOkabe2021}. For self-similar solutions, Edwards et al.~\cite{EGMWW2015} classified stationary curves and exhibited an explicit shrinking figure-eight soliton; contact-angle self-similar solutions and entire graph solitons were studied in~\cite{AsaiGiga2014,RybkaWheeler2024}, while axisymmetric surface-diffusion pinch-off was analyzed in~\cite{BernoffBertozziWitelski1998}. Recently, Wheeler~\cite{Wheeler2026} constructed compact embedded tori in $\R^3$ that pinch off in finite time under surface diffusion while remaining embedded up to the singular time, modelled on a computer-assisted positive even conical profile and driven by analytic gluing and Lyapunov--Perron selection. Our result is complementary: it treats planar curves rather than surfaces in $\R^3$, starts from a single explicit curve $\Gamma_0$ rather than a finite-codimension family, and realizes a non-embedded singularity model $S_1$ after passing through a certified self-intersection. On the computational side, our validated integration, ball-arithmetic enclosures, and Krawczyk existence tests follow the rigorous PDE and ODE framework of~\cite{Johansson2017,CAPD2021,Krawczyk1969,Zgliczynski2004,GomezSerrano2019}.
+
+\subsection{Main theorem}\label{ss:main}
+Let $\Sset$ denote the certified set of one-loop shrinkers $S_1$ of Definition~\ref{def:Sset}, and let $\Gamma_0$ be the explicit $3{,}762$-mode trigonometric curve of Definition~\ref{def:G0}. Our main result is the Lean-verified theorem \fn{hairclip_blowup} (\fn{CWFlow/HairclipMain.lean}), parameterized explicitly by the four computer-assisted certificates \fn{Cert1}--\fn{Cert4} audited in Section~\ref{s:audit}.
+
+\begin{theorem}[Main Theorem; \fn{hairclip_blowup}]\label{thm:main}
+Let $S_1 \in \Sset$, let $\Gamma_0$ be the curve of Definition~\ref{def:G0} with closure root $b_2^*$, and let $\gamma : [0, T_*) \times \mathbb{S}^1 \to \C$ be the unique maximal smooth curve diffusion flow starting from $\Gamma_0$. Assume the external certificates \fn{Cert1_ShrinkerS1}, \fn{Cert2_LinearCoercivity}, \fn{Cert3_PointwiseTables}, and \fn{Cert4_Step4Handoff}. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt]
+\item \emph{Initial geometry and hand-off.} $\Gamma_0$ is $C^\infty$ (real-analytic), $2\pi$-periodic, embedded, and reflection-symmetric about the $x$-axis. The maximal existence time $T = T_*$ is finite, and there exist a hand-off time $t_1 \in [4.5978574775,\, 4.5978586144]$ and scale $\lambda_1 \in [6.49\times 10^{-5},\, 6.75\times 10^{-5}]$ such that
+\[
+0 < T - t_1 \le \frac{\lambda_1^4}{1 - 4\bar a} \le 2.1\times 10^{-17}, \qquad \bar a := \sup_{\tau \ge \tau_1} \abs{a(\tau)} \le 2.14039\times 10^{-7}.
+\]
+\item \emph{Self-similar blow-up rate.} For every $t \in [0, T)$, there exists $\theta \in \R$ such that
+\[
+\abs{\kappa(t,\theta)} \ge 0.33\,(T - t)^{-1/4}.
+\]
+\item \emph{Single singular point and local bending energy.} There exist an axis point $p_\star \in \R \subset \C$ and a scale function $\lambda : [t_1, T) \to (0,\infty)$ satisfying $\lambda(t) = (T-t)^{1/4}(1 + O(\bar a))$ such that for all $t \in [t_1, T)$ there is a collapsing tip arc $[a(t), b(t)]$ with $b(t)-a(t) \le 2\pi$ satisfying
+\[
+\norm{\gamma(t,\theta) - p_\star} \le (13.2 + C_p)\,\lambda(t) \quad (\forall \theta \in [a(t),b(t)]),
+\]
+where $C_p = 10^{-6}/(\tfrac{1}{4} - 10^{-6})$, together with the local and total bending energy lower bounds
+\[
+\int_{a(t)}^{b(t)} \kappa(t,\theta)^2 \norm{\gamma_\theta(t,\theta)}\,d\theta \ge \frac{2.24}{\lambda(t)}, \qquad \int_{\mathbb{S}^1} \kappa^2\,ds \ge \frac{2.24}{\lambda(t)}.
+\]
+\item \emph{Global trapping, smooth far convergence, and loss of embeddedness.} In rescaled variables $(\tau, \Gamma)$ for $\tau \ge \tau_1$, the curve remains trapped in a shrinking tube about $S_1$: $\abs{\alpha(\tau)} \le 1.5\times 10^{-4}$ and $\sqrt{\Lam(\tau)} \le 5.31\times 10^{-8}$, decaying at rate $\varrho \ge 2.6792\times 10^{-3}$ to the floor $\sqrt{\Lam_F} \le 9.8972\times 10^{-10}$ and $\abs{\alpha} \le 6.8824\times 10^{-7}$. Away from $p_\star$, $\gamma(t) \to \gamma(T)$ smoothly as $t \uparrow T$. Moreover, $\gamma(t_1)$ has a certified transverse self-intersection, so embeddedness is lost on $(0, t_1]$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Architecture and omission of Step 2 (Evans spectrum)}\label{ss:arch}
+Earlier drafts of the proof separated linear stability of $S_1$ into an auxiliary ``Step~2'' computing Evans-function winding numbers along a contour in $\C$ to prove that the linearized operator $L$ has no eigenvalues with $\operatorname{Re}\lambda > -\tfrac{1}{8}$ outside four symmetry modes. That Evans argument also quoted a half-line weighted multiplicity theorem from the literature whose hypotheses had not been checked in the weighted setting.
+
+In the final proof architecture formalized in Lean~4, \textbf{Step~2 is completely omitted} from the theorem dependency graph (Figure~\ref{fig:dep}). Nonlinear trapping in Step~3 does not require locating the complex spectrum of $L$: it requires only real quadratic-form coercivity on the orthogonal complement of the three constraint directions $\{f_1, f_2, f_3\}$, together with G\aa rding bounds and pairing estimates for the modulation matrix. These are established directly on $S_1$ by \fn{Cert2_LinearCoercivity} via a $\theta$-form $3\times 3$ Gram matrix ($\omega = 1/32$, $\theta = 1/9$) certified by Sylvester's criterion in 256-bit \fn{arb}, four-band G\aa rding bounds, and an $8\times 8$ Gram matrix. Meanwhile, local well-posedness, symmetry preservation, maximal continuation, and the $L^2$-curvature blow-up criterion---formerly cited from Dziuk--Kuwert--Sch\"atzle~\cite{DziukKuwertSchatzle2002} and Chou~\cite{Chou2003}---are fully proved inside Lean in \fn{CWFlow.Curve.*}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners,align=center,font=\footnotesize,minimum height=1.0cm,text width=3.25cm,inner sep=3pt},
+  lean/.style={box,fill=blue!6},
+  arr/.style={-{Stealth[length=2mm]},thick},
+  lab/.style={font=\scriptsize,align=center,fill=white,inner sep=1pt}]
+\node[box] (c1) at (0,2.7) {\textbf{Cert1: Shrinker $S_1$}\\ CAPD + 256-bit \fn{arb}\\ ($\eps^*$, $\sigma_{\mathrm{tip}}$, 51{,}246 boxes)};
+\node[box] (c2) at (5.4,2.7) {\textbf{Cert2: Linear Coercivity}\\ $\theta$-form $3\times 3$ + G\aa rding\\ + $8\times 8$ Gram \emph{(no Step 2)}};
+\node[box] (c3) at (10.8,2.7) {\textbf{Cert3: Step-3 Tables}\\ \fn{E02S}, \fn{EIS}, \fn{SA}, \fn{Flux2},\\ \fn{Cells} ($18{,}879$ leaves), \fn{ModM}};
+\node[lean] (c4) at (0,0) {\textbf{Cert4 + C-1 ($\Gamma_0 \to t_1$)}\\ $3{,}762$-mode Krawczyk, P1/P2,\\ \fn{p1_uniqueness}, \fn{H6_at_time}};
+\node[lean] (s3) at (5.4,0) {\textbf{Lean Step-3 Closure}\\ \fn{LemmaU}, \fn{Zone3}, \fn{H6/EndFace},\\ \fn{Bootstrap}, \fn{M1.endgame_of_BS}};
+\node[lean,fill=green!8] (mt) at (10.8,0) {\textbf{Theorem \fn{hairclip_blowup}}\\ \fn{CWFlow/HairclipMain.lean}\\ 0 \fn{sorry}, 0 custom axioms};
+\draw[arr] (c1) -- node[lab,left]{$S_1$ chart} (c4);
+\draw[arr] (c1) -- node[lab,pos=0.35,sloped,above]{$\sigma_{\mathrm{tip}}, \hat\psi_3$} (c2);
+\draw[arr] (c2) -- node[lab,above]{coercivity} (c3);
+\draw[arr] (c2) -- node[lab,pos=0.45,left]{$\omega=\frac{1}{32},\theta=\frac{1}{9}$} (s3);
+\draw[arr] (c3) -- node[lab,pos=0.38,sloped,above]{tables, \fn{I3p}, \fn{A15}} (s3);
+\draw[arr] (c4) -- node[lab,above]{(H1)--(H6), (GS)} (s3);
+\draw[arr] (s3) -- node[lab,above]{(W1)--(W5)} (mt);
+\end{tikzpicture}
+\caption{Hybrid dependency graph of \fn{hairclip_blowup}. Step~2 (Evans spectrum) is omitted.}\label{fig:dep}
+\end{figure}
+
+%======================================================================
+\section{\texorpdfstring{Explicit Initial Curve $\Gamma_0$ and Shrinker $S_1$ (\fn{Cert1})}{Explicit Initial Curve Gamma0 and Shrinker S1 (Cert1)}}\label{s:data}
+%======================================================================
+
+\subsection{\texorpdfstring{Construction and embeddedness of $\Gamma_0$}{Construction and embeddedness of Gamma0}}\label{ss:G0}
+The initial curve $\Gamma_0$ is defined directly in Lean~4 (\fn{C1/Gamma0Data.lean}, \fn{C1/Gamma0.lean}) from the certified JSON record \fn{s1spec/step4/t2/gamma0_final.json}.
+
+\begin{definition}[Explicit initial curve $\Gamma_0$]\label{def:G0}
+Let $M = 3{,}762$, $L_0 = \texttt{0x1.9e9c2d62f0874p+6} = 1823474361025053/2^{44} \approx 103.65251688569134$, and $X_0' = (-1970053018870735/2^{51},\, 0)$. For $n \in \{1,\dots,3762\} \setminus \{2\}$, let $b_n = m_n 2^{e_n}$ be the $3{,}761$ exact IEEE-754 binary64 dyadic coefficients tabulated in \fn{gamma0Modes}. For $b_2 \in \R$, set
+\begin{equation}\label{eq:G0}
+\theta_0(b_2,\alpha) := -\frac{\pi}{2} + \alpha + b_2\sin(2\alpha) + \sum_{\substack{1 \le n \le 3762 \\ n \ne 2}} b_n \sin(n\alpha),
+\qquad
+X^0(b_2,\alpha) := X_0' + \frac{L_0}{2\pi}\int_0^\alpha e^{i\theta_0(b_2,u)}\,du.
+\end{equation}
+The closure functional is $C(b_2) := \int_0^\pi \cos(\alpha + \mathrm{th}_0(b_2,\alpha))\,d\alpha$, where $\mathrm{th}_0 = \theta_0 + \frac{\pi}{2} - \alpha$. We take $b_2 = b_2^*$ to be the unique zero of $C$ in the interval
+\[
+[b_{2,\mathrm{lo}}, b_{2,\mathrm{hi}}] := [-1.00245655773267901818047079046973376427630764,\, -1.00245655773267901818045451624389224631924883],
+\]
+and set $\Gamma_0 := X^0(b_2^*, \cdot) : [0, 2\pi] \to \C$.
+\end{definition}
+
+\begin{proposition}[Closure, regularity, symmetry, and embeddedness of $\Gamma_0$]\label{prop:G0}
+\mbox{}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item \emph{Krawczyk closure (\fn{Cert4}).} Validated degree-24 Taylor-model quadrature on $512$ sub-intervals in 256-bit \fn{arb} (\fn{verify_gamma0_and_curvjets.py}) proves $C(b_{2,\mathrm{lo}}) > 0$ and $C(b_{2,\mathrm{hi}}) < 0$, and verifies the Krawczyk inclusion~\cite{Krawczyk1969} $K(X) \subset \operatorname{int}(X)$ on $X = [b_{2,\mathrm{lo}}, b_{2,\mathrm{hi}}]$ with contraction factor $3.751\times 10^{-25} < 10^{-10}$, giving a unique root $b_2^* \in X$.
+\item \emph{Lean properties.} In \fn{C1/Gamma0.lean}, \fn{exists_b2_closure_zero} yields $b_2^* \in [b_{2,\mathrm{lo}}, b_{2,\mathrm{hi}}]$ via the Intermediate Value Theorem; \fn{contDiff_X0Curve} proves $X^0(b_2^*, \cdot) \in C^\infty$; \fn{norm_deriv_X0Curve} proves constant speed $\norm{X^0_\alpha} = L_0/(2\pi) > 0$; \fn{X0Curve_symm} proves reflection symmetry $X^0(-\alpha) = \overline{X^0(\alpha)}$ via $\theta_0(-\alpha) = -\pi - \theta_0(\alpha)$; \fn{X0Curve_periodic} proves $2\pi$-periodicity from $\int_0^{2\pi} e^{i\theta_0} = -2i\,C(b_2^*) = 0$; and \fn{X0Curve_H6} packages \fn{Step3.H6}.
+\item \emph{Embeddedness.} Splitting $[0,\pi]$ into $701$ sub-arcs, each arc turns by at most $0.04997 < \pi/2$ and each adjacent pair turns by at most $0.0960 < \pi$; non-adjacent bounding boxes are disjoint with minimal $L^\infty$-separation $8.89\times 10^{-3}$; the interior meets the $x$-axis only at the distinct endpoints $X^0(0) \approx -0.8749$ and $X^0(\pi) \approx -0.8227$, with slot half-gap $\ge 0.0248219$. Hence $\Gamma_0$ is embedded.
+\end{enumerate}
+\end{proposition}
+
+\noindent \emph{Note on loss of embeddedness.} Although $\Gamma_0$ is embedded, any sufficiently $C^0$-small normal perturbation of two transversally crossing strands still crosses. A dedicated check at slab~180 (\fn{step4_proof_v3.tex}~\S3) certifies that on each of $16$ balls covering slab~180, the imaginary part of the true arm changes sign with $\abs{e} \le 0.525$ and $\abs{\operatorname{Im}} \ge \abs{e} + 7.9$. Hence $\gamma(t_1)$ is already non-embedded. (Floating-point runs suggest the first self-intersection occurs around $t \approx 0.0018$ after $\Gamma_0$, though the exact time is neither certified nor needed.)
+
+\subsection{\texorpdfstring{Construction and tight enclosures of the shrinker $S_1$ (\fn{Cert1})}{Construction and tight enclosures of the shrinker S1 (Cert1)}}\label{ss:S1}
+A curve $\Gamma(\sigma)$ parametrized by arclength $\sigma$ generates a self-similarly shrinking solution $\gamma(t) = x_T + (T-t)^{1/4}\Gamma$ of \eqref{eq:cdf} if and only if $k'' = \frac{1}{4}\langle \Gamma, \nu\rangle$. Setting $p = \langle \Gamma,\nu\rangle$, $q = \langle \Gamma,T\rangle$, and $m = k'$, the shrinker equation is the first-order ODE system
+\begin{equation}\label{eq:shrinker_ode}
+p' = -kq, \qquad q' = 1 + kp, \qquad k' = m, \qquad m' = \tfrac{1}{4}p, \qquad \theta' = k,
+\end{equation}
+with $\Gamma = e^{i\theta}(q+ip)$ and reversing symmetry $R(p,q,k,m) = (p,-q,k,-m)$. An orbit intersecting $\mathrm{Fix}(R) = \{q = m = 0\}$ at $\sigma_{\mathrm{tip}}$ yields a curve symmetric across the line through $0$ and $\Gamma(\sigma_{\mathrm{tip}})$.
+
+\paragraph{Conical ends via exact Laplace integrals.}
+For $\sigma \ge S = 8$, substituting $m = k'$, $p = 4k''$, and $q = \sigma + 4kk' + 4J$ ($J(\sigma) := \int_\sigma^\infty k'^2$) reduces \eqref{eq:shrinker_ode} to $k''' + \frac{\sigma}{4}k = N := -k(kk' + J)$. Diagonalizing $(k,k',k'')^T = P(\sigma)Z$ via the companion eigenvectors of $k''' + \frac{\sigma}{4}k = 0$ (with $\mu(\sigma) = (\sigma/4)^{1/3}$, $E(\sigma) = \frac{3}{4}4^{-1/3}(\sigma^{4/3} - S^{4/3})$, and cube roots of unity $\omega_j = e^{2\pi i j/3}$), the exact decaying solution of the linearized end equation is given by the Laplace contour integral~\cite{Johansson2017}
+\[
+K_j(\sigma) = \frac{1}{2\pi i}\int_C t^j e^{\sigma t + t^4}\,dt \qquad (j \ge 0),
+\]
+where $C$ consists of the two rays $t = -(\sigma/4)^{1/3} + r e^{\pm 3\pi i/4}$, $r \ge 0$ (\fn{s1_tight/laplace.py}). Normalizing $\hat Y = c_n(K_0, K_1, K_2)$ so that $\hat Z_0(8) = 1$, the true nonlinear conical end takes the form $(k,k',k'')^T = \eps \hat Y(8) + P(8)(0, d, \bar d)^T$, where $d = Z_1^{\mathrm{nl}}(8)$ is a cubic Lyapunov--Perron fixed point satisfying $\abs{d} \le 4.37\times 10^{-13}$ with uniform contraction constant $L = 0.3014 < 1$ for $\abs{\eps} \le 1.62\times 10^{-4}$ in 256-bit \fn{arb} (\fn{s1_tight/tail2.py}). This replaces the $3.4\times 10^{-8}$ first-order uncertainty of \fn{s1_cap} by $4.4\times 10^{-13}$ at $\sigma = 8$.
+
+\begin{theorem}[Existence and geometry of $S_1$; \fn{s1_cap}, \fn{s1_tight}, \fn{Cert1}]\label{thm:S1}
+Integrate the outward-rounded parallelepiped of conical end states at $\sigma = 8$ backwards via CAPD~\cite{CAPD2021} to $\{q = 0\}$. The shooting function $M(\eps)$---the value of $m$ at the first zero of $q$---changes sign strictly across $[\eps_a, \eps_b] = [1.45, 1.62]\times 10^{-4}$:
+\[
+M(1.45\times 10^{-4}) \in [0.04339455686,\, 0.04339455704], \qquad M(1.62\times 10^{-4}) \in [-0.03933409755,\, -0.03933409733].
+\]
+Every zero $\eps^*$ of $M$ in the certified parallelepiped $Y$ at $\sigma = 8$ yields a smooth, properly immersed shrinker $S_1$ satisfying the enclosures of Table~\ref{tab:S1}, together with:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item $k > 0$ on each half-branch, total half-branch turning in $[196.645^\circ, 196.682^\circ]$ ($\ge 3.4321\;\mathrm{rad}$), and asymptotic conical rays at $\pm[106.645^\circ, 106.682^\circ]$ relative to the tip-to-origin direction;
+\item exactly one self-intersection: a transverse double point on the symmetry line at $\tilde x \in [-0.83152, -0.82932]$ with crossing angle in $[52.29^\circ, 52.62^\circ]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]\centering\small
+\caption{Enclosures of $S_1$ (first-order \fn{s1_cap} vs.\ Laplace-integral \fn{s1_tight}, \fn{Cert1}).}\label{tab:S1}
+\begin{tabular}{@{}lll@{}}\toprule
+Quantity & \fn{s1_cap} (first-order) & \fn{s1_tight} (Laplace + 256-bit \fn{arb}) \\\midrule
+State uncertainty at $\sigma = 8$ & $3.4\times 10^{-8}$ & $4.4\times 10^{-13}$ \\
+Shooting parameter $\eps^*$ & $[1.534585,\, 1.534668]\times 10^{-4}$ & $[1.5346198892965,\, 1.5346198899299]\times 10^{-4}$ \\
+Tip arclength $\tau_{\mathrm{tip}} = 8 - \sigma_{\mathrm{tip}}$ & $[10.249019,\, 10.249127]$ & $[10.249077650575,\, 10.249077651520]$ \\
+Tip distance $D = \abs{\Gamma(0)}$ & $[2.500798,\, 2.500813]$ & $[2.50080627654,\, 2.50080627668]$ \\
+Tip curvature $k(0)$ & $[1.539789,\, 1.539858]$ & $[1.53982063762,\, 1.53982063822]$ \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{definition}[Certified shrinker set $\Sset$]\label{def:Sset}
+Let $\Sset$ be the set of all shrinker profiles $S_1$ arising from zeros of $M$ in the tightened parallelepiped $Y$ at $\sigma = 8$ (\fn{s1_tight/in_br2.txt}). Uniqueness of $S_1$ is neither proved nor needed: every downstream statement in Lean holds for any abstract \fn{Shrinker} $S_1$ satisfying the enclosures of Theorem~\ref{thm:S1} (\fn{TipEncl}, \fn{Hairclip.Num.TipS}).
+\end{definition}
+
+Downstream, CAPD integrates $51{,}246$ contiguous boxes along $[\sigma_{\mathrm{tip}}, 8]$ (\fn{prof_tight.txt}), reducing the $L^2(\rho)$ residual of the slow-mode approximant $\hat\psi_3$ from $3.8051\times 10^{-3}$ to $\norm{(L-\tilde\lambda)\hat\psi_3}_{L^2(\rho)} \le 1.2772\times 10^{-6} \le 1.28\times 10^{-6}$ (\fn{psi3res3.json}). All of these invariants, including the contiguous partition of the $51{,}246$ boxes and the positivity of $\hat J = c_n^2\int_8^\infty K_1^2$ (\fn{jhat8.json}), are re-checked in \fn{certificates/cert1_s1/verify_s1.py}.
+
+%======================================================================
+\section{\texorpdfstring{Self-Similar Rescaling, Slow Manifold, and Direct Coercivity (\fn{Cert2})}{Self-Similar Rescaling, Slow Manifold, and Direct Coercivity (Cert2)}}\label{s:coercivity}
+%======================================================================
+
+\subsection{Gauge-fixed rescaled flow and slow-manifold decomposition}\label{ss:gauge}
+Near the singularity we introduce rescaled variables
+\begin{equation}\label{eq:rescaled}
+\gamma(t) = c(t)e_1 + \lambda(t)\,\Gamma(\tau), \qquad \frac{d\tau}{dt} = \lambda^{-4}, \qquad a := \frac{1}{4} + \frac{\lambda_\tau}{\lambda}, \qquad b := -\frac{c_\tau}{\lambda}.
+\end{equation}
+Under \eqref{eq:cdf}, the rescaled profile satisfies $\langle \Gamma_\tau, \nu\rangle = -\kappa_{ss} + (\frac{1}{4}-a)\langle \Gamma,\nu\rangle + b\langle e_1,\nu\rangle$, so $S_1$ is stationary when $a = b = 0$. Let $x = \sigma - \sigma_{\mathrm{tip}}$ be arclength along $S_1$ from the tip, and set $y = x - X_0^{\mathrm{ref}}$ ($X_0^{\mathrm{ref}} = 2.2490776515$). On even perturbations, the linearized operator about $S_1$ is
+\[
+Lu = -u'''' - k^2 u'' - \Bigl(5km + \frac{q}{4}\Bigr)u' + \Bigl(\frac{1}{4} - 3m^2 - kp\Bigr)u.
+\]
+We represent the tip arc on $\abs{x} \le X_S = 60$ as a normal graph $\Psi(x, u(x)) = S_1(x) + u(x)\nu_{S_1}(x)$ and decompose
+\begin{equation}\label{eq:decomp}
+u(x,\tau) = \alpha(\tau)\hat\psi_3(x) + \alpha(\tau)^2\hat h_2(x) + w(x,\tau),
+\end{equation}
+where $\hat\psi_3$ approximates the slow eigenmode with certificate double $\tilde\lambda = -0.2561532224577463$, and $\hat h_2$ is the quadratic slow-manifold correction. Let $\rho(x) = e^{-\phi(x)}$ with $\phi(x) = \frac{1}{4}(1+x^2)^{2/3}$, and let $\chi = \chi_{32}$ be the smooth cutoff equal to $1$ for $\sigma \le 29$ and $0$ for $\sigma \ge 32$. (In $x$-coordinates, the exact cutoff transitions lie at $x_{\chi_0} \approx 31.24907765$ and $x_{\chi_1} \approx 34.24907765$; see Section~\ref{ss:errata} on erratum \fn{chi32}.) The modulation parameters $x_{\mathrm{mod}} = (a, b, \beta)^T$ are uniquely determined on the slow manifold near $S_1$ by the three $L^2(\rho)$ orthogonality constraints
+\begin{equation}\label{eq:constraints}
+\ip{\chi w}{f_j}_\rho = 0, \qquad j = 1, 2, 3,
+\end{equation}
+where $f_1 = \chi p$, $f_2 = \chi \psi_2$ correspond to scaling and axis translation, and $f_3$ pairs with the slow mode, yielding $\alpha_\tau = \tilde\lambda\alpha + \beta$ and the modulation linear system $x_{\mathrm{mod}}^T(G + E) = R$ (\fn{U1/}, \fn{U1P/}, \fn{ModM/}).
+
+\subsection{\texorpdfstring{Weighted norms and the Lyapunov functional $\Lambda$}{Weighted norms and the Lyapunov functional Lambda}}\label{ss:lyap}
+Let $\tilde w = \chi w$ and define the inner weighted $H^2_\rho$ energy
+\[
+E(\tau) := A^2 + \eps_E B^2, \qquad A = \norm{\tilde w}_{L^2(\rho)}, \quad W_1 = \norm{\tilde w'}_{L^2(\rho)}, \quad B = \norm{\tilde w''}_{L^2(\rho)},
+\]
+together with the intermediate energy on $x \in [10.25, 60]$ for $v = \zeta w'$ ($\zeta \in C^3$ supported on $[10.25,60]$ and $\equiv 1$ on $[16.25,57]$) with weight $W = e^{-\psi}$ ($\psi'$ blending $4x/(1+x^2)$ on $[10.25, 30.25]$ to $\phi'$ on $[38.25, 60]$ via $S_7$):
+\[
+E_I(\tau) := V_0^2 + \eps_I V_2^2, \qquad V_j = \norm{v^{(j)}}_{L^2(W;[10.25,60])}, \quad \eps_I = 3\times 10^{-5}.
+\]
+The verifier comparison system tracks the combined Lyapunov functional $\Lam := E + \mu E_I$ ($\mu = 0.08$).
+
+\subsection{\texorpdfstring{Direct linear coercivity without Step 2 (\fn{Cert2})}{Direct linear coercivity without Step 2 (Cert2)}}\label{ss:direct_coercivity}
+In Lean (\fn{E02S/Spectral.lean}, \fn{E02S/Gard.lean}, \fn{ModM/Statement.lean}), linear stability enters solely through \fn{Cert2_LinearCoercivity}, which bundles four real-analytic/algebraic certificates checked in 256-bit \fn{arb} by \fn{certificates/cert2_coercivity/verify_coercivity.py}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item \emph{$\theta$-certificate via $3\times 3$ Gram matrix (\fn{certificate_step3_theta_T1.json}).} On even functions $v$ in the test class satisfying $\ip{v}{f_j}_\rho = 0$ ($j=1,2,3$), the $\theta$-form quadratic inequality
+\[
+\ip{Lv}{v}_\rho + \theta\norm{v''}_\rho^2 \le -\omega\norm{v}_\rho^2, \qquad \omega = \frac{1}{32}, \quad \text{form multiplier } \frac{9}{8}\ (\theta = \tfrac{1}{9}),
+\]
+is certified by a $3\times 3$ symmetric interval Gram matrix $G_3 = G_{3,\mathrm{mid}} \pm G_{3,\mathrm{rad}}$. Sylvester's criterion in 256-bit \fn{arb} confirms
+\[
+G_{11} \approx -1.8873 < 0, \qquad \det(G_2) \approx 3.4153 > 0, \qquad S \in [-4.9266\times 10^{-4},\, -1.7298\times 10^{-4}] < 0,
+\]
+where $S = G_{33} - g^T G_2^{-1} g$ is the Schur complement. This yields $\operatorname{Re}\ip{Lv}{v}_\rho \le -\frac{3}{64}\norm{v}_\rho^2$ directly, completely bypassing any complex Evans contour.
+\item \emph{Level-2 G\aa rding inequality (\fn{garding_cert.json}).} Writing $(Lw)'' = \tilde M w'' + e_1 w' + e_0 w$, four spatial bands covering $[0, x_{\chi_1}]$ ($x \le 1$, $(1,3]$, $(3,12]$, $(12, 34.25]$) certify outer ellipticity ($-\mu_2 < 0$ on $(3, 34.25]$) and finite pointwise bounds ($\sup \abs{e_0} < 10.7$, $\sup \abs{e_1} \le 16.3$, $\sup(-\mu_2) \le 14.343003$), yielding \fn{garding2_statement} and \fn{drho_statement} in \fn{E02S/Gard.lean}.
+\item \emph{$8\times 8$ modulation Gram matrix and loop bounds (\fn{gram8_g1s4.json}, \fn{bloop.json}, \fn{pair_f3.json}, \fn{mod_ibp.json}).} Over the 8-element basis $\{Lf_1, Lf_2, g_A, g_B, Df_1, Df_2, f_1, f_2\}$, symmetry, Cauchy--Schwarz inequalities, and strict positive definiteness of the $(f_1,f_2)$ Gram submatrix ($\det > 0$) certify the $3\times 3$ modulation invertibility ($\nu \le 0.0466$), the $2\times 2$ E2 lead form ($\le 43.3271$, \fn{mod_forms.json}), and the projection constants $n_{3,123} \le 6.588186$, $n_3 \le 7.69698$, $\eps_1 \le 6.6452\times 10^{-5}$, $X \le 1.0238\times 10^{-5}$ in \fn{NumSpectral} and \fn{NumMod}.
+\item \emph{Intermediate coercivity (\fn{v2_T4_P2_0.25.json}).} Pointwise Sturm/Legendre--Riccati bounds on $[10.25, 60]$ certify $\ip{v}{L_1 v}_W \le -\mu_1 V_0^2 - \frac{1}{2}V_2^2$ with $\mu_1 = 0.1555226466184065$ and level-2 $\mu_2$.
+\end{enumerate}
+
+%======================================================================
+\section{\texorpdfstring{Nonlinear Bootstrap, Continuation, and Global Trapping (\fn{Cert3})}{Nonlinear Bootstrap, Continuation, and Global Trapping (Cert3)}}\label{s:step3}
+%======================================================================
+
+Starting from the hand-off at time $t_1$ ($\tau = \tau_1$), Step~3 closes a bootstrap set $\mathrm{BS}(\tau')$ on $[\tau_1, \tau')$ across seven spatial regimes (Table~\ref{tab:regions}), proving $\tau_{\max} = \infty$ and global trapping near $S_1$.
+
+\begin{table}[htbp]\centering\small
+\caption{Spatial regions of Step~3 (rescaled $y = x - 2.2490776515$, physical $r = \lambda y$ in $\lambda_1$ units).}\label{tab:regions}
+\begin{tabular}{@{}lll@{}}\toprule
+Region & Range & Controlling mechanism \& Lean module \\\midrule
+Tip & $x \le x_{\chi_1}$ ($\sigma \le 32$, cutoff $\chi_{32}$) & $E = A^2 + \eps_E B^2$; \fn{E02S/*}, \fn{ModM/*} \\
+Intermediate & $x \in [10.25, 60]$ ($\OR = [57, 60]$) & $E_I = V_0^2 + \eps_I V_2^2$; \fn{EIS/*}, \fn{Flux2/*} \\
+Shells (A) & $y \in [14, 700]$ (ramp $[14,28]$, core $[28,60]$, $O=[350,700]$) & $E^A_j$ ($j\le 2$); \fn{SA/*}, \fn{SAD1/*} \\
+Moving windows & $y \ge 56$, centres $\rho \in (0, 253\lambda_1]$ & $\E^\rho_j$ ($j\le 2$); \fn{LemmaU/Closure.lean} \\
+Strip & $r \in [50, 150)\lambda_1$ (present at $\tau_1$) & U-fine $\hat B^{\mathrm{fine}}$; \fn{LemmaU/Closure.lean} \\
+Zone III & $r \in [253, 379.5]\lambda_1$ & Outer ramp $\Delta^R$; \fn{Zone3/Assemble.lean} \\
+Cylinders & Cone $[300,380]\lambda_1$ ($L=50\lambda_1$); Far $\ge 490\lambda_1$ ($L=113\lambda_1$) & Lemma~O, \fn{H6/EndFace.lean}, \fn{Zone3/Assemble.lean} \\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texorpdfstring{Inner energy blocks ($E_0, E_2, E_I$), \fn{ModM} continuation, and \fn{Flux2}}{Inner energy blocks (E0, E2, EI), ModM continuation, and Flux2}}\label{ss:inner_flux}
+\paragraph{Inner blocks and \fn{ModM} continuation (\fn{E02S/*}, \fn{EIS/*}, \fn{ModM/*}).}
+On the tip and intermediate regions, \fn{E02S} and \fn{EIS} decompose $\frac{1}{2}\frac{d}{d\tau}A^2$, $\frac{1}{2}\frac{d}{d\tau}B^2$, $\frac{1}{2}\frac{d}{d\tau}V_0^2$, and $\frac{1}{2}\frac{d}{d\tau}V_2^2$ into linear damping, forcing $F_n(\alpha)$, modulation couplings, and nonlinear terms using exact symbolic Euler-operator identities. Writing $w_\tau = Lw + \Phi_F + N(w) + M$ with $c = 1 - J^{-4}$, differentiating gives $(Lw)' = L_1 g + c_0' w$ ($g = w'$) and, after multiplying by $\zeta$, yields the $E_I$ bounds
+\[
+\ip{v, v_\tau}_W \le -\mu_1 V_0^2 - \frac{1}{2}V_2^2 + I_0 + L_0 + K_0^{\OR}, \qquad
+\ip{D_2 v, v_\tau}_W \le -\frac{1}{2}V_4^2 - \mu_2 V_2^2 + I_2 + L_2 + K_2^{\OR},
+\]
+where $D_2 v = (Wv'')''/W$. In \fn{ModM/E02Block2.lean}, the D-2a box on $[16.25, 31.25]$ ($\abs{w}, \abs{w'} \le 0.01$, $\abs{\alpha} \le 10^{-3}$) suffices directly for $E_0$/$E_2$ closure without the unused $(31.25, 34.25]$ conjunct of \fn{H8Box}, while the strip cubic remainder $\mathcal{H}_8$ is bounded via \fn{strip_cubic_v4c.json} (eliminating the uncertified \fn{ADD_STRIP_CUBIC}). Along the slow-manifold ODE path, \fn{ModM/CoreBoxesClosed.lean} proves slab-closedness of the core boxes on $\B_{\mathrm{mod}}^M$ and \fn{ModM/ContSetComplete.lean} establishes the continuation set \fn{U1.ContSet} at $\alpha_{\max} = 2.5\times 10^{-4}$ (not $5\times 10^{-4}$; see Section~\ref{ss:errata}). On $\abs{x} \le 60$, the tip graph property (GS) improves strictly under the bootstrap from the hand-off values $(\sup\abs{ku}\le 6.52\times 10^{-3},\, \sup\abs{u'}\le 0.0542)$ to $(\sup\abs{ku}\le 5.3903\times 10^{-4},\, \sup\abs{u'}\le 0.040936)$ (\fn{GS_boot_v4c.json}).
+
+\paragraph{Flux lemma v2 and reflected-integral absorption (\fn{Flux2/*}).}
+In the $E_I$ inequality, the outer-ramp functionals $K_0^{\OR}, K_2^{\OR}$ on $\OR = [57,60]$ cannot be bounded pointwise by $\mathrm{FLUX2} = 8\times 10^{-20}$ alone because $K_2^{\mathrm{pt}} \approx 1.3900\times 10^{-19} = 1.74\times\mathrm{FLUX2}$. Instead, \fn{Flux2/U1cKGuarded.lean} proves continuity of $K_0^{\OR}, K_2^{\OR}$ under the \fn{EIBox} denominator guard $1 - S_1.k\, u \ne 0$ (\fn{EIS.kuZero_of}, \fn{EIS.kuBox_of}), and \fn{Flux2/Flux2.lean} derives the combined integrated condition \fn{I3p}:
+\[
+\mu K_0^{\OR} + \mu\eps_I K_2^{\OR} \le \mu(\mathrm{FLUX0} + \eps_I\mathrm{FLUX2}) - s + \varphi(\tau), \qquad \int_\sigma^\tau \varphi(u)\,du \le C' + S'(\tau-\sigma),
+\]
+with certified values $\bar K_0 \le 3.4098\times 10^{-21}$, $K_2^{\mathrm{pt}} \le 1.3900\times 10^{-19}$, slack $s \ge 1.0390\times 10^{-21} > S' \le 1.0551\times 10^{-28}$, and $C' \le 2.6519\times 10^{-26}$ ($2C' \le 5.304\times 10^{-26}$, combined pointwise margin $\times 4.804$). Defining the reflected integral $Z(\tau) := 2\sup_{\sigma \in [\tau_1,\tau]} \int_\sigma^\tau (\varphi - s)$ (\fn{Cells.reflZ}), we have $Z(\tau_1)=0$, $0 \le Z \le 2C'$, and $Z' \ge 2(\varphi - s)$ a.e., so $Y := \Lam - Z$ satisfies $Y \le \Lam \le Y + 2C'$ and $\frac{1}{2}Y' \le \mathrm{tot}(\alpha, x)$ a.e.
+
+\subsection{\texorpdfstring{Repaired Lemma S(A), verifier cells, and first-touch bootstrap (\fn{SA}, \fn{Cells}, \fn{Bootstrap})}{Repaired Lemma S(A), verifier cells, and first-touch bootstrap (SA, Cells, Bootstrap)}}\label{ss:sa_cells}
+\paragraph{Repaired Lemma S(A) (\fn{SA/*}, \fn{SAD1/*}).}
+On the shells $y \in [14,700]$, Lemma~S(A) tracks energies $E^A_j = \int \omega\eta_A^2 (z^A_j)^2 ds$ ($j=0,1,2$, $\omega = 28/y$, $z^A_j = \partial_s^j(f - U(\alpha,y))$) with outer cutoff on $O=[350,700]$ and inner ramp on $[14,28]$. The profile difference $d = (f-U) - w'$ (\fn{b0_dprof}) and the chart-change remainder $\chi_k$ between the verifier's $S_1$-normal variable $w'$ and the ray graph (\fn{n1_chart}, \fn{SAD1/CoreChartProof.lean}, closing \fn{SA_coreChartT_statement}) reconcile the variables at $y = 28$ and $[28,60]$. With retained dissipation fraction $r_{\mathrm{export}} = (\frac{1249}{1000}, \frac{1249}{1000}, \frac{1}{1000})$, Lemma~S(A) closes all three levels (\fn{SA_level_atT_0/1/2}) with $\hat E^A = (1.2004\times 10^{-6},\, 1.0442\times 10^{-4},\, 0.056789)$ and exports window $L^2$ bounds $(C0_k, C1_k)$ for $k=0,1,2$ to \fn{Flux2} and \fn{LemmaU}.
+
+\paragraph{Comparison system \fn{Cells} and first-touch bootstrap (\fn{Cells/*}, \fn{Bootstrap.lean}).}
+Let $\mathrm{tot}_s(\alpha,x)$ denote the homogeneous verifier right-hand side (\fn{Cells.totS} matching \fn{rhs_iv.py} with \fn{floors=False}). Every positive term in $\mathrm{tot}_s$ is positively homogeneous of degree $\ge 2$ in $(\alpha, x)$ and the negative dissipation term $\mathrm{NEG}$ is exact degree~$2$, yielding \fn{JointScaling totS} ($\mathrm{tot}_s(\ell\alpha, \ell x) \le \ell^2 \mathrm{tot}_s(\alpha,x)$ for $\ell \in (0,1]$) and monotonicity in $\alpha$. The branch-and-bound table \fn{A15.table} (\fn{Cells/Table.lean}) covers the march ($\alpha_1 = 1.5\times 10^{-4}$) in $10$ macro-steps comprising $17{,}352$ march leaves plus $1{,}527$ tail-anchor leaves ($18{,}879$ leaves total).
+
+The full bootstrap predicate $\mathrm{BS}(\tau')$ requires on $[\tau_1, \tau']$: \fn{GS} on $\abs{x}\le 60$; \fn{B1(a,b,c)} ($\abs{\alpha} \le \bar\alpha$, $\Lam \le \bar L + 2C'$, and the asserted verifier boxes); \fn{BF} (window flux integrals $\le 2(C0_k + C1_k T)$ and $\abs{(a,b)} \le 10^{-6}$); \fn{B2'} (core $[28,60]$ bounds $\sup\abs{v_A}+\sup\abs{d}\le 0.0153$, $E^A_j \le 2\hat E^A_j$); \fn{B3U} (moving-window energies $\E^\rho_j \le 2\hat B_j$, $\abs{f}\le 0.15$, $\abs{yf_y}\le 0.52$, $\abs{f-U_1}\le 0.16$); \fn{B4} (Lemma~O bounds on cone and far cylinders); and \fn{G} (ray graph $\abs{f}\le \frac{1}{2}$ on $\{14\le y,\, r\le 700\lambda_1\}$). Because \fn{B1(a,b)} have no uniform gap (as $Z$ can attain $2C'$), \fn{Bootstrap.lean} (\fn{bootstrap_closure}) isolates them in the Open step: every other member improves by a uniform factor and extends by continuity to $[\tau_1, \tau^*+\delta]$, after which \fn{Cells.firstTouch_of_cells} re-derives \fn{B1(a,b)} on $[\tau_1, \tau^*+\delta]$ directly from $\tau_1$ using only the remaining members. This yields peak $\sqrt{\Lam} \le 5.30850\times 10^{-8}$, tail decay $\varrho \ge 2.6792\times 10^{-3}$, floor $\sqrt{\Lam_F} \le 9.8972\times 10^{-10}$, $\alpha_F \le 6.8824\times 10^{-7}$, and $\bar a = \bar b \le 2.14039\times 10^{-7}$, $\bar\beta \le 2.35488\times 10^{-9}$.
+
+\subsection{\texorpdfstring{Lemma U, Zone III, and end-face separation (\fn{LemmaU}, \fn{Zone3}, \fn{H6/EndFace})}{Lemma U, Zone III, and end-face separation (LemmaU, Zone3, H6/EndFace)}}\label{ss:far_field}
+In earlier drafts (v3.1/v3.2), window energies discarded fourth-order edge terms, leaving the theorem conditional on unproved Hypotheses \fn{(F1)} and \fn{(O)}. Both are replaced by proofs:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Lemma U (\fn{LemmaU/Closure.lean}, \fn{lemmaU_v44.tex}).} Using a single frozen physical-space profile $U_1(r) = 1.3056\,\alpha(\tau_1)(r/\lambda_1)^{1.0246}$ and co-moving weights $\Psi_\rho = \eta^2 \chi^2 W(s-s_\rho(\tau)) D(s)\phi(s)$ for all launched centres $\rho \le 253\lambda_1$, the transport identity keeps all cutoff and ramp terms intact, while $\phi(s) = \exp(10^{-3}e^{-s})$ supplies an explicit $b$-absorber. Lemma~U closes \fn{MemB3Ua}, \fn{MemB3Ubc} ($\abs{f}\le 0.15$, $\abs{yf_y}\le 0.52$, $\abs{f-U_1}\le 0.16$), supplies the outer-annulus bounds \fn{H-O1}, \fn{H-O2$'$} to Lemma~S(A), and delivers the sharpened strip estimate \fn{UFine} with $\hat B^{\mathrm{fine}} = (4.8722\times 10^{-6},\, 2.6267\times 10^{-4},\, 0.025848)$ converted to cylinder derivatives in \fn{H6.UFineStrip}.
+\item \emph{Zone III and \fn{H6/EndFace.lean} (\fn{Zone3/Assemble.lean}).} On $[253, 379.5]\lambda_1$, Zone~III bounds $(b_0,b_1,b_z) \le (0.10032, 0.41974, 0.014291)$ and outer-ramp error $\Delta^R_2 \le 0.01148$ feed Lemma~O on the fixed-$L$ cone family ($L = 50\lambda_1$, centres $[300,380]\lambda_1$) and far family ($L = 113\lambda_1$, centres $\ge 490\lambda_1$). Purely inside Lean with zero external certificates, \fn{H6/EndFace.lean} proves unconditional end-face separation (\fn{endFaces_disjoint_of_common_pt}, \fn{meet_and_mem_of_handoff_overlap}) for all overlapping cone/far cylinders beyond $700\lambda_1$ up to $\theta_{\mathrm{end}}$: whenever two cylinders $c, m$ share a hand-off point, \fn{OData.slope} ($\le 0.08$) forces $\operatorname{Re}(c.e\,\bar e_m) > 0$ and $\abs{\operatorname{Im}(c.e\,\bar e_m)} < 4\operatorname{Re}(c.e\,\bar e_m)$, so the longitudinal displacement has the favorable sign at opposite end faces and the transverse shift ($\le 11.96\lambda_1$) stays strictly below $(m.X - \tfrac{3}{2})m.L \ge 56.5\lambda_1$ (margin $> \times 4.7$). Incorporating Step-4/5 end-face drift ($\le 1.6\times 10^{-5}\;\mathrm{rad}$ angle, $\le 8\times 10^{-5}$ curvature) yields drift-corrected \fn{B4} closure $(0.1016, 0.0708, 0.0719)$ (cone) and $(0.0876, 0.1316, 0.1616)$ (far) with minimum margin $\times 1.85$ (\fn{h6Closure_B4_drift}).
+\end{itemize}
+
+\subsection{\texorpdfstring{Chain errata resolved by formalization and \fn{arb} re-verification}{Chain errata resolved by formalization and arb re-verification}}\label{ss:errata}
+Lean formalization and the Phase~4 certificate audit uncovered and resolved a series of discrepancies between earlier scripts and writeups (\fn{s1spec/writeup/review_pack/errata_pins.md}); all of these corrections are integrated into the present proof:
+\begin{itemize}[leftmargin=2em,itemsep=1.5pt]
+\item \emph{Symbolic/printing fixes (\fn{certificates/arb_print.py}).} Five legacy scripts using \fn{sympy.lambdify} (\fn{chart4_shell.py}, \fn{n1_chart.py}, \fn{curvjets.py}, \fn{d1_replay_v3.py}, \fn{win.py}) printed \fn{sp.Rational(p,q)} or fractional powers via Python float division. All symbolic expressions are now re-compiled through \fn{ArbPrinter}/\fn{lambdify_arb}, emitting exact \fn{arb(p)/arb(q)}, \fn{ipow}, and \fn{sqrt} and verified against the pinned JSON outputs.
+\item \emph{Strict \fn{closure.py:125} check and \fn{agC} 256-bit margin.} The legacy \fn{or True} bypass in \fn{closure.py:125} is removed; \fn{verify_tables_and_fixes.py} strictly checks $bb_v/(-\mathrm{LAMT}) \le a_{\mathrm{up}}$ across all march steps (max ratio $1.799875\times 10^{-4} \le 1$). Similarly, the 0.6-ulp float margin of \fn{agC} is replaced by a 256-bit \fn{arb} evaluation over all $3{,}125$ core and $300$ strip boxes of \fn{lem_integrals.py} (\fn{agC_arb256.json}), confirming strict positive margin $6.6701\times 10^{-17}$ over \fn{AGL} (and providing \fn{ag_min_safe}).
+\item \emph{Lemma S(A) repairs (\fn{OUT2-a/b}, \fn{W-O}, \fn{W-S33/b}, \fn{SA206}, \fn{A-2}).} Missing $4^p$ Leibniz factors and sum-of-sups \fn{T5} evaluation in \fn{outer_L2.py} are fixed by the \fn{v4c_outer2_addendum} parameters (reserve $\le 0.24952 \le 1/4$); the outer-foot AM--GM mismatch (\fn{W-O}) and level-2 \fn{S33} weight jump/rounding (\fn{W-S33/b}) are resolved via continuous side-$b$ segment weights and \fn{alloc_arb} ($F_3 = 5663.15 \le 8036.307$); the \fn{SA206} cross-term $z_1 z_2$ is absorbed on the ramp $[14,28]$ via Hardy (\fn{CrossSpec2}); and $\tilde Y = YC_{j+1}$ (\fn{A-2}) is matched in Lean.
+\item \emph{Domain, cutoff, and parameter pins (\fn{H4}, \fn{chi32}, \fn{V-1}, \fn{LAMTabs}, \fn{abar}, \fn{b_graph}).} True-curve \fn{(H4)} is certified on the full $[14,700]$ range (\fn{h4_true.json}, $\abs{\beta}\le 1.5027\times 10^{-3}$, $\abs{\phi_{\mathrm{true}}}\le 0.12782$); $\chi_{32}$ is treated at its exact $\sigma \in [29,32]$ transitions ($x \approx 31.2491, 34.2491$); sigma-box slivers (\fn{V-1}) are closed by $261$ \fn{arb} checks; $\bar a = \bar b \le 2.14039\times 10^{-7}$ (not $2.19103\times 10^{-7}$); $\tilde\lambda$ distinguishes the certificate double \fn{LAMTabs} ($-0.2561532224577463$) from the verifier bound ($-0.2561532$); the frame/graph sign convention is $b_{\mathrm{graph}} = -b_{\mathrm{frame}}$; and modulation exports are stated for $\abs{\alpha} \le 2.5\times 10^{-4}$ (not $5\times 10^{-4}$).
+\end{itemize}
+
+%======================================================================
+\section{\texorpdfstring{Step-4 Handoff, Identification C-1, and Endgame (\fn{Cert4})}{Step-4 Handoff, Identification C-1, and Endgame (Cert4)}}\label{s:step4}
+%======================================================================
+
+\subsection{\texorpdfstring{Validated integration from $\Gamma_0$ to $t_1$ (\fn{Cert4})}{Validated integration from Gamma0 to t1 (Cert4)}}\label{ss:p1p2}
+Step~4 transports $\Gamma_0$ to the hand-off time $t_1 \in [4.5978574775, 4.5978586144]$ in two validated phases (\fn{step4_proof_v3.tex}, \fn{step4_handoff_v44.tex}):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item \emph{P1 validated Fourier slabs ($0 \le t \le t_{96}$).} In normalized arclength gauge $d\sigma = (2\pi/L)^4 dt$, the tangent angle $\theta = -\frac{\pi}{2} + \alpha + \mathrm{th}(\sigma,\alpha)$ ($\mathrm{th} = \sum_{n\ge 1} u_n\sin n\alpha$) satisfies
+\begin{equation}\label{eq:P1}
+\mathrm{th}_\sigma = -\mathrm{th}'''' - \mathrm{th}'' - \Bigl(v^2 + \frac{v^3}{3}\Bigr)' + (1+v)\,P\bigl(w^2 - \ip{w^2}{}\bigr), \qquad v = \mathrm{th}',\; w = \mathrm{th}'',
+\end{equation}
+with slaved length $(\ln L)' = -\frac{1}{2}\sum n^4 u_n^2$, $t' = (L/2\pi)^4$, and $X_0' = (L/2\pi)\sum n^3 u_n$. Through $96$ Chebyshev--Lobatto slabs with Lohner error blocks and $n^{-6}$ Duhamel tail bounds, \fn{arb} encloses a Galerkin-limit solution up to $t_{96} = 4.597850539485830831 \pm 7.8\times 10^{-19}$ ($k_{\max} \in [29.352874545325, 29.352874545328]$, $L(\sigma_{96}) \approx 48.293 > 0$, $2{,}800$ modes).
+\item \emph{Switch, P2 normal-graph shadowing ($t_{96} \le t \le t_1$), and slab-180 hand-off.} After a certified chart switch at $\tau_a$ ($Y(\tau_a) \le 6.21\times 10^{-13} < \bar Y = 10^{-12}$), the rescaled solution shadows a polished piecewise-polynomial base across $181$ slabs ($\tau \in [0, 27.15]$, base $k$ up to $2.37\times 10^4$) with $26$ coercivity certificates ($\min c_I \ge 0.05284$), nonlinear closure ($\min \varrho_c \ge 0.04711$), and $\sup\abs{\tilde\kappa e} \le 1.7429\times 10^{-3}$ (\fn{C1_ke.json}). A 16-point/32-ball Krawczyk test across slab~180 certifies all hand-off bounds \fn{(H1)}--\fn{(H5)}, \fn{(H2f)}, and \fn{(GS)} uniformly (Table~\ref{tab:handoff}).
+\end{enumerate}
+
+\begin{table}[htbp]\centering\small
+\caption{Selected Step-4 hand-off bounds at $t_1$ (uniformly on slab~180, \fn{Cert4}).}\label{tab:handoff}
+\begin{tabular}{@{}llll@{}}\toprule
+Item & Threshold & Certified bound & Margin \\\midrule
+(H1) $\abs{\alpha(\tau_1)}$, $\sqrt{\Lam(\tau_1)}$ & $1.5\times 10^{-4}$, $5\times 10^{-8}$ & $1.1739\times 10^{-4} + 7.3\times 10^{-13}$, $2.29\times 10^{-8}$ & $\times 1.27$, $\times 2.18$ \\
+(H2) shells $[14,60]$ ($f-U_1$) & $(10^{-8}, 10^{-6}, 10^{-3})$ & $(3.658\times 10^{-10}, 1.777\times 10^{-9}, 1.665\times 10^{-6})$ & $\times 27.34, \times 562.8, \times 600.9$ \\
+(H2f) far datum $[60,700]$ & $(10^{-6}, 5\times 10^{-6}, 10^{-5})$ & $(3.137\times 10^{-7}, 1.004\times 10^{-6}, 2.436\times 10^{-6})$ & $\times 3.188, \times 4.983, \times 4.106$ \\
+(H3) windows, $K_4$ & $2\times 10^{-7}$; $10^{-5}$; $0.06$ & $\bar Y$-limit $1.575\times 10^{-11}$; $K_4 \le 5.60\times 10^{-3}$ & $\times 15.7$ in $\bar Y$; $\times 10.7$ \\
+(H5) cone/far Lemma~O & $M^2 = 0.0144, 0.0225$ & $1.2865\times 10^{-5}$ (cone); $1.444\times 10^{-3}$ (far $\ge 490$) & $\times 1119$; $\times 15.58$ \\
+(GS) tip chart $\abs{x}\le 60.25$ & $\sup\abs{ku}<\frac{1}{2}$, $\sup\abs{u'}<1$ & $\sup\abs{ku} \le 0.0065170$, $\sup\abs{u'} \le 0.054182$ & $\times 76.7$, $\times 18.4$ \\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texorpdfstring{Identification C-1 and automatic \fn{(H6)} (\fn{C1/*}, \fn{C1Main.lean})}{Identification C-1 and automatic (H6) (C1/*, C1Main.lean)}}\label{ss:c1}
+To eliminate all unverified parabolic-regularity and continuation citations from Step~4, Identification C-1 (\fn{C1_identification_v44.tex}) is formalized in Lean~4 (\fn{C1/Gamma0.lean}, \fn{C1/GaugePDE.lean}, \fn{C1/Uniqueness.lean}, \fn{HairclipGlue/C1Main.lean}):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt]
+\item \emph{Maximal symmetric flow from $\Gamma_0$.} Lifting $X^0(b_2^*, \cdot)$ to \fn{F0 : Circle -> Complex} via \fn{exists_isLagImmersion_of_periodic}, \fn{exists_maximal_from_gamma0} applies \fn{cdf_exists_maximalCDF} and \fn{cdf_symmetric} (\fn{CWFlow.Curve}) to obtain a unique maximal $C^\infty$ reflection-symmetric flow $\Phi$ on $[0, T_*)$ with blow-up criterion: if $T_* < \infty$, then $\sup_{t<T_*} \int_{\Phi(t)}\kappa^2\,ds = \infty$.
+\item \emph{Gauge PDE and unconditional uniqueness.} \fn{C1/GaugePDE.lean} derives \eqref{eq:P1} in the normalized-arclength gauge and proves \fn{antiZeroMean_eq_integral_of_even_zero_mean} for all continuous even periodic zero-mean functions (closing the degree-3 polynomial gap of earlier drafts). \fn{p1_uniqueness} (\fn{C1/Uniqueness.lean}) proves by periodic $L^2$-Gr\"onwall estimates on $\delta = u - \tilde u$ ($\frac{1}{2}\frac{d}{d\sigma}\norm{\delta}_{L^2}^2 \le -\frac{1}{2}\norm{\delta''}_{L^2}^2 + C(M)\norm{\delta}_{L^2}^2$, using periodic interpolation $\norm{\delta'}_{L^2}^2 \le \norm{\delta}_{L^2}\norm{\delta''}_{L^2}$) that any two $C^4$-slice solutions of \eqref{eq:P1} with identical initial data agree identically---without any isolating-box hypothesis.
+\item \emph{Continuation past $t_1$ and automatic \fn{(H6)}.} Because both the P1 Galerkin curve ($t \in [0, t_{96}]$) and the P2 normal-graph curve ($\sup\abs{\tilde\kappa e} \le 1.743\times 10^{-3} \implies a, J \ge \frac{1}{2}$, $t \in [t_{96}, t(27.15)]$) have uniformly bounded bending energy $\int \kappa^2 ds < \infty$, \fn{Tstar_gt_of_bendingEnergy_bdd} rules out finite-time blow-up prior to $t(27.15) \ge t_1$, so $T_* > t_1$. Consequently, \fn{H6_at_time_of_maximal} proves \fn{Step3.H6} at $t_1$ automatically, and \fn{shifted_maximalCDF} identifies the Step-3 maximal flow from $\gamma(t_1)$ with $t \mapsto \Phi(t_1 + t)$ on $[0, T_* - t_1)$.
+\end{enumerate}
+
+\subsection{\texorpdfstring{Endgame blow-up (\fn{M1Assemble.lean}, \fn{Curve/Endgame.lean})}{Endgame blow-up (M1Assemble.lean, Curve/Endgame.lean)}}\label{ss:endgame}
+Once \fn{Bootstrap} establishes $\mathrm{BS}(\tau')$ for all $\tau' < \tau_{\mathrm{mod}}$, global rescaled existence $\tau_{\max} = \infty$ follows by contradiction: if $\tau_{\max} < \infty$, then $\lambda(\tau) \ge \lambda_1 e^{-(\frac{1}{4}+\bar a)(\tau_{\max}-\tau_1)} > 0$ and $T_{\max} = \int_{\tau_1}^{\tau_{\max}} \lambda^4 d\tau < \infty$, while combining the $L^2_\rho$ tip bound on $x \le 16.25$ with the pointwise curvature bounds $\abs{\kappa_\Gamma} \le C/y$ ($y \ge 14$, $r < 379.5\lambda_1$) and $\abs{\kappa_{\mathrm{phys}}} \le 0.3/(50\lambda_1)$ on Lemma~O cylinders ($r \ge 251.44\lambda_1$) yields $\sup_{t < t_1 + T_{\max}} \int \kappa^2 ds < \infty$, contradicting the Lean blow-up criterion \fn{cdf_exists_maximal}. Thus $\tau_{\max} = \infty$, $\lambda(\tau) \to 0$, $T - t_1 = \int_{\tau_1}^\infty \lambda^4 d\tau \le \lambda_1^4/(1-4\bar a) \le 2.1\times 10^{-17}$, and $p(t) \to p_\star$.
+
+Finally, \fn{M1.trappedL_of_BS} and \fn{M1.endgame_of_BS} (\fn{M1Assemble.lean}) extract the tip-arc geometry from \fn{TipS} and \fn{(GS-2)} (\fn{M1Tip.lean}, \fn{Numerics.lean}): on $[a(t), b(t)]$, the rescaled arc has turning $\Theta \ge 2\cdot 3.4321 - 0.0819 \ge 6.782$, length $\ell \le 2\cdot 10.2491\cdot 1.00138 \le 20.53$, and radius $\le 13.2$. By Cauchy--Schwarz, this forces $\int_{a(t)}^{b(t)} \kappa^2 ds \ge 6.782^2/(20.53\,\lambda(t)) \ge 2.24/\lambda(t)$ and $\max \abs{\kappa} \ge 0.33\,(T-t)^{-1/4}$ (since $(0.33\cdot 20.53/6.782)^4(1 + 4\cdot 10^{-6}) \le 1$, verified by \fn{norm_num} in \fn{Numerics.rate_const}), while \fn{(P3')} and the uniform window bounds yield smooth convergence $\gamma(t) \to \gamma(T)$ away from $p_\star$.
+
+%======================================================================
+\section{Formal Verification Architecture \& Proof-to-Code Audit Table}\label{s:audit}
+%======================================================================
+
+\subsection{\texorpdfstring{Why the hybrid Lean 4 + \fn{Cert1}--\fn{Cert4} proof establishes the theorem}{Why the hybrid Lean 4 + Cert1-Cert4 proof establishes the theorem}}\label{ss:trust}
+The proof cleanly separates logical/analytic deduction from finite interval-arithmetic enclosures:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item \emph{Zero-gap deductive spine in Lean~4.} The top-level theorem \fn{CWFlow.Hairclip.hairclip_blowup} (\fn{lean/CWFlow/HairclipMain.lean}) stitches together the Curve PDE library, C-1 identification, Step-3 bootstrap, \fn{Flux2}, \fn{SA}, \fn{ModM}, \fn{Cells}, \fn{LemmaU}, \fn{Zone3}, \fn{H6/EndFace}, and \fn{M1Assemble} under the standard kernel axioms \fn{[propext, Classical.choice, Quot.sound]} alone, with zero \fn{sorry}, zero custom \fn{axiom}, and zero \fn{native_decide}. All structural implications---including gauge invariance, $L^2$-uniqueness, end-face separation, bootstrap first touch, and endgame blow-up---are kernel-checked.
+\item \emph{Explicit external trust boundary (\fn{Cert1}--\fn{Cert4}).} Numerical constants, CAPD ODE enclosures, $3\times 3$ and $8\times 8$ Gram matrices, pointwise coefficient tables, branch-and-bound cell evaluations, and Step-4 slab enclosures enter strictly through four explicit hypothesis records:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \fn{Cert1_ShrinkerS1}: an abstract \fn{Shrinker} $S_1$, \fn{SlowData5} $D$ with continuous $f_3$, \fn{TipEncl}, and \fn{Num.TipS}.
+\item \fn{Cert2_LinearCoercivity}: \fn{E02S.NumSpectral}, \fn{ModM.NumMod}, \fn{ModM.NumModE0}, and \fn{ModM.NumNl}.
+\item \fn{Cert3_PointwiseTables}: \fn{EIS.NumEIW}, \fn{EIS.NumEIT}, \fn{E02S.NumE0T}, \fn{E02S.NumE0N}, \fn{E02S.NumGard}, \fn{E02S.NumE02T}, \fn{ModM.NumModFF}, \fn{SA_level_statement}, \fn{SA_leaf_statement}, \fn{Flux2.Flux2Consts}, \fn{Flux2.Flux2Arith}, \fn{Flux2.NumFlux2}, and \fn{Cells.CellsCert totS A15.table}.
+\item \fn{Cert4_Step4Handoff}: hand-off time $0 < t_1 < T_*$, frame point $P_1$ with $\lambda_1 \le 6.75\times 10^{-5}$, and \fn{Step3.HandOff} at $(0, P_1)$.
+\end{itemize}
+\item \emph{Reproducible verification and polarity audit.} Every \fn{@cert}-tagged Lean constant is verified in exact rational arithmetic against SHA-256-pinned JSON/text outputs by \fn{numerics_table.py --strict --require-pin}, re-checked at the Lean \fn{Expr} AST level for inequality direction, negation, and downstream binder polarity, and backed by \fn{certificates/verify_all.py} (re-evaluating symbolic formulas through \fn{ArbPrinter} at 256-bit \fn{arb} precision and checking \fn{MANIFEST_addendum.json} + \fn{FINAL_manifest_v38/v39.json}). Thus, trusting Theorem~\ref{thm:main} reduces exclusively to trusting the Lean~4 kernel, \fn{python-flint}/\fn{arb}, and CAPD.
+\end{enumerate}
+
+\subsection{Proof-to-Code Audit Table}\label{ss:table}
+Table~\ref{tab:audit} maps every mathematical component of Theorem~\ref{thm:main} to its Lean~4 modules/theorems and external certificate scripts/artifacts.
+
+\begin{center}\footnotesize
+\begin{longtable}{@{}p{0.22\linewidth}p{0.40\linewidth}p{0.32\linewidth}@{}}
+\caption{Proof-to-Code Audit Table mapping Theorem~\ref{thm:main} to Lean~4 modules and external certificates.}\label{tab:audit}\\\toprule
+Mathematical stage & Lean~4 module \& key declarations & Certificate script / pinned artifact \\\midrule\endfirsthead
+\toprule
+Mathematical stage & Lean~4 module \& key declarations & Certificate script / pinned artifact \\\midrule\endhead
+\bottomrule
+\endfoot
+Top-level theorem & \fn{CWFlow/HairclipMain.lean}: \fn{hairclip_blowup}, \fn{Cert1_ShrinkerS1}, \fn{Cert2_LinearCoercivity}, \fn{Cert3_PointwiseTables}, \fn{Cert4_Step4Handoff} & \fn{certificates/verify_all.py}, \fn{arb_print.py}, \fn{MANIFEST_addendum.json}, \fn{numerics_table.py} \\
+\midrule
+Initial curve $\Gamma_0$ & \fn{Hairclip/C1/Gamma0Data.lean} ($3{,}761$ dyadic modes, \fn{L0_q}, \fn{b2_lo_q/hi_q}); \fn{Gamma0.lean} (\fn{exists_b2_closure_zero}, \fn{X0Curve_H6}) & \fn{cert4_step4/verify_gamma0_and_curvjets.py}, \fn{s1spec/step4/t2/gamma0_final.json} \\
+\midrule
+Curve PDE library & \fn{Curve/N1.lean} (\fn{cdf_exists}, \fn{cdf_unique}, \fn{cdf_symmetric}); \fn{Criterion.lean} (\fn{cdf_exists_maximal}); \fn{Periodic2Circle.lean}; \fn{MaxShift.lean} & Pure Lean (no numerical certificates) \\
+\midrule
+Identification C-1 & \fn{Hairclip/C1/GaugePDE.lean} (\fn{P1RHS}, \fn{antiZeroMean_eq_integral_of_even_zero_mean}); \fn{Uniqueness.lean} (\fn{p1_uniqueness}, \fn{Tstar_gt_of_bendingEnergy_bdd}); \fn{HairclipGlue/C1Main.lean} (\fn{exists_maximal_from_gamma0}, \fn{H6_at_time_of_maximal}, \fn{shifted_maximalCDF}) & \fn{s1spec/step4/p2/out_v38/iface/C1_ke.json}, \fn{s1spec/writeup/lemmaU/bulk/fix14_interface/C1_sym.py} \\
+\midrule
+Shrinker $S_1$ (\fn{Cert1}) & \fn{Hairclip/Shrinker.lean} (\fn{Shrinker}); \fn{M1Tip.lean} (\fn{TipS}); \fn{SAD1/TipCert.lean} (\fn{TipEncl}); \fn{Numerics.lean} (\fn{Tip}) & \fn{cert1_s1/verify_s1.py}, \fn{s1_tight/{bracket2.json,tail2.py,jhat8.json,psi3res3.json,prof/prof_tight.txt}} \\
+\midrule
+Linear coercivity (\fn{Cert2}, no Step 2) & \fn{E02S/Spectral.lean} (\fn{NumSpectral}); \fn{E02S/Gard.lean} (\fn{NumGard}); \fn{ModM/Statement.lean} (\fn{NumMod}); \fn{ModM/Const.lean} & \fn{cert2_coercivity/verify_coercivity.py}, \fn{certificate_step3_theta_T1.json}, \fn{garding_cert.json}, \fn{gram8_g1s4.json}, \fn{bloop.json} \\
+\midrule
+Tip $E_0$/$E_2$ \& \fn{ModM} & \fn{E02S/{Hyp,NumE0T,NlAsm2,All}.lean}; \fn{ModM/{E02Block2,E0Mod2,E2Mod,CoreBoxesClosed,ContSetComplete}.lean} & \fn{cert3_tables/verify_tables_and_fixes.py} (\fn{agC_arb256.json}), \fn{strip_cubic_v4c.json}, \fn{e0_A2_budget_v4c.json} \\
+\midrule
+Intermediate $E_I$ \& \fn{Flux2} & \fn{EIS/{EIStatement,KUDerive,NumW,NumT}.lean}; \fn{Flux2/{U1cKGuarded,Flux2}.lean} (\fn{flux2_I3p_holds}) & \fn{fix13_v37chain/flux/out/{flux2_cert.json,flux2_data.json}}, \fn{constants_v4.json} \\
+\midrule
+Shells S(A) \& chart & \fn{SA/{Consts,Statement}.lean}; \fn{SAD1/{CoreChartProof,PW0Final,PW1Final,PW2Final}.lean} & \fn{cert3_tables/verify_tables_and_fixes.py} (\fn{n1_chart}, \fn{d1_export}), \fn{A_interface.json} \\
+\midrule
+Verifier cells & \fn{Cells/{Defs,Statement,Table,TableCheck,TotS,TotSMono,BSBridge}.lean} & \fn{rate_table_fin13v4c_a0.00015.json}, \fn{rate_table_fin13v4c_a0.000125.json}, \fn{closure.py} \\
+\midrule
+Far field, Zone III, \& H6 & \fn{LemmaU/Closure.lean}; \fn{Zone3/Assemble.lean}; \fn{H6/EndFace.lean} (\fn{endFaces_disjoint_of_common_pt}, \fn{h6Closure_B4_drift}); \fn{LemmaO/*} & \fn{U_cert_v36_pass2.json}, \fn{zone3_interface.json}, \fn{GS_tau1.json}, \fn{GS_boot_v4c.json} \\
+\midrule
+Bootstrap \& Endgame & \fn{Bootstrap.lean} (\fn{bootstrap_closure}); \fn{M1Assemble.lean} (\fn{endgame_of_BS}); \fn{Curve/Endgame.lean}; \fn{HandOff.lean} & \fn{Numerics.lean} (\fn{rate_const}, \fn{time_const}, \fn{tip_energy_const}) \\
+\midrule
+Step-4 hand-off (\fn{Cert4}) & \fn{HandOff.lean}; \fn{Numerics.lean} (\fn{HandOffH1}, \fn{HandOffH2}, \fn{HandOffH2f}); \fn{HairclipGlue/{OfFlow,SymInst}.lean} & \fn{cert4_step4/verify_gamma0_and_curvjets.py}, \fn{FINAL_manifest_v38.json}, \fn{FINAL_manifest_v39.json} \\
+\end{longtable}
+\end{center}
+
+%======================================================================
+\begin{thebibliography}{99}
+%======================================================================
+
+\bibitem{AsaiGiga2014}
+T.~Asai and Y.~Giga, On self-similar solutions to the surface diffusion flow equations with contact angle boundary conditions, \emph{Interfaces Free Bound.} \textbf{16} (2014), no.~4, 539--573.
+
+\bibitem{BernoffBertozziWitelski1998}
+A.~J.~Bernoff, A.~L.~Bertozzi, and T.~P.~Witelski, Axisymmetric surface diffusion: dynamics and stability of self-similar pinchoff, \emph{J. Stat. Phys.} \textbf{93} (1998), 725--776.
+
+\bibitem{Blatt2010}
+S.~Blatt, Loss of convexity and embeddedness for geometric evolution equations of higher order, \emph{J. Evol. Equ.} \textbf{10} (2010), no.~1, 21--27.
+
+\bibitem{CAPD2021}
+T.~Kapela, M.~Mrozek, D.~Wilczak, and P.~Zgliczy\'nski, \textsc{CAPD::DynSys}: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems, \emph{Commun. Nonlinear Sci. Numer. Simul.} \textbf{101} (2021), Paper No.~105578.
+
+\bibitem{Chou2003}
+K.-S.~Chou, A blow-up criterion for the curve shortening flow by surface diffusion, \emph{Hokkaido Math. J.} \textbf{32} (2003), no.~1, 1--19.
+
+\bibitem{DziukKuwertSchatzle2002}
+G.~Dziuk, E.~Kuwert, and R.~Sch\"atzle, Evolution of elastic curves in $\R^n$: existence and computation, \emph{SIAM J. Math. Anal.} \textbf{33} (2002), no.~5, 1228--1245.
+
+\bibitem{EGMWW2015}
+M.~Edwards, A.~Gerhardt-Bourke, J.~McCoy, G.~Wheeler, and V.-M.~Wheeler, The shrinking figure eight and other solitons for the curve diffusion flow, \emph{J. Elasticity} \textbf{119} (2015), no.~1, 191--211.
+
+\bibitem{ElliottGarcke1997}
+C.~M.~Elliott and H.~Garcke, Existence results for diffusive surface motion laws, \emph{Adv. Math. Sci. Appl.} \textbf{7} (1997), no.~1.
+
+\bibitem{EscherIto2005}
+J.~Escher and K.~Ito, Some dynamic properties of volume preserving curvature driven flows, \emph{Math. Ann.} \textbf{333} (2005), no.~1, 213--230.
+
+\bibitem{EscherMayerSimonett1998}
+J.~Escher, U.~F.~Mayer, and G.~Simonett, The surface diffusion flow for immersed hypersurfaces, \emph{SIAM J. Math. Anal.} \textbf{29} (1998), no.~6, 1419--1433.
+
+\bibitem{GigaIto1998}
+Y.~Giga and K.~Ito, On pinching of curves moved by surface diffusion, \emph{Commun. Appl. Anal.} \textbf{2} (1998), no.~3.
+
+\bibitem{GigaIto1999}
+Y.~Giga and K.~Ito, Loss of convexity of simple closed curves moved by surface diffusion, in \emph{Topics in Nonlinear Analysis}, Progr. Nonlinear Differential Equations Appl., vol.~35, Birkh\"auser, Basel, 1999, 305--320.
+
+\bibitem{GomezSerrano2019}
+J.~G\'omez-Serrano, Computer-assisted proofs in PDE: a survey, \emph{SeMA J.} (2019), doi:10.1007/s40324-019-00186-x.
+
+\bibitem{Grayson1987}
+M.~A.~Grayson, The heat equation shrinks embedded plane curves to round points, \emph{J. Differential Geom.} \textbf{26} (1987), no.~2, 285--314.
+
+\bibitem{Johansson2017}
+F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017), no.~8, 1281--1292.
+
+\bibitem{Krawczyk1969}
+R.~Krawczyk, Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken, \emph{Computing} \textbf{4} (1969), 187--201.
+
+\bibitem{MayerSimonett2000}
+U.~F.~Mayer and G.~Simonett, Self-intersections for the surface diffusion and the volume-preserving mean curvature flow, \emph{Differential Integral Equations} \textbf{13} (2000), no.~7--9, 1189--1199.
+
+\bibitem{MiuraOkabe2021}
+T.~Miura and S.~Okabe, On the isoperimetric inequality and surface diffusion flow for multiply winding curves, \emph{Arch. Ration. Mech. Anal.} \textbf{239} (2021), no.~2, 1111--1129.
+
+\bibitem{Mullins1957}
+W.~W.~Mullins, Theory of thermal grooving, \emph{J. Appl. Phys.} \textbf{28} (1957), no.~3, 333--339.
+
+\bibitem{RybkaWheeler2024}
+P.~Rybka and G.~Wheeler, A classification of solitons for the surface diffusion flow of entire graphs, arXiv:2407.13250, 2024.
+
+\bibitem{Wheeler2012}
+G.~Wheeler, Surface diffusion flow near spheres, \emph{Calc. Var. Partial Differential Equations} \textbf{44} (2012), no.~1--2, 131--151.
+
+\bibitem{Wheeler2013}
+G.~Wheeler, On the curve diffusion flow of closed plane curves, \emph{Ann. Mat. Pura Appl. (4)} \textbf{192} (2013), 931--950.
+
+\bibitem{Wheeler2026}
+G.~Wheeler, Pinchoff by surface diffusion, arXiv:2608.21882v1, 2026.
+
+\bibitem{Zgliczynski2004}
+P.~Zgliczy\'nski, Rigorous numerics for dissipative partial differential equations II. Periodic orbit for the Kuramoto--Sivashinsky PDE---a computer-assisted proof, \emph{Found. Comput. Math.} \textbf{4} (2004), no.~2, 157--185.
+
+\end{thebibliography}
+
+\end{document}

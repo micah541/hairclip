@@ -1,7 +1,49 @@
-# Status for an outside reviewer: takeover work of Dec 8–9, 2026
+# Status for an outside reviewer (header refreshed Dec 17, 2026; §1–§7 are the Dec 8–9 snapshot)
+
+## Current status (Dec 17, 2026, HEAD `1089a00`)
+
+**Note, Dec 17, 2026:** the adversarial review `s1spec/writeup/lean_wp/TAKEOVER/R_MAIN/REVIEW_MAIN.md` (verdict SOUND WITH
+FIXES, no blocking Lean finding) found that the paper and this file claimed more than the Lean theorem states. Text fix
+round 1 is recorded in `s1spec/writeup/lean_wp/TAKEOVER/FIX_MAIN1/`.
+
+What `CWFlow.Hairclip.hairclip_blowup` (`lean/CWFlow/HairclipMain.lean`) proves:
+- **Statement.** Given the four hypothesis records `Cert1_ShrinkerS1`–`Cert4_Step4Handoff`
+  (`lean/CWFlow/Hairclip/Main/Statement.lean`):
+  - there is a closure root `b2` in the rational interval;
+  - the maximal symmetric curve diffusion flow `Φ` from `Γ0 = F0 b2` has finite maximal time `T`;
+  - there are `t₁ > 0`, `0 < λ₁ ≤ 6.75e-5` and `T − t₁ ≤ 2.1e-17`;
+  - the full `EndgameConclusion` holds (`Curve/Endgame.lean`:112). Its rate, tip-energy and single-point clauses hold on
+    `[t₁, T)` only.
+- **Constants.** `M1.hairclipConsts`: `ā = 1e-6`, `Θ = 6.782`, `ℓ = 20.53`, `ρtip = 13.2`.
+- **Axioms.** Only `[propext, Classical.choice, Quot.sound]`.
+- **Not in the Lean theorem** (certified computation or hand proof, listed in `paper/hairclip.tex`, Proposition
+  "Established outside the Lean theorem"):
+  - embeddedness of `Γ0`;
+  - uniqueness of `b2`;
+  - `t₁ ∈ [4.5978574775, 4.5978586144]`;
+  - `λ₁ ≥ 6.49e-5`;
+  - `ā ≤ 2.14039e-7`;
+  - the trapping numbers;
+  - smooth convergence away from `p⋆`;
+  - the self-intersection of `γ(t₁)`.
+- **Trust boundary.**
+  - `Cert4.handoff` is stated about the Lean flow. It therefore contains the hand-proved identification C-1 of the
+    step-4 validated solution with `Φ`, so it is not pure numerics.
+  - Some certificate fields are analysis, not numbers: `HJWCert` (radial/scaling/Sturm content),
+    `FluxShellNumW.W57`, `F3Reg`, and the 24 closed-form `[L]` fields of `NumUCanonOC`. They are hypotheses not yet
+    proved in Lean (punchlist P2.1, P2.2, P6.1).
+  - The existence of S1 satisfying `Cert1` is a hypothesis (`hairclip_blowup_exists`).
+- **Hygiene.** There is no `sorry`, `axiom`, `native_decide` or `maxHeartbeats`. There are two pre-existing
+  `set_option maxRecDepth 100000` options, in `LemmaU/ConvSweepData.lean` and `LemmaU/ConvSweepLink.lean`.
+- **Compile status.** The paper text was synced in FIX_MAIN1. Its LaTeX compile is pending: there is no LaTeX in WSL.
+
+The sections below (§1–§7) describe the Dec 8–9 state. Their "not proved" list is superseded by §8 and by the block above.
+For example, `HairclipMain` and Prop. U now exist.
+
+## Dec 8–9 snapshot (historical)
 
 Repo `main` at `2e66bc2`, plus about 36 untracked Lean files and directories (listed by `git status`) that are due to be
-committed next. This file covers only the Dec 8–9 work. Older entry documents (`STATUS.md` of Nov 30, `GAPS.md`,
+committed next. This section covers only the Dec 8–9 work. Older entry documents (`STATUS.md` of Nov 30, `GAPS.md`,
 `ROADMAP.md`, `CHECK_TRAJ_DEFECTS.md`) predate it. `HANDOFF_OPUS_FABLE.md` §4 "Step 3 / Cert3" is marked do-not-follow:
 it would assume the false `Flux2.NumFlux2` bounds, which would make the main theorem vacuous.
 
@@ -448,20 +490,22 @@ Almost all items below are not yet reviewed by an independent reader.
 
 ### `HairclipMain` (`M-H`) & Closeout Wave 1 (`P1.1`–`P1.3`, `P2.3`) update
 - **`CWFlow/Hairclip/Main/Statement.lean`** (light) + **`CWFlow/HairclipMain.lean`** (heavy):
-  - Deduplicated external trust boundary matching Theorem 1.1 (`paper/hairclip.tex`) 1-to-1:
+  - Deduplicated external trust boundary, four records. Correction (Dec 17, R_MAIN F-1/F-2): this was claimed to match
+    Theorem 1.1 of `paper/hairclip.tex` "1-to-1". It did not, because the paper's theorem stated more than Lean concludes.
+    The paper was restated in FIX_MAIN1 (LaTeX compile pending). The records are:
     - `Cert1_ShrinkerS1 S D Bf` (11 fields: `TipEncl`, `TipS`, `ArmEndS`, `ArmRampS`, `ArmCoreS`, `GS2Cells`, `GS2Sups`, `ChartNum`, `DProfFacts`, `DProfFactsC`, `F3Reg`)
     - `Cert2_LinearCoercivity S D` (5 fields: `NumSpectral`, `NumMod`, `NumModE0`, `NumNl0`, `HJWCert`)
     - `Cert3_PointwiseTables S D` (10 fields: `NumEIW`, `NumEIT`, `E02Num`, `NumModFF`, `ShellProfNum`, `FluxShellNumW`, `NumD1`, `NumD1L2`, `NumUCanonOC`, `CellsCert`)
-    - `Cert4_Step4Handoff S D` (`ClosureSigns` + `Step4HandOff` on maximal CDF flows from `F0 b2 hcl`; `(H6)` discharged automatically by `HairclipGlue.H6_at_time_of_maximal`).
+    - `Cert4_Step4Handoff S D` (`ClosureSigns` + `Step4HandOff` on maximal CDF flows from `F0 b2 hcl`; `(H6)` discharged automatically by `HairclipGlue.H6_at_time_of_maximal`). `Step4HandOff` is stated about the Lean flow. It thus also carries the hand-proved C-1 identification of the step-4 Galerkin/P2 solution with `Φ` (R_MAIN F-3).
   - `Main.certs_of_123` constructs `ModM.ModNum` and `ModM.ModHairNum2` inside Lean — discharging `ModM.ModArith` (`ModM.modArith_hair`) and the universal nonlinear pairing `ModM.NlPair` (`ModM.nlPair_of_modC3`) with **zero** `∀ w` PDE pairings and **zero** duplicate fields in `Cert1`–`Cert3`.
-  - **`CWFlow.Hairclip.hairclip_blowup`** and **`hairclip_blowup_exists`** built cleanly via `lake.exe build CWFlow.HairclipMain` (`11,139` jobs, `EXIT_CODE=0`, standard `[propext, Classical.choice, Quot.sound]` axioms, `0` forbidden tokens, `0` stale `.olean`s).
+  - **`CWFlow.Hairclip.hairclip_blowup`** and **`hairclip_blowup_exists`** built cleanly via `lake.exe build CWFlow.HairclipMain` (`11,139` jobs, `EXIT_CODE=0`, standard `[propext, Classical.choice, Quot.sound]` axioms, `0` forbidden tokens, `0` stale `.olean`s; note: the pre-existing `set_option maxRecDepth 100000` options in `LemmaU/ConvSweepData.lean` and `ConvSweepLink.lean` are not counted as forbidden, R_MAIN §4).
   - Constant-reachability audit (`P2.3`): across all `119,562` constants reachable from `CWFlow.Hairclip.hairclip_blowup`, `Flux2.NumFlux2`, `LemmaU.LemmaUHyp`, `LemmaU.LemmaWStep2Hyp`, `ray_to_cyl`, `zone3_assemble`, and `sorryAx` are all unreachable (`false`).
 - **Gate C & Phase 4 Verifiers 100% Green (`P1.3`):**
   - Added `s1spec/step4/p2/out_v40/FINAL_manifest_v40.json` to the repo, updated `certificates/MANIFEST_addendum.json` (`23` pinned files), and applied the 3-file `@cert` docstring migration (`TipRay/RampBoxDefs.lean`, `TipRay/ChartNum.lean`, `LemmaU/Spec.lean`).
   - `python certificates/verify_all.py` passes end-to-end (`126.7s`, `EXIT_CODE=0`), including `numerics_table.py --strict --require-pin`: **`1546 cert rows (1438 tags), 1546 OK, 0 FAIL, 0 UNREADABLE, 0 legacy, 0 file(s) not pinned`**.
 
 ### What remains (full closeout spec in `s1spec/writeup/lean_wp/TAKEOVER/PUNCHLIST_CLOSEOUT.md`)
-- **`P4.1`:** Independent second-model (Claude Code Opus) adversarial review of the final 13 Lean files (`Z3D/{Box..Core}.lean`, `Main/Statement.lean`, `CWFlow/HairclipMain.lean`).
+- **`P4.1`:** Independent second-model (Claude Code Opus) adversarial review of the final 13 Lean files (`Z3D/{Box..Core}.lean`, `Main/Statement.lean`, `CWFlow/HairclipMain.lean`). **Done Dec 17: `TAKEOVER/R_MAIN/REVIEW_MAIN.md` (SOUND WITH FIXES); text fixes in `TAKEOVER/FIX_MAIN1/`.**
 - **`P1.4`:** Filter `certificates/ast_polarity_audit.py` to evaluate polarity on the assumed external `Cert1`–`Cert4` `Prop` structures rather than internal proved monotonicity lemmas (`TotSMono`).
 - **`P2.1`:** Discharge the 24 closed-form route-`[L]` scalar fields of `LemmaU/PUQLinkC.lean` in Lean (`QLinkCC`).
 - **`P3.1`–`P3.5`:** Standalone `arb` verifiers for `Cells.totS` (`A15.table`), `gpu_gate_run1_cells.json`, `Γ₀` 701-arc embeddedness, and `out_v40` hand-off checks, wired into `certificates/verify_all.py`.
