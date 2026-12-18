@@ -12,16 +12,16 @@ noncomputable section
 
 namespace CWFlow.Hairclip.TipRay
 
-/-- @cert file=s1spec/step3nl_v4c/runs/P/rate_table_fin13v4c_a0.00015.json key=S_ramp_max_along_trajectory raw=0.0007475057733935293 lit=7.475057733935293e-4 dir=up kind=c
-@cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=c.ir_sset1_KR16 (feed at SA.peak, room 1.571e-4) -/
+/-- Verifier sup on `[16.249, 34.25]` (`rate_table_fin13v4c_a0.00015.json` `S_ramp_max_along_trajectory`; proved in Lean by `rampBox_of_Lam`, feed at `SA.peak`, room `1.571e-4`).
+@cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=c_feed.rows.ir.sset1_KR16.bound_upper raw=0.0007473883352329643 lit=7.475057733935293e-4 dir=up kind=c -/
 def wR0 : ℝ := 7.475057733935293e-4
 
-/-- @cert file=s1spec/step3nl_v4c/runs/P/rate_table_fin13v4c_a0.00015.json key=far_max.sI1 raw=0.001160564936278624 lit=0.001160564936278624 dir=up kind=c
-@cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=c.far_sI1 (feed at SA.peak, room 1.912e-4) -/
+/-- Verifier sup on `[16.249, 34.25]` (`rate_table_fin13v4c_a0.00015.json` `far_max.sI1`; proved in Lean by `rampBox_of_Lam`, feed at `SA.peak`, room `1.912e-4`).
+@cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=c_feed.rows.far.sI1.bound_upper raw=0.0011603430306328575 lit=0.001160564936278624 dir=up kind=c -/
 def wR1 : ℝ := 0.001160564936278624
 
-/-- @cert file=s1spec/step3nl_v4c/runs/P/rate_table_fin13v4c_a0.00015.json key=far_max.sI2 raw=0.015459208322197328 lit=0.015459208322197328 dir=up kind=c
-@cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=c.far_sI2_sliver (feed at SA.peak, room 1.583e-4) -/
+/-- Verifier sup on `[16.249, 34.25]` (`rate_table_fin13v4c_a0.00015.json` `far_max.sI2`; proved in Lean by `rampBox_of_Lam`, feed at `SA.peak`, room `1.583e-4`).
+@cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=c_feed.rows.far.sliver.bound_upper raw=0.015456761588375084 lit=0.015459208322197328 dir=up kind=c -/
 def wR2 : ℝ := 0.015459208322197328
 
 /-- The ramp box: `|w| ≤ wR0`, `|w′| ≤ wR1`, `|w″| ≤ wR2`. -/

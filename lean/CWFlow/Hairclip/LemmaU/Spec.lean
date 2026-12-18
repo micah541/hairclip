@@ -63,7 +63,7 @@ def rampN2 : ℕ → ℝ
 
 /-- Zone III `|z₁| ≤ b₁ + p U₁(379.5) ≤ Z1R` at `b₁ = 0.42016` (u_export; replaces the 0.50786 of the gate, which is below
 `b₁ + pU₁` already at `b₁ = 0.41974`).
-@cert file=s1spec/step3nl_v4c_uexport/out/u_export.json key=zone3_pad/Z1R lit=0.508289 dir=up kind=c (closed arithmetic: b1 + fields/pU1_3795) -/
+@cert file=s1spec/step3nl_v4c_uexport/out/u_export.json key=zone3_pad/Z1R raw=5.08289e-1 lit=0.508289 dir=up kind=c (closed arithmetic: b1 + fields/pU1_3795) -/
 def Z1R : ℝ := 0.508289
 
 /-- Field-route `Ĝ_jk` (closed arithmetic from the A-sup / Γ / κ fields and the exact tables; level 2 with the merged Young

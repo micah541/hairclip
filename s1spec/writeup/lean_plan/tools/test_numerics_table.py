@@ -249,5 +249,62 @@ class SignedDefLiterals(unittest.TestCase):
         self.assertEqual(r['status'], 'FAIL', r['msg'])
 
 
+class V40Reader(unittest.TestCase):
+    """v40 pin stage: reader fixes for the UNREADABLE rows of Dec 9 (ChartNum range keys + literal-table dicts, quoted `@cert`
+    in prose, two @cert tags in one docstring) and the --manifest option."""
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.old = n.ROOT
+        n.ROOT = self.tmp
+        L = {'A%d' % i: {'certified_upper': 1.5 + i, 'literal': str(1.6 + i)} for i in range(3)}
+        L['lo'] = {'certified_lower': 0.25}
+        L['both'] = {'certified_upper': 1.0, 'certified_lower': 0.5}
+        json.dump({'b': {'literals': L}, 'r': {'x': 0.75}}, open(os.path.join(self.tmp, 'c.json'), 'w'))
+
+    def tearDown(self):
+        n.ROOT = self.old
+        n._manifest_txt = None
+
+    def test_range_key_and_certified_upper(self):
+        r = chk('file=c.json key=b.literals.A0..A2 lit=1.6,2.6,3.6 dir=up kind=c', 'def F : Fin 3 → ℝ := ![1.6, 2.6, 3.6]')
+        self.assertEqual([x['status'] for x in r], ['OK'], r[0]['msg'])
+        r = chk('file=c.json key=b.literals.A0..A2 lit=1.6,2.4,3.6 dir=up kind=c', 'def F : Fin 3 → ℝ := ![1.6, 2.4, 3.6]')
+        self.assertEqual(r[0]['status'], 'FAIL')           # 2.4 < certified upper 2.5
+
+    def test_certified_bound_direction_must_agree(self):
+        r = chk('file=c.json key=b.literals.A1 lit=2.6 dir=down kind=c', 'def F : ℝ := 2.6')[0]
+        self.assertEqual(r['status'], 'FAIL', r['msg'])     # certified_upper used as a lower bound
+        r = chk('file=c.json key=b.literals.lo lit=0.2 dir=down kind=c', 'def F : ℝ := 0.2')[0]
+        self.assertEqual(r['status'], 'OK', r['msg'])
+        r = chk('file=c.json key=b.literals.both lit=2 dir=up kind=c', 'def F : ℝ := 2')[0]
+        self.assertEqual(r['status'], 'UNREADABLE', r['msg'])  # ambiguous: both ends given
+
+    def test_quoted_cert_in_prose_is_not_a_tag(self):
+        f = os.path.join(self.tmp, 'Q.lean')
+        open(f, 'w', encoding='utf-8').write('/-- a chosen definition; not an enclosure, so no `@cert` tag). -/\ndef B : ℝ := 1\n')
+        self.assertEqual(list(n.scan_lean(f)), [])
+
+    def test_two_tags_in_one_docstring(self):
+        f = os.path.join(self.tmp, 'T.lean')
+        open(f, 'w', encoding='utf-8').write('/-- @cert file=c.json key=r.x raw=0.75 lit=0.8 dir=up kind=c\n'
+                                             '@cert file=c.json key=b.literals.A0 lit=1.6 dir=up kind=c (feed, room 0.1) -/\ndef W : ℝ := 0.8\n')
+        tags = list(n.scan_lean(f))
+        self.assertEqual(len(tags), 2)
+        self.assertNotIn('@cert', tags[0][1])
+        r0 = n.check_tag_text(tags[0][1], tags[0][2])[0]
+        self.assertEqual((r0['status'], r0['key']), ('OK', 'r.x'), r0['msg'])
+
+    def test_extra_manifest_option(self):
+        import hashlib
+        h = hashlib.sha256(open(os.path.join(self.tmp, 'c.json'), 'rb').read()).hexdigest()
+        self.assertFalse(n.pinned(os.path.join(self.tmp, 'c.json'))[0])
+        mf = os.path.join(self.tmp, 'M.json'); json.dump({'stages': [{'outputs': [{'path': 'c.json', 'sha256': h}]}]}, open(mf, 'w'))
+        n.MANIFESTS.append(mf); n._manifest_txt = None
+        try:
+            self.assertTrue(n.pinned(os.path.join(self.tmp, 'c.json'))[0])
+        finally:
+            n.MANIFESTS.remove(mf)
+
+
 if __name__ == '__main__':
     unittest.main()

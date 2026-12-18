@@ -446,14 +446,23 @@ Almost all items below are not yet reviewed by an independent reader.
   - `Z3D/{LemmaR,Ramp}` (`U8`–`U9`): generalized `LemmaR.member_h4_cone` + 4th-order frame-change jets + moving-strip time-domain Minkowski giving `rampNorms_of_bs` (`LemmaU.rampNorms_input B σ`).
   - `Z3D/Core` (`U10`): `Z3D.zoneIIICore_of_bs`, `Z3D.zoneIIICore_bsCanon`, and **`Glue.endgame_handOff₈`** (`endgame_handOff₇` with `hZc` discharged — **zero open analysis premises remain**).
 
-### `HairclipMain` (`M-H`) update
+### `HairclipMain` (`M-H`) & Closeout Wave 1 (`P1.1`–`P1.3`, `P2.3`) update
 - **`CWFlow/Hairclip/Main/Statement.lean`** (light) + **`CWFlow/HairclipMain.lean`** (heavy):
-  - `Main.Certs S D Bf` (21 fixed-number certificate fields, zero trajectory/flow/analysis facts), `Main.ClosureSigns` (IVT signs on `C1.closureInt`), `Main.Step4HandOff` (`H6` discharged via `HairclipGlue.H6_at_time_of_maximal`), and `Main.endgame_of_certs`.
-  - **`CWFlow.Hairclip.hairclip_blowup`** and **`hairclip_blowup_exists`**: compose `C1.exists_b2_closure_zero` → `HairclipGlue.exists_maximal_from_gamma0` → `H6_at_time_of_maximal` → `Main.endgame_of_certs` (`Glue.endgame_handOff₈`) → `HairclipGlue.endgameConclusion_of_L`, yielding a closed initial curve `F0 b2 hcl`, maximal symmetric CDF flow `Φ`, and full `CWFlow.Curve.EndgameConclusion` with `T − t₁ ≤ 2.1e-17`.
-  - Built cleanly with `LEAN_NUM_THREADS=1`: `lake.exe build CWFlow.Hairclip.Main.Statement` (`4274` jobs, `EXIT_CODE=0`) and `lake.exe build CWFlow.HairclipMain` (`11139` jobs, `EXIT_CODE=0`, `161s`, 0 warnings on new modules, all 3 new axiom guards `[propext, Classical.choice, Quot.sound]`).
-  - Scripted audit (`TAKEOVER/R_Z3D/REVIEW_Z3D.md`, log `TAKEOVER/R_Z3D/hairclip_main_build.log`): `CONCL_EQ=True`, `PARAMS_EQ_MINUS_HZC=True` (`endgame_handOff₇` → `endgame_handOff₈`), `CERTS_COUNT=21`, across 12 files (`Z3D/{Arith..Core}`, `All13`, `Main/Statement`, `HairclipMain`) `forb=0`, `guards=46`, `non_std=0`, `stale=0`.
+  - Deduplicated external trust boundary matching Theorem 1.1 (`paper/hairclip.tex`) 1-to-1:
+    - `Cert1_ShrinkerS1 S D Bf` (11 fields: `TipEncl`, `TipS`, `ArmEndS`, `ArmRampS`, `ArmCoreS`, `GS2Cells`, `GS2Sups`, `ChartNum`, `DProfFacts`, `DProfFactsC`, `F3Reg`)
+    - `Cert2_LinearCoercivity S D` (5 fields: `NumSpectral`, `NumMod`, `NumModE0`, `NumNl0`, `HJWCert`)
+    - `Cert3_PointwiseTables S D` (10 fields: `NumEIW`, `NumEIT`, `E02Num`, `NumModFF`, `ShellProfNum`, `FluxShellNumW`, `NumD1`, `NumD1L2`, `NumUCanonOC`, `CellsCert`)
+    - `Cert4_Step4Handoff S D` (`ClosureSigns` + `Step4HandOff` on maximal CDF flows from `F0 b2 hcl`; `(H6)` discharged automatically by `HairclipGlue.H6_at_time_of_maximal`).
+  - `Main.certs_of_123` constructs `ModM.ModNum` and `ModM.ModHairNum2` inside Lean — discharging `ModM.ModArith` (`ModM.modArith_hair`) and the universal nonlinear pairing `ModM.NlPair` (`ModM.nlPair_of_modC3`) with **zero** `∀ w` PDE pairings and **zero** duplicate fields in `Cert1`–`Cert3`.
+  - **`CWFlow.Hairclip.hairclip_blowup`** and **`hairclip_blowup_exists`** built cleanly via `lake.exe build CWFlow.HairclipMain` (`11,139` jobs, `EXIT_CODE=0`, standard `[propext, Classical.choice, Quot.sound]` axioms, `0` forbidden tokens, `0` stale `.olean`s).
+  - Constant-reachability audit (`P2.3`): across all `119,562` constants reachable from `CWFlow.Hairclip.hairclip_blowup`, `Flux2.NumFlux2`, `LemmaU.LemmaUHyp`, `LemmaU.LemmaWStep2Hyp`, `ray_to_cyl`, `zone3_assemble`, and `sorryAx` are all unreachable (`false`).
+- **Gate C & Phase 4 Verifiers 100% Green (`P1.3`):**
+  - Added `s1spec/step4/p2/out_v40/FINAL_manifest_v40.json` to the repo, updated `certificates/MANIFEST_addendum.json` (`23` pinned files), and applied the 3-file `@cert` docstring migration (`TipRay/RampBoxDefs.lean`, `TipRay/ChartNum.lean`, `LemmaU/Spec.lean`).
+  - `python certificates/verify_all.py` passes end-to-end (`126.7s`, `EXIT_CODE=0`), including `numerics_table.py --strict --require-pin`: **`1546 cert rows (1438 tags), 1546 OK, 0 FAIL, 0 UNREADABLE, 0 legacy, 0 file(s) not pinned`**.
 
-### What remains
-- Independent adversarial second-model review of `Z3D/{Arith..Core}`, `Main/Statement.lean`, and `HairclipMain.lean` (`TAKEOVER/R_Z3D/REVIEW_Z3D.md` records the scripted audit so far).
-- The verifiers that have none: `ArmEnd`/`ArmRamp`/`ArmCore`, `GS2Cells`, `GS2Sups` `k` rows, independent `CellsCert` evaluator.
-- Pin stage (`FINAL_manifest` for all unpinned certified stages + `TipRay/RampBoxDefs.lean` `wR0..wR2` and `TipRay/ChartNum.lean` / `LemmaU/Spec.lean` `@cert` tag fixes in `LEAN_TAG_FIXES_v40.md`), hand link C-1 (outside the kernel), and the paper text round.
+### What remains (full closeout spec in `s1spec/writeup/lean_wp/TAKEOVER/PUNCHLIST_CLOSEOUT.md`)
+- **`P4.1`:** Independent second-model (Claude Code Opus) adversarial review of the final 13 Lean files (`Z3D/{Box..Core}.lean`, `Main/Statement.lean`, `CWFlow/HairclipMain.lean`).
+- **`P1.4`:** Filter `certificates/ast_polarity_audit.py` to evaluate polarity on the assumed external `Cert1`–`Cert4` `Prop` structures rather than internal proved monotonicity lemmas (`TotSMono`).
+- **`P2.1`:** Discharge the 24 closed-form route-`[L]` scalar fields of `LemmaU/PUQLinkC.lean` in Lean (`QLinkCC`).
+- **`P3.1`–`P3.5`:** Standalone `arb` verifiers for `Cells.totS` (`A15.table`), `gpu_gate_run1_cells.json`, `Γ₀` 701-arc embeddedness, and `out_v40` hand-off checks, wired into `certificates/verify_all.py`.
+- **`P5.1`–`P5.2`:** Sync `paper/hairclip.tex` to `Cert1`–`Cert4`, `Flux3`, `LemmaU/PU`, `Zone3V2`+`Z3D`, and `out_v40` (`check_paper_refs.py` + PDF build).

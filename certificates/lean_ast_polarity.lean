@@ -1,6 +1,5 @@
 import Lean
-import CWFlow.Hairclip.All6
-import CWFlow.Hairclip.C1.Gamma0
+import CWFlow.Hairclip.Main.Statement
 
 /-!
 # Lean 4 AST Polarity & Literal Extractor for `CWFlow.Hairclip`
@@ -358,28 +357,28 @@ partial def inferSign (e : Expr) (depth : Nat := 0) : MetaM Sign := do
          ["pExp", "alpha1", "cU", "ws19"].contains short then
         return .pos
       if fnName == ``Neg.neg && args.size >= 3 then
-        return (← inferSign args[2] (depth + 1)).negate
+        return (← inferSign args[2]! (depth + 1)).negate
       if fnName == ``Inv.inv && args.size >= 3 then
-        return ← inferSign args[2] (depth + 1)
+        return ← inferSign args[2]! (depth + 1)
       if fnName == ``HAdd.hAdd && args.size >= 6 then
-        let s1 ← inferSign args[4] (depth + 1)
-        let s2 ← inferSign args[5] (depth + 1)
+        let s1 ← inferSign args[4]! (depth + 1)
+        let s2 ← inferSign args[5]! (depth + 1)
         if s1 == .pos && s2.isNonneg then return .pos
         if s2 == .pos && s1.isNonneg then return .pos
         if s1.isNonneg && s2.isNonneg then return .nonneg
         if s1.isNonpos && s2.isNonpos then return .nonpos
         return .unknown
       if fnName == ``HSub.hSub && args.size >= 6 then
-        let s1 ← inferSign args[4] (depth + 1)
-        let s2 ← inferSign args[5] (depth + 1)
+        let s1 ← inferSign args[4]! (depth + 1)
+        let s2 ← inferSign args[5]! (depth + 1)
         if s1.isNonneg && s2.isNonpos then
           return if s1 == .pos || s2 == .neg then .pos else .nonneg
         if s1.isNonpos && s2.isNonneg then
           return if s1 == .neg || s2 == .pos then .neg else .nonpos
         return .unknown
       if fnName == ``HMul.hMul && args.size >= 6 then
-        let s1 ← inferSign args[4] (depth + 1)
-        let s2 ← inferSign args[5] (depth + 1)
+        let s1 ← inferSign args[4]! (depth + 1)
+        let s2 ← inferSign args[5]! (depth + 1)
         if s1 == .zero || s2 == .zero then return .zero
         if s1 == .pos && s2 == .pos then return .pos
         if s1 == .neg && s2 == .neg then return .pos
@@ -388,8 +387,8 @@ partial def inferSign (e : Expr) (depth : Nat := 0) : MetaM Sign := do
         if (s1.isNonneg && s2.isNonpos) || (s1.isNonpos && s2.isNonneg) then return .nonpos
         return .unknown
       if fnName == ``HDiv.hDiv && args.size >= 6 then
-        let s1 ← inferSign args[4] (depth + 1)
-        let s2 ← inferSign args[5] (depth + 1)
+        let s1 ← inferSign args[4]! (depth + 1)
+        let s2 ← inferSign args[5]! (depth + 1)
         if s1 == .zero then return .zero
         if s1 == .pos && s2 == .pos then return .pos
         if s1 == .neg && s2 == .neg then return .pos
@@ -397,13 +396,13 @@ partial def inferSign (e : Expr) (depth : Nat := 0) : MetaM Sign := do
         if s1.isNonpos && s2.isNonneg then return .nonpos
         return .unknown
       if fnName == ``HPow.hPow && args.size >= 6 then
-        if let some k := decodeNatLit? args[5] then
+        if let some k := decodeNatLit? args[5]! then
           if k == 0 then return .pos
           if k % 2 == 0 then
-            let s1 ← inferSign args[4] (depth + 1)
+            let s1 ← inferSign args[4]! (depth + 1)
             return if s1 == .pos || s1 == .neg then .pos else .nonneg
           else
-            return ← inferSign args[4] (depth + 1)
+            return ← inferSign args[4]! (depth + 1)
         return .unknown
       if fnName == ``Finset.sum && args.size >= 5 then
         -- Check summand body polarity/sign safely with `lambdaTelescope`
@@ -537,51 +536,51 @@ partial def walkExpr (e : Expr) (pol : Pol) (ctx : String) (depth : Nat := 0) : 
 
         -- 4. Logical connectives & relations
         if fnName == ``And && args.size >= 2 then
-          walkExpr args[0] pol (pushCtx ctx "andL") (depth + 1)
-          walkExpr args[1] pol (pushCtx ctx "andR") (depth + 1)
+          walkExpr args[0]! pol (pushCtx ctx "andL") (depth + 1)
+          walkExpr args[1]! pol (pushCtx ctx "andR") (depth + 1)
         else if fnName == ``Or && args.size >= 2 then
-          walkExpr args[0] pol (pushCtx ctx "orL") (depth + 1)
-          walkExpr args[1] pol (pushCtx ctx "orR") (depth + 1)
+          walkExpr args[0]! pol (pushCtx ctx "orL") (depth + 1)
+          walkExpr args[1]! pol (pushCtx ctx "orR") (depth + 1)
         else if fnName == ``Not && args.size >= 1 then
-          walkExpr args[0] pol.flip (pushCtx ctx "not") (depth + 1)
+          walkExpr args[0]! pol.flip (pushCtx ctx "not") (depth + 1)
         else if fnName == ``Iff && args.size >= 2 then
-          walkExpr args[0] .exact (pushCtx ctx "iffL") (depth + 1)
-          walkExpr args[1] .exact (pushCtx ctx "iffR") (depth + 1)
+          walkExpr args[0]! .exact (pushCtx ctx "iffL") (depth + 1)
+          walkExpr args[1]! .exact (pushCtx ctx "iffR") (depth + 1)
         else if fnName == ``Exists && args.size >= 2 then
-          walkExpr args[1] pol (pushCtx ctx "exists") (depth + 1)
+          walkExpr args[1]! pol (pushCtx ctx "exists") (depth + 1)
         else if fnName == ``Eq && args.size >= 3 then
-          walkExpr args[1] .exact (pushCtx ctx "eqL") (depth + 1)
-          walkExpr args[2] .exact (pushCtx ctx "eqR") (depth + 1)
+          walkExpr args[1]! .exact (pushCtx ctx "eqL") (depth + 1)
+          walkExpr args[2]! .exact (pushCtx ctx "eqR") (depth + 1)
         else if (fnName == ``LE.le || fnName == ``LT.lt) && args.size >= 4 then
-          walkExpr args[2] pol.flip (pushCtx ctx "leL") (depth + 1)
-          walkExpr args[3] pol (pushCtx ctx "leR") (depth + 1)
+          walkExpr args[2]! pol.flip (pushCtx ctx "leL") (depth + 1)
+          walkExpr args[3]! pol (pushCtx ctx "leR") (depth + 1)
         else if (fnName == ``GE.ge || fnName == ``GT.gt) && args.size >= 4 then
-          walkExpr args[2] pol (pushCtx ctx "geL") (depth + 1)
-          walkExpr args[3] pol.flip (pushCtx ctx "geR") (depth + 1)
+          walkExpr args[2]! pol (pushCtx ctx "geL") (depth + 1)
+          walkExpr args[3]! pol.flip (pushCtx ctx "geR") (depth + 1)
 
         -- 5. Algebraic / analytic operators
         else if fnName == ``Neg.neg && args.size >= 3 then
-          walkExpr args[2] pol.flip (pushCtx ctx "neg") (depth + 1)
+          walkExpr args[2]! pol.flip (pushCtx ctx "neg") (depth + 1)
         else if fnName == ``HAdd.hAdd && args.size >= 6 then
-          walkExpr args[4] pol (pushCtx ctx "addL") (depth + 1)
-          walkExpr args[5] pol (pushCtx ctx "addR") (depth + 1)
+          walkExpr args[4]! pol (pushCtx ctx "addL") (depth + 1)
+          walkExpr args[5]! pol (pushCtx ctx "addR") (depth + 1)
         else if fnName == ``HSub.hSub && args.size >= 6 then
-          walkExpr args[4] pol (pushCtx ctx "subL") (depth + 1)
-          walkExpr args[5] pol.flip (pushCtx ctx "subR") (depth + 1)
+          walkExpr args[4]! pol (pushCtx ctx "subL") (depth + 1)
+          walkExpr args[5]! pol.flip (pushCtx ctx "subR") (depth + 1)
         else if fnName == ``HMul.hMul && args.size >= 6 then
-          let sa ← inferSign args[4]
-          let sb ← inferSign args[5]
+          let sa ← inferSign args[4]!
+          let sb ← inferSign args[5]!
           let pA := if sb.isNonneg then pol else if sb.isNonpos then pol.flip else .exact
           let pB := if sa.isNonneg then pol else if sa.isNonpos then pol.flip else .exact
-          walkExpr args[4] pA (pushCtx ctx s!"mulL({reprStr sb})") (depth + 1)
-          walkExpr args[5] pB (pushCtx ctx s!"mulR({reprStr sa})") (depth + 1)
+          walkExpr args[4]! pA (pushCtx ctx s!"mulL({reprStr sb})") (depth + 1)
+          walkExpr args[5]! pB (pushCtx ctx s!"mulR({reprStr sa})") (depth + 1)
         else if fnName == ``Inv.inv && args.size >= 3 then
-          let sa ← inferSign args[2]
+          let sa ← inferSign args[2]!
           let pA := if sa == .pos || sa == .neg then pol.flip else .exact
-          walkExpr args[2] pA (pushCtx ctx s!"inv({reprStr sa})") (depth + 1)
+          walkExpr args[2]! pA (pushCtx ctx s!"inv({reprStr sa})") (depth + 1)
         else if fnName == ``HDiv.hDiv && args.size >= 6 then
-          let sa ← inferSign args[4]
-          let sb ← inferSign args[5]
+          let sa ← inferSign args[4]!
+          let sb ← inferSign args[5]!
           let pA := if sb.isNonneg then pol else if sb.isNonpos then pol.flip else .exact
           let pB :=
             if sb == .pos then
@@ -589,36 +588,36 @@ partial def walkExpr (e : Expr) (pol : Pol) (ctx : String) (depth : Nat := 0) : 
             else if sb == .neg then
               if sa.isNonneg then pol else if sa.isNonpos then pol.flip else .exact
             else .exact
-          walkExpr args[4] pA (pushCtx ctx s!"divL({reprStr sb})") (depth + 1)
-          walkExpr args[5] pB (pushCtx ctx s!"divR({reprStr sa}/{reprStr sb})") (depth + 1)
+          walkExpr args[4]! pA (pushCtx ctx s!"divL({reprStr sb})") (depth + 1)
+          walkExpr args[5]! pB (pushCtx ctx s!"divR({reprStr sa}/{reprStr sb})") (depth + 1)
         else if fnName == ``HPow.hPow && args.size >= 6 then
           let pA ←
-            match decodeNatLit? args[5] with
+            match decodeNatLit? args[5]! with
             | some k =>
               if k == 0 then pure .exact
               else if k % 2 == 1 then pure pol
               else
-                let sa ← inferSign args[4]
+                let sa ← inferSign args[4]!
                 if sa.isNonneg then pure pol
                 else if sa.isNonpos then pure pol.flip
                 else pure .exact
             | none => pure .exact
-          walkExpr args[4] pA (pushCtx ctx "powBase") (depth + 1)
-          walkExpr args[5] .exact (pushCtx ctx "powExp") (depth + 1)
+          walkExpr args[4]! pA (pushCtx ctx "powBase") (depth + 1)
+          walkExpr args[5]! .exact (pushCtx ctx "powExp") (depth + 1)
         else if fnName.toString == "Real.rpow" && args.size >= 2 then
-          let sa ← inferSign args[0]
-          let sb ← inferSign args[1]
+          let sa ← inferSign args[0]!
+          let sb ← inferSign args[1]!
           let pA := if sa.isNonneg && sb.isNonneg then pol else .exact
-          walkExpr args[0] pA (pushCtx ctx "rpowBase") (depth + 1)
-          walkExpr args[1] .exact (pushCtx ctx "rpowExp") (depth + 1)
+          walkExpr args[0]! pA (pushCtx ctx "rpowBase") (depth + 1)
+          walkExpr args[1]! .exact (pushCtx ctx "rpowExp") (depth + 1)
         else if fnName.toString == "Real.sqrt" && args.size >= 1 then
-          walkExpr args[0] pol (pushCtx ctx "sqrt") (depth + 1)
+          walkExpr args[0]! pol (pushCtx ctx "sqrt") (depth + 1)
         else if fnName.toString == "Real.exp" && args.size >= 1 then
-          walkExpr args[0] pol (pushCtx ctx "exp") (depth + 1)
+          walkExpr args[0]! pol (pushCtx ctx "exp") (depth + 1)
         else if fnName.toString == "Real.log" && args.size >= 1 then
-          let sa ← inferSign args[0]
+          let sa ← inferSign args[0]!
           let pA := if sa == .pos then pol else .exact
-          walkExpr args[0] pA (pushCtx ctx s!"log({reprStr sa})") (depth + 1)
+          walkExpr args[0]! pA (pushCtx ctx s!"log({reprStr sa})") (depth + 1)
         else if (fnName.toString == "Abs.abs" || fnName.toString == "abs") && args.size >= 1 then
           let arg := args[args.size - 1]!
           let sa ← inferSign arg
@@ -629,15 +628,15 @@ partial def walkExpr (e : Expr) (pol : Pol) (ctx : String) (depth : Nat := 0) : 
           walkExpr args[args.size - 2]! pol (pushCtx ctx "minmaxL") (depth + 1)
           walkExpr args[args.size - 1]! pol (pushCtx ctx "minmaxR") (depth + 1)
         else if fnName == ``ite && args.size >= 5 then
-          walkExpr args[1] .exact (pushCtx ctx "iteC") (depth + 1)
-          walkExpr args[3] pol (pushCtx ctx "iteT") (depth + 1)
-          walkExpr args[4] pol (pushCtx ctx "iteE") (depth + 1)
+          walkExpr args[1]! .exact (pushCtx ctx "iteC") (depth + 1)
+          walkExpr args[3]! pol (pushCtx ctx "iteT") (depth + 1)
+          walkExpr args[4]! pol (pushCtx ctx "iteE") (depth + 1)
         else if fnName.toString == "CWFlow.Hairclip.Step3.SA.damped" && args.size >= 4 then
           -- `damped γ 𝔰 τ₁ τ = ∫ e^{-γ(τ-σ)} 𝔰`: decreasing in γ when 𝔰 ≥ 0
-          walkExpr args[0] pol.flip (pushCtx ctx "damped_gamma") (depth + 1)
-          walkExpr args[1] pol (pushCtx ctx "damped_s") (depth + 1)
+          walkExpr args[0]! pol.flip (pushCtx ctx "damped_gamma") (depth + 1)
+          walkExpr args[1]! pol (pushCtx ctx "damped_s") (depth + 1)
         else if fnName == ``Finset.sum && args.size >= 5 then
-          walkExpr args[4] pol (pushCtx ctx "sum") (depth + 1)
+          walkExpr args[4]! pol (pushCtx ctx "sum") (depth + 1)
 
         -- 6. Unfold local `CWFlow.Hairclip.*` predicates / combinators / `Set.Icc` / `Mem`
         else if shouldUnfoldDuringWalk fnName then
@@ -819,80 +818,81 @@ def runAudit : MetaM String := do
   for n in names do
     let some cinfo := env.find? n | continue
     let s := n.toString
+    let (newProps, newDefs) ←
+      try
+        withCurrHeartbeats do
+          let mut pAcc : Array Json := #[]
+          let mut dAcc : Array Json := #[]
+          -- A. `structure ... : Prop`
+          if isStructure env n then
+            if ← returnsProp cinfo.type then
+              if let some sInfo := getStructureInfo? env n then
+                let numParams :=
+                  match cinfo with
+                  | .inductInfo ii => ii.numParams
+                  | _ => 0
+                for fName in sInfo.fieldNames do
+                  if (isSubobjectField? env n fName).isNone then
+                    if let some projName := getProjFnForField? env n fName then
+                      if let some projInfo := env.find? projName then
+                        let st ← forallBoundedTelescope projInfo.type (some (numParams + 1)) fun _ fieldProp => do
+                          let (_, st) ← (walkExpr fieldProp .pos "").run {}
+                          return st
+                        pAcc := pAcc.push <| Json.mkObj
+                          [ ("kind", toJson "struct_prop_field")
+                          , ("decl", toJson s!"{s}.{fName}")
+                          , ("struct", toJson s)
+                          , ("field", toJson fName.toString)
+                          , ("params", Json.arr #[])
+                          , ("lits", Json.arr (st.lits.map litToJson))
+                          , ("refs", Json.arr (st.refs.map refToJson))
+                          ]
+          else if !(env.getProjectionFnInfo? n).isSome then
+            match cinfo with
+            | .thmInfo t =>
+              let params ← outerParamHeads t.type
+              let (_, st) ← (walkExpr t.type .pos "").run {}
+              if !st.lits.isEmpty || !st.refs.isEmpty then
+                pAcc := pAcc.push <| Json.mkObj
+                  [ ("kind", toJson "theorem")
+                  , ("decl", toJson s)
+                  , ("params", Json.arr (params.toArray.map toJson))
+                  , ("lits", Json.arr (st.lits.map litToJson))
+                  , ("refs", Json.arr (st.refs.map refToJson))
+                  ]
 
-    -- A. `structure ... : Prop`
-    if isStructure env n then
-      if ← returnsProp cinfo.type then
-        if let some sInfo := getStructureInfo? env n then
-          let numParams :=
-            match env.find? sInfo.ctor with
-            | some (.ctorInfo ci) => ci.numParams
-            | _ => 0
-          for fName in sInfo.fieldNames do
-            if (isSubobjectField? env n fName).isNone then
-              if let some projName := getProjFnForField? env n fName then
-                if let some projInfo := env.find? projName then
-                  let st ← forallBoundedTelescope projInfo.type (some (numParams + 1)) fun _ fieldProp => do
-                    let (_, st) ← (walkExpr fieldProp .pos "").run {}
+            | .defnInfo d =>
+              if !(hasSubstr s "gamma0Modes") then
+                if ← returnsProp d.type then
+                  let params ← outerParamHeads d.type
+                  let st ← lambdaTelescope d.value fun _ body => do
+                    let (_, st) ← (walkExpr body .pos "").run {}
                     return st
-                  propsJson := propsJson.push <| Json.mkObj
-                    [ ("kind", toJson "struct_prop_field")
-                    , ("decl", toJson s!"{s}.{fName}")
-                    , ("struct", toJson s)
-                    , ("field", toJson fName.toString)
-                    , ("params", Json.arr #[])
-                    , ("lits", Json.arr (st.lits.map litToJson))
-                    , ("refs", Json.arr (st.refs.map refToJson))
-                    ]
-      continue
-
-    -- Skip projection functions (fields already walked under `isStructure` above)
-    if (env.getProjectionFnInfo? n).isSome then
-      continue
-
-    match cinfo with
-    | .thmInfo t =>
-      -- Skip generated auxiliary/lemma proofs in Gamma0Data etc. that are internal
-      let params ← outerParamHeads t.type
-      let (_, st) ← (walkExpr t.type .pos "").run {}
-      if !st.lits.isEmpty || !st.refs.isEmpty then
-        propsJson := propsJson.push <| Json.mkObj
-          [ ("kind", toJson "theorem")
-          , ("decl", toJson s)
-          , ("params", Json.arr (params.toArray.map toJson))
-          , ("lits", Json.arr (st.lits.map litToJson))
-          , ("refs", Json.arr (st.refs.map refToJson))
-          ]
-
-    | .defnInfo d =>
-      if hasSubstr s "gamma0Modes" then
-        continue
-      if ← returnsProp d.type then
-        let params ← outerParamHeads d.type
-        let st ← lambdaTelescope d.value fun _ body => do
-          let (_, st) ← (walkExpr body .pos "").run {}
-          return st
-        if !st.lits.isEmpty || !st.refs.isEmpty then
-          propsJson := propsJson.push <| Json.mkObj
-            [ ("kind", toJson "prop_def")
-            , ("decl", toJson s)
-            , ("params", Json.arr (params.toArray.map toJson))
-            , ("lits", Json.arr (st.lits.map litToJson))
-            , ("refs", Json.arr (st.refs.map refToJson))
-            ]
-      else
-        let ext ← extractIndexedOrScalar d.value ""
-        if !ext.entries.isEmpty || !ext.aliases.isEmpty then
-          let entJson := ext.entries.toArray.map fun (p, num, den) =>
-            Json.mkObj [("path", toJson p), ("num", toJson num), ("den", toJson den)]
-          let alJson := ext.aliases.toArray.map fun (p, tgt) =>
-            Json.mkObj [("path", toJson p), ("target", toJson tgt)]
-          defsJson := defsJson.push <| Json.mkObj
-            [ ("decl", toJson s)
-            , ("entries", Json.arr entJson)
-            , ("aliases", Json.arr alJson)
-            ]
-    | _ => pure ()
+                  if !st.lits.isEmpty || !st.refs.isEmpty then
+                    pAcc := pAcc.push <| Json.mkObj
+                      [ ("kind", toJson "prop_def")
+                      , ("decl", toJson s)
+                      , ("params", Json.arr (params.toArray.map toJson))
+                      , ("lits", Json.arr (st.lits.map litToJson))
+                      , ("refs", Json.arr (st.refs.map refToJson))
+                      ]
+                else
+                  let ext ← extractIndexedOrScalar d.value ""
+                  if !ext.entries.isEmpty || !ext.aliases.isEmpty then
+                    let entJson := ext.entries.toArray.map fun (p, num, den) =>
+                      Json.mkObj [("path", toJson p), ("num", toJson num), ("den", toJson den)]
+                    let alJson := ext.aliases.toArray.map fun (p, tgt) =>
+                      Json.mkObj [("path", toJson p), ("target", toJson tgt)]
+                    dAcc := dAcc.push <| Json.mkObj
+                      [ ("decl", toJson s)
+                      , ("entries", Json.arr entJson)
+                      , ("aliases", Json.arr alJson)
+                      ]
+            | _ => pure ()
+          return (pAcc, dAcc)
+      catch _ => pure (#[], #[])
+    propsJson := propsJson ++ newProps
+    defsJson := defsJson ++ newDefs
 
   let root := Json.mkObj
     [ ("lean_version", toJson Lean.versionString)

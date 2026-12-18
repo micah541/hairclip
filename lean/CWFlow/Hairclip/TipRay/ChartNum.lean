@@ -80,27 +80,27 @@ def ShellBox (w0 w1 w2 : ℝ) : Prop := |w0| ≤ 1 / 2 ∧ |w1| ≤ 0.0153 ∧ |
 /-! Shell literals: the smallest 6-significant-digit decimals `≥` the pinned `chart4_shell.json` enclosures
 (gate A0 §A.4; re-certified exactly in the addendum, `b_shell.literals`). -/
 
-/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Abar0..Abar4 lit=1.68492e-44,2.25973e-42,3.02299e-40,4.07569e-38,5.54553e-36 dir=up kind=c -/
+/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Abar0..Abar4 raw=(1.6849117486140952e-44, 2.2597214457346088e-42, 3.0229871578335256e-40, 4.0756862749800153e-38, 5.545524119225127e-36) lit=(1.68492e-44, 2.25973e-42, 3.02299e-40, 4.07569e-38, 5.54553e-36) dir=up kind=c -/
 def AshK : Fin 5 → ℝ := ![1.68492e-44, 2.25973e-42, 3.02299e-40, 4.07569e-38, 5.54553e-36]
-/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Bbar22 lit=3.54039e-40 dir=up kind=c -/
+/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Bbar22 raw=3.540388602950622e-40 lit=3.54039e-40 dir=up kind=c -/
 def Bsh22 : ℝ := 3.54039e-40
-/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Bbar32 lit=9.61483e-38 dir=up kind=c -/
+/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Bbar32 raw=9.614823705885754e-38 lit=9.61483e-38 dir=up kind=c -/
 def Bsh32 : ℝ := 9.61483e-38
-/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Bbar33 lit=2.58601e-38 dir=up kind=c -/
+/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Bbar33 raw=2.586006216799253e-38 lit=2.58601e-38 dir=up kind=c -/
 def Bsh33 : ℝ := 2.58601e-38
-/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Bbar42 lit=2.18232e-35 dir=up kind=c -/
+/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Bbar42 raw=2.1823187125247575e-35 lit=2.18232e-35 dir=up kind=c -/
 def Bsh42 : ℝ := 2.18232e-35
-/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Bbar43 lit=8.83222e-36 dir=up kind=c -/
+/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Bbar43 raw=8.832213968481104e-36 lit=8.83222e-36 dir=up kind=c -/
 def Bsh43 : ℝ := 8.83222e-36
-/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Bbar44 lit=1.77122e-36 dir=up kind=c -/
+/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.Bbar44 raw=1.7712175377261657e-36 lit=1.77122e-36 dir=up kind=c -/
 def Bsh44 : ℝ := 1.77122e-36
-/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.B422 lit=1.39685e-36 dir=up kind=c -/
+/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.B422 raw=1.3968402262540758e-36 lit=1.39685e-36 dir=up kind=c -/
 def Bsh422 : ℝ := 1.39685e-36
-/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.e lit=1.60368e-44 dir=up kind=c -/
+/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.e raw=1.6036743440259826e-44 lit=1.60368e-44 dir=up kind=c -/
 def eSh : ℝ := 1.60368e-44
-/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.eps_c lit=3.91979e-44 dir=up kind=c -/
+/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.eps_c raw=3.919780809153877e-44 lit=3.91979e-44 dir=up kind=c -/
 def epsSh : ℝ := 3.91979e-44
-/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.rho_meas lit=2.22045e-16 dir=up kind=c -/
+/-- @cert file=s1spec/step3nl_v4c_chart_addendum/out/chart_addendum.json key=b_shell.literals.rho_meas raw=2.220446049250314e-16 lit=2.22045e-16 dir=up kind=c -/
 def rhoSh : ℝ := 2.22045e-16
 
 /-- **The fixed-number premise of the chart block** (true reading `cs = −σ_tip`). A statement about `S` and `D` only.

@@ -21,7 +21,8 @@ well as possible (the literal is then inferred from the declaration); each is re
 the exact replacement text.
 
 Comparisons are exact (Fraction).  Exit status: 1 on any FAIL or UNREADABLE row, else 0 (--strict: also on
-legacy rows; --require-pin: also on certificate files whose sha256 is not pinned in FINAL_manifest_v38/v33/v32).
+legacy rows; --require-pin: also on certificate files whose sha256 is not pinned in FINAL_manifest_v40/v39/v38/v33/v32 or a
+--manifest PATH given on the command line).
 Modes: default table; --markdown OUT.md  (field <-> certificate table for the paper); --migrate OUT.txt
 (list of replacements); --selftest.
 """
@@ -31,6 +32,7 @@ from fractions import Fraction
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
 LEAN_DIR = os.path.join(ROOT, 'lean', 'CWFlow', 'Hairclip')
 MANIFESTS = [os.path.join(ROOT, 'certificates/MANIFEST_addendum.json'),
+             's1spec/step4/p2/out_v40/FINAL_manifest_v40.json',
              's1spec/step4/p2/out_v39/FINAL_manifest_v39.json',
              's1spec/step4/p2/out_v38/FINAL_manifest_v38.json',
              's1spec/step4/p2/out_v33/FINAL_manifest_v33.json',
@@ -196,6 +198,13 @@ def as_numbers(v):
             x = ExactFr(v['raw'].text)
             x.cdir = v.get('dir')
             return [x]
+        # v40: literal-table entries {'certified_upper': <double>, 'literal': ..} (chart_addendum b_shell.literals) or
+        # {'certified_lower': ..}: the certified one-sided bound; the tag's dir must agree (checked as for constants_v4 'dir').
+        cu, cl = isinstance(v.get('certified_upper'), Fr), isinstance(v.get('certified_lower'), Fr)
+        if cu != cl:
+            x = ExactFr(v['certified_upper' if cu else 'certified_lower'].text)
+            x.cdir = 'up' if cu else 'down'
+            return [x]
         raise ValueError('not numeric')
     if isinstance(v, (list, tuple)) and len(v) == 1 and isinstance(v[0], list):
         return as_numbers(v[0])
@@ -257,6 +266,9 @@ def read_raw(path, key):
         return [_mk(-max(vals)) if post.startswith('-') else _mk(max(vals))]
     if isinstance(obj, dict) and 'constants' in obj and not path_has(obj, re.sub(r'[./]?\{[^}]*\}$', '', key)):
         key = 'constants.' + key
+    mr = re.match(r'^(.*?)[./]([A-Za-z_]\w*?)(\d+)\.\.\2(\d+)$', key)
+    if mr and int(mr.group(3)) <= int(mr.group(4)):  # v40: range 'name0..name4' as last component = tuple {name0,...,name4}
+        key = '%s.{%s}' % (mr.group(1), ','.join('%s%d' % (mr.group(2), i) for i in range(int(mr.group(3)), int(mr.group(4)) + 1)))
     m = re.match(r'^(.*?)[./]?\{([^}]*)\}$', key)
     if m:  # tuple of keys
         base = resolve(obj, m.group(1))
@@ -355,7 +367,10 @@ def scan_lean(path):
         end = txt.find('-/', m.end())
         if end < 0:
             continue
-        body = txt[m.end():end]
+        if txt[m.end():m.end() + 1] == '`' and txt[m.start() - 1:m.start()] == '`':
+            continue  # v40: the word `@cert` quoted in prose (e.g. "no `@cert` tag"), not a tag
+        nxt = re.compile(r'@cert\b').search(txt, m.end(), end)
+        body = txt[m.end():nxt.start() if nxt else end]  # v40: a second @cert in the same docstring starts its own tag
         if '`@cert' in txt[max(0, m.start() - 2):m.start() + 1] and body.rstrip().endswith('`'):
             body = body.rstrip()[:-1]
         lineno = txt.count('\n', 0, m.start()) + 1
@@ -681,7 +696,12 @@ def main(argv=None):
     ap.add_argument('--strict', action='store_true')
     ap.add_argument('--require-pin', action='store_true')
     ap.add_argument('--selftest', action='store_true')
+    ap.add_argument('--manifest', action='append', default=[],
+                    help='v40: extra manifest file(s) (absolute path, or relative to the root) consulted by --require-pin')
     a = ap.parse_args(argv)
+    for mf in a.manifest:
+        MANIFESTS.append(os.path.abspath(mf))
+        _manifest_txt = None
     if a.root:
         ROOT = os.path.abspath(a.root)
         _manifest_txt = None

@@ -911,13 +911,13 @@ def run_selftest() -> dict[str, Any]:
         f"{neg_res['passed']}/{neg_res['total']} passed (5 documented -c2[0]/neg rows present={expected_5.issubset(neg_files)})",
     ))
 
-    # 4. Tag-to-decl mapper covers all 1,057 rows across 18 files cleanly
+    # 4. Tag-to-decl mapper covers all >= 1,546 rows across >= 39 files cleanly
     mapped = map_cert_tags_to_lean_decls()
     distinct_files = {m["rel_file"] for m in mapped}
     unknown_kinds = [m for m in mapped if m["target_kind"] == "unknown"]
     checks.append((
         "tag_mapper_covers_all_rows",
-        len(mapped) == 1057 and len(distinct_files) == 18 and len(unknown_kinds) == 0,
+        len(mapped) >= 1546 and len(distinct_files) >= 39 and len(unknown_kinds) == 0,
         f"rows={len(mapped)}, files={len(distinct_files)}, unknown={len(unknown_kinds)}",
     ))
 
