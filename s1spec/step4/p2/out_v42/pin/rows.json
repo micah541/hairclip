@@ -1,0 +1,305 @@
+[
+ {
+  "stage": "v41#1 h2f: base sums on [60, 700], 32 t_c balls (h2f_balls.py -> h2f_win.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2f_balls.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "001.log",
+  "loads_store": 32,
+  "last": "G_60_700 (base, max over 32 balls): ['3.1262e-07', '1.0031e-06', '2.4302e-06', '3.9430e-06']",
+  "seconds": 257.3,
+  "maxrss_kB": 158356
+ },
+ {
+  "stage": "v41#3 h2f: (H2f) for the true curve at Ybar = 1e-12 (h2f_camp.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2f_camp.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "002.log",
+  "loads_store": 0,
+  "last": "(H2f) G_2: base 2.4302e-06, with error 2.4350e-06 vs 1e-05: margin x4.107 (Ybar limit 1.168e-09)",
+  "seconds": 0.1,
+  "maxrss_kB": 196
+ },
+ {
+  "stage": "v41#7 fixed-L cone: Lemma O H1 graph (t9_lemmaO_v33.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "v33/t9_lemmaO_v33.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "LO_NS": "48"
+  },
+  "rc": 0,
+  "log": "003.log",
+  "loads_store": 2,
+  "last": "{\"item\": \"Lemma O H1 (graph, arc by arc), fixed-L cone cylinders\", \"label\": \"certified\", \"H1_all\": true, \"cylinders\": 8, \"sup_h0_max\": 0.2162153700480802, \"H_max\": 0.2184853700480802, \"C0_sqrt_t1\": 0.00227, \"H8_min_dist_informational\": 0.7223079166137171, \"fails\": [], \"args\": {\"jets\": \"/home/claude/",
+  "seconds": 21.8,
+  "maxrss_kB": 141260
+ },
+ {
+  "stage": "v41#12 M9: arb window/shell/(H2f) base sums, 32 t_c balls x 2 ball sets (m9_balls.py -> win_arb.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "m9_balls.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "004.log",
+  "loads_store": 64,
+  "last": "max rel vs float: windows 1.77e-06 shells 6.12e-05 G 2.28e-06; rel_hh 1.54e-03",
+  "seconds": 617.2,
+  "maxrss_kB": 157680
+ },
+ {
+  "stage": "v41#13 M9: (H3) windows and v3.2 (H2) shells on the arb bases (h3_arb.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h3_arb.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "005.log",
+  "loads_store": 0,
+  "last": "binding Ybar limit: arb 1.575679e-11, float 1.575680e-11; fidelity vs pinned camp lim: max rel 2.22e-16",
+  "seconds": 0.2,
+  "maxrss_kB": 23964
+ },
+ {
+  "stage": "v41#14 M9: tightened (H2) shells on the arb bases (h2t_v33_arb.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2t_v33_arb.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "006.log",
+  "loads_store": 0,
+  "last": "(H2) tightened E_2: base 2.936e-10, with error 1.559e-06 vs 1e-03: x641.5",
+  "seconds": 0.1,
+  "maxrss_kB": 18412
+ },
+ {
+  "stage": "v41#15 M9: tightened (H2) for f - U_1 on the arb bases (h2u_v33_arb.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2u_v33_arb.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "007.log",
+  "loads_store": 0,
+  "last": "(H2) for f - U_1, E_2: w' 1.5588e-06 + d 1.7191e-09 -> 1.6640e-06 vs 1e-03: x600.96",
+  "seconds": 0.2,
+  "maxrss_kB": 24276
+ },
+ {
+  "stage": "v41#16 M9: (H2f) on the arb bases (h2f_camp_arb.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2f_camp_arb.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "008.log",
+  "loads_store": 0,
+  "last": "(H2f) G_2: base 2.4302e-06, with error 2.4350e-06 vs 1e-05: margin x4.107 (Ybar limit 1.168e-09)",
+  "seconds": 0.1,
+  "maxrss_kB": 19200
+ },
+ {
+  "stage": "v41#17 M9: Lemma O H1 with the certified centre map (t9_lemmaO_v33_arb.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "v33/t9_lemmaO_v33_arb.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "LO_NS": "48"
+  },
+  "rc": 0,
+  "log": "009.log",
+  "loads_store": 2,
+  "last": "[{\"row\": [300, 310], \"typed_arc\": [302.0, 312.6], \"radius_cells\": 28, \"centre_cells\": 28, \"radius_cells_x_hull_envelope\": [290.62319419773866, 325.37048509680994], \"radius_cells_subset_of_centre_cells\": true, \"radius_window\": [299.99836753507265, 309.9985876730726]}, {\"row\": [310, 320], \"typed_arc\":",
+  "seconds": 29.1,
+  "maxrss_kB": 142132
+ },
+ {
+  "stage": "v41#23 (GS) at tau_1: tip arc a normal graph over S1 on |x| <= 60.25 (GS_tau1_v38.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "GS_tau1_v38.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v38",
+  "env": {},
+  "rc": 0,
+  "log": "010.log",
+  "loads_store": 16,
+  "last": "cpu_s 59.0",
+  "seconds": 59.7,
+  "maxrss_kB": 169100
+ },
+ {
+  "stage": "v41#27 interface/proof certificates: reruns vs references (iface_compare_v38.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "iface_compare_v38.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v38",
+  "env": {},
+  "rc": 1,
+  "log": "011.log",
+  "loads_store": 0,
+  "last": "AssertionError: [{'check': 'GS_tau1: rerun equals the primary reference fix15_review/c/GS_tau1.json apart from args', 'ok': False, 'detail': None}]",
+  "seconds": 0.9,
+  "maxrss_kB": 40900
+ },
+ {
+  "stage": "audit_h4 (h4_true.py; manifest hashes updated in the overlay)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h4_true.py"
+  ],
+  "cwd": "/home/claude/s1spec/writeup/lean_wp/AUDIT_H4",
+  "env": null,
+  "rc": 0,
+  "log": "012.log",
+  "loads_store": 0,
+  "last": "}",
+  "seconds": 0.2,
+  "maxrss_kB": 41128
+ },
+ {
+  "stage": "v41#39 hfar_assert: hand-off hypothesis hfar (REVIEW_ZS G-1): B.\u03d1\u2081 700 \u2208 farCentres B.\u03d1\u2081 B.\u03b8end; the true ray-700 point has base arclength < 730 (windows chain, AUDIT_H4) < ell_lo = 356244.78 (theta_end), far H4 rows contiguous 471..369991 (exact)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "tools/hfar_assert.py",
+   "/home/claude/s1spec/step4/p2/out_v40/hfar_assert.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v40",
+  "env": {},
+  "rc": 0,
+  "log": "013.log",
+  "loads_store": 0,
+  "last": "}",
+  "seconds": 0.2,
+  "maxrss_kB": 22468
+ },
+ {
+  "stage": "GZ_H6 (gz_h6.py; manifest hash updated in the overlay)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "gz_h6.py",
+   "out"
+  ],
+  "cwd": "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/GZ_H6",
+  "env": null,
+  "rc": 0,
+  "log": "014.log",
+  "loads_store": 0,
+  "last": "checks: 78 all ok",
+  "seconds": 7.1,
+  "maxrss_kB": 39248
+ },
+ {
+  "stage": "C1_AUDIT se_switch.py",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "se_switch.py",
+   "/home/claude/s1spec/step4/p2/v42/c1/se_switch.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v42/c1",
+  "env": null,
+  "rc": 0,
+  "log": "015.log",
+  "loads_store": 0,
+  "last": "{\"a1\": 5.258094093273562e-18, \"a2\": 1.2475961594867386e-15, \"ell\": [444.13599346452816, 461.4013636844743], \"sup_Dtheta\": 6.757919249429119e-15, \"sup_dk\": [7.126414066426527e-16, 6.578639435773728e-17, 5.46783351240122e-18], \"sqrtF_switch\": [6.118423910303156e-12, 1.564387708650631e-11, 6.8659094922",
+  "seconds": 0.1,
+  "maxrss_kB": 27336
+ },
+ {
+  "stage": "C1_AUDIT cone_ray.py",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "cone_ray.py",
+   "/home/claude/s1spec/step4/p2/v42/c1/cone_ray.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v42/c1",
+  "env": null,
+  "rc": 0,
+  "log": "016.log",
+  "loads_store": 2,
+  "last": "[([300, 310], 28, 28, 0), ([310, 320], 24, 25, 0), ([320, 330], 23, 24, 0), ([330, 340], 24, 24, 0), ([340, 350], 24, 24, 0), ([350, 360], 25, 26, 0), ([360, 370], 27, 27, 0), ([370, 380], 27, 28, 0)]",
+  "seconds": 33.6,
+  "maxrss_kB": 136888
+ },
+ {
+  "stage": "step3nl_v4c_premises step4_clock.py",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "step4_clock.py"
+  ],
+  "cwd": "/home/claude/s1spec/step3nl_v4c_premises",
+  "env": null,
+  "rc": 0,
+  "log": "017.log",
+  "loads_store": 0,
+  "last": "step4_clock.json ALL OK 3f1940f03eb636e8",
+  "seconds": 0.1,
+  "maxrss_kB": 29904
+ }
+]

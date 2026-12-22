@@ -1,0 +1,16 @@
+
+\begin{lemma}[change of base \tC]\label{lem:basechange}
+\fn{switch.py} evaluates the modulated error against the stored base, whereas Theorem~P2 is posed over the (SE)-corrected base. The two curves differ by the bump of \S\ref{ss:res}, supported in $x\in[0.6\lt,0.8\lt]$, and, for $x\ge0.6\lt$, by its integrals. With the corrected base Lemma~\ref{lem:switch} still holds, with
+\[
+Y(\tau_a)\le6.21\cdot10^{-13},\qquad F_j(\tau_a)\le(3.75\cdot10^{-23},\ 2.47\cdot10^{-22},\ 4.76\cdot10^{-19},\ 3.20\cdot10^{-15}).
+\]
+All values are below the inputs $6.21\cdot10^{-13}$ and $(4\cdot10^{-23},3\cdot10^{-22},5\cdot10^{-19},3.4\cdot10^{-15})$ of the later stages.
+\end{lemma}
+\begin{proof}
+Let $G_s$, $s\in[0,1]$, be the curve with the same tip frame and curvature $\kt+s\,\delta\kappa$, and let $e_s$ be the normal graph of the fixed true curve over $G_s$. Put $d\theta=\int_0^x\delta\kappa$ and $D=\partial_sG_s=D_TT_s+D_\nu\nu_s$. Then
+\[
+\partial_se_s=-D_\nu+\frac{e_s'(D_T-e_s\,d\theta)}{1-\kappa_se_s},\qquad D_T'=\kappa_sD_\nu,\quad D_\nu'=d\theta-\kappa_sD_T
+\]
+(checked symbolically, \fn{checks/sym44.py}). On $x<0.6\lt$ both $D$ and $d\theta$ vanish and $e_s$ does not change, so the constraints, $(\lambda_0,c_0,\tau_0)$ and the tip part of $Y$ do not change either. On $x\ge0.6\lt$, differentiate the formula up to three times. The term with $e_s^{(j+1)}$ is a transport term and is removed by following its characteristics, which stay in $x\ge0.6\lt$. What is left is a linear differential inequality for the suprema of $e_s^{(j)}-e_0^{(j)}$, $j\le4$, closed by a first-exit argument with bars twice the size of the linear prediction. The certified increments of $\sqrt{F_j}$ are at most $(3.76\cdot10^{-15},\,5.19\cdot10^{-14},\,2.64\cdot10^{-12},\,1.24\cdot10^{-10})$. The new parts of $V_0,V_2$ on $x\ge0.6\lt$ enter $Y$, together with the correction of the weight stated next. (\fn{checks/base_change.py} $\to$ \fn{checks/base_change.json}, in \fn{arb}. The ratio to the linear prediction is at most $1.48$; the audit had used the unproved factor $2$, F-2 of \fn{C1_AUDIT.md}.)
+\end{proof}
+\noindent\emph{Weight in the switch (review M-1).} \fn{switch.py} used $(1+x^2)^{-2}$ in $V_0,V_2$ on the whole arm, not the larger flattened weight \eqref{eq:Winf}. The difference lies in $x\ge\lt/2$ and raises $Y(\tau_a)$ by the relative amount $7.1\cdot10^{-9}$ only: $Y(\tau_a)\le6.2032\cdot10^{-13}$ with \eqref{eq:Winf} \tC\ (\fn{p2/out_v42/switch_flat.json}). The bound of Lemma~\ref{lem:basechange} includes it.

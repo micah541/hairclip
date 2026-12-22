@@ -1,0 +1,20 @@
+# LOG v42 (resumable)
+- mk_knots.py: knots = t7/fixed_coarse.json xtip (original machine record) = R_P2V43 fit, bit for bit; one cfg for all 181 slabs + phi_store. out_v42/tip_knots.json, v42/rep_knots.py.
+- ns42.py = private overlay + bind of rep_knots.py; run_bg.sh NAME driver args. Control slab 40: without knots t6c differs (R1 2.6e-14 vs 3.6e-17), with knots bit-identical to the pin.
+- RUNNING: t6c_rerun kn 1 2-180 (~66 min; restartable, same command); then cmp_t6c.py kn.
+- M-1 done [cert]: switch_flat.py -> out_v42/switch_flat.json: Y with the flattened weight <= 6.203109228046535e-13 (pinned 6.203109184384474e-13; rel +7.04e-9), room x1.00111 to 6.21e-13.
+- t6c rerun all slabs running: `./run_bg.sh t6c_kn t6c_rerun.py kn 1 2-180` (restartable; pid/rc in logs/)
+- rerun42.py written: phases cloud, h1, pin, v43, final AMP TAG (dry lists the stages)
+- queue42.sh PID in logs/queue.pid: after t6c -> cloud, pin, v43, final, v43b, finalb, h1 (logs/q_*.log/.rc, logs/queue.done). Then compare42.py per tag, copy res to out_v42/{cloud,pin,v43,final}, leantags42, handoff42, driver final_tail_v42.py
+- driver final_tail_v42.py + stages42.py written (untested); needs out_v42/{cloud,h1,pin,v43,final}/ (= ov42_TAG/res), dbl42.json, superseded.json
+- queue all done rc 0 (cloud pin v43 final v43b finalb h1) Dec 22 02:28; compare + pin next
+- t6c: 179/179 slabs json+jets bit-identical to the pins with stored knots (PASS).
+- FOUND: h2f_balls.py/m9_balls.py skip existing balls -> first pin/final passes did not recompute them. rerun42.py now deletes win_*.json in the overlay; queue42b.sh reruns pin, final, finalb (logs/queueb.done).
+- expected rc 1: v41#27 iface_compare (compares C1_ke/GS_tau1 for equality with the old references).
+- doccheck42.py: base_change/graph_factor (step4_proof_v4/checks) with knots; stage doc_checks added; cone_ray already in final
+- pin pass DONE rc ok; vs pins: 65/114 json identical, others <= 2.4e-9 rel; only flips = iface equality tests; copied to out_v42/pin
+- final+finalb done; double run 134/134 identical; clock_carry42.py (step4_clock own pin check rejects the final cone_kch; read fields equal). check_knots42 ok. next: premises42/doccheck42 tests, driver x2, report, repo copy, numerics, cleanup
+- premises42 (recorded Lean bytes bind-mounted) 4/4 byte-identical; doccheck42 ok; driver pass1/pass2 next (logs/drv1,drv2)
+- doccheck42 extended (lambda_factor, alpha_shift); drv2x.sh running (logs/drv.rc)
+- driver pass 1/2 differed only by set order in compare42/doccheck42; sorted; rerunning drv2x.sh
+- DONE: manifest efe4719e (83 stages), double run identical, repo copies, numerics 1566 OK 0 FAIL 0 unpinned, scratch removed

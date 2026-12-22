@@ -8,9 +8,17 @@
 > `Cert2_LinearCoercivityL`, `Cert3_PointwiseTablesL`, `Cert4_Step4HandoffPi` at `slowData6F S slowLAMT f3`; same conclusion). It is
 > in a full `lake build` (`TAKEOVER/HK15`, 11170 jobs, 0 errors) and was reviewed (`TAKEOVER/R_C4PI`, nothing blocking).
 > Wherever this file says `hairclip_blowup` is the theorem for the clip, read `hairclip_blowupPi`. The certificate literals that had
-> been certified for the earlier C^3 slow functions are recertified for the C^4 ones and re-padded (`s1spec/step3nl_v4c_c4repad`; not pinned yet).
-> **Open:** the independent derivation of step 4's Theorem P2 (`TAKEOVER/P2_INDEP`) found a gap (the box on `x^2|e_xxx|` is used
-> for `y < 28` but verified only for `y >= 28`) and omitted linear terms; the repair is in progress. The proof is not complete.
+> been certified for the earlier C^3 slow functions are recertified for the C^4 ones and re-padded (`s1spec/step3nl_v4c_c4repad`; pinned as files in manifest v42).
+> **Update, Dec 22, 2026 (P2 repair).** The independent derivation of step 4's Theorem P2 (`TAKEOVER/P2_INDEP`) found a gap (the box on
+> `x^2|e_xxx|` was used for `y < 28` but verified only for `y >= 28`) and omitted linear terms. The repair (`s1spec/step4/p2/v43`, H1 closed by
+> time-integrated `e'''` through the V4 dissipation [hand proof, certified constants]) was reviewed (`TAKEOVER/R_P2V43`: sound, nothing
+> blocking) and is pinned in manifest v42 (`s1spec/step4/p2/out_v42/FINAL_manifest_v42.json`, SHA-256
+> `efe4719e293792cbdc3bcbc29ae77f536a80d325c9b73fd88d1d9659167174c3`, 83 stages, 2899 pins + 142 repo files; `PIN_REPORT_v42.md`).
+> An independent floating-point solver from the Lean `Gamma0` through the hand-off agrees with step 4 (`TAKEOVER/STEP4_INDEP`). The tip knots
+> of the base, previously recomputed in floating point (18 and 1 ulp off on this machine), are stored exactly and the stages that load the
+> store were rerun with them; the only flipped check is an exact-equality comparison that cannot hold after a knot change. The repaired texts are
+> `s1spec/writeup/step4_proof_v4` and `s1spec/writeup/c1_v45`; they are not pinned. The analytic steps of Theorem P2 and C-1 are hand proofs;
+> **the proof is not complete.** An independent recheck of the coercivity certificates and suprema (`TAKEOVER/STEP4_RECHECK`) is being written.
 > `PREMISE_AUDIT/AUDIT.md`'s "no false premise" is superseded for `Cert4` (it did not look at the tip parameter).
 
 ## Current status (Dec 17, 2026, HEAD `1089a00`)

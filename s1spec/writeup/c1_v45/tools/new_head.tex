@@ -1,0 +1,24 @@
+% C1_identification_v45.tex -- text v45 (22 Dec 2026), built by c1_v45/tools/build_v45.py from fix27_texts_v44/C1_identification_v44.tex
+% (sha256 @SHA@, unchanged).  Changes: CHANGES.md.  Checks used: fix14_interface/{C1_sym.py,C1_ke.py,C1_num.py},
+% step4_proof_v4/checks/, TAKEOVER/C1_AUDIT/checks/.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,array,booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}[section]\newtheorem{proposition}[lemma]{Proposition}\newtheorem{theorem}[lemma]{Theorem}\newtheorem{remark}[lemma]{Remark}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\tH}{\textup{[hand]}}\newcommand{\tS}{\textup{[sym]}}\newcommand{\tC}{\textup{[cert]}}\newcommand{\tI}{\textup{[cited]}}\newcommand{\tN}{\textup{[num]}}\newcommand{\tL}{\textup{[Lean]}}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\ManifestVfourtwo}{\texttt{[manifest v42: hash pending]}}
+\emergencystretch=3em
+\begin{document}
+\title{C-1: the smooth curve diffusion flow from $\Gamma_0$ satisfies step 4's enclosures,\\ and the hand-off premise holds clause by clause}
+\date{22 December 2026 (text v45)}
+\maketitle
+
+\noindent\textbf{Labels.} \tS: exact sympy identity in \fn{C1_sym.py} (\fn{C1_sym.json}, items Y1--Y10), or in the script named. \tC: ball arithmetic (\fn{python-flint} \fn{arb}), script and JSON named. \tI: a result of another document, used as stated there. \tL: a compiled theorem of the Lean development \fn{CWFlow} (axioms \fn{propext}, \fn{Classical.choice}, \fn{Quot.sound}). \tH: hand argument written here, not machine-checked. \tN: float check, not a proof step.
+
+\noindent\textbf{What this text proves.} The main theorem in Lean is \fn{hairclip_blowupPi}. One of its premises, called \fn{Cert4_Step4HandoffPi}, is about step~4 (file \fn{CWFlow/HairclipMainPi.lean}). It says: at some time $t_1$ the maximal smooth flow from $\Gamma_0$ is, near its \emph{tip} $\theta=\pi$, close to the shrinker $S_1$ in a list of ways. Step~4 certifies enclosures; the premise is about the smooth flow. This text supplies the link: Theorem~\ref{C1:thm} (step~4's bounds hold for the smooth flow) and Proposition~\ref{C1:prop:cert4} (every clause of the premise, with its source). It is a hand proof on top of certified numbers and Lean theorems; what it takes from elsewhere and what is open is listed in \S\ref{C1:sec:open}. Compared with text v44: the P1 part is now a direct a-priori argument for the smooth flow (no Galerkin limit), the tip is $\alpha=\pi$ throughout, and three steps missing in v44 are added (\S\ref{C1:sec:three}).
+

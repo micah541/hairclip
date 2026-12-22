@@ -1,0 +1,15 @@
+# LOG (resumable)
+- s1: read V43_REPORT, P2_REPAIR.tex, step4 v3 Theorem P2 + proof, lin43/closure43/camp43/ycomp43/h1check43/sym43, n3far.py, switch.py, clam.py. By-hand: Lemma L4, J', res, id OK so far.
+- candidate: switch.py energies() uses unflattened W (same G8 mismatch) -> quantify. 
+- TODO: own recompute (closure LDL, excess, lin constants), base continuity, SE, n3forms random test, 4c terms, clam 1.01, h4loc, t9 maps.
+- r1_closure.py: closure43 rebuilt independently, exact LDL OK on 25/25 (min rho .04492).
+- r2_lin.py: lin43 constants recomputed (float, own quadrature/flattening): script >= own everywhere (1.00-1.17).
+- r3_camp.py: own Lemma J' cascade + Lemma L4 excess + (F)_j A-part: J's agree 5 digits, excess shares 1.0e-7/6.2e-7/7.5e-6/8.8e-8 (script 1.0e-7/7.6e-7/9.3e-6/9.2e-8), sqrtF script/own in [1.0000,1.0095].
+- base: polish_v2 joins slabs by exact arb knot insertion (read). NEXT: check numerically + a1,a2 correction continuity (slabc), then switch weight, clam 1.01, n3 forms, t9, h4loc.
+- r4_switch.py: own Lambda_e at switch; flattened weight changes Y by 7e-9 rel (negligible, still < 6.21e-13). clam: error term may grow x1125 before sqrtLam hits 5e-8 -> 1.01 irrelevant.
+- r5_joins.py: 47 joins incl. all remeshes: jumps <= 1e-28 (ell..), <=1.3e-27 (k^(4)). NEXT r6: independent base residual check.
+- r6/r7*: FINDING (B-1): tip knots xtip are not in the store; Mesh recomputes them with numpy pow. On this machine (AVX2) the proof-tree store gives turning defect 4.3e-17 (cert 2.2e-20), r out of the certified hull; kit store (re-polished here) gives 7.9e-21. One-ulp knot changes give 1e-18..8e-17. NEXT r8: recover the original knots by integer fit, then r6 with them.
+- r8: original knots recovered exactly (knot 1: -18 ulp, knot 23: -1 ulp vs this machine's pow; fit residual 2e-13); defects then equal the kit's (7.85e-21 at slab 40). xtip_fit.json. NEXT: r6 with --fit on slabs 2,40,120,180; then n3 forms, SE, t9, h4loc.
+- r6 --fit: residual r, V~, a1, a2 independently recomputed: 56/56 points inside certified hulls (slabs 2,40,120,180).
+- r9_forms.py: all generated forms (n3forms, n3qforms, nlforms dn/psi, Q split) = own series evaluation to 1e-78. NEXT r10: sampling test of closure/4c term lists on random bumps.
+- r10, r11, r12 done; REVIEW.md written. DONE (only the hand-back left).

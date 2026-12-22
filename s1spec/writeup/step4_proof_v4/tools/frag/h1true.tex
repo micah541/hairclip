@@ -1,0 +1,26 @@
+\noindent\emph{The transfer from the base to the true curve.} Lemma~\ref{lem:H1}(iv) needs two facts that version~3 did not argue: a bound for the difference of the two graphs over $S_1$, and the existence of an exact zero of the three constraints for the true curve.
+
+\begin{lemma}[distortion of the graph map \tC; \fn{checks/graph_factor.py}]\label{lem:gf}
+Let $p=(x_c,\lambda,\alpha)$ lie in the certified parameter box $P_{\rm hull}$ of slab 180, widened by $10^{-9}$ in $(x_c,\lambda)$. Let $u_b,u_t$ be the normal graphs over $S_1$, in the frame of $p$, of the base curve and of $\Gt+e\,\tilde\nu$, with $e$ in the boxes $\mathbb B\cup\mathbb B'$. Then on $\operatorname{supp}\chi_{32}$
+\[
+\norm{\chi(u_t-u_b)}_\rho\le1.0049\,\norm e_{L^2_\rho(0,34.6)} .
+\]
+Consequently the constraint maps $F_b,F_t$ of the two curves satisfy $\abs{(F_t-F_b)_j(p)}\le1.01\,(1+t)\norm{f_j}_\rho\Yb$, where $t$ is the constant of \fn{clam.py} for the cut-off tail (Lemma~4b).
+\end{lemma}
+\begin{proof}
+Let $G_s=\Gt+s\,e\,\tilde\nu$, $s\in[0,1]$, in the frame of $p$, and let $u_s$ be its normal graph over $S_1$, with foot point $\sigma=\sigma_s(x)$. Put $J_s=((1-s\kt e)^2+s^2e'^2)^{1/2}$, let $\delta_s$ be the angle between the normals of $G_s$ and $\Gt$, and $d_s$ the angle between $G_s$ and $S_1$ at the foot. Then (checked symbolically, \fn{checks/sym44.py})
+\[
+\frac{d}{ds}u_s(\sigma)=\frac{e(x)}\lambda\,\frac{\cos\delta_s}{\cos d_s},\qquad\frac{d\sigma}{dx}=\frac{J_s\cos d_s}{\lambda(1-ku_s)} .
+\]
+Hence $u_t-u_b=\int_0^1e(x_s(\sigma))\,m_s\,ds$ with $m_s=\cos\delta_s/(\lambda\cos d_s)$, and by Minkowski's inequality and the change of variables $\sigma\mapsto x$ the claim holds with the constant $\sup m_s\bigl(\frac{\rho(\sigma)}{\rho(x)}\frac{d\sigma}{dx}\bigr)^{1/2}$. The data of Lemma GS-1 give, cell by cell, $\abs{ku_s}\le0.0066$, $\abs{d_s}\le0.0538$, $m_s\le1.0015$, $d\sigma/dx\le1.0066$ and the shift $\abs{\sigma-x}\le0.0030$ on the support. The supremum is $\le1.0049$ (attained near $x=0.3$; for $x\ge6$ it is $\le1.0016$). The last claim is Cauchy--Schwarz with $\norm e_\rho\le\norm{\chi e}_\rho+\norm{(1-\chi)e}_\rho$ and Lemma~4b for the second term.
+\end{proof}
+
+\begin{lemma}[(H1) for the true curve]\label{lem:brouwer}
+Let $p_b$ be the certified zero of $F_b$ at a label in slab~180. Then $F_t$ has a zero $p_t$ with $\abs{p_t-p_b}\le(7.79\cdot10^{-12},\,4.35\cdot10^{-12},\,7.28\cdot10^{-13})$ componentwise.
+\end{lemma}
+\begin{proof}
+Put $\delta=F_t-F_b$; it is continuous in $p$ and bounded by Lemma~\ref{lem:gf} on the whole parameter box. $M(p)=\int_0^1DF_b(p_b+s(p-p_b))\,ds$ is continuous and lies in the convex matrix hull $[M]$ computed over $P_{\rm hull}$ widened by $10^{-10}$ \tC\ (\fn{v43/clam_wide.py}). Every matrix in $[M]$ is invertible: with a fixed matrix $R$, $\norm{I-RM}\le0.4091<1$ in a scaled maximum norm \tC. The map $p\mapsto p_b-M(p)^{-1}\delta(p)$ is continuous and maps the closed box with the stated half-widths into itself, and this box lies in the widened hull, since $7.8\cdot10^{-12}<10^{-10}$. Brouwer's theorem gives a fixed point, and $F_t(p_t)=M(p_t)(p_t-p_b)+\delta(p_t)=0$.
+\end{proof}
+\noindent On the widened hull $\sqrt\Lam\le2.29\cdot10^{-8}$ and $\abs\alpha\le1.1913\cdot10^{-4}$, both within the hypotheses.
+
+\noindent\emph{What remains a hand estimate} \tH. The first term of $C_\Lam$ is $1.01\,(0.08/\mu_e)^{1/2}$: the factor $1.01$ is there to pass from $\Lam^{S3}[e]$, taken over the base, to $\Lam^{S3}[u_t-u_b]$, taken over $S_1$. Lemma~\ref{lem:gf} proves this factor for the $L^2_\rho$ part only. For the parts with derivatives ($\norm{u''}_\rho$, and the $E_I$ part up to third derivatives of $e$) no certificate exists \OPEN{\S\ref{s:open}}. The room is large: $\sqrt\Lam$ stays below $5\cdot10^{-8}$ as long as the \emph{whole} error term $C_\Lam\Yb\le2.42\cdot10^{-11}$ grows by less than a factor $1000$.

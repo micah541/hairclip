@@ -1,0 +1,247 @@
+% C1_identification_v45.tex -- text v45 (22 Dec 2026), built by c1_v45/tools/build_v45.py from fix27_texts_v44/C1_identification_v44.tex
+% (sha256 208e64c13f83fde0faa3a5fcae7439086971c4433b1e8110fc5a7e9ea26e69d9, unchanged).  Changes: CHANGES.md.  Checks used: fix14_interface/{C1_sym.py,C1_ke.py,C1_num.py},
+% step4_proof_v4/checks/, TAKEOVER/C1_AUDIT/checks/.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,array,booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}[section]\newtheorem{proposition}[lemma]{Proposition}\newtheorem{theorem}[lemma]{Theorem}\newtheorem{remark}[lemma]{Remark}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\tH}{\textup{[hand]}}\newcommand{\tS}{\textup{[sym]}}\newcommand{\tC}{\textup{[cert]}}\newcommand{\tI}{\textup{[cited]}}\newcommand{\tN}{\textup{[num]}}\newcommand{\tL}{\textup{[Lean]}}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\ManifestVfourtwo}{\texttt{[manifest v42: hash pending]}}
+\emergencystretch=3em
+\begin{document}
+\title{C-1: the smooth curve diffusion flow from $\Gamma_0$ satisfies step 4's enclosures,\\ and the hand-off premise holds clause by clause}
+\date{22 December 2026 (text v45)}
+\maketitle
+
+\noindent\textbf{Labels.} \tS: exact sympy identity in \fn{C1_sym.py} (\fn{C1_sym.json}, items Y1--Y10), or in the script named. \tC: ball arithmetic (\fn{python-flint} \fn{arb}), script and JSON named. \tI: a result of another document, used as stated there. \tL: a compiled theorem of the Lean development \fn{CWFlow} (axioms \fn{propext}, \fn{Classical.choice}, \fn{Quot.sound}). \tH: hand argument written here, not machine-checked. \tN: float check, not a proof step.
+
+\noindent\textbf{What this text proves.} The main theorem in Lean is \fn{hairclip_blowupPi}. One of its premises, called \fn{Cert4_Step4HandoffPi}, is about step~4 (file \fn{CWFlow/HairclipMainPi.lean}). It says: at some time $t_1$ the maximal smooth flow from $\Gamma_0$ is, near its \emph{tip} $\theta=\pi$, close to the shrinker $S_1$ in a list of ways. Step~4 certifies enclosures; the premise is about the smooth flow. This text supplies the link: Theorem~\ref{C1:thm} (step~4's bounds hold for the smooth flow) and Proposition~\ref{C1:prop:cert4} (every clause of the premise, with its source). It is a hand proof on top of certified numbers and Lean theorems; what it takes from elsewhere and what is open is listed in \S\ref{C1:sec:open}. Compared with text v44: the P1 part is now a direct a-priori argument for the smooth flow (no Galerkin limit), the tip is $\alpha=\pi$ throughout, and three steps missing in v44 are added (\S\ref{C1:sec:three}).
+\section{Inputs}\label{C1:sec:in}
+\paragraph{(I1) $\Gamma_0$ \tI.} Theorem~4 and Proposition ``$\Gamma_0$'' of \fn{step4_proof_v4.tex} (\S``The initial curve''; certificate \fn{t2/gamma0_final.json}): $\theta_0(\alpha)=-\frac\pi2+\alpha+\mathrm{th}_0(\alpha)$, $\mathrm{th}_0=\sum_{n\le3762}b_n\sin n\alpha$ with exact doubles $b_n$ ($n\ne2$) and $b_2=b_2^*$ the certified unique zero of $C(b_2)=\int_0^\pi\cos(\theta_0+\frac\pi2)\,d\alpha$; $L_0$, $X_0(0)$ real. Put $X^0(\alpha)=X_0(0)+\frac{L_0}{2\pi}\int_0^\alpha e^{i\theta_0}$.
+\begin{lemma}\label{C1:lem:G0}
+$X^0$ is $2\pi$-periodic, real-analytic, $|X^0_\alpha|=L_0/2\pi$, and $X^0(-\alpha)=\overline{X^0(\alpha)}$. So $F_0:\mathbb S^1\to\mathbb C$, $F_0(e^{i\alpha}):=X^0(\alpha)$, is a smooth immersion with $\bar F_0=F_0\circ\iota$, $\iota(z)=\bar z$.
+\end{lemma}
+\begin{proof}\tH, \tS\ Y10. Since $\mathrm{th}_0$ is odd, $\theta_0(-\alpha)=-\pi-\theta_0(\alpha)$ (Y10a), so $e^{i\theta_0(-\alpha)}=-e^{-i\theta_0(\alpha)}$ (Y10b), and $X^0(-\alpha)=X_0(0)+\frac{L_0}{2\pi}\int_0^\alpha e^{-i\theta_0}=\overline{X^0(\alpha)}$. Periodicity: $\int_0^{2\pi}e^{i\theta_0}=\int_{-\pi}^{\pi}e^{i\theta_0}=\int_0^\pi(e^{i\theta_0}-e^{-i\theta_0})=2i\int_0^\pi\sin\theta_0=-2i\,C(b_2^*)=0$. $\theta_0-\alpha$ is a trigonometric polynomial, so $X^0$ is real-analytic; $|X^0_\alpha|=L_0/2\pi>0$.
+\end{proof}
+
+\paragraph{(I2) P1: what is certified \tI.} \fn{step4_proof_v4.tex} \S``P1''. In the sine class $\mathrm{th}=\sum_{n\ge1}u_n\sin n\alpha$, with clock $d\sigma=(2\pi/L)^4dt$, the flow in the gauge below satisfies (Lemma~\ref{C1:lem:gauge})
+\begin{equation}\label{C1:eq:P1}
+\mathrm{th}_\sigma=-\mathrm{th}''''-\mathrm{th}''+N(\mathrm{th}),\qquad N=-\bigl(v^2+\tfrac13v^3\bigr)'+(1+v)\,P\bigl(w^2-\ip{w^2}{}\bigr),\quad v=\mathrm{th}',\ w=\mathrm{th}'',
+\end{equation}
+$P$ the zero-mean antiderivative, $\ip{\cdot}{}$ the mean; slaved: $(\ln L)'=-\frac12\sum n^4u_n^2$, $t'=(L/2\pi)^4$, $X_0'=(L/2\pi)\sum n^3u_n$. The clock range $[0,\sigma_{96}]$ is cut into 96 slabs of ten sub-intervals each. For a sub-interval $I=[\sigma_-,\sigma_-+\Delta]$, with $s=\sigma-\sigma_-$, the certificate consists of:
+\begin{itemize}[leftmargin=2em]
+\item polynomials in $s$: a centre $\bar u(s)$ and a matrix $P(s)$, both with finitely many nonzero modes $n$; bounds $w_i$; residual $r=\bar u'+\lambda_n\bar u-N(\bar u)$ and defect $D=P'+\lambda_nP-JP$, with $\lambda_n=n^4-n^2$ and $J=DN(\bar u)$;
+\item numbers $0\le a_n<Y_n$, with $Y_n=Tn^{-6}$, $T>0$, for $n>N_c$, and forcing bounds $F_n$ such that, whenever $|\rho_i|\le w_i$ and $|z_n|\le Y_n$ for all $n$,
+\begin{equation}\label{C1:eq:F}
+\bigl|(Jz)_n+Q_n(s,P\rho+z)-r_n-(D\rho)_n\bigr|\le F_n,\qquad Q(s,h):=N(\bar u+h)-N(\bar u)-Jh;
+\end{equation}
+\item the \emph{strict isolation} $Y_n>\max(a_n,g_n(\Delta))$ for all $n$ \tC, where $g_n(s)=e^{-\lambda_ns}a_n+\phi_n(s)F_n$, $\phi_n(s)=(1-e^{-\lambda_ns})/\lambda_n$ ($\phi_1(s)=s$). For $n\le N_c$ this is checked in \fn{arb} mode by mode, for $n>N_c$ through one inequality for $T$ (\fn{slab.py}, \fn{validate_slab}).
+\end{itemize}
+Put $\mathcal U_-(I)=\{\bar u(0)+P(0)\rho+z:\ |\rho_i|\le w_i,\ |z_n|\le a_n\}$ and $\mathcal U_+(I)=\{\bar u(\Delta)+P(\Delta)\rho+z:\ |\rho_i|\le w_i,\ |z_n|\le g_n(\Delta)\}$. The certificates give $\mathrm{th}_0\in\mathcal U_-(I_1)$ (with the whole interval of $b_2$) and $\mathcal U_+(I_k)\subset\mathcal U_-(I_{k+1})$ (the Lohner step) \tC. The slaved quantities are enclosed for every $u$ with $u(s)-\bar u(s)-P(s)\rho\in\{|z_n|\le Y_n\}$ on $I$, given enclosures at $\sigma_-$ \tC.
+
+\paragraph{(I3) Theorem P2 \tI.} \fn{step4_proof_v4.tex} \S``P2''. Steps 1--6 of its proof are a-priori estimates for a given smooth CDF solution on an interval on which the decomposition, $\sqrt{\Lambda_e}\le\bar Y$ and the boxes $\mathbb B\cup\mathbb B'$ hold: Step~1 writes the solution as a normal graph $e$ over the base, Step~2 obtains $(\lambda,c,t)$ as functions of the label $\tau$ from the implicit function theorem (valid while $\bar m\|E\|<\frac12$; at the box $\bar m\|\hat E\|\le1.04\cdot10^{-4}$), Steps 3--6 bound the energies and give the boxes with strict inequalities. The constants are certified (stage v43); the analytic steps are hand proofs. Step~7, the continuity argument, is written out in Lemma~\ref{C1:lem:P2a}, including the limits of $(\lambda,c,t)$ at the end of the interval and the global normal-graph representation.
+
+\paragraph{(I4) Lean \tL.} We use, for $M=\mathbb S^1$ (Mathlib's \fn{Circle}), $V=\mathbb C$, $J=i$: (L2) \fn{cdf_unique}, (T1) \fn{cdf_exists_maximal}, (V) \fn{flowVel_eq_neg_kss}, (Sy) \fn{cdf_symmetric}, (PC) \fn{exists_isLagImmersion_of_periodic}, (MS) \fn{cdf_maximal_shift} of \fn{CWFlow/Curve/}, as stated in \fn{U1_regularity_v44.tex} \S1.2. The directory was built in full (\fn{lake build CWFlow.Curve.All}, 10316 jobs, commit \fn{3130aef}; log \fn{writeup/lean_bridge/full_build_Curve_All_3130aef.log}). \fn{IsFlow E1 Jc T Phi}: $\Phi$ is jointly $C^\infty$ on $[0,T]\times\mathbb S^1$, consists of immersions, and $\partial_t\Phi=-k_{ss}N$, $N=iT$, with no tangential part. The blow-up criterion is clause (iii) of (T1): if $T_*<\infty$, then $\int_{\gamma(t)}k^2ds$ is unbounded on $[0,T_*)$. No external existence, regularity or continuation theorem is used.
+
+%======================================================================
+\section{The smooth flow from $\Gamma_0$}
+\begin{lemma}[maximal flow]\label{C1:lem:max}
+There are $T_*\in(0,\infty]$ and a unique $\gamma:[0,T_*)\times\mathbb S^1\to\mathbb C$ with $\gamma|_{[0,T]}$ an \fn{IsFlow} from $F_0$ for every $T<T_*$, and no \fn{IsFlow} from $F_0$ on $[0,T_*]$ if $T_*<\infty$. It satisfies $\overline{\gamma(t)}=\gamma(t)\circ\iota$, and if $T_*<\infty$ then $\sup_{t<T_*}\int_{\gamma(t)}k^2ds=\infty$.
+\end{lemma}
+\begin{proof}\tL. \emph{The data on \fn{Circle}}: $X^0$ is $C^\infty$ and $2\pi$-periodic with $X^0_\alpha\ne0$ (Lemma~\ref{C1:lem:G0}), so (PC) \fn{exists_isLagImmersion_of_periodic} gives $F$ with $\fn{lift}\,F=X^0$ and \fn{IsLagImmersion E1 Jc F}; $\fn{lift}\,F=X^0$ says $F(e^{i\alpha})=X^0(\alpha)$, so $F=F_0$ (\fn{lift_injective}). \emph{The rest} \tL: (T1) with this $F_0$ gives $T_*$ and $\gamma$; clauses (i), (ii) give existence on every $[0,T]$, $T<T_*$, and that every \fn{IsFlow} from $F_0$ on $[0,T]$ has $T<T_*$ and is the restriction of $\gamma$ (so none exists on $[0,T_*]$, and $\gamma$ is unique on $[0,T_*)$); clause (iii) is the criterion, with $\fn{bendingEnergy}(\fn{lift}(\gamma(t)))=\int_{\gamma(t)}k^2ds$. Symmetry: $\bar F_0=F_0\circ\iota$ (Lemma~\ref{C1:lem:G0}) is the hypothesis of (Sy), and (Sy) on each $[0,T]$, $T<T_*$, gives $\overline{\gamma(t)}=\gamma(t)\circ\iota$.
+\end{proof}
+
+\noindent\emph{Gauge.} For $t<T_*$ let $p_0=1\in\mathbb S^1$ (a fixed point of $\iota$; $\alpha=0$ of $\Gamma_0$; it is only the base point of the gauge, the \emph{far} axis point of the clip), $s(t,p)=\int_{p_0}^p|\gamma_p|$ (counter-clockwise), $L(t)=s(t,p_0^{+2\pi})$, $\alpha(t,p)=2\pi s/L$, $\theta(t,\alpha)$ the continuous lift of the tangent angle of $\gamma(t)$ at the point with normalised arclength $\alpha$, normalised by continuity in $t$ from $\theta(0,\cdot)=\theta_0$, and $\mathrm{th}^\gamma(t,\alpha)=\theta(t,\alpha)+\frac\pi2-\alpha$; $X^\gamma_0(t)=\gamma(t,p_0)$; $\sigma^\gamma(t)=\int_0^t(2\pi/L)^4$. The other fixed point of $\iota$ is $p=-1$. By (b) below, $\alpha(t,-1)=\pi$ for all $t$. \emph{The tip, where the singularity forms, is $p=-1$, i.e.\ $\alpha=\pi$}; P2 measures arclength from it (\fn{switch.py}: $\alpha=\pi-sx$).
+
+\begin{lemma}[the flow in step 4's gauge]\label{C1:lem:gauge}
+For every $T<T_*$: (a) $\alpha$ is jointly $C^\infty$ with $\partial_p\alpha>0$, so $(t,\alpha)\mapsto\mathrm{th}^\gamma$ is jointly $C^\infty$ on $[0,T]\times\mathbb S^1$; (b) $\mathrm{th}^\gamma(t,\cdot)$ is odd and $2\pi$-periodic, i.e.\ in the sine class, and $\theta(t,0)=-\frac\pi2$; (c) as a function of $\sigma=\sigma^\gamma(t)$, $\mathrm{th}^\gamma$ solves \eqref{C1:eq:P1} pointwise, and $L$, $t$, $X_0^\gamma$ solve the three slaved equations of (I2); (d) $\mathrm{th}^\gamma$ is jointly $C^\infty$ in $(\sigma,\alpha)$ on $[0,\sigma^\gamma(T)]\times\mathbb S^1$.
+\end{lemma}
+\begin{proof}
+(a) \tH\ $|\gamma_p|$ is smooth and positive, so $s,L,\alpha$ are smooth, $L>0$, $\partial_p\alpha=2\pi|\gamma_p|/L>0$; the inverse $p(t,\alpha)$ is smooth by the inverse function theorem, and the tangent angle is a smooth function of $\gamma_p$ composed with $p(t,\alpha)$.
+
+(b) \tH, \tS\ Y10. Differentiate $\overline{\gamma(t)}=\gamma(t)\circ\iota$ (Lemma~\ref{C1:lem:max}): $|\gamma_p|$ is $\iota$-invariant, so $s(t,\iota p)=-s(t,p)$ (mod $L$) and $\alpha\circ\iota=-\alpha$ (mod $2\pi$), in particular $\alpha(t,-1)=\pi$; the tangents satisfy $\overline{T(\alpha)}=-T(-\alpha)$, i.e.\ $\theta(t,-\alpha)\equiv-\pi-\theta(t,\alpha)\pmod{2\pi}$. At $\alpha=0$ this gives $\theta(t,0)\in-\frac\pi2+\pi\mathbb Z$; it is continuous in $t$ and equals $-\frac\pi2$ at $t=0$, so $\theta(t,0)=-\frac\pi2$. Both sides of $\theta(t,-\alpha)=-\pi-\theta(t,\alpha)$ are continuous in $\alpha$ and agree at $\alpha=0$, so they agree identically: $\mathrm{th}^\gamma$ is odd (Y10a). The rotation index $(\theta(t,2\pi)-\theta(t,0))/2\pi$ is an integer depending continuously on $t$, equal to $1$ at $t=0$; so $\mathrm{th}^\gamma$ is periodic.
+
+(c) \tS\ Y1--Y7, \tH\ for the bookkeeping; for Y4 the inputs $\partial_ts|_p=-\int_0^skV$ and $L_t=-\int kV$ are typed into \fn{C1_sym.py} ll.72--76, so the drift formula is \tH\ (inputs, derived from Y1b two lines above) plus \tS\ (the algebra). With $V=-k_{ss}$ the normal speed, Y1a gives $\theta_t|_p=\partial_sV=-k_{sss}$ and Y1b gives $\partial_t|\gamma_p|=-kV|\gamma_p|$; hence $\partial_ts|_p=-\int_0^skV\,ds'$, $L_t=-\int kV\,ds$. In the gauge, Y2 expresses $k,k_s,k_{ss},k_{sss}$ through $v,w$; Y4 gives $\partial_\sigma\alpha|_p=\int_0^\alpha(1+v)w'+\alpha\ip{w^2}{}$ (with Y4b for the integrand and Y3 over a period for $L_t$); then $\theta_\sigma|_\alpha=\theta_\sigma|_p-(\partial_\sigma\alpha|_p)\theta_\alpha$ (chain rule) and Y3 (integrated from $0$, with $w(0)=0$ by oddness, Y6e) give Y5a:
+\[\mathrm{th}^\gamma_\sigma=-\mathrm{th}''''-(1+v)^2w+(1+v)\int_0^\alpha\bigl(w^2-\ip{w^2}{}\bigr).\]
+Y5b rewrites $(1+v)^2w=\mathrm{th}''+(v^2+v^3/3)'$. For odd $\mathrm{th}$, $w^2-\ip{w^2}{}$ is even and $\int_0^\alpha(w^2-\ip{w^2}{})$ is odd with mean $0$, hence equals $P(w^2-\ip{w^2}{})$ (Y6b--d, checked on a symbolic odd trigonometric polynomial of degree 3; the general case is the same two-line parity argument \tH). This is \eqref{C1:eq:P1}. Slaved equations: $\frac{d}{d\sigma}\ln L=-\frac1{2\pi}\int w^2=-\frac12\sum n^4u_n^2$ (Y7a, Y6a; the Parseval step for infinitely many modes is \tH); $X_0^\gamma$ is the image of the fixed parameter $p_0$, so $\partial_tX^\gamma_0=V(p_0)N(p_0)$ with $N(p_0)=ie^{-i\pi/2}=1$ (Y7c) and $\frac{d}{d\sigma}X^\gamma_0=-(L/2\pi)\mathrm{th}'''(0)=(L/2\pi)\sum n^3u_n$ (Y7b); $t'=(L/2\pi)^4$ by definition of $\sigma$.
+
+(d) \tH\ $L$ is smooth and positive, so $\sigma^\gamma$ is a $C^\infty$ diffeomorphism of $[0,T]$ onto $[0,\sigma^\gamma(T)]$; compose (a) with its inverse.
+\end{proof}
+\noindent\tN\ \fn{C1_num.py}: one explicit normal step of a closed symmetric test curve, re-gauged numerically, reproduces \eqref{C1:eq:P1} on the low modes with relative defect $3.0\cdot10^{-6}$ ($dt=10^{-6}$) and $3.1\cdot10^{-7}$ ($dt=10^{-7}$), and $(\ln L)'$ with $3.6\cdot10^{-5}$ ($dt=10^{-7}$). This is independent of the derivation above (it never uses Y4/Y5) and is only a cross-check.
+
+%======================================================================
+\section{P1: the enclosures hold for the smooth flow ($0\le t\le t_{96}$)}
+\begin{lemma}[first exit for a smooth solution]\label{C1:lem:exit}
+Let $I=[\sigma_-,\sigma_-+\Delta]$ be a P1 sub-interval, $0<s_0\le\Delta$, and let $\mathrm{th}$ be jointly $C^\infty$ on $[\sigma_-,\sigma_-+s_0]\times\mathbb S^1$, odd in $\alpha$, and solve \eqref{C1:eq:P1} pointwise. Suppose $\mathrm{th}(\sigma_-)=\bar u(0)+P(0)\rho+z(0)$ with $|\rho_i|\le w_i$, $|z_n(0)|\le a_n$. Then $z(s):=\mathrm{th}(\sigma_-+s)-\bar u(s)-P(s)\rho$ satisfies, for all $s\in[0,s_0]$ and all $n$,
+\[
+|z_n(s)|\le g_n(s)<Y_n .
+\]
+\end{lemma}
+\begin{proof}\tH.
+\emph{(1) Fourier form.} $\mathrm{th}$ is smooth on a compact set, so integrating by parts seven times gives $|u_n(s)|\le Cn^{-7}$ for all $s\in[0,s_0]$, with one constant $C$. Then the coefficients of $v$ and $w$ are $O(n^{-6})$ and $O(n^{-5})$, all convolution sums in $N$ converge absolutely, and \eqref{C1:eq:P1} is equivalent to $u_n'=-\lambda_nu_n+N_n(u)$ for every $n$. Since $\bar u$ and $P$ have finitely many modes, subtracting gives
+\[
+z_n'=-\lambda_nz_n+f_n,\qquad f_n=(Jz)_n+Q_n(s,P\rho+z)-r_n-(D\rho)_n ,
+\]
+again with absolutely convergent sums; $\rho$ is constant.
+
+\emph{(2) Only finitely many modes can exit.} Let $n_0>N_c$ be larger than every mode of $\bar u$ and $P$ and larger than $C/T$. For $n\ge n_0$ and all $s\in[0,s_0]$, $|z_n(s)|=|u_n(s)|\le Cn^{-7}<Tn^{-6}=Y_n$. Let $s^*$ be the supremum of the $s\in[0,s_0]$ such that $|z_n|\le Y_n$ on $[0,s]$ for all $n$. The finitely many $z_n$, $n<n_0$, are continuous and $|z_n(0)|\le a_n<Y_n$, so $s^*>0$ and the bounds hold on $[0,s^*]$.
+
+\emph{(3) Strict improvement.} On $[0,s^*]$, \eqref{C1:eq:F} gives $|f_n|\le F_n$, and Duhamel's formula gives $|z_n(s)|\le g_n(s)$. The derivative $g_n'(s)=e^{-\lambda_ns}(F_n-\lambda_na_n)$ has constant sign, so $g_n(s)\le\max(a_n,g_n(\Delta))<Y_n$. If $s^*<s_0$, the finitely many continuous $z_n$, $n<n_0$, satisfy $|z_n|\le Y_n$ slightly beyond $s^*$, and the others always do; this contradicts the choice of $s^*$. So $s^*=s_0$.
+\end{proof}
+\noindent The lemma needs neither the existence of a solution with rough data nor a uniqueness theorem in a rough class: the solution is the given smooth flow. Only (1) uses its smoothness, and only qualitatively.
+
+\begin{proposition}[P1 for the flow]\label{C1:prop:P1}
+There is a time $t_{96}<T_*$ with $\sigma^\gamma(t_{96})=\sigma_{96}$. For $t\in[0,t_{96}]$ the function $\mathrm{th}^\gamma$, the length $L$, the clock and $X_0^\gamma$ lie in the P1 enclosures; in particular $\mathrm{th}^\gamma(t_{96})\in\mathcal U_+(I_K)$, $I_K$ the last sub-interval, and $t_{96}$ lies in step~4's enclosure of it.
+\end{proposition}
+\begin{proof}\tH.
+\emph{Enclosures as long as the flow lives.} Let $t'<T_*$ with $\sigma^\gamma(t')\le\sigma_{96}$. By Lemma~\ref{C1:lem:gauge}, $\mathrm{th}^\gamma$ as a function of $\sigma$ is jointly smooth on $[0,\sigma^\gamma(t')]$, odd, and solves \eqref{C1:eq:P1}. It starts from $\mathrm{th}_0\in\mathcal U_-(I_1)$. Apply Lemma~\ref{C1:lem:exit} on $I_1,I_2,\dots$ in turn, on the last one with $s_0$ possibly smaller than $\Delta$: at the end of $I_k$ the state is in $\mathcal U_+(I_k)\subset\mathcal U_-(I_{k+1})$. So $\mathrm{th}^\gamma$ is in the enclosures on $[0,\sigma^\gamma(t')]$, and so are $L,t,X_0$, which solve the slaved equations (Lemma~\ref{C1:lem:gauge}(c)).
+
+\emph{The flow reaches $\sigma_{96}$.} Suppose $\sigma^\gamma(t)\le\sigma_{96}$ for all $t<T_*$. Then the enclosures hold for all $t<T_*$. They bound $\|v\|_\infty\le\sum_nn|u_n|$ (the tail is $\sum Tn^{-5}$) and bound $L$ below by a positive number, uniformly over the finitely many sub-intervals. Hence $\int_{\gamma(t)}k^2ds=\frac{2\pi}L\int_0^{2\pi}(1+v)^2d\alpha$ (Y2a \tS) is bounded on $[0,T_*)$, and $T_*=\infty$ by Lemma~\ref{C1:lem:max}. But $L$ is nonincreasing, so $\sigma^\gamma(t)\ge(2\pi/L_0)^4t\to\infty$, a contradiction. So $\sigma^\gamma(t')>\sigma_{96}$ for some $t'<T_*$, and $t_{96}$ exists because $\sigma^\gamma$ is continuous and increasing.
+\end{proof}
+\begin{remark}[the older route]
+\fn{step4_proof_v4.tex} (Lemma ``first exit and Galerkin limit'' and its appendix) constructs a solution in $C^0H^5\cap C^1L^2$ from the same certificates. Text v44 identified it with the smooth flow by an $L^2$ uniqueness lemma (in Lean: \fn{C1/Uniqueness.lean}). That route remains valid and is independent of the one above; it is no longer needed.
+\end{remark}
+
+%======================================================================
+\section{Identification on P2 ($t_{96}\le t\le t_1$)}
+\paragraph{What P2 certifies.} Theorem~P2 is a statement about a smooth (classical) CDF solution, used only through geometric quantities: its normal velocity (Step~1 uses $\ip{\Gamma_\tau}{\nu}$ only), its normal graph $e$ over the base, and energies of $e$ (Step~1: $e\in W^{7,\infty}$ in $x$, identities a.e.\ in $\tau$). These are independent of the parametrisation, so the Lean flow, whose velocity is purely normal, is directly in P2's class; no gauge change is needed (unlike P1). Its initial datum is a curve in the P1 enclosure at $\sigma_{96}$ (switch lemma), and $\gamma(t_{96})$ lies in it by Proposition~\ref{C1:prop:P1}.
+
+\begin{lemma}[the normal-graph factor]\label{C1:lem:ke}
+On the boxes $\mathbb B\cup\mathbb B'$ of P2, for every slab $2\ldots180$ and every stored cell of the corrected base, $|\tilde\kappa\,e|\le1.743\cdot10^{-3}$; hence $a:=1-\tilde\kappa e\ge\frac12$ and $J:=(a^2+e'^2)^{1/2}\ge\frac12$.
+\end{lemma}
+\begin{proof}\tC\ \fn{C1_ke.py} $\to$ \fn{C1_ke.json} (\fn{sup_ke} $\le1.7429\cdot10^{-3}$ at slab 180, $x\approx3.6\cdot10^5$, where the box is $|e|\le32.3$; pinned as stage 22 of \fn{FINAL_manifest_v38.json}. The bound uses only the level-0 amplitudes $a_F,b_F$; with those of stage v43 it is the same to the printed digits): hulls of $\tilde\kappa$ from \fn{p2/t6c/jets} (widened outward by 2 ulps), $|e|\le10^{-5}$ for $y<28$, $|e|\le1.7E(x)$ for $y\ge28$ with $\sqrt{F_0}\le a_F\bar Y+b_F$ per slab (\fn{amp_A1_w180.json}) at $\bar Y=1.7\cdot10^{-12}$ (conservative). All 180 input files are hashed in the JSON.
+\end{proof}
+
+
+\subsection{(P2-a): Theorem P2 as an a-priori statement}\label{C1:sec:P2a}
+\noindent\emph{Notation.} For $p=(\lambda,c,t)$ with $\lambda>0$ and $t\in[t_{96},T')$ put $\Gamma_p:=(\gamma(t)-ce_1)/\lambda$. For a label $\tau\in[\tau_a,27.15]$ let $\mathcal G(\tau,p)$ be the statement: there is $e\in C^1([0,\tilde\ell(\tau)])$ with $\sup|\tilde\kappa e|\le\frac12$ such that $x\mapsto\tilde\Gamma(x,\tau)+e(x)\tilde\nu(x,\tau)$, continued by the mirror symmetry, is a $C^1$ reparametrisation of the closed curve $\Gamma_p$ (a \emph{global} normal graph over the closed base). Under $\mathcal G$ put $F_j(\tau,p):=\ip{\chi e}{\varphi_j}_\rho$, $j=1,2,3$. The boxes $\mathbb B\cup\mathbb B'$ (with $|\vartheta|\le10^{-3}$) and the energies $\Lambda_e$, $F_j$ are those of \fn{step4_proof_v4.tex} \S``Objects''. The base is $C^4$ in $x$ with enclosed jets that are continuous in $\tau$, and $C^1$ in $\tau$ on each slab (\fn{step4_proof_v4.tex} \S``The base'': Radau collocation per slab, continuous across slabs).
+\begin{lemma}[(P2-a)]\label{C1:lem:P2a}
+Let $T'\in(t_{96},\infty]$ and let $\gamma$ be a smooth CDF flow on $[t_{96},T')$ (jointly $C^\infty$, immersed, $\overline{\gamma(t)}=\gamma(t)\circ\iota$) with $\gamma(t_{96})$ in the P1 enclosure at $\sigma_{96}$. Then there are $\tau_e\in(\tau_a,27.15]$ and continuous functions $\lambda>0$, $c$, $t$ on $[\tau_a,\tau_e)$, $C^1$ on each base slab, with $t(\tau_a)=t_{96}$, $t(\tau)<T'$, $t_\tau=\lambda^4(1-\vartheta)$ and $|\vartheta|\le3.37\cdot10^{-8}$, such that on $[\tau_a,\tau_e)$: $\mathcal G(\tau,p(\tau))$ holds, with $e\in W^{7,\infty}$ in $x$; the constraints $F_j(\tau,p(\tau))=0$ hold; $\sqrt{\Lambda_e}\le\bar Y=10^{-12}$ and $\sqrt{F_j}\le A_j\bar Y+B_j$; and the boxes $\mathbb B\cup\mathbb B'$ hold. Moreover exactly one of the following holds:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $\tau_e=27.15$, $t(27.15)<T'$, and all of the above holds on $[\tau_a,27.15]$;
+\item $t(\tau)\uparrow T'$ as $\tau\uparrow\tau_e$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Inputs and labels.} Steps 1--6 of the proof of Theorem~P2, Proposition ``far field without a ramp box for $e'''$'' and the pointwise bounds of the \S``boxes'' are used as stated in \fn{step4_proof_v4.tex} (constants certified, analytic steps hand proofs) \tI; the switch lemma and the lemma ``change of base'' there give the decomposition at $\tau_a$ over the corrected base \tI; Lemma~\ref{C1:lem:ke} is \tC. Everything else below (Steps a--f) is \tH, written here and not machine-checked.
+
+\emph{(a) Local structure.} If $\mathcal G(\tau_0,p_0)$ holds with $\sup|\tilde\kappa e|\le c_1<1$, then the normal coordinates $(x,n)\mapsto\tilde\Gamma(x,\tau_0)+n\tilde\nu(x,\tau_0)$ of the closed base are a local diffeomorphism near the graph, and the foot-point map $\theta\mapsto X(\tau,p,\theta)$ from the parameter circle of $\Gamma_p$ to the base satisfies $\partial_\theta X=|\partial_\theta\Gamma_p|\cos d/(1-\tilde\kappa n)>0$ at $(\tau_0,p_0)$ ($d$ the angle between the tangents; $|\tan d|=|e'|/(1-\tilde\kappa e)$ is finite). The base is a closed curve, so there is no endpoint; by compactness and the implicit function theorem (as in Lemma GS-3 of \fn{GS_lemma_v44.tex}, here without the endpoint step) $\mathcal G(\tau,p)$ holds for $(\tau,p)$ near $(\tau_0,p_0)$, the foot-point map stays a degree-one diffeomorphism, and $e=\mathcal E(\tau,p;x)$ is $C^\infty$ in $p$, $C^4$ in $x$ with $x$-jets up to order $4$ continuous in $(\tau,p)$, and $C^1$ in $\tau$ on each slab. Hence $F=(F_1,F_2,F_3)$ is continuous in $\tau$ and $C^\infty$ in $p$, and $D_pF$ is the matrix $M+E$ of Step~2 (up to the fixed scaling of the directions $g_i$), invertible while $\bar m\|E\|<\frac12$.
+
+\emph{(b) The set.} Let $\mathcal S$ be the set of $\tau'\in[\tau_a,27.15]$ for which there is a continuous $p$ on $[\tau_a,\tau']$, $C^1$ on each slab, with $p(\tau_a)=p_a$ (the parameters of the switch lemma), $t(\tau)<T'$, $\mathcal G(\tau,p(\tau))$, $F(\tau,p(\tau))=0$ and $\mathbb B\cup\mathbb B'$ for $\tau\in[\tau_a,\tau']$. The boxes are those of \fn{step4_proof_v4.tex}: there is no condition on $e'''$ for $y<22$. Such a $p$ is unique: for two of them the coincidence set contains $\tau_a$, is closed, and is open by the local uniqueness in the implicit function theorem of (a). $\tau_a\in\mathcal S$ by the switch lemma ($Y(\tau_a)\le6.21\cdot10^{-13}$, boxes strictly). So $\mathcal S$ is an interval starting at $\tau_a$; let $\tau_e:=\sup\mathcal S$ and let $p$ be the path on $\bigcup_{\tau'\in\mathcal S}[\tau_a,\tau']$.
+
+\emph{(c) Conclusions on $\mathcal S$.} For $\tau'\in\mathcal S$, Steps 1--6 give on $[\tau_a,\tau']$: $t_\tau=\lambda^4(1-\vartheta)$ with $|\vartheta|\le3.37\cdot10^{-8}$; $|x|\le C_xA+x_{\rm st}+x_r+x_{\rm NL}\le C_xA+0.0177\,\bar Y$ (Step 2); $\sqrt{\Lambda_e}\le\bar Y$ (Step 5); the far bounds (Step 6); and $\mathbb B\cup\mathbb B'$ with strict inequalities and the fixed margins of \S``boxes'' (N3$'$ certified at $\bar Y_{\rm box}=1.7\cdot10^{-12}>\bar Y$), with $\bar m\|\hat E\|\le1.04\cdot10^{-4}$. Lemma~\ref{C1:lem:ke} gives $\sup|\tilde\kappa e|\le1.743\cdot10^{-3}$ and $J\ge\frac12$.
+
+\emph{(d) Limits at $\tau_e$.} Suppose $t_e:=\sup_{\tau<\tau_e}t(\tau)<T'$. Since $t_\tau>0$, $t(\tau)\uparrow t_e$. With $a=\frac14+\lambda_\tau/\lambda$ and $b=-c_\tau/\lambda$, Step~1 gives $a=\tilde a+x_1+\vartheta c$, $b=\tilde b-x_2-\vartheta\tilde b$, and by (c) $|x|$ and $\vartheta$ are bounded on $[\tau_a,\tau_e)$, while $\tilde a,\tilde b$ are bounded on the compact label range. So $\ln\lambda$ and $c$ are Lipschitz on $[\tau_a,\tau_e)$ and $p(\tau)\to p_e=(\lambda_e,c_e,t_e)$ with $\lambda_e>0$.
+
+\emph{(e) Closed.} Under the assumption of (d): $\gamma$ is smooth on $[t_{96},t_e]$, so $\Gamma_{p(\tau)}\to\Gamma_{p_e}$ in $C^\infty$, and the base converges with its $x$-jets up to order~4 as $\tau\uparrow\tau_e$. The graph functions $e(\tau)$ obey the uniform box bounds on $|e|,|e'|$ and $|\tilde\kappa e|\le1.743\cdot10^{-3}$, so the foot-point maps and their inverses have derivatives bounded above and below uniformly ($J\ge\frac12$). By Arzel\`a--Ascoli, along a sequence $\tau_n\uparrow\tau_e$, $e(\tau_n)\to e_e$ uniformly and the parameter maps converge to a bi-Lipschitz, increasing, degree-one map $\theta_e$ with $\tilde\Gamma(\cdot,\tau_e)+e_e\tilde\nu(\cdot,\tau_e)=\Gamma_{p_e}\circ\theta_e$. As $|\tilde\kappa e_e|<1$, the normal coordinates of the limit base are a local diffeomorphism along the limit curve, so the foot point is unique and smooth, $\theta_e$ and $e_e$ are as regular as the base, and $e(\tau)\to e_e$ in $C^4$ along the whole limit $\tau\uparrow\tau_e$. The constraints, the box inequalities and $\Lambda_e$, $F_j$ are continuous in this convergence (the boxes and energies involve $x$-jets of $e$ up to order~4 on compact $x$-sets with fixed weights), so they hold at $\tau_e$. Hence $\tau_e\in\mathcal S$, with $p$ extended continuously by $p(\tau_e)=p_e$.
+
+\emph{(f) Open.} If moreover $\tau_e<27.15$: at $(\tau_e,p_e)$, (a) applies with $c_1=1.743\cdot10^{-3}$, and $D_pF(\tau_e,p_e)$ is invertible ($\bar m\|\hat E\|\le1.04\cdot10^{-4}<\frac12$ by (c)). The implicit function theorem for $F$ (continuous in $\tau$, $C^1$ in $p$) gives a continuous extension of $p$ to $[\tau_e,\tau_e+\delta]$ with $F=0$ and $\mathcal G$, $C^1$ on each slab; $t<T'$ for $\delta$ small; and the boxes, strict at $\tau_e$ with fixed margins and continuous in $\tau$, hold on $[\tau_e,\tau_e+\delta]$. Then $\tau_e+\delta\in\mathcal S$, which contradicts $\tau_e=\sup\mathcal S$.
+
+\emph{Conclusion.} If $t_e<T'$, then $\tau_e\in\mathcal S$ by (e) and $\tau_e=27.15$ by (f): alternative (i), with the conclusions of (c) on $[\tau_a,27.15]$. Otherwise $t(\tau)\uparrow T'$ as $\tau\uparrow\tau_e$: alternative (ii), with the conclusions of (c) on $[\tau_a,\tau_e)$. The two alternatives exclude each other ($t(27.15)<T'$ in (i)).
+\end{proof}
+\begin{remark}[regularity in $\tau$]\label{C1:rem:C1}
+$\lambda,c,t$ are $C^1$ on each base slab and continuous across slab ends, where the base is only continuous in $\tau$. This is enough. Every use of $\tau$-derivatives is of one of two kinds: $\ln\lambda$, $c$, $t$ are Lipschitz and $t$ is strictly increasing (parts (d)--(f), Lemma~\ref{C1:lem:kP2}, the clock); or a differential inequality for an energy holds a.e.\ and is integrated, the energy being continuous across slab ends (Steps 4--6 of P2). The point left open in text v44 is thereby settled \tH.
+\end{remark}
+
+\begin{lemma}[curvature bound on P2's interval]\label{C1:lem:kP2}
+In the situation of Lemma~\ref{C1:lem:P2a} we have \[\sup_{\tau\in[\tau_a,\tau_e)}\int_{\gamma(t(\tau))}k^2ds<\infty.\]
+\end{lemma}
+\begin{proof}\tH, \tS\ Y8. The curve is $ce_1+\lambda(\tilde\Gamma+e\tilde\nu)$ on the half $x\in[0,\tilde\ell]$ and its mirror image. With $x$ the base arclength, $ds_{\rm phys}=\lambda J\,dx$, $k_{\rm phys}=\kappa/\lambda$, and $\kappa=(ae''-e'a'+\tilde\kappa(a^2+e'^2))/J^3$ (Y8b), $a'=-\tilde\kappa'e-\tilde\kappa e'$. Hence $\int k^2_{\rm phys}ds_{\rm phys}=\frac2\lambda\int_0^{\tilde\ell}\kappa^2J\,dx\le\frac{C}{\lambda}\int_0^{\tilde\ell}(1+e''^2)dx$ with $C$ depending on $\sup(|e|,|e'|)$ (boxes), $\sup(|\tilde\kappa|,|\tilde\kappa'|)$ (the base is $C^4$ with enclosed jets on the compact label range) and $J\ge\frac12$ (Lemma~\ref{C1:lem:ke}). (Here $x$ is base arclength and $y=x-X_0$, $X_0=2.2490776515$.) On $x\le31.249$, where $\chi=1$ (the cut-off starts to decrease at $x=31.24907\ldots$): $\int_0^{31.249}e''^2\,dx\le\rho(31.249)^{-1}\|(\chi e)''\|_\rho^2\le\rho(31.249)^{-1}\bar Y^2/\varepsilon$ ($\rho$ decreasing in $x$; $\Lambda_e\ge\varepsilon B^2$). On $x\ge30.25$, where $y\ge28$, the box gives $x|e''|\le b_1$. These two ranges cover $[0,\tilde\ell]$, so $\int_0^{\tilde\ell}e''^2dx<\infty$ uniformly in $\tau$. $\tilde\ell\le3.7\cdot10^5$. Finally $\lambda_\tau/\lambda=a_{\rm mod}-\frac14$ with $|a_{\rm mod}-\tilde a|\le|x_1|+|\vartheta c|$ bounded (Step~2) and $\tilde a$ bounded, so $\lambda\ge\lambda(\tau_a)e^{-C(27.15-\tau_a)}>0$.
+\end{proof}
+
+\begin{proposition}[identification on P2]\label{C1:prop:P2}
+$T_*>t(27.15)\ge t_1$, and on $[t_{96},t(27.15)]$ the conclusions of Theorem~P2 hold for the smooth flow $\gamma$ of Lemma~\ref{C1:lem:max}.
+\end{proposition}
+\begin{proof}\tH\ Apply Lemma~\ref{C1:lem:P2a} with $T'=T_*$ (the flow of Lemma~\ref{C1:lem:max} restricted to $[t_{96},T_*)$; $\gamma(t_{96})$ is in the P1 enclosure by Proposition~\ref{C1:prop:P1}). If $t(\tau)\uparrow T_*$ as $\tau\uparrow\tau_e$, then $T_*\le t_{96}+\int_{\tau_a}^{27.15}\lambda^4<\infty$, and $\int k^2ds$ is bounded on $[0,t_{96}]$ (there $\gamma$ is smooth on a compact set) and on $[t_{96},T_*)$ (Lemma~\ref{C1:lem:kP2}), contradicting Lemma~\ref{C1:lem:max}. So $\tau_e=27.15$ and $t(27.15)<T_*$. $t$ is increasing ($t_\tau=\lambda^4(1-\vartheta)>0$), and $t_1=t(\tau^*)$ with $\tau^*\le27.15$ (slab 180).
+\end{proof}
+
+%======================================================================
+\section{The theorem}
+\begin{theorem}[C-1]\label{C1:thm}
+Let $\gamma$ be the maximal smooth CDF flow from $\Gamma_0$ given by the Lean theorems (Lemma~\ref{C1:lem:max}). Then $T_*>t(27.15)\ge t_1$ for every good time $\tau^*$ of slab 180, and:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $\gamma$ is jointly $C^\infty$ on $[0,t(27.15)]\times\mathbb S^1$, each $\gamma(t)$ is a closed immersed curve, symmetric: $\overline{\gamma(t)}=\gamma(t)\circ\iota$; this includes $t=0$ and $t=t_1$;
+\item on $[0,t_{96}]$, the tangent angle of $\gamma$ in normalised-arclength gauge, $L$, $X_0$ and the clock lie in step~4's P1 enclosures (Proposition~\ref{C1:prop:P1});
+\item on $[t_{96},t(27.15)]$, step~4's P2 decomposition is a decomposition of $\gamma$ (Proposition~\ref{C1:prop:P2});
+\item hence every hand-off item of Theorem~4(c) of \fn{step4_proof_v4.tex} is a statement about $\gamma(t_1)$, and (H6) holds: $\gamma(t_1)$ is a smooth closed immersed curve, symmetric about the real axis, with the tip at the fixed point $p=-1$. In the notation of \fn{U1_regularity_v44.tex}, (S4.1) and (S4.2) hold, the latter with $\iota(z)=\bar z$;
+\item the maximal flow of \fn{U1_regularity_v44.tex} Lemma ``maximal smooth solution'' (from $F=\gamma(t_1)$) is $t\mapsto\gamma(t_1+t)$, $t\in[0,T_*-t_1)$, i.e.\ its $T_{\max}=T_*-t_1$: step~3 continues the same flow.
+\end{enumerate}
+\end{theorem}
+\begin{proof}\tH\ (i)--(iii) are Lemma~\ref{C1:lem:max} and Propositions~\ref{C1:prop:P1}, \ref{C1:prop:P2} ($\gamma|_{[0,T]}$ is an \fn{IsFlow} for $T<T_*$, in particular on $[0,t(27.15)]$). (iv): step~4's hand-off quantities are functions of the true curve at $t_1$, which by (iii) is $\gamma(t_1)$. (v) \tL: (MS) \fn{cdf_maximal_shift} with $\Phi=\gamma$, $T_{\max}=T_*$ (clauses (i), (ii) of (T1), Lemma~\ref{C1:lem:max}) and $0\le t_1<T_*$ gives: $t\mapsto\gamma(t_1+t)$ is an \fn{IsFlow} on every $[0,T]$, $0<T<T_*-t_1$, every \fn{IsFlow} from $\gamma(t_1)$ on $[0,T]$ has $T<T_*-t_1$ and equals $\gamma(t_1+\cdot)$ there, and the criterion holds if $T_*<\infty$. The identification of the maximal times is a hand step \tH\ on top of (MS) . Let $\Phi$, $T_{\max}$ be the maximal flow of Lemma ``maximal smooth solution'' of \fn{U1_regularity_v44.tex} ((T1) for $F=\gamma(t_1)$). For $0<T<T_{\max}$, $\Phi|_{[0,T]}$ is an \fn{IsFlow} from $\gamma(t_1)$, so the uniqueness clause of (MS) gives $T<T_*-t_1$ and $\Phi=\gamma(t_1+\cdot)$ on $[0,T]$. For $0<T<T_*-t_1$, $\gamma(t_1+\cdot)$ is an \fn{IsFlow} on $[0,T]$ from $\gamma(t_1)$ by the existence clause of (MS), so clause (ii) of (T1) gives $T<T_{\max}$. Hence $T_{\max}=T_*-t_1$, and the two flows agree on $[0,T_{\max})$.
+\end{proof}
+\begin{remark}
+No parabolic smoothing is used: smoothness holds on the closed interval from $t=0$, because $\Gamma_0$ is a trigonometric curve. The theorem does not use step~4's (H6), nor anything of step~3, so there is no circularity.
+\end{remark}
+
+%======================================================================
+\section{Three steps between the certificates and the hand-off}\label{C1:sec:three}
+The audit \fn{C1_AUDIT.md} found three steps that no earlier text or stage contained. They are now in \fn{step4_proof_v4.tex}; here is what they give.
+
+\paragraph{(F-2) The base at the switch.} The switch stage compares the flow with the \emph{uncorrected} base; Theorem~P2 is posed over the \emph{corrected} base, which differs on $0.6\,\tilde\ell\le x\le0.8\,\tilde\ell$ in curvature and, beyond $0.6\,\tilde\ell$, in position. Lemma ``change of base'' of \fn{step4_proof_v4.tex} \tC\ (\fn{base_change.py}): over the corrected base $Y(\tau_a)\le6.21\cdot10^{-13}$ and $F_j(\tau_a)\le(3.75\cdot10^{-23},2.47\cdot10^{-22},4.76\cdot10^{-19},3.20\cdot10^{-15})$, below the inputs of Theorem~P2. The graph factor, which the audit had taken as $2$ without proof, is proved there.
+
+\paragraph{(F-3) Cone centres.} Lean names a cylinder centre by the \emph{ray coordinate} $y$ of the arm (\fn{coneCentres}, the image of $[300,380]$ under $\vartheta$); the certificates name it by its \emph{radius}. \fn{C1_AUDIT/checks/cone_ray.py} \tC: in all 8 rows covering $[300,380]$, every cell that can contain a curve point with ray coordinate in the row belongs to the cells certified for that row, over the whole of slab~180 and with the error included. For the far family (ray coordinate $\ge490$) the radius is at least the ray coordinate, so the rows for radius $\ge490$ cover it; for the $K_4$ cylinder (centre 200) the row $[200,210]$ does.
+
+\paragraph{(F-4) An exact zero of the constraints.} The clause \fn{h1_constr} asks for \emph{exact} equality in the three constraints, for the true curve. Let $F_b,F_t$ be the constraint maps, in $p=(x_c,\lambda,\alpha)$, of the base curve and of the true curve, $p_b$ the certified zero of $F_b$, and $\delta=F_t-F_b$. Lemma ``distortion of the graph map'' of \fn{step4_proof_v4.tex} \tC\ (\fn{graph_factor.py}) gives $|\delta_j(p)|\le1.01\,(1+t)\|f_j\|_\rho\bar Y$ for \emph{every} $p$ in the parameter box. $M(p)=\int_0^1DF_b(p_b+s(p-p_b))ds$ is continuous in $p$ and stays in a matrix hull $[M]$ with $\|I-RM\|\le0.4091<1$ for a fixed $R$, over the parameter box widened by $10^{-10}$ \tC\ (\fn{v43/clam_wide.py}). So $p\mapsto p_b-M(p)^{-1}\delta(p)$ is continuous and maps the closed box about $p_b$ with half-widths $(7.79\cdot10^{-12},4.35\cdot10^{-12},7.28\cdot10^{-13})$ into itself. By Brouwer's theorem it has a fixed point $p_t$, and $F_t(p_t)=M(p_t)(p_t-p_b)+\delta(p_t)=0$. No derivative of $F_t$ is needed. \tH\ on top of the two certificates.
+
+%======================================================================
+\section{The Lean premise, clause by clause}\label{C1:sec:cert4}
+\paragraph{Statement.} For a shrinker $S$, slow data $D$, $T^*\in(0,\infty]$ and $\gamma:\mathbb R\times\mathbb R\to\mathbb C$ the proposition \fn{Step4HandOffPi S D Tstar gamma} says: there are a frame point $P_1=(t_1,\lambda_1,\xi_1,\alpha_1)$, functions $u,\theta,h,\vartheta:\mathbb R\to\mathbb R$ and $\theta_{\rm end}\in\mathbb R$ with
+\[
+0<t_1<T^*,\qquad\lambda_1\le6.75\cdot10^{-5},\qquad\vartheta(700)\in[\![\vartheta(490),\theta_{\rm end}]\!],
+\]
+and such that (H6) at $\theta=\pi$ implies \fn{HandOffWith S D gamma} $\pi$ $P_1$ $u$ $\theta$ $h$ $\vartheta$ $\theta_{\rm end}$; here $[\![a,b]\!]$ is the closed interval with end points $a,b$. The premise \fn{Cert4_Step4HandoffPi S D} consists of \fn{signs} (the closure integral has opposite signs at the ends of the $b_2$ interval) and of \fn{Step4HandOffPi S D Tstar gamma} for every $b_2$ in that interval with closure integral $0$ and every maximal CDF flow $\Phi$ with $\Phi_0=F_0$, where $\gamma(t,\theta)=\Phi_t(e^{i\theta})$. So $\theta=\pi$ is the point $p=-1$, the tip.
+
+The earlier premise \fn{Cert4_Step4Handoff}, with the tip at $\theta=0$, is false for the real clip: $\theta=0$ is the far axis point, where the curvature stays of order one. It is not used here.
+
+\paragraph{Witnesses.} Let $\tau^*$ be a good time of slab~180 for P2 ($D_2(\tau^*)\le1.017\cdot10^{-11}$), $t_1=t(\tau^*)$, and let $(\xi_1,\lambda_1,\alpha_1)$ be the frame of (F-4) composed with the P2 frame at $\tau^*$. $u,\theta$: the normal graph over $S_1$ and the foot-point parameter on $|x|\le60$ (Lemma GS-1). $h,\vartheta$: height over the ray and parameter as functions of the ray coordinate $y\in[14,700]$. $\theta_{\rm end}=0$. Along the arm $x>0$ the parameter \emph{decreases} from $\pi$: $S_1$ has tangent $-i$ at its tip and the clip has tangent $+i$ at $\alpha=\pi$ for increasing $\alpha$. The Lean chart predicates allow this.
+
+\begin{proposition}\label{C1:prop:cert4}
+Let $S=S_1$ be the shrinker of step~1 and $D$ the slow data of the certificates. Then, given \textup{Theorem~\ref{C1:thm}} and the certificates named in the table, every clause of \fn{Cert4_Step4HandoffPi S D} holds.
+\end{proposition}
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.58\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+\toprule clause & source and value against threshold & valid for\\\midrule\endhead
+\bottomrule\endfoot
+\fn{signs} & \fn{gamma0_final.json}: $C\ge1.62\cdot10^{-23}$ at the lower end, $C\le-1.62\cdot10^{-23}$ at the upper end; the zero $b_2^*$ is unique there & ---\\
+$0<t_1<T^*$ & $t_1\in[4.5978574775,4.5978586144]$ (\fn{t1clock.json}); $t_1\le t(27.15)<T_*$ by Proposition~\ref{C1:prop:P2}; $T^*=T_*$ by uniqueness of the maximal flow \tL & all $\tau$ in slab 180\\
+$\lambda_1\le6.75\cdot10^{-5}$ & $\lambda_1\le6.7401\cdot10^{-5}$ (\fn{step3nl_v4c_premises/}); thin, room $0.147\%$ & all $\tau$\\
+$\vartheta(700)$ between $\vartheta(490)$ and $\theta_{\rm end}$ (\fn{HandOffFar}) & paragraph below; the arm passes ray coordinate 700 before $x=730$, and $\tilde\ell\ge356244$ (\fn{hfar_assert}, manifest v40) & all $\tau$\\
+\fn{lam_pos} & $\lambda_1>0$ & all $\tau$\\
+\fn{charts}: tip chart, tip at $\pi$ & Lemma GS-1 (\fn{GS_tau1.json}): graph over $S_1$ on $|x|\le60.25$; the foot of $x=0$ is $\theta=\pi$ by symmetry & all $\tau$\\
+\fn{charts}: ray chart, link, direction & \fn{h4_true.json} (manifest v39): angle of the true curve to the ray $\le0.12782<\pi/2$, ray coordinate increasing, covers $[14,700]$. At $y=14$ the tip-chart arclength is about $16.3<60$ (link); both charts run away from the tip (direction) & all $\tau$\\
+\fn{h1_constr} & (F-4) & all $\tau$\\
+\fn{h1_alpha} & $|\alpha_1|\le1.1740\cdot10^{-4}<1.5\cdot10^{-4}$ (\fn{t9_h1_clam_s180.json}) & all $\tau$\\
+\fn{h1_Lam} & $\sqrt\Lambda\le2.29\cdot10^{-8}<5\cdot10^{-8}$ (\fn{t9_h1_clam_s180.json}); the factor $1.01$ for the full $\Lambda$ in the error term is \tH, room over $\times1000$ & all $\tau$\\
+\fn{h2}, $y\in[14,60]$ & $(3.66\cdot10^{-10},1.78\cdot10^{-9},1.67\cdot10^{-6})$ against $(10^{-8},10^{-6},10^{-3})$ & all $\tau$\\
+\fn{h2f}, $y\in[60,700]$ & $(3.137\cdot10^{-7},1.004\cdot10^{-6},2.436\cdot10^{-6})$ against $(10^{-6},5\cdot10^{-6},10^{-5})$; $\times3.18$, $\times4.98$, $\times4.10$ (base and error) & all $\tau$\\
+\fn{h3}, windows & hold for every $\bar Y\le1.498\cdot10^{-11}$; $\bar Y=10^{-12}$ in use, $\times14.9$ & all $\tau$\\
+\fn{h3_K4}, centre $\vartheta(200)$ & $5.83\cdot10^{-3}<0.06$; uses $D_2(\tau^*)$ & $\tau^*$\\
+\fn{h5}, cone: graph, slope, jets, $\|h'''\|$ & \fn{step4_proof_v4.tex} \S``Lemma O data'' and the fixed-$L$ family of v3.3; centres by (F-3); the $K_4$ bounds use $D_2(\tau^*)$ & all $\tau$; $K_4$: $\tau^*$\\
+\fn{h5}, far: the same & every centre from base arclength $375.125$ on, including the passage over the far axis point to the mirror arm & all $\tau$; $K_4$: $\tau^*$\\
+\fn{h5}, $\int(h^{(5)})^2$ & cone at most $0.2581M^2$ (family of v3.2) and margin at least $\times1035$ (fixed $L$); far margin at least $\times14.41$; all use $D_2(\tau^*)$ & $\tau^*$\\
+\fn{h6} & Theorem~\ref{C1:thm}(iv); in Lean it is derived for the maximal flow and carried from $0$ to $\pi$ (\fn{H6.zero_to_pi}) \tL & all $\tau$\\
+\fn{far_end} & $\theta_{\rm end}=\pi-\pi=0$, and $(0-\pi)(\theta(60)-\theta(0))\ge0$ because $\theta$ decreases & ---\\
+\fn{gs_ku}, \fn{gs_du} & $\sup|ku|\le6.52\cdot10^{-3}\le\frac12$, $\sup|u'|\le0.0542\le1$ (\fn{GS_tau1.json}) & all $\tau$\\
+\end{longtable}}
+\begin{proof}\tH. Each row is a statement about $\gamma(t_1)$ by Theorem~\ref{C1:thm}(iv), and the certificate named covers the range named. The premise is existential in $P_1$, so one good time is enough. It remains to prove \fn{HandOffFar}.
+
+Let $x\in[0,\tilde\ell]$ be base arclength from the tip, and let $\theta(x)$ be the parameter of the point of $\gamma(t_1)$ whose foot on the base is $x$. By symmetry $\theta(0)=\pi$ and $\theta(\tilde\ell)=0$. The map $x\mapsto\theta(x)$ is continuous, and its inverse has a derivative of constant sign because $|\tilde\kappa e|<1$ (part (a) of the proof of Lemma~\ref{C1:lem:P2a}). So $\theta(x)$ decreases strictly from $\pi$ to $0$. The ray coordinate of the true curve increases with $x$ on the certified cells and takes the values $490$ and $700$ at points $0<x_{490}<x_{700}<730<356244\le\tilde\ell$. With $\vartheta(y)=\theta(x_y)$ this gives $0<\vartheta(700)<\vartheta(490)$, which is the claim with $\theta_{\rm end}=0$.
+\end{proof}
+\noindent\emph{Convention check} \tN. The script directory \fn{TAKEOVER/HANDOFF_TEST/} transcribes the Lean definitions and evaluates every clause on the stored base curve in floating point, with its own solution of the $S_1$ equation. At tip parameter $\pi$ all clauses that can be evaluated hold; at $0$ they fail. This is a test of signs, units and orientation, not a proof step.
+
+%======================================================================
+\section{What is taken from elsewhere, and what is open}\label{C1:sec:open}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Theorem P2.} Its analytic Steps 1--6 are hand proofs (\fn{step4_proof_v4.tex}); an independent derivation (\fn{P2_INDEP.md}) and a review (\fn{R_P2V43/REVIEW.md}) exist, a machine check does not.
+\item \textbf{OPEN: the factor $1.01$ in \fn{h1_Lam}.} The passage of the full functional $\Lambda$ from the base to the true curve involves derivatives of $e$ up to order three; the factor is proved for the constraints only. Room over $\times1000$ in the error term.
+\item \textbf{OPEN: records.} Stage v43, \fn{base_change.py}, \fn{graph_factor.py}, \fn{cone_ray.py} and the bound $\lambda_1\le6.7401\cdot10^{-5}$ are certified but not pinned in a manifest. The stages that load the base store are being rerun with stored tip knots (\fn{step4_proof_v4.tex} \S``The base''); manifest v42: \ManifestVfourtwo.
+\item \textbf{OPEN: the objects.} That the shrinker $S$, the functions $p$, $\operatorname{Re}\nu$, $f_3$ and the weights in Lean's \fn{Constraints} and \fn{LamOf} are those evaluated by \fn{h1.py} and \fn{clam.py} was checked by reading and by the float test above, not formally. In Lean $S$ and $D$ are variables constrained by the other certificate groups.
+\item \textbf{Hand steps in this text.} The chain rule and the inputs of Y4 in Lemma~\ref{C1:lem:gauge}(c), Parseval and parity for infinitely many modes (sympy checked them for polynomials of degree 3), Lemma~\ref{C1:lem:exit}, Lemma~\ref{C1:lem:P2a}, (F-4), Proposition~\ref{C1:prop:cert4}. None of these is formalised.
+\item \textbf{Certificates of P1} are used as in (I2): that \fn{slab.py} proves \eqref{C1:eq:F}, the isolation and the inclusion $\mathcal U_+(I_k)\subset\mathcal U_-(I_{k+1})$ was read and confirmed by the audit, and the chain was reproduced on a second machine.
+\end{enumerate}
+\end{document}

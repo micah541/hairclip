@@ -100,12 +100,12 @@ structure HandOffH2f where
   G0 : ℝ
   G1 : ℝ
   G2 : ℝ
-  /-- `@cert file=s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2f.rows.0.with_error raw=3.136241956055503e-07 lit=3.1363e-7 dir=up kind=d` -/
+  /-- `@cert file=s1spec/step4/p2/out_v42/final/step4/p2/out_v33/h2f_result_arb.json key=rows.0.with_error raw=3.136241956057753e-07 lit=3.1363e-7 dir=up kind=d` -/
   NHThreeErrZero : G0 ≤ 3.1363e-7
-  /-- `@cert file=s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2f.rows.1.with_error raw=1.0033298561582159e-06 lit=1.0034e-6 dir=up kind=d` -/
+  /-- `@cert file=s1spec/step4/p2/out_v42/final/step4/p2/out_v33/h2f_result_arb.json key=rows.1.with_error raw=1.003333127725741e-06 lit=1.0034e-6 dir=up kind=d` -/
   NHThreeErrOne : G1 ≤ 1.0034e-6
-  /-- `@cert file=s1spec/step4/p2/out_v33/FINAL_manifest_v33.json key=results.M9_H2f.rows.2.with_error raw=2.435022378793254e-06 lit=2.4351e-6 dir=up kind=d` -/
-  NHThreeErrTwo : G2 ≤ 2.4351e-6
+  /-- `@cert file=s1spec/step4/p2/out_v42/final/step4/p2/out_v33/h2f_result_arb.json key=rows.2.with_error raw=2.4351704821926727e-06 lit=2.4352e-6 dir=up kind=d` -/
+  NHThreeErrTwo : G2 ≤ 2.4352e-6
 
 -- TODO(WP-9/WP-12): (H3) windows (`NHFour*`), (H4) graph coverage, (H5) Lemma O data, (H6)/(GS) (`NMinRhoC`,
 --   `NHSixFarKtwo`), each added by the package that consumes it.
@@ -156,9 +156,9 @@ theorem H1_Ybar_margin : (1e-12 : ℝ) ≤ 1.12e-9 := by norm_num
 theorem H2_margins :
     (27.3 : ℝ) * 3.658e-10 ≤ 1e-8 ∧ (562 : ℝ) * 1.777e-9 ≤ 1e-6 ∧ (600 : ℝ) * 1.665e-6 ≤ 1e-3 := by norm_num
 
-/-- (H2f) thresholds `(10⁻⁶, 5·10⁻⁶, 10⁻⁵)` against the with-error values (margins 3.1885, 4.9834, 4.1067). -/
+/-- (H2f) thresholds `(10⁻⁶, 5·10⁻⁶, 10⁻⁵)` against the with-error values (margins 3.1885, 4.9834, 4.1065, v42 hand-off data after the step-4 repair). -/
 theorem H2f_margins :
-    (3.18 : ℝ) * 3.1363e-7 ≤ 1e-6 ∧ (4.98 : ℝ) * 1.0034e-6 ≤ 5e-6 ∧ (4.1 : ℝ) * 2.4351e-6 ≤ 1e-5 := by norm_num
+    (3.18 : ℝ) * 3.1363e-7 ≤ 1e-6 ∧ (4.98 : ℝ) * 1.0034e-6 ≤ 5e-6 ∧ (4.1 : ℝ) * 2.4352e-6 ≤ 1e-5 := by norm_num
 
 end closed
 

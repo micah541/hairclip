@@ -1,0 +1,11 @@
+# LOG v43 (P2 repair)
+- Claims H1,G1-G5,N1,T1 of P2_INDEP confirmed by reading; own extra finding: Lemma J I0/I2 routes (camp.cascade) use (I0),(I2) without N_I0,N_I2.
+- F-4 owed: clam_wide.py.  Order: lin_gaps.py -> closure43.py -> ycomp43.py -> n3far43/camp43 -> n3boxes -> compare -> F-4 -> tex.
+- DONE: nlterms43 (parts split; out/nl_terms43.json), lin43 (out/lin43.json), closure43 (--off reproduces 25/25; new min rho_c 0.04492), ycomp43 (--off reproduces rows).
+- camp43 written; --off reproduces amp_A1_w180 exactly; new run out/amp43_pass1.json: E3 limit 1.498e-11, K4 2.760e-11, A3 1.182e8 (n3_b1 unchanged so far). TODO: recheck n3 dependence on amp, n3boxes43, downstream.
+- n3_b1.json stays valid (depends on amp only through |e| box, fac 1.7; n3boxes.py with amp43_pass1 passes at 1.7e-12, ratio 1.00000; x^2|e'''| 8.686e-3<=1e-2). So amp43_pass1 is final amp (no iteration).
+- NEXT: h1check43 (y in [22,28] boxes; e'' ramp; sympy affine check), downstream stages consuming amp (from manifest), clam_wide, tex, report.
+- sym43 ALL OK; h1check43 ok; lin43 now includes the kr terms -> whole chain rerun by run43.sh; down43 = overlay rerun of amp-dependent pinned stages (tags pinned/new2/final)
+- run43.sh = whole chain (run1 done, copy in scratch r1); min rho_c 0.04492, level 4.1742e-14, E3 limit 1.498e-11, K4 2.760e-11. clam_wide: Brouwer closes (shift 7.8e-12 < 1e-10, |I-RM| 0.409). rho_c is read only by camp/ycomp. Running: down43 final. Then: run43 second run + down43 repeat, P2_REPAIR.tex, V43_REPORT.md.
+- dbl.sh running (final, run43 2nd, finalb): logs/dbl.log
+- ALL DONE Dec 22: double run identical, manifests verify, P2_REPAIR.tex/pdf, V43_REPORT.md final. Only the hand-back remained.

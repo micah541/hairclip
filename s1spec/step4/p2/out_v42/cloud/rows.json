@@ -1,0 +1,108 @@
+[
+ {
+  "stage": "v32#2 switch (P1 -> P2 at slab 2), T6 = t6c",
+  "cmd": [
+   "python3",
+   "-I",
+   "switch.py",
+   "../t3/p1/ckpt/slab_00096.json",
+   "2",
+   "0.873067570143915"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c"
+  },
+  "rc": 0,
+  "log": "001.log",
+  "loads_store": 2,
+  "last": "modulated: {'A': 6.202602429269471e-13, 'B': 1.5116173799371683e-12, 'V0': 3.3340287470070834e-14, 'V2': 3.782552075461675e-15, 'Y_raw': 6.203109184384474e-13, 'F_raw': [3.743511114616935e-23, 2.44730890297717e-22, 4.714071315622005e-19, 3.181208273786074e-15]}",
+  "seconds": 24.2,
+  "maxrss_kB": 190084
+ },
+ {
+  "stage": "v32#6 clam (error transfer; mu_e from the B1 constants)",
+  "cmd": [
+   "python3",
+   "-I",
+   "clam.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/t9h",
+  "env": {
+   "COHERENT": "1",
+   "S1PROF": "/home/claude/s1_tight/ext_tip/prof_tip.txt",
+   "S1TT": "10.249077651120778,10.249077651121361",
+   "T8CONSTS": "/home/claude/s1spec/step4/p2/t8se/constants/constants_b1.json"
+  },
+  "rc": 0,
+  "log": "002.log",
+  "loads_store": 1,
+  "last": "{\"args\": {\"h1\": [\"t9_h1_p-0.9375_coh_s180.json\", \"t9_h1_p-0.8125_coh_s180.json\", \"t9_h1_p-0.6875_coh_s180.json\", \"t9_h1_p-0.5625_coh_s180.json\", \"t9_h1_p-0.4375_coh_s180.json\", \"t9_h1_p-0.3125_coh_s180.json\", \"t9_h1_p-0.1875_coh_s180.json\", \"t9_h1_p-0.0625_coh_s180.json\", \"t9_h1_p0.0625_coh_s180.jso",
+  "seconds": 26.0,
+  "maxrss_kB": 153792
+ },
+ {
+  "stage": "v32#23 Lemma O H1/H8 (t9_lemmaO.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_lemmaO.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "LO_NS": "48"
+  },
+  "rc": 0,
+  "log": "003.log",
+  "loads_store": 2,
+  "last": "{\"args\": {\"jets\": \"/home/claude/s1spec/step4/p2/t6c/jets\", \"argv\": [\"t8se/constants/amp_A1_w180.json\", \"180\"], \"slab\": 180, \"C0\": {\"cone\": 0.0021, \"far\": 0.05}, \"v32\": false, \"H8_min\": 0.1, \"err\": \"T7 4b + C4 core\"}, \"cylinders\": 151, \"H8_min_dist\": 0.0, \"worst\": {\"name\": \"far centre 2675\", \"L\": 113",
+  "seconds": 26.9,
+  "maxrss_kB": 141176
+ },
+ {
+  "stage": "v32#29 v3.2: t9_lemmaO.py --v32",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_lemmaO.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180",
+   "--v32"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "LO_NS": "48"
+  },
+  "rc": 0,
+  "log": "004.log",
+  "loads_store": 2,
+  "last": "{\"args\": {\"jets\": \"/home/claude/s1spec/step4/p2/t6c/jets\", \"argv\": [\"t8se/constants/amp_A1_w180.json\", \"180\"], \"slab\": 180, \"C0\": {\"cone\": 0.0023, \"far\": 0.05}, \"v32\": true, \"H8_min\": 0.1, \"err\": \"T7 4b + C4 core\"}, \"cylinders\": 151, \"H8_min_dist\": 0.0, \"worst\": {\"name\": \"far centre 2675\", \"L\": 113.",
+  "seconds": 27.5,
+  "maxrss_kB": 141196
+ },
+ {
+  "stage": "v32#31 axis crossing (informational; t9_axis_crossing.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_axis_crossing.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "AX_NT": "16",
+   "AX_NG": "32"
+  },
+  "rc": 0,
+  "log": "005.log",
+  "loads_store": 2,
+  "last": "axis crossing on 16/16 t_c-balls: el 93 s [0.90625, 0.9375] x [32694, 32804] |e| <= 0.497, el 93 s [0.90625, 0.9375] x [32771, 32881] |e| <= 0.499, el 93 s [0.90625, 0.9375] x [32848, 32958] |e| <= 0.501, el 93 s [0.90625, 0.9375] x [32925, 33035] |e| <= 0.503, el 93 s [0.90625, 0.9375] x [33002, 33",
+  "seconds": 17.6,
+  "maxrss_kB": 139576
+ }
+]

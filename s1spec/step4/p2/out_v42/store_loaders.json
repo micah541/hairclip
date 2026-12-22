@@ -1,0 +1,398 @@
+{
+ "v32#2": {
+  "stage": "switch (P1 -> P2 at slab 2), T6 = t6c",
+  "cmd": [
+   "python3",
+   "-I",
+   "switch.py",
+   "../t3/p1/ckpt/slab_00096.json",
+   "2",
+   "0.873067570143915"
+  ],
+  "imports_rep": true,
+  "declared": false,
+  "via": [
+   "t1/polstore.py",
+   "t6/base.py",
+   "t6/reader.py"
+  ],
+  "carried": []
+ },
+ "v32#4": {
+  "stage": "H1 exact points (16 x h1.py p<t_k>: Krawczyk, Lambda, certified rotation-mode term)",
+  "cmd": [
+   "python3",
+   "-I",
+   "h1_points.py"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py"
+  ],
+  "carried": []
+ },
+ "v32#6": {
+  "stage": "clam (error transfer; mu_e from the B1 constants)",
+  "cmd": [
+   "python3",
+   "-I",
+   "clam.py"
+  ],
+  "imports_rep": true,
+  "declared": false,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py"
+  ],
+  "carried": []
+ },
+ "v32#23": {
+  "stage": "Lemma O H1/H8 (t9_lemmaO.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_lemmaO.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "imports_rep": true,
+  "declared": false,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py",
+   "t6/reader.py"
+  ],
+  "carried": []
+ },
+ "v32#29": {
+  "stage": "v3.2: t9_lemmaO.py --v32",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_lemmaO.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180",
+   "--v32"
+  ],
+  "imports_rep": true,
+  "declared": false,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py",
+   "t6/reader.py"
+  ],
+  "carried": []
+ },
+ "v32#31": {
+  "stage": "axis crossing (informational; t9_axis_crossing.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_axis_crossing.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py"
+  ],
+  "carried": []
+ },
+ "v33#1": {
+  "stage": "h2f: base sums on [60, 700], 32 t_c balls (h2f_balls.py -> h2f_win.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2f_balls.py"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py"
+  ],
+  "carried": []
+ },
+ "v33#7": {
+  "stage": "fixed-L cone: Lemma O H1 graph (t9_lemmaO_v33.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "v33/t9_lemmaO_v33.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py",
+   "t6/reader.py"
+  ],
+  "carried": []
+ },
+ "v33#12": {
+  "stage": "M9: arb window/shell/(H2f) base sums, 32 t_c balls x 2 ball sets (m9_balls.py -> win_arb.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "m9_balls.py"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py"
+  ],
+  "carried": []
+ },
+ "v33#17": {
+  "stage": "M9: Lemma O H1 with the certified centre map (t9_lemmaO_v33_arb.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "v33/t9_lemmaO_v33_arb.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py",
+   "t6/reader.py"
+  ],
+  "carried": []
+ },
+ "v38#1": {
+  "stage": "h2f: base sums on [60, 700], 32 t_c balls (h2f_balls.py -> h2f_win.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2f_balls.py"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py"
+  ],
+  "carried": [
+   "carried_from"
+  ]
+ },
+ "v38#7": {
+  "stage": "fixed-L cone: Lemma O H1 graph (t9_lemmaO_v33.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "v33/t9_lemmaO_v33.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py",
+   "t6/reader.py"
+  ],
+  "carried": [
+   "carried_from"
+  ]
+ },
+ "v38#12": {
+  "stage": "M9: arb window/shell/(H2f) base sums, 32 t_c balls x 2 ball sets (m9_balls.py -> win_arb.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "m9_balls.py"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py"
+  ],
+  "carried": [
+   "carried_from"
+  ]
+ },
+ "v38#17": {
+  "stage": "M9: Lemma O H1 with the certified centre map (t9_lemmaO_v33_arb.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "v33/t9_lemmaO_v33_arb.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py",
+   "t6/reader.py"
+  ],
+  "carried": [
+   "carried_from"
+  ]
+ },
+ "v38#23": {
+  "stage": "(GS) at tau_1: tip arc a normal graph over S1 on |x| <= 60.25 (GS_tau1_v38.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "GS_tau1_v38.py"
+  ],
+  "imports_rep": true,
+  "declared": false,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py"
+  ],
+  "carried": []
+ },
+ "v41#1": {
+  "stage": "h2f: base sums on [60, 700], 32 t_c balls (h2f_balls.py -> h2f_win.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2f_balls.py"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py"
+  ],
+  "carried": [
+   "carried_from",
+   "carried_from_v38",
+   "carried_from_v39",
+   "carried_from_v40"
+  ]
+ },
+ "v41#7": {
+  "stage": "fixed-L cone: Lemma O H1 graph (t9_lemmaO_v33.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "v33/t9_lemmaO_v33.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py",
+   "t6/reader.py"
+  ],
+  "carried": [
+   "carried_from",
+   "carried_from_v38",
+   "carried_from_v39",
+   "carried_from_v40"
+  ]
+ },
+ "v41#12": {
+  "stage": "M9: arb window/shell/(H2f) base sums, 32 t_c balls x 2 ball sets (m9_balls.py -> win_arb.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "m9_balls.py"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py"
+  ],
+  "carried": [
+   "carried_from",
+   "carried_from_v38",
+   "carried_from_v39",
+   "carried_from_v40"
+  ]
+ },
+ "v41#17": {
+  "stage": "M9: Lemma O H1 with the certified centre map (t9_lemmaO_v33_arb.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "v33/t9_lemmaO_v33_arb.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "imports_rep": true,
+  "declared": true,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py",
+   "t6/reader.py"
+  ],
+  "carried": [
+   "carried_from",
+   "carried_from_v38",
+   "carried_from_v39",
+   "carried_from_v40"
+  ]
+ },
+ "v41#23": {
+  "stage": "(GS) at tau_1: tip arc a normal graph over S1 on |x| <= 60.25 (GS_tau1_v38.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "GS_tau1_v38.py"
+  ],
+  "imports_rep": true,
+  "declared": false,
+  "via": [
+   "p2/t9h/basegeo.py",
+   "t1/polstore.py",
+   "t6/base.py"
+  ],
+  "carried": [
+   "carried_from_v38",
+   "carried_from_v39",
+   "carried_from_v40"
+  ]
+ }
+}

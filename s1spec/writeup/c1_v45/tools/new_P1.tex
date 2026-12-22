@@ -1,0 +1,32 @@
+%======================================================================
+\section{P1: the enclosures hold for the smooth flow ($0\le t\le t_{96}$)}
+\begin{lemma}[first exit for a smooth solution]\label{C1:lem:exit}
+Let $I=[\sigma_-,\sigma_-+\Delta]$ be a P1 sub-interval, $0<s_0\le\Delta$, and let $\mathrm{th}$ be jointly $C^\infty$ on $[\sigma_-,\sigma_-+s_0]\times\mathbb S^1$, odd in $\alpha$, and solve \eqref{C1:eq:P1} pointwise. Suppose $\mathrm{th}(\sigma_-)=\bar u(0)+P(0)\rho+z(0)$ with $|\rho_i|\le w_i$, $|z_n(0)|\le a_n$. Then $z(s):=\mathrm{th}(\sigma_-+s)-\bar u(s)-P(s)\rho$ satisfies, for all $s\in[0,s_0]$ and all $n$,
+\[
+|z_n(s)|\le g_n(s)<Y_n .
+\]
+\end{lemma}
+\begin{proof}\tH.
+\emph{(1) Fourier form.} $\mathrm{th}$ is smooth on a compact set, so integrating by parts seven times gives $|u_n(s)|\le Cn^{-7}$ for all $s\in[0,s_0]$, with one constant $C$. Then the coefficients of $v$ and $w$ are $O(n^{-6})$ and $O(n^{-5})$, all convolution sums in $N$ converge absolutely, and \eqref{C1:eq:P1} is equivalent to $u_n'=-\lambda_nu_n+N_n(u)$ for every $n$. Since $\bar u$ and $P$ have finitely many modes, subtracting gives
+\[
+z_n'=-\lambda_nz_n+f_n,\qquad f_n=(Jz)_n+Q_n(s,P\rho+z)-r_n-(D\rho)_n ,
+\]
+again with absolutely convergent sums; $\rho$ is constant.
+
+\emph{(2) Only finitely many modes can exit.} Let $n_0>N_c$ be larger than every mode of $\bar u$ and $P$ and larger than $C/T$. For $n\ge n_0$ and all $s\in[0,s_0]$, $|z_n(s)|=|u_n(s)|\le Cn^{-7}<Tn^{-6}=Y_n$. Let $s^*$ be the supremum of the $s\in[0,s_0]$ such that $|z_n|\le Y_n$ on $[0,s]$ for all $n$. The finitely many $z_n$, $n<n_0$, are continuous and $|z_n(0)|\le a_n<Y_n$, so $s^*>0$ and the bounds hold on $[0,s^*]$.
+
+\emph{(3) Strict improvement.} On $[0,s^*]$, \eqref{C1:eq:F} gives $|f_n|\le F_n$, and Duhamel's formula gives $|z_n(s)|\le g_n(s)$. The derivative $g_n'(s)=e^{-\lambda_ns}(F_n-\lambda_na_n)$ has constant sign, so $g_n(s)\le\max(a_n,g_n(\Delta))<Y_n$. If $s^*<s_0$, the finitely many continuous $z_n$, $n<n_0$, satisfy $|z_n|\le Y_n$ slightly beyond $s^*$, and the others always do; this contradicts the choice of $s^*$. So $s^*=s_0$.
+\end{proof}
+\noindent The lemma needs neither the existence of a solution with rough data nor a uniqueness theorem in a rough class: the solution is the given smooth flow. Only (1) uses its smoothness, and only qualitatively.
+
+\begin{proposition}[P1 for the flow]\label{C1:prop:P1}
+There is a time $t_{96}<T_*$ with $\sigma^\gamma(t_{96})=\sigma_{96}$. For $t\in[0,t_{96}]$ the function $\mathrm{th}^\gamma$, the length $L$, the clock and $X_0^\gamma$ lie in the P1 enclosures; in particular $\mathrm{th}^\gamma(t_{96})\in\mathcal U_+(I_K)$, $I_K$ the last sub-interval, and $t_{96}$ lies in step~4's enclosure of it.
+\end{proposition}
+\begin{proof}\tH.
+\emph{Enclosures as long as the flow lives.} Let $t'<T_*$ with $\sigma^\gamma(t')\le\sigma_{96}$. By Lemma~\ref{C1:lem:gauge}, $\mathrm{th}^\gamma$ as a function of $\sigma$ is jointly smooth on $[0,\sigma^\gamma(t')]$, odd, and solves \eqref{C1:eq:P1}. It starts from $\mathrm{th}_0\in\mathcal U_-(I_1)$. Apply Lemma~\ref{C1:lem:exit} on $I_1,I_2,\dots$ in turn, on the last one with $s_0$ possibly smaller than $\Delta$: at the end of $I_k$ the state is in $\mathcal U_+(I_k)\subset\mathcal U_-(I_{k+1})$. So $\mathrm{th}^\gamma$ is in the enclosures on $[0,\sigma^\gamma(t')]$, and so are $L,t,X_0$, which solve the slaved equations (Lemma~\ref{C1:lem:gauge}(c)).
+
+\emph{The flow reaches $\sigma_{96}$.} Suppose $\sigma^\gamma(t)\le\sigma_{96}$ for all $t<T_*$. Then the enclosures hold for all $t<T_*$. They bound $\|v\|_\infty\le\sum_nn|u_n|$ (the tail is $\sum Tn^{-5}$) and bound $L$ below by a positive number, uniformly over the finitely many sub-intervals. Hence $\int_{\gamma(t)}k^2ds=\frac{2\pi}L\int_0^{2\pi}(1+v)^2d\alpha$ (Y2a \tS) is bounded on $[0,T_*)$, and $T_*=\infty$ by Lemma~\ref{C1:lem:max}. But $L$ is nonincreasing, so $\sigma^\gamma(t)\ge(2\pi/L_0)^4t\to\infty$, a contradiction. So $\sigma^\gamma(t')>\sigma_{96}$ for some $t'<T_*$, and $t_{96}$ exists because $\sigma^\gamma$ is continuous and increasing.
+\end{proof}
+\begin{remark}[the older route]
+\fn{step4_proof_v4.tex} (Lemma ``first exit and Galerkin limit'' and its appendix) constructs a solution in $C^0H^5\cap C^1L^2$ from the same certificates. Text v44 identified it with the smooth flow by an $L^2$ uniqueness lemma (in Lean: \fn{C1/Uniqueness.lean}). That route remains valid and is independent of the one above; it is no longer needed.
+\end{remark}

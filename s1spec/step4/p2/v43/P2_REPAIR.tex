@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\newtheorem{lemma}{Lemma}\newtheorem{prop}[lemma]{Proposition}
+\newcommand{\abs}[1]{|#1|}\newcommand{\norm}[1]{\|#1\|}\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Lam}{\Lambda_e}\newcommand{\Yb}{\bar Y}\newcommand{\eps}{\varepsilon}\newcommand{\cL}{\mathcal L}\newcommand{\lt}{\tilde\ell}
+\newcommand{\cert}{\textup{[cert]}}\newcommand{\hand}{\textup{[hand]}}\newcommand{\sym}{\textup{[sym]}}\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\title{Repair of Theorem P2, Steps 2 and 4--7 (stage v43)}\date{22 December 2026}
+\begin{document}\maketitle
+\noindent This note replaces, in \fn{writeup/step4_proof_v3/step4_proof_v3.tex}, the parts of the proof of Theorem~P2 named below. Notation is that of \S``Objects'' there. The statement of Theorem~P2 is unchanged except that the box $x^2\abs{e'''}\le\eta_F$ is dropped on $14\le y<22$ and the constants $\varrho_c$, $A_j$ and the level change (Table~\ref{tab}).
+Labels: \cert\ outward arb or outward doubles; \sym\ sympy residual $0$ (\fn{sym43.py}); \hand\ proved here by hand. Everything not mentioned stands as written in step~4 and is not re-reviewed here. All files are in \fn{s1spec/step4/p2/v43/}.
+
+\section{Conventions and corrected definitions}
+\textbf{Weight.} $W_\infty=(1+X^2)^{-2}$ with $X=\lt\,\Phi(x/\lt)$, the \emph{flattened} weight, even about $x=\lt$; $W_\infty=(1+x^2)^{-2}$ only for $x\le\lt/2$. (The text of step~4 states $(1+x^2)^{-2}$ on all of $[10.25,\lt]$. With that weight a boundary term $\frac12\abs{W'(\lt)}e''(\lt)^2$ of the wrong sign would remain. The code always used the flattened weight.) $\Phi$ is concave with $\Phi(1)=0.8828125$, so $\Phi(s)\ge\Phi(1)s$ and
+\begin{equation}\label{flat}(1+x^2)^{-2}\le W_\infty\le\Phi(1)^{-4}(1+x^2)^{-2}.\end{equation}
+\textbf{Constants.} $\eps=10^{-5}$, $\eps_I=3\cdot10^{-5}$, $\mu=0.036$, $\theta_0=0.025$, $\Phi_1=1.083$, $\Phi_2=1.3$; $\Lam=A^2+\eps B^2+\mu(V_0^2+\eps_IV_2^2)$, and
+$\mathfrak D=\frac{\theta_0}4B^2+\frac\eps8D_4^2+\frac\mu8V_2^2+\frac{\mu\eps_I}8V_4^2$. Put $\Theta:=V_4+2\Psi_1V_3+2c_{1W}V_2$ and $\Delta:=D_4+2\Phi_1W_3+\Phi_2B$, so $\norm{D_\rho u}_\rho\le\Delta$ and $\abs{(W_\infty v'')''}\le W_\infty(\abs{v''''}+2\Psi_1\abs{v'''}+2c_{1W}\abs{v''})$.
+\textbf{Pointwise bound.} Lemma~4b: $\abs{e(x)}\le c_e(x)\Lam^{1/2}$, $c_e(x)^2=(\Phi_1+2s)/\rho(x)$ for $x\le16.25$, and $c_e(x)^2=K_e(16.25)^2+H(x)^2/\mu$ beyond (this majorant is also valid on $[16.25,34.25]$).
+\textbf{Boxes.} $\mathbb B'$ is replaced by $\mathbb B'_{43}$: as before for $y\ge28$; for $y<28$, $\abs e,\abs{e'}\le\eta_1$ and $x\abs{e''}\le\eta_F$; and $x^2\abs{e'''}\le\eta_F$ \emph{only for} $22\le y\le28.001$. There is no condition on $e'''$ for $y<22$.
+
+\section{Steps 2 and 4: the omitted linear terms}
+\begin{lemma}[identities \sym]\label{id}
+Let $b_1=-5\tilde\kappa\tilde\kappa'-c\tilde q-\tilde b\tilde t_1+\varpi$, $b_2=-\tilde\kappa^2$, $b_0=c-3\tilde\kappa'^2-4\tilde\kappa\tilde\kappa''$ ($r$ the base residual) and $\cL e=-e''''+b_2e''+b_1e'+b_0e$. Then
+\begin{align*}
+(\cL e)'&=-v''''+b_2v''+c_1v'+c_0v+b_0'e\qquad(v=e'),\\ c_1&=b_1+b_2',\qquad c_0=b_1'+b_0=-8\tilde\kappa'^2-10\tilde\kappa\tilde\kappa''+\tilde\kappa r,\\
+b_0'&=-10\tilde\kappa'\tilde\kappa''-4\tilde\kappa\tilde\kappa''',\qquad c_1''+2c_0'=-74\tilde\kappa'\tilde\kappa''-28\tilde\kappa\tilde\kappa'''+3(\tilde\kappa r)',\\
+c_0''&=-26\tilde\kappa''^2-36\tilde\kappa'\tilde\kappa'''-10\tilde\kappa\tilde\kappa''''+(\tilde\kappa r)'',\\
+(c_1v'+c_0v)''&=c_1v'''+(2c_1'+c_0)v''+(c_1''+2c_0')v'+c_0''v,\\
+\chi\cL e-\cL(\chi e)&=4\chi'e'''+6\chi''e''+(4\chi'''-2b_2\chi')e'+(\chi''''-b_2\chi''-b_1\chi')e .
+\end{align*}
+\end{lemma}
+\begin{lemma}[linear gaps \cert]\label{gaps}
+On every slab $2$--$180$, with the constants of \fn{out/lin43.json}, each of the following is at most the stated bound.
+\begin{enumerate}[label=(G\arabic*),leftmargin=3em]
+\item \emph{(E2), strip term in $e$:} $\eps\abs{\ip{(\chi''''-b_2\chi''-b_1\chi')e}{D_\rho u}_\rho}\le\eps\,G_1\Lam^{1/2}\Delta$, $G_1\le0.379$.
+\item \emph{(M), strip:} the part of $\hat x$ produced by $\ip{\chi\cL e-\cL(\chi e)}{\hat\varphi_j}_\rho$ is at most $x_{\rm st}:=1.001\sqrt3\,\bar m\,(q_0\Lam^{1/2}+q_1V_0+q_2V_1+q_3V_2)$. It enters (E0), (E2), (I0), (I2) with the factors $\sqrt3A$, $\eps g_{2E}B$, $\mu g_0V_0$, $\mu\eps_Ig_2\Theta$, as every other part of $\hat x$ does.
+\item \emph{(I0) and (I2), the source $b_0'e$:} $\mu G_3\Lam^{1/2}V_0$ and $\mu\eps_IG_3\Lam^{1/2}\Theta$, where $G_3^2=\int_{10.25}^{\lt}W_\infty b_0'^2c_e^2\le(4.69\cdot10^{-4})^2$.
+\item \emph{(I2), lower couplings:} $\mu\eps_I(\sup\abs{c_1''+2c_0'}V_1V_2+\sup\abs{c_0''}V_0V_2)$.
+\item \emph{(E0), strip:} the missing factor of $s_{A0}$: $(\Phi_1-1)s_{A0}A^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}\hand\ (G1) Cauchy--Schwarz in $L^2_\rho$; $G_1^2=\int_{\rm strip}\rho(\abs{\chi''''}+\tilde\kappa^2\abs{\chi''}+\abs{b_1\chi'})^2c_e^2$. (G2) $\abs{\hat\varphi_j}\le81.03$ \cert; for the $e',e'',e'''$ terms $\int\rho\abs{c_m}\abs{v^{(m-1)}}\le(\int\rho^2c_m^2/W_\infty)^{1/2}V_{m-1}$, since $\zeta_\infty=1$ on the strip; the factor $1.001$ is $(1-\bar m\norm E)^{-1}$ in the box. (G3) Cauchy--Schwarz with $\zeta_\infty\le1$. This bounds the \emph{whole} term $\zeta_\infty b_0'e$ on $[10.25,\lt]$ and so contains the ramp and the boundary term of the Hardy step at $16.25$; the Hardy term already in the closure is kept, so part is counted twice. In (I2), $\int(W_\infty v'')''\zeta_\infty b_0'e$ is paired without moving derivatives. (G4) is Lemma~\ref{id}. (G5) Lemma~4b(i) has $\Phi_1A^2$ where $s_{A0}$ used $A^2$. The integrals are upper Riemann sums over the stored jet hulls, which are checked to cover $[10.25,\lt]$.
+\end{proof}
+\begin{prop}[closure \cert]\label{clos}
+For every certificate interval of slabs $2$--$180$, with NL the 55 terms of Lemma~4c and LIN the terms (G1)--(G5),
+\[\mathfrak Q_c(z)-\mathfrak D-\mathrm{NL}(z)-\mathrm{LIN}(z)\ge\varrho_c\Lam,\qquad\min\varrho_c=0.04492\ (\text{was }0.04711).\]
+\end{prop}
+\begin{proof} \fn{closure43.py}: every coefficient is an arb ball. $\Lam^{1/2}X\le\frac t2\Lam+\frac1{2t}X^2$ and AM--GM give a symmetric $6\times6$ form whose positivity is proved by $LDL^T$ in arb. The constants which \fn{tip7.py}, \fn{merge.py} formed by round-to-nearest sums and products of fewer than $4000$ nonnegative doubles are inflated (infima: deflated) by the relative amount $10^{-12}>4000\cdot2^{-53}$. With LIN and the inflation off, the script returns the pinned $\varrho_c$ on all 25 intervals.
+\end{proof}
+
+\section{Steps 4 and 5: residual terms and the level}
+\begin{lemma}[residual in (I0), (I2)]\label{res}
+Let $S_1=\int_0^xr$, $z_1=2.1875/6\ge\sup\abs{\zeta_\infty'}$, $z_2=7.53/36\ge\sup\abs{\zeta_\infty''}$, and let $r$ be the base residual. Then
+\begin{multline*}\Bigl|\int W_\infty\zeta_\infty v\,r'\Bigr|\le\hat R_1(V_2+2\Psi_1V_1+2c_{1W}V_0)+S_r\bigl(2z_1(V_1+\Psi_1V_0)+z_2V_0\bigr)+S_e(V_1+V_2),\end{multline*}
+$\hat R_1=\Phi(1)^{-2}R_1$, $S_r^2=(1+10.25^2)^{-2}(2\norm r\norm{S_2}+4\norm{S_2}^2)$ with $L^2(9.25,17.25)$ norms, $S_e=\abs{S_1(\lt)}W_\infty(\lt)^{1/2}$; and $\abs{\int(W_\infty v'')''\zeta_\infty r'}\le\Phi(1)^{-2}R^I_s\,\Theta$ with no flux at $\lt$.
+\end{lemma}
+\begin{proof}\hand\ By \sym, $\int W\zeta vr'=\int(W\zeta v)''S_1+[W\zeta vr-(W\zeta v)'S_1]$. At $10.25$ all terms vanish ($\zeta$ is flat to order $4$). At $\lt$: $v=e'=0$, so the flux is $-W(\lt)v'(\lt)S_1(\lt)$; it does \emph{not} vanish, because $e''$ is even about $\lt$. By the trace inequality on $[\lt/2,\lt]$, where $W_\infty$ is nonincreasing and which has length $\ge2$: $W(\lt)v'(\lt)^2\le\frac2{\lt}V_1^2+2V_1V_2\le(V_1+V_2)^2$. Expand $(W\zeta v)''=\zeta(Wv)''+2\zeta'(Wv)'+\zeta''Wv$. The first part gives $\hat R_1$, where \eqref{flat} converts T6's weight $(1+x^2)^{-2}$ (factor $\Phi(1)^{-2}\le1.2831$ for norms). For the others, take a cut-off $g$ on $[9.25,17.25]$ with $g=1$ on $[10.25,16.25]$, $\abs{g'}\le1$. From $g^2S_2'^2=(g^2S_2S_2')'-g^2S_2S_2''-2gg'S_2S_2'$ \sym, $X^2\le\norm{S_2}\norm r+2\norm{S_2}X$ for $X=\norm{gS_1}$, hence $X^2\le2\norm{S_2}\norm r+4\norm{S_2}^2$; and $\norm{S_2}_{L^2(9.25,17.25)}\le R_2\,\rho(17.25)^{-1/2}$. For (I2), $r'(\lt)=0$ and $v''(\lt)=e'''(\lt)=0$ by symmetry, so the pairing needs no integration by parts at $\lt$.
+\end{proof}
+\noindent\textbf{Level} \cert\ (\fn{ycomp43.py}). With Proposition~\ref{clos} and Lemma~\ref{res} the comparison lemma of Step~5 gives $\sqrt{\Lam(\tau)}\le\max(6.21\cdot10^{-13},4.1743\cdot10^{-14})<\Yb=10^{-12}$ (old level $3.2137\cdot10^{-14}$). The hypothesis $\sqrt{\Lam}\le\Yb$ is therefore improved strictly, with factor $1.61$, set by the switch and not by the flow.
+
+\section{Step 6: Lemma J, corrected}
+Lemma~J(3),(4) multiplied (I0), (I2) by $\omega=e^{-\lambda(\tau-s)}$ but omitted $N_{I0},N_{I2}$ (the parts of NL coming from (I0), (I2)) and the terms of Lemmas~\ref{gaps}, \ref{res}. Independently of (I0), (I2), the closure alone gives, per unit $\Yb^2$,
+\begin{equation}\label{lamroute}J_A\le\tfrac1\lambda,\ J_{V_0}\le\tfrac1{\lambda\mu},\ J_B\le\tfrac{4\mathfrak B}{\theta_0},\ J_{D_4}\le\tfrac{8\mathfrak B}\eps,\ J_{V_2}\le\tfrac{8\mathfrak B}\mu,\ J_{V_4}\le\tfrac{8\mathfrak B}{\mu\eps_I},\end{equation}
+and $J_{V_1},J_{V_3},J_{W_1},J_{W_3}$ by interpolation. Here $\varrho$ may be any number with $\varrho\le\varrho_c$ and level$(\varrho)\le\Yb$; we use the minimum, $0.04491$, on all slabs (checked in the script).
+\begin{lemma}[J$'$ \hand]\label{J}
+Let $E_0,E_2$ be the sums $\sum c_{ab}\sqrt{J_aJ_b}$ over the terms $c_{ab}ab$ of $N_{I0}$, resp.\ $N_{I2}$ and (G4), evaluated with \eqref{lamroute}, and let $x_{\rm ex}\Yb$ bound $x_{\rm st}+x_{\rm NL}+1.001x_r$. Then Lemma~J holds with
+$K$ replaced by $K+E_0$, $C_x\gamma_0$ by $C_x\gamma_0+G_3+g_0x_{\rm ex}$, the bracket of (4) enlarged by $(G_3+g_2x_{\rm ex})/\sqrt\lambda$, its right side enlarged by $4E_2$, and the residual terms by those of Lemma~\ref{res}; and $\omega(\tau_0)$ is $e^{-\lambda(\tau-\tau_a)}$ with $\tau_a$ the switch label, not the start of the first slab.
+\end{lemma}
+\begin{proof} Integrate (I0), (I2) against $\omega$. Each new term is a product; by Cauchy--Schwarz in time $\int\omega ab\le\sqrt{J_aJ_b}$. The bounds \eqref{lamroute} do not use (I0) or (I2), so nothing is circular. A term $\kappa\Lam^{1/2}V_0$ gives $\kappa\sqrt{J_AJ_{V_0}}$ because $\Lam\le\Yb^2$ and $\int\omega\le1/\lambda$. In (4) the coefficient of $V_4^2$ kept on the left is $\frac14$, whence the factor $4$.
+\end{proof}
+\noindent In all other uses, $\abs{\hat x}\le C_x\Yb+x_r$ stays valid: $\sqrt{\Lam}\le6.21\cdot10^{-13}$, so $C_x\sqrt{\Lam}+x_{\rm ex}\Yb\le(0.621\,C_x+0.0177)\Yb<C_x\Yb$, where $C_x=7.8237$ is the constant used by the scripts for all slabs. Hence the frame-speed bound and the clock $t_1$ do not move.
+
+\section{Step 6: the box H1 on the ramp}
+Lemma~N3$'$ used $x^2\abs{e'''}\le\eta_F=10^{-2}$ on the ramp $14\le y\le22$, where nothing bounds $e'''$ at a fixed time: $T_j$ vanishes at $y=14$, and $V_3$ is controlled only in $L^2$ in time. We remove it.
+\begin{lemma}[structure \sym]\label{str}
+Let $Z_3=\sup_{\rm ramp}\abs{e'''}$, $Z_b:=10^{-2}/16.2502^2$ (at most the value used by \fn{n3far.py}) and $t:=\max(1,Z_3/Z_b)$. In \fn{n3far.py}, with the Young weights and $\eps_1$ held fixed at their values for $Z_b$, replacing the box value $Z_b$ by $Z_3$ on the ramp multiplies the ramp parts of $\Delta k_{jj},\Delta k_{jm},\Delta d_{jm},hf_j$ by at most $t^2$, those of $\Delta c_{jm}$ by at most $t$, and leaves $\Delta\theta_j,\Delta\sigma_j$ unchanged.
+\end{lemma}
+\begin{proof} $\tilde A,\tilde A'$, $A_2$ and $(1/\mathsf a)^{(m)}$, $m\le2$, do not contain $e'''$; $\tilde A''$, $(1/\mathsf a)'''$ and $(1/\mathsf a)''''|_{e''''=0}$ are affine in $e'''$; $A_3$ is affine in $e''$, so $e'''$ enters $a_\flat$ linearly \sym. If $f=\alpha+\beta e'''$ then $\sup_{\abs{e'''}\le tZ_b}\abs f=\abs\alpha+t\abs\beta Z_b\le t\sup_{\abs{e'''}\le Z_b}\abs f$ for $t\ge1$. The majorants $\alpha_0$, $\Psi_{j,j+2}$, $\Psi_{j,j+1}$, $\beta_i$ are polynomials of degree $\le1$ in $Z_3$ with nonnegative coefficients \sym\ (the functions \fn{psi}, \fn{betas} run on symbols). $\Delta k,\Delta d,hf$ are quadratic in them (or linear times factors free of $e'''$), $\Delta c$ is linear. $\Delta\theta$, $\Delta\sigma$ contain on the ramp only $\tilde A^+$, $\alpha_1$ and the fixed weights.
+\end{proof}
+\begin{lemma}[$e'''$ in $L^4$ in time \hand]\label{L4}
+With $W_*=(1+26.2501^2)^{-2}$, $a=\frac12+2\sqrt{c_{1W}}$ and every $x$ in the ramp,
+\[\abs{v''(x)}^2\le W_*^{-1}\bigl(aV_2^2+2V_2^{3/2}V_4^{1/2}\bigr),\qquad (t^2-1)^+\le\tfrac14(Z_3/Z_b)^4,\quad(t-1)^+\le\tfrac18(Z_3/Z_b)^4 .\]
+Consequently, with $V_2\le v_2\Yb$, $v_2=(\mu\eps_I)^{-1/2}$, $V_m\le v_m\Yb$ $(m\le2)$ and $G=\frac1{2W_*^2Z_b^4}$,
+\begin{align*}
+\int\omega(t^2-1)^+V_m^2&\le G\,v_m^2\Yb^2P\quad(m\le2),\qquad P:=v_2^2\Yb^2\int\omega\bigl(a^2V_2^2+4V_2V_4\bigr)\le v_2^2\Yb^4\bigl(a^2J_2+4\sqrt{J_2J_4}\bigr),\\
+\int\omega(t^2-1)^+V_3^2&\le G\,v_2^4\Yb^6\bigl[a^2(\sqrt{J_2J_4}+c_{1W}J_2)+4(J_4+c_{1W}\sqrt{J_2J_4})\bigr],\qquad\int\omega(t-1)^+\le\tfrac12GP .
+\end{align*}
+\end{lemma}
+\begin{proof} For $f=v''$ on $[x,x+2]$: $f(x)^2\le\frac12\int f^2+2\norm f\norm{f'}$, $W_\infty\ge W_*$ there, so $f(x)^2\le W_*^{-1}(\frac12V_2^2+2V_2V_3)$; and $V_3^2\le V_2V_4+c_{1W}V_2^2$. Square: $(aV_2^2+2V_2^{3/2}V_4^{1/2})^2\le2(a^2V_2^4+4V_2^3V_4)$. For $m=3$ use $V_3^2\le V_2V_4+c_{1W}V_2^2$ again: the degree in $V_4$ is at most $2$, which is what $J_4$ controls. $t^2-1\le t^4/4$ and $t-1\le\frac{27}{256}t^4$ for $t\ge1$. Finally $e'''=v''$ where $\zeta_\infty=1$, that is $x\ge16.25$. On the sliver $16.24908\le x\le16.25$, $\abs{e'''}\le(1+10^{-13})(\abs{v''}+2\abs{\zeta'}\abs{e''}+\abs{\zeta''}\abs{e'})\le(1+10^{-13})\abs{v''}+3\cdot10^{-12}$; this shift is absorbed because the true reference box $10^{-2}/x_{lo}^2$, $x_{lo}\le16.24909$, exceeds $Z_b$ by the relative amount $1.3\cdot10^{-4}$, i.e.\ by $5\cdot10^{-9}$.
+\end{proof}
+\begin{lemma}[sliver \cert+\hand]\label{sl}
+$T_j$ starts at $y_a=14$, i.e.\ $x_a=16.24908<16.25$, so on $14\le y\le14.0009224$ one has $w_m=e^{(m+1)}$ but $\zeta_\infty\ne1$. Replacing $\int M W w_m^2$ by $\sup M\,V_m^2$ there costs at most the factor $1+10^{-9}$ in the inflow.
+\end{lemma}
+\begin{proof} On the sliver every ramp cost density is a nonnegative quadratic form in $\sqrt{T}$ and $\abs{T^{(m)}}/\sqrt T$, or linear in $\abs{T^{(m)}}$, and these are $\le r_2=7.7\cdot10^{-4}$ times their (squared) values at $y=18$ \cert; so the density is far below half its supremum. Write $\zeta w_m=v^{(m)}-\sum_{i\ge1}\binom mi\zeta^{(i)}w_{m-i}$, with $\abs{\zeta^{(i)}}\le(8.5\cdot10^{-11},2.8\cdot10^{-7},6.0\cdot10^{-4})$. The square of $v^{(m)}$ is covered by the supremum elsewhere; the rest, integrated in time, is at most $3.3\cdot10^{-11}$ of $J_m$ (\fn{h1check43.py}, part d).
+\end{proof}
+\begin{prop}[far field without the ramp box]\label{H1}
+Let $[\tau_a,\tau']$ be an interval on which $\sqrt{\Lam}\le\Yb$ and the boxes $\mathbb B\cup\mathbb B'_{43}$ hold. Then on it $\sqrt{F_j}\le A_j\Yb+B_j$ with the constants of \fn{out/amp43.json}, and all boxes of $\mathbb B\cup\mathbb B'_{43}$ hold with strict inequality.
+\end{prop}
+\begin{proof} \emph{Differential inequality.} By Lemma~F, N3$'$ and Lemma~\ref{str}, for a.e.\ $\tau$: $F_j'\le-\lambda_jF_j+2(g_j+g_j^{\rm ex})\sqrt{F_j}+h_j+h_j^{\rm ex}$, where $g_j,h_j$ are as in the pinned stage (box value $Z_b$) and
+\[h_j^{\rm ex}=(t^2-1)^+\Bigl[\Delta k_{jj}V_j^2+\sum_{m<j}(\Delta k_{jm}V_m^2+\Delta d_{jm}F_m)+hf_j\Bigr],\quad g_j^{\rm ex}=(t-1)^+\sum_{m<j}\tfrac12\Delta c_{jm}\sqrt{F_m}.\]
+\emph{Integration.} Comparison C1 needs only $\int\omega h$ and $\int\omega^{1/2}g$. Lemma~\ref{L4} bounds the extra parts, with $F_m\le(A_m\Yb+B_m)^2$ for $m<j$ already proved on the interval, and with $\omega$ at rate $\lambda_j/2$ for $g_j^{\rm ex}$. The integrals start at $\tau_a$. No smoothing time and no pointwise datum for $e'''$ on the ramp at $\tau_a$ is needed: $J_{V_4}$ is bounded from $\tau_a$ on through $\mu\eps_IV_2(\tau_a)^2\le\Lam(\tau_a)$, and $F_j(\tau_a)\le F_j^0$ is the switch lemma. In C5 the extra parts enter $\int_WD_2$ in the same way. \emph{Size} \cert: at $\Yb=10^{-12}$ the excess is at most $(1.0\cdot10^{-7},7.6\cdot10^{-7},9.3\cdot10^{-6},9.2\cdot10^{-8})$ of the inflow at levels $0,\dots,3$, and at most $2\cdot10^{-17}$ in $\sqrt{F_3}$ from $g^{\rm ex}$.
+\emph{Boxes} \cert, at $\Yb_{\rm box}=1.7\cdot10^{-12}$ and hence for all smaller $\Yb$. For $y\ge28$: \fn{n3boxes.py} with the new amplitudes. For $22\le y\le28.001$: $T_j=28y^{2j-2}$ there, and the trace inequality on $[22,28]$ with $F_2,F_3$ at the \emph{same time} gives $x^2\abs{e'''}\le6.9\cdot10^{-5}$ (room $145$). For $14\le y\le28.001$: $x\abs{e''}\le2.1\cdot10^{-5}$ from $V_1,V_2$ (room $499$). $\abs e,\abs{e'}\le\eta_1$ is Lemma~4b.
+\emph{No circularity.} In order: the hypotheses give (Y) (Proposition~\ref{clos}, which uses no $e'''$ box below $x=30.25$), then Lemma~\ref{J}, then $F_0,\dots,F_3$ in this order, then the boxes. $Z_3$ is never assumed bounded; $t$ is a measurable function of time.
+\end{proof}
+
+\section{Step 7 and (P2-a)}
+Step~7 is unchanged with $\mathbb B'_{43}$ for $\mathbb B'$: the set of $\tau'$ for which the decomposition, $\sqrt{\Lam}\le\Yb$ and the boxes hold on $[\tau_a,\tau']$ is closed (the boxes are closed conditions on quantities continuous in $\tau$: $e\in C^4$), contains $\tau_a$, and is open by the strict inequalities of Proposition~\ref{H1} and of the level. In \fn{C1_identification_v44.tex}, Lemma (P2-a): step (c) uses the strictness of ``the boxes'' and step (f) their closing. Both hold for $\mathbb B\cup\mathbb B'_{43}$. Step (e) and Lemma~\ref{gaps} use only $\abs e,\abs{e'},\abs{\tilde\kappa e}$. No other place in step~4, in the hand-off scripts or in the C-1 texts uses $e'''$ on $y<22$: the cone and window scripts use the core box from $y\ge40$, and the shells $[14,60]$ are bounded by $\Lam$ alone \hand\ (read in \fn{t9.py}, \fn{h4loc.py}, \fn{nlterms7.py}).
+
+\section{(H1) for the true curve (audit item F-4)}
+\begin{lemma} Let $F_b,F_t$ be the constraint maps of the base and of the true curve at $t_1$ in $p=(x_c,\lambda,\alpha)$ and $p_b$ the certified zero of $F_b$. Then $F_t$ has a zero $p_t$ with $\abs{p_t-p_b}\le(7.79\cdot10^{-12},4.35\cdot10^{-12},7.28\cdot10^{-13})$ componentwise.
+\end{lemma}
+\begin{proof} $\delta=F_t-F_b$ satisfies $\abs{\delta_j(p)}\le1.01(1+t)\norm{f_j}_\rho\Yb$ for all $p$ in the parameter box. $M(p)=\int_0^1DF_b(p_b+s(p-p_b))\,ds$ is continuous and lies in the convex matrix hull $[M]$ computed over $P_{\rm hull}$ widened by $10^{-10}$ \cert\ (\fn{clam_wide.py}). Every matrix in $[M]$ is invertible: with a fixed $R$, $\norm{I-RM}\le0.4091<1$ in a scaled maximum norm \cert. $p\mapsto p_b-M(p)^{-1}\delta(p)$ maps the closed box with the stated half-widths into itself, and this box lies in the widened hull ($7.8\cdot10^{-12}<10^{-10}$). Brouwer's theorem gives a fixed point, which is a zero of $F_t$. The factor $1.01$ (graph-map distortion) is the hand estimate of \fn{clam.py}.
+\end{proof}
+\noindent On the widened hull $\sqrt\Lambda\le2.2837\cdot10^{-8}<5\cdot10^{-8}$ and $\abs\alpha\le1.1913\cdot10^{-4}<1.5\cdot10^{-4}$.
+
+\section{Numbers}
+\begin{table}[h]\centering\small
+\begin{tabular}{p{6.3cm}ll}\toprule quantity & pinned & v43\\\midrule
+$\min\varrho_c$ & $0.04711$ & $0.04492$\\
+residual level of $\sqrt\Lam$ (limit $\Yb=10^{-12}$) & $3.214\cdot10^{-14}$ & $4.175\cdot10^{-14}$\\
+$A_0$ & $6.5782\cdot10^3$ & $6.5782\cdot10^3$\\ $A_1$ & $6.1636\cdot10^4$ & $6.3048\cdot10^4$\\ $A_2$ & $1.1237\cdot10^6$ & $1.1633\cdot10^6$\\ $A_3$ & $1.1238\cdot10^8$ & $1.1823\cdot10^8$\\
+$\Yb$ allowed by the $E_3$ window (binding) & $1.576\cdot10^{-11}$ & $1.498\cdot10^{-11}$\\
+$\Yb$ allowed by $K_4$ & $2.891\cdot10^{-11}$ & $2.760\cdot10^{-11}$\\
+far boxes at $\Yb$, rooms ($e,e',e'',e'''$; $y\ge28$) & $6.42,4.69,1.99,1.69$ & $6.43,4.57,1.92,1.70$\\
+$x^2\abs{e'''}$ on $22\le y\le28.001$ & not checked & $6.9\cdot10^{-5}$ (limit $10^{-2}$)\\
+(H2f) $G_2$ with error (threshold $10^{-5}$) & $2.43503\cdot10^{-6}$ & $2.43518\cdot10^{-6}$\\
+(H3) window margins, levels $0$--$3$ & $5.700,\,79.27,\,26.51,\,7.800$ & $5.700,\,79.27,\,26.50,\,7.703$\\
+$K_4$ on the $v33$ cone & $8.363\cdot10^{-4}$ & $8.720\cdot10^{-4}$\\
+(H4) far, minimum margin & $15.59$ & $14.41$\\
+$\sup\abs{\tilde\kappa e}$ (C-1) & $1.74285\cdot10^{-3}$ & $1.74285\cdot10^{-3}$\\\bottomrule
+\end{tabular}\caption{All entries \cert, conditional on the hand steps of this note and of step~4. The values are certified at $\Yb=10^{-12}$; the two ``allowed'' rows use the excess of Proposition~\ref{H1} at $\Yb=10^{-12}$ and are indicative for larger $\Yb$.}\label{tab}\end{table}
+\noindent $\abs\alpha$, $\sqrt\Lambda$, $t_1$, $\lambda_1$ and the switch depend on $\Yb$, $\bar x$ and the base only: none of their transitive inputs changes (\fn{out/inputs43.json}).
+\end{document}

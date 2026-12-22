@@ -1,0 +1,46 @@
+\subsubsection*{The ramp $14\le y\le22$ without a box for $e'''$}
+At a fixed time nothing bounds $e'''$ on $14\le y\le22$: $T_j$ vanishes at $y=14$, and $V_3$ is controlled only in $L^2$ in time. The coefficients of Lemma~N3$'$ contain $e'''$ there. We therefore let them depend on the unknown number $Z_3(\tau)=\sup_{14\le y\le22}\abs{e'''}$ and integrate this dependence in time.
+
+\begin{lemma}[structure; symbolic, \fn{sym43.py}]\label{lem:str}
+Let $Z_b:=10^{-2}/16.2502^2$ (at most the value used by \fn{n3far.py} on the ramp) and $t:=\max(1,Z_3/Z_b)$. Keep the Young weights and $\eps_1$ of \fn{n3far.py} at their values for $Z_b$. Replacing the bound $Z_b$ of $\abs{e'''}$ by $Z_3$ on the ramp multiplies the ramp parts of $\Delta k_{jj},\Delta k_{jm},\Delta d_{jm},hf_j$ by at most $t^2$ and those of $\Delta c_{jm}$ by at most $t$, and leaves $\Delta\theta_j,\Delta\sigma_j$ unchanged.
+\end{lemma}
+\begin{proof}
+$\tilde A,\tilde A'$, $A_2$ and $(1/\mathsf a)^{(m)}$, $m\le2$, do not contain $e'''$; $\tilde A''$, $(1/\mathsf a)'''$ and $(1/\mathsf a)''''|_{e''''=0}$ are affine in $e'''$; $A_3$ is affine in $e''$, so $e'''$ enters $a_\flat$ linearly. If $f=\alpha+\beta e'''$, then $\sup_{\abs{e'''}\le tZ_b}\abs f=\abs\alpha+t\abs\beta Z_b\le t\sup_{\abs{e'''}\le Z_b}\abs f$ for $t\ge1$. The majorants $\alpha_0$, $\Psi_{j,j+2}$, $\Psi_{j,j+1}$, $\beta_i$ are polynomials of degree $\le1$ in $Z_3$ with nonnegative coefficients (the functions \fn{psi}, \fn{betas} of the script, run on symbols). $\Delta k,\Delta d,hf$ are quadratic in them, or linear times factors free of $e'''$; $\Delta c$ is linear; $\Delta\theta,\Delta\sigma$ contain on the ramp only $\tilde A^+$, $\alpha_1$ and the fixed weights.
+\end{proof}
+
+\begin{lemma}[$e'''$ in $L^4$ in time]\label{lem:L4}
+Let $W_*=(1+26.2501^2)^{-2}$ and $q=\frac12+2\sqrt{c_{1W}}$. For every $x$ in the ramp
+\[
+\abs{v''(x)}^2\le W_*^{-1}\bigl(qV_2^2+2V_2^{3/2}V_4^{1/2}\bigr),\qquad (t^2-1)^+\le\tfrac14(Z_3/Z_b)^4,\quad(t-1)^+\le\tfrac18(Z_3/Z_b)^4 .
+\]
+Consequently, with $V_m\le v_m\Yb$ for $m\le2$, $v_2=(\mu_e\eps_I)^{-1/2}$, $G=\frac1{2W_*^2Z_b^4}$ and $J_m$ the $\omega$-integral of $V_m^2$,
+\begin{align*}
+\int\omega(t^2-1)^+V_m^2&\le G\,v_m^2\Yb^2P\quad(m\le2),\qquad P:=v_2^2\Yb^2\bigl(q^2J_2+4\sqrt{J_2J_4}\bigr),\\
+\int\omega(t^2-1)^+V_3^2&\le G\,v_2^4\Yb^4\bigl[q^2(\sqrt{J_2J_4}+c_{1W}J_2)+4(J_4+c_{1W}\sqrt{J_2J_4})\bigr],\qquad\int\omega(t-1)^+\le\tfrac12GP .
+\end{align*}
+\end{lemma}
+\begin{proof}
+For $f=v''$ on $[x,x+2]$ we have $f(x)^2\le\frac12\int f^2+2\norm f\norm{f'}$, and $W_\infty\ge W_*$ there; so $f(x)^2\le W_*^{-1}(\frac12V_2^2+2V_2V_3)$. Insert $V_3^2\le V_2V_4+c_{1W}V_2^2$. Squaring, $(qV_2^2+2V_2^{3/2}V_4^{1/2})^2\le2(q^2V_2^4+4V_2^3V_4)$. For $m=3$ use $V_3^2\le V_2V_4+c_{1W}V_2^2$ once more; the degree in $V_4$ is then at most $2$, which is what $J_4$ controls. For $t\ge1$, $t^2-1\le t^4/4$ and $t-1\le\frac{27}{256}t^4$. Finally $e'''=v''$ where $\zeta_\infty=1$, that is for $x\ge16.25$. On the sliver $16.24908\le x\le16.25$ we have $\abs{e'''}\le(1+10^{-13})\abs{v''}+3\cdot10^{-12}$, from $v''=\zeta_\infty e'''+2\zeta_\infty'e''+\zeta_\infty''e'$ and the boxes for $e',e''$; this shift is absorbed, because the reference value $10^{-2}/x_{\rm lo}^2$ of the script, $x_{\rm lo}\le16.24909$, exceeds $Z_b$ by $5\cdot10^{-9}$.
+\end{proof}
+
+\begin{lemma}[the sliver]\label{lem:sliver}
+$T_j$ starts at $y=14$, i.e.\ at $x_a=16.24908<16.25$. On $14\le y\le14.0009224$ one has $w_m=e^{(m+1)}$ but $\zeta_\infty\ne1$. Replacing $\int M_mW_\infty w_m^2$ by $\sup M_m\,V_m^2$ costs there at most the factor $1+10^{-9}$ in the inflow.
+\end{lemma}
+\begin{proof}
+On the sliver every ramp cost density is a nonnegative quadratic form in $\sqrt T$ and $\abs{T^{(m)}}/\sqrt T$, or linear in $\abs{T^{(m)}}$, and these are at most $7.7\cdot10^{-4}$ times their (squared) values at $y=18$ \tC. So the density is far below half its supremum. Write $\zeta_\infty w_m=v^{(m)}-\sum_{i\ge1}\binom mi\zeta_\infty^{(i)}w_{m-i}$, where $\abs{\zeta_\infty^{(i)}}\le(8.5\cdot10^{-11},\,2.8\cdot10^{-7},\,6.0\cdot10^{-4})$ for $i=1,2,3$ \tC. The square of $v^{(m)}$ is covered by the supremum elsewhere; the rest, integrated in time, is at most $3.3\cdot10^{-11}$ of $J_m$ (\fn{h1check43.py}, part~d).
+\end{proof}
+
+\begin{proposition}[far field without a ramp box for $e'''$]\label{prop:ramp}
+Let $[\tau_a,\tau']$ be an interval on which $\sqrt{\Lam_e}\le\Yb$ and the boxes $\mathbb B\cup\mathbb B'$ hold. Then on it $\sqrt{F_j}\le A_j\Yb+B_j$, $j\le3$, with the constants of Table~\ref{tab:far}, and all conditions of $\mathbb B\cup\mathbb B'$ hold with strict inequality.
+\end{proposition}
+\begin{proof}
+\emph{Differential inequality.} By Lemmas F, N3$'$ and \ref{lem:str}, for a.e.\ $\tau$: $F_j'\le-\lambda_jF_j+2(g_j+g_j^{\rm ex})\sqrt{F_j}+h_j+h_j^{\rm ex}$, where $g_j,h_j$ are formed with the value $Z_b$ and
+\[
+h_j^{\rm ex}=(t^2-1)^+\Bigl[\Delta k_{jj}V_j^2+\sum_{m<j}(\Delta k_{jm}V_m^2+\Delta d_{jm}F_m)+hf_j\Bigr],\qquad g_j^{\rm ex}=(t-1)^+\sum_{m<j}\tfrac12\Delta c_{jm}\sqrt{F_m}.
+\]
+\emph{Integration.} The comparison in Corollary~C (C1) needs only $\int\omega h$ and $\int\omega^{1/2}g$. Lemma~\ref{lem:L4} bounds the extra parts, with $F_m\le(A_m\Yb+B_m)^2$ for $m<j$ already proved on the interval, and with $\omega$ at the rate $\lambda_j/2$ for $g_j^{\rm ex}$. The integrals start at $\tau_a$. No smoothing time and no datum for $e'''$ on the ramp at $\tau_a$ is needed: $J_4$ is bounded from $\tau_a$ on, because $\mu_e\eps_IV_2(\tau_a)^2\le\Lam_e(\tau_a)$, and $F_j(\tau_a)\le F_j^0$ is Lemma~\ref{lem:switch}. In (C5) the extra parts enter $\int_WD_2$ in the same way. \emph{Size} \tC: at $\Yb=10^{-12}$ the excess is at most $(1.02\cdot10^{-7},\,7.57\cdot10^{-7},\,9.23\cdot10^{-6},\,9.13\cdot10^{-8})$ of the inflow at levels $0,\dots,3$, and $g^{\rm ex}$ adds at most $1.8\cdot10^{-17}$ to $\sqrt{F_3}$.
+
+\emph{Boxes} \tC, at $\Yb_{\rm box}=1.7\cdot10^{-12}$ and hence for all smaller $\Yb$. For $y\ge28$: Table~\ref{tab:boxes}. For $22\le y\le28.001$: $T_j=28y^{2j-2}$ there, and the trace inequality on $[22,28]$, with $F_2,F_3$ at the \emph{same} time, gives $x^2\abs{e'''}\le6.89\cdot10^{-5}$ (limit $10^{-2}$, $\times145$). For $14\le y\le28.001$: $x\abs{e''}\le2.01\cdot10^{-5}$ from $V_1,V_2$ (limit $10^{-2}$, $\times499$). $\abs e,\abs{e'}\le\eta_1$ is Lemma~4b.
+
+\emph{Order.} The hypotheses give (Y) (Proposition~\ref{prop:clos}, which uses no $e'''$ box below $x=30.25$), then Lemma~J, then $F_0,\dots,F_3$ in this order, then the boxes. $Z_3$ is never assumed bounded; $t$ is a measurable function of time.
+\end{proof}

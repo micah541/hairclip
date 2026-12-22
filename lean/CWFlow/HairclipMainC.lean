@@ -13,8 +13,9 @@ from `TipEncl` + `IsF3Def`, and `lamt` is fixed to the certified double `slowLAM
 **WARNING (tip parameter).** `Cert4_Step4Handoff` / `Main.Step4HandOff` put the tip at parameter `0`. That is FALSE for the real clip, whose tip is at `θ = π`. Use `hairclip_blowupPi` (`CWFlow/HairclipMainPi.lean`, `Main/StatementPi.lean`), which has the hand-off at the true tip `π`.
 
 Caveat, stated factually: some certificates inside `Cert1L..Cert3L` were computed on `C^3` versions of the slow
-data; their transfer to these `C^4` functions is being done by a certified stage (`step3nl_v4c_c4transfer`, in
-progress). `hTE` and `hdef` duplicate the Cert1L fields `hTE`, `hF3def`.
+data. Their transfer to these `C^4` functions was done by the certified stage `step3nl_v4c_c4repad`: the
+literals were re-padded and recertified for the `C^4` functions (the earlier `step3nl_v4c_c4transfer` stage found
+73 literals not covered, and is superseded). `hTE` and `hdef` duplicate the Cert1L fields `hTE`, `hF3def`.
 -/
 
 open Set Filter

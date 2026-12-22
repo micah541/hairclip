@@ -1,0 +1,561 @@
+[
+ {
+  "stage": "t9 [A]",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9.py",
+   "t8se/constants/amp_A1_w180.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "N3JSON": "/home/claude/s1spec/step4/p2/t8se/constants/n3_b1.json"
+  },
+  "rc": 0,
+  "log": "01.log",
+  "last": "KCH <= 1.187777 (linear part 1.183547, computed nonlinear factor 1.003574) at (slab, x, j, m) = (177, 382.9350619173698, 3, 1); sup|phi| = 0.0779;  c0_j = 0: 2.687e-03, 1: 2.199e-02, 2: 4.707e-02, 3: 9.868e-02;  c0tip_j = 0: 1.104e-01, 1: 1.132e-01, 2: 1.171e-01, 3: 1.242e-01"
+ },
+ {
+  "stage": "camp43 (final)",
+  "cmd": [
+   "python3",
+   "-I",
+   "/home/claude/s1spec/step4/p2/v43/camp43.py",
+   "--consts",
+   "constants/constants_b1.json",
+   "--F0",
+   "4e-23,3e-22,5e-19,3.4e-15",
+   "--n3",
+   "constants/n3_b1.json",
+   "--window",
+   "180-180",
+   "--out",
+   "constants/amp_A1_w180.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/t8se",
+  "env": {
+   "T9JSON": "../out/t9_cone_kch.json",
+   "T9WIN": "../out/h1slab/win_summary.json",
+   "T6DIR": "../t6c",
+   "OMP_NUM_THREADS": "1"
+  },
+  "rc": 0,
+  "log": "02.log",
+  "last": "Ybar requirement 1.498e-11 (binding item3_E3); J at the end: 1.140e+02, 6.901e+01, 2.976e+01, 7.742e+03, 2.013e+06; routes Lambda/I0/I2; A3 parts {'sqrt_inflow': 93780722.7713896, 'sqrt_duhamel': 160480.62015353728, 'G': 24449813.092344467}"
+ },
+ {
+  "stage": "n3boxes [B]",
+  "cmd": [
+   "python3",
+   "-I",
+   "n3boxes.py",
+   "constants/n3_b1.json",
+   "constants/amp_A1_w180.json",
+   "constants/constants_b1.json",
+   "1e-12"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/t8se",
+  "env": {},
+  "rc": 0,
+  "log": "03.log",
+  "last": "margins at Ybar = 1e-12: |e'| x6.43, x|e''| x4.57, x^2|e'''| x1.92, |e| (sqrtF0) x1.70; thinnest x1.70.  Tip box: |e|, |e'| <= 1.0e-05 assumed; T7 Lemma 4b gives 2.780e-08 at Ybar = 1.7e-12: holds"
+ },
+ {
+  "stage": "t9.py (cone jets, KCH, c0, c0tip, shells, frame) [B]",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9.py",
+   "t8se/constants/amp_A1_w180.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "N3JSON": "/home/claude/s1spec/step4/p2/t8se/constants/n3_b1.json"
+  },
+  "rc": 0,
+  "log": "04.log",
+  "last": "KCH <= 1.187777 (linear part 1.183547, computed nonlinear factor 1.003574) at (slab, x, j, m) = (177, 382.9350619173698, 3, 1); sup|phi| = 0.0779;  c0_j = 0: 2.687e-03, 1: 2.199e-02, 2: 4.707e-02, 3: 9.868e-02;  c0tip_j = 0: 1.104e-01, 1: 1.132e-01, 2: 1.171e-01, 3: 1.242e-01"
+ },
+ {
+  "stage": "t9_far.py",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_far.py",
+   "t8se/constants/amp_A1_w180.json",
+   "t8se/constants/constants_b1.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c"
+  },
+  "rc": 0,
+  "log": "05.log",
+  "last": "item 5 (far cylinders, x >= 150): {'h2': '1.797e-04', 'h3': '2.611e-08', 'h4': '7.262e-09', 'slope': '4.153e-02', 'L2': '5.552e-07'} margins {'h2': '49.0', 'h3': '2680.6', 'h4': '85.4', 'slope': '5.1', 'L2': '1499.5'}"
+ },
+ {
+  "stage": "h4loc on the final amp",
+  "cmd": [
+   "python3",
+   "-I",
+   "h4loc.py",
+   "constants/amp_A1_w180.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/t8se",
+  "env": {
+   "T6DIR": "../t6c",
+   "H4OUT": "../out/h4loc_A1_w180.json",
+   "T9JSON": "../out/t9_cone_kch.json"
+  },
+  "rc": 0,
+  "log": "06.log",
+  "last": "   worst: cone r_c 370-380 total/M^2 = 0.258;  chart factor <= 1.01025 (was the typed 1.001)"
+ },
+ {
+  "stage": "Lemma O H1/H8 (t9_lemmaO.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_lemmaO.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "LO_NS": "48"
+  },
+  "rc": 0,
+  "log": "07.log",
+  "last": "{\"args\": {\"jets\": \"/home/claude/s1spec/step4/p2/t6c/jets\", \"argv\": [\"t8se/constants/amp_A1_w180.json\", \"180\"], \"slab\": 180, \"C0\": {\"cone\": 0.0021, \"far\": 0.05}, \"v32\": false, \"H8_min\": 0.1, \"err\": \"T7 4b + C4 core\"}, \"cylinders\": 151, \"H8_min_dist\": 0.0, \"worst\": {\"name\": \"far centre 2675\", \"L\": 113"
+ },
+ {
+  "stage": "Lemma O H6 (t9_h6.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_h6.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {},
+  "rc": 0,
+  "log": "08.log",
+  "last": "{\"args\": {\"lemmaO\": \"writeup/lemmaO/lemmaO_v3_consts.json\", \"t9\": \"/home/claude/s1spec/step4/p2/out/t9_cone_kch.json\", \"t9_far\": \"/home/claude/s1spec/step4/p2/out/t9_far.json\", \"C2c_at_1p6e7\": 0.039448958253081104, \"C2f\": 0.3528040000000001}, \"cone_by_overlap\": {\"inner_ratio\": 4, \"recovered_p_units\""
+ },
+ {
+  "stage": "v3.2: t9_far.py --v32",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_far.py",
+   "t8se/constants/amp_A1_w180.json",
+   "t8se/constants/constants_b1.json",
+   "--v32"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c"
+  },
+  "rc": 0,
+  "log": "09.log",
+  "last": "item 5 (far cylinders, x >= 150): {'h2': '1.797e-04', 'h3': '2.611e-08', 'h4': '7.262e-09', 'slope': '4.153e-02', 'L2': '5.552e-07'} margins {'h2': '2.0', 'h3': '448.0', 'h4': '14.2', 'slope': '1.9', 'L2': '6.0'}"
+ },
+ {
+  "stage": "v3.2: h4loc FAR_M=0.15",
+  "cmd": [
+   "python3",
+   "-I",
+   "h4loc.py",
+   "constants/amp_A1_w180.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/t8se",
+  "env": {
+   "T6DIR": "../t6c",
+   "FAR_M": "0.15",
+   "H4OUT": "constants/h4loc_v32.json",
+   "T9JSON": "../out/t9_cone_kch.json"
+  },
+  "rc": 0,
+  "log": "10.log",
+  "last": "   worst: cone r_c 370-380 total/M^2 = 0.258;  chart factor <= 1.01025 (was the typed 1.001)"
+ },
+ {
+  "stage": "v3.2: t9_v32_checks.py",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_v32_checks.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {},
+  "rc": 0,
+  "log": "11.log",
+  "last": "{\"checks\": {\"cone_slope\": {\"value\": 0.05723775329704108, \"threshold\": 0.08, \"margin\": 1.3976788988350388, \"ok\": true}, \"cone_h2\": {\"value\": 0.018830421941050966, \"threshold\": 0.03, \"margin\": 1.5931666371531998, \"ok\": true}, \"cone_N3\": {\"value\": 0.0011775181474940257, \"threshold\": 0.004, \"margin\": 3."
+ },
+ {
+  "stage": "v3.2: t9_h6_v32.py",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_h6_v32.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {},
+  "rc": 0,
+  "log": "12.log",
+  "last": "{\"slope_cone\": 1.8475114766142662, \"slope_far\": 2.856173768364065, \"cone_K2\": 1.68791985653792, \"cone_K3\": 1.9255723172367913, \"far_K2\": 2.285660456571454, \"far_K3\": 2.390641880779491} 1.68791985653792"
+ },
+ {
+  "stage": "v3.2: t9_lemmaO.py --v32",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_lemmaO.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180",
+   "--v32"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "LO_NS": "48"
+  },
+  "rc": 0,
+  "log": "13.log",
+  "last": "{\"args\": {\"jets\": \"/home/claude/s1spec/step4/p2/t6c/jets\", \"argv\": [\"t8se/constants/amp_A1_w180.json\", \"180\"], \"slab\": 180, \"C0\": {\"cone\": 0.0023, \"far\": 0.05}, \"v32\": true, \"H8_min\": 0.1, \"err\": \"T7 4b + C4 core\"}, \"cylinders\": 151, \"H8_min_dist\": 0.0, \"worst\": {\"name\": \"far centre 2675\", \"L\": 113."
+ },
+ {
+  "stage": "Lemma O H1 far family (t9_lemmaO_far.py, v3.2, arc by arc)",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_lemmaO_far.py",
+   "t8se/constants/amp_A1_w180.json",
+   "out/t9_far_v32.json",
+   "../../writeup/lemmaO_v32/lemmaO_v32_consts.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "T9JSON": "/home/claude/s1spec/step4/p2/out/t9_cone_kch.json"
+  },
+  "rc": 0,
+  "log": "14.log",
+  "last": "far H1 (v3.2, X = 2, L = 113, arc by arc): arc G = 227.125 each side, turning <= 0.04095 rad, xi(+-G) >= 226.181 > X L = 226; sup|h0| <= 0.04071, C0 sqrt(t1) <= 9.212e-04, H = 0.0417; first centre x >= 375.125 (arclength 376 lam_f = 375.998; radius: points before have r <= 373.012); checks {'graph_m"
+ },
+ {
+  "stage": "axis crossing (informational; t9_axis_crossing.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "t9_axis_crossing.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "AX_NT": "16",
+   "AX_NG": "32"
+  },
+  "rc": 0,
+  "log": "15.log",
+  "last": "axis crossing on 16/16 t_c-balls: el 93 s [0.90625, 0.9375] x [32694, 32804] |e| <= 0.497, el 93 s [0.90625, 0.9375] x [32771, 32881] |e| <= 0.499, el 93 s [0.90625, 0.9375] x [32848, 32958] |e| <= 0.501, el 93 s [0.90625, 0.9375] x [32925, 33035] |e| <= 0.503, el 93 s [0.90625, 0.9375] x [33002, 33"
+ },
+ {
+  "stage": "h2f: error-transfer constants on [60, 700] (t9_h2f.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "v33/t9_h2f.py",
+   "t8se/constants/amp_A1_w180.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "N3JSON": "/home/claude/s1spec/step4/p2/t8se/constants/n3_b1.json"
+  },
+  "rc": 0,
+  "log": "16.log",
+  "last": "(H2f) chart: KCH <= 1.156817 (linear 1.153914) at (177, 705.3165092661701, 2, 1); c0 = {0: 0.008904391873348102, 1: 0.07300018118316258, 2: 0.1606944324014174}; c0tip = {0: 0.30217075081120476, 1: 0.31095853258708, 2: 0.32117271964452704}; pieces 11271, bins 51"
+ },
+ {
+  "stage": "h2f: (H2f) for the true curve at Ybar = 1e-12 (h2f_camp.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2f_camp.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "17.log",
+  "last": "(H2f) G_2: base 2.4302e-06, with error 2.4352e-06 vs 1e-05: margin x4.106 (Ybar limit 1.129e-09)"
+ },
+ {
+  "stage": "tightened (H2) shells (h2t_v33.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2t_v33.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "18.log",
+  "last": "(H2) tightened E_2: base 2.936e-10, with error 1.559e-06 vs 1e-03: x641.5"
+ },
+ {
+  "stage": "fixed-L cone: jets, (H5), H3 (t9_cone_v33.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "v33/t9_cone_v33.py",
+   "t8se/constants/amp_A1_w180.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "N3JSON": "/home/claude/s1spec/step4/p2/t8se/constants/n3_b1.json"
+  },
+  "rc": 0,
+  "log": "19.log",
+  "last": "fixed-L cone (L = 50, X = 3, r_c 300-380): slope 3.0290e-02 (x2.64), K2 9.8757e-03 (x3.04), N3 1.4708e-04 (x27.20), K3 6.0044e-05 (x1998.52), K4 8.7200e-04 (x137.61), K2_vs_M 9.8757e-03 (x12.15)"
+ },
+ {
+  "stage": "fixed-L cone: H4 (h4loc_v33.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "../v33/h4loc_v33.py",
+   "constants/amp_A1_w180.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/t8se",
+  "env": {
+   "T6DIR": "../t6c",
+   "H4OUT": "/home/claude/s1spec/step4/p2/out_v33/h4loc_v33.json",
+   "T9JSON": "../out/t9_cone_kch.json"
+  },
+  "rc": 0,
+  "log": "20.log",
+  "last": "H4 fixed-L cone: worst cone r_c 300-310 total/M^2 = 0.0009658, margin x1035.410"
+ },
+ {
+  "stage": "fixed-L cone: Lemma O H1 graph (t9_lemmaO_v33.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "v33/t9_lemmaO_v33.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "LO_NS": "48"
+  },
+  "rc": 0,
+  "log": "21.log",
+  "last": "{\"item\": \"Lemma O H1 (graph, arc by arc), fixed-L cone cylinders\", \"label\": \"certified\", \"H1_all\": true, \"cylinders\": 8, \"sup_h0_max\": 0.2162153699008037, \"H_max\": 0.2184853699008037, \"C0_sqrt_t1\": 0.00227, \"H8_min_dist_informational\": 0.7223079183225463, \"fails\": [], \"args\": {\"jets\": \"/home/claude/"
+ },
+ {
+  "stage": "covering notes on the v37 zone3_interface: far family subset, t9_h6_v32 superseded (notes_v38.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "notes_v38.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v38",
+  "env": {},
+  "rc": 0,
+  "log": "22.log",
+  "last": "{\"far_family\": {\"v33\": \"L = 113, X = 2, centres >= 490 (L = 113, X = 2, centres >= 490 (subset of the v3.2 family, centres >= 376))\", \"v32\": \"centres >= 376\", \"subset\": true, \"cylinder_base_min_r\": 264, \"t9_far_region\": \"x >= 150\", \"far_covers_from\": 379.2546802430183, \"pinned\": {\"t9_far_v32\": \"/hom"
+ },
+ {
+  "stage": "B0: tightened (H2) for f - U_1 on [14, 60] (h2u_v33.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2u_v33.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "23.log",
+  "last": "(H2) for f - U_1, E_2: w' 1.5588e-06 + d 1.7191e-09 -> 1.6640e-06 vs 1e-03: x600.96"
+ },
+ {
+  "stage": "M9: (H3) windows and v3.2 (H2) shells on the arb bases (h3_arb.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h3_arb.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "24.log",
+  "last": "binding Ybar limit: arb 1.498442e-11, float 1.498443e-11; fidelity vs pinned camp lim: max rel 3.33e-16"
+ },
+ {
+  "stage": "M9: tightened (H2) shells on the arb bases (h2t_v33_arb.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2t_v33_arb.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "25.log",
+  "last": "(H2) tightened E_2: base 2.936e-10, with error 1.559e-06 vs 1e-03: x641.5"
+ },
+ {
+  "stage": "M9: tightened (H2) for f - U_1 on the arb bases (h2u_v33_arb.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2u_v33_arb.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "26.log",
+  "last": "(H2) for f - U_1, E_2: w' 1.5588e-06 + d 1.7191e-09 -> 1.6640e-06 vs 1e-03: x600.96"
+ },
+ {
+  "stage": "M9: (H2f) on the arb bases (h2f_camp_arb.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h2f_camp_arb.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v33",
+  "env": {},
+  "rc": 0,
+  "log": "27.log",
+  "last": "(H2f) G_2: base 2.4302e-06, with error 2.4352e-06 vs 1e-05: margin x4.106 (Ybar limit 1.129e-09)"
+ },
+ {
+  "stage": "M9: Lemma O H1 with the certified centre map (t9_lemmaO_v33_arb.py, LO_NS=48)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "v33/t9_lemmaO_v33_arb.py",
+   "t8se/constants/amp_A1_w180.json",
+   "180"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2",
+  "env": {
+   "T6DIR": "/home/claude/s1spec/step4/p2/t6c",
+   "LO_NS": "48"
+  },
+  "rc": 0,
+  "log": "28.log",
+  "last": "[{\"row\": [300, 310], \"typed_arc\": [302.0, 312.6], \"radius_cells\": 28, \"centre_cells\": 28, \"radius_cells_x_hull_envelope\": [290.62319419773866, 325.37048509680994], \"radius_cells_subset_of_centre_cells\": true, \"radius_window\": [299.99836753507265, 309.9985876730726]}, {\"row\": [310, 320], \"typed_arc\":"
+ },
+ {
+  "stage": "M9: far-family H4, every centre at radius >= 490 to the far end, zone3 v37 (h4far_v38.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "../v38/h4far_v38.py",
+   "constants/amp_A1_w180.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/t8se",
+  "env": {
+   "T6DIR": "../t6c",
+   "T9JSON": "../out/t9_cone_kch.json"
+  },
+  "rc": 0,
+  "log": "29.log",
+  "last": "min margin x14.412 (far centres x in [471, 584])"
+ },
+ {
+  "stage": "C-1: sup|k~ e| < 1/2 on step-4 P2 boxes (C1_ke_v38.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "C1_ke_v38.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v38",
+  "env": {},
+  "rc": 0,
+  "log": "30.log",
+  "last": "sup |k~ e| over slabs 2..180: {'ke': 0.001742847807695355, 'slab': 180, 'x': [354961.29455521447, 369990.40530350583], 'k': 5.40874449628884e-05, 'e': 32.222779406407426}  sup |e|_box: 32.222779406407426  ok (< 1/2): True"
+ },
+ {
+  "stage": "audit_h4 (h4_true.py; pins updated in the overlay)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "h4_true.py"
+  ],
+  "cwd": "/home/claude/s1spec/writeup/lean_wp/AUDIT_H4",
+  "env": {},
+  "rc": 0,
+  "log": "31.log",
+  "last": "}"
+ },
+ {
+  "stage": "(GS) at tau_1: tip arc a normal graph over S1 on |x| <= 60.25 (GS_tau1_v38.py)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "GS_tau1_v38.py"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v38",
+  "env": {},
+  "rc": 0,
+  "log": "32.log",
+  "last": "cpu_s 41.9"
+ },
+ {
+  "stage": "hfar_assert: hand-off hypothesis hfar (REVIEW_ZS G-1): B.\u03d1\u2081 700 \u2208 farCentres B.\u03d1\u2081 B.\u03b8end; the true ray-700 point has base arclength < 730 (windows chain, AUDIT_H4) < ell_lo = 356244.78 (theta_end), far H4 rows contiguous 471..369991 (exact)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "tools/hfar_assert.py",
+   "/home/claude/s1spec/step4/p2/out_v40/hfar_assert.json"
+  ],
+  "cwd": "/home/claude/s1spec/step4/p2/v40",
+  "env": {},
+  "rc": 0,
+  "log": "33.log",
+  "last": "}"
+ },
+ {
+  "stage": "GZ_H6 (gz_h6.py; manifest hash updated in the overlay)",
+  "cmd": [
+   "python3",
+   "-I",
+   "-B",
+   "gz_h6.py",
+   "out"
+  ],
+  "cwd": "/home/claude/s1spec/writeup/lean_wp/TAKEOVER/GZ_H6",
+  "env": {},
+  "rc": 0,
+  "log": "34.log",
+  "last": "checks: 78 all ok"
+ }
+]

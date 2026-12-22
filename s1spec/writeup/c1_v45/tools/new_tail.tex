@@ -1,0 +1,66 @@
+%======================================================================
+\section{Three steps between the certificates and the hand-off}\label{C1:sec:three}
+The audit \fn{C1_AUDIT.md} found three steps that no earlier text or stage contained. They are now in \fn{step4_proof_v4.tex}; here is what they give.
+
+\paragraph{(F-2) The base at the switch.} The switch stage compares the flow with the \emph{uncorrected} base; Theorem~P2 is posed over the \emph{corrected} base, which differs on $0.6\,\tilde\ell\le x\le0.8\,\tilde\ell$ in curvature and, beyond $0.6\,\tilde\ell$, in position. Lemma ``change of base'' of \fn{step4_proof_v4.tex} \tC\ (\fn{base_change.py}): over the corrected base $Y(\tau_a)\le6.21\cdot10^{-13}$ and $F_j(\tau_a)\le(3.75\cdot10^{-23},2.47\cdot10^{-22},4.76\cdot10^{-19},3.20\cdot10^{-15})$, below the inputs of Theorem~P2. The graph factor, which the audit had taken as $2$ without proof, is proved there.
+
+\paragraph{(F-3) Cone centres.} Lean names a cylinder centre by the \emph{ray coordinate} $y$ of the arm (\fn{coneCentres}, the image of $[300,380]$ under $\vartheta$); the certificates name it by its \emph{radius}. \fn{C1_AUDIT/checks/cone_ray.py} \tC: in all 8 rows covering $[300,380]$, every cell that can contain a curve point with ray coordinate in the row belongs to the cells certified for that row, over the whole of slab~180 and with the error included. For the far family (ray coordinate $\ge490$) the radius is at least the ray coordinate, so the rows for radius $\ge490$ cover it; for the $K_4$ cylinder (centre 200) the row $[200,210]$ does.
+
+\paragraph{(F-4) An exact zero of the constraints.} The clause \fn{h1_constr} asks for \emph{exact} equality in the three constraints, for the true curve. Let $F_b,F_t$ be the constraint maps, in $p=(x_c,\lambda,\alpha)$, of the base curve and of the true curve, $p_b$ the certified zero of $F_b$, and $\delta=F_t-F_b$. Lemma ``distortion of the graph map'' of \fn{step4_proof_v4.tex} \tC\ (\fn{graph_factor.py}) gives $|\delta_j(p)|\le1.01\,(1+t)\|f_j\|_\rho\bar Y$ for \emph{every} $p$ in the parameter box. $M(p)=\int_0^1DF_b(p_b+s(p-p_b))ds$ is continuous in $p$ and stays in a matrix hull $[M]$ with $\|I-RM\|\le0.4091<1$ for a fixed $R$, over the parameter box widened by $10^{-10}$ \tC\ (\fn{v43/clam_wide.py}). So $p\mapsto p_b-M(p)^{-1}\delta(p)$ is continuous and maps the closed box about $p_b$ with half-widths $(7.79\cdot10^{-12},4.35\cdot10^{-12},7.28\cdot10^{-13})$ into itself. By Brouwer's theorem it has a fixed point $p_t$, and $F_t(p_t)=M(p_t)(p_t-p_b)+\delta(p_t)=0$. No derivative of $F_t$ is needed. \tH\ on top of the two certificates.
+
+%======================================================================
+\section{The Lean premise, clause by clause}\label{C1:sec:cert4}
+\paragraph{Statement.} For a shrinker $S$, slow data $D$, $T^*\in(0,\infty]$ and $\gamma:\mathbb R\times\mathbb R\to\mathbb C$ the proposition \fn{Step4HandOffPi S D Tstar gamma} says: there are a frame point $P_1=(t_1,\lambda_1,\xi_1,\alpha_1)$, functions $u,\theta,h,\vartheta:\mathbb R\to\mathbb R$ and $\theta_{\rm end}\in\mathbb R$ with
+\[
+0<t_1<T^*,\qquad\lambda_1\le6.75\cdot10^{-5},\qquad\vartheta(700)\in[\![\vartheta(490),\theta_{\rm end}]\!],
+\]
+and such that (H6) at $\theta=\pi$ implies \fn{HandOffWith S D gamma} $\pi$ $P_1$ $u$ $\theta$ $h$ $\vartheta$ $\theta_{\rm end}$; here $[\![a,b]\!]$ is the closed interval with end points $a,b$. The premise \fn{Cert4_Step4HandoffPi S D} consists of \fn{signs} (the closure integral has opposite signs at the ends of the $b_2$ interval) and of \fn{Step4HandOffPi S D Tstar gamma} for every $b_2$ in that interval with closure integral $0$ and every maximal CDF flow $\Phi$ with $\Phi_0=F_0$, where $\gamma(t,\theta)=\Phi_t(e^{i\theta})$. So $\theta=\pi$ is the point $p=-1$, the tip.
+
+The earlier premise \fn{Cert4_Step4Handoff}, with the tip at $\theta=0$, is false for the real clip: $\theta=0$ is the far axis point, where the curvature stays of order one. It is not used here.
+
+\paragraph{Witnesses.} Let $\tau^*$ be a good time of slab~180 for P2 ($D_2(\tau^*)\le1.017\cdot10^{-11}$), $t_1=t(\tau^*)$, and let $(\xi_1,\lambda_1,\alpha_1)$ be the frame of (F-4) composed with the P2 frame at $\tau^*$. $u,\theta$: the normal graph over $S_1$ and the foot-point parameter on $|x|\le60$ (Lemma GS-1). $h,\vartheta$: height over the ray and parameter as functions of the ray coordinate $y\in[14,700]$. $\theta_{\rm end}=0$. Along the arm $x>0$ the parameter \emph{decreases} from $\pi$: $S_1$ has tangent $-i$ at its tip and the clip has tangent $+i$ at $\alpha=\pi$ for increasing $\alpha$. The Lean chart predicates allow this.
+
+\begin{proposition}\label{C1:prop:cert4}
+Let $S=S_1$ be the shrinker of step~1 and $D$ the slow data of the certificates. Then, given \textup{Theorem~\ref{C1:thm}} and the certificates named in the table, every clause of \fn{Cert4_Step4HandoffPi S D} holds.
+\end{proposition}
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.58\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+\toprule clause & source and value against threshold & valid for\\\midrule\endhead
+\bottomrule\endfoot
+\fn{signs} & \fn{gamma0_final.json}: $C\ge1.62\cdot10^{-23}$ at the lower end, $C\le-1.62\cdot10^{-23}$ at the upper end; the zero $b_2^*$ is unique there & ---\\
+$0<t_1<T^*$ & $t_1\in[4.5978574775,4.5978586144]$ (\fn{t1clock.json}); $t_1\le t(27.15)<T_*$ by Proposition~\ref{C1:prop:P2}; $T^*=T_*$ by uniqueness of the maximal flow \tL & all $\tau$ in slab 180\\
+$\lambda_1\le6.75\cdot10^{-5}$ & $\lambda_1\le6.7401\cdot10^{-5}$ (\fn{step3nl_v4c_premises/}); thin, room $0.147\%$ & all $\tau$\\
+$\vartheta(700)$ between $\vartheta(490)$ and $\theta_{\rm end}$ (\fn{HandOffFar}) & paragraph below; the arm passes ray coordinate 700 before $x=730$, and $\tilde\ell\ge356244$ (\fn{hfar_assert}, manifest v40) & all $\tau$\\
+\fn{lam_pos} & $\lambda_1>0$ & all $\tau$\\
+\fn{charts}: tip chart, tip at $\pi$ & Lemma GS-1 (\fn{GS_tau1.json}): graph over $S_1$ on $|x|\le60.25$; the foot of $x=0$ is $\theta=\pi$ by symmetry & all $\tau$\\
+\fn{charts}: ray chart, link, direction & \fn{h4_true.json} (manifest v39): angle of the true curve to the ray $\le0.12782<\pi/2$, ray coordinate increasing, covers $[14,700]$. At $y=14$ the tip-chart arclength is about $16.3<60$ (link); both charts run away from the tip (direction) & all $\tau$\\
+\fn{h1_constr} & (F-4) & all $\tau$\\
+\fn{h1_alpha} & $|\alpha_1|\le1.1740\cdot10^{-4}<1.5\cdot10^{-4}$ (\fn{t9_h1_clam_s180.json}) & all $\tau$\\
+\fn{h1_Lam} & $\sqrt\Lambda\le2.29\cdot10^{-8}<5\cdot10^{-8}$ (\fn{t9_h1_clam_s180.json}); the factor $1.01$ for the full $\Lambda$ in the error term is \tH, room over $\times1000$ & all $\tau$\\
+\fn{h2}, $y\in[14,60]$ & $(3.66\cdot10^{-10},1.78\cdot10^{-9},1.67\cdot10^{-6})$ against $(10^{-8},10^{-6},10^{-3})$ & all $\tau$\\
+\fn{h2f}, $y\in[60,700]$ & $(3.137\cdot10^{-7},1.004\cdot10^{-6},2.436\cdot10^{-6})$ against $(10^{-6},5\cdot10^{-6},10^{-5})$; $\times3.18$, $\times4.98$, $\times4.10$ (base and error) & all $\tau$\\
+\fn{h3}, windows & hold for every $\bar Y\le1.498\cdot10^{-11}$; $\bar Y=10^{-12}$ in use, $\times14.9$ & all $\tau$\\
+\fn{h3_K4}, centre $\vartheta(200)$ & $5.83\cdot10^{-3}<0.06$; uses $D_2(\tau^*)$ & $\tau^*$\\
+\fn{h5}, cone: graph, slope, jets, $\|h'''\|$ & \fn{step4_proof_v4.tex} \S``Lemma O data'' and the fixed-$L$ family of v3.3; centres by (F-3); the $K_4$ bounds use $D_2(\tau^*)$ & all $\tau$; $K_4$: $\tau^*$\\
+\fn{h5}, far: the same & every centre from base arclength $375.125$ on, including the passage over the far axis point to the mirror arm & all $\tau$; $K_4$: $\tau^*$\\
+\fn{h5}, $\int(h^{(5)})^2$ & cone at most $0.2581M^2$ (family of v3.2) and margin at least $\times1035$ (fixed $L$); far margin at least $\times14.41$; all use $D_2(\tau^*)$ & $\tau^*$\\
+\fn{h6} & Theorem~\ref{C1:thm}(iv); in Lean it is derived for the maximal flow and carried from $0$ to $\pi$ (\fn{H6.zero_to_pi}) \tL & all $\tau$\\
+\fn{far_end} & $\theta_{\rm end}=\pi-\pi=0$, and $(0-\pi)(\theta(60)-\theta(0))\ge0$ because $\theta$ decreases & ---\\
+\fn{gs_ku}, \fn{gs_du} & $\sup|ku|\le6.52\cdot10^{-3}\le\frac12$, $\sup|u'|\le0.0542\le1$ (\fn{GS_tau1.json}) & all $\tau$\\
+\end{longtable}}
+\begin{proof}\tH. Each row is a statement about $\gamma(t_1)$ by Theorem~\ref{C1:thm}(iv), and the certificate named covers the range named. The premise is existential in $P_1$, so one good time is enough. It remains to prove \fn{HandOffFar}.
+
+Let $x\in[0,\tilde\ell]$ be base arclength from the tip, and let $\theta(x)$ be the parameter of the point of $\gamma(t_1)$ whose foot on the base is $x$. By symmetry $\theta(0)=\pi$ and $\theta(\tilde\ell)=0$. The map $x\mapsto\theta(x)$ is continuous, and its inverse has a derivative of constant sign because $|\tilde\kappa e|<1$ (part (a) of the proof of Lemma~\ref{C1:lem:P2a}). So $\theta(x)$ decreases strictly from $\pi$ to $0$. The ray coordinate of the true curve increases with $x$ on the certified cells and takes the values $490$ and $700$ at points $0<x_{490}<x_{700}<730<356244\le\tilde\ell$. With $\vartheta(y)=\theta(x_y)$ this gives $0<\vartheta(700)<\vartheta(490)$, which is the claim with $\theta_{\rm end}=0$.
+\end{proof}
+\noindent\emph{Convention check} \tN. The script directory \fn{TAKEOVER/HANDOFF_TEST/} transcribes the Lean definitions and evaluates every clause on the stored base curve in floating point, with its own solution of the $S_1$ equation. At tip parameter $\pi$ all clauses that can be evaluated hold; at $0$ they fail. This is a test of signs, units and orientation, not a proof step.
+
+%======================================================================
+\section{What is taken from elsewhere, and what is open}\label{C1:sec:open}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Theorem P2.} Its analytic Steps 1--6 are hand proofs (\fn{step4_proof_v4.tex}); an independent derivation (\fn{P2_INDEP.md}) and a review (\fn{R_P2V43/REVIEW.md}) exist, a machine check does not.
+\item \textbf{OPEN: the factor $1.01$ in \fn{h1_Lam}.} The passage of the full functional $\Lambda$ from the base to the true curve involves derivatives of $e$ up to order three; the factor is proved for the constraints only. Room over $\times1000$ in the error term.
+\item \textbf{OPEN: records.} Stage v43, \fn{base_change.py}, \fn{graph_factor.py}, \fn{cone_ray.py} and the bound $\lambda_1\le6.7401\cdot10^{-5}$ are certified but not pinned in a manifest. The stages that load the base store are being rerun with stored tip knots (\fn{step4_proof_v4.tex} \S``The base''); manifest v42: \ManifestVfourtwo.
+\item \textbf{OPEN: the objects.} That the shrinker $S$, the functions $p$, $\operatorname{Re}\nu$, $f_3$ and the weights in Lean's \fn{Constraints} and \fn{LamOf} are those evaluated by \fn{h1.py} and \fn{clam.py} was checked by reading and by the float test above, not formally. In Lean $S$ and $D$ are variables constrained by the other certificate groups.
+\item \textbf{Hand steps in this text.} The chain rule and the inputs of Y4 in Lemma~\ref{C1:lem:gauge}(c), Parseval and parity for infinitely many modes (sympy checked them for polynomials of degree 3), Lemma~\ref{C1:lem:exit}, Lemma~\ref{C1:lem:P2a}, (F-4), Proposition~\ref{C1:prop:cert4}. None of these is formalised.
+\item \textbf{Certificates of P1} are used as in (I2): that \fn{slab.py} proves \eqref{C1:eq:F}, the isolation and the inclusion $\mathcal U_+(I_k)\subset\mathcal U_-(I_{k+1})$ was read and confirmed by the audit, and the chain was reproduced on a second machine.
+\end{enumerate}

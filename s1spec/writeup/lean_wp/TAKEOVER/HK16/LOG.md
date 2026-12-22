@@ -1,0 +1,17 @@
+# HK16 log
+- Step A1: Numerics.lean rows 0-2 tags -> out_v42/final h2f_result_arb.json; G2 bound 2.4352e-6; H2f_margins + docstring. A2: HairclipMainC docstring. Pre-copies /home/claude/hk16_pre (sha in pre_sha.txt).
+- 2026-12-22 08:29:50 PST lock taken by build16.sh pid 153705
+- 2026-12-22 08:29:51 PST START CWFlow.Hairclip.All15 (free phys/commit MB 1465 8254)
+- 2026-12-22 08:58:14 PST END CWFlow.Hairclip.All15 rc=0 elapsed 1703 s; last: Build completed successfully (9610 jobs).
+- 2026-12-22 08:58:16 PST START CWFlow.HairclipMain (free phys/commit MB 4283 7592)
+- 2026-12-22 09:10:18 PST END CWFlow.HairclipMain rc=0 elapsed 722 s; last: Build completed successfully (11139 jobs).
+- 2026-12-22 09:10:19 PST START CWFlow.HairclipMainL (free phys/commit MB 3337 6949)
+- 2026-12-22 09:10:51 PST END CWFlow.HairclipMainL rc=0 elapsed 32 s; last: Build completed successfully (11157 jobs).
+- 2026-12-22 09:10:52 PST START CWFlow.HairclipMainC (free phys/commit MB 3035 7187)
+- 2026-12-22 09:17:51 PST END CWFlow.HairclipMainC rc=0 elapsed 419 s; last: Build completed successfully (11168 jobs).
+- 2026-12-22 09:17:52 PST START CWFlow.HairclipMainPi (free phys/commit MB 4475 7311)
+- 2026-12-22 09:38:08 PST END CWFlow.HairclipMainPi rc=0 elapsed 1216 s; last: Build completed successfully (11170 jobs).
+- 2026-12-22 09:38:08 PST ALL DONE
+- 2026-12-22 09:38:08 PST lock released
+- Build ALL DONE: All15 9610 jobs, HairclipMain 11139, MainL 11157, MainC 11168, MainPi 11170, all rc=0 (1 thread, below normal, lock held and released).
+- B: texts edited (pre-copies hk16_pre/tex), MiKTeX scratch C:\Users\micahw\hairclip_texbuild2: step4_proof_v4 54 pp, C1_identification_v45 11 pp, paper 20 pp, 0 errors, 0 undefined refs; check_numbers (run on a scratch copy, pinned json untouched) 206 rows 0 bad. STATUS_TAKEOVER.md banner updated. Repo copies refreshed.

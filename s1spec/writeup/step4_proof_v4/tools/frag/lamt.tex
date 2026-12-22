@@ -1,0 +1,33 @@
+\begin{lemma}[crude transfer of $\Lam$ \tC; \fn{checks/lambda_factor.py}]\label{lem:lamt}
+Let $p,u_b,u_t$ be as in Lemma~\ref{lem:gf}, at any label of slab~180 with $\sqrt{\Lam_e}\le\Yb_{\rm box}=1.7\cdot10^{-12}$ and the boxes $\mathbb B\cup\mathbb B'$. Then
+\[
+\bigl(\Lam^{S3}[u_t-u_b]\bigr)^{1/2}\le6.93\,\Lam_e^{1/2}.
+\]
+With the parameter part of \fn{clam.py} this gives $C_\Lam\le29.82$ in Lemma~\ref{lem:H1}(iv), hence $\sqrt\Lam\le2.285\cdot10^{-8}$ at $\Yb=10^{-12}$, against $5\cdot10^{-8}$: margin $\times2.18$.
+\end{lemma}
+\begin{proof}
+Let $q=u_t-u_b$, fix a foot point $\sigma\in[0,60]$ of $S_1$, and let $x=x_t(\sigma)$ and $x_b(\sigma)$ be the base arclengths of the points of the true curve and of the base over $\sigma$. Lengths are in the frame of $p$; the factor $\lambda\in(0.99999,1)$ costs at most $1.001$ in all derivatives used.
+
+\emph{1. Exact derivatives.} For a graph $u$ over $S_1$ with curvature $\kappa$ and angle $d$ against $S_1$, put $a=1-ku$ and $T=\tan d$. Then $u'=aT$, $d'=a\kappa\sec d-k$, and
+\begin{align*}
+u''&=a^2\kappa\sec^3d-ak\sec^2d-akT^2-k'uT,\\
+u'''&=a^3\sec^4d\,(\kappa_s+3T\kappa^2)-3a\sec^3d\,(3akT+k'u)\,\kappa+R_3(k,k',k'',u,T),
+\end{align*}
+with $R_3$ a polynomial (symbolic, \fn{sym44.py}).
+
+\emph{2. Zeroth order.} Move from the true point back to the base point along $\tilde\nu(x)$, a segment of length $\abs{e(x)}/\lambda$. In the normal coordinates of $S_1$ the height changes by at most this length and the foot point by at most $\abs{e}\sin d/(1-\abs{ku})$, with $d\le0.0538$. So $\abs{q(\sigma)}\le1.004\,\abs{e(x)}$ and $\abs{x-x_b(\sigma)}\le0.055\,\abs{e(x)}$.
+
+\emph{3. Differences.} The angle of the true curve against the base at $x$ is $\arctan(e'/(1-\kt e))$, so $\abs{d_t-d_b}\le1.001\abs{e'}+\abs\kt\abs{x-x_b}$. The curvatures differ by $\kappa_t(x)-\kt(x)+\kt(x)-\kt(x_b)$, where
+\[
+\kappa_t=\frac{(1-\kt e)e''+(\kt'e+\kt e')e'+\kt J^2}{J^3},\qquad J^2=(1-\kt e)^2+e'^2,
+\]
+and $\kappa_s$ in the same way, with one more derivative. $q'$, $q''$, $q'''$ are the differences of the formulas in 1 between the two curves. The mean value theorem on boxes that contain both sets of arguments gives
+\[
+\abs{q^{(j)}(\sigma)}\le\sum_{i\le j}c_{ji}(x)\,\abs{e^{(i)}(x)},\qquad j\le3,
+\]
+with $c_{ji}$ evaluated in ball arithmetic on cells of $x$. The diagonal ones are at most $1.004$, $1.012$, $1.040$, $1.042$. On $x\ge10.25$ all others are at most $9\cdot10^{-5}$; on the tip region the largest is $c_{20}\le9.8$. In $q'''$ products such as $\abs{e''}^2$ occur; one factor is bounded by $\zeta\abs{e''}\le4.5\cdot10^{-7}$ on $[10.25,16.25]$ (from $v'^2\le2V_1V_2/\min W$) and by $\mathbb B'$ beyond. \emph{No pointwise bound of $e'''$ is used.}
+
+\emph{4. Norms.} Per unit $\Lam_e^{1/2}$: $A\le1$, $B\le\eps^{-1/2}$, $W_1\le17.9$, $V_0\le\mu_e^{-1/2}$, $V_2\le(\mu_e\eps_I)^{-1/2}$, $V_1\le486$, and $\abs{e}\le c_e(x)$ by Lemma~4b. These bound the four parts of $\Lam^{S3}[q]$: on $x\le31.249$, where $\chi=1$, $\norm{q''}_\rho$ by $B$, $W_1$, $A$; on the strip $[31.249,34.249]$ by $V_1$, $V_0$, $c_e$, with $\rho/W$ small there; the $E_I$ part by $V_0,V_1,V_2$ and $c_e$. The third derivative enters through $V_2$ alone: on the inner ramp $\norm{\zeta e'''}_W\le V_2+2\norm{\zeta'e''}_W+\norm{\zeta''e'}_W$, and the last two are bounded by $B$ and $W_1$, since $W\le0.437\,\rho$ there. The cut-off $\zeta$ of step~3 is a function of $\sigma$ and $\zeta_\infty$ of $x$. On the inner ramp $\sigma<x$, by at least $9\cdot10^{-5}$ \tC, and $\zeta$ increases there, so $\zeta(\sigma)\le\zeta_\infty(x)$. The change of variables and of weight costs at most $1.0038$ for $\rho$ and $1.0006$ for $W$.
+
+\emph{5. Sum.} The parts for $\norm{\chi q}_\rho$, $\sqrt\eps\norm{(\chi q)''}_\rho$, $\sqrt\mu\norm{v}_W$, $\sqrt{\mu\eps_I}\norm{v''}_W$, $v=\zeta q'$, are at most $1.005$, $1.116$, $4.832$, $4.730$; the root of the sum of their squares is at most $6.93$. Finally $w_t(p_t)-w_b(p_b)=(u_t-u_b)(p_t)+(w_b(p_t)-w_b(p_b))$, and the second term is the parameter part, at most $22.89\,\Yb$ (mode norms of \fn{clam.py} times the shift of $p$, with the factor $1.01$ of Lemma~\ref{lem:gf}).
+\end{proof}

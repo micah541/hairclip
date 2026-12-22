@@ -1,0 +1,91 @@
+\noindent\emph{Status.} \tC\ for every constant; the constants marked v43 in Table~\ref{tab:v43} are certified but not yet pinned. The analytic steps are hand proofs \tD, written out in this section, \fn{LEMMA_F.md} and \fn{T7_REPORT.md} \S4a--4c; the algebraic identities are checked symbolically (\fn{v43/sym43.py}, \fn{lfsym.py}, \fn{n3sym.py}). The conclusion that $\gamma$ exists on the whole interval is an a-priori argument, Step~7; the local existence and continuation it uses are in Lemma (P2-a) and Proposition \fn{C1:prop:P2} of \fn{C1_identification_v45.tex}.
+
+\subsection{Proof}\label{ss:proofP2}
+Fix $\tau'\in[\tau_a,27.15]$ such that the decomposition, $\sqrt{\Lam_e}\le\Yb$ and the boxes $\mathbb B\cup\mathbb B'$ hold on $[\tau_a,\tau']$. Steps 1--6 derive estimates on $[\tau_a,\tau']$; Step~7 shows that all $\tau'$ occur.
+
+\emph{Step 1: representation.} For the true solution put $\Gamma=(\gamma-ce_1)/\lambda$ as a function of the label $\tau$, with $t_\tau=\lambda^4(1-\vartheta)$. Then $\ip{\Gamma_\tau}\nu=-(1-\vartheta)\kappa_{ss}+(\frac14-a)\ip\Gamma\nu+b\ip{e_1}\nu$. Subtract the base identity and write $\Gamma$ as a normal graph over $\Gt(\tau)$. The $\vartheta$-direction becomes $\tilde V$, and
+\[
+e_\tau=\cL e-\sum_{i=1}^3x_ig_i-(1-\vartheta)r+\cN(e)+\cQ(x;e),\quad x_1=(a-\tilde a)-\vartheta c,\ x_2=-(b-\tilde b)-\vartheta\tilde b,\ x_3=n\vartheta .
+\]
+Here $\cN$ is the nonlinear remainder of the graph operator and $\cQ$ is bilinear in $x$ and the jets of $e$. Since $e''=\kappa-\kt+\dots$ with $\kappa$ smooth, $e\in W^{7,\infty}$ when $\hat\kappa\in C^4$ with $\hat\kappa^{(5)}\in L^\infty$, which is enough for every identity below. The inequalities hold a.e.\ in $\tau$ and are integrated.
+
+\emph{Step 2: modulation (M).} Differentiate the constraints and integrate by parts onto the smooth $\varphi_j$, as in step 3's \fn{MOD_IBP}:
+\[
+\sum_ix_i(M_{ij}+E_{ij}(e))=\ip{\chi e}{\ell_j}_\rho+\ip{\chi\cL e-\cL(\chi e)}{\varphi_j}_\rho-(1-\vartheta)\ip{S_2}{\rho^{-1}(\rho\chi\varphi_j)''}_\rho+\ip{\chi(\cN+\cQ)}{\varphi_j}_\rho,
+\]
+with $M_{ij}=\ip{\chi g_i}{\varphi_j}_\rho$, $\ell_j=\rho^{-1}\cL^\dagger(\rho\varphi_j)$, $\cL^\dagger\psi=-\psi''''+(b_2\psi)''-(b_1\psi)'+b_0\psi$. Write $x=x_{\rm lin}+\delta x$, where $x_{\rm lin}$ comes from $\ell_j$ and
+\begin{equation}\label{eq:M}
+\abs{x_{\rm lin}}\le C_xA,\qquad\abs{\delta x}\le x_{\rm st}+x_r+x_{\rm NL}.
+\end{equation}
+The second term on the right is supported on the strip $31.24\le x\le34.25$ where $\chi'\ne0$; it gives $x_{\rm st}$, bounded in Lemma~\ref{lem:gaps} (G2) (version~3 named this term but gave no bound). Further $x_r=1.001\,\bar m\abs{c_\varphi}\cR_2\le2.6\cdot10^{-16}$ (the factor covers the part of $E$ without $e$), and $x_{\rm NL}\le1.95\cdot10^{-15}$ (Lemma~4c). Altogether $x_{\rm st}+x_{\rm NL}+x_r\le x_{\rm ex}\Yb$, $x_{\rm ex}=0.0177$ \tC. Existence and continuity of $(\lambda,c,t)$ follow from the implicit function theorem with matrix $M+E$, which is valid while $\bar m\norm{E}<\frac12$ (at the box $\bar m\norm{\hat E}\le1.04\cdot10^{-4}$).
+
+\emph{Step 3: clock.} By (M), $\abs\vartheta=\abs{x_3}/n\le\bar x/n_{\min}\le3.37\cdot10^{-8}$ at $\Yb=10^{-12}$ (\fn{t1clock.json}), far inside $10^{-3}$. The third direction is an exact symmetry, the shift of $\tau$ along the base orbit, so $Y$ is not forced by the accumulated clock shift, and the $2\times2$ system of T5 \S2.3 is triangular.
+
+\emph{Step 4: energy inequalities.} With all linear, residual and coupling terms written out, for a.e.\ $\tau$,
+\begin{align*}
+\tfrac12\tfrac d{d\tau}A^2&\le-c_IA^2-\theta_0B^2+(s_A+s_B)V_0^2+s_{A0}(\Phi_1A^2+2AW_1)\\&\qquad+\cR_2(B+c_{W1}W_1+c_AA)+\sqrt3\,\abs{\delta x}A+N_0,\tag{E0}\\
+\tfrac\eps2\tfrac d{d\tau}B^2&\le\eps\bigl[-\tfrac12D_4^2+G_{22}B^2+G_{12}W_1B+(G_{02}+G_x)AB+g_{2E}\abs{\delta x}B\\&\qquad+\bigl(\cR_s+d_3V_2+d_2V_1+d_1V_0+G_1\Lam_e^{1/2}\bigr)\Delta\bigr]+N_2,\tag{E2}\\
+\tfrac12\tfrac d{d\tau}V_0^2&\le-\mu_1V_0^2-\tfrac12V_2^2+a_fW_1^2+b_fB^2+\bigl(C_{\gamma0}A+g_0\abs{\delta x}+G_3\Lam_e^{1/2}\bigr)V_0+\mathcal S_0+N_{I0},\tag{I0}\\
+\tfrac{\eps_I}2\tfrac d{d\tau}V_2^2&\le\eps_I\bigl[-\tfrac12V_4^2-\mu_2V_2^2+\bar c_1V_1V_2+\bar c_0V_0V_2\\&\qquad+\bigl(c_3D_4+c_2W_3+c_1B+c_0W_1+C_{\gamma2}A+g_2\abs{\delta x}+G_3\Lam_e^{1/2}+\hat\cR^I_s\bigr)\Theta_v\bigr]+N_{I2}.\tag{I2}
+\end{align*}
+The residual norms carry the factor $1.001\ge\abs{1-\vartheta}$. In (E0) the residual is paired weakly, $\ip{\chi r}u_\rho=\int S_2(\rho\chi u)''$, so only $\kt$ is needed. $\mathcal S_0$ is the residual pairing in (I0), bounded in Lemma~\ref{lem:res}. $d_1,d_2,d_3$ are the strip constants of T7 for the $e',e'',e'''$ parts of the commutator $\chi\cL e-\cL(\chi e)$, and $G_1$ is the constant for its $e$-part. At the far end $b_1(\lt)=\varpi(\lt)=-\lt_\tau$, so the transport boundary term cancels the moving-domain term, and the evenness of $W_\infty$ about $\lt$ kills the fourth-order fluxes. The terms with $G_1$, $G_3$, $\bar c_0$, $\bar c_1$, $x_{\rm st}$ and the factor $\Phi_1$ at $s_{A0}$ were missing in version~3; they are derived and bounded in \S\ref{ss:lin}. The nonlinear terms $N_0,N_2,N_{I0},N_{I2}$ and $x_{\rm NL}$ are bounded by 55 explicit terms per interval (Lemma~4c). Proposition~\ref{prop:clos} then gives, on the 25 intervals of slabs 2--180,
+\[
+\mathfrak Q_c(z)-\mathrm{NL}(z)-\mathrm{LIN}(z)\ge\varrho_c\Lam_e+\mathfrak D,\qquad\mathfrak D:=\tfrac{\theta_0}4B^2+\tfrac\eps8D_4^2+\tfrac{\mu_e}8V_2^2+\tfrac{\mu_e\eps_I}8V_4^2,\qquad\min\varrho_c=0.04492,
+\]
+with $z=(A,B,D_4,V_0,V_2,V_4)$.
+
+\emph{Step 5: comparison.} What remains besides $\mathfrak Q_c$, NL and LIN are the residual terms. Lemma~\ref{lem:Y} (\S\ref{ss:Y}) gives $Y\le\max(6.21\cdot10^{-13},4.18\cdot10^{-14})=6.21\cdot10^{-13}<\Yb$ on $[\tau_a,\tau']$. So the hypothesis $\sqrt{\Lam_e}\le\Yb$ is improved strictly, by the factor $1.6$, which is set by the switch and not by the flow.
+
+\emph{Step 6: far field.} Lemma~J bounds the time integrals of the tip and intermediate energies from Step~5's inequality and (I0), (I2). Lemmas F, B, N3$'$ and Corollary~C, with Proposition~\ref{prop:ramp} for the ramp $14\le y\le22$, then give $\sqrt{F_j}\le A_j\Yb+B_j$ in the order $j=0,1,2,3$ and, if $\tau'=27.15$, the good time $\tau^*$ with $D_2(\tau^*)\le1.017\cdot10^{-11}$.
+
+\emph{Step 7: closing.} Let $\mathcal T$ be the set of $\tau'\in[\tau_a,27.15]$ such that the solution exists up to the label $\tau'$ with a decomposition as in Step~1 and $\sqrt{\Lam_e}\le\Yb$ and $\mathbb B\cup\mathbb B'$ hold on $[\tau_a,\tau']$. It contains $\tau_a$ (Lemma~\ref{lem:switch}; at $\tau_a$ the boxes follow from $Y(\tau_a)$ and $F_j(\tau_a)\le F_j^0$ by \S\ref{ss:boxes}). It is closed: the box quantities are continuous in $\tau$ up to the third derivative of $e$, all conditions are closed, and the solution extends to the endpoint because the curvature stays bounded (Lemma (P2-a)). It is open: Step~5, Proposition~\ref{prop:ramp} and \S\ref{ss:boxes} give all conditions with strict inequality on $[\tau_a,\tau']$, so they persist for a short time, by local existence and the implicit function theorem of Step~2. Hence $\mathcal T=[\tau_a,27.15]$. The argument is not circular: Step~5 uses no $e'''$ box below $x=30.25$; Lemma~J uses Step~5; $F_j$ uses Lemma~J and $F_i$, $i<j$; the boxes use the $F_j$; and $\sup\abs{e'''}$ over $14\le y\le22$ is never assumed bounded by a given number. N3$'$ is certified at $\Yb_{\rm box}=1.7\cdot10^{-12}$, above the $\Yb=10^{-12}$ in use. No tail lemma and no barrier march are needed: the system is linear with small coefficients, and the horizon is finite ($\Delta\tau\le27.15$).\hfill$\square$
+
+\subsection{The linear strip and source terms, and the residual in (I0), (I2)}\label{ss:lin}
+\emph{Verified by} \fn{p2/v43/lin43.py}, \fn{closure43.py}, \fn{ycomp43.py}, \fn{sym43.py}; \emph{certificates} \fn{p2/v43/out/lin43.json}, \fn{closure43.json}, \fn{ycomp43.json}.
+
+\begin{lemma}[identities; symbolic, \fn{sym43.py}]\label{lem:id}
+With $b_0,b_1,b_2$ as in \S\ref{ss:objects} and $v=e'$,
+\begin{align*}
+(\cL e)'&=-v''''+b_2v''+\beta_1v'+\beta_0v+b_0'e,\qquad\beta_1=b_1+b_2',\\ \beta_0&=b_1'+b_0=-8\kt'^2-10\kt\kt''+\kt r,\\
+b_0'&=-10\kt'\kt''-4\kt\kt''',\\ \beta_1''+2\beta_0'&=-74\kt'\kt''-28\kt\kt'''+3(\kt r)',\\
+\beta_0''&=-26\kt''^2-36\kt'\kt'''-10\kt\kt''''+(\kt r)'',\\
+(\beta_1v'+\beta_0v)''&=\beta_1v'''+(2\beta_1'+\beta_0)v''+(\beta_1''+2\beta_0')v'+\beta_0''v,\\
+\chi\cL e-\cL(\chi e)&=4\chi'e'''+6\chi''e''+(4\chi'''-2b_2\chi')e'\\&\qquad+(\chi''''-b_2\chi''-b_1\chi')e .
+\end{align*}
+\end{lemma}
+
+\begin{lemma}[linear strip and source terms \tC]\label{lem:gaps}
+On every slab 2--180, with $c_e(x)$ the function of Lemma~4b:
+\begin{enumerate}[label=(G\arabic*),leftmargin=3em]
+\item \emph{(E2), $e$-part of the strip commutator:} $\abs{\ip{(\chi''''-b_2\chi''-b_1\chi')e}{\rho^{-1}(\rho u'')''}_\rho}\le G_1\Lam_e^{1/2}\Delta$, $G_1\le0.379$.
+\item \emph{(M), strip:} $x_{\rm st}=1.001\sqrt3\,\bar m\,(q_0\Lam_e^{1/2}+q_1V_0+q_2V_1+q_3V_2)$.
+\item \emph{(I0), (I2), the source $b_0'e$:} it contributes at most $G_3\Lam_e^{1/2}V_0$ and $\eps_IG_3\Lam_e^{1/2}\Theta_v$, with $G_3^2=\int_{10.25}^{\lt}W_\infty b_0'^2c_e^2\le(4.69\cdot10^{-4})^2$.
+\item \emph{(I2), lower couplings:} at most $\eps_I(\bar c_1V_1V_2+\bar c_0V_0V_2)$, $\bar c_1=\sup_{x\ge10.25}\abs{\beta_1''+2\beta_0'}\le1.13\cdot10^{-3}$, $\bar c_0=\sup_{x\ge10.25}\abs{\beta_0''}\le5.31\cdot10^{-4}$.
+\item \emph{(E0), strip:} the $e(16.25)$-part of the strip form is $s_{A0}(\Phi_1A^2+2AW_1)$; T7's closure had $A^2$ in place of $\Phi_1A^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(G1) Cauchy--Schwarz in $L^2_\rho$ with $\abs e\le c_e\Lam_e^{1/2}$: $G_1^2=\int_{\rm strip}\rho(\abs{\chi''''}+\kt^2\abs{\chi''}+\abs{b_1\chi'})^2c_e^2$. (G2) Pair the commutator of Lemma~\ref{lem:id} with $\varphi_j$, $\abs{\varphi_j}\le81.03$ \tC\ (normalised). For the terms with $e^{(m)}=v^{(m-1)}$, $m=1,2,3$, and coefficient $\sigma_m$ we use $\int\rho\abs{\sigma_m}\abs{v^{(m-1)}}\le(\int\rho^2\sigma_m^2/W_\infty)^{1/2}V_{m-1}$, since $\zeta_\infty=1$ on the strip. The factor $1.001$ covers $(1-\bar m\norm E)^{-1}$ in the box. (G3) In (I0) the term is $\int W_\infty\zeta_\infty b_0'e\,v$: Cauchy--Schwarz with $\zeta_\infty\le1$. This bounds the \emph{whole} source on $[10.25,\lt]$, including the ramp; the Hardy term with which T7 had treated part of it is kept in $\mathfrak Q_c$, so that part is counted twice. In (I2), $\int(W_\infty v'')''\zeta_\infty b_0'e$ is paired without moving derivatives. (G4) is Lemma~\ref{lem:id}. (G5) Lemma~4b(i) reads $\rho e^2(16.25)\le\Phi_1A^2+2AW_1$. All integrals are upper Riemann sums over the stored jet hulls, which are checked to cover $[10.25,\lt]$.
+\end{proof}
+Put $\mathrm{LIN}:=$ the sum of the terms (G1)--(G5) with the weights of $\Lam_e$; (G2) enters through the couplings $\sqrt3A$, $\eps g_{2E}B$, $\mu_eg_0V_0$, $\mu_e\eps_Ig_2\Theta_v$ of $\abs{\delta x}$.
+\begin{proposition}[closure \tC; \fn{closure43.py}]\label{prop:clos}
+On each of the 25 certificate intervals of slabs 2--180, with NL the 55 terms of Lemma~4c,
+\[
+\mathfrak Q_c(z)-\mathrm{NL}(z)-\mathrm{LIN}(z)-\mathfrak D\ge\varrho_c\Lam_e,\qquad\min\varrho_c=0.04492
+\]
+(without LIN: $0.04711$, the value of version~3).
+\end{proposition}
+\begin{proof}
+Every coefficient is an \fn{arb} ball. $\Lam_e^{1/2}X\le\frac t2\Lam_e+\frac1{2t}X^2$ and AM--GM reduce the claim to a symmetric $6\times6$ form, whose positivity is proved by an $LDL^T$ factorisation in \fn{arb}. The T7 constants that \fn{tip7.py} and \fn{merge.py} formed by round-to-nearest sums and products of fewer than 4000 nonnegative doubles are inflated (infima: deflated) by the relative amount $10^{-12}>4000\cdot2^{-53}$. With LIN and the inflation switched off the script returns the pinned $\varrho_c$ on all 25 intervals. The review rebuilt the forms from the lemma constants and confirmed positivity in exact rational arithmetic.
+\end{proof}
+
+\begin{lemma}[residual in (I0) and (I2)]\label{lem:res}
+Let $z_1=2.1875/6\ge\sup\abs{\zeta_\infty'}$ and $z_2=7.53/36\ge\sup\abs{\zeta_\infty''}$. Then
+\[
+\Bigl|\int W_\infty\zeta_\infty v\,r'\Bigr|\le\hat\cR_1(V_2+2\Psi_1V_1+2c_{1W}V_0)+S_r\bigl(2z_1(V_1+\Psi_1V_0)+z_2V_0\bigr)+S_e(V_1+V_2),
+\]
+with $\hat\cR_1=\Phi(1)^{-2}\cR_1$, $S_r^2=(1+10.25^2)^{-2}\bigl(2\norm r\,\norm{S_2}+4\norm{S_2}^2\bigr)$ (norms in $L^2(9.25,17.25)$), $S_e=\abs{S_1(\lt)}W_\infty(\lt)^{1/2}$; and $\abs{\int(W_\infty v'')''\zeta_\infty r'}\le\hat\cR^I_s\Theta_v$, $\hat\cR^I_s=\Phi(1)^{-2}\cR^I_s$, with no flux at $\lt$. Here $S_r\le2.5\cdot10^{-16}$, $S_e\le3.1\cdot10^{-16}$ on slabs 2--180 \tC.
+\end{lemma}
+\begin{proof}
+Write $W=W_\infty$, $\zeta=\zeta_\infty$. Two integrations by parts give $\int W\zeta vr'=\int(W\zeta v)''S_1+[W\zeta vr-(W\zeta v)'S_1]$. At $10.25$ all boundary terms vanish, since $\zeta$ vanishes there to order 4. At $\lt$, $v=e'=0$, and the flux is $-W(\lt)v'(\lt)S_1(\lt)$. It does \emph{not} vanish, because $e''$ is even about $\lt$. On $[\lt/2,\lt]$, of length $\ge2$, $W$ is nonincreasing, so the trace inequality gives $W(\lt)v'(\lt)^2\le\frac2{\lt}V_1^2+2V_1V_2\le(V_1+V_2)^2$. Expand $(W\zeta v)''=\zeta(Wv)''+2\zeta'(Wv)'+\zeta''Wv$. The first part gives $\hat\cR_1$: T6's norms use the weight $(1+x^2)^{-2}$, and \eqref{eq:flat} costs the factor $\Phi(1)^{-2}\le1.2831$. For the other two, supported in $[10.25,16.25]$, let $g$ be a cut-off with $g=1$ on $[10.25,16.25]$, support $[9.25,17.25]$ and $\abs{g'}\le1$. From $g^2S_2'^2=(g^2S_2S_2')'-g^2S_2S_2''-2gg'S_2S_2'$, with $S_2'=S_1$ and $S_2''=r$, the number $N=\norm{gS_1}$ satisfies $N^2\le\norm{S_2}\norm r+2\norm{S_2}N$, hence $N^2\le2\norm{S_2}\norm r+4\norm{S_2}^2$. The $L^2(9.25,17.25)$ norms are at most $\rho(17.25)^{-1/2}$ times the $\rho$-norms $\cR_2$, $\cR_s$. For (I2), $r'(\lt)=0$ and $v''(\lt)=e'''(\lt)=0$ by symmetry, so the pairing needs no integration by parts at $\lt$.
+\end{proof}
