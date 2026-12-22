@@ -1,0 +1,51 @@
+AEq.ac block: where | lamtAbs := lamtAbs | beta0 := beta0lead + beta0dlead | beta1 := beta1 | betaF := betaF | fn0 := fn0 | fn1 := fn1 | fn2 := fn2 | qbl := qb * qblSup | strip := strip
+== A15: nexp=12  tableCheck (re-implemented, new Defs) = True;  200 atomic checks, 0 fail
+     max(a0,c)<=au    min ratio x1  at 0:max(a0,c)<=au
+     au<=aup          min ratio x1.0069616042  at 5:au<=aup
+     beta(au)<bb      min ratio x1  at 0:beta(au)<bb
+     (C2)             min ratio x1.00100980062  at 8:(C2) max(L0,L0 eUp)+2C<hi
+     (C3)             min ratio x1547.54402642  at 0:(C3) pad
+     (C4)             min ratio x1.00999994531  at tail:(C4) N(LF+2C)<hi LF
+     (C5)             min ratio x1554.45613004  at tail:(C5)
+     tail:lo<=N       min ratio x1  at tail:lo<=N
+     tail:aN^2        min ratio x1  at tail:aN^2<=kappa^2 N
+     tail:kappa^2     min ratio x1  at tail:kappa^2 N<=astar^2
+     junction L       min ratio x1  at 0:junction L
+     junction a       min ratio x1  at 0:junction a
+     lo<=L0           min ratio x1.001001001  at 0:lo<=L0*min(1,eLo)
+     floor            min ratio x1  at tail:floor 2F0<=rho LF
+   step ends: max over steps of (Lean L_end/verifier sqrtL_next^2 - 1) = -1.000e-12; (Lean a_end/verifier alpha_next - 1) = -1.001e-12
+   last step: L0 eUp / verifier sqrtL_next^2 - 1 = -1.000e-12; L0 eUp / L* - 1 = -1.000e-12; L0 eUp <= N: True
+   start: L0 = Ly1 exactly: True; a0 = alpha1: True (verifier starts at x(1+1e-12))
+   literals vs JSON + D, rp exact doubles: 0 bad (cells 10, anchor = floors=False row)
+   a_end(=aN)/a* - 1 = -1.1664e-12 (vs JSON a_star: -1.1664e-12);  N/L* - 1 = -2.6261e-16;  N == anchor lo: True
+   kappa Lean/verifier - 1 = -2.890e-17; rho Lean/verifier - 1 = +1.979e-17; LF Lean/verifier sqrt_LF^2 - 1 = -1.000e-12
+   tau_t - tau_1 = sum D = 5.481316940282387; verifier tau_tail_start = 5.481316940282387; last step tau = 5.481316940282387
+== A125: nexp=12  tableCheck (re-implemented, new Defs) = True;  182 atomic checks, 0 fail
+     max(a0,c)<=au    min ratio x1  at 0:max(a0,c)<=au
+     au<=aup          min ratio x1.0269466411  at 7:au<=aup
+     beta(au)<bb      min ratio x1  at 0:beta(au)<bb
+     (C2)             min ratio x1.0010010777  at 8:(C2) max(L0,L0 eUp)+2C<hi
+     (C3)             min ratio x2236.27063883  at 0:(C3) pad
+     (C4)             min ratio x1.00999994181  at tail:(C4) N(LF+2C)<hi LF
+     (C5)             min ratio x1512.16348652  at tail:(C5)
+     tail:lo<=N       min ratio x1  at tail:lo<=N
+     tail:aN^2        min ratio x1  at tail:aN^2<=kappa^2 N
+     tail:kappa^2     min ratio x1  at tail:kappa^2 N<=astar^2
+     junction L       min ratio x1  at 0:junction L
+     junction a       min ratio x1  at 0:junction a
+     lo<=L0           min ratio x1.001001001  at 0:lo<=L0*min(1,eLo)
+     floor            min ratio x1  at tail:floor 2F0<=rho LF
+   step ends: max over steps of (Lean L_end/verifier sqrtL_next^2 - 1) = -1.000e-12; (Lean a_end/verifier alpha_next - 1) = -1.002e-12
+   last step: L0 eUp / verifier sqrtL_next^2 - 1 = -1.000e-12; L0 eUp / L* - 1 = -1.000e-12; L0 eUp <= N: True
+   start: L0 = Ly1 exactly: True; a0 = alpha1: True (verifier starts at x(1+1e-12))
+   literals vs JSON + D, rp exact doubles: 0 bad (cells 9, anchor = floors=False row)
+   a_end(=aN)/a* - 1 = -1.1558e-12 (vs JSON a_star: -1.1558e-12);  N/L* - 1 = -2.7783e-16;  N == anchor lo: True
+   kappa Lean/verifier - 1 = +8.464e-17; rho Lean/verifier - 1 = -1.137e-17; LF Lean/verifier sqrt_LF^2 - 1 = -1.001e-12
+   tau_t - tau_1 = sum D = 4.881316940282386; verifier tau_tail_start = 4.881316940282386; last step tau = 4.881316940282386
+  lamtRes == exact double of e2_consts a_LAMT.lamt_residual_double: True -0.2561532224577463 ; lamtRes <= -lamtAbs: True ; gap 2.245774629905668e-08
+  a_LAMT record: {'lamt_residual_double': -0.2561532224577463, 'lamt_residual_repr': '-0.2561532224577463', 'LAMT_verifier': '-0.2561532', 'verifier_minus_residual': [2.245774629905668e-08, 2.245774629905668e-08], 'relative': 8.767309692057921e-08, 'direction': "LAMT_verifier > lamt_residual (less negative): |alpha|' <= lamt_res|alpha| + |beta| <= LAMT_ver|alpha| + |beta|; conservative", 'forcing_equivalent_of_mismatch_per_alpha': 1.7285727326383926e-07}
+  twoC >= flux2_cert two_Cp.up: True  F0_lean <= rate-table F0: True
+  handoff: 1.1739e-4 <= alpha1 (1.25e-4, 1.5e-4): True True  (2.29e-8)^2 <= Ly1: True
+  alpha-eq constants vs JSON: bad = 0
+SUMMARY {'A15': {'ok': True, 'bad': 0}, 'A125': {'ok': True, 'bad': 0}} const_bad 0

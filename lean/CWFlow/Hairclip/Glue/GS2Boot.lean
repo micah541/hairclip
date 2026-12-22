@@ -51,7 +51,8 @@ the rigorous `S₁` chart (`s1chart2.chart_ball`, tip-position ball included) an
 (`c4fun.PSI/H2.jets_any`), the product of the cell sup of `|k|` and the cell sup of the bracket is `≤ 5.40·10⁻⁴`.
 This is exactly the `[0, 8]` part of `GS_boot_v4c.py` (`fix15_review/c/`), whose output `GS_boot_v4c.json`
 records `regions."0-8".ku = 5.3902e-4` (binding; margin 0.18 %). A region-sup version FAILS (`sup|k| ≈ 1.54`,
-`2.5e-4·sup|ψ̂₃| ≈ 5.6e-3` at different `x`), so the cellwise product is needed here. -/
+`2.5e-4·sup|ψ̂₃| ≈ 5.6e-3` at different `x`), so the cellwise product is needed here.
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/GS2Cells/raw raw=0.0005389705108424394 lit=5.40e-4 dir=up kind=c -/
 def GS2Cells (S : Shrinker) (D : SlowData) : Prop :=
   ∀ x ∈ Icc (0 : ℝ) 8, |S.k x| * (1e-4 + 2.5e-4 * |D.psi3 x| + (2.5e-4) ^ 2 * |D.h2 x|) ≤ 5.40e-4
 
@@ -66,7 +67,15 @@ Expected values (cell enclosures on 1/64 cells, `c4fun.py` of `step3nl_v4c/agent
 (from `GS_boot_v4c.json` `ku`/`sup_u` per region; also `ArmCoreS` gives `|k| ≤ 1e-6` on `[28,60]`).
 What a certificate must verify: the same arb cell enclosures as `GS2Cells` (`k`: `s1chart2` for `x ≤ x13`, the step-1
 tail envelope `hstail.profile_bounds` beyond), maximised per region. The binding row is `|ψ̂₃′| ≤ 83.4` (true
-83.32): `0.02 + 2.5e-4·83.4 + 6.25e-8·1700 = 0.04095625 ≤ 0.0410`. -/
+83.32): `0.02 + 2.5e-4·83.4 + 6.25e-8·1700 = 0.04095625 ≤ 0.0410`.
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/GS2Sups.A.k/raw raw=0.002453002336084665 lit=5e-3 dir=up kind=c
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/GS2Sups.A.psi3/raw raw=134.89776634259735 lit=140 dir=up kind=c
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/GS2Sups.A.h2/raw raw=425.4446437833502 lit=430 dir=up kind=c
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/GS2Sups.B.k/raw raw=3.162716307977655e-08 lit=1e-4 dir=up kind=c
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/GS2Sups.B.psi3/raw raw=2376.603403763049 lit=2400 dir=up kind=c
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/GS2Sups.B.h2/raw raw=32013.996348988614 lit=32100 dir=up kind=c
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/GS2Sups.C.dpsi3/raw raw=83.31818201727103 lit=83.4 dir=up kind=c
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/GS2Sups.C.dh2/raw raw=1690.3262368316855 lit=1700 dir=up kind=c -/
 def GS2Sups (S : Shrinker) (D : SlowData) : Prop :=
   (∀ x ∈ Icc (8 : ℝ) 16.25, |S.k x| ≤ 5e-3 ∧ |D.psi3 x| ≤ 140 ∧ |D.h2 x| ≤ 430) ∧
   (∀ x ∈ Icc (16.25 : ℝ) 60, |S.k x| ≤ 1e-4 ∧ |D.psi3 x| ≤ 2400 ∧ |D.h2 x| ≤ 32100) ∧

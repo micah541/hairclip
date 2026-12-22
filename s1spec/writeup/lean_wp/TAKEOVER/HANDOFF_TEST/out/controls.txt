@@ -1,0 +1,21 @@
+xi1: P1 tip 19.0627088 ; see out/xi.json
+tip Re gamma(t1,pi) 19.198788462625057  xi1(tc=+1) 19.198950821981512  t: 4.5978505394858304 + sum dt 4.597858025891201
+baseline h2 [np.float64(8.198243322647315e-11), np.float64(3.51062390860307e-10), np.float64(1.4558384784638959e-09)]
+C1 alpha sign flipped in U1: h2 [np.float64(0.00014384091041043528), np.float64(0.00015078571783363464), np.float64(0.00015785214655915342)] thr 1e-8 1e-6 1e-3
+C2 alpha sign flipped in wOf: sqrtLam 0.0018071047729864204 thr 5e-8
+C3 normal flipped (nu=-iT): u->-u, best alpha -> 0.00011738633789641487 ; with S.rayPt unchanged h2 = [np.float64(0.00014384091041043528), np.float64(0.00015078571783363464), np.float64(0.00015785214655915342)]  -> inconsistent, FAIL
+C4 ray chart on the mirror arm (conj ray, conj curve): f -> -f, h2 [np.float64(0.00014384091041043528), np.float64(0.00015078571783363464), np.float64(0.00015785214655915342)]
+C5 full-line norms: sqrtLam 1.0379347501429174e-09 (constraints: even integrands, unchanged)
+C6 tip parameter 0 with this P1: c(0)= (-272367.3220778523+8.185493970985985e-12j)  Gamma(0)= -2.5008062766198513  nu(0)=+1 -> u(0)= -272364.8212715757  |k u|(0)= 419392.97282428225 thr 0.5
+   any other P1 with tip 0: |k u|<=1/2,|u'|<=1 needs lam ~ k0/|k(far)|: k(far) physical -0.8009164984727402 => lam ~ 1.922573253027297 >> 6.75e-5
+C7 thetaEnd=2pi: far_end sign (pi)*(theta60-pi) = -0.0016617003582777227 needs >=0 -> FAIL; vartheta700 in [vartheta490,2pi]?  False -> FAIL
+C8 cU=1.3056 vs A*C1 of psi3C: 1.3056410514822967  exponent 1.0246128898309852
+graph eq x=0.7: Lean RHS(a=.03,b_graph=-.07) -0.160421040  direct(a=.03,b_frame=+.07) -0.160421066   wrong b sign -0.23420
+graph eq x=2.5: Lean RHS(a=.03,b_graph=-.07) 0.186792790  direct(a=.03,b_frame=+.07) 0.186792793   wrong b sign 0.31695
+graph eq x=5.0: Lean RHS(a=.03,b_graph=-.07) 0.077561351  direct(a=.03,b_frame=+.07) 0.077561342   wrong b sign 0.21341
+turning(X0) 3.432419942098906 >=3.4321 ; X0 10.249077651121063 <=10.2491; -sigmaTip 2.2490776511210635 in [2.2490776505754,2.2490776515195]
+ArmEndS 57.75092234887892 >=57 2.507923237844824e-17 <=.1; ArmRampS max rayY on [0,15] 12.75092234887894 <=13.25, min rayY(T) [15,60] 0.9999999999999921 >=.99, max|rayH(T)| 1.2641554571756534e-07 <=.1
+ArmCoreS |k| 4.9389599080253676e-17 |k'| 9.250755687741482e-17 |rayH T| 2.507923237844824e-17 <=1e-6; |rayY-(x-yShift)| 3.7895375726293423e-10 <=1e-3
+GS2Cells 0.0005389648796376983 <=5.40e-4; |psi3'| 83.31818083179641 <=83.4 |h2'| 1690.3261901152796 <=1700
+GS2Sups [8,16.25] 0.0024527257296400044 134.89776621735905 425.4446432309838
+GS2Sups [16.25,60] 2.8763692761738867e-08 2376.6033364067544 32013.99545947978

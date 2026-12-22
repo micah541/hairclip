@@ -26,19 +26,19 @@ noncomputable section
 namespace CWFlow.Hairclip.Step3.SA.D1.TR
 
 /-- Lower end of the chain's `τ_tip` ball (outward decimal).
-@cert file=s1spec/step4/p2/t9h/s1chart.py key=re:TT\s=\sarb\(\(([0-9.]+)\s\+ raw=10.249077650575472 lit=10.2490776505754 dir=down kind=c -/
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/TT.lo/raw raw=10.249077650575472 lit=10.2490776505754 dir=down kind=c -/
 def ttLo : ℝ := 10.2490776505754
 
 /-- Upper end of the chain's `τ_tip` ball (outward decimal).
-@cert file=s1spec/step4/p2/t9h/s1chart.py key=re:TT\s=\sarb\(\([0-9.]+\s\+\s([0-9.]+)\) raw=10.249077651519443 lit=10.2490776515195 dir=up kind=c -/
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/TT.hi/raw raw=10.249077651519443 lit=10.2490776515195 dir=up kind=c -/
 def ttHi : ℝ := 10.2490776515195
 
 /-- Lower end of the step-1 enclosure of `−σ_tip` (`s1_tight/README.md:19`).
-@cert file=s1_tight/README.md key=re:σ_tip\s∈\s\[−[0-9.]+,\s−([0-9.]+)\] raw=2.2490776505754 lit=2.2490776505754 dir=down kind=c -/
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/TipEncl.lo/raw raw=2.2490776505754724 lit=2.2490776505754 dir=down kind=c -/
 def tipLoS1 : ℝ := 2.2490776505754
 
 /-- Upper end of the step-1 enclosure of `−σ_tip` (`s1_tight/README.md:19`).
-@cert file=s1_tight/README.md key=re:σ_tip\s∈\s\[−([0-9.]+), raw=2.2490776515195 lit=2.2490776515195 dir=up kind=c -/
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/TipEncl.hi/raw raw=2.2490776515194426 lit=2.2490776515195 dir=up kind=c -/
 def tipHiS1 : ℝ := 2.2490776515195
 
 theorem tipLo_eq_tt : tipLo = ttLo - 8 := by norm_num [tipLo, ttLo]

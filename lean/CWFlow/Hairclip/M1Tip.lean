@@ -37,10 +37,10 @@ structure TipS (S : CWFlow.Hairclip.Shrinker) : Prop where
   @cert file=s1_tight/prof/prof_tight.txt key="re:^(\S+) (?:\S+ ){21}\S+\s*\nEND\s*\Z" raw=10.248877653906918 lit=0 dir=down kind=c -/
   X0_nonneg : 0 ≤ S.X0
   /-- `k(0) ≥ 1.5398`.
-  @cert file=s1_tight/README.md key="re:k\(0\)\s∈\s\[([0-9.]+)," raw=1.53982063762 lit=1.5398 dir=down kind=c -/
+  @cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/TipS.k0_ge/raw raw=1.5398206376202814 lit=1.5398 dir=down kind=c -/
   k0_ge : (1.5398 : ℝ) ≤ S.k 0
   /-- `D = |S₁(0)| ≤ 2.5009`.
-  @cert file=s1_tight/README.md key="re:D\s∈\s\[[0-9.]+,\s([0-9.]+)\]" raw=2.50080627668 lit=2.5009 dir=up kind=c -/
+  @cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/TipS.D_le/raw raw=2.5008062766721775 lit=2.5009 dir=up kind=c -/
   D_le : S.D ≤ 2.5009
 
 end Hairclip.Num

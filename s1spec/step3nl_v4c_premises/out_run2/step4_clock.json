@@ -1,0 +1,110 @@
+{
+ "args": {
+  "argv": [
+   "step4_clock.py"
+  ],
+  "flint": "0.9.0",
+  "inputs": {
+   "/home/claude/s1spec/step4/p2/out/FINAL_manifest.json": {
+    "pinned_by": [
+     "FINAL_manifest_v40.json"
+    ],
+    "sha256": "e01cb4da71ba825318b5395f053595d6e980e84c1ac286b9d72ff1e4376a8c94"
+   },
+   "/home/claude/s1spec/step4/p2/out/h1slab/summary.json": {
+    "pinned_by": [
+     "FINAL_manifest.json",
+     "FINAL_manifest_v40.json"
+    ],
+    "sha256": "657c751a03411e39bb0fa27e0f7748fce6bf3362a8a19c7d92bfbebcc6cb53e4"
+   },
+   "/home/claude/s1spec/step4/p2/out/t1clock.json": {
+    "pinned_by": [
+     "FINAL_manifest.json"
+    ],
+    "sha256": "2ede3d87d9199a56b808a247386bd91505a593711cd2e257188147d1e74f5d15"
+   },
+   "/home/claude/s1spec/step4/p2/out/t9_cone_kch.json": {
+    "pinned_by": [
+     "FINAL_manifest.json",
+     "FINAL_manifest_v40.json"
+    ],
+    "sha256": "6312bb98696838dc37d0eb92b6914dc34d3fdb89acd2417add1a046383b0a4c2"
+   },
+   "/home/claude/s1spec/step4/p2/out_v40/FINAL_manifest_v40.json": {
+    "pinned_by": [],
+    "sha256": "0e35f872e22ee498aefa1b3f31eae36e3478bb3365ac7dbfef8cff48329c0d05"
+   },
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/Main/Statement.lean": {
+    "pinned_by": [],
+    "sha256": "a461f46b8e7dd0f3643f9f35596b232b0a809ce83bb9ab4cee33868a232c4d98"
+   }
+  },
+  "prec": 128,
+  "python": "3.14.4",
+  "scripts": {
+   "/home/claude/s1spec/step3nl_v4c_premises/common.py": "4d695fc61b612366aaa0ea875e97a31849a64ef7e506bf641e7a7171fcc27d28",
+   "/home/claude/s1spec/step3nl_v4c_premises/step4_clock.py": "9ddfe05c0324b9403d7857fe2001d84a6f3572dd20cbb08f72579c580532580b"
+  },
+  "unpinned": [
+   "/mnt/c/Users/micahw/hairclip/lean/CWFlow/Hairclip/Main/Statement.lean"
+  ]
+ },
+ "description": "[cert] The step-4 clauses  P1.lam <= 6.75e-5, 0 < P1.lam  and  0 < P1.t  of Step4HandOff (Main/Statement.lean), from pinned step-4 data.\nlambda_1 = lambda~(t) * (lambda/lambda~) * lambda_f :  ln lambda~ over the whole base slab 180 and |ln(lambda/lambda~)| <= on_slab from t1clock.json (hand-off\ntime anywhere in the slab); lambda_f = scale of the modulated (constraint) frame relative to the base scale: union of the 32 slab-180 IFT balls widened by\nthe true-curve shift (t9_cone_kch.json frame.lam) and, independently, P_hull.lam of h1slab/summary.json; the hull of both is used.\nWhat this does not certify: that the certified numerical solution is the Lean flow and that this frame is the Lean P1 (hand argument C-1).",
+ "fields": {
+  "Step4.lam_le": {
+   "dir": "up",
+   "domain": "every t in base slab 180",
+   "kind": "certified",
+   "lit": "27/400000",
+   "ok": true,
+   "raw": 6.74006804809215e-05,
+   "room_abs": 9.931951907851252e-08,
+   "room_rel": 0.00147140028264463
+  },
+  "Step4.lam_le_without_frame_factor": {
+   "dir": "up",
+   "domain": "same, with lambda_f replaced by max(lambda_f, 1)",
+   "kind": "certified",
+   "lit": "27/400000",
+   "ok": true,
+   "raw": 6.740098567160152e-05,
+   "room_abs": 9.901432839849075e-08,
+   "room_rel": 0.0014668789392369003
+  },
+  "Step4.lam_pos": {
+   "dir": "down",
+   "domain": "same",
+   "kind": "certified",
+   "lit": "0",
+   "ok": true,
+   "raw": 6.49198327766757e-05,
+   "room_abs": 6.49198327766757e-05,
+   "room_rel": null
+  },
+  "Step4.t1_pos": {
+   "dir": "down",
+   "domain": "time since Gamma_0",
+   "kind": "certified",
+   "lit": "0",
+   "ok": true,
+   "raw": 4.597857477538968,
+   "room_abs": 4.597857477538968,
+   "room_rel": null
+  }
+ },
+ "frame_lam_hull": [
+  0.999994542152774,
+  0.9999954720145858
+ ],
+ "label": "[cert]",
+ "lam1": [
+  6.49198327766757e-05,
+  6.74006804809215e-05
+ ],
+ "ok": true,
+ "t1": [
+  4.597857477538968,
+  4.597858614388128
+ ]
+}

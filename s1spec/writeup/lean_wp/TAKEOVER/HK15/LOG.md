@@ -1,0 +1,18 @@
+# HK15 log
+- Step 1: E02S/Const, ModM/Const, ModM/Arith replaced by c4repad final/ (were at HEAD, LF; numerals-only diff verified by normalisation); originals saved in scratchpad.
+- Step 2: 28 tags applied (3 skipped), HairclipMain*/Statement warnings; code identical with comments stripped (md5 per file).
+- Step 3: 3 stages copied into s1spec/ (no emails/secrets found; username path 'micahw' appears in 39 files).
+- Step 4: All15.lean written.
+- 2026-12-21 19:11:43 PST lock taken by build15.sh pid 109910
+- 2026-12-21 19:11:44 PST START CWFlow.Hairclip.All15 (free phys/commit MB 2891 9620)
+- 2026-12-21 21:51:26 PST END CWFlow.Hairclip.All15 rc=0 elapsed 9581 s; last: Build completed successfully (9610 jobs).
+- 2026-12-21 21:51:27 PST START CWFlow.HairclipMain (free phys/commit MB 3963 10084)
+- 2026-12-21 22:08:42 PST END CWFlow.HairclipMain rc=0 elapsed 1035 s; last: Build completed successfully (11139 jobs).
+- 2026-12-21 22:08:43 PST START CWFlow.HairclipMainL (free phys/commit MB 4225 10126)
+- 2026-12-21 22:26:53 PST END CWFlow.HairclipMainL rc=0 elapsed 1090 s; last: Build completed successfully (11157 jobs).
+- 2026-12-21 22:26:54 PST START CWFlow.HairclipMainC (free phys/commit MB 4388 10071)
+- 2026-12-21 22:44:51 PST END CWFlow.HairclipMainC rc=0 elapsed 1077 s; last: Build completed successfully (11168 jobs).
+- 2026-12-21 22:44:53 PST START CWFlow.HairclipMainPi (free phys/commit MB 4521 10002)
+- 2026-12-21 23:03:18 PST END CWFlow.HairclipMainPi rc=0 elapsed 1105 s; last: Build completed successfully (11170 jobs).
+- 2026-12-21 23:03:18 PST ALL DONE
+- 2026-12-21 23:03:18 PST lock released

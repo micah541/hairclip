@@ -64,7 +64,8 @@ What a certificate must verify: a rigorous (interval/arb) integration of the `S�
 enclosures of `S₁(60)` and of the tangent angle `θ₁(60)`, together with an enclosure of `θ_∞` from the step-1 tail
 theorem (`hstail.profile_bounds`, `chart_lemma_body_v44.tex:40–57`, C:lem:bd(i): `|θ₁(σ) − θ_∞| ≤ k_b/μ`). Then
 `rayY(S₁(60)) = Re(e^{−iθ_∞}S₁(60))` and `sin(θ₁(60) − θ_∞)` are enclosed directly. Used only in `tip_ends`
-(A8-link: the link abscissa at `σ` is `< 60`). -/
+(A8-link: the link abscissa at `σ` is `< 60`).
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/ArmEndS.rayY/raw raw=57.75092234848055 lit=57 dir=down kind=c -/
 def ArmEndS (S : Shrinker) : Prop := 57 ≤ S.rayY (S.Γ 60) ∧ |S.rayH (S.T 60)| ≤ 1 / 10
 
 /-! ### Layer premises (conclusions of named OPEN layers) -/
@@ -440,7 +441,10 @@ end field
   `NOTE_ZONE3_SLOPE.md` §4; `chart_lemma_body_v44.tex:40–57`, C:lem:bd(i)).
 What a certificate must verify: the same rigorous `S₁` profile integration as for `ArmEndS` (enclosures of `S₁(x)`
 and `θ₁(x)` on `x ∈ [0, 60]`, e.g. on a grid with a Lipschitz/derivative bound between grid points: `|rayY(S₁)′| ≤ 1`,
-`|θ₁′| = |k|`) plus the enclosure of `θ_∞` from the step-1 tail theorem. Used only in `ramp_slope_curve` (A7a). -/
+`|θ₁′| = |k|`) plus the enclosure of `θ_∞` from the step-1 tail theorem. Used only in `ramp_slope_curve` (A7a).
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/ArmRampS.rayY_Gamma/raw raw=12.751000000000053 lit=13.25 dir=up kind=c
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/ArmRampS.rayY_T/raw raw=0.9999999999999896 lit=0.99 dir=down kind=c
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/ArmRampS.rayH_T/raw raw=1.4371610722123154e-07 lit=0.1 dir=up kind=c -/
 def ArmRampS (S : Shrinker) : Prop :=
   (∀ x ∈ Icc (0 : ℝ) 15, S.rayY (S.Γ x) ≤ 13.25) ∧
     ∀ x ∈ Icc (15 : ℝ) 60, 0.99 ≤ S.rayY (S.T x) ∧ |S.rayH (S.T x)| ≤ 0.1

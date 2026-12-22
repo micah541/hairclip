@@ -4,7 +4,10 @@ import CWFlow.Hairclip.Main.StatementL
 /-!
 # `hairclip_blowupL`: the main theorem under the reduced certificate `Cert3_PointwiseTablesL` (task CERTL)
 
-Same conclusion as `CWFlow.Hairclip.hairclip_blowup`.  Certificate fields removed vs `hairclip_blowup`:
+Same conclusion as `CWFlow.Hairclip.hairclip_blowup`.
+
+**WARNING (tip parameter).** `Cert4_Step4Handoff` / `Main.Step4HandOff` put the tip at parameter `0`. That is FALSE for the real clip, whose tip is at `θ = π`. Use `hairclip_blowupPi` (`CWFlow/HairclipMainPi.lean`, `Main/StatementPi.lean`), which has the hand-off at the true tip `π`.
+  Certificate fields removed vs `hairclip_blowup`:
 * `FluxShellNumW.W57` (`W ≤ W(57)` on `OR`): the `Cert3.hSW` premise is now `Flux3.FluxShellNum`;
   discharged by `Flux3.fluxShellNumW_of` / `W57.wW_le_W57`.
 * 25 closed-form route-[L] fields of `QLinkC` inside `Cert3.hNumU` (now `NumUCanonOL`):

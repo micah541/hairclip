@@ -16,6 +16,8 @@ Light-side packaging for `CWFlow.HairclipMain` matching Theorem 1.1 (`paper/hair
 * `Main.ClosureSigns` and `Main.Step4HandOff`: light-side components of `Cert4_Step4Handoff` (note `(H6)`
   is discharged unconditionally in `HairclipMain` by `HairclipGlue.H6_at_time_of_maximal`).
 * `Main.endgame_of_certs` and `Main.endgame_of_cert123`: thin wrappers invoking `Glue.endgame_handOff₈`.
+
+**WARNING (tip parameter).** `Cert4_Step4Handoff` / `Main.Step4HandOff` put the tip at parameter `0`. That is FALSE for the real clip, whose tip is at `θ = π`. Use `hairclip_blowupPi` (`CWFlow/HairclipMainPi.lean`, `Main/StatementPi.lean`), which has the hand-off at the true tip `π`.
 -/
 
 open Set
@@ -170,7 +172,9 @@ def ClosureSigns : Prop :=
   (C1.closureInt C1.b2_hi_q ≤ 0 ∧ 0 ≤ C1.closureInt C1.b2_lo_q)
 
 /-- Step-4 hand-off premises for a flow `γ(t, θ)` on `[0, Tstar)` at some positive time `P₁.t`.
-Notice `(H6)` (`Step3.H6`) is provided separately by `HairclipGlue.H6_at_time_of_maximal`. -/
+**WARNING: tip parameter `0` here is false for the real clip (tip `π`); see `Main.Step4HandOffPi` in `Main/StatementPi.lean`.**
+Notice `(H6)` (`Step3.H6`) is provided separately by `HairclipGlue.H6_at_time_of_maximal`.
+@cert file=s1spec/step3nl_v4c_premises/out/step4_clock.json key=fields/Step4.t1_pos/raw raw=4.597857477538968 lit=0 dir=down kind=d -/
 def Step4HandOff (S : Shrinker) (D : SlowData6) (Tstar : ℝ≥0∞) (γ : ℝ × ℝ → ℂ) : Prop :=
   ∃ (P₁ : FramePt) (u θ h ϑ : ℝ → ℝ) (θend : ℝ),
     0 < P₁.t ∧ ENNReal.ofReal P₁.t < Tstar ∧ P₁.lam ≤ 6.75e-5 ∧

@@ -25,7 +25,7 @@ namespace CWFlow.Hairclip.Cells
 namespace AEq
 
 /-- `|λ̃| = 0.2561532` (`constants.py:14`, `LAMT = −0.2561532`); used as the decay rate (lower bound).
-  @cert file=s1spec/step3nl_v4c/verifier/constants.py key=re:LAMT\s*=\s*-(\d\.\d+) raw=0.2561532 lit=2.561532e-1 dir=down kind=c -/
+  @cert file=s1spec/step3nl_v4c_premises/out/misc_checks.json key=fields/Cells.lamtAbs/raw raw=0.2561532224577463 lit=2.561532e-1 dir=down kind=c -/
 def lamtAbs : ℚ := 2.561532e-1
 
 /-- `λ̃` of the forcing residuals and the modulation lemma, the double `−0.2561532224577463` (exact value; `step3/gen_hs3.py:19`; certified comparison `e2_consts.json` `a_LAMT`, `fix5/e2_audit/E2_AUDIT.md` §6). The `α`-equation `α′ = λ̃α + β` uses it; `lamtRes ≤ −lamtAbs` is the link to the verifier's `LAMT` (review R_WP22S R-3).

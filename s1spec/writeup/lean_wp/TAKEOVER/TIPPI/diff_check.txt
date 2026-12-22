@@ -1,0 +1,36 @@
+== conclusion C vs Pi (empty = identical)
+IDENTICAL, 9 lines
+== conclusion hairclip_blowup vs Pi_gen
+IDENTICAL
+== full statement C vs Pi
+1c1
+< theorem hairclip_blowupC (S : Shrinker) (f3 : ℝ → ℝ)
+---
+> theorem hairclip_blowupPi (S : Shrinker) (f3 : ℝ → ℝ)
+6c6
+<     (hC4 : Cert4_Step4Handoff S (SDDef.slowData6F S SDDef.slowLAMT f3 hTE hdef)) :
+---
+>     (hC4 : Cert4_Step4HandoffPi S (SDDef.slowData6F S SDDef.slowLAMT f3 hTE hdef)) :
+== Step4HandOff vs Step4HandOffPi
+1c1
+< def Step4HandOff (S : Shrinker) (D : SlowData6) (Tstar : ℝ≥0∞) (γ : ℝ × ℝ → ℂ) : Prop :=
+---
+> def Step4HandOffPi (S : Shrinker) (D : SlowData6) (Tstar : ℝ≥0∞) (γ : ℝ × ℝ → ℂ) : Prop :=
+5c5
+<     (Step3.H6 (fun θ' => γ (P₁.t, θ')) 0 → HandOffWith S D.toSlowData γ 0 P₁ u θ h ϑ θend)
+---
+>     (Step3.H6 (fun θ' => γ (P₁.t, θ')) π → HandOffWith S D.toSlowData γ π P₁ u θ h ϑ θend)
+== Cert4_Step4Handoff vs Pi
+1c1
+< structure Cert4_Step4Handoff (S : Shrinker) (D : SlowData6) : Prop where
+---
+> structure Cert4_Step4HandoffPi (S : Shrinker) (D : SlowData6) : Prop where
+4c4,5
+<   /-- Step-4 validated trajectory hand-off `(H1)`–`(H5)`, `(H2f)`, `(GS)`, `λ₁ ≤ 6.75e-5`, and `HandOffFar`. -/
+---
+>   /-- Step-4 validated trajectory hand-off `(H1)`–`(H5)`, `(H2f)`, `(GS)`, `λ₁ ≤ 6.75e-5`, and `HandOffFar`, at the tip
+>   `θ = π`. -/
+8c9
+<       Main.Step4HandOff S D Tstar (fun q : ℝ × ℝ => Φ q.1 (Circle.exp q.2))
+---
+>       Main.Step4HandOffPi S D Tstar (fun q : ℝ × ℝ => Φ q.1 (Circle.exp q.2))

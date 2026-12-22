@@ -1,0 +1,63 @@
+{
+ "args": {
+  "argv": [
+   "/home/claude/s1spec/step3nl_v4c/v4bcert/e0_A2_budget_v4c.py"
+  ],
+  "env": {
+   "PYTHONDONTWRITEBYTECODE": "1",
+   "PYTHONHASHSEED": "0",
+   "V4BOUT": null
+  },
+  "flint": "0.9.0",
+  "inputs": {
+   "/home/claude/s1spec/step3nl_v4c/agent_mod/bloop/bloop.json": "2c0da128dbf0ff42ddc841bbf07a60c97333f059af3d4e881f565cc5985f41f7",
+   "/home/claude/s1spec/step3nl_v4c/v4bcert/e0_A2_budget_v4c.py": "c91cda33bd605d9482a0b5c8f02c98e9b5e9ca3c2d0caab06cb24e27dc4b55c8",
+   "/home/claude/s1spec/step3nl_v4c/v4bcert/out/e0_lemma_consts.json": "a4eb79d133a9e8d809382ed191f727bd1f931bd0505cae3971cc35021a3f0d9f",
+   "/home/claude/s1spec/step3nl_v4c/v4bcert/out/e0v4b_constants.json": "90038a922a98bbe60ea17c61e680448b3be31195fd5b37520be8de5b43c96f70",
+   "/home/claude/s1spec/step3nl_v4c/v4bcert/out/e2v4b_constants.json": "16d57d9a1fdf3ceafd07329cb3855f9ed674b29fee70ce7c433885654b5b6511",
+   "/home/claude/s1spec/step3nl_v4c/v4bcert/v4bcommon.py": "c426baf38db609679433630048f7a21ee518d6192f5b552d1b23a123c5e7c06e",
+   "/home/claude/s1spec/step3nl_v4c/v4cert/out/constants_v4.json": "f3da654d8dc9e54fda6fa01f1f361f943bc7d2ac08c1bc05b1434241d93e5592"
+  },
+  "python": "3.14.4",
+  "runtime_s": 0.0,
+  "sympy": "1.14.0"
+ },
+ "cases": {
+  "1.6e-4": {
+   "excess": 0.0020693817914227896,
+   "extra": {
+    "lead_mismatch_ab": 0.17938241707119548,
+    "loop_third_order": 0.0010815692209730397
+   },
+   "margin": 2.747023525999066,
+   "margin_v4b_form": 2.7858953304233443,
+   "need_total": 37.933636196392435,
+   "need_v4b": 37.75317221010027,
+   "ok": true,
+   "slack": 0.0056846404653124955
+  },
+  "2.5e-4": {
+   "excess": 0.0034307903622792686,
+   "extra": {
+    "lead_mismatch_ab": 0.17938241707119548,
+    "loop_third_order": 0.00264054985589121
+   },
+   "margin": 1.656947777344188,
+   "margin_v4b_form": 1.6792208344340416,
+   "need_total": 38.72316144911707,
+   "need_v4b": 38.541138482189986,
+   "ok": true,
+   "slack": 0.0056846404653124955
+  }
+ },
+ "criterion": "Pi3_T3 + (need - 25) alpha <= 0.01607 at alpha = AMAX_E0 = 2.5e-4 (need nondecreasing in alpha); PI3, MODA unchanged",
+ "inputs_widening": "floats from JSON widened one ulp (upper up, slack lower)",
+ "review_expected": {
+  "extra": {
+   "lead_mismatch_dab": 0.17938241628366314,
+   "loop_r_times_MAB": 0.0026405498006482025
+  },
+  "margin_2p5e4": 1.6569484534524035,
+  "need_2p5e4": 38.723161368864396
+ }
+}

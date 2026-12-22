@@ -9,8 +9,10 @@ flow (`HairclipGlue.exists_maximal_from_gamma0`), automatic `(H6)` at the hand-o
 (`HairclipGlue.H6_at_time_of_maximal`), the completed Step-3 endgame (`Main.endgame_of_cert123`, via
 `Glue.endgame_handOff₈`), and the heavy-side conclusion upgrade (`HairclipGlue.endgameConclusion_of_L`).
 
-The external trust boundary matches Theorem 1.1 (`paper/hairclip.tex`) 1-to-1 through the four
-explicit certificate records:
+**WARNING (tip parameter).** `Cert4_Step4Handoff` / `Main.Step4HandOff` put the tip at parameter `0`. That is FALSE for the real clip, whose tip is at `θ = π`. Use `hairclip_blowupPi` (`CWFlow/HairclipMainPi.lean`, `Main/StatementPi.lean`), which has the hand-off at the true tip `π`.
+
+The external trust boundary matches Theorem 1.1 (`paper/hairclip.tex`) through the four
+explicit certificate records (the paper's list of what is outside Lean adds the hand steps of the Lean-external claims):
 * `Cert1_ShrinkerS1`
 * `Cert2_LinearCoercivity`
 * `Cert3_PointwiseTables`

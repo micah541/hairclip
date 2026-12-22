@@ -1,12 +1,25 @@
 # Status for an outside reviewer (header refreshed Dec 17, 2026; §1–§7 are the Dec 8–9 snapshot)
 
+> **CORRECTION, Dec 21, 2026.** `Cert4_Step4Handoff` (used by `hairclip_blowup`, `hairclip_blowup_exists`, `hairclip_blowupL`,
+> `hairclip_blowupC`) puts the S1 tip at circle parameter `0`. For the real clip the tip is at `π` (`θ = 0` is the far end), so
+> that hypothesis is false for the real clip (hand argument, `s1spec/writeup/lean_wp/TAKEOVER/C1_AUDIT/C1_AUDIT.md` §2, not a Lean
+> theorem) and those four theorems say nothing about the clip. **The corrected main theorem is `CWFlow.Hairclip.hairclip_blowupPi`**
+> (`lean/CWFlow/HairclipMainPi.lean`, `Main/StatementPi.lean`; premises `S`, `f3`, `TipEncl`, `IsF3Def`, `Cert1_ShrinkerS1L`,
+> `Cert2_LinearCoercivityL`, `Cert3_PointwiseTablesL`, `Cert4_Step4HandoffPi` at `slowData6F S slowLAMT f3`; same conclusion). It is
+> in a full `lake build` (`TAKEOVER/HK15`, 11170 jobs, 0 errors) and was reviewed (`TAKEOVER/R_C4PI`, nothing blocking).
+> Wherever this file says `hairclip_blowup` is the theorem for the clip, read `hairclip_blowupPi`. The certificate literals that had
+> been certified for the earlier C^3 slow functions are recertified for the C^4 ones and re-padded (`s1spec/step3nl_v4c_c4repad`; not pinned yet).
+> **Open:** the independent derivation of step 4's Theorem P2 (`TAKEOVER/P2_INDEP`) found a gap (the box on `x^2|e_xxx|` is used
+> for `y < 28` but verified only for `y >= 28`) and omitted linear terms; the repair is in progress. The proof is not complete.
+> `PREMISE_AUDIT/AUDIT.md`'s "no false premise" is superseded for `Cert4` (it did not look at the tip parameter).
+
 ## Current status (Dec 17, 2026, HEAD `1089a00`)
 
 **Note, Dec 17, 2026:** the adversarial review `s1spec/writeup/lean_wp/TAKEOVER/R_MAIN/REVIEW_MAIN.md` (verdict SOUND WITH
 FIXES, no blocking Lean finding) found that the paper and this file claimed more than the Lean theorem states. Text fix
 round 1 is recorded in `s1spec/writeup/lean_wp/TAKEOVER/FIX_MAIN1/`.
 
-What `CWFlow.Hairclip.hairclip_blowup` (`lean/CWFlow/HairclipMain.lean`) proves:
+What `CWFlow.Hairclip.hairclip_blowup` (`lean/CWFlow/HairclipMain.lean`) proves (superseded for the clip by `hairclip_blowupPi`, see the correction above; the conclusion is the same, the hand-off premise is at tip `π`):
 - **Statement.** Given the four hypothesis records `Cert1_ShrinkerS1`–`Cert4_Step4Handoff`
   (`lean/CWFlow/Hairclip/Main/Statement.lean`):
   - there is a closure root `b2` in the rational interval;
@@ -490,6 +503,7 @@ Almost all items below are not yet reviewed by an independent reader.
 
 ### `HairclipMain` (`M-H`) & Closeout Wave 1 (`P1.1`–`P1.3`, `P2.3`) update
 - **`CWFlow/Hairclip/Main/Statement.lean`** (light) + **`CWFlow/HairclipMain.lean`** (heavy):
+  - (Dec 21: tip parameter `0` in `Cert4_Step4Handoff` is false for the real clip; `Cert4_Step4HandoffPi` in `HairclipMainPi.lean` is the corrected record. Records `Cert1L`–`Cert3L` replace `Cert1`–`Cert3` with fewer analytic fields: `HJWCertN`, `IsF3Def`, `FluxShellNum`, `NumUCanonOL`; see `TAKEOVER/CERTL`, `HJWN`, `F3DEF`.)
   - Deduplicated external trust boundary, four records. Correction (Dec 17, R_MAIN F-1/F-2): this was claimed to match
     Theorem 1.1 of `paper/hairclip.tex` "1-to-1". It did not, because the paper's theorem stated more than Lean concludes.
     The paper was restated in FIX_MAIN1 (LaTeX compile pending). The records are:

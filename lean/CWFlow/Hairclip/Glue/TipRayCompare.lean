@@ -68,7 +68,11 @@ What a certificate must verify: the rigorous (arb/interval) integration of the `
 plus the enclosure of `θ_∞` from the step-1 tail theorem (C:lem:bd(i), `|θ₁(σ) − θ_∞| ≤ k_b/μ`); then
 `rayY(S₁(x)) = Re(e^{−iθ_∞}S₁(x))` and `sin(θ₁ − θ_∞)` are enclosed directly. Same pipeline as `ArmEndS`/`ArmRampS`
 (one `ArmS` verifier). Used only in `tip_to_ray` (the matched ray point of `x ∈ [34.25, 60]`) and in the error terms of
-`tipRay_handOff`. -/
+`tipRay_handOff`.
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/ArmCoreS.k/raw raw=5.404267152700243e-17 lit=1e-6 dir=up kind=c
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/ArmCoreS.dk/raw raw=1.0053433485905492e-16 lit=1e-6 dir=up kind=c
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/ArmCoreS.rayH_T/raw raw=2.9050874508396134e-17 lit=1e-6 dir=up kind=c
+@cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/ArmCoreS.pos/raw raw=9.245276242509136e-10 lit=1e-3 dir=up kind=c -/
 def ArmCoreS (S : Shrinker) : Prop :=
   ∀ x ∈ Icc (28 : ℝ) 60, |S.k x| ≤ 1e-6 ∧ |deriv S.k x| ≤ 1e-6 ∧ |S.rayH (S.T x)| ≤ 1e-6 ∧
     |S.rayY (S.Γ x) - (x - yShift)| ≤ 1e-3

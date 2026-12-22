@@ -37,7 +37,7 @@ structure Endgame where
   /-- `λ₁ = λ(t₁)`. -/
   lam1 : ℝ
   /-- `λ₁ ≤ 6.75·10⁻⁵` (Main Theorem (i); `ln λ₁ ≤ -9.604850949657664`, so `λ₁ ≤ 6.7401e-5`).
-  @cert file=s1spec/step4/p2/out/t1clock.json key=exp(lnlam.1) raw=6.740098339934878e-05 lit=6.75e-5 dir=up kind=d -/
+  @cert file=s1spec/step3nl_v4c_premises/out/step4_clock.json key=fields/Step4.lam_le/raw raw=6.74006804809215e-05 lit=6.75e-5 dir=up kind=d -/
   NLambdaOneUpper : lam1 ≤ 6.75e-5
 
 /-- Tip arc inputs (author_items Theorem 9(b), inputs (S2), (S3)); these are numbers about `S₁`.
@@ -58,10 +58,10 @@ structure Tip where
   @cert file=s1_tight/prof/prof_tight.txt key="re:^\S+ (\S+) (?:\S+ ){20}\S+\s*\nEND\s*\Z" raw=10.249077651519443 lit=10.2491 dir=up kind=c -/
   X0_le : X0 ≤ 10.2491
   /-- `k(0) ≥ 1.5398`.
-  @cert file=s1_tight/README.md key="re:k\(0\)\s∈\s\[([0-9.]+)," raw=1.53982063762 lit=1.5398 dir=down kind=c -/
+  @cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/TipS.k0_ge/raw raw=1.5398206376202814 lit=1.5398 dir=down kind=c -/
   k0_ge : (1.5398 : ℝ) ≤ k0
   /-- `D ≤ 2.5009`.
-  @cert file=s1_tight/README.md key="re:D\s∈\s\[[0-9.]+,\s([0-9.]+)\]" raw=2.50080627668 lit=2.5009 dir=up kind=c -/
+  @cert file=s1spec/step3nl_v4c_premises/out/s1_arms.json key=fields/TipS.D_le/raw raw=2.5008062766721775 lit=2.5009 dir=up kind=c -/
   D_le : D ≤ 2.5009
 
 /-! ### Hand-off (H1) -/
