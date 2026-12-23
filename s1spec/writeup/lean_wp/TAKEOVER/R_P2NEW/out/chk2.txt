@@ -1,0 +1,21 @@
+slab 2 m 3 C>= (sharp) 8.558
+slab 2 m 4 C>= (sharp) 26.11
+slab 3 m 3 C>= (sharp) 8.558
+slab 3 m 4 C>= (sharp) 26.11
+slab 20 m 3 C>= (sharp) 9.034
+slab 20 m 4 C>= (sharp) 26.97
+slab 180 m 3 C>= (sharp) 40.71
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_P2NEW/scripts/chk2.py", line 53, in <module>
+    for m in (3,4): print('slab',i,'m',m,'C>= (sharp) %.4g'%lev(i,row,m),flush=True)
+                                                            ~~~^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_P2NEW/scripts/chk2.py", line 46, in lev
+    C_=(lo*hi)**.5 if lo>0 else hi/2; e=eigh(N(M-C_*G),H,eigvals_only=True,subset_by_index=[len(H)-1]*2)[0]
+                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/micahw/venv/lib/python3.14/site-packages/scipy/_lib/_util.py", line 1138, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+  File "/home/micahw/venv/lib/python3.14/site-packages/scipy/linalg/_decomp.py", line 621, in eigh
+    raise LinAlgError(f'The leading minor of order {info-n} of B is not '
+    ...<2 lines>...
+                      'or eigenvectors were computed.')
+numpy.linalg.LinAlgError: The leading minor of order 131 of B is not positive definite. The factorization of B could not be completed and no eigenvalues or eigenvectors were computed.
