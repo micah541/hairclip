@@ -1,0 +1,6 @@
+#!/bin/bash
+SC=/tmp/claude-1000/s/232534144914/scratchpad; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+r(){ v=$1; n=$2; shift 2; cd $SC/ic$v/scripts; mkdir -p ../log; timeout 900 nice -n 19 python3 -I -B "$@" > ../log/$n.log 2>&1; echo "$v $n rc=$?" >> $SC/pert.log; }
+r A e02 e02.py strip e0n c3s; r A f3 f3.py mod; r A eiw eiw.py; r A theta theta.py; r A numu numu.py link; r A nd1 nd1.py 1 ramp_a0,Feps2_0; r A core chart.py core; r A eit eit.py IR_d300
+r B e02 e02.py cf ; r B eit eit.py IR_d300; r C e0n e02.py e0n strip; r C f3 f3.py mod; r C cert1 cert1.py; echo DONE >> $SC/pert.log
+cd /tmp/claude-1000/s/232534144914/scratchpad/ic/scripts; nice -n 19 python3 -I -B /mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_INDEP/scripts/f3eff.py > /tmp/claude-1000/s/232534144914/scratchpad/f3eff.log 2>&1; nice -n 19 python3 -I -B cmp_all.py > /tmp/claude-1000/s/232534144914/scratchpad/capd.log 2>&1; nice -n 19 python3 -I -B /mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_INDEP/scripts/cellpert.py > /tmp/claude-1000/s/232534144914/scratchpad/cellpert.log 2>&1; nice -n 19 python3 -I -B cells.py --all > ../log/cells.log 2>&1; echo "cells rc=$?" >> /tmp/claude-1000/s/232534144914/scratchpad/pert.log

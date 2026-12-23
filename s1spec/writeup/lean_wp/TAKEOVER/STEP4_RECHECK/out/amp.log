@@ -1,0 +1,14 @@
+A_j (window sup, per unit Ybar): {0: '6.5997e+03', 1: '6.3062e+04', 2: '1.1644e+06', 3: '1.1843e+08'}  residual parts B_j: {0: '7.62e-07', 1: '2.57e-09', 2: '9.22e-08', 3: '1.06e-05'}
+limits: {'item3_E0': '3.308e-08', 'item3_E1': '3.740e-08', 'item3_E2': '1.748e-09', 'item3_E3': '1.494e-11', 'item2_E0': '2.392e-07', 'item2_E1': '9.853e-10', 'item2_E2': '3.632e-10', 'item4_K4_goodtime': '2.745e-11'}
+Ybar requirement 1.494e-11 (binding item3_E3); J at the end: 1.154e+02, 6.962e+01, 2.990e+01, 7.759e+03, 2.012e+06; routes Lambda/I0/I2; A3 parts {'sqrt_inflow': 93908823.32888746, 'sqrt_duhamel': 258890.32369732423, 'G': 24516397.298561703}
+Traceback (most recent call last):
+  File "/home/claude/s1spec/step4/p2/t8se/../v43/camp43.py", line 415, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/s1spec/step4/p2/t8se/../v43/camp43.py", line 385, in main
+    if a.n3: C = apply_n3(C, a.n3); N3RAW = json.load(open(a.n3))['per_slab']
+                 ~~~~~~~~^^^^^^^^^
+  File "/home/claude/s1spec/step4/p2/t8se/../v43/camp43.py", line 362, in apply_n3
+    lv['Dcoef'] = L(arb(lv['Dcoef']) - arb(inc['dtheta'])); assert lv['Dcoef'] > 0, (p['slab'], j, lv['Dcoef'])
+                                                                   ^^^^^^^^^^^^^^^
+AssertionError: (2, 3, -0.21127310797933802)

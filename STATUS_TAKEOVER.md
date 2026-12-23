@@ -18,7 +18,17 @@
 > of the base, previously recomputed in floating point (18 and 1 ulp off on this machine), are stored exactly and the stages that load the
 > store were rerun with them; the only flipped check is an exact-equality comparison that cannot hold after a knot change. The repaired texts are
 > `s1spec/writeup/step4_proof_v4` and `s1spec/writeup/c1_v45`; they are not pinned. The analytic steps of Theorem P2 and C-1 are hand proofs;
-> **the proof is not complete.** An independent recheck of the coercivity certificates and suprema (`TAKEOVER/STEP4_RECHECK`) is being written.
+> **the proof is not complete.** The independent recheck of step 4 (`TAKEOVER/STEP4_RECHECK`, own code) found no constant on the unsafe side.
+> **Update, Dec 23, 2026 (independent checks).** (1) `TAKEOVER/INDEP_CHECK`: an interval checker written from the Lean statements covers the numerical
+> premises in `Cert1L`-`Cert3L`: 1065 rows, 1064 PASS, 0 FAIL, 0 undecided, 1 by hand (`int_W_integrable`). Reviewed in `TAKEOVER/R_INDEP` (nothing wrong found).
+> Still by hand there: `IsF3Def`, integrability and `f3c1` clauses, one integration by parts (SR0-2), the reductions the checker itself uses, and the existence theorem
+> for S1 (step 1). `Cert4` is not covered. (2) `TAKEOVER/STEP4_RECHECK`: certified on slabs 2-180 for coercivity, the E0/E2/E_I constants, C3 and the Lemma F
+> constants (the last with the T6 residual-jet hulls as input); closure, P1 ball norms and switch cells also certified. Only in floating point: H1, windows, shells,
+> residual norms. Not redone: the 55 terms of Lemma 4c and the n3far suprema term by term (only their room was tested), the assembly of the closure
+> coefficients, P1's 96 validated slabs, the hand-off error constants. It is a partial second check, not a full one, and was not itself reviewed.
+> The rows below that say "no independent verifier" for `TipS`, `Arm*S`, `GS2Sups`, `CellsCert` and `HJWCert` describe the state before `INDEP_CHECK`.
+> Both checks are pinned as files (not rerun by the driver) in manifest v44, `s1spec/step4/p2/out_v44/FINAL_manifest_v44.json`, SHA-256
+> `c83b6e211c3c9aa5eb4d97aceae5255fbb6b97fccf37990269ddc9acc6fcc80e`, 86 stages (v42's 83 carried by hash).
 > `PREMISE_AUDIT/AUDIT.md`'s "no false premise" is superseded for `Cert4` (it did not look at the tip parameter).
 
 ## Current status (Dec 17, 2026, HEAD `1089a00`)

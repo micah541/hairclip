@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/232534144914/scratchpad/icA/scripts/eiw.py", line 50, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "/tmp/claude-1000/s/232534144914/scratchpad/icA/scripts/eiw.py", line 23, in main
+    lit=Q(getattr(C,nm)); a=sup1(lambda x:-fn(x),ALL,-lit); R.row('NumEIW.'+nm,None if a[1] is None else -a[1],-a[0],lit,sense='>=')
+                                                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/232534144914/scratchpad/icA/scripts/chk.py", line 14, in row
+    else: status='PASS' if bool(lo>=lit) else ('FAIL' if bool(hi<lit) else 'UNDECIDED')
+                                ^^^^^^^
+TypeError: '>=' not supported between instances of 'NoneType' and 'flint.types.arb.arb'

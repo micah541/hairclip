@@ -1,0 +1,54 @@
+### f3cmp.py 21:29:59
+[]
+PASS M-1: ws0..3 of the recomputed solution over 3425 CAPD rows own None None lean None  rows with a range not inside: 0, disjoint: 0; max |own-mid|/rad per component ['1.000000', '1.000000', '1.000000', '1.000000'] (1 = box edge) 8.3
+PASS M-1: normalisation, <g0,f3> in [g33Plo,g33Phi] own 0.03235539206247305 0.03235539206247305 lean 0.032993658638311524 room 1.93e-02 no scale freedom left: a=[2.9904816e-15 +/- 6.68e-24], b=[7.6981362e-15 +/- 3.46e-23], F'(0), F'''(0) nonzero but tiny, bumps included 8.5
+rss 381320 kB 10.82 s
+### f3orig_t.py 21:30:10
+0.0 [-0.0013292060015771218, 2.3289883497259307e-15, -0.00286048763073134, 1.7283866187085506e-16] 2.561045727914707e-78 9
+F(0),F1,F3 [-0.00170673429003891 +/- 5.98e-19] [2.99048023622e-15 +/- 2.27e-27] [3.21240947105e-15 +/- 3.80e-27]
+saved 10
+rss 280860 kB 11.31 s
+### f3.py mod 21:30:21
+PASS NumSpectral.q2lead own 43.32422241325403 43.324222413254034 lean 43.33 room 1.33e-04 largest eigenvalue of the projected rank-4 form 7.6
+PASS NumModE0.qfull own 5.993153658959063 5.993153658959064 lean 6.19418500881 room 3.25e-02 corners of the (c13,c23) box 7.6
+PASS NumModE0.h2c own 0.01599524673204594 0.01599524673204594 lean 0.016884254547799918 room 5.27e-02  7.6
+rss 394756 kB 10.12 s
+### f3.py ff 21:30:31
+PASS NumModFF.kap[2,2] own 2.3501671166585873e-11 2.350167153070757e-11 lean 2.4106015873293956e-11 room 2.51e-02  33.2
+PASS NumModFF.kap[2,3] own 5.671147379170186e-12 5.671147615506967e-12 lean 5.8674190289052524e-12 room 3.35e-02  33.4
+PASS NumModFF.kapR[2] own 2.5337046205394698e-11 2.5337047123720013e-11 lean 2.6220583071185036e-11 room 3.37e-02  33.6
+rss 389964 kB 36.07 s
+### theta.py 21:31:07
+cell 1800 28.109375 ok 32.8
+cell 2100 32.796875 ok 34.0
+PASS NumSpectral.theta own None None lean None  Riccati certificate, 2193 cells, W_aa(0)=0.777, slack (0.003, 0.003, 0.0001), min diag 0.0029; also holds for the stated form with this slack 34.3
+rss 420776 kB 37.84 s
+### e02.py gard 21:31:45
+PASS NumGard.R143 own 14.342461169984002 14.342682073780619 lean 14.343002687670674 room 2.24e-05  2.8
+PASS NumGard.R163 own 16.21810918376732 16.27549727410045 lean 16.3 room 1.50e-03  5.7
+PASS NumGard.R107 own 10.66036859988003 10.68366816006369 lean 10.7 room 1.53e-03  8.8
+rss 386624 kB 10.82 s
+### nl0.py lin 21:31:56
+PASS NumNl0.sl0 own -5.402394654219259e-08 5.4023946542192596e-08 lean 1.06361292386e-07 room 4.92e-01  214.4
+PASS NumNl0.sl1 own -1.0169476154642624e-07 1.0169476154642625e-07 lean 2.00014997231e-07 room 4.92e-01  214.5
+PASS NumNl0.sl2 own -2.229091542129612e-08 2.2290915421296123e-08 lean 4.32853910275e-08 room 4.85e-01  214.6
+rss 395620 kB 237.44 s
+### proflink.py 21:35:53
+PASS S1 link: the step-1 solution lies in the prof2.pkl box own None None lean None  radii 7.6e-105 6.42e-104 in 1.41e-103 1.41e-103; |C| 2.1e-67 67.8
+rss 601352 kB 69.80 s
+### negtest.py 21:37:03
+UNDECIDED neg.wide own 0.0 2.0 lean 1.0   0.0
+['FAIL', 'FAIL', 'PASS', 'UNDECIDED']
+negtest ok
+rss 301344 kB 1.73 s
+### litcheck.py 21:37:05
+PASS litcheck.snapshot 625 definitions equal to the snapshot; changed: []; missing: []
+PASS litcheck.typed row literals 34 row values equal to the number parsed from Lean (row value stored with 18 digits); errors: []
+PASS litcheck.typed constants 12 shared constants equal; errors: []
+rss 21688 kB 0.87 s
+### s1link.py 21:37:06
+X 77 cone conditions True (0.220,2.058) |C| 7.42e-36 radius 7.72e-71 545
+X 80 cone conditions True (0.224,2.116) |C| 2.7e-34 radius 7.6e-105 613
+PASS S1 link: decaying solutions of the step-1 box lie in the prof.pkl box own None None lean None  final radii 7.6e-105 6.39e-104, prof.pkl 1.41e-103; chain (X,e,|I-YJ|,rad k0,rad p0): [('13 (16 sub-boxes, 2 kept)', '0.1', 0.21280125225915433, 1.4876308505051838e-06, 1.9671740858484554e-06), (13, '0.1', '0.079', '4.8e-08', '2.1e-07'), (13, '0.1', '0.0039', '3e-09', '3.5e-08'), (17, '0.1', '0.0068
+rss 528632 kB 615.90 s
+ALLDONE

@@ -1,0 +1,1877 @@
+{
+"Cells/Statement.lean:AnchorBound": [
+"def AnchorBound (totS : Rhs) (t : Tail) : Prop := ∀ (a : ℝ) (x : VState), 0 ≤ a → a ≤ (t.astar : ℝ) → x.Nonneg → (t.lo : ℝ) ≤ lyap x → lyap x ≤ (t.hi : ℝ) → totS a x ≤ (t.Us : ℝ) * lyap x"
+],
+"Cells/Statement.lean:CellsCert": [
+"structure CellsCert (totS : Rhs) (T : Table) : Prop where march : ∀ s ∈ T.steps, MarchCellBound totS (T.F0 : ℝ) s.cell anchor : AnchorBound totS T.tail"
+],
+"Cells/Statement.lean:JointScaling": [
+"def JointScaling (totS : Rhs) : Prop := ∀ (l a : ℝ) (x : VState), 0 < l → l ≤ 1 → 0 ≤ a → x.Nonneg → totS (l * a) (x.smul l) ≤ l ^ 2 * totS a x"
+],
+"Cells/Statement.lean:MarchCellBound": [
+"def MarchCellBound (totS : Rhs) (F0 : ℝ) (c : Cell) : Prop := ∀ (a : ℝ) (x : VState), 0 ≤ a → a ≤ (c.aup : ℝ) → x.Nonneg → (c.lo : ℝ) ≤ lyap x → lyap x ≤ (c.hi : ℝ) → totS a x + F0 ≤ (c.U : ℝ) * lyap x"
+],
+"Cells/Statement.lean:Traj": [
+"structure Traj where Λ : ℝ → ℝ al : ℝ → ℝ x : ℝ → VState φ : ℝ → ℝ"
+],
+"Cells/Statement.lean:TrajHyp": [
+"structure TrajHyp (T : Table) (totS : Rhs) (τ₁ σ s Cp Sp : ℝ) (tr : Traj) : Prop where le : τ₁ ≤ σ lyap_eq : ∀ τ ∈ Icc τ₁ σ, lyap (tr.x τ) = tr.Λ τ x_nonneg : ∀ τ ∈ Icc τ₁ σ, (tr.x τ).Nonneg Λ_cont : ContinuousOn tr.Λ (Icc τ₁ σ) al_cont : ContinuousOn tr.al (Icc τ₁ σ) G_int : IntervalIntegrable (fun τ => totS |tr.al τ| (tr.x τ)) volume τ₁ σ φ_nonneg : ∀ τ ∈ Icc τ₁ σ, 0 ≤ tr.φ τ φ_int : IntervalIntegrable tr.φ volume τ₁ σ flux_win : ∀ σ' τ : ℝ, τ₁ ≤ σ' → σ' ≤ τ → τ ≤ σ → (∫ u in σ'..τ, tr.φ u) ≤ Cp + Sp * (τ - σ') s_pos : 0 < s Sp_le : Sp ≤ s Cp_nonneg : 0 ≤ Cp Cp_le : 2 * Cp ≤ (T.twoC : ℝ) energy : ∀ t₀ t : ℝ, τ₁ ≤ t₀ → t₀ ≤ t → t ≤ σ → tr.Λ t - tr.Λ t₀ ≤ 2 * ∫ u in t₀..t, (totS |tr.al u| (tr.x u) + (T.F0 : ℝ) - s + tr.φ u) alpha_ode : ∀ τ ∈ Ico τ₁ σ, tr.al τ ≠ 0 → ∃ d : ℝ, HasDerivWithinAt (fun t => |tr.al t|) d (Ici τ) τ ∧ d ≤ -(T.ac.lamtAbs : ℝ) * |tr.al τ| + T.ac.beta |tr.al τ| (tr.Λ τ) init_L : tr.Λ τ₁ ≤ (T.Ly1 : ℝ) init_al : |tr.al τ₁| ≤ (T.alpha1 : ℝ)"
+],
+"Cells/Statement.lean:cells_B1_statement": [
+"def cells_B1_statement (T : Table) : Prop := T.tableCheck = true → ∀ totS : Rhs, CellsCert totS T → JointScaling totS → ∀ (τ₁ σ s Cp Sp : ℝ) (tr : Traj), TrajHyp T totS τ₁ σ s Cp Sp tr → ∀ τ ∈ Icc τ₁ σ, |tr.al τ| ≤ T.abar τ₁ τ ∧ tr.Λ τ ≤ T.Lbar τ₁ τ + 2 * Cp"
+],
+"Cells/Statement.lean:ellTail": [
+"def ellTail (LF N rho τt τ : ℝ) : ℝ := max LF (N * Real.exp (-rho * (τ - τt)))"
+],
+"Cells/Statement.lean:march_step_statement": [
+"def march_step_statement : Prop := ∀ (totS : Rhs) (F0 twoC : ℝ) (ac : AlphaEq) (c : Cell) (t₀ D rp au bb cc L0 a0 : ℝ) (Λ Y g : ℝ → ℝ) (x : ℝ → VState), ac.nonnegB = true → MarchCellBound totS F0 c → 0 < D → 0 ≤ twoC → (∀ t ∈ Icc t₀ (t₀ + D), (c.lo : ℝ) ≤ L0 * Real.exp (2 * rp * (t - t₀)) ∧ L0 * Real.exp (2 * rp * (t - t₀)) + twoC < (c.hi : ℝ)) → (c.U : ℝ) < rp → max (c.U : ℝ) 0 * twoC < (rp - c.U) * c.lo → 0 ≤ a0 → max a0 cc ≤ au → au ≤ (c.aup : ℝ) → ac.beta au (c.hi : ℝ) < bb → bb ≤ (ac.lamtAbs : ℝ) * cc → ContinuousOn Λ (Icc t₀ (t₀ + D)) → ContinuousOn Y (Icc t₀ (t₀ + D)) → ContinuousOn g (Icc t₀ (t₀ + D)) → (∀ t ∈ Icc t₀ (t₀ + D), Y t ≤ Λ t ∧ Λ t ≤ Y t + twoC ∧ lyap (x t) = Λ t ∧ (x t).Nonneg ∧ 0 ≤ g t) → IntervalIntegrable (fun u => totS (g u) (x u)) volume t₀ (t₀ + D) → (∀ t' t : ℝ, t₀ ≤ t' → t' ≤ t → t ≤ t₀ + D → Y t - Y t' ≤ 2 * ∫ u in t'..t, (totS (g u) (x u) + F0)) → (∀ t ∈ Ico t₀ (t₀ + D), 0 < g t → ∃ d : ℝ, HasDerivWithinAt g d (Ici t) t ∧ d ≤ -(ac.lamtAbs : ℝ) * g t + ac.beta (g t) (Λ t)) → Y t₀ ≤ L0 → g t₀ ≤ a0 → ∀ t ∈ Icc t₀ (t₀ + D), Y t ≤ L0 * Real.exp (2 * rp * (t - t₀)) ∧ g t ≤ cc + (a0 - cc) * Real.exp (-(ac.lamtAbs : ℝ) * (t - t₀))"
+],
+"Cells/Statement.lean:reflZ": [
+"def reflZ (φ : ℝ → ℝ) (s τ₁ τ : ℝ) : ℝ := 2 * sSup ((fun σ => ∫ u in σ..τ, (φ u - s)) '' Icc τ₁ τ)"
+],
+"Cells/Statement.lean:reflected_Y_statement": [
+"def reflected_Y_statement : Prop := ∀ (Λ G φ : ℝ → ℝ) (s Cp Sp τ₁ τ' : ℝ), τ₁ ≤ τ' → Sp ≤ s → (∀ τ ∈ Icc τ₁ τ', 0 ≤ φ τ) → IntervalIntegrable φ volume τ₁ τ' → (∀ σ τ : ℝ, τ₁ ≤ σ → σ ≤ τ → τ ≤ τ' → (∫ u in σ..τ, φ u) ≤ Cp + Sp * (τ - σ)) → ContinuousOn Λ (Icc τ₁ τ') → IntervalIntegrable G volume τ₁ τ' → (∀ t₀ t : ℝ, τ₁ ≤ t₀ → t₀ ≤ t → t ≤ τ' → Λ t - Λ t₀ ≤ 2 * ∫ u in t₀..t, (G u - s + φ u)) → ContinuousOn (fun τ => Λ τ - reflZ φ s τ₁ τ) (Icc τ₁ τ') ∧ (∀ τ ∈ Icc τ₁ τ', Λ τ - reflZ φ s τ₁ τ ≤ Λ τ ∧ Λ τ ≤ (Λ τ - reflZ φ s τ₁ τ) + 2 * Cp) ∧ ∀ t₀ t : ℝ, τ₁ ≤ t₀ → t₀ ≤ t → t ≤ τ' → (Λ t - reflZ φ s τ₁ t) - (Λ t₀ - reflZ φ s τ₁ t₀) ≤ 2 * ∫ u in t₀..t, G u"
+],
+"Cells/Statement.lean:reflected_integral_statement": [
+"def reflected_integral_statement : Prop := ∀ (φ : ℝ → ℝ) (s Cp Sp τ₁ τ' : ℝ), τ₁ ≤ τ' → Sp ≤ s → (∀ τ ∈ Icc τ₁ τ', 0 ≤ φ τ) → IntervalIntegrable φ volume τ₁ τ' → (∀ σ τ : ℝ, τ₁ ≤ σ → σ ≤ τ → τ ≤ τ' → (∫ u in σ..τ, φ u) ≤ Cp + Sp * (τ - σ)) → reflZ φ s τ₁ τ₁ = 0 ∧ (∀ τ ∈ Icc τ₁ τ', 0 ≤ reflZ φ s τ₁ τ ∧ reflZ φ s τ₁ τ ≤ 2 * Cp) ∧ ContinuousOn (reflZ φ s τ₁) (Icc τ₁ τ') ∧ ∀ t₀ t : ℝ, τ₁ ≤ t₀ → t₀ ≤ t → t ≤ τ' → 2 * (∫ u in t₀..t, (φ u - s)) ≤ reflZ φ s τ₁ t - reflZ φ s τ₁ t₀"
+],
+"Cells/Statement.lean:tail_statement": [
+"def tail_statement : Prop := ∀ (totS : Rhs) (F0 twoC : ℝ) (ac : AlphaEq) (tl : Tail) (τt σ : ℝ) (Λ Y g : ℝ → ℝ) (x : ℝ → VState), ac.nonnegB = true → AnchorBound totS tl → JointScaling totS → τt ≤ σ → 0 ≤ F0 → 0 ≤ twoC → 0 < (tl.rho : ℝ) → (tl.rho : ℝ) ≤ -(tl.Us : ℝ) → (tl.rho : ℝ) < 2 * ac.lamtAbs → 2 * F0 ≤ tl.rho * tl.LF → 0 < (tl.LF : ℝ) → (tl.LF : ℝ) ≤ tl.N → (tl.lo : ℝ) ≤ tl.N → (tl.N : ℝ) * (tl.LF + twoC) < tl.hi * tl.LF → 0 < (tl.kappa : ℝ) → 0 ≤ (tl.astar : ℝ) → (tl.kappa : ℝ) ^ 2 * tl.N ≤ (tl.astar : ℝ) ^ 2 → (∀ l ∈ Icc (tl.LF : ℝ) tl.N, ac.beta (tl.kappa * Real.sqrt l) (l + twoC) < ((ac.lamtAbs : ℝ) - tl.rho / 2) * (tl.kappa * Real.sqrt l)) → ContinuousOn Λ (Icc τt σ) → ContinuousOn Y (Icc τt σ) → ContinuousOn g (Icc τt σ) → (∀ t ∈ Icc τt σ, Y t ≤ Λ t ∧ Λ t ≤ Y t + twoC ∧ lyap (x t) = Λ t ∧ (x t).Nonneg ∧ 0 ≤ g t) → IntervalIntegrable (fun u => totS (g u) (x u)) volume τt σ → (∀ t' t : ℝ, τt ≤ t' → t' ≤ t → t ≤ σ → Y t - Y t' ≤ 2 * ∫ u in t'..t, (totS (g u) (x u) + F0)) → (∀ t ∈ Ico τt σ, 0 < g t → ∃ d : ℝ, HasDerivWithinAt g d (Ici t) t ∧ d ≤ -(ac.lamtAbs : ℝ) * g t + ac.beta (g t) (Λ t)) → Y τt ≤ tl.N → g τt ≤ tl.kappa * Real.sqrt tl.N → ∀ t ∈ Icc τt σ, Y t ≤ ellTail tl.LF tl.N tl.rho τt t ∧ g t ≤ tl.kappa * Real.sqrt (ellTail tl.LF tl.N tl.rho τt t)"
+],
+"Defs2Far.lean:cU": [
+"def cU : ℝ := 816 / 625"
+],
+"Defs2Far.lean:dProf": [
+"def dProf (D : SlowData) (α y : ℝ) : ℝ := α * (deriv D.psi3 (y + yShift) - cU * y ^ pExp) + α ^ 2 * deriv D.h2 (y + yShift)"
+],
+"Defs2Far.lean:gU": [
+"def gU : ℝ := 361147"
+],
+"Defs2Far.lean:pExp": [
+"def pExp : ℝ := 5123 / 5000"
+],
+"Defs2Far.lean:sDer": [
+"def sDer (j : ℕ) (v : ℝ → ℝ) (s : ℝ) : ℝ := iteratedDeriv j (fun s => v (Real.exp s)) s"
+],
+"DefsCutoff.lean:blendW": [
+"def blendW (x : ℝ) : ℝ := smooth7 ((x - xW0) / 8)"
+],
+"DefsCutoff.lean:chi": [
+"def chi (x : ℝ) : ℝ := chi32 (S.sigma x)"
+],
+"DefsCutoff.lean:chi32": [
+"def chi32 (σ : ℝ) : ℝ := smooth7 ((32 - σ) / 3)"
+],
+"DefsCutoff.lean:dphi": [
+"def dphi (x : ℝ) : ℝ := x / 3 * (1 + x ^ 2) ^ (-(1 / 3) : ℝ)"
+],
+"DefsCutoff.lean:dpsi": [
+"def dpsi (x : ℝ) : ℝ := (1 - blendW x) * (4 * x / (1 + x ^ 2)) + blendW x * dphi x"
+],
+"DefsCutoff.lean:phi": [
+"def phi (x : ℝ) : ℝ := (1 + x ^ 2) ^ (2 / 3 : ℝ) / 4"
+],
+"DefsCutoff.lean:psi": [
+"def psi (x : ℝ) : ℝ := ∫ t in (0 : ℝ)..x, dpsi t"
+],
+"DefsCutoff.lean:rho": [
+"def rho (x : ℝ) : ℝ := Real.exp (-phi x)"
+],
+"DefsCutoff.lean:smooth7": [
+"def smooth7 (t : ℝ) : ℝ := smooth7Poly (max 0 (min t 1))"
+],
+"DefsCutoff.lean:smooth7Poly": [
+"def smooth7Poly (t : ℝ) : ℝ := t ^ 4 * (35 - 84 * t + 70 * t ^ 2 - 20 * t ^ 3)"
+],
+"DefsCutoff.lean:wW": [
+"def wW (x : ℝ) : ℝ := Real.exp (-psi x)"
+],
+"DefsCutoff.lean:xChi0": [
+"def xChi0 : ℝ := 29 - S.sigmaTip"
+],
+"DefsCutoff.lean:xChi1": [
+"def xChi1 : ℝ := 32 - S.sigmaTip"
+],
+"DefsCutoff.lean:xIR0": [
+"def xIR0 : ℝ := 41 / 4"
+],
+"DefsCutoff.lean:xIR1": [
+"def xIR1 : ℝ := 65 / 4"
+],
+"DefsCutoff.lean:xOR0": [
+"def xOR0 : ℝ := 57"
+],
+"DefsCutoff.lean:xOR1": [
+"def xOR1 : ℝ := 60"
+],
+"DefsCutoff.lean:zeta": [
+"def zeta (x : ℝ) : ℝ := smooth7 ((x - xIR0) / 6) * smooth7 ((xOR1 - x) / 3)"
+],
+"DefsEnergy.lean:SlowData": [
+"structure SlowData where psi3 : ℝ → ℝ h2 : ℝ → ℝ lamt : ℝ f3 : ℝ → ℝ psi3_contDiff : ContDiff ℝ 4 psi3 h2_contDiff : ContDiff ℝ 4 h2 psi3_even : ∀ x, psi3 (-x) = psi3 x h2_even : ∀ x, h2 (-x) = h2 x"
+],
+"DefsEnergy.lean:psi2": [
+"def psi2 (S : Shrinker) (x : ℝ) : ℝ := inner ℝ (1 : ℂ) (S.nu x)"
+],
+"DefsEnergy.lean:yShift": [
+"def yShift : ℝ := 22490776515 / 10000000000"
+],
+"E02S/Spectral.lean:NumSpectral": [
+"structure NumSpectral (S : Shrinker) (D : SlowData) (C : E02C) : Prop where theta : ∀ v, SpecClass S v → Perp123 S D v → ipRho S (LAt S v) v + (1 - 1 / C.thFM) * normRhoSq S (iteratedDeriv 2 v) ≤ -(C.thOmega * normRhoSq S v) proj123 : ∀ v, SpecClass S v → Perp123 S D v → |ipRho S (g0 S D) v| ≤ C.N3P * nrm S v g0norm : nrm S (g0 S D) ≤ C.N3E2 u3res : ∃ u3 : ℝ → ℝ, (∀ v, SpecClass S v → ipRho S (LAt S v) D.f3 = ipRho S v u3 + D.lamt * ipRho S v D.f3) ∧ nrm S u3 ≤ C.EPS1 ∧ |ipRho S u3 (g0 S D)| ≤ C.XU3 nf12 : ∀ y1 y2 : ℝ, nrm S (fun x => y1 * f1 S x + y2 * f2 S x) ≤ C.NF12 * Real.sqrt (y1 ^ 2 + y2 ^ 2) q2lead : ∀ v, SpecClass S v → ipRho S v (f1 S) = 0 → ipRho S v (f2 S) = 0 → ∀ y1 y2 : ℝ, y1 * ipRho S (f1 S) (f1 S) + y2 * ipRho S (f2 S) (f1 S) = ipRho S (LAt S v) (f1 S) → y1 * ipRho S (f1 S) (f2 S) + y2 * ipRho S (f2 S) (f2 S) = ipRho S (LAt S v) (f2 S) → -(y1 * ipRho S (f1 S) (Drho v)) - y2 * ipRho S (f2 S) (Drho v) ≤ C.MODE2 * normRhoSq S v lamt : D.lamt = -C.LAMTabs"
+],
+"F3Def/Bump.lean:bump": [
+"def bump (q : ℝ → ℝ) (L x : ℝ) : ℝ := q (x / L) * pp4 (1 - (x / L) ^ 2)"
+],
+"F3Def/Bump.lean:eta1": [
+"def eta1 (L : ℝ) : ℝ → ℝ := bump (fun u => 4 * u) L"
+],
+"F3Def/Bump.lean:eta3": [
+"def eta3 (L : ℝ) : ℝ → ℝ := bump (fun u => 32 / 3 * u ^ 3) L"
+],
+"F3Def/Def.lean:IsF3Def": [
+"def IsF3Def (S : Shrinker) (f3 : ℝ → ℝ) : Prop := ∃ (F : ℝ → ℝ) (ε : ℝ), 0 < ε ∧ ContDiffOn ℝ 4 F (Ioo (-ε) (S.xChi1 + ε)) ∧ f3 = f3Of S F"
+],
+"F3Def/Def.lean:LF": [
+"def LF (S : Shrinker) : ℝ := cF S * 4"
+],
+"F3Def/Def.lean:T0": [
+"def T0 : ℝ := 2884857583980813 / 281474976710656"
+],
+"F3Def/Def.lean:aOf": [
+"def aOf (S : Shrinker) (F : ℝ → ℝ) : ℝ := cF S * deriv F 0"
+],
+"F3Def/Def.lean:bOf": [
+"def bOf (S : Shrinker) (F : ℝ → ℝ) : ℝ := cF S ^ 3 * iteratedDeriv 3 F 0 + cF S * deriv F 0 * 24 / 4 ^ 2"
+],
+"F3Def/Def.lean:cF": [
+"def cF (S : Shrinker) : ℝ := (8 - S.sigmaTip) / T0"
+],
+"F3Def/Def.lean:f3Half": [
+"def f3Half (S : Shrinker) (F : ℝ → ℝ) (x : ℝ) : ℝ := S.chi x * F x - aOf S F * eta1 (LF S) x - bOf S F * eta3 (LF S) x"
+],
+"F3Def/Def.lean:f3Of": [
+"def f3Of (S : Shrinker) (F : ℝ → ℝ) (x : ℝ) : ℝ := f3Half S F |x|"
+],
+"Flux3/ShellNum.lean:FluxShellNum": [
+"structure FluxShellNum (S : Shrinker) (D : SlowData) (B : Finset ℝ) : Prop where t_c : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atB S D cC α x ω0 ω1| ≤ FSL.t_c t_c_a : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atBa S D cC α x ω0 ω1| ≤ FSL.t_c_a t_c_b : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atBb S D cC α x ω0 ω1| ≤ FSL.t_c_b t_d010 : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atB S D d010C α x ω0 ω1| ≤ FSL.t_d010 t_d010_a : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atBa S D d010C α x ω0 ω1| ≤ FSL.t_d010_a t_d010_b : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atBb S D d010C α x ω0 ω1| ≤ FSL.t_d010_b t_d100 : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atB S D d100C α x ω0 ω1| ≤ FSL.t_d100 t_d100_a : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atBa S D d100C α x ω0 ω1| ≤ FSL.t_d100_a t_d100_b : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atBb S D d100C α x ω0 ω1| ≤ FSL.t_d100_b t_d200 : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atB S D d200C α x ω0 ω1| ≤ FSL.t_d200 t_d200_a : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atBa S D d200C α x ω0 ω1| ≤ FSL.t_d200_a t_d200_b : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atBb S D d200C α x ω0 ω1| ≤ FSL.t_d200_b t_d110 : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atB S D d110C α x ω0 ω1| ≤ FSL.t_d110 t_d110_a : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atBa S D d110C α x ω0 ω1| ≤ FSL.t_d110_a t_d110_b : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atBb S D d110C α x ω0 ω1| ≤ FSL.t_d110_b t_d300 : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atB S D d300C α x ω0 ω1| ≤ FSL.t_d300 t_d300_a : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atBa S D d300C α x ω0 ω1| ≤ FSL.t_d300_a t_d300_b : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atBb S D d300C α x ω0 ω1| ≤ FSL.t_d300_b t_A0 : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atB S D A0C α x ω0 ω1| ≤ FSL.t_A0 t_A1 : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atB S D A1C α x ω0 ω1| ≤ FSL.t_A1 t_B0 : ∀ x ∈ Icc xOR0 xOR1, x ∉ B → ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atB0 S D α x ω0 ω1| ≤ FSL.t_B0 t_B1 : ∀ x ∈ Icc xOR0 xOR1, x ∉ B → ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → |atB1 S D α x ω0 ω1| ≤ FSL.t_B1 t_EA1 : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → atEA1 S D α x ω0 ω1 ≤ FSL.t_EA1 t_kU : ∀ x ∈ Icc xOR0 xOR1, ∀ α ω0 ω1 : ℝ, BoxF x α ω0 ω1 → atKU S D α x ω0 ≤ FSL.t_kU z1 : ∀ x ∈ Icc xOR0 xOR1, |zj 1 x| ≤ FSL.z1 z2 : ∀ x ∈ Icc xOR0 xOR1, |zj 2 x| ≤ FSL.z2 z3 : ∀ x ∈ Icc xOR0 xOR1, |zj 3 x| ≤ FSL.z3 z4 : ∀ x ∈ Icc xOR0 xOR1, |zj 4 x| ≤ FSL.z4 fa0 : ∀ x ∈ Icc xOR0 xOR1, |coefD2 0 x| ≤ FSL.fa0 fa1 : ∀ x ∈ Icc xOR0 xOR1, |coefD2 1 x| ≤ FSL.fa1 fa2 : ∀ x ∈ Icc xOR0 xOR1, |coefD2 2 x| ≤ FSL.fa2 fa3 : ∀ x ∈ Icc xOR0 xOR1, |coefD2 3 x| ≤ FSL.fa3 kap2 : ∀ x ∈ Icc xOR0 xOR1, |kap2 x| ≤ FSL.kap2 G20 : ∀ x ∈ Icc xOR0 xOR1, ∀ J J' : ℝ, |J - 1| ≤ FSL.t_c → |J'| ≤ c1F → |pc20 x J J'| ≤ FSL.G20 G21 : ∀ x ∈ Icc xOR0 xOR1, ∀ J : ℝ, |J - 1| ≤ FSL.t_c → |pc21 x J| ≤ FSL.G21 G10 : ∀ x ∈ Icc xOR0 xOR1, ∀ J J' : ℝ, |J - 1| ≤ FSL.t_c → |J'| ≤ c1F → |pc10 S x J J'| ≤ FSL.G10 G00 : ∀ x ∈ Icc xOR0 xOR1, ∀ J J' : ℝ, |J - 1| ≤ FSL.t_c → |J'| ≤ c1F → ∀ mt : ℝ, |mt| ≤ mTb S x → pc00 S x J J' (ccH S x - mt) ≤ FSL.G00 X0lin : ∀ x ∈ Icc xOR0 xOR1, ∀ mt : ℝ, |mt| ≤ mTb S x → (1 + FSL.t_c) * |zj 4 x| + |(ccH S x - mt) * zj 1 x| ≤ FSL.X0lin k2 : ∀ x ∈ Icc xOR0 xOR1, S.k x ^ 2 ≤ FSL.k2 c0p : ∀ x ∈ Icc xOR0 xOR1, |c0p (S.k x) (S.m x) (S.p x) (S.q x)| ≤ FSL.c0p omW2 : ∫ x in xOR0..xOR1, wW x ≤ FSL.omW2"
+],
+"Flux3/Window.lean:FluxShellNumW": [
+"structure FluxShellNumW (S : Shrinker) (D : SlowData) (B : Finset ℝ) : Prop extends FluxShellNum S D B where W57 : ∀ x ∈ Icc xOR0 xOR1, wW x ≤ FWL.W57"
+],
+"FluxM/Num.lean:P2sqSh": [
+"def P2sqSh : ℝ := 1.49258e-28"
+],
+"FluxM/Num.lean:PShI": [
+"def PShI : Fin 3 → ℝ := ![2.82572e-15, 4.40497e-19, 5.3376e-22]"
+],
+"FluxM/Num.lean:ShellProfNum": [
+"structure ShellProfNum (S : Shrinker) (D : U1.SlowData5) : Prop where dDint : ∀ α : ℝ, |α| ≤ 2.5e-4 → ∀ k : Fin 5, ∫ σ in (57 + S.sigmaTip)..(60 + S.sigmaTip), sDer k (SA.D1.TR.dProfC D.toSlowData α (-S.sigmaTip)) (Real.log σ) ^ 2 / σ ≤ dShI k Pint : ∀ α : ℝ, |α| ≤ 2.5e-4 → ∀ i : Fin 3, ∫ x in (57 : ℝ)..60, Pj D.toSlowData α ((i : ℕ) + 2) x ^ 2 / (x + S.sigmaTip) ≤ PShI i P2sq : ∀ α : ℝ, |α| ≤ 2.5e-4 → ∫ x in (57 : ℝ)..60, Pj D.toSlowData α 2 x ^ 4 / (x + S.sigmaTip) ≤ P2sqSh"
+],
+"FluxM/Num.lean:dShI": [
+"def dShI : Fin 5 → ℝ := ![8.31165e-10, 2.84762e-9, 1.0725e-8, 4.26808e-8, 1.7588e-7]"
+],
+"Glue/GS2Boot.lean:GS2Cells": [
+"def GS2Cells (S : Shrinker) (D : SlowData) : Prop := ∀ x ∈ Icc (0 : ℝ) 8, |S.k x| * (1e-4 + 2.5e-4 * |D.psi3 x| + (2.5e-4) ^ 2 * |D.h2 x|) ≤ 5.40e-4"
+],
+"Glue/GS2Boot.lean:GS2Sups": [
+"def GS2Sups (S : Shrinker) (D : SlowData) : Prop := (∀ x ∈ Icc (8 : ℝ) 16.25, |S.k x| ≤ 5e-3 ∧ |D.psi3 x| ≤ 140 ∧ |D.h2 x| ≤ 430) ∧ (∀ x ∈ Icc (16.25 : ℝ) 60, |S.k x| ≤ 1e-4 ∧ |D.psi3 x| ≤ 2400 ∧ |D.h2 x| ≤ 32100) ∧ (∀ x ∈ Icc (0 : ℝ) 60, |deriv D.psi3 x| ≤ 83.4 ∧ |deriv D.h2 x| ≤ 1700)"
+],
+"Glue/RegOpenField.lean:ArmEndS": [
+"def ArmEndS (S : Shrinker) : Prop := 57 ≤ S.rayY (S.Γ 60) ∧ |S.rayH (S.T 60)| ≤ 1 / 10"
+],
+"Glue/RegOpenField.lean:ArmRampS": [
+"def ArmRampS (S : Shrinker) : Prop := (∀ x ∈ Icc (0 : ℝ) 15, S.rayY (S.Γ x) ≤ 13.25) ∧ ∀ x ∈ Icc (15 : ℝ) 60, 0.99 ≤ S.rayY (S.T x) ∧ |S.rayH (S.T x)| ≤ 0.1"
+],
+"Glue/TipRayCompare.lean:ArmCoreS": [
+"def ArmCoreS (S : Shrinker) : Prop := ∀ x ∈ Icc (28 : ℝ) 60, |S.k x| ≤ 1e-6 ∧ |deriv S.k x| ≤ 1e-6 ∧ |S.rayH (S.T x)| ≤ 1e-6 ∧ |S.rayY (S.Γ x) - (x - yShift)| ≤ 1e-3"
+],
+"HJWN/Defs.lean:HJWBoxBound": [
+"def HJWBoxBound (c : HJWCellQ) : Prop := ∀ (a : ℝ) (x : VState), 0 ≤ a → a ≤ (c.aup : ℝ) → x.Nonneg → lyap x = (c.hi : ℝ) → rad2 x ≤ c.Q2 → hPart a x ≤ max (c.r1 : ℝ) 0 * (c.hi : ℝ)"
+],
+"HJWN/Defs.lean:HJWCellQ": [
+"structure HJWCellQ extends HJWCell where qs : ℚ"
+],
+"HJWN/Defs.lean:HJWCellQ.Q2": [
+"def HJWCellQ.Q2 (c : HJWCellQ) : ℝ := (c.qs : ℝ) ^ 2 * (c.hi : ℝ)"
+],
+"HJWN/Defs.lean:HJWCertN": [
+"structure HJWCertN : Prop where marchBox : HJWBoxBound cellUQ marchRad : HJWRadialTest cellUQ anchorBox : HJWBoxBound cellTQ anchorRad : HJWRadialTest cellTQ"
+],
+"HJWN/Defs.lean:HJWRadialTest": [
+"def HJWRadialTest (c : HJWCellQ) : Prop := ∀ (a : ℝ) (x : VState), 0 ≤ a → a ≤ (c.aup : ℝ) → x.Nonneg → lyap x = (c.hi : ℝ) → rad2 x = c.Q2 → hH a x ≤ (1 - deltaH) * (1 - thetaH) / 2 * c.Q2"
+],
+"HJWN/Defs.lean:cellTQ": [
+"def cellTQ : HJWCellQ := { cellT with qs := qT }"
+],
+"HJWN/Defs.lean:cellUQ": [
+"def cellUQ : HJWCellQ := { cellU with qs := qU }"
+],
+"HJWN/Defs.lean:hH": [
+"def hH (a : ℝ) (x : VState) : ℝ := let N := normsOfVState x totS_H a N (supsV eiC N) (ssetSup e02C eiC N)"
+],
+"HJWN/Defs.lean:qT": [
+"def qT : ℚ := 256"
+],
+"HJWN/Defs.lean:qU": [
+"def qU : ℚ := 256"
+],
+"HJWN/Defs.lean:rad2": [
+"def rad2 (x : VState) : ℝ := (epsQ : ℝ) * x.D4 ^ 2 + (muQ : ℝ) * (epsIQ : ℝ) * x.V4 ^ 2"
+],
+"HJWN/Defs.lean:radSmul": [
+"def radSmul (lam : ℝ) (x : VState) : VState := ⟨x.A, x.B, lam * x.D4, x.V0, x.V2, lam * x.V4⟩"
+],
+"HandOff.lean:alpha1": [
+"def alpha1 : ℝ := 3 / 20000"
+],
+"LemmaU/NumUHair.lean:NumUHair": [
+"structure NumUHair (Q : UHairTrue) : Prop where Gamma1_Theta : Q.Gamma1_Theta ≤ 4.00000000000000000000054e0 G1_Theta_phi : Q.G1_Theta_phi ≤ 4.0000358e0 G2_Theta_phi : Q.G2_Theta_phi ≤ 1.6000322e1 G3_Theta_phi : Q.G3_Theta_phi ≤ 6.400218e1 kap_Theta_phi : Q.kap_Theta_phi ≤ 8.0000358e0 kap2_Theta_phi : Q.kap2_Theta_phi ≤ 6.400061e1 D28phi28 : Q.D28phi28 ≤ 1.58762e0 phi28 : Q.phi28 ≤ 1.0000358e0 ell1_lo : 4.054651e-1 ≤ Q.ell1_lo Fa_0_base : Q.Fa_0_base ≤ 1.000000091e0 Fa_0_ramp : Q.Fa_0_ramp ≤ 1.000000049e0 Fa_1_base : Q.Fa_1_base ≤ 5.614045579e-1 Fa_1_ramp : Q.Fa_1_ramp ≤ 4.244677318e-1 Fa_2_base : Q.Fa_2_base ≤ 4.00000164e0 Fa_2_ramp : Q.Fa_2_ramp ≤ 4.000000872e0 Fa_3_base : Q.Fa_3_base ≤ 9.304629297e0 Fa_3_ramp : Q.Fa_3_ramp ≤ 7.309103653e0 Fa_4_base : Q.Fa_4_base ≤ 7.200006509e1 Fa_4_ramp : Q.Fa_4_ramp ≤ 7.200003505e1 Fa_5_base : Q.Fa_5_base ≤ 3.315157586e2 Fa_5_ramp : Q.Fa_5_ramp ≤ 2.749673563e2 Fa_6_base : Q.Fa_6_base ≤ 2.880004544e3 Fa_6_ramp : Q.Fa_6_ramp ≤ 2.88000245e3 Fa_7_base : Q.Fa_7_base ≤ 1.991262684e4 Fa_7_ramp : Q.Fa_7_ramp ≤ 1.777794455e4 Fa_8_base : Q.Fa_8_base ≤ 2.016004908e5 Fa_8_ramp : Q.Fa_8_ramp ≤ 2.016002642e5 Fb_0_base : Q.Fb_0_base ≤ 4.210534175e-1 Fb_0_ramp : Q.Fb_0_ramp ≤ 3.18350799e-1 Fb_1_base : Q.Fb_1_base ≤ 3.000001222e0 Fb_1_ramp : Q.Fb_1_ramp ≤ 3.000000654e0 Fb_2_base : Q.Fb_2_base ≤ 6.978471965e0 Fb_2_ramp : Q.Fb_2_ramp ≤ 5.481827744e0 Fb_3_base : Q.Fb_3_base ≤ 5.400004882e1 Fb_3_ramp : Q.Fb_3_ramp ≤ 5.400002635e1 Fb_4_base : Q.Fb_4_base ≤ 2.486368187e2 Fb_4_ramp : Q.Fb_4_ramp ≤ 2.062255171e2 Fb_5_base : Q.Fb_5_base ≤ 2.160003411e3 Fb_5_ramp : Q.Fb_5_ramp ≤ 2.160001839e3 Fb_6_base : Q.Fb_6_base ≤ 1.49344701e4 Fb_6_ramp : Q.Fb_6_ramp ≤ 1.333345841e4 Fb_7_base : Q.Fb_7_base ≤ 1.512003682e5 Fb_7_ramp : Q.Fb_7_ramp ≤ 1.512001985e5 Fb_8_base : Q.Fb_8_base ≤ 1.349347022e6 Fb_8_ramp : Q.Fb_8_ramp ≤ 1.304124204e6 L_max : Q.L_max ≤ 3.43119e0 R_ratio : Q.R_ratio ≤ 1.07868e1 C_eta : Q.C_eta ≤ 1.3376e1 Kraw_00 : Q.Kraw_00 ≤ 8.02621493e3 Kraw_01 : Q.Kraw_01 ≤ 7.23832782e2 Kraw_10 : Q.Kraw_10 ≤ 8.139292616e-2 Kraw_11 : Q.Kraw_11 ≤ 6.317566965e3 Kraw_12 : Q.Kraw_12 ≤ 5.312417838e2 Kz_1_012 : Q.Kz_1_012 ≤ 1.48896435e-2 Kz_1_112 : Q.Kz_1_112 ≤ 4.643603357e1 Kz_1_113 : Q.Kz_1_113 ≤ 2.1950597e0 Kz_1_122 : Q.Kz_1_122 ≤ 2.1950597e0 Kraw_20 : Q.Kraw_20 ≤ 8.708638307e-1 Kraw_21 : Q.Kraw_21 ≤ 5.280396761e2 Kraw_22 : Q.Kraw_22 ≤ 2.314163042e4 Kraw_23 : Q.Kraw_23 ≤ 5.363381724e2 Kz_2_022 : Q.Kz_2_022 ≤ 1.46938144e-1 Kz_2_023 : Q.Kz_2_023 ≤ 1.48896435e-2 Kz_2_122 : Q.Kz_2_122 ≤ 4.582530529e2 Kz_2_123 : Q.Kz_2_123 ≤ 6.463823054e1 Kz_2_133 : Q.Kz_2_133 ≤ 2.1950597e0 Kz_2_222 : Q.Kz_2_222 ≤ 7.220633999e1 Kz_2_223 : Q.Kz_2_223 ≤ 7.316865663e0 CA_D : Q.CA_D ≤ 2.24125e0 qD : Q.qD ≤ 1.85085e-2 Delta_in_0 : Q.Delta_in_0 ≤ 2.26704e-12 Delta_in_1 : Q.Delta_in_1 ≤ 2.37995e-12 Delta_in_2 : Q.Delta_in_2 ≤ 2.49849e-12 deltaU_0 : Q.deltaU_0 ≤ 5.67488e-13 deltaU_1 : Q.deltaU_1 ≤ 5.95752e-13 deltaU_2 : Q.deltaU_2 ≤ 6.25423e-13 c2_c56_60 : Q.c2_c56_60 ≤ 1.6853e0 c3_c56_60 : Q.c3_c56_60 ≤ 1.14674e1 c2_c60_64 : Q.c2_c60_64 ≤ 1.61875e0 c3_c60_64 : Q.c3_c60_64 ≤ 1.24184e1 c2_c64_70 : Q.c2_c64_70 ≤ 1.534e0 c3_c64_70 : Q.c3_c64_70 ≤ 1.38321e1 c2_c70_76 : Q.c2_c70_76 ≤ 1.38519e0 c3_c70_76 : Q.c3_c70_76 ≤ 1.51614e1 c2_c76_84 : Q.c2_c76_84 ≤ 1.22472e0 c3_c76_84 : Q.c3_c76_84 ≤ 1.68138e1 c2_c84_92 : Q.c2_c84_92 ≤ 1.01384e0 c3_c84_92 : Q.c3_c84_92 ≤ 1.82366e1 c2_c92_100 : Q.c2_c92_100 ≤ 8.23195e-1 c3_c92_100 : Q.c3_c92_100 ≤ 1.95119e1 c2_c100_110 : Q.c2_c100_110 ≤ 6.61099e-1 c3_c100_110 : Q.c3_c100_110 ≤ 2.09667e1 c2_c110_120 : Q.c2_c110_120 ≤ 4.99698e-1 c3_c110_120 : Q.c3_c110_120 ≤ 2.20634e1 c2_c120_130 : Q.c2_c120_130 ≤ 3.78272e-1 c3_c120_130 : Q.c3_c120_130 ≤ 2.28669e1 c2_c130_140 : Q.c2_c130_140 ≤ 2.88286e-1 c3_c130_140 : Q.c3_c130_140 ≤ 2.33974e1 c2_c140_150 : Q.c2_c140_150 ≤ 2.21814e-1 c3_c140_150 : Q.c3_c140_150 ≤ 2.37551e1 c2_c150_159 : Q.c2_c150_159 ≤ 1.72525e-1 c3_c150_159 : Q.c3_c150_159 ≤ 2.38797e1 c2_c159_16867o100 : Q.c2_c159_16867o100 ≤ 1.38925e-1 c3_c159_16867o100 : Q.c3_c159_16867o100 ≤ 2.39315e1 c2_c16867o100_185 : Q.c2_c16867o100_185 ≤ 1.11181e-1 c3_c16867o100_185 : Q.c3_c16867o100_185 ≤ 2.3981e1 c2_c185_200 : Q.c2_c185_200 ≤ 7.80425e-2 c3_c185_200 : Q.c3_c185_200 ≤ 2.34029e1 c2_c200_220 : Q.c2_c200_220 ≤ 5.76826e-2 c3_c200_220 : Q.c3_c200_220 ≤ 2.27371e1 c2_c220_253 : Q.c2_c220_253 ≤ 3.97281e-2 c3_c220_253 : Q.c3_c220_253 ≤ 2.18525e1 int_W_em2s : Q.int_W_em2s ≤ 1.27103e0 exp_0p6 : Q.exp_0p6 ≤ 1.82211881e0 cprime_0 : Q.cprime_0 ≤ 5.2e-2 cprime_1 : Q.cprime_1 ≤ 1.446e-1 cprime_2 : Q.cprime_2 ≤ 4.324e-1 U1_84 : Q.U1_84 ≤ 1.83450102e-2 U1_c56_60 : Q.U1_c56_60 ≤ 1.9688756e-2 U1_c60_64 : Q.U1_c60_64 ≤ 2.10347089e-2 U1_c64_70 : Q.U1_c64_70 ≤ 2.30574862e-2 U1_c70_76 : Q.U1_c70_76 ≤ 2.50845383e-2 U1_c76_84 : Q.U1_c76_84 ≤ 2.77933606e-2 U1_c84_92 : Q.U1_c84_92 ≤ 3.05085462e-2 U1_c92_100 : Q.U1_c92_100 ≤ 3.32295535e-2 U1_c100_110 : Q.U1_c100_110 ≤ 3.66383115e-2 U1_c110_120 : Q.U1_c110_120 ≤ 4.00547117e-2 U1_c120_130 : Q.U1_c120_130 ≤ 4.34781307e-2 U1_c130_140 : Q.U1_c130_140 ≤ 4.69080404e-2 U1_c140_150 : Q.U1_c140_150 ≤ 5.03439873e-2 U1_c150_159 : Q.U1_c150_159 ≤ 5.3441175e-2 U1_c159_16867o100 : Q.U1_c159_16867o100 ≤ 5.67737369e-2 pU1_3795 : Q.pU1_3795 ≤ 8.81284521e-2 outer_0 : Q.outer_0 ≤ 4.492953e-8 outer_1 : Q.outer_1 ≤ 6.791611e-6 outer_2 : Q.outer_2 ≤ 1.145914e-2 SW_inn : SweepList fInn uGrid SWlist_inn ST_inn : SweepTail fInn uYN 5.731717e-12 SW_E : SweepList fE uGrid SWlist_E ST_E : SweepTail fE uYN 2.983111e-13 SW_X : SweepList fX uGrid SWlist_X ST_X : SweepTail fX uYN 4.760586e-12 SW_rs : SweepList (fRs 3.4276835e5) uGrid SWlist_rs ST_rs : SweepTail (fRs 3.4276835e5) uYN 3.302128e-15"
+],
+"LemmaU/PUQLinkL.lean:QLinkL": [
+"structure QLinkL (Q : UHairTrue) : Prop where launch : LaunchLink Q Gamma1_Theta : PwLe kGam1Theta WtDom Q.Gamma1_Theta G1_Theta_phi : PwLe (kGamThetaPhi 1) WtDom Q.G1_Theta_phi G2_Theta_phi : PwLe (kGamThetaPhi 2) WtDom Q.G2_Theta_phi G3_Theta_phi : PwLe (kGamThetaPhi 3) WtDom Q.G3_Theta_phi kap_Theta_phi : PwLe kKapXi WtDom Q.kap_Theta_phi kap2_Theta_phi : PwLe kKap2Xi WtDom Q.kap2_Theta_phi Fa_1_base : PwLe (kFa 1) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_1_base Fa_1_ramp : PwLe (kFa 1) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_1_ramp Fa_2_base : PwLe (kFa 2) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_2_base Fa_2_ramp : PwLe (kFa 2) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_2_ramp Fa_3_base : PwLe (kFa 3) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_3_base Fa_3_ramp : PwLe (kFa 3) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_3_ramp Fa_4_base : PwLe (kFa 4) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_4_base Fa_4_ramp : PwLe (kFa 4) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_4_ramp Fa_5_base : PwLe (kFa 5) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_5_base Fa_5_ramp : PwLe (kFa 5) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_5_ramp Fa_6_base : PwLe (kFa 6) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_6_base Fa_6_ramp : PwLe (kFa 6) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_6_ramp Fa_7_base : PwLe (kFa 7) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_7_base Fa_7_ramp : PwLe (kFa 7) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_7_ramp Fa_8_base : PwLe (kFa 8) (Icc (-(3 / 20)) (3 / 20)) Q.Fa_8_base Fa_8_ramp : PwLe (kFa 8) (Icc (-(11 / 100)) (11 / 100)) Q.Fa_8_ramp Fb_0_base : PwLe (kFb 0) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_0_base Fb_0_ramp : PwLe (kFb 0) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_0_ramp Fb_1_base : PwLe (kFb 1) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_1_base Fb_1_ramp : PwLe (kFb 1) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_1_ramp Fb_2_base : PwLe (kFb 2) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_2_base Fb_2_ramp : PwLe (kFb 2) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_2_ramp Fb_3_base : PwLe (kFb 3) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_3_base Fb_3_ramp : PwLe (kFb 3) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_3_ramp Fb_4_base : PwLe (kFb 4) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_4_base Fb_4_ramp : PwLe (kFb 4) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_4_ramp Fb_5_base : PwLe (kFb 5) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_5_base Fb_5_ramp : PwLe (kFb 5) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_5_ramp Fb_6_base : PwLe (kFb 6) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_6_base Fb_6_ramp : PwLe (kFb 6) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_6_ramp Fb_7_base : PwLe (kFb 7) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_7_base Fb_7_ramp : PwLe (kFb 7) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_7_ramp Fb_8_base : PwLe (kFb 8) (Icc (-(3 / 20)) (3 / 20)) Q.Fb_8_base Fb_8_ramp : PwLe (kFb 8) (Icc (-(11 / 100)) (11 / 100)) Q.Fb_8_ramp L_max : PwLe kLmax InnerDomU Q.L_max C_eta : PwLe kCeta InnerDom Q.C_eta Kraw_00 : PwLe (kK comps_Kraw_00 lit_Ynext_0) InnerDom Q.Kraw_00 Kraw_01 : PwLe (kK comps_Kraw_01 0) InnerDom Q.Kraw_01 Kraw_10 : PwLe (kK comps_Kraw_10 0) InnerDom Q.Kraw_10 Kraw_11 : PwLe (kK comps_Kraw_11 lit_Ynext_1) InnerDom Q.Kraw_11 Kraw_12 : PwLe (kK comps_Kraw_12 0) InnerDom Q.Kraw_12 Kz_1_012 : PwLe (kK comps_Kz_1_012 0) InnerDom Q.Kz_1_012 Kz_1_112 : PwLe (kK comps_Kz_1_112 0) InnerDom Q.Kz_1_112 Kz_1_113 : PwLe (kK comps_Kz_1_113 0) InnerDom Q.Kz_1_113 Kz_1_122 : PwLe (kK comps_Kz_1_122 0) InnerDom Q.Kz_1_122 Kraw_20 : PwLe (kK comps_Kraw_20 0) InnerDom Q.Kraw_20 Kraw_21 : PwLe (kK comps_Kraw_21 0) InnerDom Q.Kraw_21 Kraw_22 : PwLe (kK comps_Kraw_22 lit_Ynext_2) InnerDom Q.Kraw_22 Kraw_23 : PwLe (kK comps_Kraw_23 0) InnerDom Q.Kraw_23 Kz_2_022 : PwLe (kK comps_Kz_2_022 0) InnerDom Q.Kz_2_022 Kz_2_023 : PwLe (kK comps_Kz_2_023 0) InnerDom Q.Kz_2_023 Kz_2_122 : PwLe (kK comps_Kz_2_122 0) InnerDom Q.Kz_2_122 Kz_2_123 : PwLe (kK comps_Kz_2_123 0) InnerDom Q.Kz_2_123 Kz_2_133 : PwLe (kK comps_Kz_2_133 0) InnerDom Q.Kz_2_133 Kz_2_222 : PwLe (kK comps_Kz_2_222 0) InnerDom Q.Kz_2_222 Kz_2_223 : PwLe (kK comps_Kz_2_223 0) InnerDom Q.Kz_2_223 CA_D : PwLe (c2Fun 56) (Icc 28 350) Q.CA_D qD : T_qD ≤ Q.qD Delta_in_0 : T_Delta_in 0 ≤ Q.Delta_in_0 Delta_in_1 : T_Delta_in 1 ≤ Q.Delta_in_1 Delta_in_2 : T_Delta_in 2 ≤ Q.Delta_in_2 int_W_integrable : Integrable (fun σ : ℝ => WU σ * Real.exp (-(2 * σ))) int_W_em2s : T_int_W_em2s ≤ Q.int_W_em2s cprime_0 : PwLe (kCprime 0) (Ioc 0 (1 / 10)) Q.cprime_0 cprime_1 : PwLe (kCprime 1) (Ioc 0 (1 / 10)) Q.cprime_1 cprime_2 : PwLe (kCprime 2) (Ioc 0 (1 / 10)) Q.cprime_2"
+],
+"LemmaU/Profile.lean:Escale": [
+"def Escale (B : BSData) (t : ℝ) : ℝ := Real.exp (-(pExp * (Real.log (B.lam t) - Real.log B.lam1)))"
+],
+"LemmaU/Profile.lean:MdU": [
+"def MdU : ℝ := SA.betabar + SA.DL * alpha1 + pExp * SA.abar * alpha1"
+],
+"LemmaU/Profile.lean:cdU": [
+"def cdU : ℝ := cU * MdU / (pExp * (1 / 4 - SA.abar))"
+],
+"LemmaU/Profile.lean:deltaU": [
+"def deltaU (B : BSData) (τ y : ℝ) : ℝ := U1At (B.alpha B.τ₁) B.lam1 (B.lam τ) y - Uprof (B.alpha τ) y"
+],
+"LemmaU/QHDefs.lean:DUg": [
+"def DUg (g s : ℝ) : ℝ := 1 + g * Real.exp (-(4 * s))"
+],
+"LemmaU/QHDefs.lean:DopSub": [
+"def DopSub (c : ℝ) (F : ℝ → ℝ) : ℝ → ℝ := fun U => pExp * U * deriv F U - c * F U"
+],
+"LemmaU/QHDefs.lean:InnerDom": [
+"def InnerDom : Set (ℝ × ℝ × ℝ) := {p | p.1 ∈ Icc (Real.log 28) (Real.log 56) ∧ 0 ≤ p.2.1 ∧ p.2.2 ∈ Icc 300000 640000}"
+],
+"LemmaU/QHDefs.lean:InnerDomU": [
+"def InnerDomU : Set (ℝ × ℝ) := {p | p.1 ∈ Icc (Real.log 28) (Real.log 56) ∧ 0 ≤ p.2}"
+],
+"LemmaU/QHDefs.lean:LIn": [
+"def LIn (w g s : ℝ) : ℝ := deriv (XiIn w g) s / XiIn w g s"
+],
+"LemmaU/QHDefs.lean:PhiF": [
+"def PhiF (U : ℝ) : ℝ := LemmaO.coefA U * (pExp ^ 2 - pExp) * U + LemmaO.coefB U * pExp ^ 2 * U ^ 2"
+],
+"LemmaU/QHDefs.lean:PwLe": [
+"def PwLe {α : Type*} (k : α → ℝ) (D : Set α) (c : ℝ) : Prop := ∀ p ∈ D, k p ≤ c"
+],
+"LemmaU/QHDefs.lean:RPIn": [
+"def RPIn (k : ℕ) (w g s : ℝ) : ℝ := iteratedDeriv k (ThPhiIn w g) s / ThPhiIn w g s"
+],
+"LemmaU/QHDefs.lean:RatioDom": [
+"def RatioDom : Set (ℝ × ℝ × ℝ) := {p | 0 ≤ p.1 ∧ p.2.1 ∈ Icc (Real.log 28) (Real.log 56) ∧ p.2.2 ∈ Icc (Real.log 28) (Real.log 56)}"
+],
+"LemmaU/QHDefs.lean:T_CA_D": [
+"def T_CA_D : ℝ := supOn (c2Fun 56) (Icc 28 350)"
+],
+"LemmaU/QHDefs.lean:T_C_eta": [
+"def T_C_eta : ℝ := supOn kCeta InnerDom"
+],
+"LemmaU/QHDefs.lean:T_D28phi28": [
+"def T_D28phi28 : ℝ := DU (Real.log 28) * phiU (Real.log 28)"
+],
+"LemmaU/QHDefs.lean:T_Delta_in": [
+"def T_Delta_in (j : ℕ) : ℝ := pExp ^ (2 * j) * cdU ^ 2 * ∫ s in Real.log 28..Real.log 350, WU (s - Real.log 56) * DU s * phiU s * Real.exp (2 * pExp * s)"
+],
+"LemmaU/QHDefs.lean:T_Fa": [
+"def T_Fa (k : ℕ) (M : ℝ) : ℝ := supOn (kFa k) (Icc (-M) M)"
+],
+"LemmaU/QHDefs.lean:T_Fb": [
+"def T_Fb (k : ℕ) (M : ℝ) : ℝ := supOn (kFb k) (Icc (-M) M)"
+],
+"LemmaU/QHDefs.lean:T_G1_Theta_phi": [
+"def T_G1_Theta_phi : ℝ := supOn (kGamThetaPhi 1) WtDom"
+],
+"LemmaU/QHDefs.lean:T_G2_Theta_phi": [
+"def T_G2_Theta_phi : ℝ := supOn (kGamThetaPhi 2) WtDom"
+],
+"LemmaU/QHDefs.lean:T_G3_Theta_phi": [
+"def T_G3_Theta_phi : ℝ := supOn (kGamThetaPhi 3) WtDom"
+],
+"LemmaU/QHDefs.lean:T_Gamma1_Theta": [
+"def T_Gamma1_Theta : ℝ := supOn kGam1Theta WtDom"
+],
+"LemmaU/QHDefs.lean:T_K": [
+"def T_K (cs : UComps) (Y : ℝ) : ℝ := supOn (kK cs Y) InnerDom"
+],
+"LemmaU/QHDefs.lean:T_L_max": [
+"def T_L_max : ℝ := supOn kLmax InnerDomU"
+],
+"LemmaU/QHDefs.lean:T_R_ratio": [
+"def T_R_ratio : ℝ := supOn kRatio RatioDom"
+],
+"LemmaU/QHDefs.lean:T_U1at": [
+"def T_U1at (y : ℝ) : ℝ := cU * alpha1 * y ^ pExp"
+],
+"LemmaU/QHDefs.lean:T_cprime": [
+"def T_cprime (j : ℕ) : ℝ := supOn (kCprime j) (Ioc 0 (1 / 10))"
+],
+"LemmaU/QHDefs.lean:T_deltaU": [
+"def T_deltaU (j : ℕ) : ℝ := (pExp ^ j * cdU * (56 : ℝ) ^ pExp) ^ 2 * Real.log 2"
+],
+"LemmaU/QHDefs.lean:T_ell1_lo": [
+"def T_ell1_lo : ℝ := ell1"
+],
+"LemmaU/QHDefs.lean:T_exp_0p6": [
+"def T_exp_0p6 : ℝ := Real.exp (3 / 5)"
+],
+"LemmaU/QHDefs.lean:T_int_W_em2s": [
+"def T_int_W_em2s : ℝ := ∫ σ, WU σ * Real.exp (-(2 * σ))"
+],
+"LemmaU/QHDefs.lean:T_kap2_Theta_phi": [
+"def T_kap2_Theta_phi : ℝ := supOn kKap2Xi WtDom"
+],
+"LemmaU/QHDefs.lean:T_kap_Theta_phi": [
+"def T_kap_Theta_phi : ℝ := supOn kKapXi WtDom"
+],
+"LemmaU/QHDefs.lean:T_pU1_3795": [
+"def T_pU1_3795 : ℝ := pExp * cU * alpha1 * (379.5 : ℝ) ^ pExp"
+],
+"LemmaU/QHDefs.lean:T_phi28": [
+"def T_phi28 : ℝ := phiU (Real.log 28)"
+],
+"LemmaU/QHDefs.lean:T_qD": [
+"def T_qD : ℝ := DU (Real.log 350) * phiU (Real.log 350) * (∑' i : ℕ, qDSeries i) / wminU"
+],
+"LemmaU/QHDefs.lean:ThPhiIn": [
+"def ThPhiIn (w g s : ℝ) : ℝ := WU (s - Real.log 56 - w) * DUg g s * phiU s"
+],
+"LemmaU/QHDefs.lean:ThetaPhiW": [
+"def ThetaPhiW (sρ s : ℝ) : ℝ := ThetaW sρ s * phiU s"
+],
+"LemmaU/QHDefs.lean:ThetaW": [
+"def ThetaW (sρ s : ℝ) : ℝ := WU (s - sρ) * DU s"
+],
+"LemmaU/QHDefs.lean:WtDom": [
+"def WtDom : Set (ℝ × ℝ) := {p | Real.log 28 ≤ p.1 ∧ Real.log 56 ≤ p.2}"
+],
+"LemmaU/QHDefs.lean:XiIn": [
+"def XiIn (w g s : ℝ) : ℝ := Real.exp (-(4 * s)) * ThPhiIn w g s"
+],
+"LemmaU/QHDefs.lean:XiW": [
+"def XiW (sρ s : ℝ) : ℝ := Real.exp (-(4 * s)) * ThetaPhiW sρ s"
+],
+"LemmaU/QHDefs.lean:cetaIn": [
+"def cetaIn (w g s : ℝ) : ℝ := LIn w g s * etaP s * deriv etaP s + deriv etaP s ^ 2 + etaP s * iteratedDeriv 2 etaP s"
+],
+"LemmaU/QHDefs.lean:cpF": [
+"def cpF (j : ℕ) : ℝ → ℝ := (DopSub 4)^[j] (DopSub 2 (DopSub 3 PhiF))"
+],
+"LemmaU/QHDefs.lean:etaP": [
+"def etaP (s : ℝ) : ℝ := uS ((s - Real.log 28) / Real.log 2)"
+],
+"LemmaU/QHDefs.lean:etaSqP": [
+"def etaSqP (s : ℝ) : ℝ := etaP s ^ 2"
+],
+"LemmaU/QHDefs.lean:kCeta": [
+"def kCeta (p : ℝ × ℝ × ℝ) : ℝ := |cetaIn p.2.1 p.2.2 p.1|"
+],
+"LemmaU/QHDefs.lean:kCprime": [
+"def kCprime (j : ℕ) (U : ℝ) : ℝ := |cpF j U| / U"
+],
+"LemmaU/QHDefs.lean:kFa": [
+"def kFa (k : ℕ) (f : ℝ) : ℝ := |iteratedDeriv k LemmaO.coefA f|"
+],
+"LemmaU/QHDefs.lean:kFb": [
+"def kFb (k : ℕ) (f : ℝ) : ℝ := |iteratedDeriv k LemmaO.coefB f|"
+],
+"LemmaU/QHDefs.lean:kGam1Theta": [
+"def kGam1Theta (p : ℝ × ℝ) : ℝ := |deriv (ThetaW p.2) p.1 / ThetaW p.2 p.1|"
+],
+"LemmaU/QHDefs.lean:kGamThetaPhi": [
+"def kGamThetaPhi (m : ℕ) (p : ℝ × ℝ) : ℝ := |iteratedDeriv m (ThetaPhiW p.2) p.1 / ThetaPhiW p.2 p.1|"
+],
+"LemmaU/QHDefs.lean:kK": [
+"def kK (cs : UComps) (Y : ℝ) (p : ℝ × ℝ × ℝ) : ℝ := kerK cs Y p.2.1 p.2.2 p.1"
+],
+"LemmaU/QHDefs.lean:kKap2Xi": [
+"def kKap2Xi (p : ℝ × ℝ) : ℝ := max 0 (iteratedDeriv 2 (XiW p.2) p.1 / XiW p.2 p.1)"
+],
+"LemmaU/QHDefs.lean:kKapXi": [
+"def kKapXi (p : ℝ × ℝ) : ℝ := |deriv (XiW p.2) p.1 / XiW p.2 p.1|"
+],
+"LemmaU/QHDefs.lean:kLmax": [
+"def kLmax (p : ℝ × ℝ) : ℝ := |LIn p.2 gU p.1|"
+],
+"LemmaU/QHDefs.lean:kRatio": [
+"def kRatio (p : ℝ × ℝ × ℝ) : ℝ := XiIn p.1 gU p.2.1 / XiIn p.1 gU p.2.2"
+],
+"LemmaU/QHDefs.lean:kerK": [
+"def kerK (cs : UComps) (Y : ℝ) (w g s : ℝ) : ℝ := (cs.map fun mc => mc.2 * |remIn mc.1 w g s|).sum + Y * |rhoIn w g s|"
+],
+"LemmaU/QHDefs.lean:qDSeries": [
+"def qDSeries (i : ℕ) : ℝ := WU (Real.log (350 / 56) + i * ell1)"
+],
+"LemmaU/QHDefs.lean:remIn": [
+"def remIn (m : ℕ) (w g s : ℝ) : ℝ := ∑ l ∈ Finset.Icc 1 m, (m.choose l : ℝ) * iteratedDeriv l etaSqP s * RPIn (m - l) w g s"
+],
+"LemmaU/QHDefs.lean:rhoIn": [
+"def rhoIn (w g s : ℝ) : ℝ := (iteratedDeriv 2 etaSqP s + 2 * LIn w g s * deriv etaSqP s) / 2"
+],
+"LemmaU/QHDefs.lean:supOn": [
+"def supOn {α : Type*} (k : α → ℝ) (D : Set α) : ℝ := sSup (k '' D)"
+],
+"LemmaU/QHOuter.lean:EO_Delta_0": [
+"def EO_Delta_0 : PE := o2262"
+],
+"LemmaU/QHOuter.lean:EO_Delta_1": [
+"def EO_Delta_1 : PE := o2275"
+],
+"LemmaU/QHOuter.lean:EO_Delta_2": [
+"def EO_Delta_2 : PE := o2296"
+],
+"LemmaU/QHOuter.lean:EO_W33_out_2": [
+"def EO_W33_out_2 : PE := o2198"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_00_m1": [
+"def EO_coef_Ko_00_m1 : PE := o2008"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_00_m2": [
+"def EO_coef_Ko_00_m2 : PE := o2012"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_00_m3": [
+"def EO_coef_Ko_00_m3 : PE := (.v 0)"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_01_m1": [
+"def EO_coef_Ko_01_m1 : PE := o2018"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_01_m2": [
+"def EO_coef_Ko_01_m2 : PE := o2020"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_01_m3": [
+"def EO_coef_Ko_01_m3 : PE := (.v 0)"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_10_m1": [
+"def EO_coef_Ko_10_m1 : PE := o2024"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_11_m1": [
+"def EO_coef_Ko_11_m1 : PE := o2039"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_11_m2": [
+"def EO_coef_Ko_11_m2 : PE := o2041"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_11_m3": [
+"def EO_coef_Ko_11_m3 : PE := (.v 0)"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_12_m1": [
+"def EO_coef_Ko_12_m1 : PE := o2048"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_12_m2": [
+"def EO_coef_Ko_12_m2 : PE := o2049"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_12_m3": [
+"def EO_coef_Ko_12_m3 : PE := (.v 0)"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_20_m1": [
+"def EO_coef_Ko_20_m1 : PE := o2024"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_20_m2": [
+"def EO_coef_Ko_20_m2 : PE := o2024"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_21_m1": [
+"def EO_coef_Ko_21_m1 : PE := o2057"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_21_m2": [
+"def EO_coef_Ko_21_m2 : PE := o2066"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_22_m1": [
+"def EO_coef_Ko_22_m1 : PE := o2080"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_22_m2": [
+"def EO_coef_Ko_22_m2 : PE := o2103"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_22_m3": [
+"def EO_coef_Ko_22_m3 : PE := (.v 0)"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_23_m1": [
+"def EO_coef_Ko_23_m1 : PE := o2107"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_23_m2": [
+"def EO_coef_Ko_23_m2 : PE := o2108"
+],
+"LemmaU/QHOuter.lean:EO_coef_Ko_23_m3": [
+"def EO_coef_Ko_23_m3 : PE := (.v 0)"
+],
+"LemmaU/QHOuter.lean:EO_coef_Kzo_1_012_m1": [
+"def EO_coef_Kzo_1_012_m1 : PE := o2109"
+],
+"LemmaU/QHOuter.lean:EO_coef_Kzo_1_112_m1": [
+"def EO_coef_Kzo_1_112_m1 : PE := o2112"
+],
+"LemmaU/QHOuter.lean:EO_coef_Kzo_1_113_m1": [
+"def EO_coef_Kzo_1_113_m1 : PE := o2113"
+],
+"LemmaU/QHOuter.lean:EO_coef_Kzo_1_122_m1": [
+"def EO_coef_Kzo_1_122_m1 : PE := o2113"
+],
+"LemmaU/QHOuter.lean:EO_coef_Kzo_2_022_m2": [
+"def EO_coef_Kzo_2_022_m2 : PE := o2109"
+],
+"LemmaU/QHOuter.lean:EO_coef_Kzo_2_023_m1": [
+"def EO_coef_Kzo_2_023_m1 : PE := o2109"
+],
+"LemmaU/QHOuter.lean:EO_coef_Kzo_2_122_m2": [
+"def EO_coef_Kzo_2_122_m2 : PE := o2114"
+],
+"LemmaU/QHOuter.lean:EO_coef_Kzo_2_123_m1": [
+"def EO_coef_Kzo_2_123_m1 : PE := o2112"
+],
+"LemmaU/QHOuter.lean:EO_coef_Kzo_2_123_m2": [
+"def EO_coef_Kzo_2_123_m2 : PE := o2113"
+],
+"LemmaU/QHOuter.lean:EO_coef_Kzo_2_133_m1": [
+"def EO_coef_Kzo_2_133_m1 : PE := o2113"
+],
+"LemmaU/QHOuter.lean:EO_coef_Kzo_2_222_m2": [
+"def EO_coef_Kzo_2_222_m2 : PE := o2118"
+],
+"LemmaU/QHOuter.lean:EO_coef_Kzo_2_223_m1": [
+"def EO_coef_Kzo_2_223_m1 : PE := o2117"
+],
+"LemmaU/QHOuter.lean:EO_footw_out_1": [
+"def EO_footw_out_1 : PE := o2141"
+],
+"LemmaU/QHOuter.lean:EO_footw_out_2": [
+"def EO_footw_out_2 : PE := o2216"
+],
+"LemmaU/QHOuter.lean:PE.inputNamesO": [
+"def PE.inputNamesO : List String := [\"Fa_0_base\", \"Fa_1_base\", \"Fa_2_base\", \"Fa_3_base\", \"Fa_4_base\", \"Fa_5_base\", \"Fa_6_base\", \"Fa_7_base\", \"Fa_8_base\", \"Fb_0_base\", \"Fb_1_base\", \"Fb_2_base\", \"Fb_3_base\", \"Fb_4_base\", \"Fb_5_base\", \"Fb_6_base\", \"Fb_7_base\", \"Fb_8_base\", \"G1_Theta_phi\", \"G2_Theta_phi\", \"G3_Theta_phi\", \"kap_Theta_phi\", \"chip\", \"Ko_00\", \"Ko_01\", \"Ko_10\", \"Ko_11\", \"Ko_12\", \"Kzo_1_012\", \"Kzo_1_112\", \"Kzo_1_113\", \"Kzo_1_122\", \"Ko_20\", \"Ko_21\", \"Ko_22\", \"Ko_23\", \"Kzo_2_022\", \"Kzo_2_023\", \"Kzo_2_122\", \"Kzo_2_123\", \"Kzo_2_133\", \"Kzo_2_222\", \"Kzo_2_223\", \"CXI\", \"N2_0\", \"N2_1\", \"N2_2\", \"N2_3\", \"bz\", \"Z1R\", \"phi253\", \"sqN2\", \"sqN3\", \"sob\"]"
+],
+"LemmaU/QHOuter.lean:o101": [
+"def o101 : PE := .mul (.c 2 1) (.v 10)"
+],
+"LemmaU/QHOuter.lean:o102": [
+"def o102 : PE := .mul o101 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o103": [
+"def o103 : PE := .add (.v 1) o102"
+],
+"LemmaU/QHOuter.lean:o104": [
+"def o104 : PE := .mul (.c 236206161 2500000000) (.v 10)"
+],
+"LemmaU/QHOuter.lean:o105": [
+"def o105 : PE := .mul o104 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o106": [
+"def o106 : PE := .add o99 o105"
+],
+"LemmaU/QHOuter.lean:o108": [
+"def o108 : PE := .mul (.c 10890757465227 1250000000000000) (.v 10)"
+],
+"LemmaU/QHOuter.lean:o109": [
+"def o109 : PE := .add o106 o108"
+],
+"LemmaU/QHOuter.lean:o110": [
+"def o110 : PE := .add o103 o71"
+],
+"LemmaU/QHOuter.lean:o111": [
+"def o111 : PE := .add o110 o74"
+],
+"LemmaU/QHOuter.lean:o112": [
+"def o112 : PE := .mul (.v 11) (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o113": [
+"def o113 : PE := .mul o112 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o114": [
+"def o114 : PE := .mul o113 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o115": [
+"def o115 : PE := .add o109 o114"
+],
+"LemmaU/QHOuter.lean:o116": [
+"def o116 : PE := .mul (.c 46107 500000) (.v 11)"
+],
+"LemmaU/QHOuter.lean:o117": [
+"def o117 : PE := .mul o116 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o118": [
+"def o118 : PE := .mul o117 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o119": [
+"def o119 : PE := .add o115 o118"
+],
+"LemmaU/QHOuter.lean:o121": [
+"def o121 : PE := .mul (.c 148840352024769 62500000000000000) (.v 1)"
+],
+"LemmaU/QHOuter.lean:o123": [
+"def o123 : PE := .mul (.c 55793350494357921 1562500000000000000) (.v 10)"
+],
+"LemmaU/QHOuter.lean:o124": [
+"def o124 : PE := .add o121 o123"
+],
+"LemmaU/QHOuter.lean:o126": [
+"def o126 : PE := .mul (.c 29053357803 6250000000000) (.v 2)"
+],
+"LemmaU/QHOuter.lean:o127": [
+"def o127 : PE := .mul o126 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o128": [
+"def o128 : PE := .add o124 o127"
+],
+"LemmaU/QHOuter.lean:o130": [
+"def o130 : PE := .mul (.c 10890757465227 312500000000000) (.v 11)"
+],
+"LemmaU/QHOuter.lean:o131": [
+"def o131 : PE := .mul o130 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o132": [
+"def o132 : PE := .add o128 o131"
+],
+"LemmaU/QHOuter.lean:o134": [
+"def o134 : PE := .mul (.c 1339563168222921 6250000000000000000) (.v 2)"
+],
+"LemmaU/QHOuter.lean:o135": [
+"def o135 : PE := .add o132 o134"
+],
+"LemmaU/QHOuter.lean:o136": [
+"def o136 : PE := .mul (.c 5671161 2500000000) (.v 3)"
+],
+"LemmaU/QHOuter.lean:o137": [
+"def o137 : PE := .mul o136 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o138": [
+"def o138 : PE := .mul o137 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o139": [
+"def o139 : PE := .add o135 o138"
+],
+"LemmaU/QHOuter.lean:o141": [
+"def o141 : PE := .mul (.c 502140154449221289 625000000000000000000) (.v 11)"
+],
+"LemmaU/QHOuter.lean:o142": [
+"def o142 : PE := .add o139 o141"
+],
+"LemmaU/QHOuter.lean:o143": [
+"def o143 : PE := .add o82 o85"
+],
+"LemmaU/QHOuter.lean:o144": [
+"def o144 : PE := .mul (.c 2125855449 250000000000) (.v 12)"
+],
+"LemmaU/QHOuter.lean:o145": [
+"def o145 : PE := .mul o144 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o146": [
+"def o146 : PE := .mul o145 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o147": [
+"def o147 : PE := .add o142 o146"
+],
+"LemmaU/QHOuter.lean:o155": [
+"def o155 : PE := .mul (.c 3 1) (.v 2)"
+],
+"LemmaU/QHOuter.lean:o156": [
+"def o156 : PE := .mul o155 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o168": [
+"def o168 : PE := .mul (.c 3 1) (.v 10)"
+],
+"LemmaU/QHOuter.lean:o2002": [
+"def o2002 : PE := .mul (.c 3 1) o67"
+],
+"LemmaU/QHOuter.lean:o2004": [
+"def o2004 : PE := .mul (.c 14 1) (.v 0)"
+],
+"LemmaU/QHOuter.lean:o2005": [
+"def o2005 : PE := .add o2002 o2004"
+],
+"LemmaU/QHOuter.lean:o2006": [
+"def o2006 : PE := .mul (.c 3 1) o61"
+],
+"LemmaU/QHOuter.lean:o2007": [
+"def o2007 : PE := .add o2005 o2006"
+],
+"LemmaU/QHOuter.lean:o2008": [
+"def o2008 : PE := .add o2007 o66"
+],
+"LemmaU/QHOuter.lean:o2010": [
+"def o2010 : PE := .mul (.c 7 1) (.v 0)"
+],
+"LemmaU/QHOuter.lean:o2011": [
+"def o2011 : PE := .add o67 o2010"
+],
+"LemmaU/QHOuter.lean:o2012": [
+"def o2012 : PE := .add o2011 o61"
+],
+"LemmaU/QHOuter.lean:o2013": [
+"def o2013 : PE := .mul (.c 2 1) o67"
+],
+"LemmaU/QHOuter.lean:o2014": [
+"def o2014 : PE := .add o2008 o2013"
+],
+"LemmaU/QHOuter.lean:o2016": [
+"def o2016 : PE := .mul (.c 17 1) (.v 0)"
+],
+"LemmaU/QHOuter.lean:o2017": [
+"def o2017 : PE := .add o2014 o2016"
+],
+"LemmaU/QHOuter.lean:o2018": [
+"def o2018 : PE := .add o2017 o2006"
+],
+"LemmaU/QHOuter.lean:o2019": [
+"def o2019 : PE := .mul (.c 4 1) (.v 0)"
+],
+"LemmaU/QHOuter.lean:o2020": [
+"def o2020 : PE := .add o2012 o2019"
+],
+"LemmaU/QHOuter.lean:o2021": [
+"def o2021 : PE := .mul (.c 5 1) o87"
+],
+"LemmaU/QHOuter.lean:o2022": [
+"def o2022 : PE := .add o147 o2021"
+],
+"LemmaU/QHOuter.lean:o2023": [
+"def o2023 : PE := .mul (.c 6 1) o66"
+],
+"LemmaU/QHOuter.lean:o2024": [
+"def o2024 : PE := .add o2022 o2023"
+],
+"LemmaU/QHOuter.lean:o2025": [
+"def o2025 : PE := .mul (.c 10 1) o76"
+],
+"LemmaU/QHOuter.lean:o2026": [
+"def o2026 : PE := .add o2024 o2025"
+],
+"LemmaU/QHOuter.lean:o2027": [
+"def o2027 : PE := .mul (.c 4 1) o87"
+],
+"LemmaU/QHOuter.lean:o2028": [
+"def o2028 : PE := .add o2026 o2027"
+],
+"LemmaU/QHOuter.lean:o2029": [
+"def o2029 : PE := .mul (.c 2 1) o119"
+],
+"LemmaU/QHOuter.lean:o2030": [
+"def o2030 : PE := .add o2028 o2029"
+],
+"LemmaU/QHOuter.lean:o2031": [
+"def o2031 : PE := .mul (.c 12 1) o61"
+],
+"LemmaU/QHOuter.lean:o2032": [
+"def o2032 : PE := .add o2030 o2031"
+],
+"LemmaU/QHOuter.lean:o2033": [
+"def o2033 : PE := .mul (.c 10 1) o66"
+],
+"LemmaU/QHOuter.lean:o2034": [
+"def o2034 : PE := .add o2032 o2033"
+],
+"LemmaU/QHOuter.lean:o2035": [
+"def o2035 : PE := .add o2034 o76"
+],
+"LemmaU/QHOuter.lean:o2036": [
+"def o2036 : PE := .mul (.c 2 1) (.v 0)"
+],
+"LemmaU/QHOuter.lean:o2037": [
+"def o2037 : PE := .add o2035 o2036"
+],
+"LemmaU/QHOuter.lean:o2038": [
+"def o2038 : PE := .add o2037 o61"
+],
+"LemmaU/QHOuter.lean:o2039": [
+"def o2039 : PE := .add o2038 o66"
+],
+"LemmaU/QHOuter.lean:o2040": [
+"def o2040 : PE := .mul (.c 3 1) (.v 0)"
+],
+"LemmaU/QHOuter.lean:o2041": [
+"def o2041 : PE := .add o2040 o61"
+],
+"LemmaU/QHOuter.lean:o2042": [
+"def o2042 : PE := .add o76 o2036"
+],
+"LemmaU/QHOuter.lean:o2043": [
+"def o2043 : PE := .add o2042 o61"
+],
+"LemmaU/QHOuter.lean:o2044": [
+"def o2044 : PE := .add o2043 o66"
+],
+"LemmaU/QHOuter.lean:o2045": [
+"def o2045 : PE := .add o2044 o67"
+],
+"LemmaU/QHOuter.lean:o2046": [
+"def o2046 : PE := .mul (.c 5 1) (.v 0)"
+],
+"LemmaU/QHOuter.lean:o2047": [
+"def o2047 : PE := .add o2045 o2046"
+],
+"LemmaU/QHOuter.lean:o2048": [
+"def o2048 : PE := .add o2047 o2006"
+],
+"LemmaU/QHOuter.lean:o2049": [
+"def o2049 : PE := .add o2041 o2019"
+],
+"LemmaU/QHOuter.lean:o2050": [
+"def o2050 : PE := .mul (.c 5 1) o76"
+],
+"LemmaU/QHOuter.lean:o2051": [
+"def o2051 : PE := .mul (.c 2 1) o87"
+],
+"LemmaU/QHOuter.lean:o2052": [
+"def o2052 : PE := .add o2050 o2051"
+],
+"LemmaU/QHOuter.lean:o2053": [
+"def o2053 : PE := .add o2052 o119"
+],
+"LemmaU/QHOuter.lean:o2054": [
+"def o2054 : PE := .mul (.c 6 1) o61"
+],
+"LemmaU/QHOuter.lean:o2055": [
+"def o2055 : PE := .add o2053 o2054"
+],
+"LemmaU/QHOuter.lean:o2056": [
+"def o2056 : PE := .mul (.c 5 1) o66"
+],
+"LemmaU/QHOuter.lean:o2057": [
+"def o2057 : PE := .add o2055 o2056"
+],
+"LemmaU/QHOuter.lean:o2058": [
+"def o2058 : PE := .add o2024 o2050"
+],
+"LemmaU/QHOuter.lean:o2059": [
+"def o2059 : PE := .add o2058 o2051"
+],
+"LemmaU/QHOuter.lean:o2060": [
+"def o2060 : PE := .add o2059 o119"
+],
+"LemmaU/QHOuter.lean:o2061": [
+"def o2061 : PE := .add o2060 o2054"
+],
+"LemmaU/QHOuter.lean:o2062": [
+"def o2062 : PE := .add o2061 o2056"
+],
+"LemmaU/QHOuter.lean:o2063": [
+"def o2063 : PE := .add o119 o2050"
+],
+"LemmaU/QHOuter.lean:o2064": [
+"def o2064 : PE := .add o2063 o2051"
+],
+"LemmaU/QHOuter.lean:o2065": [
+"def o2065 : PE := .add o2064 o2054"
+],
+"LemmaU/QHOuter.lean:o2066": [
+"def o2066 : PE := .add o2065 o2056"
+],
+"LemmaU/QHOuter.lean:o2067": [
+"def o2067 : PE := .add o2024 o119"
+],
+"LemmaU/QHOuter.lean:o2068": [
+"def o2068 : PE := .add o2067 o2050"
+],
+"LemmaU/QHOuter.lean:o2069": [
+"def o2069 : PE := .add o2068 o2051"
+],
+"LemmaU/QHOuter.lean:o2070": [
+"def o2070 : PE := .add o2069 o2054"
+],
+"LemmaU/QHOuter.lean:o2071": [
+"def o2071 : PE := .add o2070 o2056"
+],
+"LemmaU/QHOuter.lean:o2072": [
+"def o2072 : PE := .mul (.c 2 1) o76"
+],
+"LemmaU/QHOuter.lean:o2073": [
+"def o2073 : PE := .add o92 o2072"
+],
+"LemmaU/QHOuter.lean:o2074": [
+"def o2074 : PE := .mul (.c 5 1) o67"
+],
+"LemmaU/QHOuter.lean:o2075": [
+"def o2075 : PE := .add o2073 o2074"
+],
+"LemmaU/QHOuter.lean:o2076": [
+"def o2076 : PE := .mul (.c 6 1) (.v 0)"
+],
+"LemmaU/QHOuter.lean:o2077": [
+"def o2077 : PE := .add o2075 o2076"
+],
+"LemmaU/QHOuter.lean:o2078": [
+"def o2078 : PE := .mul (.c 5 1) o61"
+],
+"LemmaU/QHOuter.lean:o2079": [
+"def o2079 : PE := .add o2077 o2078"
+],
+"LemmaU/QHOuter.lean:o2080": [
+"def o2080 : PE := .add o2079 o66"
+],
+"LemmaU/QHOuter.lean:o2081": [
+"def o2081 : PE := .add o2071 o67"
+],
+"LemmaU/QHOuter.lean:o2082": [
+"def o2082 : PE := .add o2081 (.v 0)"
+],
+"LemmaU/QHOuter.lean:o2083": [
+"def o2083 : PE := .add o2082 o61"
+],
+"LemmaU/QHOuter.lean:o2084": [
+"def o2084 : PE := .add o2062 o92"
+],
+"LemmaU/QHOuter.lean:o2085": [
+"def o2085 : PE := .add o2084 o2072"
+],
+"LemmaU/QHOuter.lean:o2086": [
+"def o2086 : PE := .add o2085 o2074"
+],
+"LemmaU/QHOuter.lean:o2087": [
+"def o2087 : PE := .add o2086 o2076"
+],
+"LemmaU/QHOuter.lean:o2088": [
+"def o2088 : PE := .add o2087 o2078"
+],
+"LemmaU/QHOuter.lean:o2089": [
+"def o2089 : PE := .add o2088 o66"
+],
+"LemmaU/QHOuter.lean:o2090": [
+"def o2090 : PE := .add o67 (.v 0)"
+],
+"LemmaU/QHOuter.lean:o2091": [
+"def o2091 : PE := .add o2090 o61"
+],
+"LemmaU/QHOuter.lean:o2092": [
+"def o2092 : PE := .mul (.c 4 1) o76"
+],
+"LemmaU/QHOuter.lean:o2093": [
+"def o2093 : PE := .add o2083 o2092"
+],
+"LemmaU/QHOuter.lean:o2094": [
+"def o2094 : PE := .mul (.c 10 1) o67"
+],
+"LemmaU/QHOuter.lean:o2095": [
+"def o2095 : PE := .add o2093 o2094"
+],
+"LemmaU/QHOuter.lean:o2096": [
+"def o2096 : PE := .mul (.c 2 1) o92"
+],
+"LemmaU/QHOuter.lean:o2097": [
+"def o2097 : PE := .add o2095 o2096"
+],
+"LemmaU/QHOuter.lean:o2098": [
+"def o2098 : PE := .mul (.c 12 1) (.v 0)"
+],
+"LemmaU/QHOuter.lean:o2099": [
+"def o2099 : PE := .add o2097 o2098"
+],
+"LemmaU/QHOuter.lean:o2100": [
+"def o2100 : PE := .mul (.c 10 1) o61"
+],
+"LemmaU/QHOuter.lean:o2101": [
+"def o2101 : PE := .add o2099 o2100"
+],
+"LemmaU/QHOuter.lean:o2102": [
+"def o2102 : PE := .mul (.c 2 1) o66"
+],
+"LemmaU/QHOuter.lean:o2103": [
+"def o2103 : PE := .add o2101 o2102"
+],
+"LemmaU/QHOuter.lean:o2104": [
+"def o2104 : PE := .mul (.c 4 1) o67"
+],
+"LemmaU/QHOuter.lean:o2105": [
+"def o2105 : PE := .add o2089 o2104"
+],
+"LemmaU/QHOuter.lean:o2106": [
+"def o2106 : PE := .add o2105 o2010"
+],
+"LemmaU/QHOuter.lean:o2107": [
+"def o2107 : PE := .add o2106 o2006"
+],
+"LemmaU/QHOuter.lean:o2108": [
+"def o2108 : PE := .add o2091 o2019"
+],
+"LemmaU/QHOuter.lean:o2109": [
+"def o2109 : PE := .mul (.c 2 1) o143"
+],
+"LemmaU/QHOuter.lean:o2110": [
+"def o2110 : PE := .mul (.c 10 1) (.v 9)"
+],
+"LemmaU/QHOuter.lean:o2111": [
+"def o2111 : PE := .mul (.c 2 1) o111"
+],
+"LemmaU/QHOuter.lean:o2112": [
+"def o2112 : PE := .add o2110 o2111"
+],
+"LemmaU/QHOuter.lean:o2113": [
+"def o2113 : PE := .mul (.c 2 1) (.v 9)"
+],
+"LemmaU/QHOuter.lean:o2114": [
+"def o2114 : PE := .add o2111 o2110"
+],
+"LemmaU/QHOuter.lean:o2115": [
+"def o2115 : PE := .mul (.c 2 1) (.v 1)"
+],
+"LemmaU/QHOuter.lean:o2116": [
+"def o2116 : PE := .mul (.c 4 1) (.v 9)"
+],
+"LemmaU/QHOuter.lean:o2117": [
+"def o2117 : PE := .add o2115 o2116"
+],
+"LemmaU/QHOuter.lean:o2118": [
+"def o2118 : PE := .add o2116 o2115"
+],
+"LemmaU/QHOuter.lean:o2123": [
+"def o2123 : PE := .mul (.c 2 1) (.v 18)"
+],
+"LemmaU/QHOuter.lean:o2137": [
+"def o2137 : PE := .mul (.c 3 1) (.v 9)"
+],
+"LemmaU/QHOuter.lean:o2138": [
+"def o2138 : PE := .add (.v 1) o2137"
+],
+"LemmaU/QHOuter.lean:o2140": [
+"def o2140 : PE := .mul (.c 520 1) o2138"
+],
+"LemmaU/QHOuter.lean:o2141": [
+"def o2141 : PE := .mul o2140 (.v 22)"
+],
+"LemmaU/QHOuter.lean:o2142": [
+"def o2142 : PE := .mul (.c 2 1) (.v 19)"
+],
+"LemmaU/QHOuter.lean:o2159": [
+"def o2159 : PE := .mul (.c 2 1) o168"
+],
+"LemmaU/QHOuter.lean:o2167": [
+"def o2167 : PE := .mul (.c 267 500) o2159"
+],
+"LemmaU/QHOuter.lean:o2176": [
+"def o2176 : PE := .mul o2123 (.v 1)"
+],
+"LemmaU/QHOuter.lean:o2177": [
+"def o2177 : PE := .mul (.c 18 1) (.v 1)"
+],
+"LemmaU/QHOuter.lean:o2178": [
+"def o2178 : PE := .add o2176 o2177"
+],
+"LemmaU/QHOuter.lean:o2179": [
+"def o2179 : PE := .mul (.c 4 1) (.v 18)"
+],
+"LemmaU/QHOuter.lean:o2180": [
+"def o2180 : PE := .mul o2179 (.v 9)"
+],
+"LemmaU/QHOuter.lean:o2181": [
+"def o2181 : PE := .add o2178 o2180"
+],
+"LemmaU/QHOuter.lean:o2183": [
+"def o2183 : PE := .mul (.c 36 1) (.v 9)"
+],
+"LemmaU/QHOuter.lean:o2184": [
+"def o2184 : PE := .add o2181 o2183"
+],
+"LemmaU/QHOuter.lean:o2185": [
+"def o2185 : PE := .mul (.c 2 1) o156"
+],
+"LemmaU/QHOuter.lean:o2186": [
+"def o2186 : PE := .add o2184 o2185"
+],
+"LemmaU/QHOuter.lean:o2187": [
+"def o2187 : PE := .mul (.c 6 1) o111"
+],
+"LemmaU/QHOuter.lean:o2188": [
+"def o2188 : PE := .add o2186 o2187"
+],
+"LemmaU/QHOuter.lean:o2189": [
+"def o2189 : PE := .mul (.c 6 1) (.v 9)"
+],
+"LemmaU/QHOuter.lean:o2190": [
+"def o2190 : PE := .add o2115 o2189"
+],
+"LemmaU/QHOuter.lean:o2191": [
+"def o2191 : PE := .mul (.c 4 1) (.v 19)"
+],
+"LemmaU/QHOuter.lean:o2192": [
+"def o2192 : PE := .mul o2191 (.v 9)"
+],
+"LemmaU/QHOuter.lean:o2193": [
+"def o2193 : PE := .mul o2142 (.v 1)"
+],
+"LemmaU/QHOuter.lean:o2194": [
+"def o2194 : PE := .add o2192 o2193"
+],
+"LemmaU/QHOuter.lean:o2195": [
+"def o2195 : PE := .mul (.c 4 1) (.v 1)"
+],
+"LemmaU/QHOuter.lean:o2196": [
+"def o2196 : PE := .mul (.c 5 1) (.v 9)"
+],
+"LemmaU/QHOuter.lean:o2197": [
+"def o2197 : PE := .add o2195 o2196"
+],
+"LemmaU/QHOuter.lean:o2198": [
+"def o2198 : PE := .add o2190 o2197"
+],
+"LemmaU/QHOuter.lean:o2199": [
+"def o2199 : PE := .mul (.c 13 25) o2198"
+],
+"LemmaU/QHOuter.lean:o2200": [
+"def o2200 : PE := .mul o2199 (.v 22)"
+],
+"LemmaU/QHOuter.lean:o2201": [
+"def o2201 : PE := .mul o2200 (.v 21)"
+],
+"LemmaU/QHOuter.lean:o2203": [
+"def o2203 : PE := .mul (.c 1000 1) o2201"
+],
+"LemmaU/QHOuter.lean:o2204": [
+"def o2204 : PE := .mul o2200 o2200"
+],
+"LemmaU/QHOuter.lean:o2206": [
+"def o2206 : PE := .mul (.c 167281 64000) o2204"
+],
+"LemmaU/QHOuter.lean:o2207": [
+"def o2207 : PE := .add o2203 o2206"
+],
+"LemmaU/QHOuter.lean:o2208": [
+"def o2208 : PE := .mul (.c 520 1) o2167"
+],
+"LemmaU/QHOuter.lean:o2209": [
+"def o2209 : PE := .mul o2208 (.v 22)"
+],
+"LemmaU/QHOuter.lean:o2210": [
+"def o2210 : PE := .add o2207 o2209"
+],
+"LemmaU/QHOuter.lean:o2211": [
+"def o2211 : PE := .mul (.c 520 1) o2188"
+],
+"LemmaU/QHOuter.lean:o2212": [
+"def o2212 : PE := .mul o2211 (.v 22)"
+],
+"LemmaU/QHOuter.lean:o2213": [
+"def o2213 : PE := .add o2210 o2212"
+],
+"LemmaU/QHOuter.lean:o2214": [
+"def o2214 : PE := .mul (.c 520 1) o2194"
+],
+"LemmaU/QHOuter.lean:o2215": [
+"def o2215 : PE := .mul o2214 (.v 22)"
+],
+"LemmaU/QHOuter.lean:o2216": [
+"def o2216 : PE := .add o2213 o2215"
+],
+"LemmaU/QHOuter.lean:o2217": [
+"def o2217 : PE := .mul (.v 28) (.v 48)"
+],
+"LemmaU/QHOuter.lean:o2219": [
+"def o2219 : PE := .mul (.c 1 2) o2217"
+],
+"LemmaU/QHOuter.lean:o2220": [
+"def o2220 : PE := .add (.v 26) o2219"
+],
+"LemmaU/QHOuter.lean:o2221": [
+"def o2221 : PE := .add (.v 27) o2219"
+],
+"LemmaU/QHOuter.lean:o2222": [
+"def o2222 : PE := .mul (.v 29) (.v 49)"
+],
+"LemmaU/QHOuter.lean:o2223": [
+"def o2223 : PE := .mul (.c 1 2) o2222"
+],
+"LemmaU/QHOuter.lean:o2224": [
+"def o2224 : PE := .add o2220 o2223"
+],
+"LemmaU/QHOuter.lean:o2225": [
+"def o2225 : PE := .add o2221 o2223"
+],
+"LemmaU/QHOuter.lean:o2226": [
+"def o2226 : PE := .mul (.v 30) (.v 49)"
+],
+"LemmaU/QHOuter.lean:o2227": [
+"def o2227 : PE := .mul (.c 1 2) o2226"
+],
+"LemmaU/QHOuter.lean:o2228": [
+"def o2228 : PE := .add o2224 o2227"
+],
+"LemmaU/QHOuter.lean:o2229": [
+"def o2229 : PE := .mul (.v 31) (.v 49)"
+],
+"LemmaU/QHOuter.lean:o2230": [
+"def o2230 : PE := .add o2225 o2229"
+],
+"LemmaU/QHOuter.lean:o2231": [
+"def o2231 : PE := .mul (.v 36) (.v 48)"
+],
+"LemmaU/QHOuter.lean:o2232": [
+"def o2232 : PE := .add (.v 34) o2231"
+],
+"LemmaU/QHOuter.lean:o2233": [
+"def o2233 : PE := .mul (.v 37) (.v 48)"
+],
+"LemmaU/QHOuter.lean:o2234": [
+"def o2234 : PE := .mul (.c 1 2) o2233"
+],
+"LemmaU/QHOuter.lean:o2235": [
+"def o2235 : PE := .add o2232 o2234"
+],
+"LemmaU/QHOuter.lean:o2236": [
+"def o2236 : PE := .add (.v 35) o2234"
+],
+"LemmaU/QHOuter.lean:o2237": [
+"def o2237 : PE := .mul (.v 38) (.v 49)"
+],
+"LemmaU/QHOuter.lean:o2238": [
+"def o2238 : PE := .add o2235 o2237"
+],
+"LemmaU/QHOuter.lean:o2239": [
+"def o2239 : PE := .mul (.v 39) (.v 49)"
+],
+"LemmaU/QHOuter.lean:o2240": [
+"def o2240 : PE := .mul (.c 1 2) o2239"
+],
+"LemmaU/QHOuter.lean:o2241": [
+"def o2241 : PE := .add o2238 o2240"
+],
+"LemmaU/QHOuter.lean:o2242": [
+"def o2242 : PE := .add o2236 o2240"
+],
+"LemmaU/QHOuter.lean:o2243": [
+"def o2243 : PE := .mul (.v 40) (.v 49)"
+],
+"LemmaU/QHOuter.lean:o2244": [
+"def o2244 : PE := .add o2242 o2243"
+],
+"LemmaU/QHOuter.lean:o2246": [
+"def o2246 : PE := .mul (.c 4097513228 4097152081) (.v 50)"
+],
+"LemmaU/QHOuter.lean:o2248": [
+"def o2248 : PE := .mul (.c 2500000000000000000000 10242871432996657348405902847919) o2246"
+],
+"LemmaU/QHOuter.lean:o2249": [
+"def o2249 : PE := .mul (.v 46) (.v 53)"
+],
+"LemmaU/QHOuter.lean:o2250": [
+"def o2250 : PE := .mul (.v 51) (.v 53)"
+],
+"LemmaU/QHOuter.lean:o2251": [
+"def o2251 : PE := .mul o2250 (.v 52)"
+],
+"LemmaU/QHOuter.lean:o2252": [
+"def o2252 : PE := .mul (.v 23) (.v 44)"
+],
+"LemmaU/QHOuter.lean:o2253": [
+"def o2253 : PE := .mul (.v 24) (.v 45)"
+],
+"LemmaU/QHOuter.lean:o2254": [
+"def o2254 : PE := .add o2252 o2253"
+],
+"LemmaU/QHOuter.lean:o2256": [
+"def o2256 : PE := .mul o2248 o2254"
+],
+"LemmaU/QHOuter.lean:o2257": [
+"def o2257 : PE := .mul (.v 22) o2246"
+],
+"LemmaU/QHOuter.lean:o2259": [
+"def o2259 : PE := .mul (.c 4280780000000002 632499458481329999999747) o2257"
+],
+"LemmaU/QHOuter.lean:o2260": [
+"def o2260 : PE := .mul o2259 (.v 44)"
+],
+"LemmaU/QHOuter.lean:o2261": [
+"def o2261 : PE := .mul o2256 o2246"
+],
+"LemmaU/QHOuter.lean:o2262": [
+"def o2262 : PE := .add o2261 o2260"
+],
+"LemmaU/QHOuter.lean:o2263": [
+"def o2263 : PE := .mul (.v 25) (.v 44)"
+],
+"LemmaU/QHOuter.lean:o2264": [
+"def o2264 : PE := .mul o2228 (.v 45)"
+],
+"LemmaU/QHOuter.lean:o2265": [
+"def o2265 : PE := .mul o2230 (.v 46)"
+],
+"LemmaU/QHOuter.lean:o2266": [
+"def o2266 : PE := .mul o2227 (.v 47)"
+],
+"LemmaU/QHOuter.lean:o2267": [
+"def o2267 : PE := .add o2263 o2264"
+],
+"LemmaU/QHOuter.lean:o2268": [
+"def o2268 : PE := .add o2267 o2265"
+],
+"LemmaU/QHOuter.lean:o2269": [
+"def o2269 : PE := .add o2268 o2266"
+],
+"LemmaU/QHOuter.lean:o2270": [
+"def o2270 : PE := .mul o2141 (.v 46)"
+],
+"LemmaU/QHOuter.lean:o2271": [
+"def o2271 : PE := .add o2269 o2270"
+],
+"LemmaU/QHOuter.lean:o2272": [
+"def o2272 : PE := .mul o2248 o2271"
+],
+"LemmaU/QHOuter.lean:o2273": [
+"def o2273 : PE := .mul o2259 (.v 45)"
+],
+"LemmaU/QHOuter.lean:o2274": [
+"def o2274 : PE := .mul o2272 o2246"
+],
+"LemmaU/QHOuter.lean:o2275": [
+"def o2275 : PE := .add o2274 o2273"
+],
+"LemmaU/QHOuter.lean:o2276": [
+"def o2276 : PE := .mul (.v 32) (.v 44)"
+],
+"LemmaU/QHOuter.lean:o2277": [
+"def o2277 : PE := .mul (.v 33) (.v 45)"
+],
+"LemmaU/QHOuter.lean:o2278": [
+"def o2278 : PE := .mul o2241 (.v 46)"
+],
+"LemmaU/QHOuter.lean:o2279": [
+"def o2279 : PE := .mul o2244 (.v 47)"
+],
+"LemmaU/QHOuter.lean:o2280": [
+"def o2280 : PE := .add o2276 o2277"
+],
+"LemmaU/QHOuter.lean:o2281": [
+"def o2281 : PE := .add o2280 o2278"
+],
+"LemmaU/QHOuter.lean:o2282": [
+"def o2282 : PE := .add o2281 o2279"
+],
+"LemmaU/QHOuter.lean:o2283": [
+"def o2283 : PE := .mul (.v 41) o2249"
+],
+"LemmaU/QHOuter.lean:o2284": [
+"def o2284 : PE := .mul (.v 42) o2251"
+],
+"LemmaU/QHOuter.lean:o2285": [
+"def o2285 : PE := .add o2283 o2284"
+],
+"LemmaU/QHOuter.lean:o2286": [
+"def o2286 : PE := .mul o2198 (.v 43)"
+],
+"LemmaU/QHOuter.lean:o2287": [
+"def o2287 : PE := .mul (.c 1 3) o2286"
+],
+"LemmaU/QHOuter.lean:o2288": [
+"def o2288 : PE := .mul o2287 o2249"
+],
+"LemmaU/QHOuter.lean:o2289": [
+"def o2289 : PE := .mul o2216 (.v 46)"
+],
+"LemmaU/QHOuter.lean:o2290": [
+"def o2290 : PE := .add o2282 o2285"
+],
+"LemmaU/QHOuter.lean:o2291": [
+"def o2291 : PE := .add o2290 o2288"
+],
+"LemmaU/QHOuter.lean:o2292": [
+"def o2292 : PE := .add o2291 o2289"
+],
+"LemmaU/QHOuter.lean:o2293": [
+"def o2293 : PE := .mul o2248 o2292"
+],
+"LemmaU/QHOuter.lean:o2294": [
+"def o2294 : PE := .mul o2259 (.v 46)"
+],
+"LemmaU/QHOuter.lean:o2295": [
+"def o2295 : PE := .mul o2293 o2246"
+],
+"LemmaU/QHOuter.lean:o2296": [
+"def o2296 : PE := .add o2295 o2294"
+],
+"LemmaU/QHOuter.lean:o57": [
+"def o57 : PE := .mul (.v 9) (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o58": [
+"def o58 : PE := .add (.v 0) o57"
+],
+"LemmaU/QHOuter.lean:o60": [
+"def o60 : PE := .mul (.c 46107 500000) (.v 9)"
+],
+"LemmaU/QHOuter.lean:o61": [
+"def o61 : PE := .add o58 o60"
+],
+"LemmaU/QHOuter.lean:o63": [
+"def o63 : PE := .mul (.c 5671161 2500000000) (.v 1)"
+],
+"LemmaU/QHOuter.lean:o65": [
+"def o65 : PE := .mul (.c 2125855449 250000000000) (.v 10)"
+],
+"LemmaU/QHOuter.lean:o66": [
+"def o66 : PE := .add o63 o65"
+],
+"LemmaU/QHOuter.lean:o67": [
+"def o67 : PE := .mul (.v 1) (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o69": [
+"def o69 : PE := .mul (.c 236206161 1250000000) (.v 9)"
+],
+"LemmaU/QHOuter.lean:o70": [
+"def o70 : PE := .add o67 o69"
+],
+"LemmaU/QHOuter.lean:o71": [
+"def o71 : PE := .mul (.v 10) (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o72": [
+"def o72 : PE := .mul o71 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o73": [
+"def o73 : PE := .add o70 o72"
+],
+"LemmaU/QHOuter.lean:o74": [
+"def o74 : PE := .mul (.c 46107 500000) (.v 10)"
+],
+"LemmaU/QHOuter.lean:o75": [
+"def o75 : PE := .mul o74 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o76": [
+"def o76 : PE := .add o73 o75"
+],
+"LemmaU/QHOuter.lean:o78": [
+"def o78 : PE := .mul (.c 29053357803 12500000000000) (.v 1)"
+],
+"LemmaU/QHOuter.lean:o80": [
+"def o80 : PE := .mul (.c 10890757465227 625000000000000) (.v 10)"
+],
+"LemmaU/QHOuter.lean:o81": [
+"def o81 : PE := .add o78 o80"
+],
+"LemmaU/QHOuter.lean:o82": [
+"def o82 : PE := .mul (.c 5671161 2500000000) (.v 2)"
+],
+"LemmaU/QHOuter.lean:o83": [
+"def o83 : PE := .mul o82 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o84": [
+"def o84 : PE := .add o81 o83"
+],
+"LemmaU/QHOuter.lean:o85": [
+"def o85 : PE := .mul (.c 2125855449 250000000000) (.v 11)"
+],
+"LemmaU/QHOuter.lean:o86": [
+"def o86 : PE := .mul o85 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o87": [
+"def o87 : PE := .add o84 o86"
+],
+"LemmaU/QHOuter.lean:o89": [
+"def o89 : PE := .mul (.c 236206161 2500000000) (.v 1)"
+],
+"LemmaU/QHOuter.lean:o90": [
+"def o90 : PE := .mul (.v 2) (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o91": [
+"def o91 : PE := .mul o90 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o92": [
+"def o92 : PE := .add o89 o91"
+],
+"LemmaU/QHOuter.lean:o94": [
+"def o94 : PE := .mul (.c 1210084162803 6250000000000) (.v 9)"
+],
+"LemmaU/QHOuter.lean:o95": [
+"def o95 : PE := .add o92 o94"
+],
+"LemmaU/QHOuter.lean:o97": [
+"def o97 : PE := .mul (.c 236206161 625000000) (.v 10)"
+],
+"LemmaU/QHOuter.lean:o98": [
+"def o98 : PE := .mul o97 (.c 13 25)"
+],
+"LemmaU/QHOuter.lean:o99": [
+"def o99 : PE := .add o95 o98"
+],
+"LemmaU/QHOuter.lean:xLitO": [
+"def xLitO : ℕ → ℝ | 0 => (1000000091 / 1000000000 : ℝ) | 1 => (5614045579 / 10000000000 : ℝ) | 2 => (100000041 / 25000000 : ℝ) | 3 => (9304629297 / 1000000000 : ℝ) | 4 => (7200006509 / 100000000 : ℝ) | 5 => (1657578793 / 5000000 : ℝ) | 6 => (45000071 / 15625 : ℝ) | 7 => (497815671 / 25000 : ℝ) | 8 => (504001227 / 2500 : ℝ) | 9 => (168421367 / 400000000 : ℝ) | 10 => (1500000611 / 500000000 : ℝ) | 11 => (1395694393 / 200000000 : ℝ) | 12 => (2700002441 / 50000000 : ℝ) | 13 => (2486368187 / 10000000 : ℝ) | 14 => (2160003411 / 1000000 : ℝ) | 15 => (149344701 / 10000 : ℝ) | 16 => (756001841 / 5000 : ℝ) | 17 => (674673511 / 500 : ℝ) | 18 => (20000179 / 5000000 : ℝ) | 19 => (8000161 / 500000 : ℝ) | 20 => (3200109 / 50000 : ℝ) | 21 => (40000179 / 5000000 : ℝ) | 22 => (462431908443 / 100000000000 : ℝ) | 23 => (1339654723 / 100000 : ℝ) | 24 => (1800201803 / 1000000 : ℝ) | 25 => (3333127179 / 1000000000 : ℝ) | 26 => (1049516329 / 100000 : ℝ) | 27 => (28128151 / 15625 : ℝ) | 28 => (4618836879 / 10000000000 : ℝ) | 29 => (5146675321 / 100000000 : ℝ) | 30 => (355328529 / 125000000 : ℝ) | 31 => (355328529 / 125000000 : ℝ) | 32 => (2625142997 / 50000000 : ℝ) | 33 => (9372184533 / 10000000 : ℝ) | 34 => (3936542953 / 100000 : ℝ) | 35 => (1800201427 / 1000000 : ℝ) | 36 => (3508928329 / 500000000 : ℝ) | 37 => (4618836879 / 10000000000 : ℝ) | 38 => (3909926959 / 5000000 : ℝ) | 39 => (3985773823 / 50000000 : ℝ) | 40 => (355328529 / 125000000 : ℝ) | 41 => (719847803 / 5000000 : ℝ) | 42 => (4737713723 / 500000000 : ℝ) | 43 => (2138861661 / 100000000 : ℝ) | 44 => (8289 / 100000000 : ℝ) | 45 => (127 / 1250 : ℝ) | 46 => (67903 / 50000 : ℝ) | 47 => (25350 : ℝ) | 48 => (7153 / 500000 : ℝ) | 49 => (508289 / 1000000 : ℝ) | 50 => (253000 / 252999 : ℝ) | 51 => (3641744731238037 / 3125000000000000 : ℝ) | 52 => (4975526040028331 / 31250000000000 : ℝ) | 53 => (6047005884655749 / 312500000000000 : ℝ) | _ => 0"
+],
+"LemmaU/QLinkOuter.lean:QLinkOuter": [
+"structure QLinkOuter (Qo : UOuterTrue) : Prop where Ko_00 : PwLe (kKO comps_Ko_00 lit_Ynext_0) OuterDom Qo.Ko_00 Ko_01 : PwLe (kKO comps_Ko_01 0) OuterDom Qo.Ko_01 Ko_10 : PwLe (kKO comps_Ko_10 0) OuterDom Qo.Ko_10 Ko_11 : PwLe (kKO comps_Ko_11 lit_Ynext_1) OuterDom Qo.Ko_11 Ko_12 : PwLe (kKO comps_Ko_12 0) OuterDom Qo.Ko_12 Kzo_1_012 : PwLe (kKO comps_Kzo_1_012 0) OuterDom Qo.Kzo_1_012 Kzo_1_112 : PwLe (kKO comps_Kzo_1_112 0) OuterDom Qo.Kzo_1_112 Kzo_1_113 : PwLe (kKO comps_Kzo_1_113 0) OuterDom Qo.Kzo_1_113 Kzo_1_122 : PwLe (kKO comps_Kzo_1_122 0) OuterDom Qo.Kzo_1_122 Ko_20 : PwLe (kKO comps_Ko_20 0) OuterDom Qo.Ko_20 Ko_21 : PwLe (kKO comps_Ko_21 0) OuterDom Qo.Ko_21 Ko_22 : PwLe (kKO comps_Ko_22 lit_Ynext_2) OuterDom Qo.Ko_22 Ko_23 : PwLe (kKO comps_Ko_23 0) OuterDom Qo.Ko_23 Kzo_2_022 : PwLe (kKO comps_Kzo_2_022 0) OuterDom Qo.Kzo_2_022 Kzo_2_023 : PwLe (kKO comps_Kzo_2_023 0) OuterDom Qo.Kzo_2_023 Kzo_2_122 : PwLe (kKO comps_Kzo_2_122 0) OuterDom Qo.Kzo_2_122 Kzo_2_123 : PwLe (kKO comps_Kzo_2_123 0) OuterDom Qo.Kzo_2_123 Kzo_2_133 : PwLe (kKO comps_Kzo_2_133 0) OuterDom Qo.Kzo_2_133 Kzo_2_222 : PwLe (kKO comps_Kzo_2_222 0) OuterDom Qo.Kzo_2_222 Kzo_2_223 : PwLe (kKO comps_Kzo_2_223 0) OuterDom Qo.Kzo_2_223 CXI : PwLe kCxi OuterDom Qo.CXI"
+],
+"LemmaU/Weight.lean:wminU": [
+"noncomputable def wminU : ℝ := 73492 / 100000"
+],
+"M1Tip.lean:TipS": [
+"structure TipS (S : CWFlow.Hairclip.Shrinker) : Prop where turning_ge : (3.4321 : ℝ) ≤ |S.turning S.X0| X0_le : S.X0 ≤ 10.2491 X0_nonneg : 0 ≤ S.X0 k0_ge : (1.5398 : ℝ) ≤ S.k 0 D_le : S.D ≤ 2.5009"
+],
+"Main/StatementL.lean:Cert1_ShrinkerS1L": [
+"structure Cert1_ShrinkerS1L (S : Shrinker) (D : SlowData6) : Prop where hTE : SA.D1.TR.TipEncl S hN : Hairclip.Num.TipS S hA : ArmEndS S hR : ArmRampS S hCore : ArmCoreS S hGC : GS2Cells S D.toSlowData hGP : GS2Sups S D.toSlowData hCN : TipRay.ChartNum S D.toSlowData hDP : SA.DProfFacts D.toSlowData hDPC : SA.D1.TR.DProfFactsC (-S.sigmaTip) D.toSlowData hF3def : F3Def.IsF3Def S D.f3"
+],
+"Main/StatementL.lean:Cert2_LinearCoercivityL": [
+"structure Cert2_LinearCoercivityL (S : Shrinker) (D : SlowData6) : Prop where hSpec : E02S.NumSpectral S D.toSlowData E02S.e02C hMod : ModM.NumMod S D.toSlowData ModM.modC E02S.e02C hE0M : ModM.NumModE0 S D.toSlowData ModM.modC hNl0 : ModM.NumNl0 S D.toSlowData ModM.modC hHJW : HJWN.HJWCertN"
+],
+"Main/StatementL.lean:Cert3_PointwiseTablesL": [
+"structure Cert3_PointwiseTablesL (S : Shrinker) (D : SlowData6) : Prop where hNE : NumEIW S eiC hNET : NumEIT S D.toSlowData (BU1 S) eiC hE02 : E02Num S D.toSlowData e02C hFF : ModM.NumModFF S D.toSlowData ModM.modC hSP : FluxM.ShellProfNum S D.toSlowData5 hSW : Flux3.FluxShellNum S D.toSlowData (BU1 S) hND1 : SA.D1.NumD1.NumD1 hND2 : SA.D1.NumD1L2.NumD1L2 hNumU : LemmaU.PU.NumUCanonOL hCells : Cells.CellsCert Cells.totS Cells.A15.table"
+],
+"Main/StatementPi.lean:Step4HandOffPi": [
+"def Step4HandOffPi (S : Shrinker) (D : SlowData6) (Tstar : ℝ≥0∞) (γ : ℝ × ℝ → ℂ) : Prop := ∃ (P₁ : FramePt) (u θ h ϑ : ℝ → ℝ) (θend : ℝ), 0 < P₁.t ∧ ENNReal.ofReal P₁.t < Tstar ∧ P₁.lam ≤ 6.75e-5 ∧ Zone3V2.HandOffFar ϑ θend ∧ (Step3.H6 (fun θ' => γ (P₁.t, θ')) π → HandOffWith S D.toSlowData γ π P₁ u θ h ϑ θend)"
+],
+"ModM/E0Facts.lean:NumModE0": [
+"structure NumModE0 (C : ModC) : Prop where qfull : ∀ v, SpecClass S v → Perp123 S D v → ∀ y1 y2 : ℝ, y1 * ipRho S (f1 S) (f1 S) + y2 * ipRho S (f2 S) (f1 S) = ipRho S (LAt S v) (f1 S) → y1 * ipRho S (f1 S) (f2 S) + y2 * ipRho S (f2 S) (f2 S) = ipRho S (LAt S v) (f2 S) → ∀ c13 c23 : ℝ, Mem c13 C.c13lo C.c13hi → Mem c23 C.c23lo C.c23hi → |-(y1 * ipRho S (gA S D) v) + y2 * ipRho S (gB S D) v + c13 * y1 * ipRho S (g0 S D) v + c23 * y2 * ipRho S (g0 S D) v| ≤ C.Qfull * normRhoSq S v h2c : |ipRho S (chiH2 S D) D.f3| ≤ C.h2chi"
+],
+"ModM/FFields.lean:AGL": [
+"def AGL : ℝ := 0.983055791092600994574013384408317506313323974609375"
+],
+"ModM/HDefs.lean:GV": [
+"structure GV where m00 : ℝ m01 : ℝ m11 : ℝ c0 : ℝ c1 : ℝ r0 : ℝ r1 : ℝ g33 : ℝ gp00 : ℝ gp01 : ℝ gp11 : ℝ f33 : ℝ gA : ℝ gB : ℝ"
+],
+"ModM/HDefs.lean:H00": [
+"def H00 (v : GV) : ℝ := ((Mi00 v) + (dHM00 v))"
+],
+"ModM/HDefs.lean:H01": [
+"def H01 (v : GV) : ℝ := ((Mi01 v) + (dHM01 v))"
+],
+"ModM/HDefs.lean:H02": [
+"def H02 (v : GV) : ℝ := (-((rM0 v) * (ischur v)))"
+],
+"ModM/HDefs.lean:H10": [
+"def H10 (v : GV) : ℝ := ((Mi01 v) + (dHM10 v))"
+],
+"ModM/HDefs.lean:H11": [
+"def H11 (v : GV) : ℝ := ((Mi11 v) + (dHM11 v))"
+],
+"ModM/HDefs.lean:H12": [
+"def H12 (v : GV) : ℝ := (-((rM1 v) * (ischur v)))"
+],
+"ModM/HDefs.lean:H20": [
+"def H20 (v : GV) : ℝ := (-(McS0 v))"
+],
+"ModM/HDefs.lean:H21": [
+"def H21 (v : GV) : ℝ := (-(McS1 v))"
+],
+"ModM/HDefs.lean:Mc0": [
+"def Mc0 (v : GV) : ℝ := (((Mi00 v) * v.c0) + ((Mi01 v) * v.c1))"
+],
+"ModM/HDefs.lean:Mc1": [
+"def Mc1 (v : GV) : ℝ := (((Mi01 v) * v.c0) + ((Mi11 v) * v.c1))"
+],
+"ModM/HDefs.lean:McS0": [
+"def McS0 (v : GV) : ℝ := ((Mc0 v) * (ischur v))"
+],
+"ModM/HDefs.lean:McS1": [
+"def McS1 (v : GV) : ℝ := ((Mc1 v) * (ischur v))"
+],
+"ModM/HDefs.lean:Mi00": [
+"def Mi00 (v : GV) : ℝ := (v.m11 * (idetM v))"
+],
+"ModM/HDefs.lean:Mi01": [
+"def Mi01 (v : GV) : ℝ := ((-v.m01) * (idetM v))"
+],
+"ModM/HDefs.lean:Mi11": [
+"def Mi11 (v : GV) : ℝ := (v.m00 * (idetM v))"
+],
+"ModM/HDefs.lean:dHM00": [
+"def dHM00 (v : GV) : ℝ := ((McS0 v) * (rM0 v))"
+],
+"ModM/HDefs.lean:dHM01": [
+"def dHM01 (v : GV) : ℝ := ((McS1 v) * (rM0 v))"
+],
+"ModM/HDefs.lean:dHM10": [
+"def dHM10 (v : GV) : ℝ := ((McS0 v) * (rM1 v))"
+],
+"ModM/HDefs.lean:dHM11": [
+"def dHM11 (v : GV) : ℝ := ((McS1 v) * (rM1 v))"
+],
+"ModM/HDefs.lean:detM": [
+"def detM (v : GV) : ℝ := ((v.m00 * v.m11) - (v.m01 ^ 2))"
+],
+"ModM/HDefs.lean:idetM": [
+"def idetM (v : GV) : ℝ := ((detM v))⁻¹"
+],
+"ModM/HDefs.lean:ischur": [
+"def ischur (v : GV) : ℝ := ((schur v))⁻¹"
+],
+"ModM/HDefs.lean:rM0": [
+"def rM0 (v : GV) : ℝ := ((v.r0 * (Mi00 v)) + (v.r1 * (Mi01 v)))"
+],
+"ModM/HDefs.lean:rM1": [
+"def rM1 (v : GV) : ℝ := ((v.r0 * (Mi01 v)) + (v.r1 * (Mi11 v)))"
+],
+"ModM/HDefs.lean:schur": [
+"def schur (v : GV) : ℝ := (v.g33 - ((v.r0 * (Mc0 v)) + (v.r1 * (Mc1 v))))"
+],
+"ModM/NlPairDefs.lean:D3f": [
+"def D3f (α x z0 z1 z2 : ℝ) : ℝ := dFX S 3 x (shift3 (aV D α x) z0 z1 z2) - dFX S 3 x (aV D α x)"
+],
+"ModM/NlPairDefs.lean:D4f": [
+"def D4f (α x z0 z1 : ℝ) : ℝ := dFX S 4 x (shift3 (aV D α x) z0 z1 0) - dFX S 4 x (aV D α x)"
+],
+"ModM/NlPairDefs.lean:FX": [
+"def FX (x : ℝ) (U : Fin 5 → ℝ) : ℝ := FgrV (S.k x) (S.m x) (S.p x) (S.q x) U"
+],
+"ModM/NlPairDefs.lean:FgrV": [
+"def FgrV (k m p q : ℝ) (U : Fin 5 → ℝ) : ℝ := Fgr k m p q (U 0) (U 1) (U 2) (U 3) (U 4)"
+],
+"ModM/NlPairDefs.lean:Lam": [
+"def Lam (Ψ : ℝ → ℝ) (α x : ℝ) : ℝ := ∑ i : Fin 5, (-1 : ℝ) ^ (i : ℕ) * iteratedDeriv i (fun y => dCf S D i α y * Ψ y) x"
+],
+"ModM/NlPairDefs.lean:Pex": [
+"def Pex (Ψ : ℝ → ℝ) (α x z0 z1 z2 : ℝ) : ℝ := deriv (fun y => Pq S D Ψ α y z0 z1 z2) x + deriv (fun t => Pq S D Ψ α x t z1 z2) z0 * z1 + deriv (fun t => Pq S D Ψ α x z0 t z2) z1 * z2"
+],
+"ModM/NlPairDefs.lean:Pq": [
+"def Pq (Ψ : ℝ → ℝ) (α x z0 z1 z2 : ℝ) : ℝ := Th S D Ψ α x z0 z1 0 * z2 + (Th S D Ψ α x z0 z1 1 - Th S D Ψ α x z0 z1 0) * z2 ^ 2 / 2"
+],
+"ModM/NlPairDefs.lean:PsiH": [
+"def PsiH (h0 h1 h2 : ℝ) (x : ℝ) : ℝ := rho x * S.chi x * (h0 * f1 S x + h1 * f2 S x + h2 * D.f3 x)"
+],
+"ModM/NlPairDefs.lean:PsiI": [
+"def PsiI (i : Fin 3) : ℝ → ℝ := let v := gvOf S D (0, 0, 0) match i with | 0 => PsiH S D (H00 v) (H01 v) (H02 v) | 1 => PsiH S D (H10 v) (H11 v) (H12 v) | 2 => PsiH S D (H20 v) (H21 v) (ischur v)"
+],
+"ModM/NlPairDefs.lean:Q0": [
+"def Q0 (Ψ : ℝ → ℝ) (α x z0 z1 : ℝ) : ℝ := QR S D Ψ α x z0 z1 0"
+],
+"ModM/NlPairDefs.lean:Q1": [
+"def Q1 (Ψ : ℝ → ℝ) (α x z0 z1 : ℝ) : ℝ := deriv (fun t => QR S D Ψ α x z0 z1 t) 0"
+],
+"ModM/NlPairDefs.lean:Q2": [
+"def Q2 (Ψ : ℝ → ℝ) (α x z0 z1 : ℝ) : ℝ := iteratedDeriv 2 (fun t => QR S D Ψ α x z0 z1 t) 0 / 2"
+],
+"ModM/NlPairDefs.lean:QR": [
+"def QR (Ψ : ℝ → ℝ) (α x z0 z1 z2 : ℝ) : ℝ := Ψ x * Rr S D α x z0 z1 z2 - Pex S D Ψ α x z0 z1 z2"
+],
+"ModM/NlPairDefs.lean:Rr": [
+"def Rr (α x z0 z1 z2 : ℝ) : ℝ := FX S x (shift3 (aV D α x) z0 z1 z2) - FX S x (aV D α x) - (z0 * dFX S 0 x (aV D α x) + z1 * dFX S 1 x (aV D α x) + z2 * dFX S 2 x (aV D α x))"
+],
+"ModM/NlPairDefs.lean:Th": [
+"def Th (Ψ : ℝ → ℝ) (α x z0 z1 z2 : ℝ) : ℝ := Ψ x * D3f S D α x z0 z1 z2 - (deriv (fun y => YD4 S D Ψ α y z0 z1) x + deriv (fun t => YD4 S D Ψ α x t z1) z0 * z1 + deriv (fun t => YD4 S D Ψ α x z0 t) z1 * z2)"
+],
+"ModM/NlPairDefs.lean:YD4": [
+"def YD4 (Ψ : ℝ → ℝ) (α x z0 z1 : ℝ) : ℝ := Ψ x * D4f S D α x z0 z1"
+],
+"ModM/NlPairDefs.lean:aV": [
+"def aV (α x : ℝ) : Fin 5 → ℝ := fun j => iteratedDeriv j (u0 D α) x"
+],
+"ModM/NlPairDefs.lean:dCf": [
+"def dCf (i : Fin 5) (α x : ℝ) : ℝ := dFX S i x (aV D α x) - dFX S i x 0"
+],
+"ModM/NlPairDefs.lean:dF": [
+"def dF (i : Fin 5) (k m p q : ℝ) (U : Fin 5 → ℝ) : ℝ := deriv (fun t => FgrV k m p q (Function.update U i (U i + t))) 0"
+],
+"ModM/NlPairDefs.lean:dFX": [
+"def dFX (i : Fin 5) (x : ℝ) (U : Fin 5 → ℝ) : ℝ := dF i (S.k x) (S.m x) (S.p x) (S.q x) U"
+],
+"ModM/NlPairDefs.lean:gam00": [
+"def gam00 (Ψ : ℝ → ℝ) (α x : ℝ) : ℝ := pd2 (Q0 S D Ψ α x) 2 0 0 0 / 2"
+],
+"ModM/NlPairDefs.lean:gam01": [
+"def gam01 (Ψ : ℝ → ℝ) (α x : ℝ) : ℝ := pd2 (Q0 S D Ψ α x) 1 1 0 0"
+],
+"ModM/NlPairDefs.lean:gam02": [
+"def gam02 (Ψ : ℝ → ℝ) (α x : ℝ) : ℝ := pd2 (Q1 S D Ψ α x) 1 0 0 0"
+],
+"ModM/NlPairDefs.lean:gam11": [
+"def gam11 (Ψ : ℝ → ℝ) (α x : ℝ) : ℝ := pd2 (Q0 S D Ψ α x) 0 2 0 0 / 2"
+],
+"ModM/NlPairDefs.lean:gam12": [
+"def gam12 (Ψ : ℝ → ℝ) (α x : ℝ) : ℝ := pd2 (Q1 S D Ψ α x) 0 1 0 0"
+],
+"ModM/NlPairDefs.lean:gam22": [
+"def gam22 (Ψ : ℝ → ℝ) (α x : ℝ) : ℝ := Q2 S D Ψ α x 0 0"
+],
+"ModM/NlPairDefs.lean:pd2": [
+"def pd2 (f : ℝ → ℝ → ℝ) (i j : ℕ) (z0 z1 : ℝ) : ℝ := iteratedDeriv i (fun s => iteratedDeriv j (fun t => f s t) z1) z0"
+],
+"ModM/NlPairDefs.lean:shift3": [
+"def shift3 (U : Fin 5 → ℝ) (z0 z1 z2 : ℝ) : Fin 5 → ℝ := ![U 0 + z0, U 1 + z1, U 2 + z2, U 3, U 4]"
+],
+"ModM/NlPairDefs.lean:tq1": [
+"def tq1 (Ψ : ℝ → ℝ) (s : ℕ) (α x z0 z1 : ℝ) : ℝ := pd2 (Q2 S D Ψ α x) (1 - s) s z0 z1"
+],
+"ModM/NlPairDefs.lean:tq2": [
+"def tq2 (Ψ : ℝ → ℝ) (s : ℕ) (α x z0 z1 : ℝ) : ℝ := pd2 (Q1 S D Ψ α x) (2 - s) s z0 z1"
+],
+"ModM/NlPairDefs.lean:tq3": [
+"def tq3 (Ψ : ℝ → ℝ) (s : ℕ) (α x z0 z1 : ℝ) : ℝ := pd2 (Q0 S D Ψ α x) (3 - s) s z0 z1"
+],
+"ModM/Statement.lean:NumMod": [
+"structure NumMod (C : ModC) (C2 : E02C) : Prop where m00 : Mem (ipRho S (f1 S) (f1 S)) C.m00lo C.m00hi m01 : Mem (ipRho S (f1 S) (f2 S)) C.m01lo C.m01hi m11 : Mem (ipRho S (f2 S) (f2 S)) C.m11lo C.m11hi c0 : |ipRho S (f1 S) D.f3| ≤ C.g13 c1 : |ipRho S (f2 S) D.f3| ≤ C.g23 r0 : Mem (ipRho S (g0 S D) (f1 S)) C.r0lo C.r0hi r1 : Mem (ipRho S (g0 S D) (f2 S)) C.r1lo C.r1hi g33L : Mem (ipRho S (g0 S D) D.f3) C.g33Llo C.g33Lhi g33P : Mem (ipRho S (g0 S D) D.f3) C.g33Plo C.g33Phi nf3 : nrm S D.f3 ≤ C.nf3 gA : Mem (ipRho S (gA S D) D.f3) C.gAlo C.gAhi gB : Mem (ipRho S (gB S D) D.f3) C.gBlo C.gBhi gb : ∃ G' : ℝ × ℝ × ℝ, Mem G'.1 C.gp00lo C.gp00hi ∧ Mem G'.2.1 C.gp01lo C.gp01hi ∧ Mem G'.2.2 C.gp11lo C.gp11hi ∧ ∀ v, SpecClass S v → ipRho S v (f1 S) = 0 → ipRho S v (f2 S) = 0 → ∀ h1 h2 : ℝ, (h1 * ipRho S (LAt S v) (f1 S) + h2 * ipRho S (LAt S v) (f2 S)) ^ 2 ≤ (G'.1 * h1 ^ 2 + 2 * G'.2.1 * (h1 * h2) + G'.2.2 * h2 ^ 2) * normRhoSq S v u3 : ∃ u3 : ℝ → ℝ, (∀ v, SpecClass S v → ipRho S (LAt S v) D.f3 = ipRho S v u3 + D.lamt * ipRho S v D.f3) ∧ nrm S u3 ≤ C2.EPS1 ∧ IntervalIntegrable (fun x => rho x * u3 x ^ 2) volume 0 S.xChi1 ∧ AEStronglyMeasurable u3 (volume.restrict (Ioc 0 S.xChi1)) EA0 : ∀ α (w : ℝ → ℝ) S0 S1, EBox S α w → ContDiffOn ℝ 1 w (Ioo (-1) 61) → (∀ x ∈ Icc S.xChi0 S.xChi1, |w x| ≤ S0 ∧ |deriv w x| ≤ S1) → |ipRho S (chiA1 S D α w) (f1 S) + ipRho S (wTilde S w) (f1 S)| ≤ eRow C.e1_0 C.Pq1_0 C.Pq0_0 C.ISq_0 C.ISqk_0 |α| (normsOf S w).W1 (normsOf S w).A S1 S0 EA1 : ∀ α (w : ℝ → ℝ) S0 S1, EBox S α w → ContDiffOn ℝ 1 w (Ioo (-1) 61) → (∀ x ∈ Icc S.xChi0 S.xChi1, |w x| ≤ S0 ∧ |deriv w x| ≤ S1) → |ipRho S (chiA1 S D α w) (f2 S) + ipRho S (wTilde S w) (f2 S)| ≤ eRow C.e1_1 C.Pq1_1 C.Pq0_1 C.ISq_1 C.ISqk_1 |α| (normsOf S w).W1 (normsOf S w).A S1 S0 EA2 : ∀ α (w : ℝ → ℝ) S0 S1, EBox S α w → ContDiffOn ℝ 1 w (Ioo (-1) 61) → (∀ x ∈ Icc S.xChi0 S.xChi1, |w x| ≤ S0 ∧ |deriv w x| ≤ S1) → |ipRho S (chiA1 S D α w) D.f3 + ipRho S (wTilde S w) D.f3| ≤ eRow C.e1_2 C.Pq1_2 C.Pq0_2 C.ISq_2 C.ISqk_2 |α| (normsOf S w).W1 (normsOf S w).A S1 S0 EB0 : ∀ α (w : ℝ → ℝ) S0 S1, EBox S α w → ContDiffOn ℝ 1 w (Ioo (-1) 61) → (∀ x ∈ Icc S.xChi0 S.xChi1, |w x| ≤ S0 ∧ |deriv w x| ≤ S1) → |ipRho S (chiB1 S D α w) (f1 S)| ≤ eRow C.e2_0 C.Pc1_0 C.Pc0_0 C.ISc_0 C.ISck_0 |α| (normsOf S w).W1 (normsOf S w).A S1 S0 EB1 : ∀ α (w : ℝ → ℝ) S0 S1, EBox S α w → ContDiffOn ℝ 1 w (Ioo (-1) 61) → (∀ x ∈ Icc S.xChi0 S.xChi1, |w x| ≤ S0 ∧ |deriv w x| ≤ S1) → |ipRho S (chiB1 S D α w) (f2 S)| ≤ eRow C.e2_1 C.Pc1_1 C.Pc0_1 C.ISc_1 C.ISck_1 |α| (normsOf S w).W1 (normsOf S w).A S1 S0 EB2 : ∀ α (w : ℝ → ℝ) S0 S1, EBox S α w → ContDiffOn ℝ 1 w (Ioo (-1) 61) → (∀ x ∈ Icc S.xChi0 S.xChi1, |w x| ≤ S0 ∧ |deriv w x| ≤ S1) → |ipRho S (chiB1 S D α w) D.f3| ≤ eRow C.e2_2 C.Pc1_2 C.Pc0_2 C.ISc_2 C.ISck_2 |α| (normsOf S w).W1 (normsOf S w).A S1 S0 SU0 : ∀ (w : ℝ → ℝ) S0 S1 S2 S3, ContDiffOn ℝ 4 w (Ioo (-1) 61) → StripSup S w S0 S1 S2 S3 → |ipRho S (pComm S w) (f1 S)| ≤ C.kap0_0 * S0 + C.kap0_1 * S1 + C.kap0_2 * S2 + C.kap0_3 * S3 SU1 : ∀ (w : ℝ → ℝ) S0 S1 S2 S3, ContDiffOn ℝ 4 w (Ioo (-1) 61) → StripSup S w S0 S1 S2 S3 → |ipRho S (pComm S w) (f2 S)| ≤ C.kap1_0 * S0 + C.kap1_1 * S1 + C.kap1_2 * S2 + C.kap1_3 * S3 SU2 : ∀ (w : ℝ → ℝ) S0 S1 S2 S3, ContDiffOn ℝ 4 w (Ioo (-1) 61) → StripSup S w S0 S1 S2 S3 → |ipRho S (pComm S w) D.f3| ≤ C.kap2_0 * S0 + C.kap2_1 * S1 + C.kap2_2 * S2 + C.kap2_3 * S3 SR0 : ∀ (w : ℝ → ℝ) S0 S1 S2 S3, ContDiffOn ℝ 4 w (Ioo (-1) 61) → StripSup S w S0 S1 S2 S3 → |ipRho S (pComm S w) (f1 S)| ≤ C.kap0_0 * S0 + C.kap0_1 * S1 + C.kapR0_2 * S2 SR1 : ∀ (w : ℝ → ℝ) S0 S1 S2 S3, ContDiffOn ℝ 4 w (Ioo (-1) 61) → StripSup S w S0 S1 S2 S3 → |ipRho S (pComm S w) (f2 S)| ≤ C.kap1_0 * S0 + C.kap1_1 * S1 + C.kapR1_2 * S2 SR2 : ∀ (w : ℝ → ℝ) S0 S1 S2 S3, ContDiffOn ℝ 4 w (Ioo (-1) 61) → StripSup S w S0 S1 S2 S3 → |ipRho S (pComm S w) D.f3| ≤ C.kap2_0 * S0 + C.kap2_1 * S1 + C.kapR2_2 * S2"
+],
+"SA/Consts.lean:ws19": [
+"def ws19 : ℝ := 1 / 524288"
+],
+"SA/Hyp.lean:DProfFacts": [
+"structure DProfFacts (D : SlowData) : Prop where ramp : ∀ α : ℝ, |α| ≤ alpha1 → ∀ k : Fin 4, ∀ y ∈ Icc (14 - ws19) (28 + ws19), |sDer k (dProf D α) (Real.log y)| ≤ dRamp k core : ∀ α : ℝ, |α| ≤ alpha1 → ∀ k : Fin 4, ∀ y ∈ Icc (28 : ℝ) 60, |sDer k (dProf D α) (Real.log y)| ≤ dCore k wnorm : ∀ α : ℝ, |α| ≤ alpha1 → ∀ m : Fin 4, ∫ y in (14 - ws19)..(28 + ws19), wW (y + yShift) * iteratedDeriv m (dProf D α) y ^ 2 ≤ dWram m"
+],
+"SAD1/ChartTrue.lean:DProfFactsC": [
+"structure DProfFactsC (c : ℝ) (D : SlowData) : Prop where ramp : ∀ α : ℝ, |α| ≤ alpha1 → ∀ k : Fin 4, ∀ y ∈ Icc (14 - ws19) (28 + ws19), |sDer k (dProfC D α c) (Real.log y)| ≤ dRamp k core : ∀ α : ℝ, |α| ≤ alpha1 → ∀ k : Fin 4, ∀ y ∈ Icc (28 : ℝ) 60, |sDer k (dProfC D α c) (Real.log y)| ≤ dCore k wnorm : ∀ α : ℝ, |α| ≤ alpha1 → ∀ m : Fin 4, ∫ y in (14 - ws19)..(28 + ws19), wW (y + c) * iteratedDeriv m (dProfC D α c) y ^ 2 ≤ dWram m"
+],
+"SAD1/ChartTrue.lean:TipEncl": [
+"def TipEncl (S : Shrinker) : Prop := tipLo ≤ -S.sigmaTip ∧ -S.sigmaTip ≤ tipHi"
+],
+"SAD1/ChartTrue.lean:dProfC": [
+"def dProfC (D : SlowData) (α c y : ℝ) : ℝ := α * (deriv D.psi3 (y + c) - cU * y ^ pExp) + α ^ 2 * deriv D.h2 (y + c)"
+],
+"SAD1/ChartTrue.lean:tipHi": [
+"def tipHi : ℝ := 22490776515195 / 10 ^ 13"
+],
+"SAD1/ChartTrue.lean:tipLo": [
+"def tipLo : ℝ := 22490776505754 / 10 ^ 13"
+],
+"SAD1/NumD1.lean:NumD1": [
+"structure NumD1 : Prop where fab : NumFab ramp0 : NumRamp0 ramp1 : NumRamp1 rampAux : NumRampAux zone : NumZone outer : NumOuter outer0 : NumOuter0 outer1 : NumOuter1 sliver : NumSliver forc : NumForc uprof : NumUprof"
+],
+"SAD1/NumD1.lean:NumFab": [
+"structure NumFab : Prop where O_a0 : ∀ p : ℝ, |p| ≤ 1 / 2 → |coefA p| ≤ 1.0000027902444e0 O_a1 : ∀ p : ℝ, |p| ≤ 1 / 2 → |coefA1 p| ≤ 1.0390841383487e0 O_a2 : ∀ p : ℝ, |p| ≤ 1 / 2 → |coefA2 p| ≤ 4.0000500231982e0 O_a3 : ∀ p : ℝ, |p| ≤ 1 / 2 → |Coef.coefA3 p| ≤ 1.209389641881e1 O_b0 : ∀ p : ℝ, |p| ≤ 1 / 2 → |coefB p| ≤ 7.7931310422719e-1 O_b1 : ∀ p : ℝ, |p| ≤ 1 / 2 → |coefB1 p| ≤ 3.0000375133896e0 O_b2 : ∀ p : ℝ, |p| ≤ 1 / 2 → |coefC4 p| ≤ 9.0704223066569e0 O_b3 : ∀ p : ℝ, |p| ≤ 1 / 2 → |Coef.coefB3 p| ≤ 5.40015001297e1 core_a0 : ∀ p : ℝ, |p| ≤ 11 / 100 → |coefA p| ≤ 1.0000001344476e0 core_a1 : ∀ p : ℝ, |p| ≤ 11 / 100 → |coefA1 p| ≤ 4.2450828198344e-1 core_a2 : ∀ p : ℝ, |p| ≤ 11 / 100 → |coefA2 p| ≤ 4.0000024400652e0 core_a3 : ∀ p : ℝ, |p| ≤ 11 / 100 → |Coef.coefA3 p| ≤ 7.3112877756358e0 core_b0 : ∀ p : ℝ, |p| ≤ 11 / 100 → |coefB p| ≤ 3.1838121172041e-1 core_b1 : ∀ p : ℝ, |p| ≤ 11 / 100 → |coefB1 p| ≤ 3.0000018150143e0 core_b2 : ∀ p : ℝ, |p| ≤ 11 / 100 → |coefC4 p| ≤ 5.4834658429027e0 core_b3 : ∀ p : ℝ, |p| ≤ 11 / 100 → |Coef.coefB3 p| ≤ 5.4000072717667e1 ramp_a0 : ∀ p : ℝ, |p| ≤ 1 / 20 → |coefA p| ≤ 1.0000000277785e0 ramp_a1 : ∀ p : ℝ, |p| ≤ 1 / 20 → |coefA1 p| ≤ 1.9851736258716e-1 ramp_a2 : ∀ p : ℝ, |p| ≤ 1 / 20 → |coefA2 p| ≤ 4.0000005000115e0 ramp_a3 : ∀ p : ℝ, |p| ≤ 1 / 20 → |Coef.coefA3 p| ≤ 3.5409148149193e0 ramp_b0 : ∀ p : ℝ, |p| ≤ 1 / 20 → |coefB p| ≤ 1.4888802194037e-1 ramp_b1 : ∀ p : ℝ, |p| ≤ 1 / 20 → |coefB1 p| ≤ 3.0000003750029e0 ramp_b2 : ∀ p : ℝ, |p| ≤ 1 / 20 → |coefC4 p| ≤ 2.6556861102582e0 ramp_b3 : ∀ p : ℝ, |p| ≤ 1 / 20 → |Coef.coefB3 p| ≤ 5.4000015199185e1 seg_a0 : ∀ p : ℝ, |p| ≤ 3 / 20 → |coefA p| ≤ 1.0000002500058e0 seg_a1 : ∀ p : ℝ, |p| ≤ 3 / 20 → |coefA1 p| ≤ 5.6150328647346e-1 seg_a2 : ∀ p : ℝ, |p| ≤ 3 / 20 → |coefA2 p| ≤ 4.0000045187772e0 seg_a3 : ∀ p : ℝ, |p| ≤ 3 / 20 → |Coef.coefA3 p| ≤ 9.3098543584347e0 seg_b0 : ∀ p : ℝ, |p| ≤ 3 / 20 → |coefB p| ≤ 4.2112746462226e-1 seg_b1 : ∀ p : ℝ, |p| ≤ 3 / 20 → |coefB1 p| ≤ 3.000003375027e0 seg_b2 : ∀ p : ℝ, |p| ≤ 3 / 20 → |coefC4 p| ≤ 6.9823907613755e0 seg_b3 : ∀ p : ℝ, |p| ≤ 3 / 20 → |Coef.coefB3 p| ≤ 5.400013512373e1"
+],
+"SAD1/NumD1.lean:NumForc": [
+"structure NumForc : Prop where Feps2_0 : ∀ α : ℝ, |α| ≤ alpha1 → (∫ s in Real.log 14..Real.log 700, Cut.om s * iteratedDeriv 0 (RepsF α) s ^ 2) ≤ 3.9361706117494e-18 Feps2_1 : ∀ α : ℝ, |α| ≤ alpha1 → (∫ s in Real.log 14..Real.log 700, Cut.om s * iteratedDeriv 1 (RepsF α) s ^ 2) ≤ 3.4850669069932e-17 I_int : 28 * (∫ y in (14 : ℝ)..700, y ^ (2 * pExp - 2)) ≤ 2.5360143297905e4"
+],
+"SAD1/NumD1.lean:NumOuter": [
+"structure NumOuter : Prop where HF : ∀ t ∈ Icc (0 : ℝ) 1, 4 * epsOmY (yO t) * (LemmaO.sPoly1 t / Real.log 2) ^ 2 ≤ 3.3420330496712e-11 sup_rho : ∀ t ∈ Icc (0 : ℝ) 1, epsOmY (yO t) * |rhoO t| / 2 ≤ 2.5701748939521e-11"
+],
+"SAD1/NumD1.lean:NumOuter0": [
+"structure NumOuter0 : Prop where cls01_sup_w : OuterT2 c_F4_outer_0_cls01_sup_w 3.8640262692296e-9 cls11_sup_w : OuterT2 c_F4_outer_0_cls11_sup_w 3.3668392600047e-10"
+],
+"SAD1/NumD1.lean:NumOuter1": [
+"structure NumOuter1 : Prop where cls01_sup_w : OuterT2 c_F4_outer_1_cls01_sup_w 7.0470436154686e-11 cls11_sup_w : OuterT2 c_F4_outer_1_cls11_sup_w 6.7151082527503e-10 cls12_sup_w : OuterT2 c_F4_outer_1_cls12_sup_w 3.8528625322374e-9 cls13_sup_w2_over_Theta : OuterT3 c_F4_outer_1_cls13_sup_w2_over_Theta 1.1022700354831e-10 cls22_sup_w : OuterT2 c_F4_outer_1_cls22_sup_w 2.9212808881278e-10"
+],
+"SAD1/NumD1.lean:NumRamp0": [
+"structure NumRamp0 : Prop where cls01_data_0_0 : RampTab c_F2_ramp_0_cls01_data_0_0 0 3.7634520440921e1 cls01_data_1_1 : RampTab c_F2_ramp_0_cls01_data_1_1 1 2.7625915216545e4 cls02_data_0_0 : RampTab c_F2_ramp_0_cls02_data_0_0 0 1.6256900264252e-2 cls02_data_2_1 : RampTab c_F2_ramp_0_cls02_data_2_1 1 8.6182938556773e0 cls02_data_2_2 : RampTab c_F2_ramp_0_cls02_data_2_2 2 5.0716993983212e3 cls02_young_0 : RampYoung c_F2_ramp_0_cls02_young_0 0 4.2517811177559e-2 q_0_0 : RampQ c_F2_ramp_0_q_0_0 2.2589502367863e3 8.3704656982539e1 0 4.7288617550925e2 topJ_1 : RampTab c_F2_ramp_0_topJ_1 1 5.8566419238058e3"
+],
+"SAD1/NumD1.lean:NumRamp1": [
+"structure NumRamp1 : Prop where cls12_data_1_1 : RampTab c_F2_ramp_1_cls12_data_1_1 1 2.7628145416716e4 cls12_data_2_1 : RampTab c_F2_ramp_1_cls12_data_2_1 1 2.7628145416716e4 cls12_data_2_2 : RampTab c_F2_ramp_1_cls12_data_2_2 2 2.1660466081626e7 cls13_data_1_1 : RampTab c_F2_ramp_1_cls13_data_1_1 1 5.8047732581866e1 cls13_data_3_1 : RampTab c_F2_ramp_1_cls13_data_3_1 1 5.8047732581866e1 cls13_data_3_2 : RampTab c_F2_ramp_1_cls13_data_3_2 2 2.780926623977e4 cls13_data_3_3 : RampTab c_F2_ramp_1_cls13_data_3_3 3 1.4162058165649e7 cls13_young_1 : RampYoung c_F2_ramp_1_cls13_young_1 1 2.0658297052316e2 q_0_0 : RampQ c_F2_ramp_1_q_0_0 5.9177781334618e-1 0 0 1.4450358061672e-1 q_1_1 : RampQ c_F2_ramp_1_q_1_1 2.428951457826e3 8.7336484641982e1 1 2.0506254732939e5 topJ_1 : RampTab c_F2_ramp_1_topJ_1 1 4.6417019158254e3 topJ_2 : RampTab c_F2_ramp_1_topJ_2 2 2.7606569409412e6"
+],
+"SAD1/NumD1.lean:NumRampAux": [
+"structure NumRampAux : Prop where frm_1 : ∀ t ∈ Icc (0 : ℝ) 1, epsOmY (yR t) * convY (yR t) 1 ≤ 5.1592067778111e1 frm_2 : ∀ t ∈ Icc (0 : ℝ) 1, epsOmY (yR t) * convY (yR t) 2 ≤ 3.0227651245118e4 frm_3 : ∀ t ∈ Icc (0 : ℝ) 1, epsOmY (yR t) * convY (yR t) 3 ≤ 2.3698478625e7 infl_0_0 : ∀ t ∈ Icc (0 : ℝ) 1, |dS2 t / Real.log 2 * (28 / yR t)| * convY (yR t) 0 ≤ 7.1027276489258e4 infl_1_1 : ∀ t ∈ Icc (0 : ℝ) 1, |dS2 t / Real.log 2 * (28 / yR t)| * convY (yR t) 1 ≤ 3.64368408125e7"
+],
+"SAD1/NumD1.lean:NumSliver": [
+"structure NumSliver : Prop where G0 : ∀ c : ℝ, X0lo ≤ c → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer 0 (fun σ' => (Step3.zeta (σ' + c))⁻¹) (Real.log σ) - (if 0 = 0 then 1 else 0)| ≤ 1.9538373523638e-14 G1 : ∀ c : ℝ, X0lo ≤ c → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer 1 (fun σ' => (Step3.zeta (σ' + c))⁻¹) (Real.log σ) - (if 1 = 0 then 1 else 0)| ≤ 1.1862371793419e-9 G2 : ∀ c : ℝ, X0lo ≤ c → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer 2 (fun σ' => (Step3.zeta (σ' + c))⁻¹) (Real.log σ) - (if 2 = 0 then 1 else 0)| ≤ 5.4012672378048e-5 G3 : ∀ c : ℝ, X0lo ≤ c → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer 3 (fun σ' => (Step3.zeta (σ' + c))⁻¹) (Real.log σ) - (if 3 = 0 then 1 else 0)| ≤ 1.6394134304207e0"
+],
+"SAD1/NumD1.lean:NumUprof": [
+"structure NumUprof : Prop where U_350 : Uprof alpha1 350 ≤ 7.9168700929306e-2 U_60 : Uprof alpha1 60 ≤ 1.2995565173952e-2 U_700 : Uprof alpha1 700 ≤ 1.6106042926734e-1"
+],
+"SAD1/NumD1.lean:NumZone": [
+"structure NumZone : Prop where Ycoef_250_350_lvl1 : ∀ t ∈ Icc (0 : ℝ) 1, Yz t ≤ 8.5852715389352e2"
+],
+"SAD1/NumD1.lean:OuterT2": [
+"def OuterT2 (l : Comps) (lit : ℝ) : Prop := ∀ t ∈ Icc (0 : ℝ) 1, prof DO l t * epsOmY (yO t) ≤ lit"
+],
+"SAD1/NumD1.lean:OuterT3": [
+"def OuterT3 (l : Comps) (lit : ℝ) : Prop := ∀ t ∈ Icc (0 : ℝ) 1, (prof DO3 l t / (1 + 3 * t + 6 * t ^ 2)) ^ 2 * epsOmY (yO t) ≤ lit"
+],
+"SAD1/NumD1.lean:RampQ": [
+"def RampQ (l : Comps) (Ghat YC : ℝ) (M : ℕ) (lit : ℝ) : Prop := ∀ t ∈ Icc (0 : ℝ) 1, (prof DR l t * epsOmY (yR t) + (Ghat * (epsOmY (yR t) * sPoly t ^ 2) + YC * (epsOmY (yR t) * |rhoR t| / 2))) * convY (yR t) M ≤ lit"
+],
+"SAD1/NumD1.lean:RampTab": [
+"def RampTab (l : Comps) (M : ℕ) (lit : ℝ) : Prop := ∀ t ∈ Icc (0 : ℝ) 1, prof DR l t * epsOmY (yR t) * convY (yR t) M ≤ lit"
+],
+"SAD1/NumD1.lean:RampYoung": [
+"def RampYoung (l : Comps) (M : ℕ) (lit : ℝ) : Prop := ∀ t ∈ Icc (0 : ℝ) 1, (prof D3R l t / (10 - 15 * t + 6 * t ^ 2)) ^ 2 * epsOmY (yR t) * convY (yR t) M ≤ lit"
+],
+"SAD1/NumD1.lean:RepsF": [
+"def RepsF (α s : ℝ) : ℝ := -(Real.exp (-(4 * s)) * Lop (slopeG (fun s => Uprof α (Real.exp s))) s)"
+],
+"SAD1/NumD1.lean:X0lo": [
+"def X0lo : ℝ := 22490776505 / 10 ^ 10"
+],
+"SAD1/NumD1.lean:Yz": [
+"def Yz (t : ℝ) : ℝ := (1.0450335166041e2 + 2.3534577907201e0 / Real.log 2) * chiA t + 9.8724707387757e-1 * √(chiA t) * qZ t + 9.8724707378767e-2 * qZ t ^ 2 + ((7.6454044284114e2 + 0 / Real.log 2) * chiB t + 3.9376093442052e0 * √(chiB t) * qZ t + 3.9376093439017e-1 * qZ t ^ 2)"
+],
+"SAD1/NumD1.lean:chiA": [
+"def chiA (t : ℝ) : ℝ := Real.cos (Real.pi / 2 * sPoly t) ^ 2"
+],
+"SAD1/NumD1.lean:chiB": [
+"def chiB (t : ℝ) : ℝ := Real.sin (Real.pi / 2 * sPoly t) ^ 2"
+],
+"SAD1/NumD1.lean:qZ": [
+"def qZ (t : ℝ) : ℝ := Real.pi * |sPoly1 t| / Real.log (7 / 5)"
+],
+"SAD1/NumD1L2.lean:NumD1L2": [
+"structure NumD1L2 : Prop where fab : NumFabL2 ramp : NumRamp2 rampAux : NumRampAux2 zone : NumZone2 outer : NumOuter2 forc : NumForc2"
+],
+"SAD1/NumD1L2.lean:NumFabL2": [
+"structure NumFabL2 : Prop where O_a4 : ∀ p : ℝ, |p| ≤ 1 / 2 → |iteratedDeriv 4 coefA p| ≤ 7.200200021267e1 O_a5 : ∀ p : ℝ, |p| ≤ 1 / 2 → |iteratedDeriv 5 coefA p| ≤ 3.6092347764969e2 O_a6 : ∀ p : ℝ, |p| ≤ 1 / 2 → |iteratedDeriv 6 coefA p| ≤ 2.8801400146485e3 O_b4 : ∀ p : ℝ, |p| ≤ 1 / 2 → |iteratedDeriv 4 coefB p| ≤ 2.7069260835648e2 O_b5 : ∀ p : ℝ, |p| ≤ 1 / 2 → |iteratedDeriv 5 coefB p| ≤ 2.1601050109864e3 O_b6 : ∀ p : ℝ, |p| ≤ 1 / 2 → |iteratedDeriv 6 coefB p| ≤ 1.5166466842652e4 core_a4 : ∀ p : ℝ, |p| ≤ 11 / 100 → |iteratedDeriv 4 coefA p| ≤ 7.2000097155571e1 core_a5 : ∀ p : ℝ, |p| ≤ 11 / 100 → |iteratedDeriv 5 coefA p| ≤ 2.7514324378968e2 core_a6 : ∀ p : ℝ, |p| ≤ 11 / 100 → |iteratedDeriv 6 coefA p| ≤ 2.8800067825318e3 core_b4 : ∀ p : ℝ, |p| ≤ 11 / 100 → |iteratedDeriv 4 coefB p| ≤ 2.0635743236542e2 core_b5 : ∀ p : ℝ, |p| ≤ 11 / 100 → |iteratedDeriv 5 coefB p| ≤ 2.1600050888062e3 core_b6 : ∀ p : ℝ, |p| ≤ 11 / 100 → |iteratedDeriv 6 coefB p| ≤ 1.3348904479981e4 ramp_a4 : ∀ p : ℝ, |p| ≤ 1 / 20 → |iteratedDeriv 4 coefA p| ≤ 7.200002000046e1 ramp_a5 : ∀ p : ℝ, |p| ≤ 1 / 20 → |iteratedDeriv 5 coefA p| ≤ 1.3988355183602e2 ramp_a6 : ∀ p : ℝ, |p| ≤ 1 / 20 → |iteratedDeriv 6 coefA p| ≤ 2.8800014076233e3 ramp_b4 : ∀ p : ℝ, |p| ≤ 1 / 20 → |iteratedDeriv 4 coefB p| ≤ 1.0491266381741e2 ramp_b5 : ∀ p : ℝ, |p| ≤ 1 / 20 → |iteratedDeriv 5 coefB p| ≤ 2.1600010604859e3 ramp_b6 : ∀ p : ℝ, |p| ≤ 1 / 20 → |iteratedDeriv 6 coefB p| ≤ 7.2284736633301e3 seg_a4 : ∀ p : ℝ, |p| ≤ 3 / 20 → |iteratedDeriv 4 coefA p| ≤ 7.2000180244446e1 seg_a5 : ∀ p : ℝ, |p| ≤ 3 / 20 → |iteratedDeriv 5 coefA p| ≤ 3.3193277215958e2 seg_a6 : ∀ p : ℝ, |p| ≤ 3 / 20 → |iteratedDeriv 6 coefA p| ≤ 2.8800126113892e3 seg_b4 : ∀ p : ℝ, |p| ≤ 3 / 20 → |iteratedDeriv 4 coefB p| ≤ 2.489495792389e2 seg_b5 : ∀ p : ℝ, |p| ≤ 3 / 20 → |iteratedDeriv 5 coefB p| ≤ 2.160009464264e3 seg_b6 : ∀ p : ℝ, |p| ≤ 3 / 20 → |iteratedDeriv 6 coefB p| ≤ 1.4970900436402e4"
+],
+"SAD1/NumD1L2.lean:NumForc2": [
+"structure NumForc2 : Prop where Feps2_2 : ∀ α : ℝ, |α| ≤ alpha1 → (∫ s in Real.log 14..Real.log 700, Cut.om s * iteratedDeriv 2 (RepsF α) s ^ 2) ≤ 3.0854921048677e-16"
+],
+"SAD1/NumD1L2.lean:NumOuter2": [
+"structure NumOuter2 : Prop where HS : ∀ t ∈ Icc (0 : ℝ) 1, epsOmY (yO t) * (2 * 900 * t ^ 4 * (1 - t) / ((1 + 3 * t + 6 * t ^ 2) * Real.log 2 ^ 2) - 2 * sPoly2 t / Real.log 2 ^ 2 + 10 * sPoly1 t / Real.log 2) ^ 2 ≤ 3.9099510203431e-9 T5comb : ∀ t ∈ Icc (0 : ℝ) 1, epsOmY (yO t) * (t ^ 4 / (1 + 3 * t + 6 * t ^ 2) ^ 2 / (4 * (93 / 10000000) * (16 / 25)) + |auxTh2 t| / 2) ≤ 1.5598212566782e-10 cls02_sup_w : OuterT2b c_F4_outer_2_cls02_sup_w 1.901320125787e-9 cls12_sup_w : OuterT2b c_F4_outer_2_cls12_sup_w 1.689498346065e-8 cls22_sup_w : OuterT2b c_F4_outer_2_cls22_sup_w 1.4553567035549e-7 cls222_K : OuterEnv c_F4_outer_2_cls222_K 1.1366649077025e5 cls223a1_Kprime : OuterEnv c_F4_outer_2_cls223a1_Kprime 1.9482089850067e4 cls223b0_Kprime : OuterEnv c_F4_outer_2_cls223b0_Kprime 2.6787873559825e4 cls23_K : OuterEnv c_F4_outer_2_cls23_K 2.2730345983907e4 cls24_sup_w2_over_Theta : OuterT3b c_F4_outer_2_cls24_sup_w2_over_Theta 7.6534129247832e-8 sup_e1 : ∀ t ∈ Icc (0 : ℝ) 1, epsOmY (yO t) * |auxE1 t| ≤ 7.6911692129824e-12 sup_e2_over_theta : ∀ t ∈ Icc (0 : ℝ) 1, epsOmY (yO t) * (1 - t) ^ 5 ≤ 5.3311122344754e-12 sup_thetaQ : ∀ t ∈ Icc (0 : ℝ) 1, epsOmY (yO t) * t ^ 4 / (1 + 3 * t + 6 * t ^ 2) ^ 2 ≤ 3.7059901811292e-15 sup_theta_pp : ∀ t ∈ Icc (0 : ℝ) 1, epsOmY (yO t) * |auxTh2 t| ≤ 2.2192023469993e-11"
+],
+"SAD1/NumD1L2.lean:NumRamp2": [
+"structure NumRamp2 : Prop where cls22_data_2_1 : RampTab2 c_F2_ramp_2_cls22_data_2_1 1 4.8621585516867e4 cls22_data_2_2 : RampTab2 c_F2_ramp_2_cls22_data_2_2 2 2.7888683877841e7 cls222_sup_w : RampPlain2 c_F2_ramp_2_cls222_sup_w 2.4399891990225e2 cls223a1_sup_dw : RampPlain2 c_F2_ramp_2_cls223a1_sup_dw 1.6761677059161e1 cls223b0_sup_dw : RampPlain2 c_F2_ramp_2_cls223b0_sup_dw 5.0285031177416e1 cls23_data_2_1 : RampTab2 c_F2_ramp_2_cls23_data_2_1 1 3.3906566661822e3 cls23_data_2_2 : RampTab2 c_F2_ramp_2_cls23_data_2_2 2 1.7008704385929e6 cls23_data_3_1 : RampTab2 c_F2_ramp_2_cls23_data_3_1 1 3.3906566661822e3 cls23_data_3_2 : RampTab2 c_F2_ramp_2_cls23_data_3_2 2 1.7008704385929e6 cls23_data_3_3 : RampTab2 c_F2_ramp_2_cls23_data_3_3 3 9.0563925248641e8 cls24_data_2_1 : RampTab2 c_F2_ramp_2_cls24_data_2_1 1 3.8698488387911e1 cls24_data_2_2 : RampTab2 c_F2_ramp_2_cls24_data_2_2 2 1.8539510826514e4 cls24_young_1 : RampYoung2 c_F2_ramp_2_cls24_young_1 1 9.1814653565846e1 cls24_young_2 : RampYoung2 c_F2_ramp_2_cls24_young_2 2 3.6696749684594e4 q_0_0 : RampQ2 c_F2_ramp_2_q_0_0 3.0154376213665e0 0 0 2.2375062007936e0 q_1_1 : RampQ2 c_F2_ramp_2_q_1_1 1.1855212858759e2 0 1 7.1504510596001e4 q_2_1 : RampQ2 c_F2_ramp_2_q_2_1 9.5088494864409e4 6.8488806856386e2 1 4.320093203643e6 q_2_2 : RampQ2 c_F2_ramp_2_q_2_2 9.5088494864409e4 6.8488806856386e2 2 2.9815543021256e9 top2_1 : RampTab2 c_F2_ramp_2_top2_1 1 4.5509648516289e5 top2_2 : RampTab2 c_F2_ramp_2_top2_2 2 3.4291709739806e8 top222_sup_w : RampPlain2 c_F2_ramp_2_top222_sup_w 1.5166793824103e2 top223a1_sup_dw : RampPlain2 c_F2_ramp_2_top223a1_sup_dw 3.3523354118321e1 top223b0_sup_dw : RampPlain2 c_F2_ramp_2_top223b0_sup_dw 1.8856886691531e1 topY_1 : RampYoung2 c_F2_ramp_2_topY_1 1 3.7498336115534e6 topY_2 : RampYoung2 c_F2_ramp_2_topY_2 2 1.0541625384787e9"
+],
+"SAD1/NumD1L2.lean:NumRampAux2": [
+"structure NumRampAux2 : Prop where C_eta : ∀ t ∈ Icc (0 : ℝ) 1, |-5 * sPoly t * sPoly1 t / Real.log 2 + sPoly1 t ^ 2 / Real.log 2 ^ 2 + sPoly t * sPoly2 t / Real.log 2 ^ 2| ≤ 1.5835312516429e1 infl_tab_2_1 : ∀ t ∈ Icc (0 : ℝ) 1, |dS2 t / Real.log 2 * (28 / yR t)| * convY (yR t) 1 ≤ 3.64368408125e7 infl_tab_2_2 : ∀ t ∈ Icc (0 : ℝ) 1, |dS2 t / Real.log 2 * (28 / yR t)| * convY (yR t) 2 ≤ 1.9788995744e10"
+],
+"SAD1/NumD1L2.lean:NumZone2": [
+"structure NumZone2 : Prop where Ycoef_250_350_lvl2 : ∀ t ∈ Icc (0 : ℝ) 1, Yz2 t ≤ 5.6631530503167e3"
+],
+"SAD1/NumD1L2.lean:OuterEnv": [
+"def OuterEnv (l : Comps) (lit : ℝ) : Prop := ∀ t ∈ Icc (0 : ℝ) 1, prof BOE l t ≤ lit"
+],
+"SAD1/NumD1L2.lean:OuterT2b": [
+"def OuterT2b (l : Comps) (lit : ℝ) : Prop := ∀ t ∈ Icc (0 : ℝ) 1, prof BO l t * epsOmY (yO t) ≤ lit"
+],
+"SAD1/NumD1L2.lean:OuterT3b": [
+"def OuterT3b (l : Comps) (lit : ℝ) : Prop := ∀ t ∈ Icc (0 : ℝ) 1, (prof BO3 l t / (1 + 3 * t + 6 * t ^ 2)) ^ 2 * epsOmY (yO t) ≤ lit"
+],
+"SAD1/NumD1L2.lean:RampPlain2": [
+"def RampPlain2 (l : Comps) (lit : ℝ) : Prop := ∀ t ∈ Icc (0 : ℝ) 1, prof BR l t ≤ lit"
+],
+"SAD1/NumD1L2.lean:RampQ2": [
+"def RampQ2 (l : Comps) (Ghat YC : ℝ) (M : ℕ) (lit : ℝ) : Prop := ∀ t ∈ Icc (0 : ℝ) 1, (prof BR l t * epsOmY (yR t) + (Ghat * (epsOmY (yR t) * sPoly t ^ 2) + YC * (epsOmY (yR t) * |NumD1.rhoR t| / 2))) * convY (yR t) M ≤ lit"
+],
+"SAD1/NumD1L2.lean:RampTab2": [
+"def RampTab2 (l : Comps) (M : ℕ) (lit : ℝ) : Prop := ∀ t ∈ Icc (0 : ℝ) 1, prof BR l t * epsOmY (yR t) * convY (yR t) M ≤ lit"
+],
+"SAD1/NumD1L2.lean:RampYoung2": [
+"def RampYoung2 (l : Comps) (M : ℕ) (lit : ℝ) : Prop := ∀ t ∈ Icc (0 : ℝ) 1, (prof BR3 l t / (10 - 15 * t + 6 * t ^ 2)) ^ 2 * epsOmY (yR t) * convY (yR t) M ≤ lit"
+],
+"SAD1/NumD1L2.lean:Yz2": [
+"def Yz2 (t : ℝ) : ℝ := (8.4096366057958e2 + 1.1901112992203e1 / Real.log 2) * chiA t + (2.2013882107988e1 + 1.031900729494e0 / Real.log 2) * √(chiA t) * qZ t + (2.2013882106975e0 + 1.0319007237768e-1 / Real.log 2) * qZ t ^ 2 + ((1.8059374786437e3 + 0 / Real.log 2) * chiB t + (1.5689171680607e-9 + 0 / Real.log 2) * √(chiB t) * qZ t + (1.2532387051915e-12 + 0 / Real.log 2) * qZ t ^ 2) + 9.3380108272694e-2 * gZ2 t ^ 2"
+],
+"SAD1/NumD1L2.lean:gZ2": [
+"def gZ2 (t : ℝ) : ℝ := (5 * √(chiB t) + qZ t) * wBz t + √(chiB t) * wB1z t"
+],
+"SAD1/NumD1L2.lean:wB1z": [
+"def wB1z (t : ℝ) : ℝ := if t ≤ 4 / 5 then 0 else 5 * 6.8055271469067e0 / Real.log (7 / 5)"
+],
+"SAD1/NumD1L2.lean:wBz": [
+"def wBz (t : ℝ) : ℝ := if t ≤ 4 / 5 then 8.0014218296859e0 else 8.0014218296859e0 + 6.8055271469067e0 * (5 * t - 4)"
+],
+"Shrinker.lean:D": [
+"def D : ℝ := ‖S.Γ 0‖"
+],
+"Shrinker.lean:Shrinker": [
+"structure Shrinker where Γ : ℝ → ℂ smooth : ContDiff ℝ ∞ Γ unit : ∀ x, ‖deriv Γ x‖ = 1 sym : ∀ x, Γ (-x) = conj (Γ x) tip_tangent : deriv Γ 0 = -Complex.I profile : ∀ x, deriv (deriv (curv Γ)) x = 1 / 4 * inner ℝ (Γ x) (Complex.I * deriv Γ x) sigmaTip : ℝ q_asymp : Tendsto (fun x => inner ℝ (Γ x) (deriv Γ x) - x) atTop (𝓝 sigmaTip) rayDir : ℂ rayDir_tendsto : Tendsto (deriv Γ) atTop (𝓝 rayDir)"
+],
+"Shrinker.lean:T": [
+"def T (x : ℝ) : ℂ := deriv S.Γ x"
+],
+"Shrinker.lean:X0": [
+"def X0 : ℝ := 8 - S.sigmaTip"
+],
+"Shrinker.lean:k": [
+"def k (x : ℝ) : ℝ := curv S.Γ x"
+],
+"Shrinker.lean:m": [
+"def m (x : ℝ) : ℝ := deriv S.k x"
+],
+"Shrinker.lean:nu": [
+"def nu (x : ℝ) : ℂ := Complex.I * S.T x"
+],
+"Shrinker.lean:p": [
+"def p (x : ℝ) : ℝ := inner ℝ (S.Γ x) (S.nu x)"
+],
+"Shrinker.lean:q": [
+"def q (x : ℝ) : ℝ := inner ℝ (S.Γ x) (S.T x)"
+],
+"Shrinker.lean:rayH": [
+"def rayH (z : ℂ) : ℝ := (conj S.rayDir * z).im"
+],
+"Shrinker.lean:rayY": [
+"def rayY (z : ℂ) : ℝ := (conj S.rayDir * z).re"
+],
+"Shrinker.lean:sigma": [
+"def sigma (x : ℝ) : ℝ := x + S.sigmaTip"
+],
+"Shrinker.lean:turning": [
+"def turning (X : ℝ) : ℝ := ∫ x in (0 : ℝ)..X, S.k x"
+],
+"TipRay/ChartNum.lean:ChartNum": [
+"structure ChartNum (S : Shrinker) (D : SlowData) : Prop where ramp_chi : ∀ k : Fin 4, ∃ M : ℝ → ℝ, IntervalIntegrable (fun σ => wW (σ + -S.sigmaTip) * M σ ^ 2) MeasureTheory.volume (14 - ws19) (28 + ws19) ∧ (∫ σ in (14 - ws19)..(28 + ws19), wW (σ + -S.sigmaTip) * M σ ^ 2) ≤ XRamp k ∧ ∀ σ ∈ Icc (14 - ws19) (28 + ws19), M σ ≤ chiRamp k ∧ ∀ α w0 w1 w2 : ℝ, |α| ≤ alpha1 → RampBox w0 w1 w2 → |chiAddV D k α (-S.sigmaTip) σ w2 (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ M σ ramp_jet : ∀ σ ∈ Icc (14 - ws19) (28 + ws19), ∀ α w0 w1 w2 : ℝ, |α| ≤ alpha1 → RampBox w0 w1 w2 → |beta22V σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ b22R ∧ |beta32V σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ b32R ∧ |beta33V σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ b33R ∧ |dbeta22V σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ db22R ∧ |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 .Y - σ| ≤ eR ∧ |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 .Y / (σ * (PJ 0).eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)) - 1| ≤ epsR ∧ ∀ m : ℕ, m ≤ 3 → (PJ 0).eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) * (σ / chartVal S D (-S.sigmaTip) α σ w0 w1 w2 .Y) ^ (2 * m) * wW (chartVal S D (-S.sigmaTip) α σ w0 w1 w2 .Y + -S.sigmaTip) / wW (σ + -S.sigmaTip) ≤ 1 + rhoR core : ∀ σ ∈ Icc (28 : ℝ) 60, ∀ α w0 w1 w2 : ℝ, |α| ≤ alpha1 → CoreBox σ w0 w1 w2 → |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 .Y - σ| ≤ eC ∧ |chiAddV D 0 α (-S.sigmaTip) σ w2 (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ chiC0 ∧ |chiAddV D 1 α (-S.sigmaTip) σ w2 (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ chiC1 shell : ∀ σ ∈ Icc (54.75 : ℝ) 57.76, ∀ α w0 w1 w2 : ℝ, |α| ≤ 2.5e-4 → ShellBox w0 w1 w2 → (∀ k : Fin 5, |Ak k σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) + pExp ^ (k : ℕ) * (Uprof α σ - Uprof α (chartVal S D (-S.sigmaTip) α σ w0 w1 w2 .Y))| ≤ AshK k) ∧ |Bk2 2 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh22 ∧ |Bk2 3 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh32 ∧ |Bk3 3 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh33 ∧ |Bk2 4 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh42 ∧ |Bk3 4 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh43 ∧ |Bk4 4 σ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh44 ∧ |EQ 4 (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)| ≤ Bsh422 ∧ |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 .Y - σ| ≤ eSh ∧ |chartVal S D (-S.sigmaTip) α σ w0 w1 w2 .Y / (σ * (PJ 0).eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2)) - 1| ≤ epsSh ∧ ∀ m : ℕ, m ≤ 8 → (PJ 0).eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) * (σ / chartVal S D (-S.sigmaTip) α σ w0 w1 w2 .Y) ^ m ≤ 1 + rhoSh ∧ (chartVal S D (-S.sigmaTip) α σ w0 w1 w2 .Y / σ) ^ m / (PJ 0).eval (chartVal S D (-S.sigmaTip) α σ w0 w1 w2) ≤ 1 + rhoSh"
+],
+"TipRay/ChartNum.lean:Pj": [
+"def Pj (D : SlowData) (α : ℝ) (j : ℕ) (x : ℝ) : ℝ := α * iteratedDeriv (j + 1) D.psi3 x + α ^ 2 * iteratedDeriv (j + 1) D.h2 x"
+]
+}

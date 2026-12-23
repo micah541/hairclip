@@ -51,3 +51,6 @@ Status in the text: Theorem P2 is stated with its repaired proof. Step 3 and ste
 1. The analytic steps of Theorem P2 are hand proofs.
 2. v43, base_change, graph_factor, lambda_factor, alpha_shift, cone_ray are not pinned; manifest v42 pending.
 3. k_max of the true curve at t_1 is not certified (no consumer).
+
+## Dec 23, 2026 (after STEP4_RECHECK)
+- `lem:res`: the text now says that the norm of r on L2(9.25,17.25) is the local one computed by `lin43.py`; only S_2 is bounded through R_2. The old sentence would have given S_r 3.2e-15 and level 5.38e-14. No certified number changes.
