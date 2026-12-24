@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/chart.py", line 205, in <module>
+    selftest()
+    ~~~~~~~~^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/chart.py", line 136, in selftest
+    d=CEx.ev(ECE[k_],mv)-Dk[k_]; err=abs(d-E[k_].v); assert bool(err<=arb('1e-20')*(1+abs(d))) and (d-E[k_].v).contains(0),(s0,t,k_,d,E[k_].v)
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (3, (0, 0, 0), 0, [-0.3775316989160078 +/- 4.96e-17], [-0.3775316989160078 +/- 5.22e-17])
+rc=1

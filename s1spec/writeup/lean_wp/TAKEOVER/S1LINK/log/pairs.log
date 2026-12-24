@@ -1,0 +1,10 @@
+new 1063 {'PASS': 1062, 'HAND': 1} old 1065 {'PASS': 1064, 'HAND': 1}
+only old ['S1 link: decaying solutions of the step-1 box lie in the prof.pkl box', 'S1 link: the step-1 solution lies in the prof2.pkl box']
+only new []
+literal differs []
+status differs []
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/pairs.py", line 6, in <module>
+    d=[k for k in c if (n[k]['own_lo'],n[k]['own_hi'])!=(o[k]['own_lo'],o[k]['own_hi'])]; print('stored bound differs in',len(d),'rows')
+                        ~~~~^^^^^^^^^^
+KeyError: 'own_lo'

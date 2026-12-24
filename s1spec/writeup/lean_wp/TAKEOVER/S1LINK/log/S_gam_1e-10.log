@@ -1,0 +1,12 @@
+H (block formula) = [['[0.6614819 +/- 2.54e-8]', '[0.7554758 +/- 5.87e-8]', '[74.60757 +/- 4.61e-6]'], ['[0.7554758 +/- 6.59e-8]', '[1.574092 +/- 2.34e-7]', '[140.38148 +/- 8.39e-6]'], ['[+/- 9.75e-9]', '[+/- 1.54e-8]', '[30.90675 +/- 1.97e-6]']] max diff to inverse 1.398444630213099e-05 6.992169751640631e-06
+selftest t30 0.5486001260578632 [0.5 +/- 0.0714] 9.138351987073603e-05 [+/- 0.369] 0.548599020600206
+selftest t2_1 -2.25 [+/- 3.69e+8] 9.138351987073603e-05 [+/- 0.369] -0.8137739173425225
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/nl0.py", line 338, in <module>
+    selftest()
+    ~~~~~~~~^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/nl0.py", line 171, in selftest
+    for n in lit: print('selftest',n,float(lit[n]),lit[n].str(5),float(f(0,0,1)),f(0,0,1).str(5),float(own[n]),flush=True); assert abs(float(lit[n])-float(own[n]))<1e-4*(1+abs(float(own[n])))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+rc=1

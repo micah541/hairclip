@@ -1,0 +1,12 @@
+# P2NEW log (resumable)
+- Rules: write only here; python3 -I, nice 19, OMP_NUM_THREADS=2, one process.
+- Read: P2PLAN all + scripts, Cert4Split/Statements, HandOff, Defs2Families, FarHandOff, StatementPi, DefsChart, HANDOFF_TEST (all code), step4_proof_v4 l.166-210, 240-530, 800-975.
+- scratch: /tmp/claude-1000/s/232534144914/scratchpad/p2new (base.npz = kappa jets of all 181 slabs at 3 times; rebuild with scripts/ext.py).
+- SIGN ERROR in P2PLAN found: feedback must be c = c~ + K g.
+- Weight fixed (FORMS.md): rate 0.0716 at theta 0.05, K=8, all slabs 2..180 (scripts/rates.py, out/rates.txt).
+- Done after the weight: sym_p2.py (16 identities, all 0), resid.py (179 slabs), switch0.py, level.py/level_all.py, closure.py, transfer.py (factors 1,2,4,10), rates2.py (final weight, all slabs), cut-off (cut.txt).
+- FORMS v2: outer zone to 1.9 l~, reserve 1/2 for x>=40. Weight, theta0, r0, K unchanged. P2KA had already certified v1 on all 179 slabs.
+- PROOF.md, BUDGET.md, KC_UNITS.md written. Open points: PROOF section 9.
+- VERSION 2 (Dec 23): STATEMENT_CHANGES, KC_UNITS_v2, FORMS_v3, BUDGET_v2, PROOF_v2 written. New scripts: sym_v2, v2num, closure2/3/4, nl2, transfer2/3, resid_zone, reuse (outputs in out/). Data in out/data (35 MB), scratchpad no longer needed.
+- transfer3 = transfer2 with N0 = 1.1e-12 (conclusion bound). reuse.py: old certified base numbers (last ball of slab 180) + new errors: all clauses pass, smallest free room H3 j=3 x1.79.
+- Open: certificates C1, C3-C5, C7; C6 sum with sup of partials over boxes. Nothing running.

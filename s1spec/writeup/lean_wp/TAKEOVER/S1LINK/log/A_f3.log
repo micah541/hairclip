@@ -1,0 +1,31 @@
+own F: lam [-0.256153222457746299 +/- 5.67e-20] scale 1.00000000000 g33/unscaled [+/- 1.23]
+gram 4
+PASS NumMod.m00 own 3.345645990506396 3.3456459905188662 lean 3.3456460019428196 room 3.41e-09 Lean interval [3.3456459813, 3.34564600194] 4.2
+PASS NumMod.m01 own -1.6057221496077576 -1.605722149603214 lean -1.6057173061991128 room 3.02e-06 Lean interval [-1.60572347457, -1.6057173062] 4.4
+PASS NumMod.m11 own 1.405943254441224 1.4059432544425026 lean 1.40594501526322 room 1.25e-06 Lean interval [1.40594190745, 1.40594501526] 4.4
+UNDECIDED NumMod.c0 own -2.5381228588518012 2.538122858852495 lean 4.0097609529508797e-07   4.5
+UNDECIDED NumMod.c1 own -1.9051799867279204 1.9051799867325154 lean 1.8786611331067902e-07   4.5
+PASS NumMod.r0 own -0.7828989044880151 -0.7828989044799188 lean -0.764824025338 room 2.36e-02 Lean interval [-0.801155319579, -0.764824025338] 4.5
+PASS NumMod.r1 own -2.5097873969936377 -2.5097873969909927 lean -2.4826645253 room 1.09e-02 Lean interval [-2.53695684494, -2.4826645253] 4.6
+UNDECIDED NumMod.g33L own -1.1583183038155103 1.2230290879388785 lean 0.0336038502922  Lean interval [0.0311073802489, 0.0336038502922] 4.6
+UNDECIDED NumMod.g33P own -1.1583183038155103 1.2230290879388785 lean 0.032993658638311524  Lean interval [0.0317168943236, 0.0329936586383] 4.6
+UNDECIDED NumMod.nf3 own nan nan lean 0.019476462749630063   4.7
+UNDECIDED NumMod.gA own -2.814390662341502 2.76304537502012 lean -0.024994642154649898  Lean interval [-0.0263511587247, -0.0249946421546] 4.7
+UNDECIDED NumMod.gB own -1.4591721044488908 1.4521103455118178 lean -0.00344493639824  Lean interval [-0.0036168864591, -0.00344493639824] 4.8
+PASS NumMod.gb G11 own 174.1943954111929 174.194395416493 lean 174.19505455555134 room 3.78e-06 Lean interval [174.193993332, 174.195054556] 4.8
+PASS NumMod.gb G12 own -89.59199291010053 -89.59199290820727 lean -89.59169076846167 room 3.37e-06 Lean interval [-89.5922618723, -89.5916907685] 4.8
+PASS NumMod.gb G22 own 46.143404345564626 46.14340434622754 lean 46.14346086272849 room 1.22e-06 Lean interval [46.1433422371, 46.1434608627] 4.9
+UNDECIDED NumMod.u3 / NumSpectral.u3res EPS1 own nan nan lean 6.6452e-05  u3 := L^T(rho f3)/rho - lamt f3 (own) 4.9
+UNDECIDED NumSpectral.u3res XU3 own -177.38275288509152 177.38275290561893 lean 1.02385e-05   4.9
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/f3.py", line 143, in <module>
+    if len(sys.argv)<2 or 'mod' in sys.argv: main()
+                                             ~~~~^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/f3.py", line 107, in main
+    Sg=sub(['g0'],['f1','f2','f3']); z=Sg[0,0].sqrt(); R.row('NumSpectral.proj123',z.lower(),z.upper(),C2.N3P,note='sharp: norm of the projection of g0'); z=G['g0','g0'].sqrt(); R.row('NumSpectral.g0norm',z.lower(),z.upper(),C2.N3E2)
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/f3.py", line 66, in sub
+    A=arb_mat([[G[i,j] for j in cons] for i in cons]); B=arb_mat([[G[i,j] for j in names] for i in cons]); X=A.inv()*B
+                                                                                                             ~~~~~^^
+  File "flint/types/arb_mat.pyx", line 379, in flint.types.arb_mat.arb_mat.inv
+ZeroDivisionError: matrix is singular
+rc=1

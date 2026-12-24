@@ -1,0 +1,65 @@
+H (block formula) = [['[0.66148190 +/- 1.87e-9]', '[0.75547582 +/- 1.64e-9]', '[74.607569 +/- 1.07e-7]'], ['[0.75547582 +/- 1.65e-9]', '[1.5740922 +/- 3.58e-8]', '[140.38148 +/- 1.39e-6]'], ['[-2.3291592e-11 +/- 5.15e-19]', '[-4.8455208e-11 +/- 5.60e-19]', '[30.906750 +/- 4.26e-7]']] max diff to inverse 3.1720779085987573e-16 1.7238155093455678e-16
+selftest t30 0.5486001260764891 [0.54860 +/- 1.27e-7] 9.138562479301018e-05 [9.1386e-5 +/- 3.84e-10] 0.548599020600206
+selftest t2_1 -0.813770875800401 [-0.8 +/- 0.0223] 9.138562479301018e-05 [9.1386e-5 +/- 3.84e-10] -0.8137739173425226
+selftest t1_1 0.22549874428659678 [0.2 +/- 0.0340] 9.138562479301018e-05 [9.1386e-5 +/- 3.84e-10] 0.22549953586129795
+selftest Lam 0.0005507577421956189 [0.00055 +/- 1.56e-6]
+selftest ok
+lin 0 [477.3870666455492, 63.83902297356463, 0.9598844148498884] -174.57339985123576 0
+lin 100 [2713.4246077528405, 560.7071417862288, 11.476603291953701] -1076.8997271706899 8
+lin 200 [2713.9451517874754, 562.6864340397719, 11.558312995583524] -1075.8848372890507 16
+lin 300 [2713.9451540087657, 562.686442034174, 11.558313322715591] -1075.8848330751598 24
+lin 400 [2713.9451540087657, 562.686442034174, 11.558313322715597] -1075.8848330751598 33
+lin 500 [2713.9451540087657, 562.686442034174, 11.558313322715597] -1075.8848330751598 41
+PASS NumNl0.lin0 own 48.30823111312432 55.88284631692753 lean 76.94034695625307 room 2.74e-01 ||Lam/alpha||: alpha=0 value [52.09554 +/- 5.62e-6], remainder norm*5e-4 3.79e+00 41.3
+PASS NumNl0.lin1 own 20.044429315182324 27.397595988658313 lean 62.937759037 room 5.65e-01 ||Lam/alpha||: alpha=0 value [23.7210 +/- 2.88e-5], remainder norm*5e-4 3.68e+00 41.9
+PASS NumNl0.lin2 own 3.089937247217877 3.7095666531312053 lean 4.48188254646 room 1.72e-01 ||Lam/alpha||: alpha=0 value [3.3997520 +/- 6.68e-8], remainder norm*5e-4 3.10e-01 41.9
+PASS NumNl0.off own 780.5884749237557 1371.1811912265648 lean 4676.89103258 room 7.07e-01  42.0
+PASS NumNl0.sl0 own -5.402394654219259e-08 5.4023946542192596e-08 lean 1.06361292386e-07 room 4.92e-01  172.7
+PASS NumNl0.sl1 own -1.0169476154642624e-07 1.0169476154642625e-07 lean 2.00014997231e-07 room 4.92e-01  172.7
+PASS NumNl0.sl2 own -2.229091542129612e-08 2.2290915421296123e-08 lean 4.32853910275e-08 room 4.85e-01  172.8
+PASS NumNl0.sl0 own -5.402394654219259e-08 5.4023946542192596e-08 lean 1.06361292386e-07 room 4.92e-01  128.3
+PASS NumNl0.sl1 own -1.0169476154642624e-07 1.0169476154642625e-07 lean 2.00014997231e-07 room 4.92e-01  128.4
+PASS NumNl0.sl2 own -2.229091542129612e-08 2.2290915421296123e-08 lean 4.32853910275e-08 room 4.85e-01  128.4
+PASS NumNl0.sg0.00 own None 4.4087298107496176e-48 lean 2.07017279865e-47 room 7.87e-01 Taylor in alpha, orders 0..3: 1.45e-65 + 4.38e-48 + 2.11e-50 + 6.19e-51 207.0
+PASS NumNl0.sg0.01 own None 5.869775912901685e-31 lean 1.09989487842e-27 room 9.99e-01 Taylor in alpha, orders 0..3: 1.66e-36 + 1.22e-46 + 5.79e-31 + 8.20e-33 207.1
+PASS NumNl0.sg0.11 own None 3.701092543843408e-17 lean 3.81551896732e-17 room 3.00e-02 Taylor in alpha, orders 0..3: 2.59e-28 + 2.70e-17 + 5.91e-19 + 9.37e-18 207.1
+PASS NumNl0.sg0.02 own None 2.763580777673361e-28 lean 1.87905694064e-27 room 8.53e-01 Taylor in alpha, orders 0..3: 2.76e-28 + 4.46e-47 + 2.84e-31 + 9.01e-33 207.1
+PASS NumNl0.sg0.12 own None 2.2682766061181726e-10 lean 2.54053252186e-10 room 1.07e-01 Taylor in alpha, orders 0..3: 3.24e-28 + 2.25e-10 + 1.16e-12 + 3.28e-13 207.2
+PASS NumNl0.sg0.22 own None 2.1537916858859174e-11 lean 2.33930606972e-11 room 7.93e-02 Taylor in alpha, orders 0..3: 3.42e-29 + 2.14e-11 + 1.10e-13 + 3.81e-14 207.2
+PASS NumNl0.sg1.00 own None 8.307411340283047e-48 lean 3.89651795357e-47 room 7.87e-01 Taylor in alpha, orders 0..3: 2.73e-65 + 8.26e-48 + 3.97e-50 + 1.17e-50 207.2
+PASS NumNl0.sg1.01 own None 1.106038034086082e-30 lean 2.07024206738e-27 room 9.99e-01 Taylor in alpha, orders 0..3: 3.13e-36 + 2.29e-46 + 1.09e-30 + 1.54e-32 207.3
+PASS NumNl0.sg1.11 own None 6.97395146274216e-17 lean 7.18162790342e-17 room 2.89e-02 Taylor in alpha, orders 0..3: 4.89e-28 + 5.10e-17 + 1.11e-18 + 1.77e-17 207.3
+PASS NumNl0.sg1.02 own None 5.196384204699712e-28 lean 3.53409979431e-27 room 8.53e-01 Taylor in alpha, orders 0..3: 5.19e-28 + 8.42e-47 + 5.34e-31 + 1.70e-32 207.3
+PASS NumNl0.sg1.12 own None 4.268521332169208e-10 lean 4.77593227846e-10 room 1.06e-01 Taylor in alpha, orders 0..3: 6.11e-28 + 4.24e-10 + 2.18e-12 + 6.16e-13 207.4
+PASS NumNl0.sg1.22 own None 4.057501414891562e-11 lean 4.40212413217e-11 room 7.83e-02 Taylor in alpha, orders 0..3: 6.44e-29 + 4.03e-11 + 2.07e-13 + 7.17e-14 207.4
+PASS NumNl0.sg2.00 own None 1.8018364973045515e-48 lean 8.35459286874e-48 room 7.84e-01 Taylor in alpha, orders 0..3: 5.92e-66 + 1.79e-48 + 8.62e-51 + 2.53e-51 207.4
+PASS NumNl0.sg2.01 own None 2.3991677535715346e-31 lean 4.43886671121e-28 room 9.99e-01 Taylor in alpha, orders 0..3: 6.82e-37 + 4.98e-47 + 2.37e-31 + 3.35e-33 207.5
+PASS NumNl0.sg2.11 own None 1.512784830339221e-17 lean 1.53987988092e-17 room 1.76e-02 Taylor in alpha, orders 0..3: 1.06e-28 + 1.11e-17 + 2.42e-19 + 3.83e-18 207.5
+PASS NumNl0.sg2.02 own None 1.1521102302233377e-28 lean 7.63735047233e-28 room 8.49e-01 Taylor in alpha, orders 0..3: 1.15e-28 + 1.79e-47 + 1.19e-31 + 3.72e-33 207.5
+PASS NumNl0.sg2.12 own None 9.38584080504118e-11 lean 1.03711799336e-10 room 9.50e-02 Taylor in alpha, orders 0..3: 1.32e-28 + 9.32e-11 + 4.78e-13 + 1.36e-13 207.6
+PASS NumNl0.sg2.22 own None 8.825414216581413e-12 lean 9.46000022502e-12 room 6.71e-02 Taylor in alpha, orders 0..3: 1.40e-29 + 8.76e-12 + 4.50e-14 + 1.56e-14 207.6
+strip3 0 1
+strip3 50 27
+strip3 100 53
+strip3 150 78
+UNDECIDED NumNl0.sm0.M1 own None 1.2442310662985036e-09 lean 1.11255692582e-09  own majorant, x-Taylor form on 1/64 cells, 8 sub-boxes 98.8
+PASS NumNl0.sm0.M2 own None 1.1096119944788727e-08 lean 1.20245162169e-08 room 7.72e-02 own majorant, x-Taylor form on 1/64 cells, 8 sub-boxes 98.8
+PASS NumNl0.sm0.M3 own None 1.2286522755803594e-16 lean 1.54249302192e-16 room 2.03e-01 own majorant, x-Taylor form on 1/64 cells, 8 sub-boxes 98.9
+UNDECIDED NumNl0.sm1.M1 own None 2.3439510218442086e-09 lean 2.09362479916e-09  own majorant, x-Taylor form on 1/64 cells, 8 sub-boxes 98.9
+PASS NumNl0.sm1.M2 own None 2.088088120936288e-08 lean 2.26045091669e-08 room 7.63e-02 own majorant, x-Taylor form on 1/64 cells, 8 sub-boxes 98.9
+PASS NumNl0.sm1.M3 own None 2.315138245859746e-16 lean 2.90330257897e-16 room 2.03e-01 own majorant, x-Taylor form on 1/64 cells, 8 sub-boxes 99.0
+UNDECIDED NumNl0.sm2.M1 own None 5.097045293668812e-10 lean 4.49897431286e-10  own majorant, x-Taylor form on 1/64 cells, 8 sub-boxes 99.0
+PASS NumNl0.sm2.M2 own None 4.591750219118214e-09 lean 4.90937008904e-09 room 6.47e-02 own majorant, x-Taylor form on 1/64 cells, 8 sub-boxes 99.0
+PASS NumNl0.sm2.M3 own None 5.022113043913928e-17 lean 6.22527303835e-17 room 1.93e-01 own majorant, x-Taylor form on 1/64 cells, 8 sub-boxes 99.1
+strip4 0 1
+strip4 25 36
+strip4 50 72
+strip4 75 107
+strip4 100 141
+strip4 125 176
+strip4 150 211
+strip4 175 247
+PASS NumNl0.sm0.M1 own None 1.0737327146183597e-09 lean 1.11255692582e-09 room 3.49e-02 own majorant, Taylor form in x and (z0,z1), 8 alpha cells 270.8
+PASS NumNl0.sm1.M1 own None 2.0227547608929857e-09 lean 2.09362479916e-09 room 3.39e-02 own majorant, Taylor form in x and (z0,z1), 8 alpha cells 270.8
+PASS NumNl0.sm2.M1 own None 4.398633809730932e-10 lean 4.49897431286e-10 room 2.23e-02 own majorant, Taylor form in x and (z0,z1), 8 alpha cells 270.9
+rc=0

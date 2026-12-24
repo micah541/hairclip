@@ -1,0 +1,23 @@
+start [1.539820637872 +/- 2.34e-13] [-2.50080627662 +/- 2.15e-12] mode badtail
+29 40 0.00742 5.88e-14 3.85e-13 4
+29 40 0.00165 5.83e-14 3.81e-13 8
+33 40 0.0782 1.85e-15 9.08e-15 12
+37 40 0.106 8.42e-17 3.53e-16 18
+41 60 0.574 5.75e-18 8.21e-17 30
+45 60 3.45 5.75e-18 5.64e-17 43
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/chain.py", line 38, in <module>
+    n,C=newton(K0,P0,X,N)
+        ~~~~~~^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/chain.py", line 30, in newton
+    kc,pc=arb(K0.mid()),arb(P0.mid()); uc,U,V=tube(K0,P0,X,N); _,e=tail(X); J=[[V[0][0],V[1][0]],[V[0][1],V[1][1]]]
+                                              ~~~~^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/chain.py", line 26, in tube
+    c,u,V=step(u,V,H,N); _,uc,_=step(uc,[],H,N); u=[a.intersection(b+V[0][j]*d[0]+V[1][j]*d[1]) for j,(a,b) in enumerate(zip(u,uc))]
+          ~~~~^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/prof.py", line 49, in step
+    U=apriori(u0,fb,h)
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/S1LINK/scripts/prof.py", line 45, in apriori
+    raise RuntimeError('apriori')
+RuntimeError: apriori
+rc=1
