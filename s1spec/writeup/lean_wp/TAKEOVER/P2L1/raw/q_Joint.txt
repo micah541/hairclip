@@ -1,0 +1,71 @@
+== Joint
+CWFlow/Hairclip/P2/Joint.lean:40:36: error: unsolved goals
+P q q' θ th th' : ℝ → ℝ
+X a0 y1 κ m2 e R A K Ke d : ℝ
+hX : 0 ≤ X
+ha : 0 ≤ a0
+haX : a0 ≤ X
+hy : y1 ≤ X
+P0 : ∀ x ∈ Icc 0 X, 0 ≤ P x
+Pc : ContinuousOn P (Icc 0 X)
+qc : ContinuousOn q (Icc 0 X)
+qc' : ContinuousOn q' (Icc 0 X)
+θc : Continuous θ
+tc : ContinuousOn th (Icc 0 X)
+tc' : ContinuousOn th' (Icc 0 X)
+κ0 : 0 ≤ κ
+R0 : 0 ≤ R
+hq : ∀ x ∈ Icc 0 X, |q' x - q x| ≤ κ
+hq0 : ∀ x ∈ Icc 0 a0, q' x = q x
+hq1 : ∀ x ∈ Icc 0 y1, q x = 1
+rf : ∀ (x : ℝ), θ x = e - θ (m2 - x)
+hm : ∀ x ∈ Icc a0 X, m2 - x ∈ Icc 0 y1
+hP : ∀ x ∈ Icc a0 X, P x ≤ R ^ 2 * P (m2 - x)
+hA : (wl2 P 0 X fun x => q x * (θ x - th x)) ≤ A
+hK : wl2 P 0 X th ≤ K
+hKe : (wl2 P 0 X fun x => e) ≤ Ke
+hd : (wl2 P 0 X fun x => q' x * (th x - th' x)) ≤ d
+ii : ∀ {f : ℝ → ℝ}, ContinuousOn f (Icc 0 X) → IntervalIntegrable f volume 0 X
+θc' : ContinuousOn θ (Icc 0 X)
+s1 : Icc a0 X ⊆ Icc 0 X
+ia : ∀ {f : ℝ → ℝ}, ContinuousOn f (Icc 0 X) → IntervalIntegrable f volume a0 X
+Pa : ∀ x ∈ Icc a0 X, 0 ≤ P x
+y0 : 0 ≤ y1
+s2 : Icc 0 y1 ⊆ Icc 0 X
+iy : ∀ {f : ℝ → ℝ}, ContinuousOn f (Icc 0 X) → IntervalIntegrable f volume 0 y1
+Py : ∀ x ∈ Icc 0 y1, 0 ≤ P x
+mono : ∀ {f : ℝ → ℝ} {B : ℝ}, ContinuousOn f (Icc 0 X) → wl2 P 0 X f ≤ B → wl2 P a0 X f ≤ B
+c1 : ContinuousOn (fun x => θ x - th x) (Icc 0 X)
+h1 : wl2 P 0 y1 θ ≤ (wl2 P 0 y1 fun x => θ x - th x) + wl2 P 0 y1 th
+e1 : (fun x => θ x - th x + th x) = θ
+x : ℝ
+hx : x ∈ Icc 0 y1
+⊢ P x * (θ x - th x) ^ 2 = P x * (q * fun x => θ x - th x) x ^ 2
+CWFlow/Hairclip/P2/Joint.lean:91:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in 0..X, (P * (fun x => (q' x - q x) * (θ x - th x)) ^ 2) x
+in the target expression
+  √(∫ (x : ℝ) in 0..X, P x * (fun x => (q' x - q x) * (θ x - th x)) x ^ 2) =
+    √(∫ (x : ℝ) in a0..X, P x * (fun x => (q' x - q x) * (θ x - th x)) x ^ 2)
+
+P q q' θ th th' : ℝ → ℝ
+X a0 y1 κ m2 e R A K Ke d : ℝ
+hX : 0 ≤ X
+ha : 0 ≤ a0
+haX : a0 ≤ X
+hy : y1 ≤ X
+P0 : ∀ x ∈ Icc 0 X, 0 ≤ P x
+Pc : ContinuousOn P (Icc 0 X)
+qc : ContinuousOn q (Icc 0 X)
+qc' : ContinuousOn q' (Icc 0 X)
+θc : Continuous θ
+tc : ContinuousOn th (Icc 0 X)
+tc' : ContinuousOn th' (Icc 0 X)
+κ0 : 0 ≤ κ
+R0 : 0 ≤ R
+hq : ∀ x ∈ Icc 0 X, |q' x - q x| ≤ κ
+hq0 : ∀ x ∈ Icc 0 a0, q' x = q x
+hq1 : ∀ x ∈ Icc 0 y1, q x = 1
+rf : ∀ (x : ℝ), θ x = e - θ (m2 - x)
+hm : ∀ x ∈ Icc a0 X, m2 - x ∈ Icc 0 y1
+hP : ∀ x ∈ Icc a0 X, P x ≤ R ^ 2 * P (m2 - x)
+hA : (wl2 P 0 X fun x => q x * (θ x - th x)) ≤ A

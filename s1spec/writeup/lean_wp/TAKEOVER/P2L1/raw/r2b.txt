@@ -1,0 +1,44 @@
+== TimeDer
+CWFlow/Hairclip/P2/TimeDer.lean:81:40: error: Type mismatch
+  param_int hX ?m.614 ?m.615 (fun s hs x hx => ?m.620) hτ
+has type
+  HasDerivAt (fun s => ∫ (x : ℝ) in 0..X, ?m.612 s x) (∫ (x : ℝ) in 0..X, ?m.613 τ x) τ
+but is expected to have type
+  HasDerivAt (fun τ => ∫ (x : ℝ) in 0..X, w x * Z τ x * u τ x ^ 2)
+    (∫ (x : ℝ) in 0..X, w x * Zτ τ x * u τ x ^ 2 + 2 * (w x * Z τ x * u τ x * uτ τ x)) τ
+CWFlow/Hairclip/P2/TimeDer.lean:93:30: error(lean.unknownIdentifier): Unknown identifier `IsCDF`
+
+Note: It is not possible to treat `IsCDF` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/P2/TimeDer.lean:100:49: error(lean.unknownIdentifier): Unknown identifier `isOpen_U`
+CWFlow/Hairclip/P2/TimeDer.lean:94:84: error: unsolved goals
+I : Set ℝ
+γ : ℝ × ℝ → ℂ
+p : ℝ
+h : sorry
+hs : U1.SymAbout I γ p
+t l : ℝ
+ht : t ∈ I
+c x : ℝ
+e1 : HasDerivAt (fun σ => t + l ^ 4 * σ) (l ^ 4) 0
+e2 : HasDerivAt (fun σ => l + -c * l * σ) (-c * l) 0
+h1 : HasDerivAt (fun σ => scJ γ p (t + l ^ 4 * σ) (l + -c * l * σ) 0 x) (angRHS (scJ γ p t l) c x) 0
+⊢ angRHS (scJ γ p t l) c x = (fderiv ℝ (ang γ p) (t, l * x)) (l ^ 4, -c * l * x)
+CWFlow/Hairclip/P2/TimeDer.lean:111:23: error(lean.unknownIdentifier): Unknown identifier `IsCDF`
+
+Note: It is not possible to treat `IsCDF` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/P2/TimeDer.lean:123:26: error(lean.unknownIdentifier): Unknown identifier `IsCDF`
+
+Note: It is not possible to treat `IsCDF` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/P2/TimeDer.lean:129:52: error(lean.unknownIdentifier): Unknown identifier `isOpen_U`
+'CWFlow.Hairclip.P2.cut_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/P2/TimeDer.lean:138:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.P2.cut_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.P2.cut_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CWFlow.Hairclip.P2.angRHS_joint' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/P2/TimeDer.lean:140:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.P2.angRHS_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.P2.angRHS_joint' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/P2/TimeDer.lean: rc=1 killed=False time=75s lowest_commit=3563MB

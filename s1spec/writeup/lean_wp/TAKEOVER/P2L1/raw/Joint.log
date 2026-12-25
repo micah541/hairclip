@@ -1,0 +1,175 @@
+CWFlow/Hairclip/P2/Joint.lean:40:36: error: unsolved goals
+P q q' θ th th' : ℝ → ℝ
+X a0 y1 κ m2 e R A K Ke d : ℝ
+hX : 0 ≤ X
+ha : 0 ≤ a0
+haX : a0 ≤ X
+hy : y1 ≤ X
+P0 : ∀ x ∈ Icc 0 X, 0 ≤ P x
+Pc : ContinuousOn P (Icc 0 X)
+qc : ContinuousOn q (Icc 0 X)
+qc' : ContinuousOn q' (Icc 0 X)
+θc : Continuous θ
+tc : ContinuousOn th (Icc 0 X)
+tc' : ContinuousOn th' (Icc 0 X)
+κ0 : 0 ≤ κ
+R0 : 0 ≤ R
+hq : ∀ x ∈ Icc 0 X, |q' x - q x| ≤ κ
+hq0 : ∀ x ∈ Icc 0 a0, q' x = q x
+hq1 : ∀ x ∈ Icc 0 y1, q x = 1
+rf : ∀ (x : ℝ), θ x = e - θ (m2 - x)
+hm : ∀ x ∈ Icc a0 X, m2 - x ∈ Icc 0 y1
+hP : ∀ x ∈ Icc a0 X, P x ≤ R ^ 2 * P (m2 - x)
+hA : (wl2 P 0 X fun x => q x * (θ x - th x)) ≤ A
+hK : wl2 P 0 X th ≤ K
+hKe : (wl2 P 0 X fun x => e) ≤ Ke
+hd : (wl2 P 0 X fun x => q' x * (th x - th' x)) ≤ d
+ii : ∀ {f : ℝ → ℝ}, ContinuousOn f (Icc 0 X) → IntervalIntegrable f volume 0 X
+θc' : ContinuousOn θ (Icc 0 X)
+s1 : Icc a0 X ⊆ Icc 0 X
+ia : ∀ {f : ℝ → ℝ}, ContinuousOn f (Icc 0 X) → IntervalIntegrable f volume a0 X
+Pa : ∀ x ∈ Icc a0 X, 0 ≤ P x
+y0 : 0 ≤ y1
+s2 : Icc 0 y1 ⊆ Icc 0 X
+iy : ∀ {f : ℝ → ℝ}, ContinuousOn f (Icc 0 X) → IntervalIntegrable f volume 0 y1
+Py : ∀ x ∈ Icc 0 y1, 0 ≤ P x
+mono : ∀ {f : ℝ → ℝ} {B : ℝ}, ContinuousOn f (Icc 0 X) → wl2 P 0 X f ≤ B → wl2 P a0 X f ≤ B
+c1 : ContinuousOn (fun x => θ x - th x) (Icc 0 X)
+h1 : wl2 P 0 y1 θ ≤ (wl2 P 0 y1 fun x => θ x - th x) + wl2 P 0 y1 th
+e1 : (fun x => θ x - th x + th x) = θ
+x : ℝ
+hx : x ∈ Icc 0 y1
+⊢ P x * (θ x - th x) ^ 2 = P x * (q * fun x => θ x - th x) x ^ 2
+CWFlow/Hairclip/P2/Joint.lean:91:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in 0..X, (P * (fun x => (q' x - q x) * (θ x - th x)) ^ 2) x
+in the target expression
+  √(∫ (x : ℝ) in 0..X, P x * (fun x => (q' x - q x) * (θ x - th x)) x ^ 2) =
+    √(∫ (x : ℝ) in a0..X, P x * (fun x => (q' x - q x) * (θ x - th x)) x ^ 2)
+
+P q q' θ th th' : ℝ → ℝ
+X a0 y1 κ m2 e R A K Ke d : ℝ
+hX : 0 ≤ X
+ha : 0 ≤ a0
+haX : a0 ≤ X
+hy : y1 ≤ X
+P0 : ∀ x ∈ Icc 0 X, 0 ≤ P x
+Pc : ContinuousOn P (Icc 0 X)
+qc : ContinuousOn q (Icc 0 X)
+qc' : ContinuousOn q' (Icc 0 X)
+θc : Continuous θ
+tc : ContinuousOn th (Icc 0 X)
+tc' : ContinuousOn th' (Icc 0 X)
+κ0 : 0 ≤ κ
+R0 : 0 ≤ R
+hq : ∀ x ∈ Icc 0 X, |q' x - q x| ≤ κ
+hq0 : ∀ x ∈ Icc 0 a0, q' x = q x
+hq1 : ∀ x ∈ Icc 0 y1, q x = 1
+rf : ∀ (x : ℝ), θ x = e - θ (m2 - x)
+hm : ∀ x ∈ Icc a0 X, m2 - x ∈ Icc 0 y1
+hP : ∀ x ∈ Icc a0 X, P x ≤ R ^ 2 * P (m2 - x)
+hA : (wl2 P 0 X fun x => q x * (θ x - th x)) ≤ A
+hK : wl2 P 0 X th ≤ K
+hKe : (wl2 P 0 X fun x => e) ≤ Ke
+hd : (wl2 P 0 X fun x => q' x * (th x - th' x)) ≤ d
+ii : ∀ {f : ℝ → ℝ}, ContinuousOn f (Icc 0 X) → IntervalIntegrable f volume 0 X
+θc' : ContinuousOn θ (Icc 0 X)
+s1 : Icc a0 X ⊆ Icc 0 X
+ia : ∀ {f : ℝ → ℝ}, ContinuousOn f (Icc 0 X) → IntervalIntegrable f volume a0 X
+Pa : ∀ x ∈ Icc a0 X, 0 ≤ P x
+y0 : 0 ≤ y1
+s2 : Icc 0 y1 ⊆ Icc 0 X
+iy : ∀ {f : ℝ → ℝ}, ContinuousOn f (Icc 0 X) → IntervalIntegrable f volume 0 y1
+Py : ∀ x ∈ Icc 0 y1, 0 ≤ P x
+mono : ∀ {f : ℝ → ℝ} {B : ℝ}, ContinuousOn f (Icc 0 X) → wl2 P 0 X f ≤ B → wl2 P a0 X f ≤ B
+n1 : wl2 P 0 y1 θ ≤ A + K
+AK : 0 ≤ A + K
+n2 : (wl2 P a0 X fun x => θ (m2 - x)) ≤ R * (A + K)
+n3 : (wl2 P a0 X fun x => θ x - th x) ≤ Ke + R * (A + K) + K
+c1 : ContinuousOn (fun x => θ x - th x) (Icc 0 X)
+cd : ContinuousOn (fun x => (q' x - q x) * (θ x - th x)) (Icc 0 X)
+h0 : ∫ (x : ℝ) in 0..a0, P x * ((q' x - q x) * (θ x - th x)) ^ 2 = 0
+⊢ √(∫ (x : ℝ) in 0..X, P x * (fun x => (q' x - q x) * (θ x - th x)) x ^ 2) =
+    √(∫ (x : ℝ) in a0..X, P x * (fun x => (q' x - q x) * (θ x - th x)) x ^ 2)
+CWFlow/Hairclip/P2/Joint.lean:51:15: warning: This simp argument is unused:
+  hq1 x hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/P2/Joint.lean:51:25: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hq1 x hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CWFlow/Hairclip/P2/Joint.lean:125:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |l|
+in the target expression
+  15 / 7 * (|x| / |l'| * |(l' - l) / l|) ≤ 5 * ε
+
+l l' ε x : ℝ
+hl : 0 < l
+hl' : 0 < l'
+e0 : 0 ≤ ε
+h : |l' - l| ≤ ε * l
+hx0 : 0 ≤ x
+hx : x ≤ 2 * l'
+e : x / l' - x / l = -(x / l' * ((l' - l) / l))
+⊢ 15 / 7 * (|x| / |l'| * |(l' - l) / l|) ≤ 5 * ε
+CWFlow/Hairclip/P2/Joint.lean:157:35: error: Application type mismatch: The argument
+  l
+has type
+  |l' - l✝| ≤ ε * l✝
+of sort `Prop` but is expected to have type
+  ℝ
+of sort `Type` in the application
+  max l
+CWFlow/Hairclip/P2/Joint.lean:165:32: warning: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/P2/Joint.lean:176:10: error(lean.unknownIdentifier): Unknown identifier `JointCert`
+
+Note: It is not possible to treat `JointCert` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+CWFlow/Hairclip/P2/Joint.lean:179:74: error: unsolved goals
+r ph ph1 : ℝ → ℝ
+X X' l l' lf W A0 A4 E D0 D4 : ℝ
+θ th th' : ℕ → ℝ → ℝ
+hW : WgtOK r ph ph1
+hl : 0 < l
+hl' : 0 < l'
+hθ : JetR 6 θ
+hb : Jet 5 X th
+hb' : Jet 5 X' th'
+rf : ∀ (x : ℝ), θ 0 (2 * lf - x) = 2 * E - θ 0 x
+hW1 : W ≤ 1 / 100
+hlf : |lf - l| ≤ W / 2 * l
+hJ : sorry
+a0 : 0 ≤ A0
+a4 : 0 ≤ A4
+i0 : EN r 0 l (uOf θ th) ≤ A0 ^ 2
+i4 : E4 r l (uOf θ th) ≤ A4 ^ 2
+j0 : 0 ≤ D0
+j4 : 0 ≤ D4
+Y : ℝ := 19 / 10 * max l l'
+h1 : Y ≤ X
+h1' : Y ≤ X'
+hY : Y = 19 / 10 * max l l'
+m1 : l ≤ max l l'
+m2 : l' ≤ max l l'
+hYl : 19 / 10 * l ≤ Y
+hYl' : 19 / 10 * l' ≤ Y
+Y0 : 0 ≤ Y
+⊢ EN r 0 l' (uOf θ th') ≤ EN r 0 l (uOf θ th) + (2 * A0 * D0 + D0 ^ 2) ∧
+    E4 r l' (uOf θ th') ≤ E4 r l (uOf θ th) + (2 * A4 * D4 + D4 ^ 2)
+'CWFlow.Hairclip.P2.jumps' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/P2/Joint.lean:282:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.P2.jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.P2.jumps' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+== CWFlow/Hairclip/P2/Joint.lean: rc=1 killed=False time=30s lowest_commit=3445MB

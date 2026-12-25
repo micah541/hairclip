@@ -1,0 +1,530 @@
+@@premise CWFlow.Hairclip.Glue.ArmEndS (S CWFlow.Hairclip.Shrinker) := Glue.ArmEndS S
+@@field CWFlow.Hairclip.Glue.ArmEndS (And (LE.le Real (num Real 57) (CWFlow.Hairclip.Shrinker.rayY S (CWFlow.Hairclip.Shrinker.Γ S (num Real 60)))) (LE.le Real (abs Real (CWFlow.Hairclip.Shrinker.rayH S (CWFlow.Hairclip.Shrinker.T S (num Real 60)))) (HDiv.hDiv Real Real Real (num Real 1) (num Real 10))))
+@@def CWFlow.Hairclip.Shrinker.rayY (fun v0 CWFlow.Hairclip.Shrinker (fun v1 Complex (Complex.re (HMul.hMul Complex Complex Complex (DFunLike.coe (RingHom Complex Complex) Complex (fun v2 Complex Complex) (starRingEnd Complex) (CWFlow.Hairclip.Shrinker.rayDir v0)) v1))))
+@@def CWFlow.Hairclip.Shrinker.Γ (fun v3 CWFlow.Hairclip.Shrinker (proj CWFlow.Hairclip.Shrinker 0 v3))
+@@def CWFlow.Hairclip.Shrinker.rayH (fun v4 CWFlow.Hairclip.Shrinker (fun v5 Complex (Complex.im (HMul.hMul Complex Complex Complex (DFunLike.coe (RingHom Complex Complex) Complex (fun v6 Complex Complex) (starRingEnd Complex) (CWFlow.Hairclip.Shrinker.rayDir v4)) v5))))
+@@def CWFlow.Hairclip.Shrinker.T (fun v7 CWFlow.Hairclip.Shrinker (fun v8 Real (deriv Real Complex (CWFlow.Hairclip.Shrinker.Γ v7) v8)))
+@@def CWFlow.Hairclip.Shrinker.rayDir (fun v9 CWFlow.Hairclip.Shrinker (proj CWFlow.Hairclip.Shrinker 8 v9))
+@@prim Real
+@@prim HMul.hMul
+@@prim abs
+@@prim Complex.im
+@@prim deriv
+@@prim RingHom
+@@prim HDiv.hDiv
+@@prim CWFlow.Hairclip.Shrinker
+@@prim LE.le
+@@prim Complex.re
+@@prim And
+@@prim Complex
+@@prim starRingEnd
+@@prim DFunLike.coe
+@@inst instInnerProductSpaceRealComplex
+@@inst InnerProductSpace.toNormedSpace
+@@inst NormedCommRing.toSeminormedCommRing
+@@inst Real.instLE
+@@inst Real
+@@inst instHDiv
+@@inst Real.lattice
+@@inst Real.denselyNormedField
+@@inst Real.instRCLike
+@@inst CommSemiring.toSemiring
+@@inst Real.instDivInvMonoid
+@@inst NormedSpace.toModule
+@@inst Complex.instNormedField
+@@inst PseudoMetricSpace.toUniformSpace
+@@inst CWFlow.Hairclip.Glue.ArmEndS._proof_3
+@@inst Complex.instMul
+@@inst Real.instAddGroup
+@@inst Complex.addCommGroup
+@@inst Real.instOne
+@@inst RingHom.instFunLike
+@@inst Complex.instCommSemiring
+@@inst NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+@@inst Complex.instStarRing
+@@inst DivInvMonoid.toDiv
+@@inst SeminormedCommRing.toSeminormedRing
+@@inst NonUnitalSeminormedRing.toSeminormedAddCommGroup
+@@inst One.toOfNat1
+@@inst CWFlow.Hairclip.Glue.ArmEndS._proof_2
+@@inst Real.normedField
+@@inst DenselyNormedField.toNontriviallyNormedField
+@@inst SeminormedRing.toPseudoMetricSpace
+@@inst NormedField.toNormedCommRing
+@@inst Complex
+@@inst SeminormedCommRing.toNonUnitalSeminormedCommRing
+@@inst UniformSpace.toTopologicalSpace
+@@inst Semiring.toNonAssocSemiring
+@@inst instOfNatAtLeastTwo
+@@inst CWFlow.Hairclip.Glue.ArmEndS._proof_1
+@@inst instHMul
+@@inst Real.instNatCast
+@@ms 116
+@@premise CWFlow.Hairclip.Glue.ArmRampS (S CWFlow.Hairclip.Shrinker) := Glue.ArmRampS S
+@@field CWFlow.Hairclip.Glue.ArmRampS (And (all v0 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (num Real 0) (num Real 15)) v0) (LE.le Real (CWFlow.Hairclip.Shrinker.rayY S (CWFlow.Hairclip.Shrinker.Γ S v0)) (sci Real 1325 true 2)))) (all v1 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (num Real 15) (num Real 60)) v1) (And (LE.le Real (sci Real 99 true 2) (CWFlow.Hairclip.Shrinker.rayY S (CWFlow.Hairclip.Shrinker.T S v1))) (LE.le Real (abs Real (CWFlow.Hairclip.Shrinker.rayH S (CWFlow.Hairclip.Shrinker.T S v1))) (sci Real 1 true 1))))))
+@@def CWFlow.Hairclip.Shrinker.rayY (fun v2 CWFlow.Hairclip.Shrinker (fun v3 Complex (Complex.re (HMul.hMul Complex Complex Complex (DFunLike.coe (RingHom Complex Complex) Complex (fun v4 Complex Complex) (starRingEnd Complex) (CWFlow.Hairclip.Shrinker.rayDir v2)) v3))))
+@@def CWFlow.Hairclip.Shrinker.Γ (fun v5 CWFlow.Hairclip.Shrinker (proj CWFlow.Hairclip.Shrinker 0 v5))
+@@def CWFlow.Hairclip.Shrinker.T (fun v6 CWFlow.Hairclip.Shrinker (fun v7 Real (deriv Real Complex (CWFlow.Hairclip.Shrinker.Γ v6) v7)))
+@@def CWFlow.Hairclip.Shrinker.rayH (fun v8 CWFlow.Hairclip.Shrinker (fun v9 Complex (Complex.im (HMul.hMul Complex Complex Complex (DFunLike.coe (RingHom Complex Complex) Complex (fun v10 Complex Complex) (starRingEnd Complex) (CWFlow.Hairclip.Shrinker.rayDir v8)) v9))))
+@@def CWFlow.Hairclip.Shrinker.rayDir (fun v11 CWFlow.Hairclip.Shrinker (proj CWFlow.Hairclip.Shrinker 8 v11))
+@@prim Real
+@@prim HMul.hMul
+@@prim abs
+@@prim Complex.im
+@@prim deriv
+@@prim RingHom
+@@prim Membership.mem
+@@prim CWFlow.Hairclip.Shrinker
+@@prim LE.le
+@@prim Complex.re
+@@prim And
+@@prim Set.Icc
+@@prim Complex
+@@prim starRingEnd
+@@prim DFunLike.coe
+@@prim Set
+@@inst instInnerProductSpaceRealComplex
+@@inst Real.instNNRatCast
+@@inst InnerProductSpace.toNormedSpace
+@@inst NormedCommRing.toSeminormedCommRing
+@@inst Real.instLE
+@@inst Real
+@@inst NNRatCast.toOfScientific
+@@inst Real.lattice
+@@inst Real.denselyNormedField
+@@inst Real.instZero
+@@inst Real.instRCLike
+@@inst CommSemiring.toSemiring
+@@inst NormedSpace.toModule
+@@inst Complex.instNormedField
+@@inst PseudoMetricSpace.toUniformSpace
+@@inst Complex.instMul
+@@inst Real.instAddGroup
+@@inst Complex.addCommGroup
+@@inst RingHom.instFunLike
+@@inst Complex.instCommSemiring
+@@inst NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+@@inst Complex.instStarRing
+@@inst SeminormedCommRing.toSeminormedRing
+@@inst NonUnitalSeminormedRing.toSeminormedAddCommGroup
+@@inst Zero.toOfNat0
+@@inst CWFlow.Hairclip.Glue.ArmRampS._proof_1
+@@inst CWFlow.Hairclip.Glue.ArmEndS._proof_2
+@@inst Real.normedField
+@@inst DenselyNormedField.toNontriviallyNormedField
+@@inst SeminormedRing.toPseudoMetricSpace
+@@inst NormedField.toNormedCommRing
+@@inst Complex
+@@inst SeminormedCommRing.toNonUnitalSeminormedCommRing
+@@inst UniformSpace.toTopologicalSpace
+@@inst Semiring.toNonAssocSemiring
+@@inst Set.instMembership
+@@inst instOfNatAtLeastTwo
+@@inst Real.instPreorder
+@@inst instHMul
+@@inst Real.instNatCast
+@@ms 25
+@@premise CWFlow.Hairclip.Glue.ArmCoreS (S CWFlow.Hairclip.Shrinker) := Glue.ArmCoreS S
+@@field CWFlow.Hairclip.Glue.ArmCoreS (all v0 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (num Real 28) (num Real 60)) v0) (And (LE.le Real (abs Real (CWFlow.Hairclip.Shrinker.k S v0)) (sci Real 1 true 6)) (And (LE.le Real (abs Real (deriv Real Real (CWFlow.Hairclip.Shrinker.k S) v0)) (sci Real 1 true 6)) (And (LE.le Real (abs Real (CWFlow.Hairclip.Shrinker.rayH S (CWFlow.Hairclip.Shrinker.T S v0))) (sci Real 1 true 6)) (LE.le Real (abs Real (HSub.hSub Real Real Real (CWFlow.Hairclip.Shrinker.rayY S (CWFlow.Hairclip.Shrinker.Γ S v0)) (HSub.hSub Real Real Real v0 CWFlow.Hairclip.Step3.yShift))) (sci Real 1 true 3)))))))
+@@def CWFlow.Hairclip.Shrinker.k (fun v1 CWFlow.Hairclip.Shrinker (fun v2 Real (CWFlow.Curve.curv (CWFlow.Hairclip.Shrinker.Γ v1) v2)))
+@@def CWFlow.Hairclip.Shrinker.rayH (fun v3 CWFlow.Hairclip.Shrinker (fun v4 Complex (Complex.im (HMul.hMul Complex Complex Complex (DFunLike.coe (RingHom Complex Complex) Complex (fun v5 Complex Complex) (starRingEnd Complex) (CWFlow.Hairclip.Shrinker.rayDir v3)) v4))))
+@@def CWFlow.Hairclip.Shrinker.T (fun v6 CWFlow.Hairclip.Shrinker (fun v7 Real (deriv Real Complex (CWFlow.Hairclip.Shrinker.Γ v6) v7)))
+@@def CWFlow.Hairclip.Shrinker.rayY (fun v8 CWFlow.Hairclip.Shrinker (fun v9 Complex (Complex.re (HMul.hMul Complex Complex Complex (DFunLike.coe (RingHom Complex Complex) Complex (fun v10 Complex Complex) (starRingEnd Complex) (CWFlow.Hairclip.Shrinker.rayDir v8)) v9))))
+@@def CWFlow.Hairclip.Shrinker.Γ (fun v11 CWFlow.Hairclip.Shrinker (proj CWFlow.Hairclip.Shrinker 0 v11))
+@@def CWFlow.Hairclip.Step3.yShift (HDiv.hDiv Real Real Real (num Real 22490776515) (num Real 10000000000))
+@@def CWFlow.Curve.curv (fun v12 (all v13 Real Complex) (fun v14 Real (HDiv.hDiv Real Real Real (Inner.inner Real Complex (deriv Real Complex (deriv Real Complex v12) v14) (HMul.hMul Complex Complex Complex Complex.I (deriv Real Complex v12 v14))) (HPow.hPow Real Nat Real (Norm.norm Complex (deriv Real Complex v12 v14)) (num Nat 3)))))
+@@def CWFlow.Hairclip.Shrinker.rayDir (fun v15 CWFlow.Hairclip.Shrinker (proj CWFlow.Hairclip.Shrinker 8 v15))
+@@prim Norm.norm
+@@prim Real
+@@prim HMul.hMul
+@@prim Inner.inner
+@@prim abs
+@@prim Complex.im
+@@prim deriv
+@@prim HSub.hSub
+@@prim RingHom
+@@prim Membership.mem
+@@prim HDiv.hDiv
+@@prim CWFlow.Hairclip.Shrinker
+@@prim LE.le
+@@prim Complex.re
+@@prim And
+@@prim Set.Icc
+@@prim HPow.hPow
+@@prim Nat
+@@prim Complex
+@@prim starRingEnd
+@@prim DFunLike.coe
+@@prim Complex.I
+@@prim Set
+@@inst instInnerProductSpaceRealComplex
+@@inst Real.instNNRatCast
+@@inst InnerProductSpace.toNormedSpace
+@@inst NormedCommRing.toSeminormedCommRing
+@@inst Real.instLE
+@@inst Real
+@@inst NNRatCast.toOfScientific
+@@inst instHDiv
+@@inst Semiring.toModule
+@@inst Real.lattice
+@@inst Real.denselyNormedField
+@@inst Real.instRCLike
+@@inst CommSemiring.toSemiring
+@@inst Real.instDivInvMonoid
+@@inst Real.instSub
+@@inst NormedSpace.toModule
+@@inst Complex.instNormedField
+@@inst PseudoMetricSpace.toUniformSpace
+@@inst NormedField.toField
+@@inst Complex.instMul
+@@inst Complex.instNorm
+@@inst Real.instAddGroup
+@@inst instOfNatNat
+@@inst CWFlow.Hairclip.Step3.yShift._proof_2
+@@inst Real.instAddCommGroup
+@@inst Field.toSemifield
+@@inst NPow.toPow
+@@inst Complex.addCommGroup
+@@inst Real.instMonoid
+@@inst CWFlow.Hairclip.Glue.ArmCoreS._proof_2
+@@inst RingHom.instFunLike
+@@inst instHSub
+@@inst Semifield.toDivisionSemiring
+@@inst Complex.instCommSemiring
+@@inst NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+@@inst Nat
+@@inst Complex.instStarRing
+@@inst DivInvMonoid.toDiv
+@@inst SeminormedCommRing.toSeminormedRing
+@@inst DivisionSemiring.toSemiring
+@@inst NonUnitalSeminormedRing.toSeminormedAddCommGroup
+@@inst NontriviallyNormedField.toNormedField
+@@inst Real.pseudoMetricSpace
+@@inst Real.normedField
+@@inst InnerProductSpace.toInner
+@@inst DenselyNormedField.toNontriviallyNormedField
+@@inst instHPow
+@@inst SeminormedRing.toPseudoMetricSpace
+@@inst NormedField.toNormedCommRing
+@@inst Complex
+@@inst SeminormedCommRing.toNonUnitalSeminormedCommRing
+@@inst UniformSpace.toTopologicalSpace
+@@inst Semiring.toNonAssocSemiring
+@@inst Set.instMembership
+@@inst instOfNatAtLeastTwo
+@@inst Monoid.toNPow
+@@inst CWFlow.Hairclip.Step3.yShift._proof_1
+@@inst Real.instPreorder
+@@inst CWFlow.Hairclip.Glue.ArmCoreS._proof_1
+@@inst instHMul
+@@inst Real.instNatCast
+@@ms 34
+@@premise CWFlow.Hairclip.Glue.GS2Cells (S CWFlow.Hairclip.Shrinker) (D CWFlow.Hairclip.Step3.SlowData) := Glue.GS2Cells S D
+@@field CWFlow.Hairclip.Glue.GS2Cells (all v0 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (num Real 0) (num Real 8)) v0) (LE.le Real (HMul.hMul Real Real Real (abs Real (CWFlow.Hairclip.Shrinker.k S v0)) (HAdd.hAdd Real Real Real (HAdd.hAdd Real Real Real (sci Real 1 true 4) (HMul.hMul Real Real Real (sci Real 25 true 5) (abs Real (CWFlow.Hairclip.Step3.SlowData.psi3 D v0)))) (HMul.hMul Real Real Real (HPow.hPow Real Nat Real (sci Real 25 true 5) (num Nat 2)) (abs Real (CWFlow.Hairclip.Step3.SlowData.h2 D v0))))) (sci Real 540 true 6))))
+@@def CWFlow.Hairclip.Shrinker.k (fun v1 CWFlow.Hairclip.Shrinker (fun v2 Real (CWFlow.Curve.curv (CWFlow.Hairclip.Shrinker.Γ v1) v2)))
+@@def CWFlow.Hairclip.Step3.SlowData.psi3 (fun v3 CWFlow.Hairclip.Step3.SlowData (proj CWFlow.Hairclip.Step3.SlowData 0 v3))
+@@def CWFlow.Hairclip.Step3.SlowData.h2 (fun v4 CWFlow.Hairclip.Step3.SlowData (proj CWFlow.Hairclip.Step3.SlowData 1 v4))
+@@def CWFlow.Curve.curv (fun v5 (all v6 Real Complex) (fun v7 Real (HDiv.hDiv Real Real Real (Inner.inner Real Complex (deriv Real Complex (deriv Real Complex v5) v7) (HMul.hMul Complex Complex Complex Complex.I (deriv Real Complex v5 v7))) (HPow.hPow Real Nat Real (Norm.norm Complex (deriv Real Complex v5 v7)) (num Nat 3)))))
+@@def CWFlow.Hairclip.Shrinker.Γ (fun v8 CWFlow.Hairclip.Shrinker (proj CWFlow.Hairclip.Shrinker 0 v8))
+@@prim Norm.norm
+@@prim Real
+@@prim HMul.hMul
+@@prim Inner.inner
+@@prim abs
+@@prim deriv
+@@prim Membership.mem
+@@prim HDiv.hDiv
+@@prim CWFlow.Hairclip.Shrinker
+@@prim LE.le
+@@prim Set.Icc
+@@prim HPow.hPow
+@@prim HAdd.hAdd
+@@prim Nat
+@@prim CWFlow.Hairclip.Step3.SlowData
+@@prim Complex
+@@prim Complex.I
+@@prim Set
+@@inst instInnerProductSpaceRealComplex
+@@inst Real.instNNRatCast
+@@inst InnerProductSpace.toNormedSpace
+@@inst NormedCommRing.toSeminormedCommRing
+@@inst Real.instLE
+@@inst Real
+@@inst NNRatCast.toOfScientific
+@@inst instHDiv
+@@inst Real.lattice
+@@inst CWFlow.Hairclip.Glue.GS2Cells._proof_1
+@@inst Real.denselyNormedField
+@@inst Real.instZero
+@@inst Real.instRCLike
+@@inst Real.instDivInvMonoid
+@@inst NormedSpace.toModule
+@@inst Complex.instNormedField
+@@inst PseudoMetricSpace.toUniformSpace
+@@inst Complex.instMul
+@@inst Complex.instNorm
+@@inst Real.instAddGroup
+@@inst instOfNatNat
+@@inst NPow.toPow
+@@inst Complex.addCommGroup
+@@inst Real.instAdd
+@@inst Real.instMonoid
+@@inst instHAdd
+@@inst NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+@@inst Nat
+@@inst Real.instMul
+@@inst DivInvMonoid.toDiv
+@@inst SeminormedCommRing.toSeminormedRing
+@@inst NonUnitalSeminormedRing.toSeminormedAddCommGroup
+@@inst Zero.toOfNat0
+@@inst Real.normedField
+@@inst InnerProductSpace.toInner
+@@inst DenselyNormedField.toNontriviallyNormedField
+@@inst instHPow
+@@inst SeminormedRing.toPseudoMetricSpace
+@@inst NormedField.toNormedCommRing
+@@inst Complex
+@@inst SeminormedCommRing.toNonUnitalSeminormedCommRing
+@@inst UniformSpace.toTopologicalSpace
+@@inst Set.instMembership
+@@inst instOfNatAtLeastTwo
+@@inst Monoid.toNPow
+@@inst Real.instPreorder
+@@inst instHMul
+@@inst Real.instNatCast
+@@ms 18
+@@premise CWFlow.Hairclip.Glue.GS2Sups (S CWFlow.Hairclip.Shrinker) (D CWFlow.Hairclip.Step3.SlowData) := Glue.GS2Sups S D
+@@field CWFlow.Hairclip.Glue.GS2Sups (And (all v0 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (num Real 8) (sci Real 1625 true 2)) v0) (And (LE.le Real (abs Real (CWFlow.Hairclip.Shrinker.k S v0)) (sci Real 5 true 3)) (And (LE.le Real (abs Real (CWFlow.Hairclip.Step3.SlowData.psi3 D v0)) (num Real 140)) (LE.le Real (abs Real (CWFlow.Hairclip.Step3.SlowData.h2 D v0)) (num Real 430)))))) (And (all v1 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (sci Real 1625 true 2) (num Real 60)) v1) (And (LE.le Real (abs Real (CWFlow.Hairclip.Shrinker.k S v1)) (sci Real 1 true 4)) (And (LE.le Real (abs Real (CWFlow.Hairclip.Step3.SlowData.psi3 D v1)) (num Real 2400)) (LE.le Real (abs Real (CWFlow.Hairclip.Step3.SlowData.h2 D v1)) (num Real 32100)))))) (all v2 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (num Real 0) (num Real 60)) v2) (And (LE.le Real (abs Real (deriv Real Real (CWFlow.Hairclip.Step3.SlowData.psi3 D) v2)) (sci Real 834 true 1)) (LE.le Real (abs Real (deriv Real Real (CWFlow.Hairclip.Step3.SlowData.h2 D) v2)) (num Real 1700)))))))
+@@def CWFlow.Hairclip.Shrinker.k (fun v3 CWFlow.Hairclip.Shrinker (fun v4 Real (CWFlow.Curve.curv (CWFlow.Hairclip.Shrinker.Γ v3) v4)))
+@@def CWFlow.Hairclip.Step3.SlowData.psi3 (fun v5 CWFlow.Hairclip.Step3.SlowData (proj CWFlow.Hairclip.Step3.SlowData 0 v5))
+@@def CWFlow.Hairclip.Step3.SlowData.h2 (fun v6 CWFlow.Hairclip.Step3.SlowData (proj CWFlow.Hairclip.Step3.SlowData 1 v6))
+@@def CWFlow.Curve.curv (fun v7 (all v8 Real Complex) (fun v9 Real (HDiv.hDiv Real Real Real (Inner.inner Real Complex (deriv Real Complex (deriv Real Complex v7) v9) (HMul.hMul Complex Complex Complex Complex.I (deriv Real Complex v7 v9))) (HPow.hPow Real Nat Real (Norm.norm Complex (deriv Real Complex v7 v9)) (num Nat 3)))))
+@@def CWFlow.Hairclip.Shrinker.Γ (fun v10 CWFlow.Hairclip.Shrinker (proj CWFlow.Hairclip.Shrinker 0 v10))
+@@prim Norm.norm
+@@prim Real
+@@prim HMul.hMul
+@@prim Inner.inner
+@@prim abs
+@@prim deriv
+@@prim Membership.mem
+@@prim HDiv.hDiv
+@@prim CWFlow.Hairclip.Shrinker
+@@prim LE.le
+@@prim And
+@@prim Set.Icc
+@@prim HPow.hPow
+@@prim Nat
+@@prim CWFlow.Hairclip.Step3.SlowData
+@@prim Complex
+@@prim Complex.I
+@@prim Set
+@@inst instInnerProductSpaceRealComplex
+@@inst Real.instNNRatCast
+@@inst InnerProductSpace.toNormedSpace
+@@inst NormedCommRing.toSeminormedCommRing
+@@inst Real.instLE
+@@inst Real
+@@inst CWFlow.Hairclip.Glue.GS2Sups._proof_5
+@@inst NNRatCast.toOfScientific
+@@inst instHDiv
+@@inst Semiring.toModule
+@@inst Real.lattice
+@@inst CWFlow.Hairclip.Glue.GS2Cells._proof_1
+@@inst Real.denselyNormedField
+@@inst Real.instZero
+@@inst Real.instRCLike
+@@inst Real.instDivInvMonoid
+@@inst NormedSpace.toModule
+@@inst Complex.instNormedField
+@@inst PseudoMetricSpace.toUniformSpace
+@@inst NormedField.toField
+@@inst Complex.instMul
+@@inst Complex.instNorm
+@@inst Real.instAddGroup
+@@inst instOfNatNat
+@@inst Real.instAddCommGroup
+@@inst Field.toSemifield
+@@inst NPow.toPow
+@@inst CWFlow.Hairclip.Glue.GS2Sups._proof_3
+@@inst Complex.addCommGroup
+@@inst Real.instMonoid
+@@inst Semifield.toDivisionSemiring
+@@inst NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing
+@@inst Nat
+@@inst CWFlow.Hairclip.Glue.GS2Sups._proof_6
+@@inst DivInvMonoid.toDiv
+@@inst SeminormedCommRing.toSeminormedRing
+@@inst DivisionSemiring.toSemiring
+@@inst NonUnitalSeminormedRing.toSeminormedAddCommGroup
+@@inst Zero.toOfNat0
+@@inst CWFlow.Hairclip.Glue.GS2Sups._proof_1
+@@inst CWFlow.Hairclip.Glue.GS2Sups._proof_4
+@@inst NontriviallyNormedField.toNormedField
+@@inst Real.pseudoMetricSpace
+@@inst Real.normedField
+@@inst InnerProductSpace.toInner
+@@inst DenselyNormedField.toNontriviallyNormedField
+@@inst instHPow
+@@inst SeminormedRing.toPseudoMetricSpace
+@@inst NormedField.toNormedCommRing
+@@inst Complex
+@@inst SeminormedCommRing.toNonUnitalSeminormedCommRing
+@@inst UniformSpace.toTopologicalSpace
+@@inst Set.instMembership
+@@inst instOfNatAtLeastTwo
+@@inst Monoid.toNPow
+@@inst Real.instPreorder
+@@inst CWFlow.Hairclip.Glue.GS2Sups._proof_2
+@@inst instHMul
+@@inst Real.instNatCast
+@@ms 5
+@@premise CWFlow.Hairclip.Step3.SA.DProfFacts (D CWFlow.Hairclip.Step3.SlowData) := SA.DProfFacts D
+@@field CWFlow.Hairclip.Step3.SA.DProfFacts.ramp (all v0 Real (imp (LE.le Real (abs Real v0) CWFlow.Hairclip.Step3.alpha1) (and (all v1 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (HSub.hSub Real Real Real (num Real 14) CWFlow.Hairclip.Step3.SA.ws19) (HAdd.hAdd Real Real Real (num Real 28) CWFlow.Hairclip.Step3.SA.ws19)) v1) (LE.le Real (abs Real (CWFlow.Hairclip.Step3.sDer (Fin.val (num Nat 4) (num (Fin (num Nat 4)) 0)) (CWFlow.Hairclip.Step3.dProf D v0) (Real.log v1))) (CWFlow.Hairclip.Step3.SA.dRamp (num (Fin (num Nat 4)) 0))))) (all v2 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (HSub.hSub Real Real Real (num Real 14) CWFlow.Hairclip.Step3.SA.ws19) (HAdd.hAdd Real Real Real (num Real 28) CWFlow.Hairclip.Step3.SA.ws19)) v2) (LE.le Real (abs Real (CWFlow.Hairclip.Step3.sDer (Fin.val (num Nat 4) (num (Fin (num Nat 4)) 1)) (CWFlow.Hairclip.Step3.dProf D v0) (Real.log v2))) (CWFlow.Hairclip.Step3.SA.dRamp (num (Fin (num Nat 4)) 1))))) (all v3 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (HSub.hSub Real Real Real (num Real 14) CWFlow.Hairclip.Step3.SA.ws19) (HAdd.hAdd Real Real Real (num Real 28) CWFlow.Hairclip.Step3.SA.ws19)) v3) (LE.le Real (abs Real (CWFlow.Hairclip.Step3.sDer (Fin.val (num Nat 4) (num (Fin (num Nat 4)) 2)) (CWFlow.Hairclip.Step3.dProf D v0) (Real.log v3))) (CWFlow.Hairclip.Step3.SA.dRamp (num (Fin (num Nat 4)) 2))))) (all v4 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (HSub.hSub Real Real Real (num Real 14) CWFlow.Hairclip.Step3.SA.ws19) (HAdd.hAdd Real Real Real (num Real 28) CWFlow.Hairclip.Step3.SA.ws19)) v4) (LE.le Real (abs Real (CWFlow.Hairclip.Step3.sDer (Fin.val (num Nat 4) (num (Fin (num Nat 4)) 3)) (CWFlow.Hairclip.Step3.dProf D v0) (Real.log v4))) (CWFlow.Hairclip.Step3.SA.dRamp (num (Fin (num Nat 4)) 3))))))))
+@@field CWFlow.Hairclip.Step3.SA.DProfFacts.core (all v5 Real (imp (LE.le Real (abs Real v5) CWFlow.Hairclip.Step3.alpha1) (and (all v6 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (num Real 28) (num Real 60)) v6) (LE.le Real (abs Real (CWFlow.Hairclip.Step3.sDer (Fin.val (num Nat 4) (num (Fin (num Nat 4)) 0)) (CWFlow.Hairclip.Step3.dProf D v5) (Real.log v6))) (CWFlow.Hairclip.Step3.SA.dCore (num (Fin (num Nat 4)) 0))))) (all v7 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (num Real 28) (num Real 60)) v7) (LE.le Real (abs Real (CWFlow.Hairclip.Step3.sDer (Fin.val (num Nat 4) (num (Fin (num Nat 4)) 1)) (CWFlow.Hairclip.Step3.dProf D v5) (Real.log v7))) (CWFlow.Hairclip.Step3.SA.dCore (num (Fin (num Nat 4)) 1))))) (all v8 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (num Real 28) (num Real 60)) v8) (LE.le Real (abs Real (CWFlow.Hairclip.Step3.sDer (Fin.val (num Nat 4) (num (Fin (num Nat 4)) 2)) (CWFlow.Hairclip.Step3.dProf D v5) (Real.log v8))) (CWFlow.Hairclip.Step3.SA.dCore (num (Fin (num Nat 4)) 2))))) (all v9 Real (imp (Membership.mem Real (Set Real) (Set.Icc Real (num Real 28) (num Real 60)) v9) (LE.le Real (abs Real (CWFlow.Hairclip.Step3.sDer (Fin.val (num Nat 4) (num (Fin (num Nat 4)) 3)) (CWFlow.Hairclip.Step3.dProf D v5) (Real.log v9))) (CWFlow.Hairclip.Step3.SA.dCore (num (Fin (num Nat 4)) 3))))))))
+@@field CWFlow.Hairclip.Step3.SA.DProfFacts.wnorm (all v10 Real (imp (LE.le Real (abs Real v10) CWFlow.Hairclip.Step3.alpha1) (and (LE.le Real (intervalIntegral Real (fun v11 Real (HMul.hMul Real Real Real (CWFlow.Hairclip.Step3.wW (HAdd.hAdd Real Real Real v11 CWFlow.Hairclip.Step3.yShift)) (HPow.hPow Real Nat Real (iteratedDeriv Real Real (Fin.val (num Nat 4) (num (Fin (num Nat 4)) 0)) (CWFlow.Hairclip.Step3.dProf D v10) v11) (num Nat 2)))) (HSub.hSub Real Real Real (num Real 14) CWFlow.Hairclip.Step3.SA.ws19) (HAdd.hAdd Real Real Real (num Real 28) CWFlow.Hairclip.Step3.SA.ws19) (MeasureTheory.MeasureSpace.volume Real)) (CWFlow.Hairclip.Step3.SA.dWram (num (Fin (num Nat 4)) 0))) (LE.le Real (intervalIntegral Real (fun v12 Real (HMul.hMul Real Real Real (CWFlow.Hairclip.Step3.wW (HAdd.hAdd Real Real Real v12 CWFlow.Hairclip.Step3.yShift)) (HPow.hPow Real Nat Real (iteratedDeriv Real Real (Fin.val (num Nat 4) (num (Fin (num Nat 4)) 1)) (CWFlow.Hairclip.Step3.dProf D v10) v12) (num Nat 2)))) (HSub.hSub Real Real Real (num Real 14) CWFlow.Hairclip.Step3.SA.ws19) (HAdd.hAdd Real Real Real (num Real 28) CWFlow.Hairclip.Step3.SA.ws19) (MeasureTheory.MeasureSpace.volume Real)) (CWFlow.Hairclip.Step3.SA.dWram (num (Fin (num Nat 4)) 1))) (LE.le Real (intervalIntegral Real (fun v13 Real (HMul.hMul Real Real Real (CWFlow.Hairclip.Step3.wW (HAdd.hAdd Real Real Real v13 CWFlow.Hairclip.Step3.yShift)) (HPow.hPow Real Nat Real (iteratedDeriv Real Real (Fin.val (num Nat 4) (num (Fin (num Nat 4)) 2)) (CWFlow.Hairclip.Step3.dProf D v10) v13) (num Nat 2)))) (HSub.hSub Real Real Real (num Real 14) CWFlow.Hairclip.Step3.SA.ws19) (HAdd.hAdd Real Real Real (num Real 28) CWFlow.Hairclip.Step3.SA.ws19) (MeasureTheory.MeasureSpace.volume Real)) (CWFlow.Hairclip.Step3.SA.dWram (num (Fin (num Nat 4)) 2))) (LE.le Real (intervalIntegral Real (fun v14 Real (HMul.hMul Real Real Real (CWFlow.Hairclip.Step3.wW (HAdd.hAdd Real Real Real v14 CWFlow.Hairclip.Step3.yShift)) (HPow.hPow Real Nat Real (iteratedDeriv Real Real (Fin.val (num Nat 4) (num (Fin (num Nat 4)) 3)) (CWFlow.Hairclip.Step3.dProf D v10) v14) (num Nat 2)))) (HSub.hSub Real Real Real (num Real 14) CWFlow.Hairclip.Step3.SA.ws19) (HAdd.hAdd Real Real Real (num Real 28) CWFlow.Hairclip.Step3.SA.ws19) (MeasureTheory.MeasureSpace.volume Real)) (CWFlow.Hairclip.Step3.SA.dWram (num (Fin (num Nat 4)) 3))))))
+@@def CWFlow.Hairclip.Step3.alpha1 (HDiv.hDiv Real Real Real (num Real 3) (num Real 20000))
+@@def CWFlow.Hairclip.Step3.SA.ws19 (HDiv.hDiv Real Real Real (num Real 1) (num Real 524288))
+@@def CWFlow.Hairclip.Step3.sDer (fun v15 Nat (fun v16 (all v17 Real Real) (fun v18 Real (iteratedDeriv Real Real v15 (fun v19 Real (@ v16 (Real.exp v19))) v18))))
+@@def CWFlow.Hairclip.Step3.dProf (fun v20 CWFlow.Hairclip.Step3.SlowData (fun v21 Real (fun v22 Real (HAdd.hAdd Real Real Real (HMul.hMul Real Real Real v21 (HSub.hSub Real Real Real (deriv Real Real (CWFlow.Hairclip.Step3.SlowData.psi3 v20) (HAdd.hAdd Real Real Real v22 CWFlow.Hairclip.Step3.yShift)) (HMul.hMul Real Real Real CWFlow.Hairclip.Step3.cU (HPow.hPow Real Real Real v22 CWFlow.Hairclip.Step3.pExp)))) (HMul.hMul Real Real Real (HPow.hPow Real Nat Real v21 (num Nat 2)) (deriv Real Real (CWFlow.Hairclip.Step3.SlowData.h2 v20) (HAdd.hAdd Real Real Real v22 CWFlow.Hairclip.Step3.yShift)))))))
+@@def CWFlow.Hairclip.Step3.SA.dRamp (Matrix.vecCons Real (num Nat 3) CWFlow.Hairclip.Step3.SA.dR0 (Matrix.vecCons Real (num Nat 2) CWFlow.Hairclip.Step3.SA.dR1 (Matrix.vecCons Real (num Nat 1) CWFlow.Hairclip.Step3.SA.dR2 (Matrix.vecCons Real (num Nat 0) CWFlow.Hairclip.Step3.SA.dR3 (Matrix.vecEmpty Real)))))
+@@def CWFlow.Hairclip.Step3.SA.dCore (Matrix.vecCons Real (num Nat 3) CWFlow.Hairclip.Step3.SA.dC0 (Matrix.vecCons Real (num Nat 2) CWFlow.Hairclip.Step3.SA.dC1 (Matrix.vecCons Real (num Nat 1) CWFlow.Hairclip.Step3.SA.dC2 (Matrix.vecCons Real (num Nat 0) CWFlow.Hairclip.Step3.SA.dC3 (Matrix.vecEmpty Real)))))
+@@def CWFlow.Hairclip.Step3.wW (fun v23 Real (Real.exp (Neg.neg Real (CWFlow.Hairclip.Step3.psi v23))))
+@@def CWFlow.Hairclip.Step3.yShift (HDiv.hDiv Real Real Real (num Real 22490776515) (num Real 10000000000))
+@@def CWFlow.Hairclip.Step3.SA.dWram (Matrix.vecCons Real (num Nat 3) (HAdd.hAdd Real Real Real CWFlow.Hairclip.Step3.SA.dW0 CWFlow.Hairclip.Step3.SA.dWs0) (Matrix.vecCons Real (num Nat 2) (HAdd.hAdd Real Real Real CWFlow.Hairclip.Step3.SA.dW1 CWFlow.Hairclip.Step3.SA.dWs1) (Matrix.vecCons Real (num Nat 1) (HAdd.hAdd Real Real Real CWFlow.Hairclip.Step3.SA.dW2 CWFlow.Hairclip.Step3.SA.dWs2) (Matrix.vecCons Real (num Nat 0) (HAdd.hAdd Real Real Real CWFlow.Hairclip.Step3.SA.dW3 CWFlow.Hairclip.Step3.SA.dWs3) (Matrix.vecEmpty Real)))))
+@@def CWFlow.Hairclip.Step3.SlowData.psi3 (fun v24 CWFlow.Hairclip.Step3.SlowData (proj CWFlow.Hairclip.Step3.SlowData 0 v24))
+@@def CWFlow.Hairclip.Step3.cU (HDiv.hDiv Real Real Real (num Real 816) (num Real 625))
+@@def CWFlow.Hairclip.Step3.pExp (HDiv.hDiv Real Real Real (num Real 5123) (num Real 5000))
+@@def CWFlow.Hairclip.Step3.SlowData.h2 (fun v25 CWFlow.Hairclip.Step3.SlowData (proj CWFlow.Hairclip.Step3.SlowData 1 v25))
+@@def CWFlow.Hairclip.Step3.SA.dR0 (sci Real 9071541685952167 true 21)
+@@def CWFlow.Hairclip.Step3.SA.dR1 (sci Real 1820932291134212 true 20)
+@@def CWFlow.Hairclip.Step3.SA.dR2 (sci Real 3685604142518328 true 20)
+@@def CWFlow.Hairclip.Step3.SA.dR3 (sci Real 7495861030065215 true 20)
+@@def CWFlow.Hairclip.Step3.SA.dC0 (sci Real 4222461018298487 true 20)
+@@def CWFlow.Hairclip.Step3.SA.dC1 (sci Real 8557312384026056 true 20)
+@@def CWFlow.Hairclip.Step3.SA.dC2 (sci Real 1742098903651972 true 19)
+@@def CWFlow.Hairclip.Step3.SA.dC3 (sci Real 3556408340485947 true 19)
+@@def CWFlow.Hairclip.Step3.psi (fun v26 Real (intervalIntegral Real (fun v27 Real (CWFlow.Hairclip.Step3.dpsi v27)) (num Real 0) v26 (MeasureTheory.MeasureSpace.volume Real)))
+@@def CWFlow.Hairclip.Step3.SA.dW0 (sci Real 12335110260276 true 28)
+@@def CWFlow.Hairclip.Step3.SA.dWs0 (sci Real 3282136638993452 true 37)
+@@def CWFlow.Hairclip.Step3.SA.dW1 (sci Real 120938175604089 true 31)
+@@def CWFlow.Hairclip.Step3.SA.dWs1 (sci Real 3759771677011875 true 39)
+@@def CWFlow.Hairclip.Step3.SA.dW2 (sci Real 316995008999477 true 33)
+@@def CWFlow.Hairclip.Step3.SA.dWs2 (sci Real 1605000044730744 true 41)
+@@def CWFlow.Hairclip.Step3.SA.dW3 (sci Real 168842554933366 true 34)
+@@def CWFlow.Hairclip.Step3.SA.dWs3 (sci Real 9723853581648512 true 46)
+@@def CWFlow.Hairclip.Step3.dpsi (fun v28 Real (HAdd.hAdd Real Real Real (HMul.hMul Real Real Real (HSub.hSub Real Real Real (num Real 1) (CWFlow.Hairclip.Step3.blendW v28)) (HDiv.hDiv Real Real Real (HMul.hMul Real Real Real (num Real 4) v28) (HAdd.hAdd Real Real Real (num Real 1) (HPow.hPow Real Nat Real v28 (num Nat 2))))) (HMul.hMul Real Real Real (CWFlow.Hairclip.Step3.blendW v28) (CWFlow.Hairclip.Step3.dphi v28))))
+@@def CWFlow.Hairclip.Step3.blendW (fun v29 Real (CWFlow.Hairclip.Step3.smooth7 (HDiv.hDiv Real Real Real (HSub.hSub Real Real Real v29 CWFlow.Hairclip.Step3.xW0) (num Real 8))))
+@@def CWFlow.Hairclip.Step3.dphi (fun v30 Real (HMul.hMul Real Real Real (HDiv.hDiv Real Real Real v30 (num Real 3)) (HPow.hPow Real Real Real (HAdd.hAdd Real Real Real (num Real 1) (HPow.hPow Real Nat Real v30 (num Nat 2))) (Neg.neg Real (HDiv.hDiv Real Real Real (num Real 1) (num Real 3))))))
+@@def CWFlow.Hairclip.Step3.smooth7 (fun v31 Real (CWFlow.Hairclip.Step3.smooth7Poly (Max.max Real (num Real 0) (Min.min Real v31 (num Real 1)))))
+@@def CWFlow.Hairclip.Step3.xW0 (HDiv.hDiv Real Real Real (num Real 121) (num Real 4))
+@@def CWFlow.Hairclip.Step3.smooth7Poly (fun v32 Real (HMul.hMul Real Real Real (HPow.hPow Real Nat Real v32 (num Nat 4)) (HSub.hSub Real Real Real (HAdd.hAdd Real Real Real (HSub.hSub Real Real Real (num Real 35) (HMul.hMul Real Real Real (num Real 84) v32)) (HMul.hMul Real Real Real (num Real 70) (HPow.hPow Real Nat Real v32 (num Nat 2)))) (HMul.hMul Real Real Real (num Real 20) (HPow.hPow Real Nat Real v32 (num Nat 3))))))
+@@prim Real
+@@prim HMul.hMul
+@@prim abs
+@@prim deriv
+@@prim HSub.hSub
+@@prim intervalIntegral
+@@prim Membership.mem
+@@prim HDiv.hDiv
+@@prim LE.le
+@@prim Real.exp
+@@prim Fin.val
+@@prim Real.log
+@@prim Set.Icc
+@@prim HPow.hPow
+@@prim MeasureTheory.MeasureSpace.volume
+@@prim HAdd.hAdd
+@@prim Max.max
+@@prim Nat
+@@prim Matrix.vecEmpty
+@@prim CWFlow.Hairclip.Step3.SlowData
+@@prim iteratedDeriv
+@@prim Fin
+@@prim Matrix.vecCons
+@@prim Neg.neg
+@@prim Min.min
+@@prim Set
+@@inst CWFlow.Hairclip.Step3.smooth7Poly._proof_3
+@@inst Real.instNNRatCast
+@@inst InnerProductSpace.toNormedSpace
+@@inst Real.instPow
+@@inst CWFlow.Hairclip.Step3.chi32._proof_2
+@@inst CWFlow.Hairclip.Step3.pExp._proof_2
+@@inst Real.instLE
+@@inst Real
+@@inst NNRatCast.toOfScientific
+@@inst instHDiv
+@@inst Semiring.toModule
+@@inst Real.lattice
+@@inst Real.denselyNormedField
+@@inst Real.instZero
+@@inst Real.instRCLike
+@@inst CWFlow.Hairclip.Step3.pExp._proof_1
+@@inst Real.instDivInvMonoid
+@@inst Real.instSub
+@@inst Nat.instAtLeastTwoHAddOfNat
+@@inst PseudoMetricSpace.toUniformSpace
+@@inst Real.measureSpace
+@@inst NormedField.toField
+@@inst CWFlow.Hairclip.Step3.smooth7Poly._proof_4
+@@inst Fin.instOfNat
+@@inst Real.normedAddCommGroup
+@@inst Real.instAddGroup
+@@inst CWFlow.Hairclip.Step3.xIR0._proof_2
+@@inst instOfNatNat
+@@inst CWFlow.Hairclip.Step3.smooth7Poly._proof_2
+@@inst CWFlow.Hairclip.Step3.xW0._proof_1
+@@inst CWFlow.Hairclip.Step3.yShift._proof_2
+@@inst Real.instAddCommGroup
+@@inst Field.toSemifield
+@@inst NPow.toPow
+@@inst Real.instMin
+@@inst Real.instAdd
+@@inst CWFlow.Hairclip.Step3.cU._proof_1
+@@inst Real.instOne
+@@inst Real.instMonoid
+@@inst CWFlow.Hairclip.Step3.smooth7Poly._proof_1
+@@inst instHAdd
+@@inst Real.instMax
+@@inst instHSub
+@@inst Semifield.toDivisionSemiring
+@@inst Nat.instNeZeroSucc
+@@inst Nat
+@@inst Real.instMul
+@@inst Real.instNeg
+@@inst CWFlow.Hairclip.Step3.cU._proof_2
+@@inst DivInvMonoid.toDiv
+@@inst DivisionSemiring.toSemiring
+@@inst One.toOfNat1
+@@inst Zero.toOfNat0
+@@inst CWFlow.Hairclip.Step3.blendW._proof_1
+@@inst NontriviallyNormedField.toNormedField
+@@inst Real.pseudoMetricSpace
+@@inst CWFlow.Hairclip.Step3.alpha1._proof_2
+@@inst DenselyNormedField.toNontriviallyNormedField
+@@inst instHPow
+@@inst CWFlow.Hairclip.Step3.alpha1._proof_1
+@@inst OfNat.ofNat
+@@inst NormedAddCommGroup.toSeminormedAddCommGroup
+@@inst CWFlow.Hairclip.Step3.SA.ws19._proof_1
+@@inst UniformSpace.toTopologicalSpace
+@@inst Set.instMembership
+@@inst instOfNatAtLeastTwo
+@@inst Monoid.toNPow
+@@inst CWFlow.Hairclip.Step3.yShift._proof_1
+@@inst Real.instPreorder
+@@inst RCLike.toInnerProductSpaceReal
+@@inst instHMul
+@@inst Real.instNatCast
+@@ms 44
+CWFlow/Hairclip/Redux/ExportSurvey1.lean:17:0: error: stuck match: match v10 with
+| TipRay.BA.Y => S.rayY (S.Γ (v5 + -S.sigmaTip)) - (v7 + u0 D v6 (v5 + -S.sigmaTip)) * S.rayH (S.T (v5 + -S.sigmaTip))
+| TipRay.BA.rY => S.rayY (S.T (v5 + -S.sigmaTip))
+| TipRay.BA.rH => S.rayH (S.T (v5 + -S.sigmaTip))
+| TipRay.BA.u => v7 + u0 D v6 (v5 + -S.sigmaTip)
+| TipRay.BA.k i => iteratedDeriv i S.k (v5 + -S.sigmaTip)
+| TipRay.BA.b 0 => v8 + TipRay.Pj D v6 0 (v5 + -S.sigmaTip)
+| TipRay.BA.b 1 => v9 + TipRay.Pj D v6 1 (v5 + -S.sigmaTip)
+| TipRay.BA.b n.succ.succ => 0
+
+== CWFlow/Hairclip/Redux/ExportSurvey1.lean: rc=1 killed=False time=230s lowest_commit=262MB

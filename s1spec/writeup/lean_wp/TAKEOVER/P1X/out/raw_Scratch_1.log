@@ -1,0 +1,793 @@
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+lock busy, waiting
+CWFlow/Hairclip/P1X/Scratch.lean:64:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun i => (∫ (y : ℝ) in 0..i, (k 1 ^ 2) y) - i * mm k) ((k 1 ^ 2) x - mm k) x
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (Sx k) (k 1 x ^ 2 - mm k) x
+CWFlow/Hairclip/P1X/Scratch.lean:399:18: error: No goals to be solved
+'CWFlow.Hairclip.P1X.level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/P1X/Scratch.lean:422:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.P1X.level0' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.P1X.level0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/P1X/Scratch.lean:560:35: error: typeclass instance problem is stuck
+  IsLocallyFiniteMeasure ?m.236
+
+Note: Lean will not try to resolve this typeclass instance problem because the fourth type argument to `IsLocallyFiniteMeasure` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+CWFlow/Hairclip/P1X/Scratch.lean:643:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LinearOrder (ℝ → ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CWFlow/Hairclip/P1X/Scratch.lean:643:21: error: Type mismatch
+  pow_le_pow_left₀ (abs_nonneg (tp k z 1 y))
+    (hV 1
+      (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 1))
+        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 4)) (Eq.refl false))
+      y hy)
+    2
+has type
+  |tp k z 1 y| ^ 2 ≤ V 1 ^ 2
+but is expected to have type
+  (|tp k z 1| ^ 2) y ≤ V 1 ^ 2
+CWFlow/Hairclip/P1X/Scratch.lean:644:27: error: linarith failed to find a contradiction
+k z : ℕ → ℝ → ℝ
+hk : SJ k
+hz : SJ z
+T V : ℕ → ℝ
+hT : ∀ j < 5, ∀ x ∈ Icc 0 π, |k j x| ≤ T j
+hV : ∀ j < 4, ∀ x ∈ Icc 0 π, |tp k z j x| ≤ V j
+o : 0 ∈ Icc 0 π
+T0 : ∀ j < 5, 0 ≤ T j
+V0 : ∀ j < 4, 0 ≤ V j
+hK : SJ (tp k z)
+cz : ∀ (j : ℕ), Continuous (z j)
+ck : ∀ (j : ℕ), Continuous (k j)
+t0 : 0 ≤ T 0
+t1 : 0 ≤ T 1
+t2 : 0 ≤ T 2
+t3 : 0 ≤ T 3
+t4 : 0 ≤ T 4
+v0 : 0 ≤ V 0
+v1 : 0 ≤ V 1
+v2 : 0 ≤ V 2
+hp : 0 < π
+he : ∀ y ∈ Icc 0 π, |tp k z 1 y + k 1 y| ≤ V 1 + T 1
+Y2 : ℝ := √π * nm (z 2)
+hm : |mm (tp k z) - mm k| ≤ (V 1 + T 1) * Y2 / π
+hY2 : Y2 = √π * nm (z 2)
+Y20 : 0 ≤ Y2
+this✝ : 0 ≤ mm (tp k z)
+this : I0 (tp k z 1 ^ 2) ≤ π * V 1 ^ 2
+a✝ : V 1 ^ 2 * π < I0 fun x => tp k z 1 x ^ 2
+⊢ False
+failed
+CWFlow/Hairclip/P1X/Scratch.lean:648:90: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/P1X/Scratch.lean:649:19: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/P1X/Scratch.lean:649:46: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/P1X/Scratch.lean:649:73: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/P1X/Scratch.lean:675:51: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CWFlow/Hairclip/P1X/Scratch.lean:649:113: error: unsolved goals
+k z : ℕ → ℝ → ℝ
+hk : SJ k
+hz : SJ z
+T V : ℕ → ℝ
+hT : ∀ j < 5, ∀ x ∈ Icc 0 π, |k j x| ≤ T j
+hV : ∀ j < 4, ∀ x ∈ Icc 0 π, |tp k z j x| ≤ V j
+o : 0 ∈ Icc 0 π
+T0 : ∀ j < 5, 0 ≤ T j
+V0 : ∀ j < 4, 0 ≤ V j
+hK : SJ (tp k z)
+cz : ∀ (j : ℕ), Continuous (z j)
+ck : ∀ (j : ℕ), Continuous (k j)
+t0 : 0 ≤ T 0
+t1 : 0 ≤ T 1
+t2 : 0 ≤ T 2
+t3 : 0 ≤ T 3
+t4 : 0 ≤ T 4
+v0 : 0 ≤ V 0
+v1 : 0 ≤ V 1
+v2 : 0 ≤ V 2
+hp : 0 < π
+he : ∀ y ∈ Icc 0 π, |tp k z 1 y + k 1 y| ≤ V 1 + T 1
+Y2 : ℝ := √π * nm (z 2)
+hm : |mm (tp k z) - mm k| ≤ (V 1 + T 1) * Y2 / π
+hY2 : Y2 = √π * nm (z 2)
+Y20 : 0 ≤ Y2
+hM : |mm (tp k z)| ≤ V 1 ^ 2
+x : ℝ
+hx : x ∈ Icc 0 π
+hS : |Sx (tp k z) x| ≤ π * V 1 ^ 2
+hD : |Sx (tp k z) x - Sx k x| ≤ 2 * ((V 1 + T 1) * (√π * nm (z 2)))
+k0 : |k 0 x| ≤ T 0
+k1 : |k 1 x| ≤ T 1
+k2 : |k 2 x| ≤ T 2
+k3 : |k 3 x| ≤ T 3
+k4 : |k 4 x| ≤ T 4
+K0 : |tp k z 0 x| ≤ V 0
+K1 : |tp k z 1 x| ≤ V 1
+K2 : |tp k z 2 x| ≤ V 2
+e :
+  Fj (tp k z) 3 x - Fj k 3 x =
+    -(tp k z 0 x ^ 2 * z 5 x + (tp k z 0 x + k 0 x) * k 4 x * z 1 x) -
+              6 * (tp k z 0 x * tp k z 1 x * z 4 x + tp k z 0 x * k 3 x * z 2 x + k 1 x * k 3 x * z 1 x) -
+            4 * (tp k z 0 x * (tp k z 2 x + k 2 x) * z 3 x + k 2 x ^ 2 * z 1 x) -
+          3 * (tp k z 1 x ^ 2 * z 3 x + (tp k z 1 x + k 1 x) * k 2 x * z 2 x) -
+        3 * (mm (tp k z) * z 3 x + k 2 x * (mm (tp k z) - mm k)) +
+      (Sx (tp k z) x * z 4 x + k 3 x * (Sx (tp k z) x - Sx k x))
+B : ∀ {a b A B : ℝ}, |a| ≤ A → |b| ≤ B → |a * b| ≤ A * B
+P : ∀ {a A : ℝ}, |a| ≤ A → |a ^ 2| ≤ A ^ 2
+A2 : ∀ {a b A B : ℝ}, |a| ≤ A → |b| ≤ B → |a + b| ≤ A + B
+S2 : ∀ {a b A B : ℝ}, |a| ≤ A → |b| ≤ B → |a - b| ≤ A + B
+C : ∀ {c a A : ℝ}, 0 ≤ c → |a| ≤ A → |c * a| ≤ c * A
+R : ∀ (j : ℕ), |z j x| ≤ |z j x|
+⊢ |tp k z 0 x * k 4 x * z 1 x + tp k z 0 x ^ 2 * z 5 x + k 0 x * k 4 x * z 1 x| + V 0 * V 1 * |z 4 x| * 6 +
+                              V 0 * T 3 * |z 2 x| * 6 +
+                            V 0 * V 2 * |z 3 x| * 4 +
+                          V 0 * T 2 * |z 3 x| * 4 +
+                        V 1 * T 3 * √π * nm (z 2) * 2 +
+                      V 1 * |z 2 x| * T 2 * 3 +
+                    V 1 * T 2 * Y2 * π⁻¹ * 3 +
+                  V 1 ^ 2 * |z 4 x| * π +
+                V 1 ^ 2 * |z 3 x| * 6 +
+              T 3 * T 1 * |z 1 x| * 6 +
+            T 3 * T 1 * √π * nm (z 2) * 2 +
+          |z 2 x| * T 1 * T 2 * 3 +
+        T 1 * T 2 * Y2 * π⁻¹ * 3 +
+      |z 1 x| * T 2 ^ 2 * 4 =
+    V 0 * V 1 * |z 4 x| * 6 + V 0 * T 3 * |z 2 x| * 6 + V 0 * |z 1 x| * T 4 + V 0 * V 2 * |z 3 x| * 4 +
+                              V 0 * T 2 * |z 3 x| * 4 +
+                            V 0 ^ 2 * |z 5 x| +
+                          V 1 * T 3 * Y2 * 2 +
+                        V 1 * |z 2 x| * T 2 * 3 +
+                      V 1 * T 2 * Y2 * π⁻¹ * 3 +
+                    V 1 ^ 2 * |z 4 x| * π +
+                  V 1 ^ 2 * |z 3 x| * 6 +
+                T 3 * T 1 * |z 1 x| * 6 +
+              T 3 * T 1 * Y2 * 2 +
+            |z 2 x| * T 1 * T 2 * 3 +
+          T 1 * T 2 * Y2 * π⁻¹ * 3 +
+        |z 1 x| * T 2 ^ 2 * 4 +
+      |z 1 x| * T 0 * T 4
+CWFlow/Hairclip/P1X/Scratch.lean:730:94: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/P1X/Scratch.lean:730:94: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/P1X/Scratch.lean:730:94: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/P1X/Scratch.lean:730:94: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/P1X/Scratch.lean:730:94: error: failed to prove positivity/nonnegativity/nonzeroness
+CWFlow/Hairclip/P1X/Scratch.lean:744:2: error: linarith failed to find a contradiction
+k z r : ℕ → ℝ → ℝ
+T V : ℕ → ℝ
+A L Q r3 : ℝ
+hk : SJ k
+hz : SJ z
+hkE : KEnd k
+hzE : PEnd z
+hr : ∀ j ∈ Icc 3 4, ∀ (x : ℝ), HasDerivAt (r j) (r (j + 1) x) x
+r5 : Continuous (r 5)
+h0 : r 4 0 = 0
+h1 : r 4 π = 0
+hT : ∀ j < 5, ∀ x ∈ Icc 0 π, |k j x| ≤ T j
+hV : ∀ j < 4, ∀ x ∈ Icc 0 π, |tp k z j x| ≤ V j
+hL : 0 < L
+hc : ∑ j ∈ Finset.Icc 1 5, cc T V j * L ^ j ≤ L ^ 7 / 4
+hA : nm (z 0) ≤ A
+hQ0 : 0 < Q
+hQ1 : L ^ 5 * A < Q
+hr3 : nm (r 3) ≤ r3
+hQ2 : 2 * r3 ≤ L ^ 2 * Q
+hQ : Q ≤ nm (z 5)
+o : 0 ∈ Icc 0 π
+T0 : ∀ j < 5, 0 ≤ T j
+V0 : ∀ j < 4, 0 ≤ V j
+Y : ℝ := nm (z 7)
+hY : Y = nm (z 7)
+Y0 : 0 ≤ Y
+hB : A < Y / L ^ 7
+hj : ∀ j ≤ 7, nm (z j) ≤ L ^ j * (Y / L ^ 7)
+h5 : L ^ 2 * Q ≤ Y
+hY1 : 0 < Y
+cr3 : Continuous (r 3)
+c3 : Continuous (Fj (tp k z) 3 - Fj k 3)
+hF : (nm fun x => Fj (tp k z) 3 x - Fj k 3 x) ≤ Y / 4
+hI : (I0 fun x => z 7 x * (Fj (tp k z) 3 x - Fj k 3 x - r 3 x)) ≤ Y * nm (Fj (tp k z) 3 - Fj k 3 - r 3)
+hn : (nm fun x => Fj (tp k z) 3 x - Fj k 3 x - r 3 x) ≤ Y / 4 + r3
+h3 : (Y * nm fun x => Fj (tp k z) 3 x - Fj k 3 x - r 3 x) ≤ Y * (Y / 4 + r3)
+a✝ : 0 ≤ -Y ^ 2 + I0 fun x => z 7 x * (Fj (tp k z) 3 x - Fj k 3 x - r 3 x)
+⊢ False
+failed
+'CWFlow.Hairclip.P1X.level5' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/P1X/Scratch.lean:747:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.P1X.level5' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.P1X.level5' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/P1X/Scratch.lean:780:26: error(lean.unknownIdentifier): Unknown identifier `mem_nhdsWithin_Icc_iff_exists_Icc_subset`
+CWFlow/Hairclip/P1X/Scratch.lean:780:9: error: Tactic `rcases` failed: `x✝ : ?m.125` is not an inductive datatype
+CWFlow/Hairclip/P1X/Scratch.lean:955:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (I0 fun x => z 0 s x * (-z 4 s x + (Ff (tp (fun j => k j s) fun j => z j s) x - Ff (fun j => k j s) x))) -
+    I0 (z 0 s * r 0 s)
+in the target expression
+  (I0 fun x =>
+      z 0 s x * (-z 4 s x + (Fj (tp (fun j => k j s) fun j => z j s) 0 x - Fj (fun j => k j s) 0 x) - r 0 s x)) =
+    (I0 fun x => z 0 s x * (-z 4 s x + (Ff (tp (fun j => k j s) fun j => z j s) x - Ff (fun j => k j s) x))) -
+      I0 fun x => z 0 s x * r 0 s x
+
+ε : ℝ
+N : Nums
+k z r : ℕ → ℝ → ℝ → ℝ
+hN : Arith ε N
+hp : Piece ε N k z r
+h0 : nm (z 0 N.a) ≤ N.A0
+h5 : nm (z 5 N.a) ≤ N.Q0
+T00 : 0 ≤ N.T 0
+T10 : 0 ≤ N.T 1
+m : ℝ := N.μ + ((N.T 0 + N.s 1) * N.s 1 + 2 * N.T 1 * N.s 0) ^ 2 / (2 * ε)
+hm : m = N.μ + ((N.T 0 + N.s 1) * N.s 1 + 2 * N.T 1 * N.s 0) ^ 2 / (2 * ε)
+m0 : 0 ≤ m
+hh : 0 ≤ N.b - N.a
+η : ℝ
+η0 : η > 0
+hη : rexp (m * (N.b - N.a)) * (N.A0 + η + (N.r0 + η) * (N.b - N.a)) < N.A1
+A10 : 0 < N.A1
+B : ℝ → ℝ := fun σ => rexp (m * (σ - N.a)) * (N.A0 + η + (N.r0 + η) * (σ - N.a))
+hB : B = fun σ => rexp (m * (σ - N.a)) * (N.A0 + η + (N.r0 + η) * (σ - N.a))
+B1 : ∀ σ ∈ Icc N.a N.b, 0 < B σ ∧ B σ < N.A1
+dB : ∀ (σ : ℝ), HasDerivAt B (m * B σ + rexp (m * (σ - N.a)) * (N.r0 + η)) σ
+cB : Continuous B
+c : ℝ
+c1✝ : c < N.Q1
+c2 : N.Q0 < c
+c3 : N.L ^ 5 * N.A1 < c
+c4 : 2 * N.r3 ≤ N.L ^ 2 * c
+c0 : 0 < c
+q : Bool → ℕ → ℝ → ℝ := fun e x σ => if e = true then I0 fun x => z 0 σ x ^ 2 else I0 fun x => z 5 σ x ^ 2
+U : Bool → ℝ := fun e => if e = true then N.A1 ^ 2 else N.Q1 ^ 2
+τ : ℝ
+hi : 0 < 1
+hbox :
+  ∀ j ≤ 0,
+    ∀ s ∈ Icc (if j = 0 then N.a else N.b) (if j + 1 = 0 then N.a else N.b), j < 0 ∨ s < τ → ∀ (l : Bool), q l j s ≤ U l
+hτ : τ ∈ Icc N.a N.b
+hb : ∀ s ∈ Icc N.a N.b, s < τ → nm (z 0 s) ≤ N.A1 ∧ nm (z 5 s) ≤ N.Q1
+hsub : ∀ s ∈ Ioo N.a τ, s ∈ Ioo N.a N.b
+hsup : ∀ s ∈ Ioo N.a τ, ∀ j < 5, ∀ x ∈ Icc 0 π, |z j s x| ≤ N.s j
+hIcc : Icc N.a τ ⊆ Icc N.a N.b
+s : ℝ
+hs : s ∈ Ioo N.a τ
+e : (I0 fun x => z 0 s x ^ 2) = B s ^ 2
+hs' : s ∈ Ioo N.a N.b
+hsI : s ∈ Icc N.a N.b
+Bs : 0 < B s
+n : ℕ
+t : ℕ → ℝ
+P dP : Fin 4 → Fin 4 → ℝ → ℝ
+hR : Rate (fun j => k j s) ε N.μ n t P dP
+hk : SJ fun j => k j s
+hz : SJ fun j => z j s
+L :
+  (I0 fun x => z 0 s x * (-z 4 s x + (Ff (tp (fun j => k j s) fun j => z j s) x - Ff (fun j => k j s) x))) ≤
+    (N.μ + ((N.T 0 + N.s 1) * N.s 1 + 2 * N.T 1 * N.s 0) ^ 2 / (2 * ε)) * nm (z 0 s) ^ 2
+en : nm (z 0 s) = B s
+cF : Continuous (Fj (tp (fun j => k j s) fun j => z j s) 0 - Fj (fun j => k j s) 0)
+cz : Continuous (z 0 s)
+cz4 : Continuous (z 4 s)
+cr : Continuous (r 0 s)
+c1 : Continuous fun x => z 0 s x * (-z 4 s x + (Ff (tp (fun j => k j s) fun j => z j s) x - Ff (fun j => k j s) x))
+⊢ (I0 fun x =>
+      z 0 s x * (-z 4 s x + (Fj (tp (fun j => k j s) fun j => z j s) 0 x - Fj (fun j => k j s) 0 x) - r 0 s x)) =
+    (I0 fun x => z 0 s x * (-z 4 s x + (Ff (tp (fun j => k j s) fun j => z j s) x - Ff (fun j => k j s) x))) -
+      I0 fun x => z 0 s x * r 0 s x
+CWFlow/Hairclip/P1X/Scratch.lean:967:10: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/P1X/Scratch.lean:934:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CWFlow/Hairclip/P1X/Scratch.lean:861:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'CWFlow.Hairclip.P1X.piece' does not depend on any axioms
+CWFlow/Hairclip/P1X/Scratch.lean:1001:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.P1X.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.P1X.piece' does not depend on any axioms
+CWFlow/Hairclip/P1X/Scratch.lean:1096:8: error: Application type mismatch: The argument
+  Continuous.aestronglyMeasurable (sl' x)
+has type
+  AEStronglyMeasurable (fun s => R' s x) ?m.355
+but is expected to have type
+  AEStronglyMeasurable (?m.314 x) (Measure.restrict ?m.367 (uIoc ?m.365 ?m.366))
+in the application
+  intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (Ioo_mem_nhds
+      (lt_of_not_ge fun a =>
+        Mathlib.Tactic.Linarith.lt_irrefl
+          (Eq.mp
+            (congrArg (fun _a => _a < 0)
+              (Mathlib.Tactic.Ring.of_eq
+                (Mathlib.Tactic.Ring.Common.add_congr
+                  (Mathlib.Tactic.Ring.Common.neg_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                        (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                          (Eq.refl (Int.negOfNat 1))))
+                      Mathlib.Tactic.Ring.Common.neg_zero))
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.Common.atom_pf x rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => x ^ Nat.rawCast 1 * Nat.rawCast 1 = x ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.atom_pf x rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => x ^ Nat.rawCast 1 * Nat.rawCast 1 = x ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.negOfNat 1))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Int.negOfNat 1).rawCast
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0)))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                          (Mathlib.Meta.NormNum.IsInt.to_isNat
+                            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 1)))))
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul x (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Eq.refl (Int.negOfNat 1)))))
+                          Mathlib.Tactic.Ring.Common.neg_zero))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Nat.rawCast 1)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                          (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero x (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_isNat
+                              (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                        (Eq.refl (Int.ofNat 0))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))
+                (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+            (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le (neg_neg_of_pos Mathlib.Tactic.Linarith.zero_lt_one)
+              (Mathlib.Tactic.Linarith.sub_nonpos_of_le a))))
+      (lt_of_not_ge fun a =>
+        Mathlib.Tactic.Linarith.lt_irrefl
+          (Eq.mp
+            (congrArg (fun _a => _a < 0)
+              (Mathlib.Tactic.Ring.of_eq
+                (Mathlib.Tactic.Ring.Common.add_congr
+                  (Mathlib.Tactic.Ring.Common.neg_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                        (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                          (Eq.refl (Int.negOfNat 1))))
+                      Mathlib.Tactic.Ring.Common.neg_zero))
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.Common.add_congr
+                      (Mathlib.Tactic.Ring.Common.atom_pf x rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => x ^ Nat.rawCast 1 * Nat.rawCast 1 = x ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Nat.rawCast 1)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+                    (Mathlib.Tactic.Ring.Common.atom_pf x rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => x ^ Nat.rawCast 1 * Nat.rawCast 1 = x ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Tactic.Ring.Common.neg_mul x (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.negOfNat 1)))))
+                        Mathlib.Tactic.Ring.Common.neg_zero)
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 1)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                          (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero x (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_isNat
+                              (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                        (Eq.refl (Int.ofNat 0))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))
+                (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+            (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le (neg_neg_of_pos Mathlib.Tactic.Linarith.zero_lt_one)
+              (Mathlib.Tactic.Linarith.sub_nonpos_of_le a)))))
+    ?m.342 ?m.350 (Continuous.aestronglyMeasurable (sl' x))
+CWFlow/Hairclip/P1X/Scratch.lean:1147:6: error: Type mismatch: After simplification, term
+  this
+ has type
+  @LE.le ℝ Real.instLE
+    ‖((fun x => 2) * ((fun q => u j q.1 q.2 - c j q.1 q.2) * fun q => Rj u j q.1 q.2 - cs j q.1 q.2)) (τ, x)‖ C
+but is expected to have type
+  @LE.le ℝ Real.instLE ‖2 * ((u j τ x - c j τ x) * (Rj u j τ x - cs j τ x))‖ C
+CWFlow/Hairclip/P1X/Scratch.lean:1144:4: error: Application type mismatch: The argument
+  Continuous.aestronglyMeasurable (Continuous.mul (Continuous.mul continuous_const (sl ?m.555 σ)) (sl ?m.565 σ))
+has type
+  AEStronglyMeasurable ((fun x => 2) * ?m.554 σ * ?m.564 σ) ?m.570
+but is expected to have type
+  AEStronglyMeasurable (fun x => 2 * (u j σ x - c j σ x) * (Rj u j σ x - cs j σ x)) (volume.restrict (uIoc 0 π))
+in the application
+  intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le (Ioo_mem_nhds ha'' hb')
+    (Eventually.of_forall fun τ => ?m.519) ?m.539
+    (Continuous.aestronglyMeasurable (Continuous.mul (Continuous.mul continuous_const (sl ?m.555 σ)) (sl ?m.565 σ)))
+'CWFlow.Hairclip.P1X.piece_of' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/P1X/Scratch.lean:1188:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.P1X.piece_of' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.P1X.piece_of' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+CWFlow/Hairclip/P1X/Scratch.lean:1251:8: error: (kernel) unknown constant 'CWFlow.Hairclip.P1X.piece'
+'CWFlow.Hairclip.P1X.run_sup' depends on axioms: [propext, Classical.choice, Quot.sound, run_bound]
+CWFlow/Hairclip/P1X/Scratch.lean:1317:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.P1X.run_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.P1X.run_sup' depends on axioms: [propext, Classical.choice, Quot.sound, run_bound]
+CWFlow/Hairclip/P1X/Scratch.lean:1357:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -iteratedDeriv j f x
+in the target expression
+  iteratedDeriv j f (-x) = -((-1) ^ j * iteratedDeriv j f x)
+
+f : ℝ → ℝ
+h : ∀ (x : ℝ), f (-x) = -f x
+j : ℕ
+x : ℝ
+h1 : -iteratedDeriv j f x = (-1) ^ j * iteratedDeriv j f (-x)
+h2 : (fun x => f (-x)) = -f
+h3 : (-1) ^ j * (-1) ^ j = 1
+⊢ iteratedDeriv j f (-x) = -((-1) ^ j * iteratedDeriv j f x)
+CWFlow/Hairclip/P1X/Scratch.lean:1419:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  meanPer ((iteratedDeriv 2 fun β => th (σ, β)) ^ 2)
+in the target expression
+  (meanPer fun α => iteratedDeriv 2 (fun β => th (σ, β)) α ^ 2) = mm fun j => kj (jet th s) j σ
+
+b2 s : ℝ
+th : ℝ × ℝ → ℝ
+L : ℝ → ℝ
+h : P1Sol b2 s th L
+σ : ℝ
+hσ : σ ∈ Icc 0 s
+hu : JF (jet th s)
+e : ∀ (x : ℝ), kj (jet th s) 1 σ x = iteratedDeriv 2 (fun β => th (σ, β)) x
+hf : ContDiff ℝ ∞ fun α => th (σ, α)
+c : Continuous (iteratedDeriv 2 fun β => th (σ, β))
+⊢ (meanPer fun α => iteratedDeriv 2 (fun β => th (σ, β)) α ^ 2) = mm fun j => kj (jet th s) j σ
+CWFlow/Hairclip/P1X/Scratch.lean:1443:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  antiZeroMean (iteratedDeriv 2 f ^ 2 - fun x => meanPer fun α => iteratedDeriv 2 f α ^ 2) ?α
+in the target expression
+  antiZeroMean (fun β => iteratedDeriv 2 f β ^ 2 - W) x = Sx (fun j => kj (jet th s) j σ) x
+
+b2 s : ℝ
+th : ℝ × ℝ → ℝ
+L : ℝ → ℝ
+h : P1Sol b2 s th L
+σ : ℝ
+hσ : σ ∈ Ioo 0 s
+x : ℝ
+hI : σ ∈ Icc 0 s
+f : ℝ → ℝ := fun β => th (σ, β)
+hf : ContDiff ℝ ∞ f
+hf' : f = fun β => th (σ, β)
+h1 : HasDerivAt (fun r => jet th s 0 r x) (P1RHS f x) σ
+d : ∀ (j : ℕ) (x : ℝ), HasDerivAt (iteratedDeriv j f) (iteratedDeriv (j + 1) f x) x
+c : ∀ (j : ℕ), Continuous (iteratedDeriv j f)
+e0 : ∀ (j : ℕ) (x : ℝ), kj (jet th s) j σ x = (if j = 0 then 1 else 0) + iteratedDeriv (j + 1) f x
+W : ℝ := meanPer fun α => iteratedDeriv 2 f α ^ 2
+hm : W = mm fun j => kj (jet th s) j σ
+hW : W = meanPer fun α => iteratedDeriv 2 f α ^ 2
+hodd : ∀ (α : ℝ), th (σ, -α) = -th (σ, α)
+hper : ∀ (α : ℝ), th (σ, α + 2 * π) = th (σ, α)
+hmean : (meanPer fun β => iteratedDeriv 2 f β ^ 2 - W) = 0
+⊢ antiZeroMean (fun β => iteratedDeriv 2 f β ^ 2 - W) x = Sx (fun j => kj (jet th s) j σ) x
+CWFlow/Hairclip/P1X/Scratch.lean:1444:16: error: unsolved goals
+b2 s : ℝ
+th : ℝ × ℝ → ℝ
+L : ℝ → ℝ
+h : P1Sol b2 s th L
+σ : ℝ
+hσ : σ ∈ Ioo 0 s
+x✝ : ℝ
+hI : σ ∈ Icc 0 s
+f : ℝ → ℝ := fun β => th (σ, β)
+hf : ContDiff ℝ ∞ f
+hf' : f = fun β => th (σ, β)
+h1 : HasDerivAt (fun r => jet th s 0 r x✝) (P1RHS f x✝) σ
+d : ∀ (j : ℕ) (x : ℝ), HasDerivAt (iteratedDeriv j f) (iteratedDeriv (j + 1) f x) x
+c : ∀ (j : ℕ), Continuous (iteratedDeriv j f)
+e0 : ∀ (j : ℕ) (x : ℝ), kj (jet th s) j σ x = (if j = 0 then 1 else 0) + iteratedDeriv (j + 1) f x
+W : ℝ := meanPer fun α => iteratedDeriv 2 f α ^ 2
+hm : W = mm fun j => kj (jet th s) j σ
+hW : W = meanPer fun α => iteratedDeriv 2 f α ^ 2
+hodd : ∀ (α : ℝ), th (σ, -α) = -th (σ, α)
+hper : ∀ (α : ℝ), th (σ, α + 2 * π) = th (σ, α)
+hmean : (meanPer fun β => iteratedDeriv 2 f β ^ 2 - W) = 0
+x : ℝ
+⊢ iteratedDeriv 2 f x ^ 2 - W = (iteratedDeriv 2 f ^ 2 - fun x => meanPer fun α => iteratedDeriv 2 f α ^ 2) x
+CWFlow/Hairclip/P1X/Scratch.lean:1445:16: error: unsolved goals
+b2 s : ℝ
+th : ℝ × ℝ → ℝ
+L : ℝ → ℝ
+h : P1Sol b2 s th L
+σ : ℝ
+hσ : σ ∈ Ioo 0 s
+x✝ : ℝ
+hI : σ ∈ Icc 0 s
+f : ℝ → ℝ := fun β => th (σ, β)
+hf : ContDiff ℝ ∞ f
+hf' : f = fun β => th (σ, β)
+h1 : HasDerivAt (fun r => jet th s 0 r x✝) (P1RHS f x✝) σ
+d : ∀ (j : ℕ) (x : ℝ), HasDerivAt (iteratedDeriv j f) (iteratedDeriv (j + 1) f x) x
+c : ∀ (j : ℕ), Continuous (iteratedDeriv j f)
+e0 : ∀ (j : ℕ) (x : ℝ), kj (jet th s) j σ x = (if j = 0 then 1 else 0) + iteratedDeriv (j + 1) f x
+W : ℝ := meanPer fun α => iteratedDeriv 2 f α ^ 2
+hm : W = mm fun j => kj (jet th s) j σ
+hW : W = meanPer fun α => iteratedDeriv 2 f α ^ 2
+hodd : ∀ (α : ℝ), th (σ, -α) = -th (σ, α)
+hper : ∀ (α : ℝ), th (σ, α + 2 * π) = th (σ, α)
+hmean : (meanPer fun β => iteratedDeriv 2 f β ^ 2 - W) = 0
+x : ℝ
+⊢ W = meanPer fun α => iteratedDeriv 2 f α ^ 2
+CWFlow/Hairclip/P1X/Scratch.lean:1614:32: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CWFlow/Hairclip/P1X/Scratch.lean:1639:70: error: mod_cast has type
+  ?m.416 ≤ ⊤
+but is expected to have type
+  5 ≤ ∞
+CWFlow/Hairclip/P1X/Scratch.lean:1662:6: error: mod_cast has type
+  b2_hi_q - b2_lo_q ≤ 1 / 8
+but is expected to have type
+  ↑(b2_hi_q - b2_lo_q) ≤ 1 / 8
+CWFlow/Hairclip/P1X/Scratch.lean:1676:4: error: linarith failed to find a contradiction
+n : ℕ
+t : ℕ → ℝ
+c cs : ℕ → ℕ → ℝ → ℝ → ℝ
+N : ℕ → Nums
+β e : ℝ
+lo hi : ℕ → ℝ
+D : P1Data n t c cs N β e lo hi
+hr : Run (1 / 1024) n t c cs N
+hn : 0 < n
+Tn : ∀ i < n, ∀ j < 5, 0 ≤ (N i).T j
+sn : ∀ i < n, ∀ (j : ℕ), 0 ≤ (N i).s j
+W : ℝ := ∑ i ∈ Finset.range n, ((N i).T 1 + (N i).s 2) ^ 2
+hW : W = ∑ i ∈ Finset.range n, ((N i).T 1 + (N i).s 2) ^ 2
+Ck : ℝ := ∑ i ∈ Finset.range n, ((N i).T 0 + (N i).s 1)
+hCk : Ck = ∑ i ∈ Finset.range n, ((N i).T 0 + (N i).s 1)
+S96 : 0 ≤ ↑sigma96_q
+b2 : ℝ
+hb2 : b2 ∈ Icc ↑b2_lo_q ↑b2_hi_q
+hcl : closureInt b2 = 0
+s : ℝ
+th : ℝ × ℝ → ℝ
+L : ℝ → ℝ
+hS : P1Sol b2 s th L
+u : ℕ → ℝ → ℝ → ℝ := jet th s
+hu' : u = jet th s
+hu : JF u
+hs : 0 < s
+hbe : |b2 - β| ≤ e
+j0 : ∀ (j : ℕ) (x : ℝ), u j 0 x = iteratedDeriv j (th0 b2) x
+cth : ∀ (j : ℕ), Continuous (iteratedDeriv j (th0 β))
+cc0 : ∀ (j : ℕ), Continuous (c 0 j 0)
+e1 : (fun x => u 0 0 x - c 0 0 0 x) = fun x => th0 β x - c 0 0 0 x + (b2 - β) * sin (↑2 * x)
+this : (nm fun x => (b2 - β) * sin (↑2 * x)) ≤ 2 * |b2 - β|
+a✝ : (nm fun x => th0 β x - c 0 0 0 x) + 2 * e < nm (th0 β - c 0 0 0) + nm fun x => (b2 - β) * sin (↑2 * x)
+⊢ False
+failed
+CWFlow/Hairclip/P1X/Scratch.lean:1684:4: error: linarith failed to find a contradiction
+n : ℕ
+t : ℕ → ℝ
+c cs : ℕ → ℕ → ℝ → ℝ → ℝ
+N : ℕ → Nums
+β e : ℝ
+lo hi : ℕ → ℝ
+D : P1Data n t c cs N β e lo hi
+hr : Run (1 / 1024) n t c cs N
+hn : 0 < n
+Tn : ∀ i < n, ∀ j < 5, 0 ≤ (N i).T j
+sn : ∀ i < n, ∀ (j : ℕ), 0 ≤ (N i).s j
+W : ℝ := ∑ i ∈ Finset.range n, ((N i).T 1 + (N i).s 2) ^ 2
+hW : W = ∑ i ∈ Finset.range n, ((N i).T 1 + (N i).s 2) ^ 2
+Ck : ℝ := ∑ i ∈ Finset.range n, ((N i).T 0 + (N i).s 1)
+hCk : Ck = ∑ i ∈ Finset.range n, ((N i).T 0 + (N i).s 1)
+S96 : 0 ≤ ↑sigma96_q
+b2 : ℝ
+hb2 : b2 ∈ Icc ↑b2_lo_q ↑b2_hi_q
+hcl : closureInt b2 = 0
+s : ℝ
+th : ℝ × ℝ → ℝ
+L : ℝ → ℝ
+hS : P1Sol b2 s th L
+u : ℕ → ℝ → ℝ → ℝ := jet th s
+hu' : u = jet th s
+hu : JF u
+hs : 0 < s
+hbe : |b2 - β| ≤ e
+j0 : ∀ (j : ℕ) (x : ℝ), u j 0 x = iteratedDeriv j (th0 b2) x
+cth : ∀ (j : ℕ), Continuous (iteratedDeriv j (th0 β))
+cc0 : ∀ (j : ℕ), Continuous (c 0 j 0)
+h0 : (nm fun x => u 0 0 x - c 0 0 0 x) ≤ (N 0).A0
+e1 : (fun x => u 5 0 x - c 0 5 0 x) = fun x => iteratedDeriv 5 (th0 β) x - c 0 5 0 x + 32 * (b2 - β) * cos (↑2 * x)
+this : (nm fun x => 32 * (b2 - β) * cos (↑2 * x)) ≤ 2 * (32 * |b2 - β|)
+a✝ :
+  (nm fun x => iteratedDeriv 5 (th0 β) x - c 0 5 0 x) + 64 * e <
+    nm (iteratedDeriv 5 (th0 β) - c 0 5 0) + nm fun x => 32 * (b2 - β) * cos (↑2 * x)
+⊢ False
+failed
+CWFlow/Hairclip/P1X/Scratch.lean:1722:21: error: Application type mismatch: The argument
+  hS.odd σ hσ
+has type
+  ∀ (α : ℝ), th (σ, -α) = -th (σ, α)
+but is expected to have type
+  ∀ (x : ℝ), ?m.1598 (-x) = -?m.1598 x
+in the application
+  iD_neg (hS.odd σ hσ)
+CWFlow/Hairclip/P1X/Scratch.lean:1725:21: error: Application type mismatch: The argument
+  hS.periodic σ hσ
+has type
+  ∀ (α : ℝ), th (σ, α + 2 * π) = th (σ, α)
+but is expected to have type
+  ∀ (x : ℝ), ?m.1637 (x + 2 * π) = ?m.1637 x
+in the application
+  iD_per (hS.periodic σ hσ)
+CWFlow/Hairclip/P1X/Scratch.lean:1765:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  I0 fun x => (kj u 1 τ ^ 2) x - (kj (c i) 1 τ ^ 2) x
+in the target expression
+  ((mm fun j => kj u j τ) - mm fun j => kj (c i) j τ) = (I0 fun x => kj u 1 τ x ^ 2 - kj (c i) 1 τ x ^ 2) / π
+
+n : ℕ
+t : ℕ → ℝ
+c cs : ℕ → ℕ → ℝ → ℝ → ℝ
+N : ℕ → Nums
+β e : ℝ
+lo hi✝ : ℕ → ℝ
+D : P1Data n t c cs N β e lo hi✝
+hr : Run (1 / 1024) n t c cs N
+hn : 0 < n
+Tn : ∀ i < n, ∀ j < 5, 0 ≤ (N i).T j
+sn : ∀ i < n, ∀ (j : ℕ), 0 ≤ (N i).s j
+W : ℝ := ∑ i ∈ Finset.range n, ((N i).T 1 + (N i).s 2) ^ 2
+hW : W = ∑ i ∈ Finset.range n, ((N i).T 1 + (N i).s 2) ^ 2
+Ck : ℝ := ∑ i ∈ Finset.range n, ((N i).T 0 + (N i).s 1)
+hCk : Ck = ∑ i ∈ Finset.range n, ((N i).T 0 + (N i).s 1)
+S96 : 0 ≤ ↑sigma96_q
+b2 : ℝ
+hb2 : b2 ∈ Icc ↑b2_lo_q ↑b2_hi_q
+hcl : closureInt b2 = 0
+s : ℝ
+th : ℝ × ℝ → ℝ
+L : ℝ → ℝ
+hS : P1Sol b2 s th L
+u : ℕ → ℝ → ℝ → ℝ := jet th s
+hu' : u = jet th s
+hu : JF u
+hs : 0 < s
+hbe : |b2 - β| ≤ e
+j0 : ∀ (j : ℕ) (x : ℝ), u j 0 x = iteratedDeriv j (th0 b2) x
+cth : ∀ (j : ℕ), Continuous (iteratedDeriv j (th0 β))
+cc0 : ∀ (j : ℕ), Continuous (c 0 j 0)
+h0 : (nm fun x => u 0 0 x - c 0 0 0 x) ≤ (N 0).A0
+h5 : (nm fun x => u 5 0 x - c 0 5 0 x) ≤ (N 0).Q0
+B : ∀ i < n, ∀ σ ∈ Icc (t i) (t (i + 1)), σ ≤ s → ∀ j < 5, ∀ x ∈ Icc 0 π, |u j σ x - c i j σ x| ≤ (N i).s j
+B1 : ∀ i < n, ∀ σ ∈ Icc (t i) (t (i + 1)), σ ≤ s → ∀ x ∈ Icc 0 π, |kj u 1 σ x| ≤ (N i).T 1 + (N i).s 2
+mm_nn : ∀ (σ : ℝ), 0 ≤ mm fun j => kj u j σ
+ck : ∀ (v : ℕ → ℝ → ℝ → ℝ), JF v → ∀ (j : ℕ) (σ : ℝ), Continuous (kj v j σ)
+mm_c : ∀ (v : ℕ → ℝ → ℝ → ℝ), JF v → Continuous fun σ => mm fun j => kj v j σ
+mmW : ∀ σ ∈ Icc 0 s, σ ≤ ↑sigma96_q → (mm fun j => kj u j σ) ≤ W
+hs96 : ↑sigma96_q ≤ s
+i : ℕ
+hi : i < n
+hle : t i ≤ t (i + 1)
+hend : t (i + 1) ≤ s
+τ : ℝ
+hτ : τ ∈ Ioc (t i) (t (i + 1))
+hτ' : τ ∈ Icc (t i) (t (i + 1))
+cu : Continuous (kj u 1 τ)
+cc : Continuous (kj (c i) 1 τ)
+⊢ ((mm fun j => kj u j τ) - mm fun j => kj (c i) j τ) = (I0 fun x => kj u 1 τ x ^ 2 - kj (c i) 1 τ x ^ 2) / π
+'CWFlow.Hairclip.P1X.enclosure_of_data' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound, run_bound]
+CWFlow/Hairclip/P1X/Scratch.lean:1819:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'CWFlow.Hairclip.P1X.enclosure_of_data' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'CWFlow.Hairclip.P1X.enclosure_of_data' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound, run_bound]
+
+== CWFlow/Hairclip/P1X/Scratch.lean: rc=1 killed=False time=95s lowest_commit=3349MB

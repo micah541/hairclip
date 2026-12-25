@@ -22,7 +22,7 @@ The slow data are concrete: S = `S1Ex.S1`, D = `Main.DF3`. [Read: `Cert4P2 S D` 
 **[changed]** slopes s' = (1.81, 2.47, 3.2) (version 2: 1.6, 2.4; the zone part of the weight had been left out). Chain at (1.1e-12, 1.5e-6): **4.15e-11, 1.49e-9, 4.97e-8**; at the bootstrap (2e-12, 3e-6): 7.71e-11, 2.83e-9, 9.68e-8. [recomputed, float]
 
 ## Section 8, change
-**[changed]** (6.1) and Gronwall now give N4^2 <= 1e-16 + 4e10 Y0^2 (1/.08+1/.05) + Phi4/.04 + jumps <= (1.2e-6)^2. The stated bound N4 <= 1.5e-6 is kept; its room is now x1.25 (was x1.05). N0 is unchanged: 1.0146e-12.
+**[changed]** (6.1) and Gronwall now give N4^2 <= 1e-16 + 4e10 Y0 (1/.08+1/.05) + Phi4/.04 + jumps <= (1.2e-6)^2. The stated bound N4 <= 1.5e-6 is kept; its room is now x1.25 (was x1.05). N0 is unchanged: 1.0146e-12.
 
 ## Section 9a, change
 **[changed]** The length tolerance at tau_a is 1e-16 l~, not 1e-12 l~. Reason: in the zone u contains [theta(y+2(l-l~)) - theta(y)], of size 2 k*_0 |l-l~|. With 1e-12 l~ this gives |u| up to 2*5.6*1e-12*|ratio|, far above 1e-14 in N0. [Recomputed: C7 program, relative difference 3.1e-17, so 1e-16 holds.]
@@ -65,3 +65,10 @@ only if B' is inside **B** (B' has half width 1e-9; to be asserted by the C6 pro
 2. The transfer sums are [float] (first-order partials at the base, factor 1.1) until C6(sum) exists. The thinnest clause is H3 with j = 3 (x1.79).
 3. `BaseReg` (CERTS_v3 section 0) is a statement about an explicit piecewise polynomial function, not a numerical one; it needs a Lean definition of the base or stays a qualitative premise. The definition has about 1e4 real numbers per slab. No decision taken here.
 4. Lemma T and T5 are proved above by hand, not in Lean.
+
+## Additions of Dec 24 (replace the lines above where they differ)
+1. **[changed]** T5 and C6 use the frame z = (g - x_c)/L with the tip of g at 0; R = 2^-32 (not 1e-9). Values: r + e ≤ 1.274e-11 ≤ R/2 = 1.164e-10. `ift_31`, `win_arb_v32_31`, `jets_180` are not used at all.
+2. **[changed]** The transfer sums are no longer [float]: they are the pointwise certificates of `P2T/Cert.lean`, made by `P2CERT/scripts/c6tip.py, c6ray.py, c6cyl.py`.
+3. **[changed]** T6, clause H3 with j = 3: u''' may not be bounded pointwise there (that fails by a factor 30 in the energy); it has to stay in L2 of the window: (√∫M₃ + C₃ n₃)² ≤ 1e-5, certified 4.08e-6. See the amendment in CERTS_v3.md, C6.
+4. **[changed]** |k_2|_om ≤ 3.55 instead of 3.5 (3.5310 at slab 174, 3.5152 at slab 180); the level-4 total becomes 1.8894e10 + 1.0e8 = 1.8994e10 ≤ 2e10.
+5. Certificates still open: none of C0, C1, C3-C7 except the amendment in item 3 (Lean side).
