@@ -1,0 +1,233 @@
+{
+"ok": true,
+"bad": [],
+"constants": {
+"dt0": "5404319552844595/36028797018963968",
+"sA": "491493347946175/562949953421312",
+"nA0": "11/10000000000000",
+"nA4": "7/5000000",
+"nW": "1/20000",
+"nde": "7/200000000000000",
+"n\u03b1": "2/25",
+"n\u03b2": "1/20",
+"n\u03a6": "103/2500000000000000000000000000",
+"nCc": "48000000000",
+"n\u03a64": "7/1000000000000000",
+"nY0": "5151/5000000000000000000000000000",
+"nD0": "1/1000000000000000000000000000",
+"nD4": "1/500000000000000",
+"lmaxF": "649201905343/10000000000000000",
+"XmF": "370100"
+},
+"nF": [
+"11/10000000000000",
+"103641/2500000000000000",
+"5949/4000000000000",
+"248351/5000000000000",
+"3/2000000"
+],
+"current": [
+"c0.json",
+"c1_run1.jsonl",
+"c1x_run1.jsonl",
+"c1k.json",
+"c1j_run1.jsonl",
+"c3_run1.jsonl",
+"c5.json",
+"c7_run1.json",
+"c6tip.json",
+"c6ray.json",
+"c6cyl.json",
+"w4.json",
+"c1w.json",
+"link.jsonl",
+"c4l.json",
+"WITN/c4n.json",
+"WITN/the.json"
+],
+"old_box": {
+"c4_boot.json": {
+"N0": "2.0001e-12",
+"N4": "3.0001e-6"
+},
+"c4_final.json": {
+"N0": "1.0151e-12",
+"N4": "1.5001e-6"
+},
+"c4a.json": "Arith0 with the numbers of c4_boot; superseded by the per-slab test in c4l/c4n (which import only its functions `search`, `check`)"
+},
+"stale": {
+"c0.json": {
+"newer": [
+"c0",
+"common"
+],
+"explanation": "byte-identical rerun WITN/out/re/c0.json is younger than the scripts"
+},
+"c1_run1.jsonl": {
+"newer": [
+"c1",
+"common"
+],
+"explanation": "edit after the last full run (out/guard2/c1.jsonl) = 2 lines at `lk` that can only refuse; current file rerun on slabs [2, 90, 180]: rows identical"
+},
+"c1j_run1.jsonl": {
+"newer": [
+"c1j",
+"common"
+],
+"explanation": "byte-identical rerun WITN/out/re/c1j.jsonl is younger than the scripts"
+},
+"c3_run1.jsonl": {
+"newer": [
+"common"
+],
+"explanation": "byte-identical rerun WITN/out/re/c3.jsonl is younger than the scripts"
+},
+"c5.json": {
+"newer": [
+"common",
+"quad"
+],
+"explanation": "byte-identical rerun WITN/out/re/c5.json is younger than the scripts"
+},
+"c7_run1.json": {
+"newer": [
+"common"
+],
+"explanation": "byte-identical rerun WITN/out/re/c7.json is younger than the scripts"
+},
+"c1w.json": {
+"newer": [
+"common"
+],
+"explanation": "byte-identical rerun WITN/out/re/c1w.json is younger than the scripts"
+}
+},
+"thin": {
+"hC": [
+"1.0665",
+180
+],
+"hPhi": [
+"1.0204",
+25,
+"set by the optimiser (constraint 0.98 PHI4), not a measured room"
+],
+"Arith0": {
+"P": [
+"1.1428",
+4
+],
+"Q": [
+"1.1644",
+4
+],
+"Phi": [
+"1.1370",
+4
+]
+},
+"hD": "set by the optimiser (constraint cd <= 0.9995)",
+"Y0_le_nY0": "1.0000971",
+"finLam": "1.000000010002",
+"the": "1.59e+04",
+"slack": [
+"2.720",
+"2.113",
+"2.282"
+]
+},
+"info": {
+"TCA_line": [
+"TCA = arb(982986695892350) / arb(2) ** 50                       # tau_a = slab 2, tc = TCA"
+]
+},
+"lean": {
+"P2A/BaseCert.lean": "f8165e9988055fd2fd8ecdd7d2c5ecfdfd0fb636537bc52fd75df2b553650baa",
+"P2/Arith4.lean": "0a5246c7a0b0022c561ebcc6797ea7ac487cf71ff9b74cc0f10ea87bb10b96ae",
+"P2/Boot.lean": "b812be2b18798e21129510d2daafacd0a24e49666662e85456ee8f0955ed6989",
+"P2/BootAt.lean": "c4b3079eddd91f308b5c4c8f753a0256879d2496e5074d847102bb994bf39b1c",
+"P2/Fixed0.lean": "9430b52e871854ee4e682e9e86325909ee6a8d1e5a128b50d9392fe770dce1f6",
+"P2/Slab0.lean": "d0c5fd083e88922393c627d1439ab4f2b6e7be4531009a4895bfa47e0474badb",
+"P2/Joint.lean": "14103a1c1876325bf604f93b4f5086ea99c95fb7f1be840fcf6207e9a46818e6",
+"P2/Sup.lean": "924408114bd3fa3b388248668fe7be8a581643248664edaeb9198671f509bdab",
+"P2/Slab4.lean": "9b0c2528d111a73479c1be234bde3c7a3f8275b19033b6804a3d0ae252350f74",
+"P2K/Base.lean": "fdb7a5f48fe4b6adce92e08a511f9089764fc6eff6bad12fd4469330c2391fc5",
+"P2K/Spline.lean": "f40d7f48f5cc57e26f06251224dcafb6bef5066845c1ed4192bdc4d1a6e6849e",
+"P2K/Weight.lean": "0752c0f4443c666211d90b9953beb4cba8c0a88cfb48b46f391fe9c166f6d061",
+"P2T/Cert.lean": "cc06ad6e82dff942d60e74939aa10f0ae14c8e71b1ce2f7e5988bac28493e7b5",
+"P2T/Frame.lean": "81cd24d7f24d473d2bf518ef25eab353c6b65409ec67516deffa614306945451",
+"P2T/Link.lean": "7b08a72652d596d74a18a119d3e7db9d5f24803cf82398bd2ade4bbac9214e61",
+"P2T/Cyl.lean": "1645371637f996766a2d3b1efb5f04e2ce10091e17e39a3c9d6135d752c3cd24",
+"P2A/Assembly.lean": "7cf2a74546b5d24be11ec3b347b63a3901c5592eeb2819d1d098b30672fed699",
+"P2W/Pw.lean": "00971cd6dc65bf679c53fdd73433b0416966ed4fc0109ac25526cf6e3b32abb3",
+"P2W/Major.lean": "8d4e3708c265e6bfeff28609bd20c475189e8d59cde37462d67b222d7c4b0424",
+"P2W/CertN.lean": "9151e11b37585b2c959a8086379cf96b4625f4e34be2b4f59ea3a0b1461fe813",
+"P2W/Main.lean": "a3a3d12c398169747edad242c236ee2a75881439e40a8cc711937fb0b3dce005"
+},
+"scripts": {
+"P2CERT/scripts/c0.py": "265fa7435f835a8420be1304ddd0299ba000f7f25f2671a8b9c112e49c8687a7",
+"P2CERT/scripts/c1.py": "9ba4c0ccfed84bb379949e7755a6867c23b978d9c3cceef65a022809eb60815d",
+"P2CERT/scripts/c1j.py": "6160227d28fbcc85ec0631f9fd3c7c7b085d4d010f16176f5b472eeeca90181e",
+"P2CERT/scripts/c1k.py": "051143b9cdfe18412ef747db6f743cf8a05ca1d74ed6024cd875e12b4754766d",
+"P2CERT/scripts/c1w.py": "51c4a2983f322eec95bfc159b216ae2eec80b939aa32531ab2913e6c91cf7ffd",
+"P2CERT/scripts/c1x.py": "0578f9183abe865b31e2ed7c5bb824390cca730fc1066a24ac1b4d1ba806faf1",
+"P2CERT/scripts/c3.py": "92e206a2d8e8b079ed6bc969e726b1c415c0e1de9972ded75dea3b68fa401ad9",
+"P2CERT/scripts/c4.py": "d06697476e86105f1bc2b19d9f6e60dbcd7369a621804581ca9da96eaeb7917e",
+"P2CERT/scripts/c4a.py": "632c0ec6ebaf78c73e3c16aa61fa043c1a7fb58ddbedcdd38c4c1ddffd798b85",
+"P2CERT/scripts/c4l.py": "91867d29ffa5684a378fef8254d3105e64b1662668d697513ef9f3fa471ae80c",
+"P2CERT/scripts/c5.py": "67a5b7fd61dbf53e5b15d31b9e13401f24999a06af2a2983e936b894dcf96369",
+"P2CERT/scripts/c6base.py": "37e58abd45dacb2e24b9e6227ca4f8577eebc7943f014a99a87e273ea12797d7",
+"P2CERT/scripts/c6cyl.py": "4a38a2ec76478807a02e169d38d90980545ce2e4a01f4fdf7e617444d5998275",
+"P2CERT/scripts/c6err.py": "6de7cc540186b4577496d198a8bd00a4fa369af54746d1f1e0b25b6085da662c",
+"P2CERT/scripts/c6ray.py": "a03ad355645e50cbe4676e749e70a008e4ebb76f5be7c27ce2fbfa58ab8a0b00",
+"P2CERT/scripts/c6tip.py": "0ae0ced93d81f2618fbb1272a42d826ee312a9d41260a53c037a63d4d5ba98c9",
+"P2CERT/scripts/c7.py": "e67bef284e6fadd7bde3f942f85cc1f1ab42e273df25d11ac33a3fdf01d56255",
+"P2CERT/scripts/check.py": "8aa012e512cbdb8bfa99208a63203bea6c340a4d2322f65f12c171afbcb763f2",
+"P2CERT/scripts/common.py": "4899a65085e3b2787e8c8b8ebd6f29274504047eecb8d938fdd2597136b3de4a",
+"P2CERT/scripts/lean_link.py": "4535ab5acdcfcc272c668b931d7dd354cc1023c1277c563cc3de05a28d55514c",
+"P2CERT/scripts/leaneval.py": "97aae1c1383462f9d6bbb77ec7028df960bbca0d03e45b138bc91138fb0511fb",
+"P2CERT/scripts/lvl4_exact.py": "cada4614cc6901c639ee5e51ba45806fea203e620f4efe6aa10fcc45ee8af9bf",
+"P2CERT/scripts/nan_test.py": "311e2884b26824e46a8b5e5068805f75bad60988765db4a148afe711225a5e03",
+"P2CERT/scripts/probe.py": "5b1f7453c6a05daaf8549e2cc677cd9424c6fd85b907a5fcf83694a1766124a5",
+"P2CERT/scripts/quad.py": "a3b79415a2a3429df0835164d7c47093e568c7d186b6b7d0ff0cabf44f2483c7",
+"P2CERT/scripts/w4.py": "b1057810cd3b1cafed426c68cddb0f89f891b4bf1508623a0bdffbefc54fb4cc",
+"WITN/scripts/c4n.py": "1706109e099a198db293e5eb546e8ce0b0b750319cbd973a94e883ebe9b466fb",
+"WITN/scripts/check2.py": "08f883c791eff8c037d08ae73dad409ae4868baf0730ac6dcfe193ad920e8040",
+"WITN/scripts/compare.py": "5fe314a28893235b7bc6ca37de8f60cd24b52b1b2525ec4cafb94cdbc45bd431",
+"WITN/scripts/gen_certn.py": "eb47c3d7bdce346b6e1ee17a66c28013171092ffd691c7e16f553519ca33f280",
+"WITN/scripts/leanconst.py": "9daf6551c23417abcee8a668459d8ae12f5913aaed001aee8c6ae169cc0918e9",
+"WITN/scripts/the.py": "1e8becefbddb68ae7b5e6f4afe8cb878a1c5267cce46c0070cd15164d1ef0ec6"
+},
+"outputs": {
+"c0.json": "c893e111b8f157cfe9af5cb3c67c8a4822cf2ccb51541c228cb60b482ff7eb3a",
+"c1_run1.jsonl": "cc0b614b2df1c2dcda372c84adc6406816842ebc32d31c87d7d93d39bc3fb571",
+"c1x_run1.jsonl": "09d8e07b2309c7ff3e10c9dd535f80619e5c21b5b6b7a237f427e9bb170c15ff",
+"c1k.json": "f15e612b2fd173dc6c275f9cf5629e60137ce9b8e1967b9b23d076134582c685",
+"c1j_run1.jsonl": "02225bc6f534283b6b431c69ad3457df7b44aa62ee1c2f66d32ba0dfc2dfbbb6",
+"c3_run1.jsonl": "fe08081dde2e56482a6717ba6583f0d0080d07d84b5f918aed5d75b75cac9878",
+"c5.json": "f1090c2378a77388fedda086a10e34cd31076ab3056bab20a0e515a7dddd760a",
+"c7_run1.json": "ba38047716a98c03d5b3ec672fabb7a5f5606fa22065e5d70f0d0d1549ea8be6",
+"c6tip.json": "2a87ca9a497ee5edeaf573c75c22d1486697b11767820af7eed65ca678932718",
+"c6ray.json": "e56a0926fb5cc4567ffeced765dda3aa9b1c48c62a27a440cce87f8286eed3cf",
+"c6cyl.json": "269460bd10f38a9984265dee660091545a785fa7d51b0f216eb11cf7de972e1f",
+"w4.json": "ea6a4f917c629adbc5e3f3a3033e591812ecc3c8f09e9d807fe7c4ae277c89d2",
+"c1w.json": "03d7d2318332c2141a89d471a5db3413e511646675126d49cf0c489b3f009f70",
+"link.jsonl": "5886bfa7d8f2153e4ab4bd0860e7586b601504fa81cfb8ec3086063e60eca1de",
+"c4l.json": "226f7899874c16aa876245f02a0689fe2407e1ad1d9125429c0b088d41257312",
+"WITN/c1_part.jsonl": "b3ef00b8e825f92ba2bee4c67066d67a9e96423c02ce50d9d7db336635b00be1",
+"WITN/c4n.json": "49508439c3c32e39fa8bd58a6abeb8ad96ff0da90188a5f4c0eccfa53654f184",
+"WITN/c4n_negA4.json": "eb7b3d205c0f0866ecf9cae42413546989ce5e2815c96403847cabccb9ba7152",
+"WITN/c4n_negslk.json": "0758cf2d60d3c4860979626913e54ed4fa159e668ddcca2e87b6da12dc554fbd",
+"WITN/c4n_run2.json": "49508439c3c32e39fa8bd58a6abeb8ad96ff0da90188a5f4c0eccfa53654f184",
+"WITN/the.json": "ec71e9690c982a291b12a0fc4203fff29e1f82d31b41799f9157c1b7c515ed4a",
+"WITN/the_neg.json": "dfb0e7b1f5acbed4e7a7b6389e1e22f5ccf33537e0815caf55904c98a534a97e",
+"WITN/the_run2.json": "ec71e9690c982a291b12a0fc4203fff29e1f82d31b41799f9157c1b7c515ed4a"
+},
+"not_covered": [
+"pins (manifest)",
+"the premise P1X.P1Cert",
+"RayCert clause j = 3 is the amended one (as in Lean)"
+]
+}

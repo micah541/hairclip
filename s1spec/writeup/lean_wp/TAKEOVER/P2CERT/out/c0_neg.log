@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/P2CERT/scripts/c0.py", line 9, in <module>
+    B = base(i); hm = None
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/P2CERT/scripts/common.py", line 22, in base
+    def base(i, D=20): return SlabBase(i, D=D, poldir=POL)
+                              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/s1spec/step4/t6/base.py", line 106, in __init__
+    self._mesh_tms()
+    ~~~~~~~~~~~~~~^^
+  File "/home/claude/s1spec/step4/t6/base.py", line 130, in _mesh_tms
+    ih = [T.tpow(he, -1, D) for he in h]
+          ~~~~~~^^^^^^^^^^^
+  File "/home/claude/s1spec/step4/t6/tp.py", line 79, in tpow
+    if not (g0 > 0): raise ValueError('tpow: g0 must be > 0')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: tpow: g0 must be > 0

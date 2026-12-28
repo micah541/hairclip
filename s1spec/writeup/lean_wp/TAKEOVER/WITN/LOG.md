@@ -1,0 +1,8 @@
+# WITN log (resumable). Rules: new files only (L/P2W, T/WITN), Lean via lq_hc.sh detached, python -I -B nice 19, one process, no commits.
+- Dec 26: DESIGN.md written; L/P2W/Pw.lean, Major.lean written (not compiled yet: HK20 build holds the lock).
+- Dec 26: scripts/gen_certn.py writes L/P2W/CertN.lean, Main.lean (clauses copied from the existing files). tmp/lc.sh compiles (lc1: Pw, Major; lc2: CertN, Main after lc1; both wait for the HK20 lock).
+- scripts/the.py (direct test of `the`), c4n.py (c4l.py with the listed replacements), check2.py (Task 2), leanconst.py. tmp/run4.sh: c4n run1, run2, negatives, the run2, negative -> tmp/run4.done; tmp/run5.sh: c1.py on slabs 2, 90, 180 -> tmp/run5.done; then run check2.py.
+- Dec 26, 09:50-09:56: Pw, Major, CertN, Main compiled (lq_hc.sh, rc=0, after HK20 rc OK); one fix in Pw.lean (implicit argument). Copies, logs, hashes: snap/. Guards [propext, Classical.choice, Quot.sound]; no forbidden words; scripts/compare.py: theorem = hairclip_blowup_finite except the premise name; structures = the originals except the dropped regularity clauses and the explicit majorants.
+- c4n: 179/179 slabs, out/c4n.json = c4n_run2.json (cmp), negatives --A4 2, --slk 1/3 rejected; the.json = the_run2.json, sup 2.205e-18 <= 3.5e-14, --rot 1e-13 rejected.
+- c1_part (current c1.py, slabs 2, 90, 180) = rows of c1_run1. tmp/run6.sh: c0, c1w, c5, c7, c1j, c3 with the current common.py -> out/re (byte-identical so far; c3 last). Then check2.py.
+- DONE (Dec 26): run6 done, c0, c1w, c5, c7, c1j, c3 byte-identical; check2.py ok, out/check2.json. Nothing running. Open: independent review, aggregator + lake build + commit, pins.

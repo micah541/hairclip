@@ -1,0 +1,10 @@
+Started Sat Dec 26 09:49:39 PST 2026. Design: header of scripts/rate_own.py. tmp/t1.py = single sub-piece probe.
+- Sat Dec 26 09:56:04 PST 2026: check_rate.py works (run1 slabs 0-3 PASS, 4.5 s each; late45 slab 46 probes PASS). Running full late45 -> out/late45 (log out/late45.log, pid tmp/late45.pid). Next: scripts/selftest.py (literal form, Galerkin mu*), negatives.
+- Method: S(x)=-(dP+A'P+PA+(loc-mu)e0e0'+bb'/(1-eps))>0 (v eliminated), P = own float Riccati solution with slack, quintic Hermite in x (exact dyadic coefficients), one P per time cell (sub-piece, split in time if needed), Taylor deg 5 in x with l1 remainders, arb LDL. Ladder LAD in check_rate.py.
+- Pilot slabs 0..44 of R_DRIVE/out/late45 have NO N.mu (pilot placeholder j.mu=.3 T0^4): only for exercise (--pilot, never ok). Real mu: late45 slabs 45, 46 and run1.
+- selftest: literal form <0 at 4000 random points; run1 s1 mu/mu*=1.271, my P works down to .865 mu; late45 s46 mu/mu*=1.117, down to .965 mu. So a -1% mu is a TRUE statement; it is rejected only by record consistency (N.mu != j.mu, hash chain). -15% is rejected by the inequality.
+- negatives: out/neg_run1_s1.txt, out/neg_late45_s46.txt (all as expected; first version of the test had two harmless "BAD" labels: small mode shifts on slab 1 leave the inequality true).
+- Do not edit scripts/check_rate.py, rate_own.py: result lines are tied to their hash (else rerun).
+- Sat Dec 26 10:10:34 PST 2026: ladder extended (time split up to 64), final code; rerunning late45 46,45, run1 finished slabs, negatives (out/final_*.log, pid tmp/final.pid)
+- Sat Dec 26 10:23:38 PST 2026: FINAL. late45 s46 256/256 (391 s), s45 256/256 (179 s); run1 finished slabs all pass (~4 s each); negatives and selftest in out/. -1% mu in both records: rejected through the hash chain at the next slab (out/neg_chain.txt).
+- Full run: rerun the same command after the live run ends: cd R_RATE/tmp; nice -n 19 ~/venv/bin/python3 -I -B ../scripts/check_rate.py ../../P1X/run1 ../out/run1 (skips finished slabs; exit 0 iff ok). Verdict: out/run1/rate_summary.json.

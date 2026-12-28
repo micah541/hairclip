@@ -1,0 +1,34 @@
+== Zone0F vs P2/Fixed0.lean Zone0 dropped ['hc'] new []
+== Cert0F vs P2A/BaseCert.lean Cert0N dropped ['iU', 'iU2'] new []
+    zone DIFF
+      N: Zone0F C (19 / 10 * l) (51 / 50 * l) l rW phW ph1W (P2.cz l) (P2.cz1 l) (P2.cz2 l) (P2.kOf th) (P2.hhOf (P2.wA rW l) J.κm (ksE J.W th l))
+      O: P2.Zone0 C (19 / 10 * l) (51 / 50 * l) l rW phW ph1W (P2.cz l) (P2.cz1 l) (P2.cz2 l) (P2.kOf th) (P2.hhOf (P2.wA rW l) J.κm ks)
+    m SAME after UE->U, ksE->ks
+    rm SAME after UE->U, ksE->ks
+    f SAME after UE->U, ksE->ks
+== Cert4F vs P2/BootAt.lean Cert4 dropped ['iq'] new []
+    g4 SAME after UE->U, ksE->ks
+    g3 SAME after UE->U, ksE->ks
+    g2 SAME after UE->U, ksE->ks
+    g1 SAME after UE->U, ksE->ks
+    a2 SAME after UE->U, ksE->ks
+    q2 SAME after UE->U, ksE->ks
+    damp SAME after UE->U, ksE->ks
+== FrameNumF vs P2T/Frame.lean FrameNum dropped ['id0', 'id1', 'ie', 'iwc', 'iwe'] new []
+== TipCertF vs P2T/Cert.lean TipCert dropped ['r_cont', 'r_odd', 'iE', 'iI'] new []
+    frame DIFF
+      N: FrameNumF S D A (q₀ 2) R d0 d1 e wc we
+      O: FrameNum S D A (q₀ 2) R d0 d1 e wc we
+== RayCertF vs P2T/Cert.lean RayCert dropped ['iM'] new []
+== NormNumF vs P2T/Link.lean NormNum dropped ['pos'] new []
+== SlabCertF vs P2A/BaseCert.lean SlabCertN dropped [] new []
+    time DIFF
+      N: ∀ τ ∈ Icc a b, SupCertN J rW phW (th τ) (l τ) ∧ ∃ t p : ℝ, Cert0F C J (th τ) (thT τ) (l τ) (lT τ) (c τ) t p ∧ Cert4F C Q J rW phW ph1W (th τ) (thT τ) (l τ) (lT τ) (c τ)
+      O: ∀ τ ∈ Icc a b, ∃ (ks U : ℕ → ℝ → ℝ) (t p : ℝ), P2.SupCert J rW phW (th τ) (l τ) ks U ∧ Cert0N C J (th τ) (thT τ) (l τ) (lT τ) (c τ) t p ks U ∧ P2.Cert4 C Q J rW phW ph1W (th τ) (thT τ) (l τ) (lT τ) (c τ) U
+== CertForN vs P2A/BaseCert.lean CertFor dropped [] new []
+    slab DIFF
+      N: ∀ i < 179, ∃ (C : P2.C0) (Q : P2.C4) (J : P2.Maj), SlabCertF C Q J (tg i) (tg (i + 1)) (bth D i) (bthT D i) (bl D i) (blT D i) (bc D i)
+      O: ∀ i < 179, ∃ (C : P2.C0) (Q : P2.C4) (J : P2.Maj), SlabCertN C Q J (tg i) (tg (i + 1)) (bth D i) (bthT D i) (bl D i) (blT D i) (bc D i)
+    fin DIFF
+      N: ∃ (N : FinTab) (X1 : ℝ) (q₀ : Fin 3 → ℝ) (R : ℝ) (Am : Matrix (Fin 3) (Fin 3) ℝ) (β X0 XL : ℝ) (cK cC cF : P2T.CylData), TipCertF S1Ex.S1 Main.DF3.toSlowData (bFin D N.U.f dgF) q₀ R Am N.r N.δ.f N.η.f N.d0.f N.d1.f N.e.f N.wc.f N.we.f N.M.f ∧ RayCertF S1Ex.S1 (bFin D N.U.f dgF) q₀ R N.r N.δ.f β X0 XL X1 N.MR.f (P2T.Wg rW 3) (nF 3) ∧ P2T.CylCert S1Ex.S1 (bFin D N.U.f dgF) q₀ R X0 X1 cK cC cF ∧ NormNumF (bFin D N.U.f dgF) (P2T.Wg rW) nF cK cC cF ∧ XmF ≤ cF.b ∧ lmaxF * (q₀ 1 + R) ≤ 6.75e-5 ∧ X1 ≤ (1 - nW) * (D 180).l 1
+      O: ∃ (U : ℕ → ℝ → ℝ) (dg : ℝ → ℝ) (X1 : ℝ) (q₀ : Fin 3 → ℝ) (R : ℝ) (Am : Matrix (Fin 3) (Fin 3) ℝ) (r δ η d0 d1 e wc we : ℝ → ℝ) (M MR : ℕ → ℝ → ℝ) (β X0 XL : ℝ) (cK cC cF : P2T.CylData), P2T.TipCert S1Ex.S1 Main.DF3.toSlowData (bFin D U dg) q₀ R Am r δ η d0 d1 e wc we M ∧ P2T.RayCert S1Ex.S1 (bFin D U dg) q₀ R r δ β X0 XL X1 MR (P2T.Wg rW 3) (nF 3) ∧ P2T.CylCert S1Ex.S1 (bFin D U dg) q₀ R X0 X1 cK cC cF ∧ P2T.NormNum (bFin D U dg) (P2T.Wg rW) nF cK cC cF ∧ XmF ≤ cF.b ∧ lmaxF * (q₀ 1 + R) ≤ 6.75e-5 ∧ X1 ≤ (1 - nW) * (D 180).l 1

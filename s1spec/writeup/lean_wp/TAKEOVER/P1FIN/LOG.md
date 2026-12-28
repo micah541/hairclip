@@ -1,0 +1,12 @@
+# P1FIN log
+- Sat Dec 26 20:14:57 PST 2026: DESIGN.md written. Order: Laur (H2,H7 tools), Series (H1,H4,H8), Resid (H3), Trap (H7), RateF (H9), Main.
+- Laur.lean rc=0: LS_mul (convolution), node_sum, LS_sup, node_sup, node_sup_vec (factor sqrt(N/(N-d)); N=6K, d=3K: sqrt 2 as in R_RUN1).
+- Next Series.lean: SS M a j x = sum a_n n^j sin(nx+j pi/2); slab structure; T, w, mean by coefficient sums.
+- Series.lean rc=0. Resid.lean, Trap.lean written, waiting for the lock (All19 lake build). Main theorem must be based on L/P2W3/Main.lean (hairclip_blowup_finiteD).
+- RateQ.lean (cell form), RateF.lean (time/space expansion, gluing) written, not compiled.
+- Lean files written (order of compile): Laur ok, Series ok, Resid, Trap, RateQ, RateF, Cert (P1CertF, p1Cert_of_F), Main (hairclip_blowup_finiteF; ...FS with SignsF for ClosureSigns). From Resid on: not yet compiled (All19 build holds the lock).
+- scripts/: fcore.py, closure.py (DONE: out/closure.json all true), fields.py (all clauses but rate/close/slope; running, out/fields.jsonl, tmp/fields.pid, resumable), rate_f.py (clause rate; 5 test pieces pass; run after fields), selftest.py, run.sh.
+- fields.py DONE: 69/69 slabs, 4920 pieces, all_ok true (out/fields_summary.json). rate_f.py started (tmp/rate_f.pid, out/rate.jsonl, resumable).
+- Resid rc=0. snap/part1 = Laur, Series, Resid.
+- 2026-12-27 DONE. All 8 L/P1F files rc=0 (2155 lines), guards standard, last compile in dependency order. p1Cert_of_F, hairclip_blowup_finiteF, hairclip_blowup_finiteFS in P1F/Main.lean. rate_f.py 69/69 (4920 pieces, 2766974 cells), fields.py 69/69, closure.py ok; row hashes checked against current scripts and run1. negtest.py: 7 tampered inputs rejected. snap/final with SHA256.txt.
+- Not done: independent review, aggregator, lake build, pins, commit.

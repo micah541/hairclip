@@ -1,0 +1,15 @@
+import sys; sys.path[:0]=['/home/claude/s1spec/step4/t6']
+from flint import arb,acb,ctx
+n=arb('nan'); i=arb(0,float('inf')) 
+print('nan',n,'inf ball',i, n.is_finite(), i.is_finite())
+print('nan!=0',n!=0,'nan>1',n>1,'nan<=1',n<=1,'nan==0',n==0)
+print('ball+-inf != 0', i!=0, 'ball<=1', i<=1)
+print('max(1,nan)',arb(1).max(n), n.max(arb(1)), 'max(1,inf)',arb(1).max(i))
+print('upper nan',n.upper(), float(n.upper()) if True else 0)
+print('float(inf ball)', float(i.upper()))
+print('abs_upper',n.abs_upper(), i.abs_upper())
+print('py max',max(arb(1),n),max(n,arb(1)),max([1.0,float('nan')]),max([float('nan'),1.0]))
+print('arb(0,nan)',arb(0,n) if True else 0)
+print('sqrt(-1)',arb(-1).sqrt(),'1/0',arb(1)/arb(0), '1/[−1,1]',arb(1)/arb(0,1))
+print('str',n.str(5),i.str(5), repr(float(n)))
+print('0*nan', arb(0)*n, '0*inf',arb(0)*i)

@@ -1,0 +1,13 @@
+import CWFlow.Hairclip.All19
+import CWFlow.Hairclip.P1F.Cert
+import CWFlow.Hairclip.P1F.Laur
+import CWFlow.Hairclip.P1F.RateF
+import CWFlow.Hairclip.P1F.RateQ
+import CWFlow.Hairclip.P1F.Resid
+import CWFlow.Hairclip.P1F.Series
+import CWFlow.Hairclip.P1F.Trap
+import CWFlow.Hairclip.P2W4.CertE
+import CWFlow.Hairclip.P2W4.Foot
+import CWFlow.Hairclip.P2W4.Tay
+import CWFlow.Hairclip.P2W4.TimeE
+import CWFlow.Hairclip.P2W4.TipE

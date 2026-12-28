@@ -1,0 +1,9 @@
+Arith0/FullNum: bad [] min rooms {'P': (1.1433356012766027, 4), 'Q': (1.1649724327417075, 4), 'Phi': (1.1370585748851645, 4), 'kF': (1.00000008413289, 15), 'dF': (1.00000005717878, 140)}
+w(460.29)<=8e-8 True [6.44391e-8 +/- 1.53e-14]
+max |the+pi| at s=+-1: [1.05484e-24 +/- 1.60e-30]  max |ln lam jump| [3.56483e-33 +/- 2.07e-39]  max rel l jump [4.40263e-34 +/- 2.60e-40]
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_GROUPB/scripts/r4_more.py", line 52, in <module>
+    t=(rho-N.Q(51,50))/N.Q(22,25); t=arb.intersection(t,arb(.5,.5000001)); ze=1-t**3*(10-15*t+6*t*t); ze=ze.max(arb(0)); om=1-t; ze=arb.intersection(ze,om**3*(1+3*t+6*t*t)) if ze.overlaps(om**3*(1+3*t+6*t*t)) else ze; z1=-30*t**2*om**2/N.Q(22,25)
+                                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "flint/types/arb.pyx", line 2563, in flint.types.arb.arb.intersection
+ValueError: empty intersection
