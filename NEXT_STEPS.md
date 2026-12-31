@@ -7,6 +7,12 @@ Labels: [cert] interval arithmetic outside Lean, [float] estimate only, [Lean] c
 ## Goal
 A proof with nothing taken on trust: every analytic step in Lean; only finite certified computations stay outside. Do not close a gap with a hand proof. **Do not call the proof closed: see "Open" below.**
 
+## CORRECTION, Dec 28, 2026
+At commit `da10609` and before, one certificate premise was **false as typed**: `NumD1.NumSliver` (field `hND1.sliver` of Cert3) asked its bounds for every shift `c >= X0lo`, but they fail from about `c = 44` (outer cutoff ramp). So every main theorem with that premise, including `hairclip_blowup_finiteFH`, was vacuous there. Refutations: `T/REDUX2/records`.
+Repaired in place: `c <= 26` added (`L/SAD1/NumD1.lean`, `NumD1Link.lean`; the only use has `c = -sigma_tip`, about 2.25). No number changed; certified rerun for exactly the new range `T/REDUX2/out/sliver_cert.json`; lake build `T/HK25`.
+Two audits of all premises for the same kind of defect found no other false clause (`T/R_SAT/REVIEW.md`, `T/REDUX2/SWEEP.md`; by reading and test points, not a proof). Rows `NumSliver.G0-G3` in `T/S1LINK`, `T/S1FINE` that say PASS were wrong for the old statement.
+Also open: some row programs of Cert1-3 still use small hand reductions; being replaced in `L/Redux2` (unfinished).
+
 ## Where it stands
 Steps 1-5 of the Dec 24 list are done. Branch `wip-dec24` is an old unfinished snapshot; ignore it.
 

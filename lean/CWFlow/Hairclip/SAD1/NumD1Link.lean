@@ -409,10 +409,10 @@ theorem sliver_link (h : NumSliver) {c : ℝ} (hc0 : X0lo ≤ c) (hc1 : c ≤ 26
   by_cases hs : σ ≤ 16.25 - X0lo
   · have hm : σ ∈ Icc (14 - eR) (16.25 - X0lo) := ⟨hσ.1, hs⟩
     interval_cases i
-    · simpa [Glit] using h.G0 c hc0 σ hm
-    · simpa [Glit] using h.G1 c hc0 σ hm
-    · simpa [Glit] using h.G2 c hc0 σ hm
-    · simpa [Glit] using h.G3 c hc0 σ hm
+    · simpa [Glit] using h.G0 c hc0 hc1 σ hm
+    · simpa [Glit] using h.G1 c hc0 hc1 σ hm
+    · simpa [Glit] using h.G2 c hc0 hc1 σ hm
+    · simpa [Glit] using h.G3 c hc0 hc1 σ hm
   · replace hs := not_le.mp hs
     have hσ0 : 0 < σ := by linarith [hσ.1]
     rw [sDer_one_of_far i hσ0 (by linarith) (by linarith [hσ.2]), sub_self, abs_zero]

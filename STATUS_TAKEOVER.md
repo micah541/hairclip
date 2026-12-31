@@ -1,5 +1,8 @@
 # Status for an outside reviewer (header refreshed Dec 17, 2026; §1–§7 are the Dec 8–9 snapshot)
 
+> **CORRECTION, Dec 28, 2026.** Up to commit `da10609` the premise `hND1` of Cert3 was false as typed (`NumD1.NumSliver`, shift range too wide), so every main theorem
+> that takes it was vacuous. It is repaired in place (`c <= 26`), rebuilt and recertified; see the top of `NEXT_STEPS.md`, which has the current state. The proof is not complete.
+>
 > **CORRECTION, Dec 21, 2026.** `Cert4_Step4Handoff` (used by `hairclip_blowup`, `hairclip_blowup_exists`, `hairclip_blowupL`,
 > `hairclip_blowupC`) puts the S1 tip at circle parameter `0`. For the real clip the tip is at `π` (`θ = 0` is the far end), so
 > that hypothesis is false for the real clip (hand argument, `s1spec/writeup/lean_wp/TAKEOVER/C1_AUDIT/C1_AUDIT.md` §2, not a Lean

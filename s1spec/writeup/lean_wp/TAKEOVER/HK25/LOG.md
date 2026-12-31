@@ -1,0 +1,13 @@
+- 2026-12-28 20:55:44 PST lock taken for CWFlow.Hairclip.SAD1.NumD1Link (build25.sh pid 1561572)
+- 2026-12-28 20:55:45 PST START CWFlow.Hairclip.SAD1.NumD1Link (free phys/commit MB 3594 9637)
+- 2026-12-28 21:02:45 PST lock released
+- 2026-12-28 21:02:45 PST END CWFlow.Hairclip.SAD1.NumD1Link rc=0 elapsed 420 s; last: Build completed successfully (2816 jobs).
+- 2026-12-28 21:02:45 PST lock taken for CWFlow.Hairclip.All22 (build25.sh pid 1561572)
+- 2026-12-28 21:02:46 PST START CWFlow.Hairclip.All22 (free phys/commit MB 3144 8396)
+- 2026-12-28 23:28:54 PST lock released
+- 2026-12-28 23:28:54 PST END CWFlow.Hairclip.All22 rc=0 elapsed 8768 s; last: Build completed successfully (11440 jobs).
+- 2026-12-28 23:33:14 PST lock taken for CWFlow.Hairclip.P2W6.Combined (build25.sh pid 1561572)
+- 2026-12-28 23:33:15 PST START CWFlow.Hairclip.P2W6.Combined (free phys/commit MB 4542 7738)
+- 2026-12-28 23:54:43 PST lock released
+- 2026-12-28 23:54:43 PST END CWFlow.Hairclip.P2W6.Combined rc=0 elapsed 1288 s; last: Build completed successfully (11354 jobs).
+- 2026-12-28 23:54:43 PST ALL DONE

@@ -235,7 +235,7 @@ def statement(k, v):
         return 'OuterT2 %s %s' % (cname(k), lit)
     if p[0] == 'F5':
         i = p[2]
-        return ('∀ c : ℝ, X0lo ≤ c → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer %s (fun σ\' => (Step3.zeta (σ\' + c))⁻¹) '
+        return ('∀ c : ℝ, X0lo ≤ c → c ≤ 26 → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer %s (fun σ\' => (Step3.zeta (σ\' + c))⁻¹) '
                 '(Real.log σ) - (if %s = 0 then 1 else 0)| ≤ %s') % (i, i, lit)
     if p[0] == 'F6' and p[1] == 'Feps2':
         return ('∀ α : ℝ, |α| ≤ alpha1 → (∫ s in Real.log 14..Real.log 700, Cut.om s * iteratedDeriv %s (RepsF α) s ^ 2) ≤ %s'
@@ -254,7 +254,7 @@ SDOC = {'NumFab': 'F1: `sup_{|p| ≤ M₀} |𝔞^{(k)}|, |𝔟^{(k)}|`, `k ≤ 3
         'NumOuter': 'F4: `HF`, `sup_ρ` on the outer annulus `y = 350·2^t`.',
         'NumOuter0': 'F4, level 0: outer class sups.',
         'NumOuter1': 'F4, level 1: outer class sups.',
-        'NumSliver': 'F5: the sliver sups `G_i` of `1/ζ` on `σ ∈ [14 − eR, 16.25 − X0lo]`, every shift `c ≥ X0lo`.',
+        'NumSliver': 'F5: the sliver sups `G_i` of `1/ζ` on `σ ∈ [14 − eR, 16.25 − X0lo]`, every shift `X0lo ≤ c ≤ 26` (then `x = σ + c < 57`; for larger `c` the outer cutoff ramp makes the bound false; corrected Dec 28, 2026).',
         'NumForc': 'F6: the `ε`-forcing `L²` norms for every `|α| ≤ α₁`, and `I_int`.',
         'NumUprof': 'F7: `U(α₁, y)` at `y = 60, 350, 700`.'}
 ORDER = list(SDOC)

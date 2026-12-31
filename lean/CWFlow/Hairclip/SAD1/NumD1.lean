@@ -288,20 +288,20 @@ structure NumOuter1 : Prop where
   @cert file=s1spec/step3nl_v4c_d1export/out/d1_export.json key=fields/F4/outer/1/cls22/sup_w/raw raw=2.9212808881277545e-10 lit=2.9212808881278e-10 dir=up kind=c -/
   cls22_sup_w : OuterT2 c_F4_outer_1_cls22_sup_w 2.9212808881278e-10
 
-/-- **NumSliver** — F5: the sliver sups `G_i` of `1/ζ` on `σ ∈ [14 − eR, 16.25 − X0lo]`, every shift `c ≥ X0lo`. -/
+/-- **NumSliver** — F5: the sliver sups `G_i` of `1/ζ` on `σ ∈ [14 − eR, 16.25 − X0lo]`, every shift `X0lo ≤ c ≤ 26` (then `x = σ + c < 57`; for larger `c` the outer cutoff ramp makes the bound false; corrected Dec 28, 2026). -/
 structure NumSliver : Prop where
   /-- `F5/sliver_G/0`: G_0 = sup_{sigma in [14 - eR, 16.25 - X0lo]} |D^0(1/zeta) - delta_{0,0}|, D = y d/dx, zeta = S7((x-10.25)/6), any chart shift c >= X0lo = 2.2490776505 (f12_sliver_v38.sliver_G_dom, 64 v-cells; max with the pinned f12 G_needed)
   @cert file=s1spec/step3nl_v4c_d1export/out/d1_export.json key=fields/F5/sliver_G/0/raw raw=1.9538373523637306e-14 lit=1.9538373523638e-14 dir=up kind=c -/
-  G0 : ∀ c : ℝ, X0lo ≤ c → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer 0 (fun σ' => (Step3.zeta (σ' + c))⁻¹) (Real.log σ) - (if 0 = 0 then 1 else 0)| ≤ 1.9538373523638e-14
+  G0 : ∀ c : ℝ, X0lo ≤ c → c ≤ 26 → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer 0 (fun σ' => (Step3.zeta (σ' + c))⁻¹) (Real.log σ) - (if 0 = 0 then 1 else 0)| ≤ 1.9538373523638e-14
   /-- `F5/sliver_G/1`: G_1 = sup_{sigma in [14 - eR, 16.25 - X0lo]} |D^1(1/zeta) - delta_{1,0}|, D = y d/dx, zeta = S7((x-10.25)/6), any chart shift c >= X0lo = 2.2490776505 (f12_sliver_v38.sliver_G_dom, 64 v-cells; max with the pinned f12 G_needed)
   @cert file=s1spec/step3nl_v4c_d1export/out/d1_export.json key=fields/F5/sliver_G/1/raw raw=1.1862371793418913e-09 lit=1.1862371793419e-9 dir=up kind=c -/
-  G1 : ∀ c : ℝ, X0lo ≤ c → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer 1 (fun σ' => (Step3.zeta (σ' + c))⁻¹) (Real.log σ) - (if 1 = 0 then 1 else 0)| ≤ 1.1862371793419e-9
+  G1 : ∀ c : ℝ, X0lo ≤ c → c ≤ 26 → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer 1 (fun σ' => (Step3.zeta (σ' + c))⁻¹) (Real.log σ) - (if 1 = 0 then 1 else 0)| ≤ 1.1862371793419e-9
   /-- `F5/sliver_G/2`: G_2 = sup_{sigma in [14 - eR, 16.25 - X0lo]} |D^2(1/zeta) - delta_{2,0}|, D = y d/dx, zeta = S7((x-10.25)/6), any chart shift c >= X0lo = 2.2490776505 (f12_sliver_v38.sliver_G_dom, 64 v-cells; max with the pinned f12 G_needed)
   @cert file=s1spec/step3nl_v4c_d1export/out/d1_export.json key=fields/F5/sliver_G/2/raw raw=5.4012672378047415e-05 lit=5.4012672378048e-5 dir=up kind=c -/
-  G2 : ∀ c : ℝ, X0lo ≤ c → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer 2 (fun σ' => (Step3.zeta (σ' + c))⁻¹) (Real.log σ) - (if 2 = 0 then 1 else 0)| ≤ 5.4012672378048e-5
+  G2 : ∀ c : ℝ, X0lo ≤ c → c ≤ 26 → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer 2 (fun σ' => (Step3.zeta (σ' + c))⁻¹) (Real.log σ) - (if 2 = 0 then 1 else 0)| ≤ 5.4012672378048e-5
   /-- `F5/sliver_G/3`: G_3 = sup_{sigma in [14 - eR, 16.25 - X0lo]} |D^3(1/zeta) - delta_{3,0}|, D = y d/dx, zeta = S7((x-10.25)/6), any chart shift c >= X0lo = 2.2490776505 (f12_sliver_v38.sliver_G_dom, 64 v-cells; max with the pinned f12 G_needed)
   @cert file=s1spec/step3nl_v4c_d1export/out/d1_export.json key=fields/F5/sliver_G/3/raw raw=1.639413430420633 lit=1.6394134304207e0 dir=up kind=c -/
-  G3 : ∀ c : ℝ, X0lo ≤ c → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer 3 (fun σ' => (Step3.zeta (σ' + c))⁻¹) (Real.log σ) - (if 3 = 0 then 1 else 0)| ≤ 1.6394134304207e0
+  G3 : ∀ c : ℝ, X0lo ≤ c → c ≤ 26 → ∀ σ ∈ Icc (14 - eR) (16.25 - X0lo), |sDer 3 (fun σ' => (Step3.zeta (σ' + c))⁻¹) (Real.log σ) - (if 3 = 0 then 1 else 0)| ≤ 1.6394134304207e0
 
 /-- **NumForc** — F6: the `ε`-forcing `L²` norms for every `|α| ≤ α₁`, and `I_int`. -/
 structure NumForc : Prop where
