@@ -1,0 +1,32 @@
+PASS GS2Cells own -inf 0.000539234732161589 lean 0.00054 room 1.42e-03  0.1
+gs2 0.3 s
+PASS NumEIW.T0 own 19.708375012456234 37.183438577733334 lean 37.18448728322984 room 2.82e-05  0.7
+PASS NumEIW.T2 own 21.70763832005869 39.18314640864621 lean 39.18420094251634 room 2.69e-05  1.3
+PASS NumEIW.TC0 own 0.35892105098037075 0.3596646020436544 lean 0.35991504607077723 room 6.96e-04  1.7
+PASS NumEIW.TC2 own 1.1647007749175635 1.2689190503996584 lean 1.2708883534390447 room 1.55e-03  1.9
+PASS NumEIW.Q2B own -inf 0.00018679352251638193 lean 0.00021019013107088648 room 1.11e-01  2.6
+PASS NumEIW.KAP_IR own 0.49116797305266335 0.5335256768460372 lean 0.5339669045082016 room 8.26e-04  2.7
+PASS NumEIW.KAP_Z1 own -inf 1.28270221018219 lean 1.2827396319483793 room 2.92e-05  2.8
+PASS NumEIW.KAP own 1.581371065990689 1.5827085819198297 lean 1.5883238300436808 room 3.54e-03  3.1
+eiw 3.2 s
+PASS NumE0T.drift AG_MIN own 0.9688183977157002 0.9688190178465385 lean 0.9688182656730425 room 1.36e-07  0.5
+PASS NumE0T.drift CD1 own 0.6061989146754685 0.6069437706037748 lean 0.607046665784 room 1.70e-04  0.9
+PASS NumE0T.drift CD0 own 0.0002467712034074838 0.00024722311013647413 lean 0.00024733395414 room 4.48e-04  1.6
+PASS NumE0T.drift CA1 own 31.998075698402467 32.000000000005535 lean 32.00000000001086 room 1.67e-13  2.1
+PASS NumE0T.drift CA0 own 0.0007138774898204968 0.000714473610201317 lean 0.000714631068086 room 2.20e-04  2.8
+PASS NumE0T.drift CB0 own 0.0004234690359757053 0.0004235639095761829 lean 0.000423780228811 room 5.10e-04  3.4
+PASS NumE0T.strip SRW own -inf 0.0043996779668306245 lean 0.004429195966229546 room 6.66e-03  3.5
+PASS NumE0T.strip RW own -inf 1.9357166211828888e-05 lean 4.70033818538616e-05 room 5.88e-01  3.6
+PASS NumE0T.strip IRW^2 own 2.0035256360323048e-16 2.0035256360323156e-16 lean 4.524717731275199e-16 room 5.57e-01  3.6
+drift 3.7 s
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX2/scripts/pform.py", line 107, in <module>
+    R=Rep('pform_'+t+('_neg' if NEG else '')); globals()[t](); print(t,round(time.time()-R.t,1),'s',flush=True)
+                                               ~~~~~~~~~~~~^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX2/scripts/pform.py", line 87, in shell
+    import shell as W; E=W.E_; NF=W.NF; lit=W.lit; OR=W.OR; z=lambda j:(lambda x:D_(zeta,j)(x)); tc=E[NF+'FSL.t_c']; c1=E[NF+'c1F']; kU=E[NF+'FSL.t_kU']; tc,c1,kU=Fr(tc),Fr(c1),Fr(kU)
+                                                                                                                                                                   ~~^^^^
+  File "/usr/lib/python3.14/fractions.py", line 286, in __new__
+    raise TypeError("argument should be a string or a Rational "
+                    "instance or have the as_integer_ratio() method")
+TypeError: argument should be a string or a Rational instance or have the as_integer_ratio() method

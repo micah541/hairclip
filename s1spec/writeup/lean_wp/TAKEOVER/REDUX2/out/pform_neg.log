@@ -1,0 +1,44 @@
+PASS GS2Cells own -inf 0.000539234732161589 lean 0.00053946 room 4.18e-04  0.2
+gs2 0.3 s
+FAIL NumEIW.T0 own 37.15651018860853 None lean 37.14730279594661   0.1
+FAIL NumEIW.T2 own 39.15621770837235 None lean 39.145016741573826   0.1
+FAIL NumEIW.TC0 own 0.32510260384276446 None lean 0.3239235414636995   0.6
+FAIL NumEIW.TC2 own 1.146968559218077 None lean 1.1437995180951401   0.9
+PASS NumEIW.Q2B own -inf 0.00018679352251638193 lean 0.00018917111796379782 room 1.26e-02  1.6
+FAIL NumEIW.KAP_IR own 0.48263513355035026 None lean 0.48057021405738143   1.7
+FAIL NumEIW.KAP_Z1 own 1.2824675251052147 None lean 1.1544656687535413   1.7
+FAIL NumEIW.KAP own 1.4301234445439348 None lean 1.4294914470393127   1.8
+eiw 1.8 s
+FAIL NumE0T.drift AG_MIN own None 0.9697866883881536 lean 0.9697870839387155   0.5
+FAIL NumE0T.drift CD1 own 0.5513194097838963 None lean 0.5463419992056   0.9
+FAIL NumE0T.drift CD0 own 0.00022697052906053969 None lean 0.000222600558726   1.8
+FAIL NumE0T.drift CA1 own 31.96921117443947 None lean 31.96800000001085   1.9
+FAIL NumE0T.drift CA0 own 0.0006588923979121417 None lean 0.0006431679612774   2.6
+FAIL NumE0T.drift CB0 own 0.0004234019592992266 None lean 0.000423356448582189   3.3
+FAIL NumE0T.strip SRW own 0.0040075673543253825 None lean 0.003986276369606591   3.4
+PASS NumE0T.strip RW own -inf 1.9357166211828888e-05 lean 4.230304366847544e-05 room 5.42e-01  3.5
+PASS NumE0T.strip IRW^2 own 2.0035256360323048e-16 2.0035256360323156e-16 lean 3.665021362332912e-16 room 4.53e-01  3.5
+drift 3.6 s
+PASS FluxShellNum.G20 own 4.813202322702745 4.8137905880372225 lean 4.8139563037891575 room 3.44e-05  1.7
+FAIL FluxShellNum.G21 own 1.8398306487904037 None lean 1.8397825273601003   1.8
+FAIL FluxShellNum.G10 own 6.215653016271141 None lean 6.213301081712501   2.3
+PASS FluxShellNum.G00 own 1.0883902918760933 1.0985385880645688 lean 1.104317789247782 room 5.23e-03  2.5
+FAIL FluxShellNum.X0lin own 12.04497330191714 None lean 12.041270522439802   2.6
+PASS ShellProfNum.dDint[0] own 5.530019964878617e-10 5.530024788831181e-10 lean 7.480485e-10 room 2.61e-01 2 alpha cells 2.8
+PASS ShellProfNum.dDint[1] own 2.2896033596322753e-09 2.2896053827246924e-09 lean 2.562858e-09 room 1.07e-01 2 alpha cells 3.0
+PASS ShellProfNum.dDint[2] own 9.534648438502603e-09 9.534656993125688e-09 lean 9.6525e-09 room 1.22e-02 2 alpha cells 3.2
+FAIL ShellProfNum.dDint[3] own 3.984551893272149e-08 None lean 3.841272e-08  1 alpha cells 3.4
+FAIL ShellProfNum.dDint[4] own 1.668688834440227e-07 None lean 1.58292e-07  1 alpha cells 3.6
+FAIL ShellProfNum.Pint[0] own 2.8146291747701416e-15 None lean 2.543148e-15  2 alpha cells 3.8
+FAIL ShellProfNum.Pint[1] own 4.38242094716515e-19 None lean 3.964473e-19  1 alpha cells 4.0
+FAIL ShellProfNum.Pint[2] own 5.305077930840651e-22 None lean 4.80384e-22  1 alpha cells 4.2
+FAIL ShellProfNum.P2sq own 1.4857090277813049e-28 None lean 1.343322e-28  2 alpha cells 4.4
+shell 4.4 s
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX2/scripts/pform.py", line 117, in <module>
+    R=Rep('pform_'+t+('_neg' if NEG else '')); globals()[t](); print(t,round(time.time()-R.t,1),'s',flush=True)
+                                               ~~~~~~~~~~~~^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX2/scripts/pform.py", line 113, in zone
+    b=src.split('def '+n.split('.')[-1]+' ',1)[1].split(':=',1)[1]; b=re.split(r'\n(?=def |structure |\n)',b)[0]; d.body=P(tokenize(b)).te; assert '√' in b
+                                                                                                                         ^^^^^^^^^^^^^^^^^
+AttributeError: 'P' object has no attribute 'te'. Did you mean: 't'?

@@ -1,0 +1,5 @@
+- 2027-01-01 01:31:06 PST lock taken for CWFlow.Hairclip.Redux3.MainK (build26.sh pid 38758)
+- 2027-01-01 01:31:07 PST START CWFlow.Hairclip.Redux3.MainK (free phys/commit MB 4291 15103)
+- 2027-01-01 02:38:49 PST lock released
+- 2027-01-01 02:38:49 PST END CWFlow.Hairclip.Redux3.MainK rc=0 elapsed 4062 s; last: Build completed successfully (11401 jobs).
+- 2027-01-01 02:38:49 PST ALL DONE

@@ -1,0 +1,13 @@
+import CWFlow.Hairclip.Redux3.Quad.Cells6
+/-! Control of the checker (temporary file, compiled once, not part of the library): a wrong goal, a missing multiplier and a box that does not cover the root must give `false`. -/
+namespace CWFlow.Hairclip.Redux3.Qd
+def kill : Tree → Tree
+  | .leaf d w => .leaf { d with m2 := 0 } w
+  | .cut i m a b => .cut i m (kill a) (kill b)
+/-- literal of the goal lowered: K0 to one fiftieth -/
+theorem neg_K0 : cellB { G_hTr with K0 := G_hTr.K0 / 50 } @R7@ u_hTr T_hTr = false := by decide +kernel
+/-- without the multiplier of `Λ ≤ hi` -/
+theorem neg_m2 : cellB G_hTr @R7@ u_hTr (kill T_hTr) = false := by decide +kernel
+/-- root box too small -/
+theorem neg_u : cellB G_hTr @R7@ (u_hTr.map (· / 2)) T_hTr = false := by decide +kernel
+end CWFlow.Hairclip.Redux3.Qd

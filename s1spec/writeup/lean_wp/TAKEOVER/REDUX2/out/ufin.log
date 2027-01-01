@@ -1,0 +1,25 @@
+/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX2/scripts/../../S1FINE/scripts/numu.py:1: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  """NumUCanonOL = (NumUHair QHair /\ QLinkL QHair) /\ QLinkOuter QoHair: launch, weight, A-coefficient, inner/outer kernel, sweep, integral fields.
+PASS NumUFin.G2_Theta_phi own 15.999983222064106 16.00014568059135 lean 16.000322 room 1.10e-05  boxes 223 0.0
+PASS NumUFin.G3_Theta_phi own 63.999922843622294 64.00174817223683 lean 64.00218 room 6.75e-06  boxes 411 0.5
+PASS NumUFin.kap2_Theta_phi own 63.998722590620325 64.00006469200964 lean 64.00061 room 8.52e-06  boxes 120 0.6
+PASS NumUFin.cprime_0 own 0.05167178385567 0.05194804225651511 lean 0.052 room 9.99e-04  boxes 32 0.0
+PASS NumUFin.cprime_1 own 0.14442214334119605 0.14451507227747903 lean 0.1446 room 5.87e-04  boxes 32 0.0
+PASS NumUFin.cprime_2 own 0.4318899816246532 0.4319856475145972 lean 0.4324 room 9.58e-04  boxes 32 0.1
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX2/scripts/ufin.py", line 51, in <module>
+    for t in sys.argv[1:] or ['wt','cpr','c3','qd','intw','sw']: R=Rep('ufin_'+t+('_neg' if NEG else '')); globals()[t]()
+                                                                                                           ~~~~~~~~~~~~^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX2/scripts/ufin.py", line 36, in c3
+    y=50*Fr(3,2)**i; box=[(y/b,Fr(3,2)*y/a)]; v=bnb(Wz,box,2)[0]; m=max(float(Wz(J(Q(box[0][0]+(box[0][1]-box[0][0])*Fr(j,400)),[Z0])).v) for j in range(401)); w_=Fr(int(m*(1+2e-9)*2**60),2**60)
+                                                ~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX2/scripts/../../S1FINE/scripts/numu.py", line 40, in bnb
+    fm=f([J(m) for m in mid]).v; l=fm.lower(); lo=l if lo is None or bool(l>lo) else lo
+       ~^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX2/scripts/ufin.py", line 28, in <lambda>
+    Wz=lambda z:sq(sq(z))*(sq(sq(sq(z)))*BB+sq(sq(z))+EE).inv()
+                   ~~^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX2/scripts/../../S1FINE/scripts/numu.py", line 32, in sq
+    v=x.v; lo,hi=abs(v).lower(),abs(v).upper(); w=arb(hi*hi) if False else (v*v).intersection(hull(0,(hi*hi).upper())) if bool(v.contains(0)) else v*v
+      ^^^
+AttributeError: 'list' object has no attribute 'v'

@@ -1,0 +1,72 @@
+== alin
+['TcC0', 'TcC1', 'TcC2', 'cdrF', 'comA', 'comB', 'comCoef0', 'comCoef1', 'comCoef2', 'comCoef3']
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_REDUX2/e0t.py", line 30, in <module>
+    d={(i,j):dd(lambda z:C.ac(z,i,j),1,b) for i in(0,1) for j in(0,1)}; rep('ALIN diag00',abs(d[0,0]).max(),M); rep('ALIN diag11',abs(d[1,1]).max(),M)
+             ~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_REDUX2/e0t.py", line 25, in dd
+    def dd(f,n,c,N=8,r=5e-3): w=[np.exp(2j*np.pi*(z+.5)/N) for z in range(N)]; return (sum(f(c+r*v)*v**-n for v in w)/N).real*fa(n)/r**n
+                                                                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_REDUX2/e0t.py", line 25, in <genexpr>
+    def dd(f,n,c,N=8,r=5e-3): w=[np.exp(2j*np.pi*(z+.5)/N) for z in range(N)]; return (sum(f(c+r*v)*v**-n for v in w)/N).real*fa(n)/r**n
+                                                                                           ~^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_REDUX2/e0t.py", line 30, in <lambda>
+    d={(i,j):dd(lambda z:C.ac(z,i,j),1,b) for i in(0,1) for j in(0,1)}; rep('ALIN diag00',abs(d[0,0]).max(),M); rep('ALIN diag11',abs(d[1,1]).max(),M)
+                         ~~~~^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_REDUX2/e0t.py", line 23, in ac
+    return D(U)-D([0*s.x,0*s.x,0*s.x])
+           ~^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_REDUX2/e0t.py", line 22, in <lambda>
+    D=lambda U:sum(s.Tc([U[z]+(r*v if z==i else 0) for z in range(3)],W)/v for v in w)/N/r
+               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_REDUX2/e0t.py", line 22, in <genexpr>
+    D=lambda U:sum(s.Tc([U[z]+(r*v if z==i else 0) for z in range(3)],W)/v for v in w)/N/r
+                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_REDUX2/e0t.py", line 16, in Tc
+    def Tc(s,U,W): a=(s.f1,s.f2,s.k,s.m,s.p,*s.X,*U); return FN['TcC0'](*a)*W[0]+FN['TcC1'](*a)*W[1]+FN['TcC2'](*a)*W[2]
+                                                             ~~~~~~~~~~^^^^
+  File "<string>", line 1, in <lambda>
+NameError: name 'Real' is not defined
+== drift
+['TcC0', 'TcC1', 'TcC2', 'cdrF', 'comA', 'comB', 'comCoef0', 'comCoef1', 'comCoef2', 'comCoef3']
+AG_MIN min 0.968818604 lit 0.968818266 diff 3.39e-07
+CD1              val 0.606614537 lit 0.607046666 ratio-1 -7.12e-04 
+CD0              val 0.000246975613 lit 0.000247333954 ratio-1 -1.45e-03 
+CA1              val 32 lit 32 ratio-1 -3.39e-13 
+CA0              val 0.00071389063 lit 0.000714631068 ratio-1 -1.04e-03 
+CB0              val 0.0004235118 lit 0.000423780229 ratio-1 -6.33e-04 
+IR               val 1.83342667e-11 lit 1.83828315e-11 ratio-1 -2.64e-03 
+IRW^2            val 2.00352572e-16 lit 4.52471773e-16 ratio-1 -5.57e-01 
+RW               val 1.93571665e-05 lit 4.70033819e-05 ratio-1 -5.88e-01 
+SRW              val 0.004399678 lit 0.00442919597 ratio-1 -6.66e-03 
+SB               val 3.593032e-05 lit 3.59551663e-05 ratio-1 -6.91e-04 
+IA               val 9.59713977e-12 lit 9.59970542e-12 ratio-1 -2.67e-04 
+SA               val 0.000133684682 lit 0.000133720281 ratio-1 -2.66e-04 
+DS0              val 0.00683702742 lit 0.00684087322 ratio-1 -5.62e-04 
+DS1              val 0.0154096462 lit 0.0154183748 ratio-1 -5.66e-04 
+DS2              val 0.023634615 lit 0.0236481789 ratio-1 -5.74e-04 
+DS3              val 0.0456262904 lit 0.0456268542 ratio-1 -1.24e-05 
+GAB aa           val 63.7683013 lit 63.769 ratio-1 -1.10e-05 
+GAB bb           val 1.2746963 lit 1.275 ratio-1 -2.38e-04 
+GAB ab           val 6.58986184 lit 6.59 ratio-1 -2.10e-05 
+NH2R             val 13.0668813 lit 13.1084528 ratio-1 -3.17e-03 
+RA2 a=-0.00025   val 26.7178202 lit 26.9024756 ratio-1 -6.86e-03 
+RB2              val 1.56961589 lit 5.4997082 ratio-1 -7.15e-01 
+RA2 a=0          val 26.7182292 lit 26.9024756 ratio-1 -6.85e-03 
+RB2              val 1.56970389 lit 5.4997082 ratio-1 -7.15e-01 
+RA2 a=0.00025    val 26.7186384 lit 26.9024756 ratio-1 -6.83e-03 
+RB2              val 1.56979195 lit 5.4997082 ratio-1 -7.15e-01 
+== c3s
+['TcC0', 'TcC1', 'TcC2', 'cdrF', 'comA', 'comB', 'comCoef0', 'comCoef1', 'comCoef2', 'comCoef3']
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_REDUX2/e0t.py", line 87, in <module>
+    h0,h1_=y[0]+r*a,y[1]+r*b; f=lambda h:C.Tc([U[0]+h0,U[1]+h1_,U[2]+h],[h0,h1_,h]); d=[f(y[2]+e) for e in(0.,1.,-1.)]; g=(d[0],(d[1]-d[2])/2,(d[1]+d[2])/2-d[0])
+                                                                                        ~^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_REDUX2/e0t.py", line 87, in <lambda>
+    h0,h1_=y[0]+r*a,y[1]+r*b; f=lambda h:C.Tc([U[0]+h0,U[1]+h1_,U[2]+h],[h0,h1_,h]); d=[f(y[2]+e) for e in(0.,1.,-1.)]; g=(d[0],(d[1]-d[2])/2,(d[1]+d[2])/2-d[0])
+                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/R_REDUX2/e0t.py", line 16, in Tc
+    def Tc(s,U,W): a=(s.f1,s.f2,s.k,s.m,s.p,*s.X,*U); return FN['TcC0'](*a)*W[0]+FN['TcC1'](*a)*W[1]+FN['TcC2'](*a)*W[2]
+                                                             ~~~~~~~~~~^^^^
+  File "<string>", line 1, in <lambda>
+NameError: name 'Real' is not defined

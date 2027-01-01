@@ -1,0 +1,135 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/samp.py", line 94, in <module>
+    if not WANT or any(w.startswith(h) for w in WANT): walk(L,h,NS+'Main.'+h,[],OUT,WANT)
+                                                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/cert.py", line 104, in walk
+    walk(L, p, e[0], a, out, want); continue
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/cert.py", line 107, in walk
+    try: f = field(E, P, args, n)
+             ~~~~~^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/p1f.py", line 60, in field
+    d = {z[0]: z[1] for z in e[1:]}; src = f'def CL({",".join(vs)}): return {E.t(d[name], vs)}\n'; loc = {}; exec(compile(src, name, 'exec'), E.g, loc); return lambda: loc['CL'](*args)
+                                                                             ~~~^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 653, in t
+    if h == 'Exists': b = a[1]; return f'exists({b[1]!r},lambda {b[1]}: {s.t(b[3], sc + [b[1]])},{{' + ','.join(f'{z!r}:{z}' for z in sc) + '})'
+                                                                         ~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 653, in t
+    if h == 'Exists': b = a[1]; return f'exists({b[1]!r},lambda {b[1]}: {s.t(b[3], sc + [b[1]])},{{' + ','.join(f'{z!r}:{z}' for z in sc) + '})'
+                                                                         ~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 641, in t
+    if h == 'And': return f'({s.t(a[0], sc)} and {s.t(a[1], sc)})'
+                              ~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 654, in t
+    if h == 'all': return s.all(e, sc)
+                          ~~~~~^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 761, in all
+    if isinstance(T, tuple) and T[0] == 'Fin': return f'natall({v!r},0,{s.t(T[1], sc)},lambda {v}: {body(g)})'
+                                                                                                    ~~~~^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 750, in body
+    return ''.join(f'not {s.cond(z, sc2)} or ' for z in rest) + s.t(b, sc2)
+                                                                ~~~^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 662, in t
+    if h in s.atom or h in s.x.df or h in s.x.eqn or h in s.x.prop: return s.call(h, a, sc)
+                                                                           ~~~~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 571, in call
+    else: p = s.need(n); ar = s.arity(n); f = f'{p}[1]'
+              ~~~~~~^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 496, in need
+    s.g[p] = None; src = f'def F_{p}({",".join(vs)}): return {s.t(e, vs)}\n'; loc = {}; s.src[n] = src; exec(compile(src, n, 'exec'), s.g, loc); f = loc['F_' + p]
+                                                              ~~~^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 641, in t
+    if h == 'And': return f'({s.t(a[0], sc)} and {s.t(a[1], sc)})'
+                                                  ~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 641, in t
+    if h == 'And': return f'({s.t(a[0], sc)} and {s.t(a[1], sc)})'
+                                                  ~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 641, in t
+    if h == 'And': return f'({s.t(a[0], sc)} and {s.t(a[1], sc)})'
+                              ~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 648, in t
+    x, y = s.t(a[1], sc), s.t(a[2], sc)
+           ~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 667, in t
+    q = [s.t(z, sc) if i < n else '' for i, z in enumerate(a)]
+         ~~~^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 609, in t
+    if h == 'fun': return s.lam(a[0], a[2], sc)
+                          ~~~~~^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 567, in lam
+    s.id += 1; fv = sorted(z for z in fv_(body) if z in sc and z != v); return f'Fn(lambda {v}: {s.t(body, sc + [v])},(-{s.id},' + ''.join(f'kid({z}),' for z in fv) + '))'
+                                                                                                 ~~~^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 618, in t
+    T = a[2]; x, y = s.t(a[3], sc), s.t(a[4], sc); o = {'HAdd.hAdd': '+', 'HSub.hSub': '-', 'HMul.hMul': '*', 'HDiv.hDiv': '/'}[h]
+                                    ~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 627, in t
+    x, y = s.t(a[3], sc), s.t(a[4], sc); T, U = a[0], a[1]
+           ~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 662, in t
+    if h in s.atom or h in s.x.df or h in s.x.eqn or h in s.x.prop: return s.call(h, a, sc)
+                                                                           ~~~~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 571, in call
+    else: p = s.need(n); ar = s.arity(n); f = f'{p}[1]'
+              ~~~~~~^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 496, in need
+    s.g[p] = None; src = f'def F_{p}({",".join(vs)}): return {s.t(e, vs)}\n'; loc = {}; s.src[n] = src; exec(compile(src, n, 'exec'), s.g, loc); f = loc['F_' + p]
+                                                              ~~~^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 667, in t
+    q = [s.t(z, sc) if i < n else '' for i, z in enumerate(a)]
+         ~~~^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 609, in t
+    if h == 'fun': return s.lam(a[0], a[2], sc)
+                          ~~~~~^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 567, in lam
+    s.id += 1; fv = sorted(z for z in fv_(body) if z in sc and z != v); return f'Fn(lambda {v}: {s.t(body, sc + [v])},(-{s.id},' + ''.join(f'kid({z}),' for z in fv) + '))'
+                                                                                                 ~~~^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 662, in t
+    if h in s.atom or h in s.x.df or h in s.x.eqn or h in s.x.prop: return s.call(h, a, sc)
+                                                                           ~~~~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 571, in call
+    else: p = s.need(n); ar = s.arity(n); f = f'{p}[1]'
+              ~~~~~~^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 496, in need
+    s.g[p] = None; src = f'def F_{p}({",".join(vs)}): return {s.t(e, vs)}\n'; loc = {}; s.src[n] = src; exec(compile(src, n, 'exec'), s.g, loc); f = loc['F_' + p]
+                                                              ~~~^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 635, in t
+    if h == 'Finset.sum': return f'{"psum" if isinstance(a[1], tuple) and a[1][0] == "Polynomial" else "fsum"}({s.t(a[2], sc)},lambda {a[3][1]}: {s.t(a[3][3], sc + [a[3][1]])})' if a[3][0] == 'fun' else f'fsum({s.t(a[2], sc)},{s.t(a[3], sc)})'
+                                                                                                                                                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 618, in t
+    T = a[2]; x, y = s.t(a[3], sc), s.t(a[4], sc); o = {'HAdd.hAdd': '+', 'HSub.hSub': '-', 'HMul.hMul': '*', 'HDiv.hDiv': '/'}[h]
+                                    ~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 667, in t
+    q = [s.t(z, sc) if i < n else '' for i, z in enumerate(a)]
+         ~~~^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 609, in t
+    if h == 'fun': return s.lam(a[0], a[2], sc)
+                          ~~~~~^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 567, in lam
+    s.id += 1; fv = sorted(z for z in fv_(body) if z in sc and z != v); return f'Fn(lambda {v}: {s.t(body, sc + [v])},(-{s.id},' + ''.join(f'kid({z}),' for z in fv) + '))'
+                                                                                                 ~~~^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 618, in t
+    T = a[2]; x, y = s.t(a[3], sc), s.t(a[4], sc); o = {'HAdd.hAdd': '+', 'HSub.hSub': '-', 'HMul.hMul': '*', 'HDiv.hDiv': '/'}[h]
+                     ~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 662, in t
+    if h in s.atom or h in s.x.df or h in s.x.eqn or h in s.x.prop: return s.call(h, a, sc)
+                                                                           ~~~~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 571, in call
+    else: p = s.need(n); ar = s.arity(n); f = f'{p}[1]'
+              ~~~~~~^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 496, in need
+    s.g[p] = None; src = f'def F_{p}({",".join(vs)}): return {s.t(e, vs)}\n'; loc = {}; s.src[n] = src; exec(compile(src, n, 'exec'), s.g, loc); f = loc['F_' + p]
+                                                              ~~~^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 618, in t
+    T = a[2]; x, y = s.t(a[3], sc), s.t(a[4], sc); o = {'HAdd.hAdd': '+', 'HSub.hSub': '-', 'HMul.hMul': '*', 'HDiv.hDiv': '/'}[h]
+                                    ~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 662, in t
+    if h in s.atom or h in s.x.df or h in s.x.eqn or h in s.x.prop: return s.call(h, a, sc)
+                                                                           ~~~~~~^^^^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 569, in call
+    a = [s.t(z, sc) for z in args]
+         ~~~^^^^^^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX3/scripts/x2/ev.py", line 606, in t
+    assert T in ('Real', 'Nat', 'Int', 'Rat') or T[0] == 'Fin', T; return k
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('pi', 'v5828', ('Fin', ('num', 'Nat', '5')), 'Real')
+done

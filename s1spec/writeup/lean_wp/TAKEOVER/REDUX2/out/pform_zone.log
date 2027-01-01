@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX2/scripts/pform.py", line 117, in <module>
+    R=Rep('pform_'+t+('_neg' if NEG else '')); globals()[t](); print(t,round(time.time()-R.t,1),'s',flush=True)
+                                               ~~~~~~~~~~~~^^
+  File "/mnt/c/Users/micahw/hairclip/s1spec/writeup/lean_wp/TAKEOVER/REDUX2/scripts/pform.py", line 113, in zone
+    b=src.split('def '+n.split('.')[-1]+' ',1)[1].split(':=',1)[1]; b=re.split(r'\n(?=def |structure |\n)',b)[0]; d.body=P(tokenize(b)).te; assert '√' in b
+                                                                                                                         ^^^^^^^^^^^^^^^^^
+AttributeError: 'P' object has no attribute 'te'. Did you mean: 't'?
